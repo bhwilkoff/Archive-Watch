@@ -7331,6 +7331,68 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n2wjjcupuh27",
+   "platform": "bluesky",
+   "id": "skateboard_sense",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-11-22T21:07:38.634746+00:00",
+   "sampled": "2026-11-28T22:14:25.504913+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117662136656989317",
+   "platform": "mastodon",
+   "id": "skateboard_sense",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-11-22T21:07:38.634746+00:00",
+   "sampled": "2026-11-28T22:14:25.504913+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3ddjmb7462z",
+   "platform": "bluesky",
+   "id": "BillSpragueCollectionTHELOVEBUG",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-11-27T23:25:00.455976+00:00",
+   "sampled": "2026-11-28T22:14:25.504913+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117690985580052888",
+   "platform": "mastodon",
+   "id": "BillSpragueCollectionTHELOVEBUG",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-11-27T23:25:00.455976+00:00",
+   "sampled": "2026-11-28T22:14:25.504913+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
   }
  ]
 }
