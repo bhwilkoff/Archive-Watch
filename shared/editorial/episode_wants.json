@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2026-11-28T12:43:41Z",
+  "updated_at": "2026-11-29T12:50:47Z",
   "description": "Missing-episode queue: canonical episodes (from OMDb) that we don't yet have on Archive. Drained by tools/backfill_tv_episodes.py.",
   "stats": {
-    "total": 19531,
-    "wanted": 19261,
+    "total": 19534,
+    "wanted": 19264,
     "fulfilled": 270,
     "series_with_gaps": 400
   },
@@ -169179,6 +169179,16 @@
       "seriesID": "the-lone-ranger-1949",
       "seriesTitle": "The Lone Ranger",
       "season": 3,
+      "episode": 45,
+      "title": "The Midnight Rider",
+      "episodeImdbID": "tt0635487",
+      "status": "wanted",
+      "added_at": "2026-11-29T12:50:47Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 3,
       "episode": 47,
       "title": "The Perfect Crime",
       "episodeImdbID": "tt0635491",
@@ -169384,6 +169394,16 @@
       "episodeImdbID": "tt0635506",
       "status": "wanted",
       "added_at": "2026-06-06T07:00:09Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 4,
+      "episode": 34,
+      "title": "Gold Freight",
+      "episodeImdbID": "tt0635379",
+      "status": "wanted",
+      "added_at": "2026-11-29T12:50:47Z"
     },
     {
       "seriesID": "the-lone-ranger-1949",
@@ -169814,6 +169834,16 @@
       "episodeImdbID": "tt0635333",
       "status": "wanted",
       "added_at": "2026-06-06T07:00:09Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 5,
+      "episode": 39,
+      "title": "Outlaws in Greasepaint",
+      "episodeImdbID": "tt0635421",
+      "status": "wanted",
+      "added_at": "2026-11-29T12:50:47Z"
     },
     {
       "seriesID": "the-lone-ranger-tv-1950-colorized-1950",
