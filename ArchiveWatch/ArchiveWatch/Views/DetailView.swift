@@ -830,6 +830,10 @@ struct PlayerScreen: View {
     @State private var statusObserver: NSKeyValueObservation?
     @State private var timeoutTask: Task<Void, Never>?
     @State private var autoRetried = false   // #10: silently retry once before failing
+    // An attempt that could not reach the server at all. The final screen must
+    // say so rather than blame the source: a viewer whose Apple TV is behind a
+    // filter saw "servers are struggling" on every title (email, 2026-11-28).
+    @State private var couldNotConnect = false
     // Owner-approved fallback (2026-08-15): when the best copy can't stream,
     // play a vetted lower-quality copy instead of erroring. Chain:
     // catalog-baked fallbackVideoURL -> same-item smaller derivative
@@ -2139,6 +2143,7 @@ struct PlayerScreen: View {
         .onChange(of: current?.archiveID) { _, _ in
             if PlaybackDiag.enabled { awdiag("AWLIFE screen=%@ currentChanged", screenID) }
             autoRetried = false          // #10: fresh retry budget per item
+            couldNotConnect = false
             forceDirectPlayback = false  // new item tries the HLS-subtitle path fresh
             usingFallbackURL = nil       // each item starts on its best copy
             playerVersions = []          // and offers ITS copies, not the last film's
@@ -2562,6 +2567,7 @@ struct PlayerScreen: View {
             HStack(spacing: 20) {
                 Button {
                     autoRetried = false
+                    couldNotConnect = false
                     teardownPlayer(persist: false)
                     playback = .loading
                     setupPlayer()
@@ -2644,11 +2650,31 @@ struct PlayerScreen: View {
             // is nearly always the source (measured 2026-08-15: archive.org
             // nodes serving 2 Mbps with 25s first bytes — no player can
             // stream a 5.7 Mbps film from that).
-            let honest = usingFallbackURL != nil || fallbackCandidate == nil
+            let honest = couldNotConnect
+                ? "This Apple TV couldn't connect to the Internet Archive's video servers. A VPN, a DNS setting or a network filter may be blocking them."
+                : usingFallbackURL != nil || fallbackCandidate == nil
                 ? "The Internet Archive's servers are struggling with this title right now. It usually recovers within a few hours — please try again later."
                 : message
             playback = .failed(honest)
         }
+    }
+
+    /// True when the request never reached a server: refused, unresolvable,
+    /// no route, or a TLS handshake a filter broke. AVFoundation wraps the URL
+    /// error, so the whole underlying chain is searched.
+    static func isConnectionFailure(_ error: Error?) -> Bool {
+        let codes: Set<Int> = [
+            NSURLErrorCannotConnectToHost, NSURLErrorCannotFindHost,
+            NSURLErrorDNSLookupFailed, NSURLErrorNotConnectedToInternet,
+            NSURLErrorSecureConnectionFailed, NSURLErrorServerCertificateUntrusted,
+            NSURLErrorServerCertificateHasUnknownRoot,
+        ]
+        var e = error.map { $0 as NSError }
+        while let err = e {
+            if err.domain == NSURLErrorDomain, codes.contains(err.code) { return true }
+            e = err.userInfo[NSUnderlyingErrorKey] as? NSError
+        }
+        return false
     }
 
     private var activeArchiveID: String { current?.archiveID ?? archiveID }
@@ -2941,6 +2967,7 @@ struct PlayerScreen: View {
                               String(describing: observed.error))
                     }
                     timeoutTask?.cancel()
+                    if Self.isConnectionFailure(observed.error) { couldNotConnect = true }
                     handleLoadFailure(observed.error?.localizedDescription
                                       ?? "The video couldn't be loaded.")
                 default: break
