@@ -5473,6 +5473,54 @@
    "kind": "ephemeral",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-11-29T22:12:17.523119+00:00",
+   "id": "gov.fdr.24",
+   "title": "D-Day Minus One",
+   "slot": "from-the-vaults",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3iafembxw2l",
+   "format": "video",
+   "kind": "newsreel",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-11-29T22:12:17.523119+00:00",
+   "id": "gov.fdr.24",
+   "title": "D-Day Minus One",
+   "slot": "from-the-vaults",
+   "platform": "mastodon",
+   "url": "https://mastodon.social/@archivewatch/117702024490382883",
+   "format": "video",
+   "kind": "newsreel",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-11-29T22:12:17.523119+00:00",
+   "id": "gov.fdr.24",
+   "title": "D-Day Minus One",
+   "slot": "from-the-vaults",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DgV4AYglobo/",
+   "format": "card",
+   "kind": "newsreel",
+   "mediaId": "117702023544385881",
+   "reviewer": null
+  },
+  {
+   "at": "2026-11-29T22:12:17.523119+00:00",
+   "id": "gov.fdr.24",
+   "title": "D-Day Minus One",
+   "slot": "from-the-vaults",
+   "platform": "youtube",
+   "url": "https://youtube.com/watch?v=dPhUdKKKdYI",
+   "format": "video",
+   "kind": "newsreel",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }
