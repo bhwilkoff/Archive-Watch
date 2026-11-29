@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "OMDb lookup results keyed by IMDb ID. Positive = poster_url; negative = null (so we don't burn daily quota retrying items OMDb doesn't have). Populated by the scheduled omdb-backfill GitHub Action + local runs of tools/omdb_backfill.py. The exporter overlays this cache over DB rows at export time.",
-  "updated_at": "2026-11-28T10:31:25Z",
+  "updated_at": "2026-11-29T10:30:23Z",
   "entries": {
     "tt0007613": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BYzUwNTY4NWUtNGRhMy00YjVmLWEyNmQtYTQyNWQyNDZhNjFmXkEyXkFqcGc@._V1_SX300.jpg",
@@ -33844,11 +33844,11 @@
     },
     "nm0101038": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm0101038\" to type \\'Double\\''",
-      "last_tried": "2026-11-28T10:31:25Z"
+      "last_tried": "2026-11-29T10:30:23Z"
     },
     "nm1947784": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm1947784\" to type \\'Double\\''",
-      "last_tried": "2026-11-28T10:31:25Z"
+      "last_tried": "2026-11-29T10:30:23Z"
     },
     "tt0000046": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BZWM2N2MzMGMtNzNkNi00OTc2LTg5NDQtNWViNTA2MGIwNmFhXkEyXkFqcGdeQXVyNTI2NTY2MDI@._V1_SX300.jpg",
@@ -131557,8 +131557,9 @@
         "Music",
         "Romance"
       ],
-      "fetched_at": "2026-06-13T06:33:13Z",
-      "schema": 3
+      "critics": null,
+      "fetched_at": "2026-11-29T10:30:23Z",
+      "schema": 4
     },
     "tt0020273": {
       "poster_url": null,
@@ -410576,6 +410577,124 @@
         "mc": 56
       },
       "fetched_at": "2026-11-28T10:31:25Z",
+      "schema": 4
+    },
+    "tt0168043": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNTczMWY5YWYtMGFjOS00MTRjLThmN2EtNTFiYjY2MzY0YmI4XkEyXkFqcGc@._V1_QL75_UY562_CR8,0,380,562_.jpg",
+      "imdb_rating": 7.2,
+      "imdb_votes": 2751,
+      "content_rating": "Not Rated",
+      "plot": "A corrupt cop named Sam handles negotiations between two Triad leaders who plan to join forces. However, he meets a suspicious bald man named Tony, who keeps following him around and disrupting his personal business.",
+      "runtime_min": 84,
+      "director": "Tat-Chi Yau, Johnnie To",
+      "actors": [
+        "Ching-Wan Lau",
+        "Tony Leung Chiu-wai",
+        "Maggie Shiu"
+      ],
+      "genres": [
+        "Action",
+        "Crime",
+        "Mystery"
+      ],
+      "critics": null,
+      "fetched_at": "2026-11-29T10:30:23Z",
+      "schema": 4
+    },
+    "tt0190807": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjY3MzM3YjAtN2I0OS00NzIzLThmM2UtZjdjMmY0OGUzYzA5XkEyXkFqcGdeQXVyODU4MjAxOQ@@._V1_SX300.jpg",
+      "imdb_rating": 5.2,
+      "imdb_votes": 58,
+      "content_rating": "TV-PG",
+      "plot": "A singer falls in love with a woman. He must disguise himself to win her heart.",
+      "runtime_min": 100,
+      "director": "Rubén W. Cavalloti",
+      "actors": [
+        "Sandro",
+        "María Valenzuela",
+        "Darío Vittori"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-11-29T10:30:23Z",
+      "schema": 4
+    },
+    "tt0215490": {
+      "poster_url": null,
+      "imdb_rating": 6.3,
+      "imdb_votes": 10,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": null,
+      "director": "Derek Williams",
+      "actors": [],
+      "genres": [
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-11-29T10:30:23Z",
+      "schema": 4
+    },
+    "tt0260491": {
+      "poster_url": null,
+      "imdb_rating": 5.0,
+      "imdb_votes": 7,
+      "content_rating": null,
+      "plot": "Two young high school boys spike the punch at a Halloween party, mischievously let the air out of car tires, and finally steal a car to go for a joyride. They're caught and thrown in jail, and, as the narrator says, this proves that pranks lead to \"habit-forming wildness,\" and, of course, such anti-social behavior cannot be allowed to happen.",
+      "runtime_min": 10,
+      "director": null,
+      "actors": [],
+      "genres": [
+        "Drama",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-11-29T10:30:23Z",
+      "schema": 4
+    },
+    "tt13152142": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYTE1MjQyODAtOTdmZi00NzQ5LTllYTktYjIyMjQ2MTg0MmU0XkEyXkFqcGdeQXVyNDE5MTU2MDE@._V1_SX300.jpg",
+      "imdb_rating": 7.2,
+      "imdb_votes": 114,
+      "content_rating": null,
+      "plot": "Driven by profound love and the vital need to be near his precious only daughter, a desperate father makes an ill-advised decision. As the father and daughter embark on a hopeless quest for freedom, against the backdrop of wintry landscapes and the endless solitude of the unknown, sooner or later, they will both have to confront their fears and the harsh certainty of the inevitable. Now, the long, empty stretches of road before them lead to a new beginning and the false promise of a bright future. However, how can one wipe the slate clean and bury the past when he can't find closure?",
+      "runtime_min": 19,
+      "director": "Alexandros Skouras",
+      "actors": [
+        "Makis Papadimitriou",
+        "Kyveli Vlachou",
+        "Syllas Tzoumerkas"
+      ],
+      "genres": [
+        "Short",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-11-29T10:30:23Z",
+      "schema": 4
+    },
+    "tt7018518": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "This short film explains how powerful the U.S. Navy during World War II. It shows footage of United States invasion to retake Guam from the Japanese.",
+      "runtime_min": 13,
+      "director": null,
+      "actors": [
+        "Ernest J. King",
+        "James Forrestal"
+      ],
+      "genres": [
+        "Documentary",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-11-29T10:30:23Z",
       "schema": 4
     }
   },
