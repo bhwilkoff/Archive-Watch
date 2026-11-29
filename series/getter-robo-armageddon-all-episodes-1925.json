@@ -1,0 +1,274 @@
+{
+  "version": 2,
+  "seriesID": "getter-robo-armageddon-all-episodes-1925",
+  "sourceID": "getter-robo-armageddon-all-episode-raw",
+  "tvmazeID": null,
+  "title": "Getter Robo Armageddon All Episodes",
+  "yearStart": 1925,
+  "yearEnd": null,
+  "overview": null,
+  "posterURL": "https://archive.org/services/img/getter-robo-armageddon-all-episode-raw",
+  "backdropURL": null,
+  "genres": [],
+  "networks": [],
+  "creator": null,
+  "seasons": [
+    {
+      "seasonNumber": 1,
+      "episodes": [
+        {
+          "archiveID": "getter-robo-armageddon-all-episode-raw@e01",
+          "sourceID": "getter-robo-armageddon-all-episode-raw",
+          "seasonNumber": 1,
+          "episodeNumber": 1,
+          "title": "Reborn!! Saotome Laboratory, the Stronghold of Evil! [RAW]",
+          "overview": null,
+          "stillURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/getter-robo-armageddon-all-episode-raw.thumbs/Getter%20Robo%20Armageddon%20Episode%2001%20-%20Reborn%21%21%20Saotome%20Laboratory%2C%20the%20Stronghold%20of%20Evil%21%20%5BRAW%5D_000528.jpg",
+          "airDate": null,
+          "year": 1925,
+          "runtimeSeconds": 1534,
+          "videoFile": {
+            "name": "Getter Robo Armageddon Episode 01 - Reborn!! Saotome Laboratory, the Stronghold of Evil! [RAW].ia.mp4",
+            "format": "h.264 IA",
+            "sizeBytes": 359135079,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/Getter%20Robo%20Armageddon%20Episode%2001%20-%20Reborn%21%21%20Saotome%20Laboratory%2C%20the%20Stronghold%20of%20Evil%21%20%5BRAW%5D.ia.mp4"
+        },
+        {
+          "archiveID": "getter-robo-armageddon-all-episode-raw@e02",
+          "sourceID": "getter-robo-armageddon-all-episode-raw",
+          "seasonNumber": 1,
+          "episodeNumber": 2,
+          "title": "Menace!! Shin Dragon, God or Devil! [RAW]",
+          "overview": null,
+          "stillURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/getter-robo-armageddon-all-episode-raw.thumbs/Getter%20Robo%20Armageddon%20Episode%2002%20-%20Menace%21%21%20Shin%20Dragon%2C%20God%20or%20Devil%21%20%5BRAW%5D_000520.jpg",
+          "airDate": null,
+          "year": 1925,
+          "runtimeSeconds": 1498,
+          "videoFile": {
+            "name": "Getter Robo Armageddon Episode 02 - Menace!! Shin Dragon, God or Devil! [RAW].mp4",
+            "format": "MPEG4",
+            "sizeBytes": 425016506,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/Getter%20Robo%20Armageddon%20Episode%2002%20-%20Menace%21%21%20Shin%20Dragon%2C%20God%20or%20Devil%21%20%5BRAW%5D.mp4"
+        },
+        {
+          "archiveID": "getter-robo-armageddon-all-episode-raw@e03",
+          "sourceID": "getter-robo-armageddon-all-episode-raw",
+          "seasonNumber": 1,
+          "episodeNumber": 3,
+          "title": "Japan Annihilated!! Farewell Getter! [RAW]",
+          "overview": null,
+          "stillURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/getter-robo-armageddon-all-episode-raw.thumbs/Getter%20Robo%20Armageddon%20Episode%2003%20-%20Japan%20Annihilated%21%21%20Farewell%20Getter%21%20%5BRAW%5D_000520.jpg",
+          "airDate": null,
+          "year": 1925,
+          "runtimeSeconds": 1511,
+          "videoFile": {
+            "name": "Getter Robo Armageddon Episode 03 - Japan Annihilated!! Farewell Getter! [RAW].mp4",
+            "format": "MPEG4",
+            "sizeBytes": 283255344,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/Getter%20Robo%20Armageddon%20Episode%2003%20-%20Japan%20Annihilated%21%21%20Farewell%20Getter%21%20%5BRAW%5D.mp4"
+        },
+        {
+          "archiveID": "getter-robo-armageddon-all-episode-raw@e04",
+          "sourceID": "getter-robo-armageddon-all-episode-raw",
+          "seasonNumber": 1,
+          "episodeNumber": 4,
+          "title": "Earthquake!! The Raging Land! [RAW]",
+          "overview": null,
+          "stillURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/getter-robo-armageddon-all-episode-raw.thumbs/Getter%20Robo%20Armageddon%20Episode%2004%20-%20Earthquake%21%21%20The%20Raging%20Land%21%20%5BRAW%5D_000520.jpg",
+          "airDate": null,
+          "year": 1925,
+          "runtimeSeconds": 1497,
+          "videoFile": {
+            "name": "Getter Robo Armageddon Episode 04 - Earthquake!! The Raging Land! [RAW].mp4",
+            "format": "MPEG4",
+            "sizeBytes": 406265910,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/Getter%20Robo%20Armageddon%20Episode%2004%20-%20Earthquake%21%21%20The%20Raging%20Land%21%20%5BRAW%5D.mp4"
+        },
+        {
+          "archiveID": "getter-robo-armageddon-all-episode-raw@e05",
+          "sourceID": "getter-robo-armageddon-all-episode-raw",
+          "seasonNumber": 1,
+          "episodeNumber": 5,
+          "title": "Sortie!! New Warriors! [RAW]",
+          "overview": null,
+          "stillURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/getter-robo-armageddon-all-episode-raw.thumbs/Getter%20Robo%20Armageddon%20Episode%2005%20-%20Sortie%21%21%20New%20Warriors%21%20%5BRAW%5D_000520.jpg",
+          "airDate": null,
+          "year": 1925,
+          "runtimeSeconds": 1497,
+          "videoFile": {
+            "name": "Getter Robo Armageddon Episode 05 - Sortie!! New Warriors! [RAW].mp4",
+            "format": "MPEG4",
+            "sizeBytes": 295848828,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/Getter%20Robo%20Armageddon%20Episode%2005%20-%20Sortie%21%21%20New%20Warriors%21%20%5BRAW%5D.mp4"
+        },
+        {
+          "archiveID": "getter-robo-armageddon-all-episode-raw@e06",
+          "sourceID": "getter-robo-armageddon-all-episode-raw",
+          "seasonNumber": 1,
+          "episodeNumber": 6,
+          "title": "Nightmare!! The Truth Revealed! [RAW]",
+          "overview": null,
+          "stillURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/getter-robo-armageddon-all-episode-raw.thumbs/Getter%20Robo%20Armageddon%20Episode%2006%20-%20Nightmare%21%21%20The%20Truth%20Revealed%21%20%5BRAW%5D_000520.jpg",
+          "airDate": null,
+          "year": 1925,
+          "runtimeSeconds": 1496,
+          "videoFile": {
+            "name": "Getter Robo Armageddon Episode 06 - Nightmare!! The Truth Revealed! [RAW].mp4",
+            "format": "MPEG4",
+            "sizeBytes": 260569363,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/Getter%20Robo%20Armageddon%20Episode%2006%20-%20Nightmare%21%21%20The%20Truth%20Revealed%21%20%5BRAW%5D.mp4"
+        },
+        {
+          "archiveID": "getter-robo-armageddon-all-episode-raw@e07",
+          "sourceID": "getter-robo-armageddon-all-episode-raw",
+          "seasonNumber": 1,
+          "episodeNumber": 7,
+          "title": "Decisive Battle!! Super Robot Army! [RAW]",
+          "overview": null,
+          "stillURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/getter-robo-armageddon-all-episode-raw.thumbs/Getter%20Robo%20Armageddon%20Episode%2007%20-%20Decisive%20Battle%21%21%20Super%20Robot%20Army%21%20%5BRAW%5D_000520.jpg",
+          "airDate": null,
+          "year": 1925,
+          "runtimeSeconds": 1510,
+          "videoFile": {
+            "name": "Getter Robo Armageddon Episode 07 - Decisive Battle!! Super Robot Army! [RAW].mp4",
+            "format": "MPEG4",
+            "sizeBytes": 310572585,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/Getter%20Robo%20Armageddon%20Episode%2007%20-%20Decisive%20Battle%21%21%20Super%20Robot%20Army%21%20%5BRAW%5D.mp4"
+        },
+        {
+          "archiveID": "getter-robo-armageddon-all-episode-raw@e08",
+          "sourceID": "getter-robo-armageddon-all-episode-raw",
+          "seasonNumber": 1,
+          "episodeNumber": 8,
+          "title": "Struggle to the Death!! Blood Dyed Ice Fields! [RAW]",
+          "overview": null,
+          "stillURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/getter-robo-armageddon-all-episode-raw.thumbs/Getter%20Robo%20Armageddon%20Episode%2008%20-%20Struggle%20to%20the%20Death%21%21%20Blood%20Dyed%20Ice%20Fields%21%20%5BRAW%5D_000504.jpg",
+          "airDate": null,
+          "year": 1925,
+          "runtimeSeconds": 1468,
+          "videoFile": {
+            "name": "Getter Robo Armageddon Episode 08 - Struggle to the Death!! Blood Dyed Ice Fields! [RAW].mp4",
+            "format": "MPEG4",
+            "sizeBytes": 405509611,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/Getter%20Robo%20Armageddon%20Episode%2008%20-%20Struggle%20to%20the%20Death%21%21%20Blood%20Dyed%20Ice%20Fields%21%20%5BRAW%5D.mp4"
+        },
+        {
+          "archiveID": "getter-robo-armageddon-all-episode-raw@e09",
+          "sourceID": "getter-robo-armageddon-all-episode-raw",
+          "seasonNumber": 1,
+          "episodeNumber": 9,
+          "title": "Stratagem!! Skyscraper Duel! [RAW]",
+          "overview": null,
+          "stillURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/getter-robo-armageddon-all-episode-raw.thumbs/Getter%20Robo%20Armageddon%20Episode%2009%20-%20Stratagem%21%21%20Skyscraper%20Duel%21%20%5BRAW%5D_000504.jpg",
+          "airDate": null,
+          "year": 1925,
+          "runtimeSeconds": 1469,
+          "videoFile": {
+            "name": "Getter Robo Armageddon Episode 09 - Stratagem!! Skyscraper Duel! [RAW].mp4",
+            "format": "MPEG4",
+            "sizeBytes": 344780760,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/Getter%20Robo%20Armageddon%20Episode%2009%20-%20Stratagem%21%21%20Skyscraper%20Duel%21%20%5BRAW%5D.mp4"
+        },
+        {
+          "archiveID": "getter-robo-armageddon-all-episode-raw@e10",
+          "sourceID": "getter-robo-armageddon-all-episode-raw",
+          "seasonNumber": 1,
+          "episodeNumber": 10,
+          "title": "Advent!! The Evil God that Cleaves the Southern Sea! [RAW]",
+          "overview": null,
+          "stillURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/getter-robo-armageddon-all-episode-raw.thumbs/Getter%20Robo%20Armageddon%20Episode%2010%20-%20Advent%21%21%20The%20Evil%20God%20that%20Cleaves%20the%20Southern%20Sea%21%20%5BRAW%5D%20_000512.jpg",
+          "airDate": null,
+          "year": 1925,
+          "runtimeSeconds": 1483,
+          "videoFile": {
+            "name": "Getter Robo Armageddon Episode 10 - Advent!! The Evil God that Cleaves the Southern Sea! [RAW] .mp4",
+            "format": "MPEG4",
+            "sizeBytes": 413996447,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/Getter%20Robo%20Armageddon%20Episode%2010%20-%20Advent%21%21%20The%20Evil%20God%20that%20Cleaves%20the%20Southern%20Sea%21%20%5BRAW%5D%20.mp4"
+        },
+        {
+          "archiveID": "getter-robo-armageddon-all-episode-raw@e11",
+          "sourceID": "getter-robo-armageddon-all-episode-raw",
+          "seasonNumber": 1,
+          "episodeNumber": 11,
+          "title": "Invasion!! Resurrection of the Dead! [RAW]",
+          "overview": null,
+          "stillURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/getter-robo-armageddon-all-episode-raw.thumbs/Getter%20Robo%20Armageddon%20Episode%2011%20-%20%20Invasion%21%21%20Resurrection%20of%20the%20Dead%21%20%5BRAW%5D_000504.jpg",
+          "airDate": null,
+          "year": 1925,
+          "runtimeSeconds": 1468,
+          "videoFile": {
+            "name": "Getter Robo Armageddon Episode 11 -  Invasion!! Resurrection of the Dead! [RAW].mp4",
+            "format": "MPEG4",
+            "sizeBytes": 474402792,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/Getter%20Robo%20Armageddon%20Episode%2011%20-%20%20Invasion%21%21%20Resurrection%20of%20the%20Dead%21%20%5BRAW%5D.mp4"
+        },
+        {
+          "archiveID": "getter-robo-armageddon-all-episode-raw@e12",
+          "sourceID": "getter-robo-armageddon-all-episode-raw",
+          "seasonNumber": 1,
+          "episodeNumber": 12,
+          "title": "Tremble!! Smashed Spirits! [RAW]",
+          "overview": null,
+          "stillURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/getter-robo-armageddon-all-episode-raw.thumbs/Getter%20Robo%20Armageddon%20Episode%2012%20-%20Tremble%21%21%20Smashed%20Spirits%21%20%5BRAW%5D_000504.jpg",
+          "airDate": null,
+          "year": 1925,
+          "runtimeSeconds": 1469,
+          "videoFile": {
+            "name": "Getter Robo Armageddon Episode 12 - Tremble!! Smashed Spirits! [RAW].mp4",
+            "format": "MPEG4",
+            "sizeBytes": 404074924,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/Getter%20Robo%20Armageddon%20Episode%2012%20-%20Tremble%21%21%20Smashed%20Spirits%21%20%5BRAW%5D.mp4"
+        },
+        {
+          "archiveID": "getter-robo-armageddon-all-episode-raw@e13",
+          "sourceID": "getter-robo-armageddon-all-episode-raw",
+          "seasonNumber": 1,
+          "episodeNumber": 13,
+          "title": "Flash!! Evolution's End! [RAW]",
+          "overview": null,
+          "stillURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/getter-robo-armageddon-all-episode-raw.thumbs/Getter%20Robo%20Armageddon%20Episode%2013%20-%20Flash%21%21%20Evolution%27s%20End%21%20%5BRAW%5D_000512.jpg",
+          "airDate": null,
+          "year": 1925,
+          "runtimeSeconds": 1484,
+          "videoFile": {
+            "name": "Getter Robo Armageddon Episode 13 - Flash!! Evolution's End! [RAW].mp4",
+            "format": "MPEG4",
+            "sizeBytes": 451326698,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/getter-robo-armageddon-all-episode-raw/Getter%20Robo%20Armageddon%20Episode%2013%20-%20Flash%21%21%20Evolution%27s%20End%21%20%5BRAW%5D.mp4"
+        }
+      ]
+    }
+  ],
+  "episodesCount": 13,
+  "canonicalEpisodesCount": null,
+  "tvdbID": null,
+  "artworkSource": "archive",
+  "cast": []
+}

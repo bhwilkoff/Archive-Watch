@@ -12,7 +12,7 @@
     "Sports"
   ],
   "networks": [
-    "NBC"
+    "Peacock"
   ],
   "creator": null,
   "seasons": [
@@ -131,7 +131,7 @@
     }
   ],
   "episodesCount": 6,
-  "canonicalEpisodesCount": 52,
+  "canonicalEpisodesCount": 53,
   "tvmazeRating": null,
   "cast": [
     {
@@ -152,7 +152,5 @@
       "order": 2,
       "profilePath": "https://static.tvmaze.com/uploads/images/medium_portrait/545/1364856.jpg"
     }
-  ],
-  "seriesImdbID": null,
-  "canonicalEpisodeCount": 0
+  ]
 }

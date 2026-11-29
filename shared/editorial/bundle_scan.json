@@ -4256,6 +4256,1175 @@
   "reason": "0 numbered of 10",
   "verdict": "single"
  },
+ "100-horror-themed-golden-age-cartoons": {
+  "checkedAt": "2026-11-29",
+  "files": [
+   {
+    "format": "MPEG4",
+    "length": "400.45",
+    "name": "001. The Haunted Hotel.mp4",
+    "size": "56437153",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "349.29",
+    "name": "002. La course aux potirons.mp4",
+    "size": "92502275",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "347.32",
+    "name": "003. Felix in the Ghost Breaker.mp4",
+    "size": "69780442",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "465.39",
+    "name": "004. The Fortune Teller.mp4",
+    "size": "74442476",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "446.28",
+    "name": "005. Ko-Ko Sees Spooks.mp4",
+    "size": "196085497",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "395.41",
+    "name": "006. Just Spooks.mp4",
+    "size": "47339959",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "426.2",
+    "name": "007. Alice’s Mysterious Mystery.ia.mp4",
+    "original": "007. Alice’s Mysterious Mystery.mp4",
+    "size": "42999196",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "426.24",
+    "name": "007. Alice’s Mysterious Mystery.mp4",
+    "size": "1021857060",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "445.47",
+    "name": "008. Slick Sleuths.mp4",
+    "size": "195698480",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "429.17",
+    "name": "009. Felix Switch Witches.mp4",
+    "size": "50760411",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "408.01",
+    "name": "010. The Fresh Lobster.mp4",
+    "size": "47176161",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "376.23",
+    "name": "011. Koko’s Hot Dog.mp4",
+    "size": "64652133",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "467.03",
+    "name": "012. Sure-Locked Homes.mp4",
+    "size": "31125027",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "338.82",
+    "name": "013. Koko’s Haunted House.mp4",
+    "size": "108835156",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "163.14",
+    "name": "014. The Witch’s Cat.ia.mp4",
+    "original": "014. The Witch’s Cat.mp4",
+    "size": "15458243",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "163.17",
+    "name": "014. The Witch’s Cat.mp4",
+    "size": "417945609",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "331.05",
+    "name": "015. The Skeleton Dance.mp4",
+    "size": "31552204",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "351",
+    "name": "016. Hell’s Bells.mp4",
+    "size": "33723830",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "408.22",
+    "name": "017. The Haunted House.mp4",
+    "size": "38148396",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "459.56",
+    "name": "018. The Haunted Ship.mp4",
+    "size": "55729585",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "446.83",
+    "name": "019. Skulls and Sculls.mp4",
+    "size": "63017062",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "392.25",
+    "name": "020. Spooks.mp4",
+    "size": "17976985",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "496.55",
+    "name": "021. Sing You Sinners!.mp4",
+    "size": "174375778",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "444.29",
+    "name": "022. The Gorilla Mystery.mp4",
+    "size": "43202402",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "465.25",
+    "name": "023. The Cuckoo Murder Case.mp4",
+    "size": "199855402",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "510.11",
+    "name": "024. Gypped in Egypt.mp4",
+    "size": "238233119",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "369.63",
+    "name": "025. Mysterious Mose.mp4",
+    "size": "155909871",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "335.01",
+    "name": "026. The Herring Murder Case.mp4",
+    "size": "148018574",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "391.09",
+    "name": "027. Bimbo’s Initiation.mp4",
+    "size": "165056461",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "501.69",
+    "name": "028. Wot a Night.ia.mp4",
+    "original": "028. Wot a Night.mp4",
+    "size": "62011165",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "501.69",
+    "name": "028. Wot a Night.mp4",
+    "size": "62011165",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "471.38",
+    "name": "029. Minnie the Moocher.mp4",
+    "size": "169576398",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "428.89",
+    "name": "030. Betty Boop, M.D..mp4",
+    "size": "92454833",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "428.1",
+    "name": "031. Betty Boop’s Museum.mp4",
+    "size": "190505818",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "400.11",
+    "name": "032. The Mad Doctor.mp4",
+    "size": "37961858",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "467.81",
+    "name": "033. The Magic Mummy.mp4",
+    "size": "210119017",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "394.73",
+    "name": "034. Is My Palm Read.mp4",
+    "size": "123989668",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "427.1",
+    "name": "035. Snow-White.mp4",
+    "size": "172410013",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "411.69",
+    "name": "036. Mickey’s Mechanical Man.mp4",
+    "size": "38356185",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "416.14",
+    "name": "037. The Old Man of the Mountain.mp4",
+    "size": "169024657",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "394.46",
+    "name": "038. Betty Boop’s Hallowe’en Party.mp4",
+    "size": "153383950",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "390.86",
+    "name": "039. Red Hot Mamma.mp4",
+    "size": "79123216",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "384.38",
+    "name": "040. Ha! Ha! Ha!.mp4",
+    "size": "145558179",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "402.43",
+    "name": "041. Shiver Me Timbers.ia.mp4",
+    "original": "041. Shiver Me Timbers.mp4",
+    "size": "102566188",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "402.43",
+    "name": "041. Shiver Me Timbers.mp4",
+    "size": "108704760",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "494.51",
+    "name": "042. Pluto’s Judgment Day.mp4",
+    "size": "47184428",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "451.79",
+    "name": "043. A Cartoonist’s Nightmare.ia.mp4",
+    "original": "043. A Cartoonist’s Nightmare.mp4",
+    "size": "294356675",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "451.79",
+    "name": "043. A Cartoonist’s Nightmare.mp4",
+    "size": "294356675",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "451.82",
+    "name": "044. The Blow Out.mp4",
+    "size": "274942747",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "457.38",
+    "name": "045. Bold King Cole.mp4",
+    "size": "159830607",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "426.33",
+    "name": "046. Skeleton Frolic.ia.mp4",
+    "original": "046. Skeleton Frolic.mp4",
+    "size": "40881736",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "426.36",
+    "name": "046. Skeleton Frolic.mp4",
+    "size": "1115312630",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "436.74",
+    "name": "047. Pigs Is Pigs.mp4",
+    "size": "321797263",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "522.6",
+    "name": "048. The Old Mill.mp4",
+    "size": "50400959",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "526.23",
+    "name": "049. Lonesome Ghosts.mp4",
+    "size": "50282503",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "437.7",
+    "name": "050. Wholly Smoke.mp4",
+    "size": "284851699",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "443.9",
+    "name": "051. Porky in Wackyland.mp4",
+    "size": "289700202",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "483.98",
+    "name": "052. Goonland.mp4",
+    "size": "46440320",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "449.86",
+    "name": "053. It’s an Ill Wind.mp4",
+    "size": "190134599",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "442.4",
+    "name": "054. Wotta Nightmare.ia.mp4",
+    "original": "054. Wotta Nightmare.mp4",
+    "size": "140073004",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "442.4",
+    "name": "054. Wotta Nightmare.mp4",
+    "size": "146947662",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "396.48",
+    "name": "055. Ghosks Is the Bunk.ia.mp4",
+    "original": "055. Ghosks Is the Bunk.mp4",
+    "size": "108752209",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "396.48",
+    "name": "055. Ghosks Is the Bunk.mp4",
+    "size": "114678671",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "525.36",
+    "name": "056. Jeepers Creepers.mp4",
+    "size": "48454848",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "419.02",
+    "name": "057. The Fresh Vegetable Mystery.mp4",
+    "size": "86389100",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "456.23",
+    "name": "058. Ghost Wanted.mp4",
+    "size": "299509047",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "474.73",
+    "name": "059. The Haunted Mouse.mp4",
+    "size": "169534822",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "616.04",
+    "name": "060. The Mechanical Monster.mp4",
+    "size": "201764440",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "498.59",
+    "name": "061. Fraidy Cat.mp4",
+    "size": "47400475",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "417.38",
+    "name": "062. Bats in the Belfry.ia.mp4",
+    "original": "062. Bats in the Belfry.mp4",
+    "size": "40244688",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "417.38",
+    "name": "062. Bats in the Belfry.mp4",
+    "size": "153894436",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "468.05",
+    "name": "063. The Impatient Patient.mp4",
+    "size": "314162237",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "418.52",
+    "name": "064. The Hare-Brained Hypnotist.mp4",
+    "size": "274865569",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "468.27",
+    "name": "065. The Mummy Strikes.mp4",
+    "size": "110879447",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "466.58",
+    "name": "066. Who Killed Who.mp4",
+    "size": "346948360",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "416.43",
+    "name": "067. Donald Duck and the Gorilla.mp4",
+    "size": "40085320",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "464.81",
+    "name": "068. Duck Pimples.mp4",
+    "size": "44703310",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "507.88",
+    "name": "069. The Friendly Ghost.mp4",
+    "size": "48792621",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "462.53",
+    "name": "070. Hair-Raising Hare.mp4",
+    "size": "300946543",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "456.94",
+    "name": "071. The Great Piggy Bank Robbery.mp4",
+    "size": "299453099",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "422.09",
+    "name": "072. Birth of a Notion.ia.mp4",
+    "original": "072. Birth of a Notion.mp4",
+    "size": "235059577",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "422.09",
+    "name": "072. Birth of a Notion.mp4",
+    "size": "235059577",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "450.46",
+    "name": "073. Dr. Jekyll and Mr. Mouse.mp4",
+    "size": "42578538",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "403.02",
+    "name": "074. Seeing Ghosts.mp4",
+    "size": "31014549",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "445.5",
+    "name": "075. Scaredy Cat.mp4",
+    "size": "291030910",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "467.97",
+    "name": "076. Heavenly Puss.ia.mp4",
+    "original": "076. Heavenly Puss.mp4",
+    "size": "44824214",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "467.97",
+    "name": "076. Heavenly Puss.mp4",
+    "size": "746647193",
+    "source": "original"
+   },
+   {
+    "format": "h.264",
+    "length": "425.98",
+    "name": "077. The Cuckoo Clock.mp4",
+    "size": "280347701",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "401.24",
+    "name": "078. Boos in the Nite.mp4",
+    "size": "213655238",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "379.49",
+    "name": "079. To Boo or Not to Boo.mp4",
+    "size": "30264430",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "436.9",
+    "name": "080. The Prize Pest.mp4",
+    "size": "265240234",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "445.86",
+    "name": "081. Water, Water Every Hare.mp4",
+    "size": "291803746",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "494",
+    "name": "082. Trick or Treat.mp4",
+    "size": "47507487",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "428.48",
+    "name": "083. The Super Snooper.mp4",
+    "size": "200003442",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "465.39",
+    "name": "084. The Tell-Tale Heart.mp4",
+    "size": "111507340",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "409.08",
+    "name": "085. Claws for Alarm.ia.mp4",
+    "original": "085. Claws for Alarm.mp4",
+    "size": "161270890",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "409.08",
+    "name": "085. Claws for Alarm.mp4",
+    "size": "161270890",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "425.92",
+    "name": "086. Satan’s Waitin’.mp4",
+    "size": "277696999",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "381.8",
+    "name": "087. Fright to the Finish.mp4",
+    "size": "35743140",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "371.5",
+    "name": "088. Witch Crafty.ia.mp4",
+    "original": "088. Witch Crafty.mp4",
+    "size": "106081600",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "371.5",
+    "name": "088. Witch Crafty.mp4",
+    "size": "106081600",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "420.84",
+    "name": "089. Jumpin’ Jupiter.ia.mp4",
+    "original": "089. Jumpin’ Jupiter.mp4",
+    "size": "144001324",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "420.84",
+    "name": "089. Jumpin’ Jupiter.mp4",
+    "size": "144001324",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "423.97",
+    "name": "090. Hyde and Hare.ia.mp4",
+    "original": "090. Hyde and Hare.mp4",
+    "size": "175763013",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "423.97",
+    "name": "090. Hyde and Hare.mp4",
+    "size": "175763013",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "430.66",
+    "name": "091. Broom-Stick Bunny.mp4",
+    "size": "279650258",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "415.82",
+    "name": "092. Birds Anonymous.ia.mp4",
+    "original": "092. Birds Anonymous.mp4",
+    "size": "324973584",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "415.82",
+    "name": "092. Birds Anonymous.mp4",
+    "size": "324973584",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "384.45",
+    "name": "093. A Witch’s Tangled Hare.mp4",
+    "size": "250034797",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "383.3",
+    "name": "094. Hyde and Go Tweet.mp4",
+    "size": "134089881",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "369.5",
+    "name": "095. Franken-Stymied.ia.mp4",
+    "original": "095. Franken-Stymied.mp4",
+    "size": "56994188",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "369.5",
+    "name": "095. Franken-Stymied.mp4",
+    "size": "56994188",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "375.63",
+    "name": "096. Phantom of the House Opera.ia.mp4",
+    "original": "096. Phantom of the House Opera.mp4",
+    "size": "61891032",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "375.63",
+    "name": "096. Phantom of the House Opera.mp4",
+    "size": "61891032",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "424.59",
+    "name": "097. The Last Hungry Cat.ia.mp4",
+    "original": "097. The Last Hungry Cat.mp4",
+    "size": "158804856",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "424.59",
+    "name": "097. The Last Hungry Cat.mp4",
+    "size": "158804856",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "465.26",
+    "name": "098. Devil’s Feud Cake.mp4",
+    "size": "194818663",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "420.33",
+    "name": "099. Transylvania 6-5000.mp4",
+    "size": "275143417",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "376.84",
+    "name": "100. Monster of Ceremonies.ia.mp4",
+    "original": "100. Monster of Ceremonies.mp4",
+    "size": "43475737",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "376.84",
+    "name": "100. Monster of Ceremonies.mp4",
+    "size": "43475737",
+    "source": "original"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/001. The Haunted Hotel_000200.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/002. La course aux potirons_000174.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/003. Felix in the Ghost Breaker_000173.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/004. The Fortune Teller_000232.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/005. Ko-Ko Sees Spooks_000223.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/006. Just Spooks_000197.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/007. Alice’s Mysterious Mystery_000213.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/008. Slick Sleuths_000222.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/009. Felix Switch Witches_000143.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/010. The Fresh Lobster_000204.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/011. Koko’s Hot Dog_000125.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/012. Sure-Locked Homes_000155.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/013. Koko’s Haunted House_000169.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/014. The Witch’s Cat_000081.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/015. The Skeleton Dance_000165.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/016. Hell’s Bells_000175.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/017. The Haunted House_000204.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/018. The Haunted Ship_000229.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/019. Skulls and Sculls_000223.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/020. Spooks_000130.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/021. Sing You Sinners!_000248.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/022. The Gorilla Mystery_000222.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/023. The Cuckoo Murder Case_000232.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/024. Gypped in Egypt_000255.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/025. Mysterious Mose_000184.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/026. The Herring Murder Case_000167.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/027. Bimbo’s Initiation_000195.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/028. Wot a Night_000250.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/029. Minnie the Moocher_000235.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/030. Betty Boop, M.D._000214.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/031. Betty Boop’s Museum_000214.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/032. The Mad Doctor_000200.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/033. The Magic Mummy_000233.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/034. Is My Palm Read_000131.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/035. Snow-White_000213.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/036. Mickey’s Mechanical Man_000205.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/037. The Old Man of the Mountain_000208.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/038. Betty Boop’s Hallowe’en Party_000197.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/039. Red Hot Mamma_000195.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/040. Ha! Ha! Ha!_000192.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/041. Shiver Me Timbers_000201.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/042. Pluto’s Judgment Day_000164.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/043. A Cartoonist’s Nightmare_000225.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/044. The Blow Out_000225.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/045. Bold King Cole_000228.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/046. Skeleton Frolic_000213.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/047. Pigs Is Pigs_000218.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/048. The Old Mill_000261.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/049. Lonesome Ghosts_000263.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/050. Wholly Smoke_000218.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/051. Porky in Wackyland_000221.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/052. Goonland_000241.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/053. It’s an Ill Wind_000224.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/054. Wotta Nightmare_000221.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/055. Ghosks Is the Bunk_000198.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/056. Jeepers Creepers_000262.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/057. The Fresh Vegetable Mystery_000209.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/058. Ghost Wanted_000228.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/059. The Haunted Mouse_000237.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/060. The Mechanical Monster_000308.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/061. Fraidy Cat_000001.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/062. Bats in the Belfry_000208.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/063. The Impatient Patient_000234.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/064. The Hare-Brained Hypnotist_000209.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/065. The Mummy Strikes_000234.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/066. Who Killed Who_000233.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/067. Donald Duck and the Gorilla_000208.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/068. Duck Pimples_000232.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/069. The Friendly Ghost_000253.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/070. Hair-Raising Hare_000231.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/071. The Great Piggy Bank Robbery_000228.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/072. Birth of a Notion_000211.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/073. Dr. Jekyll and Mr. Mouse_000225.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/074. Seeing Ghosts_000201.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/075. Scaredy Cat_000222.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/076. Heavenly Puss_000233.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/077. The Cuckoo Clock_000212.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/078. Boos in the Nite_000200.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/079. To Boo or Not to Boo_000189.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/080. The Prize Pest_000218.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/081. Water, Water Every Hare_000222.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/082. Trick or Treat_000246.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/083. The Super Snooper_000214.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/084. The Tell-Tale Heart_000232.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/085. Claws for Alarm_000204.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/086. Satan’s Waitin’_000212.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/087. Fright to the Finish_000190.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/088. Witch Crafty_000185.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/089. Jumpin’ Jupiter_000210.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/090. Hyde and Hare_000211.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/091. Broom-Stick Bunny_000215.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/092. Birds Anonymous_000207.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/093. A Witch’s Tangled Hare_000192.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/094. Hyde and Go Tweet_000127.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/095. Franken-Stymied_000123.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/096. Phantom of the House Opera_000125.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/097. The Last Hungry Cat_000212.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/098. Devil’s Feud Cake_000232.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/099. Transylvania 6-5000_000210.jpg"
+   },
+   {
+    "name": "100-horror-themed-golden-age-cartoons.thumbs/100. Monster of Ceremonies_000188.jpg"
+   }
+  ],
+  "isize": 29094141300,
+  "reason": "ok",
+  "rule": 2,
+  "verdict": "bundle"
+ },
  "101-panic-no-warning-the-priest": {
   "checkedAt": "2026-11-01",
   "isize": 3562263412,
@@ -4848,6 +6017,13 @@
   "checkedAt": "2026-11-01",
   "isize": 628368036,
   "reason": "numbers do not form a run (5..12 over 4)",
+  "rule": 2,
+  "verdict": "single"
+ },
+ "1929-the-pagan": {
+  "checkedAt": "2026-11-29",
+  "isize": 5190134798,
+  "reason": "2 playable works",
   "rule": 2,
   "verdict": "single"
  },
@@ -7110,6 +8286,20 @@
   "reason": "ok",
   "verdict": "bundle"
  },
+ "200307_Mode-Art_Can_1131": {
+  "checkedAt": "2026-11-29",
+  "isize": 6553729842,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
+ "200317_Good_Neighbors_Awards_08_R1": {
+  "checkedAt": "2026-11-29",
+  "isize": 6263779445,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "200330_How_The_Ear_Functions": {
   "checkedAt": "2026-10-18",
   "isize": 306159443935,
@@ -7378,6 +8568,13 @@
   "checkedAt": "2026-10-18",
   "isize": 7897252515,
   "reason": "1 playable works",
+  "verdict": "single"
+ },
+ "200768_The_Grand_Design_R2": {
+  "checkedAt": "2026-11-29",
+  "isize": 5897075375,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "200883_Coy_Collection_003741": {
@@ -7704,9 +8901,10 @@
   "verdict": "single"
  },
  "201336_John_Birch_R1": {
-  "checkedAt": "2026-10-18",
-  "isize": 8656952137,
+  "checkedAt": "2026-11-29",
+  "isize": 8656952784,
   "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "201360_202146_The_Winter_Soldier_Investigation": {
@@ -7912,6 +9110,13 @@
   "checkedAt": "2026-10-18",
   "isize": 5760008798,
   "reason": "1 playable works",
+  "verdict": "single"
+ },
+ "201953_Home_Movie_004697": {
+  "checkedAt": "2026-11-29",
+  "isize": 6880469321,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "201959_Home_Movie_004703": {
@@ -9383,8 +10588,8 @@
   "verdict": "single"
  },
  "202729_Portions_of_Twenty_Three_States_in_Two_Parts_P1": {
-  "checkedAt": "2026-11-15",
-  "isize": 8457042111,
+  "checkedAt": "2026-11-29",
+  "isize": 8457041351,
   "reason": "1 playable works",
   "rule": 2,
   "verdict": "single"
@@ -9405,6 +10610,13 @@
   "checkedAt": "2026-10-18",
   "isize": 5868213115,
   "reason": "1 playable works",
+  "verdict": "single"
+ },
+ "203393_News_Footage_1954_Can_3": {
+  "checkedAt": "2026-11-29",
+  "isize": 7325957961,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "203394_News_Footage_1954_Can_4": {
@@ -9455,10 +10667,24 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "204413_Home_Movie_000686": {
+  "checkedAt": "2026-11-29",
+  "isize": 6198027824,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "204639_Kansas_City_Hippies": {
   "checkedAt": "2026-10-18",
   "isize": 8118190738,
   "reason": "2 playable works",
+  "verdict": "single"
+ },
+ "204827_Operation_Abolition": {
+  "checkedAt": "2026-11-29",
+  "isize": 6904035780,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "204916_Smith_Collection_000463": {
@@ -9470,6 +10696,13 @@
  "205086_Bitter_Welcome": {
   "checkedAt": "2026-11-22",
   "isize": 5809415392,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
+ "205107_The_Ravenswood_Experience": {
+  "checkedAt": "2026-11-29",
+  "isize": 5541455365,
   "reason": "1 playable works",
   "rule": 2,
   "verdict": "single"
@@ -16330,9 +17563,10 @@
   "verdict": "single"
  },
  "Apollo1116mmOnboardFilm": {
-  "checkedAt": "2026-10-18",
-  "isize": 5493529016,
+  "checkedAt": "2026-11-29",
+  "isize": 5493529579,
   "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "Apollo1216mmOnboardFilm": {
@@ -16443,6 +17677,13 @@
   "checkedAt": "2026-10-18",
   "isize": 786271897,
   "reason": "2 playable works",
+  "verdict": "single"
+ },
+ "Ares_Quarterly_Progress_Report_14": {
+  "checkedAt": "2026-11-29",
+  "isize": 704306454,
+  "reason": "0 numbered of 3",
+  "rule": 2,
   "verdict": "single"
  },
  "Ares_Quarterly_Progress_Reports": {
@@ -30751,6 +31992,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "ISS-Downlink-Video_Soyuz-approach-and-docking_HD-DL-6_2017_353_0805_596933.mxf": {
+  "checkedAt": "2026-11-29",
+  "isize": 16846873284,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "ISS-Downlink-Video_Tingle-Alloy-Hardware-Stow_DL-4_2018_036_0748_614910.mxf": {
   "checkedAt": "2026-10-18",
   "isize": 16843893911,
@@ -43606,6 +44854,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "Mode-Art_Can_2400": {
+  "checkedAt": "2026-11-29",
+  "isize": 6712562580,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "MohammadOmar": {
   "checkedAt": "2026-11-01",
   "isize": 12480609314,
@@ -45512,6 +46767,13 @@
   "reason": "2 playable works",
   "verdict": "single"
  },
+ "Nazi-Archive": {
+  "checkedAt": "2026-11-29",
+  "isize": 107782616,
+  "reason": "0 numbered of 3",
+  "rule": 2,
+  "verdict": "single"
+ },
  "NderMontanaSkies1930KennethHarlanSlimSummervilleDorothyGulliverNitaMartan": {
   "checkedAt": "2026-10-18",
   "isize": 1496555836,
@@ -45729,8 +46991,8 @@
   "verdict": "single"
  },
  "Night.Of.The.Living.Dead_1080p": {
-  "checkedAt": "2026-11-22",
-  "isize": 62255370893,
+  "checkedAt": "2026-11-29",
+  "isize": 62255371453,
   "reason": "1 numbered of 9",
   "rule": 2,
   "verdict": "single"
@@ -45893,9 +47155,10 @@
   "verdict": "single"
  },
  "ODailyBread": {
-  "checkedAt": "2026-10-18",
-  "isize": 1824455986,
+  "checkedAt": "2026-11-29",
+  "isize": 1824456309,
   "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "OZZIE_AND_HARRIET_ep_The_Bowling_Alley": {
@@ -50321,7 +51584,7 @@
   "verdict": "single"
  },
  "Room-222-Season-1": {
-  "checkedAt": "2026-10-20",
+  "checkedAt": "2026-11-29",
   "files": [
    {
     "format": "h.264 IA",
@@ -50650,8 +51913,9 @@
     "source": "original"
    }
   ],
-  "isize": 5011971036,
+  "isize": 5011971595,
   "reason": "ok",
+  "rule": 2,
   "verdict": "bundle"
  },
  "Room-222-Season-2": {
@@ -54282,7 +55546,7 @@
   "verdict": "bundle"
  },
  "Space1999.Series1_201602": {
-  "checkedAt": "2026-10-20",
+  "checkedAt": "2026-11-29",
   "files": [
    {
     "format": "h.264 IA",
@@ -54735,8 +55999,9 @@
     "name": "Space1999.Series1_201602.thumbs/Space 1999. The Final Message From Moonbase Alpha_000170.jpg"
    }
   ],
-  "isize": 16875750467,
+  "isize": 16875750858,
   "reason": "ok",
+  "rule": 2,
   "verdict": "bundle"
  },
  "SpaceAngel-TheNatioalBankChase": {
@@ -55157,9 +56422,10 @@
   "verdict": "single"
  },
  "SteamboatBillJr": {
-  "checkedAt": "2026-10-18",
-  "isize": 3651788987,
+  "checkedAt": "2026-11-29",
+  "isize": 3651789446,
   "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "SteelASy1936": {
@@ -75472,6 +76738,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "alice-in-wonderland-1915-720p": {
+  "checkedAt": "2026-11-29",
+  "isize": 1431251166,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "all-my-babies-1952": {
   "checkedAt": "2026-10-18",
   "isize": 4774319384,
@@ -79350,6 +80623,13 @@
   "checkedAt": "2026-10-18",
   "isize": 31242321896,
   "reason": "2 playable works",
+  "verdict": "single"
+ },
+ "ballad-of-a-soldier-ussr": {
+  "checkedAt": "2026-11-29",
+  "isize": 16291343199,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "banacek-complete-series-1972": {
@@ -84804,6 +86084,13 @@
   "checkedAt": "2026-10-18",
   "isize": 2724101433,
   "reason": "2 playable works",
+  "verdict": "single"
+ },
+ "canoa-a-shameful-memory": {
+  "checkedAt": "2026-11-29",
+  "isize": 32379992192,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "capitan-veneno-1943": {
@@ -92200,6 +93487,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "dar-la-cara-1962": {
+  "checkedAt": "2026-11-29",
+  "isize": 3221170322,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "daredevils-szalency-1928-by-leonard-buczkowski": {
   "checkedAt": "2026-10-18",
   "isize": 6667133485,
@@ -93978,6 +95272,13 @@
   "checkedAt": "2026-10-18",
   "isize": 1528366406,
   "reason": "1 playable works",
+  "verdict": "single"
+ },
+ "die-weisse-sklavin-1911": {
+  "checkedAt": "2026-11-29",
+  "isize": 3351192846,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "dillagi_202106": {
@@ -96699,6 +98000,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "eight-deadly-shots-1972-finnish": {
+  "checkedAt": "2026-11-29",
+  "isize": 6575442239,
+  "reason": "0 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "eight-hours-dont-make-a-day": {
   "checkedAt": "2026-11-22",
   "files": [
@@ -96839,6 +98147,13 @@
   "checkedAt": "2026-10-18",
   "isize": 2072327781,
   "reason": "1 playable works",
+  "verdict": "single"
+ },
+ "el-bulin-1969": {
+  "checkedAt": "2026-11-29",
+  "isize": 1624109609,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "el-caballo-del-pueblo-1935": {
@@ -98629,6 +99944,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "elevator-to-gallows": {
+  "checkedAt": "2026-11-29",
+  "isize": 25776136183,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "elizabethswadosthegirlwiththeincrediblefeeling": {
   "checkedAt": "2026-10-20",
   "isize": 23264327499,
@@ -98647,6 +99969,13 @@
   "reason": "2 playable works",
   "verdict": "single"
  },
+ "elvira-madigan-widerberg": {
+  "checkedAt": "2026-11-29",
+  "isize": 24961957397,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "elvis_20170516": {
   "checkedAt": "2026-10-18",
   "isize": 27876351797,
@@ -98654,9 +99983,10 @@
   "verdict": "single"
  },
  "embryo_RockHudson": {
-  "checkedAt": "2026-10-18",
-  "isize": 2324064508,
+  "checkedAt": "2026-11-29",
+  "isize": 2324065134,
   "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "emotion-1966-obayashi": {
@@ -103507,9 +104837,9 @@
   "verdict": "single"
  },
  "filmography-Alain-Delon": {
-  "checkedAt": "2026-11-22",
-  "isize": 316500618224,
-  "reason": "0 numbered of 81",
+  "checkedAt": "2026-11-29",
+  "isize": 332028623816,
+  "reason": "1 numbered of 89",
   "rule": 2,
   "verdict": "single"
  },
@@ -104739,6 +106069,13 @@
   "checkedAt": "2026-10-18",
   "isize": 2665005056,
   "reason": "1 playable works",
+  "verdict": "single"
+ },
+ "free-and-easy": {
+  "checkedAt": "2026-11-29",
+  "isize": 32081349034,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "freedom_highway_ipod": {
@@ -109582,6 +110919,153 @@
   "rule": 2,
   "verdict": "single"
  },
+ "getter-robo-armageddon-all-episode-raw": {
+  "checkedAt": "2026-11-29",
+  "files": [
+   {
+    "format": "h.264 IA",
+    "length": "1534.08",
+    "name": "Getter Robo Armageddon Episode 01 - Reborn!! Saotome Laboratory, the Stronghold of Evil! [RAW].ia.mp4",
+    "original": "Getter Robo Armageddon Episode 01 - Reborn!! Saotome Laboratory, the Stronghold of Evil! [RAW].mp4",
+    "size": "359135079",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "1533.95",
+    "name": "Getter Robo Armageddon Episode 01 - Reborn!! Saotome Laboratory, the Stronghold of Evil! [RAW].mp4",
+    "size": "366578590",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "1498",
+    "name": "Getter Robo Armageddon Episode 02 - Menace!! Shin Dragon, God or Devil! [RAW].mp4",
+    "size": "425016506",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "1511.34",
+    "name": "Getter Robo Armageddon Episode 03 - Japan Annihilated!! Farewell Getter! [RAW].mp4",
+    "size": "283255344",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "1497.46",
+    "name": "Getter Robo Armageddon Episode 04 - Earthquake!! The Raging Land! [RAW].mp4",
+    "size": "406265910",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "1497",
+    "name": "Getter Robo Armageddon Episode 05 - Sortie!! New Warriors! [RAW].mp4",
+    "size": "295848828",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "1496.46",
+    "name": "Getter Robo Armageddon Episode 06 - Nightmare!! The Truth Revealed! [RAW].mp4",
+    "size": "260569363",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "1510.3",
+    "name": "Getter Robo Armageddon Episode 07 - Decisive Battle!! Super Robot Army! [RAW].mp4",
+    "size": "310572585",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "1468.43",
+    "name": "Getter Robo Armageddon Episode 08 - Struggle to the Death!! Blood Dyed Ice Fields! [RAW].mp4",
+    "size": "405509611",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "1469.24",
+    "name": "Getter Robo Armageddon Episode 09 - Stratagem!! Skyscraper Duel! [RAW].mp4",
+    "size": "344780760",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "1483.8",
+    "name": "Getter Robo Armageddon Episode 10 - Advent!! The Evil God that Cleaves the Southern Sea! [RAW] .mp4",
+    "size": "413996447",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "1468.43",
+    "name": "Getter Robo Armageddon Episode 11 -  Invasion!! Resurrection of the Dead! [RAW].mp4",
+    "size": "474402792",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "1469",
+    "name": "Getter Robo Armageddon Episode 12 - Tremble!! Smashed Spirits! [RAW].mp4",
+    "size": "404074924",
+    "source": "original"
+   },
+   {
+    "format": "MPEG4",
+    "length": "1484.22",
+    "name": "Getter Robo Armageddon Episode 13 - Flash!! Evolution's End! [RAW].mp4",
+    "size": "451326698",
+    "source": "original"
+   },
+   {
+    "name": "getter-robo-armageddon-all-episode-raw.thumbs/Getter Robo Armageddon Episode 01 - Reborn!! Saotome Laboratory, the Stronghold of Evil! [RAW]_000528.jpg"
+   },
+   {
+    "name": "getter-robo-armageddon-all-episode-raw.thumbs/Getter Robo Armageddon Episode 02 - Menace!! Shin Dragon, God or Devil! [RAW]_000520.jpg"
+   },
+   {
+    "name": "getter-robo-armageddon-all-episode-raw.thumbs/Getter Robo Armageddon Episode 03 - Japan Annihilated!! Farewell Getter! [RAW]_000520.jpg"
+   },
+   {
+    "name": "getter-robo-armageddon-all-episode-raw.thumbs/Getter Robo Armageddon Episode 04 - Earthquake!! The Raging Land! [RAW]_000520.jpg"
+   },
+   {
+    "name": "getter-robo-armageddon-all-episode-raw.thumbs/Getter Robo Armageddon Episode 05 - Sortie!! New Warriors! [RAW]_000520.jpg"
+   },
+   {
+    "name": "getter-robo-armageddon-all-episode-raw.thumbs/Getter Robo Armageddon Episode 06 - Nightmare!! The Truth Revealed! [RAW]_000520.jpg"
+   },
+   {
+    "name": "getter-robo-armageddon-all-episode-raw.thumbs/Getter Robo Armageddon Episode 07 - Decisive Battle!! Super Robot Army! [RAW]_000520.jpg"
+   },
+   {
+    "name": "getter-robo-armageddon-all-episode-raw.thumbs/Getter Robo Armageddon Episode 08 - Struggle to the Death!! Blood Dyed Ice Fields! [RAW]_000504.jpg"
+   },
+   {
+    "name": "getter-robo-armageddon-all-episode-raw.thumbs/Getter Robo Armageddon Episode 09 - Stratagem!! Skyscraper Duel! [RAW]_000504.jpg"
+   },
+   {
+    "name": "getter-robo-armageddon-all-episode-raw.thumbs/Getter Robo Armageddon Episode 10 - Advent!! The Evil God that Cleaves the Southern Sea! [RAW] _000512.jpg"
+   },
+   {
+    "name": "getter-robo-armageddon-all-episode-raw.thumbs/Getter Robo Armageddon Episode 11 -  Invasion!! Resurrection of the Dead! [RAW]_000504.jpg"
+   },
+   {
+    "name": "getter-robo-armageddon-all-episode-raw.thumbs/Getter Robo Armageddon Episode 12 - Tremble!! Smashed Spirits! [RAW]_000504.jpg"
+   },
+   {
+    "name": "getter-robo-armageddon-all-episode-raw.thumbs/Getter Robo Armageddon Episode 13 - Flash!! Evolution's End! [RAW]_000512.jpg"
+   }
+  ],
+  "isize": 5215037620,
+  "reason": "ok",
+  "rule": 2,
+  "verdict": "bundle"
+ },
  "ghost-story-circle-of-fear-complete": {
   "checkedAt": "2026-10-18",
   "files": [
@@ -110913,6 +112397,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "gov.nafri.llc.fireline.2004": {
+  "checkedAt": "2026-11-29",
+  "isize": 5411351486,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "gov.nafri.llc.learning.1": {
   "checkedAt": "2026-10-18",
   "isize": 3421406295,
@@ -111027,6 +112518,13 @@
   "checkedAt": "2026-10-18",
   "isize": 2296686479,
   "reason": "1 playable works",
+  "verdict": "single"
+ },
+ "gov.ntis.ava19283vnb1.1": {
+  "checkedAt": "2026-11-29",
+  "isize": 2323425289,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "gov.ntis.ava19285vnb1.1": {
@@ -130894,6 +132392,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "lola-1961-fr": {
+  "checkedAt": "2026-11-29",
+  "isize": 24516663841,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "london-after-midnight-1927-sdtv-mp-3-1.0-divx": {
   "checkedAt": "2026-10-18",
   "isize": 917900385,
@@ -142496,9 +144001,10 @@
   "verdict": "single"
  },
  "naturally_a_girl": {
-  "checkedAt": "2026-10-18",
-  "isize": 781273255,
+  "checkedAt": "2026-11-29",
+  "isize": 781272591,
   "reason": "2 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "naughty-flirt": {
@@ -149599,9 +151105,10 @@
   "verdict": "single"
  },
  "panther-panchali-apu-trilogy-pt.-1": {
-  "checkedAt": "2026-10-18",
-  "isize": 10343445396,
+  "checkedAt": "2026-11-29",
+  "isize": 10343445758,
   "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "panthers_claw": {
@@ -163373,10 +164880,18 @@
   "reason": "ok",
   "verdict": "bundle"
  },
+ "s-1930-e-01-sinkin-in-the-bathtub": {
+  "checkedAt": "2026-11-29",
+  "isize": 1936421161,
+  "reason": "0 numbered of 7",
+  "rule": 2,
+  "verdict": "single"
+ },
  "s01e01.The.Speckled.Band": {
-  "checkedAt": "2026-10-20",
-  "isize": 4145964713,
+  "checkedAt": "2026-11-29",
+  "isize": 4145965434,
   "reason": "0 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "s2e07_202002": {
@@ -196614,6 +198129,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "the-goddess-chn": {
+  "checkedAt": "2026-11-29",
+  "isize": 6025193407,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "the-golden-chance-1915": {
   "checkedAt": "2026-10-18",
   "isize": 1227869468,
@@ -200844,6 +202366,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "the-lost-world-1925_202409": {
+  "checkedAt": "2026-11-29",
+  "isize": 6619170818,
+  "reason": "0 numbered of 5",
+  "rule": 2,
+  "verdict": "single"
+ },
  "the-lost-zeppelin-1929-fourtl": {
   "checkedAt": "2026-10-18",
   "isize": 5833683214,
@@ -204728,6 +206257,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "the-naked-island-jpn": {
+  "checkedAt": "2026-11-29",
+  "isize": 26768821167,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "the-naughty-cheerleader.-1970.-tvrip.x-264-cg": {
   "checkedAt": "2026-10-18",
   "isize": 2366374510,
@@ -207562,7 +209098,7 @@
   "verdict": "bundle"
  },
  "the-persuaders-complete-series-1971": {
-  "checkedAt": "2026-10-18",
+  "checkedAt": "2026-11-29",
   "files": [
    {
     "format": "Matroska",
@@ -207997,8 +209533,9 @@
     "name": "the-persuaders-complete-series-1971.thumbs/The Persuaders - 24 Someone waiting_001479.jpg"
    }
   ],
-  "isize": 12163661517,
+  "isize": 12163662639,
   "reason": "ok",
+  "rule": 2,
   "verdict": "bundle"
  },
  "the-phantom-in-the-house-1929": {
@@ -211252,7 +212789,7 @@
   "verdict": "single"
  },
  "the-time-tunnel-complete-series-1966": {
-  "checkedAt": "2026-10-27",
+  "checkedAt": "2026-11-29",
   "files": [
    {
     "format": "Matroska",
@@ -211813,8 +213350,9 @@
     "name": "the-time-tunnel-complete-series-1966.thumbs/The Time Tunnel S02E00 - Pilot_001644.jpg"
    }
   ],
-  "isize": 17409072970,
+  "isize": 17409073406,
   "reason": "ok",
+  "rule": 2,
   "verdict": "bundle"
  },
  "the-toll-of-the-sea-1922-2160p-60fps": {
@@ -217004,6 +218542,13 @@
   "rule": 2,
   "verdict": "bundle"
  },
+ "the_life_and_passion_of_jesus_christ": {
+  "checkedAt": "2026-11-29",
+  "isize": 1719219019,
+  "reason": "2 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "the_local_bad_man": {
   "checkedAt": "2026-10-18",
   "isize": 5033841089,
@@ -222096,6 +223641,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "towers-of-silence-1975-jamil-dehlavi": {
+  "checkedAt": "2026-11-29",
+  "isize": 6277230653,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "town_went_wild": {
   "checkedAt": "2026-10-18",
   "isize": 4347966075,
@@ -224391,6 +225943,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "vredens-dag": {
+  "checkedAt": "2026-11-29",
+  "isize": 18302535466,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "vts-01-1_20201121_1743": {
   "checkedAt": "2026-10-18",
   "isize": 4970596893,
@@ -224681,6 +226240,61 @@
   "isize": 3752645759,
   "reason": "1 playable works",
   "verdict": "single"
+ },
+ "wbc-trc": {
+  "checkedAt": "2026-11-29",
+  "files": [
+   {
+    "format": "MPEG4",
+    "length": "473.56",
+    "name": "1930E01. (1) (1) (LT) (NBRR) Sinkin' in the Bathtub (HD).mp4",
+    "size": "119363037",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "379.96",
+    "name": "1930E02. (2) (2) (LT) (NBRR) Congo Jazz (HD).ia.mp4",
+    "original": "1930E02. (2) (2) (LT) (NBRR) Congo Jazz (HD).mp4",
+    "size": "149789523",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "379.96",
+    "name": "1930E02. (2) (2) (LT) (NBRR) Congo Jazz (HD).mp4",
+    "size": "149789523",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "371.5",
+    "name": "1930E04. (4) (4) (LT) (NBRR) The Booze Hangs High (HD).ia.mp4",
+    "original": "1930E04. (4) (4) (LT) (NBRR) The Booze Hangs High (HD).mp4",
+    "size": "144374946",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "371.5",
+    "name": "1930E04. (4) (4) (LT) (NBRR) The Booze Hangs High (HD).mp4",
+    "size": "144374946",
+    "source": "original"
+   },
+   {
+    "name": "wbc-trc.thumbs/1930E01. (1) (1) (LT) (NBRR) Sinkin' in the Bathtub (HD)_000150.jpg"
+   },
+   {
+    "name": "wbc-trc.thumbs/1930E02. (2) (2) (LT) (NBRR) Congo Jazz (HD)_000120.jpg"
+   },
+   {
+    "name": "wbc-trc.thumbs/1930E04. (4) (4) (LT) (NBRR) The Booze Hangs High (HD)_000120.jpg"
+   }
+  ],
+  "isize": 709557032,
+  "reason": "ok",
+  "rule": 2,
+  "verdict": "bundle"
  },
  "wd_20201012": {
   "checkedAt": "2026-11-01",
