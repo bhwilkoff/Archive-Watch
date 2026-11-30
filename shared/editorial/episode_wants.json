@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2026-11-29T12:50:47Z",
+  "updated_at": "2026-11-30T14:46:37Z",
   "description": "Missing-episode queue: canonical episodes (from OMDb) that we don't yet have on Archive. Drained by tools/backfill_tv_episodes.py.",
   "stats": {
-    "total": 19534,
-    "wanted": 19264,
+    "total": 19539,
+    "wanted": 19269,
     "fulfilled": 270,
     "series_with_gaps": 400
   },
@@ -66445,6 +66445,16 @@
       "seriesID": "hawaii-five-o-1968",
       "seriesTitle": "Hawaii Five-O",
       "season": 11,
+      "episode": 7,
+      "title": "Death Mask",
+      "episodeImdbID": "tt0598033",
+      "status": "wanted",
+      "added_at": "2026-11-30T14:46:37Z"
+    },
+    {
+      "seriesID": "hawaii-five-o-1968",
+      "seriesTitle": "Hawaii Five-O",
+      "season": 11,
       "episode": 8,
       "title": "The Pagoda Factor",
       "episodeImdbID": "tt0598200",
@@ -66615,6 +66625,16 @@
       "seriesID": "hawaii-five-o-1968",
       "seriesTitle": "Hawaii Five-O",
       "season": 12,
+      "episode": 5,
+      "title": "Good Help Is Hard to Find",
+      "episodeImdbID": "tt0598058",
+      "status": "wanted",
+      "added_at": "2026-11-30T14:46:37Z"
+    },
+    {
+      "seriesID": "hawaii-five-o-1968",
+      "seriesTitle": "Hawaii Five-O",
+      "season": 12,
       "episode": 6,
       "title": "Image of Fear",
       "episodeImdbID": "tt0598073",
@@ -66685,6 +66705,26 @@
       "seriesID": "hawaii-five-o-1968",
       "seriesTitle": "Hawaii Five-O",
       "season": 12,
+      "episode": 13,
+      "title": "For Old Times Sake",
+      "episodeImdbID": "tt0598052",
+      "status": "wanted",
+      "added_at": "2026-11-30T14:46:37Z"
+    },
+    {
+      "seriesID": "hawaii-five-o-1968",
+      "seriesTitle": "Hawaii Five-O",
+      "season": 12,
+      "episode": 14,
+      "title": "The Golden Noose",
+      "episodeImdbID": "tt0598179",
+      "status": "wanted",
+      "added_at": "2026-11-30T14:46:37Z"
+    },
+    {
+      "seriesID": "hawaii-five-o-1968",
+      "seriesTitle": "Hawaii Five-O",
+      "season": 12,
       "episode": 15,
       "title": "The Flight of the Jewels",
       "episodeImdbID": "tt0598176",
@@ -66710,6 +66750,16 @@
       "episodeImdbID": "tt0597979",
       "status": "wanted",
       "added_at": "2026-06-19T09:23:32Z"
+    },
+    {
+      "seriesID": "hawaii-five-o-1968",
+      "seriesTitle": "Hawaii Five-O",
+      "season": 12,
+      "episode": 18,
+      "title": "The Moroville Covenant",
+      "episodeImdbID": "tt0598194",
+      "status": "wanted",
+      "added_at": "2026-11-30T14:46:37Z"
     },
     {
       "seriesID": "hawaii-five-o-1968",
