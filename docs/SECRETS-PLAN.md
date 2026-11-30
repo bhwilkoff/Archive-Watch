@@ -38,7 +38,7 @@ and `tools/takedown_cases.py`. The owner's `open`, `list`, `show` and `decide` r
 
 ## Owner migration (run by the main thread, with approval)
 
-Order: deploy the Worker (`cd worker && wrangler deploy`), merge, then retire the token.
+Order: deploy the Worker (`tools/cf.sh wrangler deploy`, the Keychain's Cloudflare token), merge, then retire the token.
 
 ```
 tools/secrets.sh keychain-import-asc --delete
