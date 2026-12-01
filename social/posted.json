@@ -5533,6 +5533,66 @@
    "kind": "silent-film",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-01T05:42:57.472376+00:00",
+   "id": "his_girl_friday",
+   "title": "His Girl Friday",
+   "slot": "viewer-said",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3lk25qyzt2v",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": "The Keyboard Caper"
+  },
+  {
+   "at": "2026-12-01T05:42:57.472376+00:00",
+   "id": "his_girl_friday",
+   "title": "His Girl Friday",
+   "slot": "viewer-said",
+   "platform": "mastodon",
+   "url": "https://mastodon.social/@archivewatch/117709458365810709",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": "The Keyboard Caper"
+  },
+  {
+   "at": "2026-12-01T05:42:57.472376+00:00",
+   "id": "his_girl_friday",
+   "title": "His Girl Friday",
+   "slot": "viewer-said",
+   "platform": "threads",
+   "url": "https://www.threads.com/@archivewatchapp/post/DgZQXG3kal6",
+   "format": "card",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": "The Keyboard Caper"
+  },
+  {
+   "at": "2026-12-01T05:42:57.472376+00:00",
+   "id": "his_girl_friday",
+   "title": "His Girl Friday",
+   "slot": "viewer-said",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DgZQccrEVc7/",
+   "format": "card",
+   "kind": "feature-film",
+   "mediaId": "117709457988226134",
+   "reviewer": "The Keyboard Caper"
+  },
+  {
+   "at": "2026-12-01T05:42:57.472376+00:00",
+   "id": "his_girl_friday",
+   "title": "His Girl Friday",
+   "slot": "viewer-said",
+   "platform": "youtube",
+   "url": "https://youtube.com/watch?v=6SV8JditiYc",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": "The Keyboard Caper"
   }
  ]
 }

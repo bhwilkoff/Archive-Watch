@@ -7503,6 +7503,116 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3235ydttm2h",
+   "platform": "bluesky",
+   "id": "silent-20000-leagues-under-the-sea",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-11-24T07:01:12.549051+00:00",
+   "sampled": "2026-12-01T05:44:18.231102+00:00",
+   "metrics": {
+    "likes": 1,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n33tw35hkw24",
+   "platform": "bluesky",
+   "id": "Terrible1951",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-11-24T23:57:02.874756+00:00",
+   "sampled": "2026-12-01T05:44:18.231102+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117674125018408491",
+   "platform": "mastodon",
+   "id": "Terrible1951",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-11-24T23:57:02.874756+00:00",
+   "sampled": "2026-12-01T05:44:18.231102+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n34gg2pbyt2l",
+   "platform": "bluesky",
+   "id": "silent-trip-to-mars",
+   "slot": "double-bill",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-11-25T05:28:06.217511+00:00",
+   "sampled": "2026-12-01T05:44:18.231102+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3iafembxw2l",
+   "platform": "bluesky",
+   "id": "gov.fdr.24",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-11-29T22:12:17.523119+00:00",
+   "sampled": "2026-12-01T05:44:18.231102+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117702024490382883",
+   "platform": "mastodon",
+   "id": "gov.fdr.24",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-11-29T22:12:17.523119+00:00",
+   "sampled": "2026-12-01T05:44:18.231102+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3iuhzqvc32w",
+   "platform": "bluesky",
+   "id": "silent-where-are-my-children",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-11-30T04:11:42.034628+00:00",
+   "sampled": "2026-12-01T05:44:18.231102+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
   }
  ]
 }
