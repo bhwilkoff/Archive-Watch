@@ -5725,6 +5725,18 @@
    "kind": "feature-film",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-03T22:11:39.925117+00:00",
+   "id": "1954PopeyeBrideGloom",
+   "title": "Popeye Bride & Gloom",
+   "slot": "now-showing",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3sca2m6wi2v",
+   "format": "video",
+   "kind": "animation",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }
