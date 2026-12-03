@@ -1,5 +1,7 @@
 # YouTube API quota screencast — shot by shot (2026-09-26)
 
+> Make any new review or demo video with the `review-demo-video` skill (`.claude/skills/review-demo-video/`): checklist and storyboard first, fresh grants so every scope shows, one take per part, and a frame-by-frame check before upload. This page records how the earlier quota screencast was made.
+
 The YouTube API Services team, 2026-09-25, on the quota-extension thread
 ("YouTube API Services: Thank you for your submission"), within seven business
 days:

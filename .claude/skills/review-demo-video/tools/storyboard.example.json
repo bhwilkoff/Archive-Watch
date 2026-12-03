@@ -1,0 +1,33 @@
+{
+  "out": "oauth-demo.mp4",
+  "raw": "raw",
+  "work": "work",
+  "style": {
+    "background": "0x1F4D3A",
+    "caption_background": "#163829",
+    "accent": "#DCC4F0",
+    "font": "Commissioner",
+    "wordmark": "wordmark-white.svg"
+  },
+  "sequence": [
+    {"card": {"seconds": 6, "kicker": "Google OAuth verification · project my-app (123456789012)",
+      "title": "How My App uses its sensitive scopes",
+      "body": ["calendar.events.owned, shown end to end on the live site.", "Recorded with the test account test@example.com."],
+      "code": ["calendar.events.owned"]}},
+    {"card": {"seconds": 7, "kicker": "Part 1 · calendar.events.owned", "title": "A leader sends calendar invitations",
+      "body": ["What the feature does, in one or two sentences.", "Test route: example.org/cohort/?review=calendar"],
+      "code": ["calendar.events.owned"]}},
+    {"scene": {"name": "c1", "kind": "main", "source": "cal-main", "ranges": [[16.5, 25.4]], "hold": 3,
+      "kicker": "Part 1 · calendar.events.owned · Step 1 of 3",
+      "caption": "On the cohort page, the leader presses <b>Send calendar invitations</b>."}},
+    {"scene": {"name": "c2", "kind": "pop", "source": "pop", "frames": [32, 142], "rate": 2.5, "height": 880, "hold": 5,
+      "background": {"source": "cal-main", "t": 24.5},
+      "kicker": "Part 1 · Step 2 of 3",
+      "caption": "Google asks for the one permission requested; <b>See access details</b> shows it in full."}},
+    {"scene": {"name": "c3", "kind": "main", "source": "cal-end", "ranges": [[16.4, 21.5], [27.5, 33.0]], "hold": 4,
+      "kicker": "Part 1 · Step 3 of 3",
+      "caption": "In the leader’s own Google Calendar: the event, with its Google Meet link."}},
+    {"card": {"seconds": 8, "kicker": "What My App never does", "title": "Only what the person asked for",
+      "list": ["It never reads or changes any other event.", "Privacy policy: example.org/privacy/"]}}
+  ]
+}
