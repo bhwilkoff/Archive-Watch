@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "OMDb lookup results keyed by IMDb ID. Positive = poster_url; negative = null (so we don't burn daily quota retrying items OMDb doesn't have). Populated by the scheduled omdb-backfill GitHub Action + local runs of tools/omdb_backfill.py. The exporter overlays this cache over DB rows at export time.",
-  "updated_at": "2026-12-03T00:34:16Z",
+  "updated_at": "2026-12-04T03:15:46Z",
   "entries": {
     "tt0007613": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BYzUwNTY4NWUtNGRhMy00YjVmLWEyNmQtYTQyNWQyNDZhNjFmXkEyXkFqcGc@._V1_SX300.jpg",
@@ -33844,11 +33844,11 @@
     },
     "nm0101038": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm0101038\" to type \\'Double\\''",
-      "last_tried": "2026-12-03T00:34:16Z"
+      "last_tried": "2026-12-04T03:15:46Z"
     },
     "nm1947784": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm1947784\" to type \\'Double\\''",
-      "last_tried": "2026-12-03T00:34:16Z"
+      "last_tried": "2026-12-04T03:15:46Z"
     },
     "tt0000046": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BZWM2N2MzMGMtNzNkNi00OTc2LTg5NDQtNWViNTA2MGIwNmFhXkEyXkFqcGdeQXVyNTI2NTY2MDI@._V1_SX300.jpg",
@@ -412195,6 +412195,369 @@
         "mc": 81
       },
       "fetched_at": "2026-12-03T00:34:16Z",
+      "schema": 4
+    },
+    "tt0007098": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZjFiYTliYTEtOWViYy00YmJmLThjNDQtNjBjNGFkMTYwOTk4XkEyXkFqcGdeQXVyNzI4MDMyMTU@._V1_SX300.jpg",
+      "imdb_rating": 6.2,
+      "imdb_votes": 113,
+      "content_rating": null,
+      "plot": "Just as the local movie theater is about to begin showing a picture, the star of the film arrives and comes to see the movie himself. On screen, the star must rescue his girl from danger. In the theater, the star finds that not all of the audience admires his acting as much as he does.",
+      "runtime_min": 24,
+      "director": "Fred Hibbard",
+      "actors": [
+        "Mack Swain",
+        "Louella Maxam",
+        "Mai Wells"
+      ],
+      "genres": [
+        "Comedy",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-04T03:15:46Z",
+      "schema": 4
+    },
+    "tt0044072": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNzUwNmY4ODQtMTY0ZS00ZmQ4LWJhMTktNDkwMjkxYzZmZWE1XkEyXkFqcGdeQXVyMjI4MjA5MzA@._V1_SX300.jpg",
+      "imdb_rating": 7.4,
+      "imdb_votes": 4808,
+      "content_rating": "Approved",
+      "plot": "During the Korean War, strong but worn and cantankerous Sergeant Zack is aided by a young, orphaned Korean boy. Together they encounter and join a small group of American soldiers. The group stumbles upon a Buddhist temple where they decide to hold up, believing it to be empty...",
+      "runtime_min": 85,
+      "director": "Samuel Fuller",
+      "actors": [
+        "Gene Evans",
+        "Robert Hutton",
+        "Steve Brodie"
+      ],
+      "genres": [
+        "Action",
+        "Drama",
+        "War"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-04T03:15:46Z",
+      "schema": 4
+    },
+    "tt0070820": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOGE3NDU3MjEtMjQwOS00Yjc1LWJkZjctZmQ4ZTAzNWRkZjNiXkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg",
+      "imdb_rating": 6.9,
+      "imdb_votes": 5121,
+      "content_rating": "Not Rated",
+      "plot": "Mory, a cowherd who rides a motorcycle mounted with a cow's skull, and Anta, a university student, have met in Dakar, Senegal's capital. Alienated and disaffected with Senegal and Africa, they long to go to Paris and work up different con schemes to raise the money. Mory steals clothing and money from a wealthy gay man who had brought him home, and he and Anta book passage on a ship to France.",
+      "runtime_min": 85,
+      "director": "Djibril Diop Mambéty",
+      "actors": [
+        "Magaye Niang",
+        "Myriam Niang",
+        "Christoph Colomb"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-04T03:15:46Z",
+      "schema": 4
+    },
+    "tt0075404": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjIxODFhZDgtMDRhYS00NWViLWFiMTgtOTViYTA5YWE1MTM0XkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg",
+      "imdb_rating": 8.2,
+      "imdb_votes": 12702,
+      "content_rating": null,
+      "plot": "In a freezing cold World War II winter, two pro-Soviet partisans - Sotnikov and Rybak - head off to find food for themselves and their compatriots. They find a sheep at the home of a German Headman but their return to camp is interrupted when they are arrested by a Nazi patrol. Taken prisoner, Sotnikov stands true to his beliefs and refuses to answer any questions despite physical abuse and torture. Rybak on the other hand argues that since they know nothing, they should simply tell them all that they know and do whatever they can to stay alive. One of them will live, but at a very heavy cost.",
+      "runtime_min": 111,
+      "director": "Larisa Shepitko",
+      "actors": [
+        "Boris Plotnikov",
+        "Vladimir Gostyukhin",
+        "Sergey Yakovlev"
+      ],
+      "genres": [
+        "Drama",
+        "War"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-04T03:15:46Z",
+      "schema": 4
+    },
+    "tt0087433": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNDcyNDAzYWUtZWJlZC00YjlhLTgyOGYtZWQzMjYyMmZiMzQxXkEyXkFqcGc@._V1_QL75_UY562_CR18,0,380,562_.jpg",
+      "imdb_rating": 7.1,
+      "imdb_votes": 2810,
+      "content_rating": "TV-PG",
+      "plot": "'Yellow Earth' focuses on the story of a communist soldier who is sent to the countryside to collect folk songs for the Communist Revolution. There he stays with a peasant family and learns that the happy songs he was sent to collect do not exist; the songs he finds are about hardship and suffering. He returns to the army, but promises to come back for the young girl, Cuiqiao, who has been spell-bound by his talk of the freedom women have under communist rule and who wants to join the Communist Army.",
+      "runtime_min": 89,
+      "director": "Kaige Chen",
+      "actors": [
+        "Xueqi Wang",
+        "Bai Xue",
+        "Quiang Liu"
+      ],
+      "genres": [
+        "Drama",
+        "History",
+        "Music"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-04T03:15:46Z",
+      "schema": 4
+    },
+    "tt0091214": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYWE2ZWExOWQtZDYxYy00NGVhLTkwYjQtM2NjZWMxNGViNDZlXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.6,
+      "imdb_votes": 4675,
+      "content_rating": "R",
+      "plot": "A new patient mysteriously appears in a psychiatric ward. He claims to come from another planet to study humans and their behavior. The alien is gentle but criticizes humans for their harsh treatment of each other. The assigned psychiatrist is himself unhappy, and affected by the patient's insight. But he is ordered to treat the patient according to institutional procedure.",
+      "runtime_min": 105,
+      "director": "Eliseo Subiela",
+      "actors": [
+        "Lorenzo Quinteros",
+        "Hugo Soto",
+        "Inés Vernengo"
+      ],
+      "genres": [
+        "Drama",
+        "Mystery",
+        "Sci-Fi"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-04T03:15:46Z",
+      "schema": 4
+    },
+    "tt0093258": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTg5NjYwMmItZDZjNy00ZWVkLWI2YWMtN2JiNmNlMmE4MjlhXkEyXkFqcGc@._V1_QL75_UY562_CR33,0,380,562_.jpg",
+      "imdb_rating": 7.3,
+      "imdb_votes": 4291,
+      "content_rating": "Not Rated",
+      "plot": "Fleur is the blue angel in one of Hong Kong's \"flower houses\" - bordellos and night clubs of the 1930s. A detached and beautiful performer, she falls in love with Twelfth Master Chan, heir to a chain of pharmacies. They agree to a suicide pact. 50 years later, in modern Hong Kong, Fleur's ghost appears in Yuen's newspaper office, wanting to place an ad to find Chan, who never arrived in the afterlife. Yuen, and his equally bewildered girlfriend, An Chor, are captivated by Fleur and her story.",
+      "runtime_min": 93,
+      "director": "Stanley Kwan",
+      "actors": [
+        "Leslie Cheung",
+        "Anita Mui",
+        "Alex Man"
+      ],
+      "genres": [
+        "Drama",
+        "Fantasy",
+        "Music"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-04T03:15:46Z",
+      "schema": 4
+    },
+    "tt0172812": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZjZiOWRkZDUtMTlhMi00MGIyLTg1MTktZWI3OTM1YTRiMTZjXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.3,
+      "imdb_votes": 1226,
+      "content_rating": null,
+      "plot": "You can't make a heart love somebody. This gospel is well known to the young Olenka. Born in a poor family, she has to marry a rich man to escape poverty. Three men fight for her heart, the glum widower Urbenin, the old count Karneyev and the handsome Kamyshev. The choice seems obvious, but who would have known that it all will end in tragedy?",
+      "runtime_min": 105,
+      "director": "Emil Loteanu",
+      "actors": [
+        "Galina Belyaeva",
+        "Oleg Yankovskiy",
+        "Kirill Lavrov"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-04T03:15:46Z",
+      "schema": 4
+    },
+    "tt0175820": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZGVlNGQ2YjQtOGZhNy00YWUxLTg0MTctNDEwMmQyNjIxZTFjXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.6,
+      "imdb_votes": 37,
+      "content_rating": null,
+      "plot": "Composer Antonín Dvorák (Josef Vinklár) conducts a rehearsal at the Royal Albert Hall in London, where a series of his musical pieces is to be performed. He is suddenly being haunted by a vicious feeling expressed by four tones f-ges-e-f. He decides to immediately return back home with his wife Anna (Jana Hlavácková). On the train back home he immerses in his long forgotten memories. Fifteen years ago, when he was a violinist at a theatre orchestra, he got fascinated by the beauty and performance of an actress Josefina Cermáková (Jana Hlavácová). Being captivated by her appearance, he carried on playing even after the orchestra had finished. Josefina got later married to Earl Kounic (Svatopluk Benes), and her younger sister Anna married Dvorák.",
+      "runtime_min": 102,
+      "director": "Frantisek Vlácil",
+      "actors": [
+        "Josef Vinklár",
+        "Zlata Adamovská",
+        "Ladislav Bambas"
+      ],
+      "genres": [
+        "Biography",
+        "Drama",
+        "History"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-04T03:15:46Z",
+      "schema": 4
+    },
+    "tt0181603": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BODVjYzA1YjMtZjczNy00YmRhLThhNTQtNWYxMmYwYzNjMjk2XkEyXkFqcGdeQXVyMTc4ODMwMg@@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "The successful shipowner Georg Behrendsen and his wife Irene (Heidemarie Hatheyer) are coming from South America to Germany for business. While negotiating in the home of senator Kersten, the senator's son Wilhelm (Werner Fuetterer) is taking care of Irene Behrendsen. The two fall in love with each other and decide to marry after Irene's divorce from her husband. But the old senator forces his son to decide whether to marry Irene or to become head of the shipping company. Not to break the family tradition, Wilhelm decides against the marriage. Irene, full of hatred against the senator, goes back to her husband. 25 years later. The senator is still head of the shipping company, because Wilhelm was killed in the war. He concentrates his love now on his daughter Victoria and he can't refuse any wish of her. Some day she tells him that she has been falling in love with a young german guy from overseas called Peter Behrendsen, not knowing that he is the son of the women who hates the senator the most.",
+      "runtime_min": null,
+      "director": "Günther Rittau",
+      "actors": [
+        "Heidemarie Hatheyer",
+        "Carl Kuhlmann",
+        "Werner Fuetterer"
+      ],
+      "genres": [],
+      "critics": null,
+      "fetched_at": "2026-12-04T03:15:46Z",
+      "schema": 4
+    },
+    "tt0204809": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMDM1YTc0MzAtOTc0OS00YjQ0LTlkNzUtZjFlMzhmZmIxODI3XkEyXkFqcGdeQXVyNTM3MDMyMDQ@._V1_SX300.jpg",
+      "imdb_rating": 4.9,
+      "imdb_votes": 331,
+      "content_rating": "Not Rated",
+      "plot": "From a vantage point a little above Niagara Falls, the camera shows a view of the American Falls, with Goat Island in the background. In the foreground, two men watch the falls from an observation point, while a third man is busy setting up a camera.",
+      "runtime_min": 1,
+      "director": "James H. White",
+      "actors": [],
+      "genres": [
+        "Documentary",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-04T03:15:46Z",
+      "schema": 4
+    },
+    "tt0322420": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYWJhMGQwNzktNDQ5MC00ZDI4LWEwYzctMGMwNDM3YTQzMjRlXkEyXkFqcGc@._V1_QL75_UY562_CR9,0,380,562_.jpg",
+      "imdb_rating": 7.5,
+      "imdb_votes": 13981,
+      "content_rating": "Not Rated",
+      "plot": "What could be better for the village than a scenic railway to bring in the tourists? What could be worse for tourism than war? Luka builds the railway and shuts his eyes to war. Then Luka's wife runs off with a musician and his son is called up to the army. Luka's life is a war zone. Then he meets Sabaha..",
+      "runtime_min": 155,
+      "director": "Emir Kusturica",
+      "actors": [
+        "Slavko Stimac",
+        "Nataša Tapuškovic",
+        "Vesna Trivalic"
+      ],
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Music"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-04T03:15:46Z",
+      "schema": 4
+    },
+    "tt0333764": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYjg2MzMwNjAtYzhjZi00Y2QwLTlhMTctM2VkODhmNDY3YWZiXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.4,
+      "imdb_votes": 4445,
+      "content_rating": null,
+      "plot": "An is-she-or-isn't-she gay comedy focused on a Taiwanese teen, the boy she might like, and the girl she may love.",
+      "runtime_min": 85,
+      "director": "Chih-yen Yee",
+      "actors": [
+        "Lun-Mei Gwei",
+        "Bo-lin Chen",
+        "Yolin Liang"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": {
+        "mc": 61
+      },
+      "fetched_at": "2026-12-04T03:15:46Z",
+      "schema": 4
+    },
+    "tt0477252": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNDI5NmUxZmEtYzkzMS00YmYzLWExODctY2ZlNDhmNTI1OThkXkEyXkFqcGc@._V1_QL75_UY562_CR5,0,380,562_.jpg",
+      "imdb_rating": 5.8,
+      "imdb_votes": 6040,
+      "content_rating": "Not Rated",
+      "plot": "Multi-millionaire Sonia Chang; owner of 36 China Town hotel and Hollywood Casino is found dead with the evidences pointing towards people from different walks of life who may have a motive to murder her. But there is a major draw-back involved in this case as the police does not have concrete evidence to incarcerate any of the suspects.",
+      "runtime_min": 140,
+      "director": "Horse Babu, Abbas Alibhai Burmawalla, Mastan Alibhai Burmawalla",
+      "actors": [
+        "Akshaye Khanna",
+        "Shahid Kapoor",
+        "Kareena Kapoor"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Musical"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-04T03:15:46Z",
+      "schema": 4
+    },
+    "tt11873472": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZDZjOGVmMTAtMmI3Ni00ZmUwLTg4NzctMDA0YmE4Y2Y0NTdjXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.5,
+      "imdb_votes": 1124,
+      "content_rating": null,
+      "plot": "An intersex African hacker, a coltan miner and the virtual marvel born as a result of their union.",
+      "runtime_min": 105,
+      "director": "Anisia Uzeyman, Saul Williams",
+      "actors": [
+        "Cheryl Isheja",
+        "Elvis Ngabo",
+        "Diogène Ntarindwa"
+      ],
+      "genres": [
+        "Musical",
+        "Sci-Fi"
+      ],
+      "critics": {
+        "mc": 83
+      },
+      "fetched_at": "2026-12-04T03:15:46Z",
+      "schema": 4
+    },
+    "tt2758880": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNTU1NTY2Mzg5M15BMl5BanBnXkFtZTgwNDcwNjM5MTE@._V1_QL75_UY562_CR16,0,380,562_.jpg",
+      "imdb_rating": 8.0,
+      "imdb_votes": 59558,
+      "content_rating": "Not Rated",
+      "plot": "Aydin, a former actor, runs a small hotel in central Anatolia with his young wife Nihal with whom he has a stormy relationship and his sister Necla who is suffering from her recent divorce. In winter as the snow begins to fall, the hotel turns into a shelter but also an inescapable place that fuels their animosities...",
+      "runtime_min": 196,
+      "director": "Nuri Bilge Ceylan",
+      "actors": [
+        "Haluk Bilginer",
+        "Melisa Sözen",
+        "Demet Akbag"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": {
+        "mc": 88
+      },
+      "fetched_at": "2026-12-04T03:15:46Z",
+      "schema": 4
+    },
+    "tt6213284": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNjI3MjJlM2QtZGQzMi00ZjRhLTg0MTQtOGRhMWM0YzViYzU1XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.9,
+      "imdb_votes": 4411,
+      "content_rating": null,
+      "plot": "Following a banal incident in her local village, 8-year old girl Shula is accused of witchcraft. After a short trial she is found guilty, taken into state custody and exiled to a witch camp. At the camp she takes part in an initiation ceremony where she is shown the rules surrounding her new life as a witch. Like the other residents, Shula is tied to a ribbon which is attached to a coil that perches on a large truck. She is told that should she ever cut the ribbon, she'll be cursed and transformed into a goat.",
+      "runtime_min": 93,
+      "director": "Rungano Nyoni",
+      "actors": [
+        "Maggie Mulubwa",
+        "Henry B.J. Phiri",
+        "Nancy Murilo"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "critics": {
+        "mc": 80
+      },
+      "fetched_at": "2026-12-04T03:15:46Z",
       "schema": 4
     }
   },
