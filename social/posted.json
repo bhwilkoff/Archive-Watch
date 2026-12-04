@@ -5749,6 +5749,54 @@
    "kind": "silent-film",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-04T22:31:14.159264+00:00",
+   "id": "TheLoveFlower1920_201603",
+   "title": "The Love Flower",
+   "slot": "now-showing",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3utrxvbav2b",
+   "format": "video",
+   "kind": "silent-film",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-04T22:31:14.159264+00:00",
+   "id": "TheLoveFlower1920_201603",
+   "title": "The Love Flower",
+   "slot": "now-showing",
+   "platform": "mastodon",
+   "url": "https://mastodon.social/@archivewatch/117730411317811584",
+   "format": "video",
+   "kind": "silent-film",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-04T22:31:14.159264+00:00",
+   "id": "TheLoveFlower1920_201603",
+   "title": "The Love Flower",
+   "slot": "now-showing",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DgiyK9XiRRH/",
+   "format": "card",
+   "kind": "silent-film",
+   "mediaId": "117730409827433620",
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-04T22:31:14.159264+00:00",
+   "id": "TheLoveFlower1920_201603",
+   "title": "The Love Flower",
+   "slot": "now-showing",
+   "platform": "youtube",
+   "url": "https://youtube.com/watch?v=CudaFAgNYKY",
+   "format": "video",
+   "kind": "silent-film",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }

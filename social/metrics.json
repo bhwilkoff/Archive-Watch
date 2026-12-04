@@ -7848,6 +7848,69 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3fpxfv4ct2e",
+   "platform": "bluesky",
+   "id": "LittleBrownJug1948",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-11-28T22:12:48.329930+00:00",
+   "sampled": "2026-12-04T22:32:09.649749+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117696365327673264",
+   "platform": "mastodon",
+   "id": "LittleBrownJug1948",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-11-28T22:12:48.329930+00:00",
+   "sampled": "2026-12-04T22:32:09.649749+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3rrs6pkfj23",
+   "platform": "bluesky",
+   "id": "beggars-of-life-1928-by-william-a.-wellman",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-03T17:17:38.665404+00:00",
+   "sampled": "2026-12-04T22:32:09.649749+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3sca2m6wi2v",
+   "platform": "bluesky",
+   "id": "1954PopeyeBrideGloom",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-03T22:11:39.925117+00:00",
+   "sampled": "2026-12-04T22:32:09.649749+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
   }
  ]
 }
