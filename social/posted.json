@@ -5737,6 +5737,18 @@
    "kind": "animation",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-04T11:39:33.111375+00:00",
+   "id": "LaMaisonEnsorcele",
+   "title": "La Maison Ensorcelée",
+   "slot": "now-showing",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3tpekovch22",
+   "format": "video",
+   "kind": "silent-film",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }

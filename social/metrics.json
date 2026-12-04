@@ -7801,6 +7801,53 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3ddjmb7462z",
+   "platform": "bluesky",
+   "id": "BillSpragueCollectionTHELOVEBUG",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-11-27T23:25:00.455976+00:00",
+   "sampled": "2026-12-04T11:39:44.129897+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117690985580052888",
+   "platform": "mastodon",
+   "id": "BillSpragueCollectionTHELOVEBUG",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-11-27T23:25:00.455976+00:00",
+   "sampled": "2026-12-04T11:39:44.129897+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3dvko75lw2i",
+   "platform": "bluesky",
+   "id": "murder-over-new-york-1940",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-11-28T04:47:45.032416+00:00",
+   "sampled": "2026-12-04T11:39:44.129897+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
   }
  ]
 }
