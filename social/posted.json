@@ -5809,6 +5809,66 @@
    "kind": "feature-film",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-05T22:20:22.297882+00:00",
+   "id": "forbidden1953usafeaturingtonycurtisjoannedrulylebettgerfilmnoirfullmovie",
+   "title": "Forbidden",
+   "slot": "now-showing",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3xdndz4il27",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-05T22:20:22.297882+00:00",
+   "id": "forbidden1953usafeaturingtonycurtisjoannedrulylebettgerfilmnoirfullmovie",
+   "title": "Forbidden",
+   "slot": "now-showing",
+   "platform": "mastodon",
+   "url": "https://mastodon.social/@archivewatch/117736030680567541",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-05T22:20:22.297882+00:00",
+   "id": "forbidden1953usafeaturingtonycurtisjoannedrulylebettgerfilmnoirfullmovie",
+   "title": "Forbidden",
+   "slot": "now-showing",
+   "platform": "threads",
+   "url": "https://www.threads.com/@archivewatchapp/post/DglVt4Omrti",
+   "format": "card",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-05T22:20:22.297882+00:00",
+   "id": "forbidden1953usafeaturingtonycurtisjoannedrulylebettgerfilmnoirfullmovie",
+   "title": "Forbidden",
+   "slot": "now-showing",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DglVyugGj9m/",
+   "format": "card",
+   "kind": "feature-film",
+   "mediaId": "117736029186981744",
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-05T22:20:22.297882+00:00",
+   "id": "forbidden1953usafeaturingtonycurtisjoannedrulylebettgerfilmnoirfullmovie",
+   "title": "Forbidden",
+   "slot": "now-showing",
+   "platform": "youtube",
+   "url": "https://youtube.com/watch?v=6of8llx5IJI",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }

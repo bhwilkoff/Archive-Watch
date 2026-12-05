@@ -7927,6 +7927,84 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3iafembxw2l",
+   "platform": "bluesky",
+   "id": "gov.fdr.24",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-11-29T22:12:17.523119+00:00",
+   "sampled": "2026-12-05T22:21:54.827758+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117702024490382883",
+   "platform": "mastodon",
+   "id": "gov.fdr.24",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-11-29T22:12:17.523119+00:00",
+   "sampled": "2026-12-05T22:21:54.827758+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3tpekovch22",
+   "platform": "bluesky",
+   "id": "LaMaisonEnsorcele",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-04T11:39:33.111375+00:00",
+   "sampled": "2026-12-05T22:21:54.827758+00:00",
+   "metrics": {
+    "likes": 1,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3utrxvbav2b",
+   "platform": "bluesky",
+   "id": "TheLoveFlower1920_201603",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-04T22:31:14.159264+00:00",
+   "sampled": "2026-12-05T22:21:54.827758+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117730411317811584",
+   "platform": "mastodon",
+   "id": "TheLoveFlower1920_201603",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-04T22:31:14.159264+00:00",
+   "sampled": "2026-12-05T22:21:54.827758+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
   }
  ]
 }
