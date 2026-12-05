@@ -7911,6 +7911,22 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3gcj5aemo2r",
+   "platform": "bluesky",
+   "id": "rpafricanschool",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-11-29T03:44:51.616008+00:00",
+   "sampled": "2026-12-05T04:19:16.677197+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
   }
  ]
 }

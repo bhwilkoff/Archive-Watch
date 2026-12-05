@@ -5797,6 +5797,18 @@
    "kind": "silent-film",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-05T04:19:05.517041+00:00",
+   "id": "BulldogDrummondsRevenge720p1937",
+   "title": "Bulldog Drummond's Revenge",
+   "slot": "now-showing",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3vh7upsvt2d",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }
