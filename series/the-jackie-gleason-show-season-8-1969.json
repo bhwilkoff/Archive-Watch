@@ -7,7 +7,7 @@
   "yearStart": 1969,
   "yearEnd": null,
   "overview": "Here are some episodes of The Jackie Gleason Show Season 8 (1969-1970). Also considered to be season 4 of the Jackie Gleason Show revival series.",
-  "posterURL": "https://archive.org/services/img/jackie-gleason-show-season-8-1969-1970",
+  "posterURL": "https://archive.org/download/archivewatch-covers/jackie-gleason-show-season-8-1969-1970.b2aa0ea3.jpg",
   "backdropURL": null,
   "genres": [],
   "networks": [],
@@ -364,6 +364,6 @@
   "episodesCount": 18,
   "canonicalEpisodesCount": null,
   "tvdbID": null,
-  "artworkSource": "archive",
+  "artworkSource": "generated",
   "cast": []
 }

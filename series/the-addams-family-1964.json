@@ -1243,9 +1243,32 @@
      "downloadURL": "https://archive.org/download/the-addams-familycomplete/The%20Addams%20Family%20S2%20E30%20-%20Ophelias%20Career.ia.mp4"
     }
    ]
+  },
+  {
+   "seasonNumber": null,
+   "episodes": [
+    {
+     "archiveID": "the-addams-family_202608",
+     "seasonNumber": null,
+     "episodeNumber": null,
+     "title": "The Addams Family",
+     "overview": null,
+     "stillURL": null,
+     "airDate": null,
+     "year": 1966,
+     "runtimeSeconds": null,
+     "videoFile": {
+      "name": "The Addams Family S1 E18 - Uncle Festers Illness.mp4",
+      "format": "h.264",
+      "sizeBytes": 148420742,
+      "tier": 1
+     },
+     "downloadURL": "https://archive.org/download/the-addams-family_202608/The%20Addams%20Family%20S1%20E18%20-%20Uncle%20Festers%20Illness.mp4"
+    }
+   ]
   }
  ],
- "episodesCount": 64,
+ "episodesCount": 65,
  "canonicalEpisodesCount": 64,
  "tvmazeRating": 8.2,
  "tvdbID": "77137",

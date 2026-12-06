@@ -398,44 +398,19 @@
    ]
   },
   {
-   "slug": "the-loretta-young-show-1953",
-   "tvmazeID": 55226,
-   "title": "The Loretta Young Show",
-   "matched": true,
-   "canonEps": 257,
-   "ourItems": 69,
-   "mappedEps": 69,
-   "extras": 0,
-   "repicked": 0,
-   "deadItems": 0,
-   "repickSkipped": 0,
-   "bundles": 0,
-   "availableEps": 69,
-   "kinds": [
-    "series"
-   ],
-   "mergedFrom": 1,
-   "consumedRefs": [
-    {
-     "kind": "series",
-     "ref": "the-loretta-young-show-1953"
-    }
-   ]
-  },
-  {
    "slug": "the-addams-family-1964",
    "tvmazeID": 4042,
    "title": "The Addams Family",
    "matched": true,
    "canonEps": 64,
-   "ourItems": 254,
+   "ourItems": 255,
    "mappedEps": 64,
-   "extras": 0,
-   "repicked": 0,
+   "extras": 1,
+   "repicked": 1,
    "deadItems": 0,
    "repickSkipped": 0,
    "bundles": 5,
-   "availableEps": 64,
+   "availableEps": 65,
    "kinds": [
     "series",
     "single"
@@ -461,6 +436,35 @@
     {
      "kind": "single",
      "ref": "the-addams-family__season-2"
+    },
+    {
+     "kind": "single",
+     "ref": "the-addams-family_202608"
+    }
+   ]
+  },
+  {
+   "slug": "the-loretta-young-show-1953",
+   "tvmazeID": 55226,
+   "title": "The Loretta Young Show",
+   "matched": true,
+   "canonEps": 257,
+   "ourItems": 69,
+   "mappedEps": 69,
+   "extras": 0,
+   "repicked": 0,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 0,
+   "availableEps": 69,
+   "kinds": [
+    "series"
+   ],
+   "mergedFrom": 1,
+   "consumedRefs": [
+    {
+     "kind": "series",
+     "ref": "the-loretta-young-show-1953"
     }
    ]
   },
@@ -3247,36 +3251,6 @@
    ]
   },
   {
-   "slug": "the-ed-wynn-show-1949",
-   "tvmazeID": 55223,
-   "title": "The Ed Wynn Show",
-   "matched": true,
-   "canonEps": 38,
-   "ourItems": 9,
-   "mappedEps": 0,
-   "extras": 9,
-   "repicked": 0,
-   "deadItems": 0,
-   "repickSkipped": 0,
-   "bundles": 0,
-   "availableEps": 9,
-   "kinds": [
-    "series",
-    "single"
-   ],
-   "mergedFrom": 2,
-   "consumedRefs": [
-    {
-     "kind": "series",
-     "ref": "the-ed-wynn-show-1949"
-    },
-    {
-     "kind": "single",
-     "ref": "TheEdWynnShow1950"
-    }
-   ]
-  },
-  {
    "slug": "the-lawless-years-1959",
    "tvmazeID": 94732,
    "title": "The Lawless Years",
@@ -3485,6 +3459,31 @@
     {
      "kind": "single",
      "ref": "PetticoatJunction_742"
+    }
+   ]
+  },
+  {
+   "slug": "the-ed-wynn-show-1949",
+   "tvmazeID": 55223,
+   "title": "The Ed Wynn Show",
+   "matched": true,
+   "canonEps": 38,
+   "ourItems": 9,
+   "mappedEps": 0,
+   "extras": 9,
+   "repicked": 0,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 0,
+   "availableEps": 9,
+   "kinds": [
+    "series"
+   ],
+   "mergedFrom": 1,
+   "consumedRefs": [
+    {
+     "kind": "series",
+     "ref": "the-ed-wynn-show-1949"
     }
    ]
   },
@@ -6407,6 +6406,30 @@
    ]
   },
   {
+   "slug": "the-ed-wynn-show-1958",
+   "tvmazeID": 40536,
+   "title": "The Ed Wynn Show",
+   "matched": true,
+   "canonEps": 16,
+   "ourItems": 1,
+   "mappedEps": 0,
+   "extras": 1,
+   "repicked": 0,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 0,
+   "kinds": [
+    "single"
+   ],
+   "mergedFrom": 1,
+   "consumedRefs": [
+    {
+     "kind": "single",
+     "ref": "TheEdWynnShow1950"
+    }
+   ]
+  },
+  {
    "slug": "re-the-end-of-the-tiny-world-half-a-year-later-2021",
    "tvmazeID": 92773,
    "title": "Re: The End of the Tiny World: Half A Year Later",
@@ -6455,11 +6478,11 @@
    ]
   },
   {
-   "slug": "the-great-rhino-robbery-2024",
-   "tvmazeID": 72842,
-   "title": "The Great Rhino Robbery",
+   "slug": "the-great-train-robbery-2013",
+   "tvmazeID": 6884,
+   "title": "The Great Train Robbery",
    "matched": true,
-   "canonEps": 3,
+   "canonEps": 2,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -6503,11 +6526,11 @@
    ]
   },
   {
-   "slug": "rescue-the-girl-2025",
-   "tvmazeID": 86485,
-   "title": "Rescue the Girl",
+   "slug": "amanda-to-the-rescue-2018",
+   "tvmazeID": 39403,
+   "title": "Amanda to the Rescue",
    "matched": true,
-   "canonEps": 24,
+   "canonEps": 20,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -6654,7 +6677,7 @@
    "tvmazeID": 9539,
    "title": "NBC Nightly News",
    "matched": true,
-   "canonEps": 4903,
+   "canonEps": 4910,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -7106,11 +7129,11 @@
    ]
   },
   {
-   "slug": "bless-this-house-1995",
-   "tvmazeID": 56547,
+   "slug": "bless-this-house-1971",
+   "tvmazeID": 7763,
    "title": "Bless This House",
    "matched": true,
-   "canonEps": 16,
+   "canonEps": 65,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -7658,11 +7681,11 @@
    ]
   },
   {
-   "slug": "the-armando-iannucci-shows-2001",
-   "tvmazeID": 2574,
-   "title": "The Armando Iannucci Shows",
+   "slug": "daniel-sloss-live-shows-2018",
+   "tvmazeID": 45198,
+   "title": "Daniel Sloss: Live Shows",
    "matched": true,
-   "canonEps": 8,
+   "canonEps": 2,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -9242,11 +9265,11 @@
    ]
   },
   {
-   "slug": "wacky-races-1968",
-   "tvmazeID": 5751,
+   "slug": "wacky-races-2017",
+   "tvmazeID": 33400,
    "title": "Wacky Races",
    "matched": true,
-   "canonEps": 34,
+   "canonEps": 78,
    "ourItems": 0,
    "mappedEps": 0,
    "extras": 0,
@@ -9506,11 +9529,11 @@
    ]
   },
   {
-   "slug": "tvf-pitchers-2015",
-   "tvmazeID": 7329,
-   "title": "TVF Pitchers",
+   "slug": "tv-systrar-2021",
+   "tvmazeID": 50970,
+   "title": "Två systrar",
    "matched": true,
-   "canonEps": 10,
+   "canonEps": 8,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -9650,11 +9673,11 @@
    ]
   },
   {
-   "slug": "the-worst-witch-2017",
-   "tvmazeID": 12990,
+   "slug": "the-worst-witch-1998",
+   "tvmazeID": 11931,
    "title": "The Worst Witch",
    "matched": true,
-   "canonEps": 52,
+   "canonEps": 53,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -9674,11 +9697,11 @@
    ]
   },
   {
-   "slug": "super-bowl-s-greatest-commercials-2001",
-   "tvmazeID": 10070,
-   "title": "Super Bowl's Greatest Commercials",
+   "slug": "greatest-holiday-commercials-countdown-2014",
+   "tvmazeID": 8933,
+   "title": "Greatest Holiday Commercials Countdown",
    "matched": true,
-   "canonEps": 26,
+   "canonEps": 8,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -10826,11 +10849,11 @@
    ]
   },
   {
-   "slug": "dennis-the-menace-1959",
-   "tvmazeID": 2121,
+   "slug": "dennis-the-menace-1986",
+   "tvmazeID": 26779,
    "title": "Dennis the Menace",
    "matched": true,
-   "canonEps": 146,
+   "canonEps": 36,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -12048,6 +12071,30 @@
      "ref": "muddling-through-complete-series"
     }
    ]
+  },
+  {
+   "slug": "les-cinq-derni-res-minutes-1993",
+   "tvmazeID": 55947,
+   "title": "Les cinq dernières minutes",
+   "matched": true,
+   "canonEps": 14,
+   "ourItems": 1,
+   "mappedEps": 0,
+   "extras": 1,
+   "repicked": 0,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 0,
+   "kinds": [
+    "single"
+   ],
+   "mergedFrom": 1,
+   "consumedRefs": [
+    {
+     "kind": "single",
+     "ref": "les-cinq-dernieres-minutes"
+    }
+   ]
   }
  ],
  "reclassifyArchiveIDs": [
@@ -12070,6 +12117,7 @@
   "la-linea-the-complete-series-1-1971",
   "sportinglovedivx",
   "on-the-buses-1969-73",
+  "TheEdWynnShow1950",
   "Tales_Of_Tomorrow_-_World_Of_Water",
   "Tales_Of_Tomorrow_-_Red_Dust",
   "Andy_Griffith_The_Robbery",
@@ -12304,7 +12352,8 @@
   "hippies_202602",
   "TheBobNewhartShow",
   "rising-damp_202604",
-  "muddling-through-complete-series"
+  "muddling-through-complete-series",
+  "les-cinq-dernieres-minutes"
  ],
  "orphanSeriesSlugs": [],
  "unmatched": [
@@ -23465,6 +23514,55 @@
    "items": 1,
    "kind": "single",
    "ref": "sailor-moon-complete-series-1992-1997-1440x1080-dual-audio-eng-sub"
+  },
+  {
+   "title": "Earthworm Jim [1995]",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "earthworm-jim-1995"
+  },
+  {
+   "title": "The Best of the Electric Company (complete collection)",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "the_electric_company_best_Lando18"
+  },
+  {
+   "title": "Cartoons & Animation",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "01-cartoons-animation"
+  },
+  {
+   "title": "rare and unusual game shows",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "christiancarrion"
+  },
+  {
+   "title": "The Dolly Parton Variety Show (1976-77)",
+   "year": 1976,
+   "items": 1,
+   "kind": "single",
+   "ref": "dolly-1976"
+  },
+  {
+   "title": "ZOOM WGBH TV Series & Three ZOOM Vinyl LP Albums 1972-78",
+   "year": 1972,
+   "items": 1,
+   "kind": "single",
+   "ref": "20220811_20220811_1001"
+  },
+  {
+   "title": "The Flintstones S 06",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "the-flintstones-s-06-e-01-no-biz-like-show-biz"
   }
  ]
 }

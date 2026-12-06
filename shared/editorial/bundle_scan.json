@@ -2211,6 +2211,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "04-07-20_SpaceX-20_Release": {
+  "checkedAt": "2026-12-06",
+  "isize": 29942512784,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "0400_Wheels_of_Tragedy_08_00_54_20": {
   "checkedAt": "2026-10-18",
   "isize": 970279967,
@@ -4217,6 +4224,13 @@
   "checkedAt": "2026-10-18",
   "isize": 1519132398,
   "reason": "2 playable works",
+  "verdict": "single"
+ },
+ "1-master-rec-20240211031734": {
+  "checkedAt": "2026-12-06",
+  "isize": 1078455316,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "1-mystic-rec-20240208004551": {
@@ -8175,6 +8189,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "20-000-leagues-under-the-sea-1916-720p-w": {
+  "checkedAt": "2026-12-06",
+  "isize": 3820178305,
+  "reason": "2 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "20-questions-murder-mystery-1950": {
   "checkedAt": "2026-10-18",
   "isize": 1570042186,
@@ -8360,6 +8381,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "200363_Mode_Art_Can_1103_R1": {
+  "checkedAt": "2026-12-06",
+  "isize": 607691162482,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "200365_Mode_Art_Can_2574": {
   "checkedAt": "2026-10-18",
   "isize": 777222331105,
@@ -8486,6 +8514,13 @@
   "reason": "2 playable works",
   "verdict": "single"
  },
+ "200683_Calvin_0336": {
+  "checkedAt": "2026-12-06",
+  "isize": 6375963194,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "200686_Cape_May_Original_Trims_R10": {
   "checkedAt": "2026-10-18",
   "isize": 8538617124,
@@ -8496,6 +8531,13 @@
   "checkedAt": "2026-10-18",
   "isize": 7044351150,
   "reason": "1 playable works",
+  "verdict": "single"
+ },
+ "200692_Century_21_Home_Film": {
+  "checkedAt": "2026-12-06",
+  "isize": 509836710437,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "200727_War_Department_Report": {
@@ -9098,6 +9140,20 @@
   "checkedAt": "2026-10-18",
   "isize": 6915242548,
   "reason": "1 playable works",
+  "verdict": "single"
+ },
+ "201690_Bible_Lands": {
+  "checkedAt": "2026-12-06",
+  "isize": 6169542671,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
+ "201925_The_Dan_Smoot_Report_Touch_of_Sanity_R1": {
+  "checkedAt": "2026-12-06",
+  "isize": 5294060111,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "201937_Revolution_Underway": {
@@ -10588,8 +10644,8 @@
   "verdict": "single"
  },
  "202729_Portions_of_Twenty_Three_States_in_Two_Parts_P1": {
-  "checkedAt": "2026-11-29",
-  "isize": 8457041351,
+  "checkedAt": "2026-12-06",
+  "isize": 8457042111,
   "reason": "1 playable works",
   "rule": 2,
   "verdict": "single"
@@ -10604,6 +10660,20 @@
   "checkedAt": "2026-10-18",
   "isize": 9293842531,
   "reason": "1 playable works",
+  "verdict": "single"
+ },
+ "202906_Ycaza_Collection_005036": {
+  "checkedAt": "2026-12-06",
+  "isize": 6779065754,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
+ "203267_Protecting_Nurses_Welfare": {
+  "checkedAt": "2026-12-06",
+  "isize": 5251568650,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "203364_Soldiers_of_the_Soil": {
@@ -10691,6 +10761,13 @@
   "checkedAt": "2026-10-18",
   "isize": 6300221666,
   "reason": "2 playable works",
+  "verdict": "single"
+ },
+ "205038_The_Farah_Strike": {
+  "checkedAt": "2026-12-06",
+  "isize": 8012097543,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "205086_Bitter_Welcome": {
@@ -10845,6 +10922,13 @@
   "checkedAt": "2026-10-25",
   "isize": 701847948,
   "reason": "1 playable works",
+  "verdict": "single"
+ },
+ "26204ArmyPictorialSanPietro": {
+  "checkedAt": "2026-12-06",
+  "isize": 845009987,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "28272CivilDefenseMissionFallout": {
@@ -11087,6 +11171,13 @@
   "checkedAt": "2026-11-01",
   "isize": 7752051522,
   "reason": "0 numbered of 4",
+  "rule": 2,
+  "verdict": "single"
+ },
+ "3-3-19_DM1_Rendezvous_Docking_HatchOpening_2-of-4.mxf": {
+  "checkedAt": "2026-12-06",
+  "isize": 54778765825,
+  "reason": "1 playable works",
   "rule": 2,
   "verdict": "single"
  },
@@ -12714,6 +12805,13 @@
   "checkedAt": "2026-10-25",
   "isize": 1110969634,
   "reason": "1 playable works",
+  "verdict": "single"
+ },
+ "4K-Inflight-Interview_NASA-ISS_NAB_April-26-2017.mov": {
+  "checkedAt": "2026-12-06",
+  "isize": 365603136219,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "4StarRevuePossibly22Nov.1950incomplete": {
@@ -15885,6 +15983,13 @@
   "checkedAt": "2026-11-01",
   "isize": 534441958,
   "reason": "0 numbered of 4",
+  "rule": 2,
+  "verdict": "single"
+ },
+ "AVC-2007-115-1-1": {
+  "checkedAt": "2026-12-06",
+  "isize": 1452000568,
+  "reason": "1 playable works",
   "rule": 2,
   "verdict": "single"
  },
@@ -20452,6 +20557,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "Brain_Bites": {
+  "checkedAt": "2026-12-06",
+  "isize": 572803673,
+  "reason": "0 numbered of 7",
+  "rule": 2,
+  "verdict": "single"
+ },
  "BrandedaCoward": {
   "checkedAt": "2026-10-18",
   "isize": 1588341372,
@@ -23077,6 +23189,13 @@
   "reason": "ok",
   "verdict": "bundle"
  },
+ "Crew-2_NASA_SpaceX_Launch": {
+  "checkedAt": "2026-12-06",
+  "isize": 236850306125,
+  "reason": "two works share a number",
+  "rule": 2,
+  "verdict": "single"
+ },
  "Crew-4_Hatch_Closing_221013": {
   "checkedAt": "2026-10-18",
   "isize": 113527632272,
@@ -24782,6 +24901,123 @@
   "reason": "ok",
   "verdict": "bundle"
  },
+ "EVA-62_Jan-15-2020": {
+  "checkedAt": "2026-12-06",
+  "files": [
+   {
+    "format": "h.264 IA",
+    "length": "2940.1",
+    "name": "01-15-2020_EVA_62_Part_1_1293664.ia.mp4",
+    "original": "01-15-2020_EVA_62_Part_1_1293664.mp4",
+    "size": "284249276",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "2940.05",
+    "name": "01-15-2020_EVA_62_Part_1_1293664.mp4",
+    "size": "5999661718",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "2520.13",
+    "name": "01-15-2020_EVA_62_Part_2_1293674.ia.mp4",
+    "original": "01-15-2020_EVA_62_Part_2_1293674.mp4",
+    "size": "236359516",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "2520.09",
+    "name": "01-15-2020_EVA_62_Part_2_1293674.mp4",
+    "size": "5142843717",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "7200.09",
+    "name": "01-15-2020_EVA_62_Part_3_1293692.ia.mp4",
+    "original": "01-15-2020_EVA_62_Part_3_1293692.mp4",
+    "size": "682060307",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "7200.04",
+    "name": "01-15-2020_EVA_62_Part_3_1293692.mp4",
+    "size": "14692132745",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "7200.09",
+    "name": "01-15-2020_EVA_62_Part_4_1293758.ia.mp4",
+    "original": "01-15-2020_EVA_62_Part_4_1293758.mp4",
+    "size": "682544262",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "7200.04",
+    "name": "01-15-2020_EVA_62_Part_4_1293758.mp4",
+    "size": "14691434571",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "7200.09",
+    "name": "01-15-2020_EVA_62_Part_5_1293837.ia.mp4",
+    "original": "01-15-2020_EVA_62_Part_5_1293837.mp4",
+    "size": "679445707",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "7200.04",
+    "name": "01-15-2020_EVA_62_Part_5_1293837.mp4",
+    "size": "14691828817",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "5831.4",
+    "name": "01-15-2020_EVA_62_Part_6_1293894.ia.mp4",
+    "original": "01-15-2020_EVA_62_Part_6_1293894.mp4",
+    "size": "550567195",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "5831.36",
+    "name": "01-15-2020_EVA_62_Part_6_1293894.mp4",
+    "size": "11898229891",
+    "source": "original"
+   },
+   {
+    "name": "EVA-62_Jan-15-2020.thumbs/01-15-2020_EVA_62_Part_1_1293664_001046.jpg"
+   },
+   {
+    "name": "EVA-62_Jan-15-2020.thumbs/01-15-2020_EVA_62_Part_2_1293674_000897.jpg"
+   },
+   {
+    "name": "EVA-62_Jan-15-2020.thumbs/01-15-2020_EVA_62_Part_3_1293692_002563.jpg"
+   },
+   {
+    "name": "EVA-62_Jan-15-2020.thumbs/01-15-2020_EVA_62_Part_4_1293758_002563.jpg"
+   },
+   {
+    "name": "EVA-62_Jan-15-2020.thumbs/01-15-2020_EVA_62_Part_5_1293837_002563.jpg"
+   },
+   {
+    "name": "EVA-62_Jan-15-2020.thumbs/01-15-2020_EVA_62_Part_6_1293894_002076.jpg"
+   }
+  ],
+  "isize": 320999450369,
+  "reason": "ok",
+  "rule": 2,
+  "verdict": "bundle"
+ },
  "EVA-66_Action-Camera": {
   "checkedAt": "2026-11-01",
   "isize": 156641765936,
@@ -25005,6 +25241,105 @@
   "reason": "ok",
   "verdict": "bundle"
  },
+ "EXP_61_AMS_EVA_64_Jan-25-2020": {
+  "checkedAt": "2026-12-06",
+  "files": [
+   {
+    "format": "h.264 IA",
+    "length": "7200.09",
+    "name": "EXP_61_AMS_EVA_64_2020_0125_1296873.ia.mp4",
+    "original": "EXP_61_AMS_EVA_64_2020_0125_1296873.mp4",
+    "size": "691522597",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "7200.04",
+    "name": "EXP_61_AMS_EVA_64_2020_0125_1296873.mp4",
+    "size": "14692039539",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "7200.09",
+    "name": "EXP_61_AMS_EVA_64_2_2020_0125_1296913.ia.mp4",
+    "original": "EXP_61_AMS_EVA_64_2_2020_0125_1296913.mp4",
+    "size": "686527046",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "7200.04",
+    "name": "EXP_61_AMS_EVA_64_2_2020_0125_1296913.mp4",
+    "size": "14691293064",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "7200.09",
+    "name": "EXP_61_AMS_EVA_64_3_2020_0125_1296998.ia.mp4",
+    "original": "EXP_61_AMS_EVA_64_3_2020_0125_1296998.mp4",
+    "size": "685064715",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "7200.04",
+    "name": "EXP_61_AMS_EVA_64_3_2020_0125_1296998.mp4",
+    "size": "14691448075",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "7200.09",
+    "name": "EXP_61_AMS_EVA_64_4_2020_0125_1297084.ia.mp4",
+    "original": "EXP_61_AMS_EVA_64_4_2020_0125_1297084.mp4",
+    "size": "687310646",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "7200.04",
+    "name": "EXP_61_AMS_EVA_64_4_2020_0125_1297084.mp4",
+    "size": "14691686454",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "2556.72",
+    "name": "EXP_61_AMS_EVA_64_5_2020_0125_1297174.ia.mp4",
+    "original": "EXP_61_AMS_EVA_64_5_2020_0125_1297174.mp4",
+    "size": "242684618",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "2556.67",
+    "name": "EXP_61_AMS_EVA_64_5_2020_0125_1297174.mp4",
+    "size": "5216436223",
+    "source": "original"
+   },
+   {
+    "name": "EXP_61_AMS_EVA_64_Jan-25-2020.thumbs/EXP_61_AMS_EVA_64_2_2020_0125_1296913_002616.jpg"
+   },
+   {
+    "name": "EXP_61_AMS_EVA_64_Jan-25-2020.thumbs/EXP_61_AMS_EVA_64_3_2020_0125_1296998_002616.jpg"
+   },
+   {
+    "name": "EXP_61_AMS_EVA_64_Jan-25-2020.thumbs/EXP_61_AMS_EVA_64_4_2020_0125_1297084_002616.jpg"
+   },
+   {
+    "name": "EXP_61_AMS_EVA_64_Jan-25-2020.thumbs/EXP_61_AMS_EVA_64_5_2020_0125_1297174_000928.jpg"
+   },
+   {
+    "name": "EXP_61_AMS_EVA_64_Jan-25-2020.thumbs/EXP_61_AMS_EVA_64_2020_0125_1296873_002616.jpg"
+   }
+  ],
+  "isize": 306028760405,
+  "reason": "ok",
+  "rule": 2,
+  "verdict": "bundle"
+ },
  "EXP_61_SpaceX_Capture_2019_1208_1279524": {
   "checkedAt": "2026-10-20",
   "isize": 50880792533,
@@ -25201,6 +25536,13 @@
   "checkedAt": "2026-10-18",
   "isize": 2215291290,
   "reason": "1 playable works",
+  "verdict": "single"
+ },
+ "Earth-View_HDEV_2021_210_1712_51000_1508736.mp4": {
+  "checkedAt": "2026-12-06",
+  "isize": 7201199399,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "Earthworm_Tractors_movie": {
@@ -25847,6 +26189,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "Expedition70_Content": {
+  "checkedAt": "2026-12-06",
+  "isize": 221536109578,
+  "reason": "0 numbered of 46",
+  "rule": 2,
+  "verdict": "single"
+ },
  "Expedition_55_Education_Event_Suverkrup_Elem_2018_061_1530_624314.mxf": {
   "checkedAt": "2026-10-18",
   "isize": 11858465591,
@@ -25919,6 +26268,13 @@
   "reason": "2 playable works",
   "verdict": "single"
  },
+ "Expedition_60-61_Crew_News_Conference_2019_0419": {
+  "checkedAt": "2026-12-06",
+  "isize": 28644265904,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "Expedition_60_Replay_GCTC_Crew_News_Conference_2019_0628": {
   "checkedAt": "2026-10-18",
   "isize": 38966337724,
@@ -25950,6 +26306,105 @@
   "reason": "0 numbered of 4",
   "rule": 2,
   "verdict": "single"
+ },
+ "Expedition_66_Spacewalk_80": {
+  "checkedAt": "2026-12-06",
+  "files": [
+   {
+    "format": "h.264 IA",
+    "length": "7200.09",
+    "name": "Expedition_66_Spacewalk_80_Part_1_220323_1609138.ia.mp4",
+    "original": "Expedition_66_Spacewalk_80_Part_1_220323_1609138.mp4",
+    "size": "693871545",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "7200.04",
+    "name": "Expedition_66_Spacewalk_80_Part_1_220323_1609138.mp4",
+    "size": "14690148960",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "7200.09",
+    "name": "Expedition_66_Spacewalk_80_Part_2_220323_1609205.ia.mp4",
+    "original": "Expedition_66_Spacewalk_80_Part_2_220323_1609205.mp4",
+    "size": "694130855",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "7200.04",
+    "name": "Expedition_66_Spacewalk_80_Part_2_220323_1609205.mp4",
+    "size": "14689688398",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "7200.09",
+    "name": "Expedition_66_Spacewalk_80_Part_3_220323_1609291.ia.mp4",
+    "original": "Expedition_66_Spacewalk_80_Part_3_220323_1609291.mp4",
+    "size": "694556109",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "7200.04",
+    "name": "Expedition_66_Spacewalk_80_Part_3_220323_1609291.mp4",
+    "size": "14690091860",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "7200.09",
+    "name": "Expedition_66_Spacewalk_80_Part_4_220323_1609405.ia.mp4",
+    "original": "Expedition_66_Spacewalk_80_Part_4_220323_1609405.mp4",
+    "size": "693985730",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "7200.04",
+    "name": "Expedition_66_Spacewalk_80_Part_4_220323_1609405.mp4",
+    "size": "14690014866",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "2625.15",
+    "name": "Expedition_66_Spacewalk_80_Part_5_220323_1609515.ia.mp4",
+    "original": "Expedition_66_Spacewalk_80_Part_5_220323_1609515.mp4",
+    "size": "248791674",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "2625.11",
+    "name": "Expedition_66_Spacewalk_80_Part_5_220323_1609515.mp4",
+    "size": "5355362794",
+    "source": "original"
+   },
+   {
+    "name": "Expedition_66_Spacewalk_80.thumbs/Expedition_66_Spacewalk_80_Part_1_220323_1609138_002508.jpg"
+   },
+   {
+    "name": "Expedition_66_Spacewalk_80.thumbs/Expedition_66_Spacewalk_80_Part_2_220323_1609205_002508.jpg"
+   },
+   {
+    "name": "Expedition_66_Spacewalk_80.thumbs/Expedition_66_Spacewalk_80_Part_3_220323_1609291_002508.jpg"
+   },
+   {
+    "name": "Expedition_66_Spacewalk_80.thumbs/Expedition_66_Spacewalk_80_Part_4_220323_1609405_002508.jpg"
+   },
+   {
+    "name": "Expedition_66_Spacewalk_80.thumbs/Expedition_66_Spacewalk_80_Part_5_220323_1609515_000894.jpg"
+   }
+  ],
+  "isize": 67159738042,
+  "reason": "ok",
+  "rule": 2,
+  "verdict": "bundle"
  },
  "Expedition_67_Crew-3_Return": {
   "checkedAt": "2026-10-18",
@@ -26829,6 +27284,13 @@
   "checkedAt": "2026-11-01",
   "isize": 208581926431,
   "reason": "0 numbered of 6",
+  "rule": 2,
+  "verdict": "single"
+ },
+ "Expedtiion_66_U.S._Spacewalk": {
+  "checkedAt": "2026-12-06",
+  "isize": 70961132043,
+  "reason": "2 playable works",
   "rule": 2,
   "verdict": "single"
  },
@@ -31931,6 +32393,20 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "ISS-Downlink-Video_David-Setting-up-Z-CAM": {
+  "checkedAt": "2026-12-06",
+  "isize": 27243261402,
+  "reason": "0 numbered of 3",
+  "rule": 2,
+  "verdict": "single"
+ },
+ "ISS-Downlink-Video_Gerst-working-on-Life-Support-Rack_HD-DL-3_2018_288_0918_71.mxf": {
+  "checkedAt": "2026-12-06",
+  "isize": 19365403270,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "ISS-Downlink-Video_Gerst_Aunon-Chancellor_IFM-LSGTie-Down_HD-DL-3_2018_303_102.mxf": {
   "checkedAt": "2026-10-18",
   "isize": 16639088961,
@@ -34599,9 +35075,10 @@
   "verdict": "single"
  },
  "Inner_Circle_1946": {
-  "checkedAt": "2026-10-18",
-  "isize": 2032995052,
+  "checkedAt": "2026-12-06",
+  "isize": 2032995392,
   "reason": "2 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "Inner_Sanctum_movie": {
@@ -46991,8 +47468,8 @@
   "verdict": "single"
  },
  "Night.Of.The.Living.Dead_1080p": {
-  "checkedAt": "2026-11-29",
-  "isize": 62255371453,
+  "checkedAt": "2026-12-06",
+  "isize": 62255372249,
   "reason": "1 numbered of 9",
   "rule": 2,
   "verdict": "single"
@@ -53255,6 +53732,13 @@
   "rule": 2,
   "verdict": "single"
  },
+ "SAGEIIIMasterTSMPEG2IA": {
+  "checkedAt": "2026-12-06",
+  "isize": 2521575258,
+  "reason": "2 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "SPD-HUBBLE-STScI-1999-11b": {
   "checkedAt": "2026-10-18",
   "isize": 18158013,
@@ -55073,6 +55557,20 @@
   "checkedAt": "2026-10-18",
   "isize": 46804303053,
   "reason": "1 playable works",
+  "verdict": "single"
+ },
+ "Soyuz_MS-12_Undocking_2019_1003_1256003": {
+  "checkedAt": "2026-12-06",
+  "isize": 35054932270,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
+ "Soyuz_MS-14_Launch_Expedition_60_2019_0822": {
+  "checkedAt": "2026-12-06",
+  "isize": 32251016538,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "Soyuz_MS08_Docking_2018_082_1900_631318.mxf": {
@@ -67752,8 +68250,8 @@
   "verdict": "bundle"
  },
  "UNKNOWN_1234_005_DIG": {
-  "checkedAt": "2026-11-04",
-  "isize": 108959401914,
+  "checkedAt": "2026-12-06",
+  "isize": 108959471103,
   "reason": "1 playable works",
   "rule": 2,
   "verdict": "single"
@@ -68359,6 +68857,13 @@
   "checkedAt": "2026-10-18",
   "isize": 1211477292,
   "reason": "1 playable works",
+  "verdict": "single"
+ },
+ "VJSC1435D_Apollo13_F.A.C.T.S_PartD.wmv": {
+  "checkedAt": "2026-12-06",
+  "isize": 1807286086,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "VJSC_1413_STS62_Mission_Highlights_Resource_Tape.wmv": {
@@ -69933,6 +70438,13 @@
   "checkedAt": "2026-10-18",
   "isize": 927872368,
   "reason": "2 playable works",
+  "verdict": "single"
+ },
+ "a-page-of-madness-1926-bluray-1080p-ac3-2.0-x264-handjob": {
+  "checkedAt": "2026-12-06",
+  "isize": 6900189197,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "a-page-of-madness-1926_202507": {
@@ -71580,6 +72092,13 @@
   "reason": "ok",
   "verdict": "bundle"
  },
+ "aelita-queen-of-mars-1924-dvd": {
+  "checkedAt": "2026-12-06",
+  "isize": 2343388533,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "aelita1924": {
   "checkedAt": "2026-10-18",
   "isize": 2534526238,
@@ -72645,7 +73164,7 @@
   "verdict": "bundle"
  },
  "alfred-hitchcock-presents-s-1e-1-colorized-720p-hd": {
-  "checkedAt": "2026-10-20",
+  "checkedAt": "2026-12-06",
   "files": [
    {
     "format": "Matroska",
@@ -73332,8 +73851,9 @@
     "name": "alfred-hitchcock-presents-s-1e-1-colorized-720p-hd.thumbs/alfred hitchcock presents-s1e39-colorized-576p-sd_000870.jpg"
    }
   ],
-  "isize": 13700285301,
+  "isize": 13700286780,
   "reason": "ok",
+  "rule": 2,
   "verdict": "bundle"
  },
  "alfred-hitchcock-presents-s-2e-13-colorized-sd": {
@@ -78978,6 +79498,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "anna-christie_202602": {
+  "checkedAt": "2026-12-06",
+  "isize": 30984193436,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "anna-the-pleasure-the-torment-anna-quel-particolare-piacere-1973": {
   "checkedAt": "2026-10-18",
   "isize": 2115421765,
@@ -80355,6 +80882,13 @@
   "checkedAt": "2026-10-18",
   "isize": 5558226554,
   "reason": "1 playable works",
+  "verdict": "single"
+ },
+ "ashad-ka-ek-din": {
+  "checkedAt": "2026-12-06",
+  "isize": 12317006583,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "ashes-and-diamonds-polish": {
@@ -85461,6 +85995,69 @@
   "isize": 2508766502,
   "reason": "2 playable works",
   "verdict": "single"
+ },
+ "bruce-lee-the-man-the-myth-cinemascope-ratio-and-fullscreen": {
+  "checkedAt": "2026-12-06",
+  "files": [
+   {
+    "format": "h.264 IA",
+    "length": "99.4",
+    "name": "0. Bruce Lee- The Man, The Myth [Trailer].ia.mp4",
+    "original": "0. Bruce Lee- The Man, The Myth [Trailer].mp4",
+    "size": "12925332",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "99.4",
+    "name": "0. Bruce Lee- The Man, The Myth [Trailer].mp4",
+    "size": "12925332",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "5440.04",
+    "name": "1. Bruce Lee The Man The Myth [1976] [fullscreen].ia.mp4",
+    "original": "1. Bruce Lee The Man The Myth [1976] [fullscreen].mp4",
+    "size": "1057920847",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "5440.04",
+    "name": "1. Bruce Lee The Man The Myth [1976] [fullscreen].mp4",
+    "size": "1057920847",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "5654.04",
+    "name": "2. Bruce Lee The Man, The Myth (cinemascope ratio) [Dubbed in French subtitled in English].ia.mp4",
+    "original": "2. Bruce Lee The Man, The Myth (cinemascope ratio) [Dubbed in French subtitled in English].mp4",
+    "size": "591483941",
+    "source": "derivative"
+   },
+   {
+    "format": "MPEG4",
+    "length": "5654.04",
+    "name": "2. Bruce Lee The Man, The Myth (cinemascope ratio) [Dubbed in French subtitled in English].mp4",
+    "size": "591483941",
+    "source": "original"
+   },
+   {
+    "name": "bruce-lee-the-man-the-myth-cinemascope-ratio-and-fullscreen.thumbs/0. Bruce Lee- The Man, The Myth [Trailer]_000035.jpg"
+   },
+   {
+    "name": "bruce-lee-the-man-the-myth-cinemascope-ratio-and-fullscreen.thumbs/1. Bruce Lee The Man The Myth [1976] [fullscreen]_001800.jpg"
+   },
+   {
+    "name": "bruce-lee-the-man-the-myth-cinemascope-ratio-and-fullscreen.thumbs/2. Bruce Lee The Man, The Myth (cinemascope ratio) [Dubbed in French subtitled in English]_001860.jpg"
+   }
+  ],
+  "isize": 3334193456,
+  "reason": "ok",
+  "rule": 2,
+  "verdict": "bundle"
  },
  "bruderschellenberg1926": {
   "checkedAt": "2026-10-18",
@@ -94380,6 +94977,13 @@
   "reason": "ok",
   "verdict": "bundle"
  },
+ "deep-inside-annie-sprinkle-video-commentary": {
+  "checkedAt": "2026-12-06",
+  "isize": 2797544626,
+  "reason": "2 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "deformationofcontinuousmedia": {
   "checkedAt": "2026-10-20",
   "isize": 23187221790,
@@ -97936,6 +98540,13 @@
   "checkedAt": "2026-10-18",
   "isize": 2194303745,
   "reason": "1 playable works",
+  "verdict": "single"
+ },
+ "edu.nmsu.heat.3": {
+  "checkedAt": "2026-12-06",
+  "isize": 1913709362,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "edu.nmsu.septic.2": {
@@ -101757,6 +102368,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "estoy-hecho-un-demonio-1972": {
+  "checkedAt": "2026-12-06",
+  "isize": 3720823268,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "etchingandcolorintaglioacloseupofthemedium": {
   "checkedAt": "2026-10-20",
   "isize": 22487381563,
@@ -103962,6 +104580,13 @@
   "reason": "2 playable works",
   "verdict": "single"
  },
+ "falling-leaves-1966": {
+  "checkedAt": "2026-12-06",
+  "isize": 5600349133,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "family-vice-the-il-vizio-di-famiglia-1975": {
   "checkedAt": "2026-10-18",
   "isize": 1983473765,
@@ -104837,9 +105462,9 @@
   "verdict": "single"
  },
  "filmography-Alain-Delon": {
-  "checkedAt": "2026-11-29",
-  "isize": 332028623816,
-  "reason": "1 numbered of 89",
+  "checkedAt": "2026-12-06",
+  "isize": 335841767057,
+  "reason": "0 numbered of 90",
   "rule": 2,
   "verdict": "single"
  },
@@ -112575,6 +113200,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "gov.ntis.ava20688vnb1.1": {
+  "checkedAt": "2026-12-06",
+  "isize": 1349741737,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "gov.ntis.ava20689vnb2.1": {
   "checkedAt": "2026-10-18",
   "isize": 1902401796,
@@ -113732,6 +114364,13 @@
   "checkedAt": "2026-10-18",
   "isize": 8066363290,
   "reason": "1 playable works",
+  "verdict": "single"
+ },
+ "haxan_1922_silent": {
+  "checkedAt": "2026-12-06",
+  "isize": 9323571265,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "hay-que-casar-a-paulina-1944": {
@@ -115023,6 +115662,13 @@
   "checkedAt": "2026-11-01",
   "isize": 804800875,
   "reason": "0 numbered of 9",
+  "rule": 2,
+  "verdict": "single"
+ },
+ "high-treason-1929": {
+  "checkedAt": "2026-12-06",
+  "isize": 1440846125,
+  "reason": "2 playable works",
   "rule": 2,
   "verdict": "single"
  },
@@ -130412,6 +131058,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "linferno_1911": {
+  "checkedAt": "2026-12-06",
+  "isize": 23756162314,
+  "reason": "0 numbered of 12",
+  "rule": 2,
+  "verdict": "single"
+ },
  "lionsgate_202510": {
   "checkedAt": "2026-11-01",
   "isize": 303973335,
@@ -130462,9 +131115,10 @@
   "verdict": "single"
  },
  "little_princess": {
-  "checkedAt": "2026-10-18",
-  "isize": 4743032269,
+  "checkedAt": "2026-12-06",
+  "isize": 4743033278,
   "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "little_princess_ipod": {
@@ -136325,19 +136979,6 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
- "metropolis-1927-bdrip-1080p-x-265-dts-hd-ma-5.1-d-0ct-0r-lew-sev": {
-  "checkedAt": "2026-10-18",
-  "isize": 19211930447,
-  "reason": "1 playable works",
-  "verdict": "single"
- },
- "metropolis-lang": {
-  "checkedAt": "2026-11-22",
-  "isize": 31487264371,
-  "reason": "1 playable works",
-  "rule": 2,
-  "verdict": "single"
- },
  "mexicanamericanstheinvisibleminority": {
   "checkedAt": "2026-10-18",
   "isize": 22728700603,
@@ -141618,6 +142259,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "murder-1930_202603": {
+  "checkedAt": "2026-12-06",
+  "isize": 35258122411,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "murder.in.the.-air.-1940": {
   "checkedAt": "2026-10-18",
   "isize": 1138355895,
@@ -141658,6 +142306,13 @@
   "checkedAt": "2026-10-18",
   "isize": 3057090562,
   "reason": "1 playable works",
+  "verdict": "single"
+ },
+ "muriel-or-the-time-of-return": {
+  "checkedAt": "2026-12-06",
+  "isize": 31562146827,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "musicmakersoftheblueridge": {
@@ -144512,9 +145167,10 @@
   "verdict": "single"
  },
  "nosferatu-a-symphony-of-horror-1922_202412": {
-  "checkedAt": "2026-10-18",
-  "isize": 2179354257,
+  "checkedAt": "2026-12-06",
+  "isize": 2179374818,
   "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "nosferatu.-1922.-blu-ray.-1080p": {
@@ -159201,9 +159857,10 @@
   "verdict": "single"
  },
  "reefer_madness1938": {
-  "checkedAt": "2026-10-18",
-  "isize": 3775016655,
+  "checkedAt": "2026-12-06",
+  "isize": 3775016658,
   "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "reefer_madness1938_201508": {
@@ -159722,6 +160379,13 @@
   "checkedAt": "2026-10-18",
   "isize": 36882534534,
   "reason": "2 playable works",
+  "verdict": "single"
+ },
+ "rjesp1930": {
+  "checkedAt": "2026-12-06",
+  "isize": 650687305,
+  "reason": "2 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "road_to_happiness": {
@@ -178734,6 +179398,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "svtplay-KrJ4RX6": {
+  "checkedAt": "2026-12-06",
+  "isize": 1108573801,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "svtplay-KrJXJmZ": {
   "checkedAt": "2026-10-18",
   "isize": 2691305784,
@@ -181335,6 +182006,348 @@
   ],
   "isize": 49404097854,
   "reason": "ok",
+  "verdict": "bundle"
+ },
+ "the-addams-family_202608": {
+  "checkedAt": "2026-12-06",
+  "files": [
+   {
+    "format": "h.264 IA",
+    "length": "1542.01",
+    "name": "The Addams Family S1 E01 - The Addams Family Goes to School.ia.mp4",
+    "size": "426352389",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1542.57",
+    "name": "The Addams Family S1 E02 - Morticia and the Psychiatrist.ia.mp4",
+    "size": "408455177",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1543.25",
+    "name": "The Addams Family S1 E03 - Fester's Punctured Romance.ia.mp4",
+    "size": "458018158",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1541.95",
+    "name": "The Addams Family S1 E04 - Gomez the Politician.ia.mp4",
+    "size": "270076042",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1534.31",
+    "name": "The Addams Family S1 E05 - The Addams Family Tree.ia.mp4",
+    "size": "474775751",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1540.44",
+    "name": "The Addams Family S1 E06 - Morticia Joins the  Ladies League.ia.mp4",
+    "size": "269310905",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1539.48",
+    "name": "The Addams Family S1 E07 - Halloween with the Addams Family.ia.mp4",
+    "size": "441706417",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1542.8",
+    "name": "The Addams Family S1 E08 - Green-Eyed Gomez.ia.mp4",
+    "size": "279993517",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1543.22",
+    "name": "The Addams Family S1 E09 - The New Neighbors  Meet the Addams Family.ia.mp4",
+    "size": "474571975",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1533.24",
+    "name": "The Addams Family S1 E10 - Wednesday Leaves Home.ia.mp4",
+    "size": "250413964",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1533.28",
+    "name": "The Addams Family S1 E11 - The Addams Family Meets the VIPs.ia.mp4",
+    "size": "471492998",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1543.22",
+    "name": "The Addams Family S1 E12 - Morticia the Matchmaker.ia.mp4",
+    "size": "273780734",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1544.08",
+    "name": "The Addams Family S1 E13 - Lurch Learns to Dance.ia.mp4",
+    "size": "459378597",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1542.73",
+    "name": "The Addams Family S1 E14 - Art and the Addams Family.ia.mp4",
+    "size": "419817731",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1524.51",
+    "name": "The Addams Family S1 E15 - The Addams Family Meets a Beatnik.ia.mp4",
+    "size": "445916015",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1534.58",
+    "name": "The Addams Family S1 E16 - The Addams Family Meets the Undercover Man.ia.mp4",
+    "size": "369109340",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1544.01",
+    "name": "The Addams Family S1 E17 - Mother Lurch Visits.ia.mp4",
+    "size": "440470748",
+    "source": "original"
+   },
+   {
+    "format": "Matroska",
+    "length": "1542.85",
+    "name": "The Addams Family S1 E18 - Uncle Festers Illness.mkv",
+    "size": "378149386",
+    "source": "original"
+   },
+   {
+    "format": "h.264",
+    "length": "1542.85",
+    "name": "The Addams Family S1 E18 - Uncle Festers Illness.mp4",
+    "original": "The Addams Family S1 E18 - Uncle Festers Illness.mkv",
+    "size": "148420742",
+    "source": "derivative"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1541.41",
+    "name": "The Addams Family S1 E19 - The Addams Family Splurges.ia.mp4",
+    "size": "427414211",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1538.18",
+    "name": "The Addams Family S1 E20 - Cousin Itt Visits.ia.mp4",
+    "size": "274757217",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1533.82",
+    "name": "The Addams Family S1 E21 - The Addams Family in Court.ia.mp4",
+    "size": "398013857",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1548.24",
+    "name": "The Addams Family S1 E22 - Amnesia in the Addams Family.ia.mp4",
+    "size": "422843852",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "729.62",
+    "name": "The Addams Family S1 E23 - Thing Is Missing.ia.mp4",
+    "size": "121598399",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1539.97",
+    "name": "The Addams Family S1 E24 - Crisis in the Addams Family.ia.mp4",
+    "size": "211041205",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1537.97",
+    "name": "The Addams Family S1 E25 - Lurch and His Harpsichord.ia.mp4",
+    "size": "441995214",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1528.99",
+    "name": "The Addams Family S1 E26 - Morticia the Breadwinner.ia.mp4",
+    "size": "446009104",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1541.97",
+    "name": "The Addams Family S1 E27 - The Addams Family and the Spaceman.ia.mp4",
+    "size": "334108542",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1516.94",
+    "name": "The Addams Family S1 E28 - My Son the Chimp.ia.mp4",
+    "size": "559481480",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1539.97",
+    "name": "The Addams Family S1 E29 - Morticias Favorite Charity.ia.mp4",
+    "size": "293141119",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1528.99",
+    "name": "The Addams Family S1 E30 - Progress and the  Addams Family.ia.mp4",
+    "size": "305395027",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1520.95",
+    "name": "The Addams Family S1 E31 - Uncle Festers Toupee.ia.mp4",
+    "size": "289379414",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1540.02",
+    "name": "The Addams Family S1 E32 - Cousin Itt and the Vocational Counselor.ia.mp4",
+    "size": "500476870",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1542.97",
+    "name": "The Addams Family S1 E33 - Lurch, the Teenage Idol.ia.mp4",
+    "size": "503495027",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1541.97",
+    "name": "The Addams Family S1 E34 - The Winning of Moricia Addams.ia.mp4",
+    "size": "497720630",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1537.97",
+    "name": "The Addams Family S2 E01 - My Fair Cousin Itt.ia.mp4",
+    "size": "524877790",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1540.97",
+    "name": "The Addams Family S2 E02 - Morticias Romance Part 1.ia.mp4",
+    "size": "543647241",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1541.97",
+    "name": "The Addams Family S2 E03 - Morticias Romance Part 2.ia.mp4",
+    "size": "490509999",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1541.97",
+    "name": "The Addams Family S2 E04 - Morticia Meets Royalty.ia.mp4",
+    "size": "513509882",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1538.02",
+    "name": "The Addams Family S2 E05 - Gomez the Peoples Choice.ia.mp4",
+    "size": "470446043",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1541.97",
+    "name": "The Addams Family S2 E06 - Cousin Itts Problem.ia.mp4",
+    "size": "511099430",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1539.97",
+    "name": "The Addams Family S2 E07 - Halloween - Addams Style.ia.mp4",
+    "size": "296059311",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1542.48",
+    "name": "The Addams Family S2 E08 - Morticia the Writer.ia.mp4",
+    "size": "505610240",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1537.02",
+    "name": "The Addams Family S2 E09 - Morticia the Sculptress.ia.mp4",
+    "size": "552458461",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1539.67",
+    "name": "The Addams Family S2 E10 - Gomez the Reluctant Lover.ia.mp4",
+    "size": "279423706",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1539.62",
+    "name": "The Addams Family S2 E11 - Feud in the Addams Family.ia.mp4",
+    "size": "306431596",
+    "source": "original"
+   },
+   {
+    "format": "h.264 IA",
+    "length": "1540.32",
+    "name": "The Addams Family S2 E15 - Christmas with the Addams Family.ia.mp4",
+    "size": "459466944",
+    "source": "original"
+   },
+   {
+    "name": "the-addams-family_202608.thumbs/The Addams Family S1 E18 - Uncle Festers Illness_000480.jpg"
+   }
+  ],
+  "isize": 18642178540,
+  "reason": "ok",
+  "rule": 2,
   "verdict": "bundle"
  },
  "the-addams-family__season-1": {
@@ -190900,7 +191913,7 @@
   "verdict": "single"
  },
  "the-bodyguard1973-widescreen-VIVA-CHIBA": {
-  "checkedAt": "2026-11-01",
+  "checkedAt": "2026-12-06",
   "files": [
    {
     "format": "h.264 IA",
@@ -190975,7 +191988,7 @@
     "name": "the-bodyguard1973-widescreen-VIVA-CHIBA.thumbs/4. The Bodyguard (1973) (Subtitled)_001750.jpg"
    }
   ],
-  "isize": 6198345756,
+  "isize": 6198346365,
   "reason": "ok",
   "rule": 2,
   "verdict": "bundle"
@@ -198099,6 +199112,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "the-general-1926-remux-1080p-dts-hd-ma-51-x264": {
+  "checkedAt": "2026-12-06",
+  "isize": 24543916900,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "the-gilded-cage-1915": {
   "checkedAt": "2026-10-18",
   "isize": 2952932482,
@@ -201239,6 +202259,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "the-iron-horse-1924-1080p": {
+  "checkedAt": "2026-12-06",
+  "isize": 3415094238,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "the-jackie-gleason-show-season-6-1967-1968": {
   "checkedAt": "2026-10-18",
   "files": [
@@ -202364,6 +203391,13 @@
   "checkedAt": "2026-10-18",
   "isize": 6298221913,
   "reason": "1 playable works",
+  "verdict": "single"
+ },
+ "the-lodger-a-story-of-the-london-fog-1927-bd-mkv": {
+  "checkedAt": "2026-12-06",
+  "isize": 18622960799,
+  "reason": "1 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "the-lost-world-1925_202409": {
@@ -206880,7 +207914,7 @@
   "verdict": "bundle"
  },
  "the-outer-limits-s-2e-3-1964-colorized-576p-sd": {
-  "checkedAt": "2026-10-20",
+  "checkedAt": "2026-12-06",
   "files": [
    {
     "format": "Matroska",
@@ -207189,8 +208223,9 @@
     "name": "the-outer-limits-s-2e-3-1964-colorized-576p-sd.thumbs/the outer limits-s2e17-1964-colorized-576p-sd_001280.jpg"
    }
   ],
-  "isize": 11975728696,
+  "isize": 11975729184,
   "reason": "ok",
+  "rule": 2,
   "verdict": "bundle"
  },
  "the-paris-e-xposition-universelle-1900-www.-etoile.-app": {
@@ -212733,6 +213768,13 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
+ "the-steel-helmet-usa": {
+  "checkedAt": "2026-12-06",
+  "isize": 9510502189,
+  "reason": "1 playable works",
+  "rule": 2,
+  "verdict": "single"
+ },
  "the-story-of-the-last-chrysaanthemum": {
   "checkedAt": "2026-10-18",
   "isize": 11736062688,
@@ -213386,385 +214428,6 @@
   "reason": "1 playable works",
   "rule": 2,
   "verdict": "single"
- },
- "the-twilight-zone-1959-s-01-e-00-original-pilot": {
-  "checkedAt": "2026-11-15",
-  "files": [
-   {
-    "format": "MPEG4",
-    "length": "3115.41",
-    "name": "The Twilight Zone 1959 S01E00 Original Pilot.mp4",
-    "size": "89210093",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "2102.1",
-    "name": "The Twilight Zone 1959 S01E01 Where Is Everybody.mp4",
-    "size": "74677188",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1503.52",
-    "name": "The Twilight Zone 1959 S01E02 One for the Angels.mp4",
-    "size": "57464288",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1493.49",
-    "name": "The Twilight Zone 1959 S01E03 Mr. Denton on Doomsday.mp4",
-    "size": "62161253",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1511.6",
-    "name": "The Twilight Zone 1959 S01E04 The Sixteen-Millimeter Shrine.mp4",
-    "size": "53263828",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1505.72",
-    "name": "The Twilight Zone 1959 S01E05 Walking Distance.mp4",
-    "size": "57188444",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1494.99",
-    "name": "The Twilight Zone 1959 S01E06 Escape Clause.mp4",
-    "size": "54983074",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1506.96",
-    "name": "The Twilight Zone 1959 S01E07 The Lonely.mp4",
-    "size": "50849239",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1503.17",
-    "name": "The Twilight Zone 1959 S01E08 Time Enough at Last.mp4",
-    "size": "79306804",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1489.12",
-    "name": "The Twilight Zone 1959 S01E09 Perchance to Dream.mp4",
-    "size": "47221402",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1509.51",
-    "name": "The Twilight Zone 1959 S01E10 Judgment Night.mp4",
-    "size": "41795356",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1493.49",
-    "name": "The Twilight Zone 1959 S01E11 And When the Sky Was Opened.mp4",
-    "size": "52088618",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1498.5",
-    "name": "The Twilight Zone 1959 S01E12 What You Need.mp4",
-    "size": "51855103",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1502.01",
-    "name": "The Twilight Zone 1959 S01E13 The Four of Us Are Dying.mp4",
-    "size": "45809025",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1508.8",
-    "name": "The Twilight Zone 1959 S01E14 Third from the Sun.mp4",
-    "size": "50908689",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1485.5",
-    "name": "The Twilight Zone 1959 S01E15 I Shot an Arrow Into the Air.mp4",
-    "size": "47098473",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1511.99",
-    "name": "The Twilight Zone 1959 S01E16 The Hitch-Hiker.mp4",
-    "size": "42847729",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1493.67",
-    "name": "The Twilight Zone 1959 S01E17 The Fever.mp4",
-    "size": "62666875",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1514.93",
-    "name": "The Twilight Zone 1959 S01E18 The Last Flight.mp4",
-    "size": "48037540",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1512.85",
-    "name": "The Twilight Zone 1959 S01E19 The Purple Testament.mp4",
-    "size": "80110262",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1499.5",
-    "name": "The Twilight Zone 1959 S01E20 Elegy.mp4",
-    "size": "62125851",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1497.5",
-    "name": "The Twilight Zone 1959 S01E21 Mirror Image.mp4",
-    "size": "42526152",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1506.6",
-    "name": "The Twilight Zone 1959 S01E22 The Monsters Are Due on Maple Street.mp4",
-    "size": "54843667",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1497",
-    "name": "The Twilight Zone 1959 S01E23 A World of Difference.mp4",
-    "size": "51924117",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1513.18",
-    "name": "The Twilight Zone 1959 S01E24 Long Live Walter Jameson.mp4",
-    "size": "48230917",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1518.52",
-    "name": "The Twilight Zone 1959 S01E25 People Are Alike All Over.mp4",
-    "size": "65374409",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1505.72",
-    "name": "The Twilight Zone 1959 S01E26 Execution.mp4",
-    "size": "52365393",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1500.52",
-    "name": "The Twilight Zone 1959 S01E27 The Big Tall Wish.mp4",
-    "size": "46564465",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1514.52",
-    "name": "The Twilight Zone 1959 S01E28 A Nice Place to Visit.mp4",
-    "size": "70460387",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1494.67",
-    "name": "The Twilight Zone 1959 S01E29 Nightmare as a Child.mp4",
-    "size": "40584912",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1501.5",
-    "name": "The Twilight Zone 1959 S01E30 A Stop at Willoughby.mp4",
-    "size": "67576845",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1499.5",
-    "name": "The Twilight Zone 1959 S01E31 The Chaser.mp4",
-    "size": "58811348",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1502.01",
-    "name": "The Twilight Zone 1959 S01E32 A Passage for Trumpet.mp4",
-    "size": "47031992",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1511.72",
-    "name": "The Twilight Zone 1959 S01E33 Mr. Bevis.mp4",
-    "size": "65376805",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1510.76",
-    "name": "The Twilight Zone 1959 S01E34 The After Hours.mp4",
-    "size": "50787520",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1509.55",
-    "name": "The Twilight Zone 1959 S01E35 The Mighty Casey.mp4",
-    "size": "64871847",
-    "source": "original"
-   },
-   {
-    "format": "MPEG4",
-    "length": "1517.52",
-    "name": "The Twilight Zone 1959 S01E36 A World of His Own.mp4",
-    "size": "59109292",
-    "source": "original"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E00 Original Pilot_001519.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E01 Where Is Everybody_001027.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E02 One for the Angels_000742.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E03 Mr. Denton on Doomsday_000728.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E04 The Sixteen-Millimeter Shrine_000743.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E05 Walking Distance_000739.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E06 Escape Clause_000550.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E07 The Lonely_000738.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E08 Time Enough at Last_000735.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E09 Perchance to Dream_000727.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E10 Judgment Night_000744.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E11 And When the Sky Was Opened_000729.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E12 What You Need_000732.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E13 The Four of Us Are Dying_000738.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E14 Third from the Sun_000736.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E15 I Shot an Arrow Into the Air_000730.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E16 The Hitch-Hiker_000738.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E17 The Fever_000734.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E18 The Last Flight_000741.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E19 The Purple Testament_000740.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E20 Elegy_000735.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E21 Mirror Image_000734.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E22 The Monsters Are Due on Maple Street_000738.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E23 A World of Difference_000730.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E24 Long Live Walter Jameson_000740.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E25 People Are Alike All Over_000743.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E26 Execution_000739.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E27 The Big Tall Wish_000737.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E28 A Nice Place to Visit_000738.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E29 Nightmare as a Child_000736.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E30 A Stop at Willoughby_000737.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E31 The Chaser_000733.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E32 A Passage for Trumpet_000740.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E33 Mr. Bevis_000740.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E34 The After Hours_000739.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E35 The Mighty Casey_000737.jpg"
-   },
-   {
-    "name": "the-twilight-zone-1959-s-01-e-00-original-pilot.thumbs/The Twilight Zone 1959 S01E36 A World of His Own_000745.jpg"
-   }
-  ],
-  "isize": 2105410178,
-  "reason": "ok",
-  "rule": 2,
-  "verdict": "bundle"
  },
  "the-twilight-zone-s-2-e-1-colorized-720p-hd": {
   "checkedAt": "2026-11-15",
@@ -216749,13 +217412,6 @@
   "reason": "1 playable works",
   "verdict": "single"
  },
- "the.-etruscan.-kills.-again.-1972": {
-  "checkedAt": "2026-11-01",
-  "isize": 2371927552,
-  "reason": "0 numbered of 5",
-  "rule": 2,
-  "verdict": "single"
- },
  "the.-haunted.-castle.-1921": {
   "checkedAt": "2026-10-18",
   "isize": 1950567910,
@@ -218704,6 +219360,13 @@
   "checkedAt": "2026-10-18",
   "isize": 5019481063,
   "reason": "1 playable works",
+  "verdict": "single"
+ },
+ "the_phantom_of_the_opera_1925": {
+  "checkedAt": "2026-12-06",
+  "isize": 10844278541,
+  "reason": "2 playable works",
+  "rule": 2,
   "verdict": "single"
  },
  "the_quiet_one": {

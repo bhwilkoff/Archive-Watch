@@ -1,0 +1,521 @@
+{
+  "version": 2,
+  "seriesID": "mister-ed-season-1-1961",
+  "sourceID": "mister-ed-s-01",
+  "tvmazeID": null,
+  "title": "Mister Ed Season 1",
+  "yearStart": 1961,
+  "yearEnd": null,
+  "overview": "The First Season of Mister Ed Mister Ed (Himself) is a horse who is owned by Wilbur Post (Alan Young). Mister Ed is not just any horse, he talks to Wilbur. But this gets Wilbur in all kinds of trouble because Mister Ed won't talk to anyone else, so Carol (Connie Hines), Wilbur's wife, thinks that Wilbur loves Mister Ed more then he loves her, because he spends so much time with Mister Ed. Mister Ed also talks on the telephone and goes out of his barn to cause mischief, for which Wilbur gets blamed",
+  "posterURL": "https://archive.org/services/img/mister-ed-s-01",
+  "backdropURL": null,
+  "genres": [],
+  "networks": [],
+  "creator": null,
+  "seasons": [
+    {
+      "seasonNumber": 1,
+      "episodes": [
+        {
+          "archiveID": "mister-ed-s-01@s1e01",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 1,
+          "title": "The First Meeting",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E01%20The%20First%20Meeting_000554.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1558,
+          "videoFile": {
+            "name": "Mister Ed S01E01 The First Meeting.mp4",
+            "format": "h.264",
+            "sizeBytes": 149906617,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E01%20The%20First%20Meeting.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e02",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 2,
+          "title": "The Ventriloquist",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E02%20The%20Ventriloquist_000552.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1540,
+          "videoFile": {
+            "name": "Mister Ed S01E02 The Ventriloquist.mp4",
+            "format": "h.264",
+            "sizeBytes": 148525969,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E02%20The%20Ventriloquist.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e03",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 3,
+          "title": "Busy Wife",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E03%20Busy%20Wife_000474.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1323,
+          "videoFile": {
+            "name": "Mister Ed S01E03 Busy Wife.mp4",
+            "format": "h.264",
+            "sizeBytes": 129653911,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E03%20Busy%20Wife.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e04",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 4,
+          "title": "Kiddy Park",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E04%20Kiddy%20Park_000470.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1325,
+          "videoFile": {
+            "name": "Mister Ed S01E04 Kiddy Park.mp4",
+            "format": "h.264",
+            "sizeBytes": 129597346,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E04%20Kiddy%20Park.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e05",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 5,
+          "title": "Stable for Three",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E05%20Stable%20for%20Three_000471.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1326,
+          "videoFile": {
+            "name": "Mister Ed S01E05 Stable for Three.mp4",
+            "format": "h.264",
+            "sizeBytes": 129788957,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E05%20Stable%20for%20Three.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e06",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 6,
+          "title": "Sorority House",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E06%20Sorority%20House_000547.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1536,
+          "videoFile": {
+            "name": "Mister Ed S01E06 Sorority House.mp4",
+            "format": "h.264",
+            "sizeBytes": 151264422,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E06%20Sorority%20House.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e07",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 7,
+          "title": "Ed the Lover",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E07%20Ed%20the%20Lover_000477.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1326,
+          "videoFile": {
+            "name": "Mister Ed S01E07 Ed the Lover.mp4",
+            "format": "h.264",
+            "sizeBytes": 130099586,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E07%20Ed%20the%20Lover.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e08",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 8,
+          "title": "Pageant Show",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E08%20Pageant%20Show_000476.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1338,
+          "videoFile": {
+            "name": "Mister Ed S01E08 Pageant Show.mp4",
+            "format": "h.264",
+            "sizeBytes": 131399880,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E08%20Pageant%20Show.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e09",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 9,
+          "title": "The Aunt",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E09%20The%20Aunt_000472.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1325,
+          "videoFile": {
+            "name": "Mister Ed S01E09 The Aunt.mp4",
+            "format": "h.264",
+            "sizeBytes": 130205637,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E09%20The%20Aunt.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e10",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 10,
+          "title": "The Missing Statue",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E10%20The%20Missing%20Statue_000549.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1538,
+          "videoFile": {
+            "name": "Mister Ed S01E10 The Missing Statue.mp4",
+            "format": "h.264",
+            "sizeBytes": 151250465,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E10%20The%20Missing%20Statue.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e11",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 11,
+          "title": "Ed the Witness",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E11%20Ed%20the%20Witness_000544.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1532,
+          "videoFile": {
+            "name": "Mister Ed S01E11 Ed the Witness.mp4",
+            "format": "h.264",
+            "sizeBytes": 150417040,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E11%20Ed%20the%20Witness.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e12",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 12,
+          "title": "Ed's Mother",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E12%20Ed%27s%20Mother_000548.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1535,
+          "videoFile": {
+            "name": "Mister Ed S01E12 Ed's Mother.mp4",
+            "format": "h.264",
+            "sizeBytes": 150388286,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E12%20Ed%27s%20Mother.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e13",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 13,
+          "title": "Ed the Tout",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E13%20Ed%20the%20Tout_000547.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1533,
+          "videoFile": {
+            "name": "Mister Ed S01E13 Ed the Tout.mp4",
+            "format": "h.264",
+            "sizeBytes": 149933717,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E13%20Ed%20the%20Tout.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e14",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 14,
+          "title": "Ed the Songwriter",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E14%20Ed%20the%20Songwriter_000535.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1507,
+          "videoFile": {
+            "name": "Mister Ed S01E14 Ed the Songwriter.mp4",
+            "format": "h.264",
+            "sizeBytes": 148087396,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E14%20Ed%20the%20Songwriter.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e15",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 15,
+          "title": "Ed the Stoolpigeon",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E15%20Ed%20the%20Stoolpigeon_000550.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1531,
+          "videoFile": {
+            "name": "Mister Ed S01E15 Ed the Stoolpigeon.mp4",
+            "format": "h.264",
+            "sizeBytes": 150183487,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E15%20Ed%20the%20Stoolpigeon.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e16",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 16,
+          "title": "Psychoanalyst Show",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E16%20Psychoanalyst%20Show_000548.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1534,
+          "videoFile": {
+            "name": "Mister Ed S01E16 Psychoanalyst Show.mp4",
+            "format": "h.264",
+            "sizeBytes": 150458332,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E16%20Psychoanalyst%20Show.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e17",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 17,
+          "title": "A Man for Velma",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E17%20A%20Man%20for%20Velma_000551.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1533,
+          "videoFile": {
+            "name": "Mister Ed S01E17 A Man for Velma.mp4",
+            "format": "h.264",
+            "sizeBytes": 150883540,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E17%20A%20Man%20for%20Velma.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e18",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 18,
+          "title": "Ed's New Shoes",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E18%20Ed%27s%20New%20Shoes_000545.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1534,
+          "videoFile": {
+            "name": "Mister Ed S01E18 Ed's New Shoes.mp4",
+            "format": "h.264",
+            "sizeBytes": 150853226,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E18%20Ed%27s%20New%20Shoes.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e19",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 19,
+          "title": "Little Boy",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E19%20Little%20Boy_000472.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1326,
+          "videoFile": {
+            "name": "Mister Ed S01E19 Little Boy.mp4",
+            "format": "h.264",
+            "sizeBytes": 130152641,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E19%20Little%20Boy.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e20",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 20,
+          "title": "Ed Agrees to Talk",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E20%20Ed%20Agrees%20to%20Talk_000547.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1536,
+          "videoFile": {
+            "name": "Mister Ed S01E20 Ed Agrees to Talk.mp4",
+            "format": "h.264",
+            "sizeBytes": 151006628,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E20%20Ed%20Agrees%20to%20Talk.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e21",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 21,
+          "title": "The Mustache",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E21%20The%20Mustache_000552.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1532,
+          "videoFile": {
+            "name": "Mister Ed S01E21 The Mustache.mp4",
+            "format": "h.264",
+            "sizeBytes": 150650998,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E21%20The%20Mustache.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e22",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 22,
+          "title": "The Other Woman",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E22%20The%20Other%20Woman_000544.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1535,
+          "videoFile": {
+            "name": "Mister Ed S01E22 The Other Woman.mp4",
+            "format": "h.264",
+            "sizeBytes": 150809854,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E22%20The%20Other%20Woman.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e23",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 23,
+          "title": "Ed Cries Wolf",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E23%20Ed%20Cries%20Wolf_000544.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1532,
+          "videoFile": {
+            "name": "Mister Ed S01E23 Ed Cries Wolf.mp4",
+            "format": "h.264",
+            "sizeBytes": 150508980,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E23%20Ed%20Cries%20Wolf.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e24",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 24,
+          "title": "The Contest",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E24%20The%20Contest_000474.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1325,
+          "videoFile": {
+            "name": "Mister Ed S01E24 The Contest.mp4",
+            "format": "h.264",
+            "sizeBytes": 130248498,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E24%20The%20Contest.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e25",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 25,
+          "title": "Pine Lake Lodge",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E25%20Pine%20Lake%20Lodge_000552.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1533,
+          "videoFile": {
+            "name": "Mister Ed S01E25 Pine Lake Lodge.mp4",
+            "format": "h.264",
+            "sizeBytes": 151238953,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E25%20Pine%20Lake%20Lodge.mp4"
+        },
+        {
+          "archiveID": "mister-ed-s-01@s1e26",
+          "sourceID": "mister-ed-s-01",
+          "seasonNumber": 1,
+          "episodeNumber": 26,
+          "title": "Wilbur Sells Ed",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mister-ed-s-01/mister-ed-s-01.thumbs/Mister%20Ed%20S01E26%20Wilbur%20Sells%20Ed_000543.jpg",
+          "airDate": null,
+          "year": 1961,
+          "runtimeSeconds": 1533,
+          "videoFile": {
+            "name": "Mister Ed S01E26 Wilbur Sells Ed.mp4",
+            "format": "h.264",
+            "sizeBytes": 150210446,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mister-ed-s-01/Mister%20Ed%20S01E26%20Wilbur%20Sells%20Ed.mp4"
+        }
+      ]
+    }
+  ],
+  "episodesCount": 26,
+  "canonicalEpisodesCount": null,
+  "tvdbID": null,
+  "artworkSource": "archive",
+  "cast": []
+}
