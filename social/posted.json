@@ -5881,6 +5881,54 @@
    "kind": "short-film",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-06T22:26:03.569189+00:00",
+   "id": "trouble_with_women",
+   "title": "The Trouble with Women",
+   "slot": "from-the-vaults",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3zuggnbsq2f",
+   "format": "video",
+   "kind": "short-film",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-06T22:26:03.569189+00:00",
+   "id": "trouble_with_women",
+   "title": "The Trouble with Women",
+   "slot": "from-the-vaults",
+   "platform": "mastodon",
+   "url": "https://mastodon.social/@archivewatch/117741715385072752",
+   "format": "video",
+   "kind": "short-film",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-06T22:26:03.569189+00:00",
+   "id": "trouble_with_women",
+   "title": "The Trouble with Women",
+   "slot": "from-the-vaults",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/Dgn7KeFnyGJ/",
+   "format": "card",
+   "kind": "short-film",
+   "mediaId": "117741713829932945",
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-06T22:26:03.569189+00:00",
+   "id": "trouble_with_women",
+   "title": "The Trouble with Women",
+   "slot": "from-the-vaults",
+   "platform": "youtube",
+   "url": "https://youtube.com/watch?v=JsR8E1dirxA",
+   "format": "video",
+   "kind": "short-film",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }
