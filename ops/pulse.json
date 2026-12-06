@@ -114,8 +114,8 @@
    "store": "Web (PWA)",
    "platform": "archivewatch.org",
    "state": "LIVE",
-   "version": "d17695b",
-   "since": "2026-12-05T16:50:05Z",
+   "version": "383fb48",
+   "since": "2026-12-05T23:07:46Z",
    "note": "Ships on every Pages deploy; the version is the deploy's commit, read from GitHub.",
    "url": "https://archivewatch.org",
    "api": null,
@@ -137,7 +137,7 @@
    "store": "Google Play",
    "average": 3.83,
    "count": null,
-   "via": "Play's daily export to 2026-12-02",
+   "via": "Play's daily export to 2026-12-03",
    "url": "https://play.google.com/store/apps/details?id=com.archivewatch.app"
   }
  ],
@@ -401,6 +401,81 @@
  "social": {
   "posts": [
    {
+    "at": "2026-12-05T22:20:22.297882+00:00",
+    "platform": "bluesky",
+    "title": "Forbidden",
+    "id": "forbidden1953usafeaturingtonycurtisjoannedrulylebettgerfilmnoirfullmovie",
+    "slot": "now-showing",
+    "format": "video",
+    "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3xdndz4il27",
+    "likes": null,
+    "reposts": null,
+    "replies": null,
+    "views": null,
+    "window": null,
+    "live": true
+   },
+   {
+    "at": "2026-12-05T22:20:22.297882+00:00",
+    "platform": "mastodon",
+    "title": "Forbidden",
+    "id": "forbidden1953usafeaturingtonycurtisjoannedrulylebettgerfilmnoirfullmovie",
+    "slot": "now-showing",
+    "format": "video",
+    "url": "https://mastodon.social/@archivewatch/117736030680567541",
+    "likes": null,
+    "reposts": null,
+    "replies": null,
+    "views": null,
+    "window": null,
+    "live": true
+   },
+   {
+    "at": "2026-12-05T22:20:22.297882+00:00",
+    "platform": "threads",
+    "title": "Forbidden",
+    "id": "forbidden1953usafeaturingtonycurtisjoannedrulylebettgerfilmnoirfullmovie",
+    "slot": "now-showing",
+    "format": "card",
+    "url": "https://www.threads.com/@archivewatchapp/post/DglVt4Omrti",
+    "likes": null,
+    "reposts": null,
+    "replies": null,
+    "views": null,
+    "window": null,
+    "live": null
+   },
+   {
+    "at": "2026-12-05T22:20:22.297882+00:00",
+    "platform": "instagram",
+    "title": "Forbidden",
+    "id": "forbidden1953usafeaturingtonycurtisjoannedrulylebettgerfilmnoirfullmovie",
+    "slot": "now-showing",
+    "format": "card",
+    "url": "https://www.instagram.com/p/DglVyugGj9m/",
+    "likes": null,
+    "reposts": null,
+    "replies": null,
+    "views": null,
+    "window": null,
+    "live": null
+   },
+   {
+    "at": "2026-12-05T22:20:22.297882+00:00",
+    "platform": "youtube",
+    "title": "Forbidden",
+    "id": "forbidden1953usafeaturingtonycurtisjoannedrulylebettgerfilmnoirfullmovie",
+    "slot": "now-showing",
+    "format": "video",
+    "url": "https://youtube.com/watch?v=6of8llx5IJI",
+    "likes": null,
+    "reposts": null,
+    "replies": null,
+    "views": null,
+    "window": null,
+    "live": null
+   },
+   {
     "at": "2026-12-05T04:19:05.517041+00:00",
     "platform": "bluesky",
     "title": "Bulldog Drummond's Revenge",
@@ -423,11 +498,11 @@
     "slot": "now-showing",
     "format": "video",
     "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3utrxvbav2b",
-    "likes": null,
-    "reposts": null,
-    "replies": null,
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
     "views": null,
-    "window": null,
+    "window": "24h",
     "live": true
    },
    {
@@ -438,11 +513,11 @@
     "slot": "now-showing",
     "format": "video",
     "url": "https://mastodon.social/@archivewatch/117730411317811584",
-    "likes": null,
-    "reposts": null,
-    "replies": null,
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
     "views": null,
-    "window": null,
+    "window": "24h",
     "live": true
    },
    {
@@ -483,11 +558,11 @@
     "slot": "now-showing",
     "format": "video",
     "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3tpekovch22",
-    "likes": null,
-    "reposts": null,
-    "replies": null,
+    "likes": 1,
+    "reposts": 0,
+    "replies": 0,
     "views": null,
-    "window": null,
+    "window": "24h",
     "live": true
    },
    {
@@ -772,7 +847,7 @@
     "reposts": 0,
     "replies": 0,
     "views": null,
-    "window": "24h",
+    "window": "7d",
     "live": true
    },
    {
@@ -787,7 +862,7 @@
     "reposts": 0,
     "replies": 0,
     "views": null,
-    "window": "24h",
+    "window": "7d",
     "live": true
    },
    {
@@ -2124,87 +2199,12 @@
     "views": null,
     "window": "7d",
     "live": true
-   },
-   {
-    "at": "2026-11-13T21:22:35.311026+00:00",
-    "platform": "instagram",
-    "title": "Gunsmoke Ranch",
-    "id": "gunsmoke_ranch",
-    "slot": "one-line",
-    "format": "card",
-    "url": "https://www.instagram.com/p/Dfsllz8EgMq/",
-    "likes": null,
-    "reposts": null,
-    "replies": null,
-    "views": null,
-    "window": null,
-    "live": null
-   },
-   {
-    "at": "2026-11-13T21:22:35.311026+00:00",
-    "platform": "youtube",
-    "title": "Gunsmoke Ranch",
-    "id": "gunsmoke_ranch",
-    "slot": "one-line",
-    "format": "video",
-    "url": "https://youtube.com/watch?v=CBXjhtaxMuw",
-    "likes": null,
-    "reposts": null,
-    "replies": null,
-    "views": null,
-    "window": null,
-    "live": null
-   },
-   {
-    "at": "2026-11-13T03:25:48.546840+00:00",
-    "platform": "bluesky",
-    "title": "Phantom from Space",
-    "id": "Phantom_From_Space",
-    "slot": "one-line",
-    "format": "video",
-    "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n25zydo7v42b",
-    "likes": 0,
-    "reposts": 0,
-    "replies": 0,
-    "views": null,
-    "window": "7d",
-    "live": true
-   },
-   {
-    "at": "2026-11-12T21:55:34.878972+00:00",
-    "platform": "bluesky",
-    "title": "Felix Win's Out",
-    "id": "ptp_felix-wins-out_otto-messmer_avi_xvid_768x576_179242",
-    "slot": "now-showing",
-    "format": "video",
-    "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n25hjveu2c2p",
-    "likes": 0,
-    "reposts": 0,
-    "replies": 0,
-    "views": null,
-    "window": "7d",
-    "live": true
-   },
-   {
-    "at": "2026-11-12T21:55:34.878972+00:00",
-    "platform": "mastodon",
-    "title": "Felix Win's Out",
-    "id": "ptp_felix-wins-out_otto-messmer_avi_xvid_768x576_179242",
-    "slot": "now-showing",
-    "format": "video",
-    "url": "https://mastodon.social/@archivewatch/117605700669438406",
-    "likes": 0,
-    "reposts": 0,
-    "replies": 0,
-    "views": null,
-    "window": "7d",
-    "live": true
    }
   ],
   "byPlatform": {
    "bluesky": {
-    "posts": 45,
-    "likes": 4,
+    "posts": 44,
+    "likes": 5,
     "replies": 0,
     "reposts": 1,
     "views": 0,
@@ -2217,6 +2217,14 @@
     "reposts": 0,
     "views": 0,
     "measured": 20
+   },
+   "threads": {
+    "posts": 14,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "views": 0,
+    "measured": 0
    },
    "instagram": {
     "posts": 21,
@@ -2233,37 +2241,29 @@
     "reposts": 0,
     "views": 0,
     "measured": 0
-   },
-   "threads": {
-    "posts": 13,
-    "likes": 0,
-    "replies": 0,
-    "reposts": 0,
-    "views": 0,
-    "measured": 0
    }
   },
   "totalPosts": 120,
-  "measured": 259,
+  "measured": 262,
   "reach": {
    "bluesky": {
     "followers": 53,
-    "posts": 176
+    "posts": 177
    },
    "mastodon": {
     "followers": 0,
-    "posts": 87
+    "posts": 88
    },
    "instagram": {
     "followers": 1,
-    "posts": 110
+    "posts": 112
    },
    "youtube": {
     "error": "the poster's token is youtube.upload only, by design — stats need youtube.readonly"
    }
   },
   "deleted": 0,
-  "unverified": 54
+  "unverified": 55
  },
  "health": {
   "applePerf": {
@@ -2273,15 +2273,6 @@
   },
   "appleDownloads": {
    "daily": [
-    {
-     "date": "2026-11-04",
-     "units": 33,
-     "byDevice": {
-      "Apple TV": 7,
-      "iPhone": 20,
-      "iPad": 6
-     }
-    },
     {
      "date": "2026-11-05",
      "units": 29,
@@ -2576,23 +2567,23 @@
    "total14d": 534,
    "total28d": 1047,
    "byDevice": {
-    "iPhone": 701,
-    "Apple TV": 235,
-    "iPad": 173,
+    "iPhone": 681,
+    "Apple TV": 228,
+    "iPad": 167,
     "Desktop": 44
    },
    "byCountry": {
-    "US": 558,
-    "GB": 63,
-    "CA": 47,
+    "US": 546,
+    "GB": 61,
+    "CA": 44,
     "AU": 30,
-    "IN": 28,
-    "SA": 22,
+    "IN": 27,
     "DE": 21,
-    "NG": 19,
+    "SA": 21,
+    "NG": 18,
     "IE": 17,
-    "FR": 17,
     "PK": 16,
+    "FR": 16,
     "MX": 16,
     "AE": 13,
     "GH": 12
@@ -2602,22 +2593,22 @@
     "1.47.28": 253,
     "1.47.45": 174,
     "1.47.42": 99,
-    "1.47.3": 71,
+    "1.47.3": 38,
     "1.47.41": 34,
     "1.47.40": 15
    },
    "perDevice": {
     "iPhone": {
      "byCountry": {
-      "US": 297,
-      "GB": 32,
-      "CA": 30,
-      "NG": 19,
-      "IN": 19,
+      "US": 292,
+      "GB": 31,
+      "CA": 29,
+      "NG": 18,
+      "IN": 18,
       "AU": 16,
       "PK": 14,
       "DE": 14,
-      "SA": 14,
+      "SA": 13,
       "GH": 12,
       "MX": 12,
       "ZA": 11,
@@ -2628,17 +2619,17 @@
       "1.48.2": 304,
       "1.47.45": 149,
       "1.47.28": 134,
-      "1.47.3": 38,
       "1.47.42": 36,
       "1.47.41": 27,
+      "1.47.3": 18,
       "1.47.40": 13
      },
-     "units": 701
+     "units": 681
     },
     "iPad": {
      "byCountry": {
-      "US": 83,
-      "GB": 12,
+      "US": 79,
+      "GB": 11,
       "AE": 7,
       "SA": 7,
       "AU": 6,
@@ -2656,37 +2647,36 @@
       "1.48.2": 84,
       "1.47.28": 37,
       "1.47.45": 25,
-      "1.47.3": 16,
+      "1.47.3": 10,
       "1.47.41": 7,
       "1.47.42": 2,
       "1.47.40": 2
      },
-     "units": 173
+     "units": 167
     },
     "Apple TV": {
      "byCountry": {
-      "US": 159,
+      "US": 156,
       "GB": 15,
-      "CA": 13,
+      "CA": 11,
       "IE": 9,
       "AU": 6,
       "NO": 5,
       "DK": 4,
-      "FR": 4,
-      "SE": 2,
+      "FR": 3,
       "ES": 2,
       "TR": 2,
       "AT": 1,
       "FI": 1,
-      "AE": 1
+      "AE": 1,
+      "TC": 1
      },
      "byVersion": {
       "1.48.2": 100,
       "1.47.28": 79,
-      "1.47.42": 49,
-      "1.47.3": 7
+      "1.47.42": 49
      },
-     "units": 235
+     "units": 228
     },
     "Desktop": {
      "byCountry": {
@@ -2715,14 +2705,14 @@
     }
    },
    "skippedProductTypes": {
-    "F7": 10530,
-    "F3": 332
+    "F7": 10501,
+    "F3": 322
    }
   },
   "playVitals": {
    "crashRate": 0.00098,
    "crashRateDays": 20,
-   "anrRate": 0.02046,
+   "anrRate": 0.01901,
    "anrRateDays": 20
   },
   "playCrashes": [
@@ -3037,10 +3027,6 @@
   "playUsers": {
    "daily": [
     {
-     "date": "2026-11-07",
-     "users": 70.0
-    },
-    {
      "date": "2026-11-08",
      "users": 60.0
     },
@@ -3115,18 +3101,22 @@
     {
      "date": "2026-12-03",
      "users": 60.0
+    },
+    {
+     "date": "2026-12-04",
+     "users": 60.0
     }
    ],
    "byDimension": {
     "versionCode": {
-     "73": 530.0,
-     "70": 450.0
+     "73": 590.0,
+     "70": 400.0
     },
     "deviceType": {
-     "PHONE": 100.0
+     "PHONE": 50.0
     }
    },
-   "window": "2026-11-07..2026-12-04"
+   "window": "2026-11-08..2026-12-05"
   },
   "playInstalls": {
    "asOf": "2026-12-01",
@@ -3430,7 +3420,7 @@
     "en_AU": 85
    },
    "readVia": "service account",
-   "staleDays": 4,
+   "staleDays": 5,
    "monthsFound": [
     "2026-11",
     "2026-12"
@@ -3438,11 +3428,6 @@
   },
   "playDaily": {
    "ratings": [
-    {
-     "date": "2026-10-04",
-     "daily": 0.0,
-     "total": 3.6
-    },
     {
      "date": "2026-10-05",
      "daily": 0.0,
@@ -3735,6 +3720,11 @@
     },
     {
      "date": "2026-12-02",
+     "daily": 0.0,
+     "total": 3.8333
+    },
+    {
+     "date": "2026-12-03",
      "daily": 0.0,
      "total": 3.8333
     }
@@ -4417,28 +4407,28 @@
      "name": "crashMetricSet",
      "description": "App crash metrics",
      "metrics": [
-      "distinctDevices",
-      "crashRate7dUserWeighted",
-      "crashRate",
       "userPerceivedCrashRate",
       "crashRate28dUserWeighted",
       "userPerceivedCrashRate7dUserWeighted",
       "userPerceivedCrashRate28dUserWeighted",
-      "crashCount"
+      "crashCount",
+      "distinctDevices",
+      "crashRate7dUserWeighted",
+      "crashRate"
      ],
      "dimensions": [
-      "countryCode",
-      "deviceType",
-      "osVersion",
       "versionCode",
       "deviceName",
       "deviceOS",
-      "deviceModel"
+      "deviceModel",
+      "countryCode",
+      "deviceType",
+      "osVersion"
      ],
      "freshnessInfo": [
       {
        "aggregationPeriod": "HOURLY",
-       "latestDataTimestamp": "2026-12-05T14"
+       "latestDataTimestamp": "2026-12-05T23"
       },
       {
        "aggregationPeriod": "DAILY",
@@ -4450,14 +4440,47 @@
      "name": "anrMetricSet",
      "description": "App ANR (Application Not Responding) metrics",
      "metrics": [
-      "distinctDevices",
-      "userPerceivedAnrRate28dUserWeighted",
       "anrRate28dUserWeighted",
-      "anrCount",
-      "userPerceivedAnrRate7dUserWeighted",
-      "userPerceivedAnrRate",
+      "userPerceivedAnrRate28dUserWeighted",
+      "distinctDevices",
+      "anrRate7dUserWeighted",
       "anrRate",
-      "anrRate7dUserWeighted"
+      "userPerceivedAnrRate",
+      "userPerceivedAnrRate7dUserWeighted",
+      "anrCount"
+     ],
+     "dimensions": [
+      "deviceOS",
+      "deviceModel",
+      "countryCode",
+      "deviceType",
+      "osVersion",
+      "versionCode",
+      "deviceName"
+     ],
+     "freshnessInfo": [
+      {
+       "aggregationPeriod": "HOURLY",
+       "latestDataTimestamp": "2026-12-05T23"
+      },
+      {
+       "aggregationPeriod": "DAILY",
+       "latestDataTimestamp": "2026-12-04"
+      }
+     ]
+    },
+    "lmkMetricSet": {
+     "name": "lmkMetricSet",
+     "description": "Low Memory Killer metrics",
+     "metrics": [
+      "distinctDevices",
+      "userPerceivedLmkRate7dUserWeighted",
+      "userPerceivedLmkRate",
+      "lmkRate",
+      "lmkRate7dUserWeighted",
+      "userPerceivedLmkRate28dUserWeighted",
+      "lmkRate28dUserWeighted",
+      "lmkCount"
      ],
      "dimensions": [
       "deviceType",
@@ -4471,40 +4494,7 @@
      "freshnessInfo": [
       {
        "aggregationPeriod": "HOURLY",
-       "latestDataTimestamp": "2026-12-05T14"
-      },
-      {
-       "aggregationPeriod": "DAILY",
-       "latestDataTimestamp": "2026-12-04"
-      }
-     ]
-    },
-    "lmkMetricSet": {
-     "name": "lmkMetricSet",
-     "description": "Low Memory Killer metrics",
-     "metrics": [
-      "distinctDevices",
-      "lmkCount",
-      "lmkRate28dUserWeighted",
-      "userPerceivedLmkRate28dUserWeighted",
-      "lmkRate7dUserWeighted",
-      "lmkRate",
-      "userPerceivedLmkRate",
-      "userPerceivedLmkRate7dUserWeighted"
-     ],
-     "dimensions": [
-      "countryCode",
-      "deviceType",
-      "osVersion",
-      "versionCode",
-      "deviceName",
-      "deviceOS",
-      "deviceModel"
-     ],
-     "freshnessInfo": [
-      {
-       "aggregationPeriod": "HOURLY",
-       "latestDataTimestamp": "2026-12-05T14"
+       "latestDataTimestamp": "2026-12-05T23"
       },
       {
        "aggregationPeriod": "DAILY",
@@ -4633,7 +4623,7 @@
     },
     {
      "date": "2026-12-05",
-     "installs": 1
+     "installs": 2
     }
    ],
    "byCountry": [
@@ -4646,12 +4636,12 @@
      "value": 5
     },
     {
-     "key": "AU",
+     "key": "GB",
      "value": 4
     },
     {
-     "key": "GB",
-     "value": 3
+     "key": "AU",
+     "value": 4
     },
     {
      "key": "IN",
@@ -4678,14 +4668,14 @@
      "value": 1
     }
    ],
-   "total": 52,
+   "total": 53,
    "periods": [
     "2026-12",
     "2026-11"
    ],
    "noReport": [],
    "transactionTypes": {
-    "Charge": 52
+    "Charge": 53
    },
    "readVia": "Appstore Sales Reporting API (free installs are $0.00 Charge rows)",
    "console": "https://developer.amazon.com/apps-and-games/console/reports/download-center.html"
@@ -5283,29 +5273,8 @@
     "Avg Daily Viewers": 264.0,
     "Hours Streamed": 1477.0
    },
-   "tiles": [
-    "ave_minutes___visitor",
-    "average_daily_visitors",
-    "brightscript_crash_logs",
-    "brightscript_crash_logs_with_stacktraces",
-    "channel_crashes_by_product",
-    "channel_visitors_and_streaming_viewers",
-    "cumulative_net_installs",
-    "data_transfer_speeds",
-    "devices_with_channel_crashes",
-    "devices_with_channel_crashes_by_product",
-    "install_base_growth",
-    "minutes_streamed",
-    "new_installs",
-    "rebuffers-tile",
-    "rebuffers_per_streaming_hour",
-    "streaming_ratios",
-    "total_hours_streamed",
-    "uninstalls",
-    "viewership_details",
-    "visits_and_streams"
-   ],
-   "dropsRead": 3,
+   "tiles": [],
+   "dropsRead": 0,
    "unreadable": [],
    "byReport": {
     "App Engagement": {
@@ -6934,8 +6903,8 @@
    "schema": 16,
    "items": 42233,
    "playable": 41805,
-   "professionalArt": 11718,
-   "withBif": 10642,
+   "professionalArt": 11719,
+   "withBif": 10643,
    "builtAt": null
   },
   "webUsage": {
@@ -7377,37 +7346,42 @@
     },
     {
      "date": "2026-12-05",
-     "views": 1827,
-     "visits": 426
+     "views": 2707,
+     "visits": 644
+    },
+    {
+     "date": "2026-12-06",
+     "views": 141,
+     "visits": 40
     }
    ],
-   "views28d": 127726,
-   "views7d": 18309,
-   "visits28d": 48102,
-   "visits7d": 4359,
+   "views28d": 124332,
+   "views7d": 16200,
+   "visits28d": 47089,
+   "visits7d": 3991,
    "byPath": {
-    "/item": 120318,
-    "/": 68189,
-    "/browse": 64125,
-    "/search": 24802,
-    "/other": 12853,
-    "/series": 11713,
-    "/channels": 4515,
-    "/library": 3303,
-    "/surprise": 2558,
-    "/collections": 1686,
-    "/collection": 1344,
+    "/item": 120758,
+    "/": 68394,
+    "/browse": 64325,
+    "/search": 24873,
+    "/other": 12860,
+    "/series": 11769,
+    "/channels": 4525,
+    "/library": 3312,
+    "/surprise": 2569,
+    "/collections": 1693,
+    "/collection": 1349,
     "/about": 445
    },
-   "since": "2026-09-06",
+   "since": "2026-09-07",
    "splitFrom": "2026-09-10"
   },
   "webTitles": {
-   "since": "2026-09-06",
+   "since": "2026-09-07",
    "topPlayed": [
     {
      "id": "the-twilight-zone-1959-s-01-e-00-original-pilot@s1e01",
-     "count": 153
+     "count": 159
     },
     {
      "id": "charlie_chaplin_film_fest",
@@ -7423,7 +7397,7 @@
     },
     {
      "id": "the-twilight-zone-1959-s-01-e-00-original-pilot@s1e00",
-     "count": 125
+     "count": 129
     },
     {
      "id": "suddenly",
@@ -7435,7 +7409,7 @@
     },
     {
      "id": "candy1968hdchristianmarquandmoviehdmpgun.com",
-     "count": 107
+     "count": 108
     },
     {
      "id": "silent-akt-skulpturen-studienfilm-fr-bildende-knstler",
@@ -7458,12 +7432,12 @@
      "count": 83
     },
     {
-     "id": "Horror_Hotel",
-     "count": 82
+     "id": "morocco-30-1538596735589",
+     "count": 83
     },
     {
-     "id": "morocco-30-1538596735589",
-     "count": 81
+     "id": "Horror_Hotel",
+     "count": 82
     },
     {
      "id": "metropolis-1927-4-k-u-rnemls-bwry",
@@ -7471,11 +7445,11 @@
     },
     {
      "id": "the-twilight-zone-1959-s-01-e-00-original-pilot@s1e02",
-     "count": 71
+     "count": 73
     },
     {
      "id": "SantaandtheThreeBears",
-     "count": 69
+     "count": 70
     },
     {
      "id": "InvasionOfTheBeeGirls",
@@ -7483,7 +7457,7 @@
     },
     {
      "id": "The_Little_Shop_of_Horrors.mpeg",
-     "count": 68
+     "count": 69
     },
     {
      "id": "the-twilight-zone-1959-s-01-e-00-original-pilot@s1e03",
@@ -7537,7 +7511,7 @@
     },
     {
      "id": "series:the-twilight-zone-1959",
-     "count": 1040
+     "count": 1055
     },
     {
      "id": "Groundwater1935",
@@ -7557,7 +7531,7 @@
     },
     {
      "id": "series:the-addams-family-1964",
-     "count": 445
+     "count": 476
     },
     {
      "id": "series:adam-12-1968",
@@ -7596,11 +7570,11 @@
      "count": 157
     },
     {
-     "id": "Horror_Hotel",
-     "count": 155
+     "id": "Sita1080pFLAC",
+     "count": 156
     },
     {
-     "id": "Sita1080pFLAC",
+     "id": "Horror_Hotel",
      "count": 155
     },
     {
@@ -8022,15 +7996,20 @@
     },
     {
      "date": "2026-12-05",
-     "open": 535,
-     "play": 331
+     "open": 750,
+     "play": 476
+    },
+    {
+     "date": "2026-12-06",
+     "open": 54,
+     "play": 27
     }
    ],
-   "distinctPlayed": 10303,
-   "distinctOpened": 14086,
+   "distinctPlayed": 10325,
+   "distinctOpened": 14113,
    "totals": {
-    "open": 91185,
-    "play": 34478
+    "open": 91454,
+    "play": 34650
    },
    "scope": "the WEBSITE only — the apps collect nothing, and they are most of the audience, so this is a sample rather than the platform"
   },
@@ -10989,16 +10968,18 @@
   "searchIndex": {
    "published": 42233,
    "sampled": 150,
-   "indexedShare": 0.967,
+   "indexedShare": 0.96,
    "byState": {
-    "Submitted and indexed": 145,
+    "Submitted and indexed": 144,
     "URL is unknown to Google": 3,
-    "Discovered - currently not indexed": 2
+    "Crawled - currently not indexed": 1,
+    "Discovered - currently not indexed": 1,
+    "Page with redirect": 1
    },
    "faults": [],
    "examples": [
     {
-     "url": "https://archivewatch.org/item/NIX-LV-1998-00030/",
+     "url": "https://archivewatch.org/item/esperanza-1949/",
      "state": "URL is unknown to Google",
      "verdict": "NEUTRAL",
      "lastCrawl": null,
@@ -11006,7 +10987,31 @@
      "googleCanonical": null
     },
     {
-     "url": "https://archivewatch.org/item/TheMyteryOfTheHoodedHorseman/",
+     "url": "https://archivewatch.org/item/b6Fb44N5TWYLBVlaRAc5Fki3LmaOlz/",
+     "state": "URL is unknown to Google",
+     "verdict": "NEUTRAL",
+     "lastCrawl": null,
+     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+     "googleCanonical": null
+    },
+    {
+     "url": "https://archivewatch.org/item/watch-roundhay-garden-scene-1888-online-free-movies-full-movie/",
+     "state": "Crawled - currently not indexed",
+     "verdict": "NEUTRAL",
+     "lastCrawl": "2026-10-03T05:46:01Z",
+     "fetch": "SUCCESSFUL",
+     "googleCanonical": "https://archivewatch.org/item/watch-roundhay-garden-scene-1888-online-free-movies-full-movie/"
+    },
+    {
+     "url": "https://archivewatch.org/item/78524-man-into-space-part-1-vwr/",
+     "state": "URL is unknown to Google",
+     "verdict": "NEUTRAL",
+     "lastCrawl": null,
+     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+     "googleCanonical": null
+    },
+    {
+     "url": "https://archivewatch.org/item/idolos-de-la-radio-1934/",
      "state": "Discovered - currently not indexed",
      "verdict": "NEUTRAL",
      "lastCrawl": null,
@@ -11014,28 +11019,12 @@
      "googleCanonical": null
     },
     {
-     "url": "https://archivewatch.org/item/super-solar-storm-on-this-week-nasa-gR3A0IhsP48/",
-     "state": "Discovered - currently not indexed",
+     "url": "https://archivewatch.org/item/gov.archives.arc.36688.r2/",
+     "state": "Page with redirect",
      "verdict": "NEUTRAL",
-     "lastCrawl": null,
-     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-     "googleCanonical": null
-    },
-    {
-     "url": "https://archivewatch.org/item/NASAKennedy-Qkk6ufuagSA/",
-     "state": "URL is unknown to Google",
-     "verdict": "NEUTRAL",
-     "lastCrawl": null,
-     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-     "googleCanonical": null
-    },
-    {
-     "url": "https://archivewatch.org/item/0236_1936_All-American_Soap_Box_Derby_The_M00272_07_41_13_00/",
-     "state": "URL is unknown to Google",
-     "verdict": "NEUTRAL",
-     "lastCrawl": null,
-     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-     "googleCanonical": null
+     "lastCrawl": "2026-10-21T05:10:38Z",
+     "fetch": "SUCCESSFUL",
+     "googleCanonical": "https://archivewatch.org/item/gov.archives.arc.36688.r1/"
     }
    ],
    "since": "2026-09-25"
@@ -11401,65 +11390,77 @@
      "date": "2026-12-05",
      "rooms": 0,
      "guests": 0
+    },
+    {
+     "date": "2026-12-06",
+     "rooms": 0,
+     "guests": 0
     }
    ],
    "roomsSince": "2026-09-25",
    "youtubeDaily": [
     {
-     "date": "2026-09-18",
-     "calls": 38,
-     "errors": 15,
-     "units": 38,
-     "lives": 0
-    },
-    {
      "date": "2026-09-19",
-     "calls": 430,
-     "errors": 31,
-     "units": 2096,
-     "lives": 10
+     "calls": 275,
+     "errors": 46,
+     "units": 1059,
+     "lives": 4
     },
     {
      "date": "2026-09-20",
-     "calls": 104,
+     "calls": 261,
      "errors": 0,
-     "units": 1721,
-     "lives": 11
+     "units": 2319,
+     "lives": 14
     },
     {
      "date": "2026-09-21",
-     "calls": 101,
-     "errors": 2,
-     "units": 1130,
-     "lives": 7
+     "calls": 125,
+     "errors": 0,
+     "units": 1595,
+     "lives": 10
     },
     {
      "date": "2026-09-22",
-     "calls": 76,
-     "errors": 0,
-     "units": 76,
+     "calls": 12,
+     "errors": 2,
+     "units": 12,
      "lives": 0
     },
     {
      "date": "2026-09-23",
-     "calls": 111,
+     "calls": 187,
      "errors": 2,
-     "units": 307,
+     "units": 383,
      "lives": 1
     },
     {
      "date": "2026-09-24",
-     "calls": 1995,
+     "calls": 1796,
      "errors": 3,
-     "units": 11088,
-     "lives": 15
+     "units": 10125,
+     "lives": 13
+    },
+    {
+     "date": "2026-09-25",
+     "calls": 199,
+     "errors": 0,
+     "units": 963,
+     "lives": 2
     },
     {
      "date": "2026-09-26",
-     "calls": 262,
+     "calls": 139,
      "errors": 0,
-     "units": 2174,
-     "lives": 5
+     "units": 728,
+     "lives": 1
+    },
+    {
+     "date": "2026-09-27",
+     "calls": 123,
+     "errors": 0,
+     "units": 1446,
+     "lives": 4
     },
     {
      "date": "2026-10-01",
@@ -11470,10 +11471,17 @@
     },
     {
      "date": "2026-10-03",
-     "calls": 794,
+     "calls": 785,
      "errors": 0,
-     "units": 3418,
+     "units": 3409,
      "lives": 1
+    },
+    {
+     "date": "2026-10-04",
+     "calls": 9,
+     "errors": 0,
+     "units": 9,
+     "lives": 0
     }
    ],
    "youtubeByMethod": {
@@ -11547,56 +11555,55 @@
    "livesNote": "YouTube sign-in shows only",
    "daily": [
     {
-     "date": "2026-09-18",
-     "lives": 0,
-     "units": 38
-    },
-    {
      "date": "2026-09-19",
-     "lives": 10,
-     "units": 2096
+     "lives": 4,
+     "units": 1059
     },
     {
      "date": "2026-09-20",
-     "lives": 11,
-     "units": 1721
+     "lives": 14,
+     "units": 2319
     },
     {
      "date": "2026-09-21",
-     "lives": 7,
-     "units": 1130
+     "lives": 10,
+     "units": 1595
     },
     {
      "date": "2026-09-22",
      "lives": 0,
-     "units": 76
+     "units": 12
     },
     {
      "date": "2026-09-23",
      "lives": 1,
-     "units": 307
+     "units": 383
     },
     {
      "date": "2026-09-24",
-     "lives": 15,
-     "units": 11088
+     "lives": 13,
+     "units": 10125
     },
     {
      "date": "2026-09-25",
      "rooms": 1,
-     "guests": 1
+     "guests": 1,
+     "lives": 2,
+     "units": 963
     },
     {
      "date": "2026-09-26",
      "rooms": 12,
      "guests": 10,
-     "lives": 5,
-     "units": 2174
+     "lives": 1,
+     "units": 728
     },
     {
      "date": "2026-09-27",
      "rooms": 0,
-     "guests": 0
+     "guests": 0,
+     "lives": 4,
+     "units": 1446
     },
     {
      "date": "2026-09-28",
@@ -11630,12 +11637,14 @@
      "rooms": 3,
      "guests": 3,
      "lives": 1,
-     "units": 3418
+     "units": 3409
     },
     {
      "date": "2026-10-04",
      "rooms": 0,
-     "guests": 0
+     "guests": 0,
+     "lives": 0,
+     "units": 9
     },
     {
      "date": "2026-10-05",
@@ -11944,6 +11953,11 @@
     },
     {
      "date": "2026-12-05",
+     "rooms": 0,
+     "guests": 0
+    },
+    {
+     "date": "2026-12-06",
      "rooms": 0,
      "guests": 0
     }
@@ -12425,23 +12439,30 @@
     },
     {
      "date": "2026-12-05",
-     "signin": 27,
-     "play": 56,
-     "channel": 162,
+     "signin": 37,
+     "play": 57,
+     "channel": 185,
+     "mcp": 56
+    },
+    {
+     "date": "2026-12-06",
+     "signin": 3,
+     "play": 0,
+     "channel": 17,
      "mcp": 0
     }
    ],
    "since": "2026-09-27",
    "last28": {
-    "signin": 3952,
-    "play": 683,
-    "channel": 63533,
-    "mcp": 75
+    "signin": 3899,
+    "play": 680,
+    "channel": 61950,
+    "mcp": 131
    },
    "prev28": {
-    "signin": 727,
-    "play": 1537,
-    "channel": 3859,
+    "signin": 758,
+    "play": 1505,
+    "channel": 5118,
     "mcp": 2
    }
   }
@@ -12527,222 +12548,222 @@
   "apple_stores": {
    "ok": true,
    "note": "3 Apple platform(s)",
-   "at": "2026-12-05T17:16:26+00:00"
+   "at": "2026-12-06T01:40:39+00:00"
   },
   "apple_reviews": {
    "ok": true,
    "note": "8 review(s)",
-   "at": "2026-12-05T17:16:27+00:00"
+   "at": "2026-12-06T01:40:40+00:00"
   },
   "apple_rating": {
    "ok": true,
    "note": "4.3 from 10",
-   "at": "2026-12-05T17:16:27+00:00"
+   "at": "2026-12-06T01:40:40+00:00"
   },
   "apple_performance": {
    "ok": true,
    "note": "Apple has not aggregated enough device data yet",
-   "at": "2026-12-05T17:16:27+00:00"
+   "at": "2026-12-06T01:40:41+00:00"
   },
   "apple_downloads": {
    "ok": true,
-   "note": "1153 first-time download(s) over 31 day(s), 4 device type(s), 91 country/countries; skipped 10862 unit(s) across 2 other product type(s)",
-   "at": "2026-12-05T17:16:52+00:00"
+   "note": "1120 first-time download(s) over 30 day(s), 4 device type(s), 91 country/countries; skipped 10823 unit(s) across 2 other product type(s)",
+   "at": "2026-12-06T01:41:03+00:00"
   },
   "play_stores": {
    "ok": true,
    "note": "3 track(s)",
-   "at": "2026-12-05T17:16:54+00:00"
+   "at": "2026-12-06T01:41:06+00:00"
   },
   "play_reviews": {
    "ok": true,
    "note": "0 review(s) in Play's 7-day window",
-   "at": "2026-12-05T17:16:54+00:00"
+   "at": "2026-12-06T01:41:06+00:00"
   },
   "play_vitals": {
    "ok": true,
-   "note": "crashRate=0.00098, anrRate=0.02046",
-   "at": "2026-12-05T17:16:56+00:00"
+   "note": "crashRate=0.00098, anrRate=0.01901",
+   "at": "2026-12-06T01:41:08+00:00"
   },
   "play_crashes": {
    "ok": true,
    "note": "20 cluster(s), 16 still on build 73",
-   "at": "2026-12-05T17:17:22+00:00"
+   "at": "2026-12-06T01:41:33+00:00"
   },
   "play_users": {
    "ok": true,
    "note": "20 day(s) of users, 2 dimension(s)",
-   "at": "2026-12-05T17:17:25+00:00"
+   "at": "2026-12-06T01:41:38+00:00"
   },
   "play_reports": {
    "ok": true,
-   "note": "2121 install(s) over 28 day(s) to 2026-12-01 (4d behind — Play's normal reporting lag), 7 report(s)",
-   "at": "2026-12-05T17:17:32+00:00"
+   "note": "2121 install(s) over 28 day(s) to 2026-12-01 (5d behind — Play's normal reporting lag), 7 report(s)",
+   "at": "2026-12-06T01:41:47+00:00"
   },
   "play_daily_exports": {
    "ok": true,
-   "note": "ratings: 63 day(s) to 2026-12-02, crashes: 43 day(s) to 2026-12-03",
-   "at": "2026-12-05T17:17:33+00:00"
+   "note": "ratings: 64 day(s) to 2026-12-03, crashes: 43 day(s) to 2026-12-03",
+   "at": "2026-12-06T01:41:48+00:00"
   },
   "play_rating": {
    "ok": true,
-   "note": "3.83 from an uncounted number of rating(s), via Play's daily export to 2026-12-02",
-   "at": "2026-12-05T17:17:33+00:00"
+   "note": "3.83 from an uncounted number of rating(s), via Play's daily export to 2026-12-03",
+   "at": "2026-12-06T01:41:49+00:00"
   },
   "play_acquisition": {
    "ok": true,
    "note": "1813 acquisition(s) from 3515 visitor(s) to 2026-11-30, 52% conversion",
-   "at": "2026-12-05T17:17:50+00:00"
+   "at": "2026-12-06T01:42:02+00:00"
   },
   "play_listing_manual": {
    "ok": true,
    "note": "1180 install click(s) to 2026-10-03, read by hand on 2026-10-07",
-   "at": "2026-12-05T17:17:50+00:00"
+   "at": "2026-12-06T01:42:02+00:00"
   },
   "amazon_vitals": {
    "ok": true,
    "note": "3 metric set(s) with data, 0 empty",
-   "at": "2026-12-05T17:17:52+00:00"
+   "at": "2026-12-06T01:42:04+00:00"
   },
   "amazon_installs": {
    "ok": true,
-   "note": "52 install(s) across 2 month(s), 10 countries",
-   "at": "2026-12-05T17:17:52+00:00"
+   "note": "53 install(s) across 2 month(s), 10 countries",
+   "at": "2026-12-06T01:42:05+00:00"
   },
   "amazon_live": {
    "ok": true,
    "note": "versionCode 73 is live on Fire TV",
-   "at": "2026-12-05T17:18:03+00:00"
+   "at": "2026-12-06T01:42:15+00:00"
   },
   "roku_engagement": {
    "ok": true,
-   "note": "3 drop(s), 7 day(s), 20 tile(s) from 3 report(s) [App Engagement, App Health, Viewership Summary]",
-   "at": "2026-12-05T17:18:04+00:00"
+   "note": "no delivery waiting — the schedule fires daily at 06:00, so this is normal between runs",
+   "at": "2026-12-06T01:42:15+00:00"
   },
   "manual_stores": {
    "ok": true,
    "note": "5 declared store(s), 2 version(s) read rather than declared",
-   "at": "2026-12-05T17:18:04+00:00"
+   "at": "2026-12-06T01:42:15+00:00"
   },
   "social_program": {
    "ok": true,
-   "note": "485 post(s) across 5 platform(s), 259 measured",
-   "at": "2026-12-05T17:18:04+00:00"
+   "note": "490 post(s) across 5 platform(s), 262 measured",
+   "at": "2026-12-06T01:42:15+00:00"
   },
   "social_reach": {
    "ok": true,
    "note": "bluesky=53, mastodon=0, instagram=1",
-   "at": "2026-12-05T17:18:06+00:00"
+   "at": "2026-12-06T01:42:16+00:00"
   },
   "social_replies": {
    "ok": true,
    "note": "2 reply/mention notification(s)",
-   "at": "2026-12-05T17:18:07+00:00"
+   "at": "2026-12-06T01:42:17+00:00"
   },
   "social_liveness": {
    "ok": true,
-   "note": "66 live, 0 deleted, 54 could not be checked",
-   "at": "2026-12-05T17:18:16+00:00"
+   "note": "65 live, 0 deleted, 55 could not be checked",
+   "at": "2026-12-06T01:42:27+00:00"
   },
   "youtube_channel": {
    "ok": true,
    "note": "stats need youtube.readonly (the token is upload-only, by design), 0 comment(s)",
-   "at": "2026-12-05T17:18:17+00:00"
+   "at": "2026-12-06T01:42:29+00:00"
   },
   "mentions_reddit": {
    "ok": false,
    "note": "HTTP Error 404: Not Found",
-   "at": "2026-12-05T17:18:18+00:00"
+   "at": "2026-12-06T01:42:29+00:00"
   },
   "mentions_hn": {
    "ok": true,
    "note": "0 kept of 0",
-   "at": "2026-12-05T17:18:18+00:00"
+   "at": "2026-12-06T01:42:29+00:00"
   },
   "mentions_lemmy": {
    "ok": true,
    "note": "0 kept",
-   "at": "2026-12-05T17:18:19+00:00"
+   "at": "2026-12-06T01:42:31+00:00"
   },
   "mentions_news": {
    "ok": true,
    "note": "0 kept",
-   "at": "2026-12-05T17:18:20+00:00"
+   "at": "2026-12-06T01:42:31+00:00"
   },
   "mentions_bluesky": {
    "ok": true,
    "note": "4 kept",
-   "at": "2026-12-05T17:18:21+00:00"
+   "at": "2026-12-06T01:42:32+00:00"
   },
   "mentions_mastodon": {
    "ok": true,
    "note": "1 kept",
-   "at": "2026-12-05T17:18:25+00:00"
+   "at": "2026-12-06T01:42:36+00:00"
   },
   "github": {
    "ok": true,
    "note": "2 star(s), 3 open issue(s), 2 from outside",
-   "at": "2026-12-05T17:18:26+00:00"
+   "at": "2026-12-06T01:42:37+00:00"
   },
   "workflows": {
    "ok": true,
    "note": "0 finding(s), 0 urgent",
-   "at": "2026-12-05T17:19:33+00:00"
+   "at": "2026-12-06T01:44:03+00:00"
   },
   "catalog": {
    "ok": true,
    "note": "42233 items, schema 16",
-   "at": "2026-12-05T17:19:33+00:00"
+   "at": "2026-12-06T01:44:04+00:00"
   },
   "web_usage": {
    "ok": true,
-   "note": "316197 route view(s) and 102770 visit(s) over 88 day(s), 14 surface(s)",
-   "at": "2026-12-05T17:19:33+00:00"
+   "note": "317218 route view(s) and 103028 visit(s) over 89 day(s), 14 surface(s)",
+   "at": "2026-12-06T01:44:04+00:00"
   },
   "web_titles": {
    "ok": true,
-   "note": "10303 film(s) played, 14086 opened, over 83 day(s)",
-   "at": "2026-12-05T17:19:46+00:00"
+   "note": "10325 film(s) played, 14113 opened, over 84 day(s)",
+   "at": "2026-12-06T01:44:14+00:00"
   },
   "search_console": {
    "ok": true,
    "note": "7216 clicks / 219184 impressions in 28 days to 2026-12-03 (prior 28: 6132 / 189729)",
-   "at": "2026-12-05T17:19:51+00:00"
+   "at": "2026-12-06T01:44:19+00:00"
   },
   "search_index": {
    "ok": true,
-   "note": "145/150 sampled film pages indexed of 42,233 published; 0 technical fault(s)",
-   "at": "2026-12-05T17:21:51+00:00"
+   "note": "144/150 sampled film pages indexed of 42,233 published; 0 technical fault(s)",
+   "at": "2026-12-06T01:46:19+00:00"
   },
   "together_rooms": {
    "ok": true,
    "note": "32 room(s), 35 guest join(s) since the tally began",
-   "at": "2026-12-05T17:21:51+00:00"
+   "at": "2026-12-06T01:46:19+00:00"
   },
   "youtube_usage": {
    "ok": true,
-   "note": "52 YouTube broadcast(s) in 90 days; peak quota day 11,088/10,000 units",
-   "at": "2026-12-05T17:21:52+00:00"
+   "note": "52 YouTube broadcast(s) in 90 days; peak quota day 10,125/10,000 units",
+   "at": "2026-12-06T01:46:21+00:00"
   },
   "together_summary": {
    "ok": true,
    "note": "28 days: {'rooms': 0, 'guests': 0, 'lives': 0}",
-   "at": "2026-12-05T17:21:52+00:00"
+   "at": "2026-12-06T01:46:21+00:00"
   },
   "feeds_usage": {
    "ok": true,
-   "note": "28 days: 3952 player sign-in(s), 683 play(s), 63533 channel tune(s), 75 assistant call(s)",
-   "at": "2026-12-05T17:21:52+00:00"
+   "note": "28 days: 3899 player sign-in(s), 680 play(s), 61950 channel tune(s), 131 assistant call(s)",
+   "at": "2026-12-06T01:46:21+00:00"
   },
   "distribution": {
    "ok": true,
    "note": "App Store: 8 rated",
-   "at": "2026-12-05T17:21:52+00:00"
+   "at": "2026-12-06T01:46:21+00:00"
   },
   "asks": {
    "ok": true,
    "note": "0 request(s), 8 bit(s) of praise",
-   "at": "2026-12-05T17:21:52+00:00"
+   "at": "2026-12-06T01:46:21+00:00"
   }
  },
  "_apply": true,
@@ -14300,9 +14321,27 @@
    "filmPagesIndexed": 0.967,
    "searchClicks28d": 7216,
    "urgent": 0
+  },
+  {
+   "date": "2026-12-06",
+   "appleRating": 4.3,
+   "appleRatings": 10,
+   "playRating": 3.83,
+   "playRatings": null,
+   "reviews": 10,
+   "mentions": 13,
+   "posts": 120,
+   "likes": 5,
+   "followers": 54,
+   "stars": 2,
+   "views14d": null,
+   "catalogItems": 42233,
+   "filmPagesIndexed": 0.96,
+   "searchClicks28d": 7216,
+   "urgent": 0
   }
  ],
- "generatedAt": "2026-12-05T17:21:52+00:00",
+ "generatedAt": "2026-12-06T01:46:21+00:00",
  "repoVersion": "1.48.4",
  "repoBuild": "2202",
  "_": "Written by tools/pulse_collect.py. `history` is the series and is append-only per day; everything else is the latest reading. A source that could not answer says so in `sources` — never assume a zero."
