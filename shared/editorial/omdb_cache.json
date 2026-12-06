@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "OMDb lookup results keyed by IMDb ID. Positive = poster_url; negative = null (so we don't burn daily quota retrying items OMDb doesn't have). Populated by the scheduled omdb-backfill GitHub Action + local runs of tools/omdb_backfill.py. The exporter overlays this cache over DB rows at export time.",
-  "updated_at": "2026-12-05T10:48:44Z",
+  "updated_at": "2026-12-06T10:28:29Z",
   "entries": {
     "tt0007613": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BYzUwNTY4NWUtNGRhMy00YjVmLWEyNmQtYTQyNWQyNDZhNjFmXkEyXkFqcGc@._V1_SX300.jpg",
@@ -33844,11 +33844,11 @@
     },
     "nm0101038": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm0101038\" to type \\'Double\\''",
-      "last_tried": "2026-12-05T10:48:44Z"
+      "last_tried": "2026-12-06T10:28:29Z"
     },
     "nm1947784": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm1947784\" to type \\'Double\\''",
-      "last_tried": "2026-12-05T10:48:44Z"
+      "last_tried": "2026-12-06T10:28:29Z"
     },
     "tt0000046": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BZWM2N2MzMGMtNzNkNi00OTc2LTg5NDQtNWViNTA2MGIwNmFhXkEyXkFqcGdeQXVyNTI2NTY2MDI@._V1_SX300.jpg",
@@ -412558,6 +412558,504 @@
         "mc": 80
       },
       "fetched_at": "2026-12-04T03:15:46Z",
+      "schema": 4
+    },
+    "tt0066787": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMDg5NTBjNjgtY2JlNi00ODJjLTlhMzQtNzgzNDYwZjNhYjA1XkEyXkFqcGc@._V1_QL75_UY562_CR21,0,380,562_.jpg",
+      "imdb_rating": 7.2,
+      "imdb_votes": 216,
+      "content_rating": "Not Rated",
+      "plot": "Aashad Ka Ek Din is an adaptation of the play that is based on Kalidasa's life in three acts. Kalidasa is renowned as one of the greatest writers, poets and dramatists in the history of Sanskrit language.",
+      "runtime_min": 114,
+      "director": "Mani Kaul",
+      "actors": [
+        "Rekha Sabnis",
+        "Arun Khopkar",
+        "Om Shivpuri"
+      ],
+      "genres": [
+        "Biography",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0077850": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZWE3OTE5NDgtNzQ3Mi00YjZjLWJhZGItYzA4M2M1NGU3YzQ1XkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg",
+      "imdb_rating": 5.2,
+      "imdb_votes": 549,
+      "content_rating": "PG",
+      "plot": "Fighting sequences and drama of the famed martial arts icon grace this biopic as he goes from Hong Kong, to studying at the University of Washington in Seattle, to California, and the beginnings of his Hollywood career. As he continues his film career after his return to Hong Kong, the many fight challenges to him are featured from Thailand to Italy. Bruce's family is briefly featured along with his real life long best friend Little Unicorn (who portrays himself). While liberties have been taken (as in any biopic), this is a chronologically correct depiction of his rise-to-fame to his untimely demise.",
+      "runtime_min": 90,
+      "director": "See-Yuen Ng",
+      "actors": [
+        "Bruce Li",
+        "David Chow",
+        "Kuei Chang"
+      ],
+      "genres": [
+        "Action",
+        "Adventure",
+        "Biography"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0079023": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMDU1ODdlZDMtYmFhZi00NTAzLWE2NDYtNGU5NzUxMGNiYTE2XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.5,
+      "imdb_votes": 494,
+      "content_rating": "Not Rated",
+      "plot": "Two segments. The first one arranges six stories from Cesare Pavese's \"Dialoghi con Leucò\", taken from classical mythology. The second segment is taken from Pavese's novel \"La luna e i falò\": after WWII the emigrant 'The Bastard' comes back to his village in the Langhe (northern Italy) to find that everyone he knew has died and the war has deeply changed relationships between people.",
+      "runtime_min": 104,
+      "director": "Danièle Huillet, Jean-Marie Straub",
+      "actors": [
+        "Olimpia Carlisi",
+        "Guido Lombardi",
+        "Gino Felici"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0080397": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNGZmMjg4YjEtYTFjYi00NTMyLTgyMzgtYzE2MTE5ZTg5YmZkXkEyXkFqcGc@._V1_QL75_UX380_CR0,9,380,562_.jpg",
+      "imdb_rating": 7.2,
+      "imdb_votes": 5300,
+      "content_rating": "R",
+      "plot": "Made during Writer, Producer, and Director Ingmar Bergman's tax-related exile in Germany, the movie continues the story of Katarina (Christine Buchegger) and Peter Egermann (Robert Atzorn), the feuding, childless, professional couple who appear in one episode of \"Scenes From A Marriage\". After Peter perpetrates a horrendous crime in its first scene, the rest of the movie consists of a non-linear examination of his motivations, incorporating a police psychological investigation, scenes from the Egermanns' married life, and dream sequences.",
+      "runtime_min": 104,
+      "director": "Ingmar Bergman",
+      "actors": [
+        "Robert Atzorn",
+        "Christine Buchegger",
+        "Martin Benrath"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": {
+        "rt": 67
+      },
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0093426": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYjRlZmM0NjYtODQ0Ny00ZDY0LWExZTUtM2FmZWQyNjUwNmU3XkEyXkFqcGc@._V1_QL75_UY562_CR10,0,380,562_.jpg",
+      "imdb_rating": 7.4,
+      "imdb_votes": 2850,
+      "content_rating": null,
+      "plot": "Hong Kong native Jennifer (Cherie Chung) moves to New York City to study for her Master's Degree and to reunite with her boyfriend Vincent (Danny Chan Bak-Keung). There she meets her very distant relative Samuel Pang (Yun-Fat Chow), a street-smart and wise-talking waiter-by-day and gambler-by-night, who helps her settle into her apartment building on the outskirts of Brooklyn. When Jennifer discovers that Vincent is being unfaithful, she nearly halts all her plans, but Pang talks sense into her and helps her adapt to her new life in the Big Apple without Vincent--which results in an unlikely relationship.",
+      "runtime_min": 98,
+      "director": "Mabel Cheung",
+      "actors": [
+        "Chow Yun-Fat",
+        "Cherie Chung",
+        "Danny Bak-Keung Chan"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0098691": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZGEwMjFkNWMtYjFjOC00OTMzLTg4NzktYWY0YjYxYmFkZjkzXkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg",
+      "imdb_rating": 5.9,
+      "imdb_votes": 4392,
+      "content_rating": "Not Rated",
+      "plot": "At the end of the Vietnam war, Cheung goes to Saigon, intent on bringing his uncle and cousin back to Hong Kong. In Saigon, Cheung meets beautiful gangleader Chow, and relies on her help for their safe return. A love triangle develops between the cousins and Chow Further complicating matters, Chow's lover Ho, a gang leader, appears Ho deports the cousins, and kills their uncle. Cheung and his cousin return to Vietnam seeking revenge, while Chow and Ho also become entangled with a local vietnamese warlord. Chow tries to stop the battle, but the warlord kills Chow and Ho. Just before her death Chow gives the cousins the last two air tickets with which to leave Vietnam",
+      "runtime_min": 105,
+      "director": "Hark Tsui",
+      "actors": [
+        "Chow Yun-Fat",
+        "Tony Ka Fai Leung",
+        "Anita Mui"
+      ],
+      "genres": [
+        "Action",
+        "Crime",
+        "War"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0100777": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYjk5YWI3NDAtOGQzZi00YjZkLWJkMzctZDdhMmZhYTBmMzc5XkEyXkFqcGc@._V1_QL75_UY562_CR9,0,380,562_.jpg",
+      "imdb_rating": 7.3,
+      "imdb_votes": 2403,
+      "content_rating": null,
+      "plot": "A story of a bank heist that almost ended in disaster (for the robbers) until their getaway driver Wah Dee (Andy Lau) took a young woman Jo Jo(Jacklyn Wu) hostage. After preventing her from getting killed by his accomplices, both began a forbidden relationship causing mayhem and chaos for their friends and family.",
+      "runtime_min": 92,
+      "director": "Benny Chan",
+      "actors": [
+        "Andy Lau",
+        "Chien-Lien Wu",
+        "Man-Tat Ng"
+      ],
+      "genres": [
+        "Action",
+        "Crime",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0109325": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNWEwNDJiZDgtMjJmNy00ODA4LThiZWYtZmQyNzY2Yzg2OTFmXkEyXkFqcGdeQXVyNTM0MDc1ODE@._V1_SX300.jpg",
+      "imdb_rating": 5.4,
+      "imdb_votes": 60,
+      "content_rating": null,
+      "plot": "Suraj a painter who is called to paint Asha's adult image who was lost in her childhood but the housemaid requests him not to do as there is motive of killing behind this so to bluff the culprits Suraj paints image of his dead wife Chanda.",
+      "runtime_min": 152,
+      "director": "K. Subhash",
+      "actors": [
+        "Govinda",
+        "Madhoo",
+        "Ayesha Jhulka"
+      ],
+      "genres": [
+        "Action",
+        "Crime",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0112459": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYzNiNzI4MTUtMzhmNC00ZGVkLTk0ZDktM2FkM2QzYzEzOTViXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.6,
+      "imdb_votes": 1441,
+      "content_rating": "Not Rated",
+      "plot": "Badal comes from a rural village to take an enrollment into a college in the city. He meets his fellow collegian, Tina Oberoi and both gets acquainted with each other and after a few misgivings both fall in love with each other; only to learn that Tina's wealthy father, Dinesh Oberoi is against this relationship. Dinesh attempt to malign Badal's reputation by accusing him of raping a female but Tina testify in favor of Badal. Dinesh then make an attempt to bribe Badal with money but Badal refuses and continues to meet with Tina. When things goes out of hand Dinesh decides to hire a corrupt Assistant Commissioner of Police Neghi to kill Badal. Neghi then decides that he will go to any length to complete the task assign to him.",
+      "runtime_min": 166,
+      "director": "Rajkumar Santoshi",
+      "actors": [
+        "Bobby Deol",
+        "Twinkle Khanna",
+        "Raj Babbar"
+      ],
+      "genres": [
+        "Action",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0149859": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": null,
+      "director": "Cosmo Anzilotti",
+      "actors": [
+        "Lionel G. Wilson"
+      ],
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0186012": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOWFiZDgyNTYtNjkwMC00NTRjLWIyOWEtMmJmZjJkNjE0ODFlXkEyXkFqcGdeQXVyOTc2Mzg5OQ@@._V1_SX300.jpg",
+      "imdb_rating": 7.4,
+      "imdb_votes": 40,
+      "content_rating": null,
+      "plot": "A delinquent confronts the police shooting them with a machine gun from a first floor and from time to time he shoots down a policeman. The one who directs the police realizes the futility of their efforts and suspends the fire.",
+      "runtime_min": 90,
+      "director": "Hugo del Carril",
+      "actors": [
+        "Hugo del Carril",
+        "Roberto Escalada",
+        "Elina Colomer"
+      ],
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0192994": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZGE0YzJiYWMtYTcyOS00Y2JhLTlhN2QtYjcwYmM3YzlkM2Q2XkEyXkFqcGdeQXVyNjU0ODkwMTU@._V1_SX300.jpg",
+      "imdb_rating": 7.1,
+      "imdb_votes": 12,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 110,
+      "director": "René Múgica",
+      "actors": [
+        "Ignacio Quirós",
+        "Enrique Liporace",
+        "Héctor Pellegrini"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0199514": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOGI2OTg0ZjQtN2UzMy00YTAyLTkyZDQtMzUxNWQ3OWQyOWM5XkEyXkFqcGdeQXVyMjM5NDM1MTE@._V1_SX300.jpg",
+      "imdb_rating": 7.8,
+      "imdb_votes": 9,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 90,
+      "director": "Luis Saslavsky, Miguel Ángel Lumaldo",
+      "actors": [
+        "Daniel Fanego",
+        "Eva Franco",
+        "Eduardo Galán"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0200689": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOWM0MmVlMzUtYTg2MS00Zjc4LWFmN2MtNGE3ZDEzNmQwZDVjXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.4,
+      "imdb_votes": 282,
+      "content_rating": null,
+      "plot": "Kang-Yi is a teenage girl who lives in an apartment building in the port city of Keelung. Most of her family, and the people in the apartment, are blind, and she helps them out. Ah Ping, who was brought up on the mainland and only speaks Mandarin, comes back to Taiwan after dropping out of military academy. He stays in the same building, and starts to date Kang-Yi. This annoys one of her classmates, who claims she is his girl, and he gets his gang of thugs to bully Ah Ping.",
+      "runtime_min": 104,
+      "director": "Tso-chi Chang",
+      "actors": [
+        "Kang-i Lee",
+        "Ming-shiou Tsai",
+        "Bau-huei Shie"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0206649": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 90,
+      "director": "Jorge Preloran",
+      "actors": [],
+      "genres": [
+        "Documentary"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0219797": {
+      "poster_url": null,
+      "imdb_rating": 5.4,
+      "imdb_votes": 19,
+      "content_rating": null,
+      "plot": "After receiving an important inheritance, a man decides to use the money to pay off Argentina's national debt.",
+      "runtime_min": 98,
+      "director": "Pablo Olivo",
+      "actors": [
+        "Héctor Alterio",
+        "Eduardo Bergara Leumann",
+        "Luisina Brando"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0225515": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOTVkNWVjOTAtYmYyYi00NmZkLTlhNDAtOTU1YTViZjQ0NWU2XkEyXkFqcGdeQXVyNDUzOTQ5MjY@._V1_SX300.jpg",
+      "imdb_rating": 5.3,
+      "imdb_votes": 1226,
+      "content_rating": "Not Rated",
+      "plot": "Two brothers -- Ranvir and Rajvir along with their parents move to Mumbai. They endure numerous hardships, but their will to survive prevails and they succeed. Soon, their parents pass away, leaving young Rajvir in the care of Ranvir. Now wealthy beyond any means, Ranvir runs the business and Rajvir lives recklessly. When Rajvir falls in love, Ranvir arranges his marriage, but to his dismay finds out that he has arranged his brother to marry the girl he loves.",
+      "runtime_min": 188,
+      "director": "Sunny Deol",
+      "actors": [
+        "Sunny Deol",
+        "Bobby Deol",
+        "Urmila Matondkar"
+      ],
+      "genres": [
+        "Drama",
+        "Musical",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0264610": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNzM0MjE1ZTgtODVjZi00YWM4LTg0NTAtMDk2ZWRkMDQ2YWQ5XkEyXkFqcGdeQXVyMjQ0NzgwNzY@._V1_SX300.jpg",
+      "imdb_rating": 6.3,
+      "imdb_votes": 12,
+      "content_rating": null,
+      "plot": "A girl and her fantasy universe in a brick oven.",
+      "runtime_min": 85,
+      "director": "Jorge Zuhair Jury",
+      "actors": [
+        "Rodolfo Bebán",
+        "Raúl Lavié",
+        "Juanita Lara"
+      ],
+      "genres": [
+        "Drama",
+        "Fantasy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0315357": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BN2FjZjIwYWEtNzZmYi00OWZhLTkzYmEtMjg4ZTYwZjdmMWIyXkEyXkFqcGdeQXVyMDMyNzk2Mg@@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "Kid Gavilan WHEN KID Gavilan, born Gerardo Gonzalez, returned to the United States for good in 1947, he escaped Fidel Castro's revolution and the eventual rise of communism. His move to American was Cuba's loss but boxing's gain. Gavilan, known as the Cuban Hawk, emerged as a top fighter after twice beating lightweight champion Ike Williams in non-title bouts. He challenged for the welterweight crown in 1949, but the mighty champion Sugar Ray Robinson emerged victorious. The loss did not stop Gavilan's quest for the crown. He wound up beating Rocky Castellani, Beau Jack, Tony Janiro, Joe Miceli and split two fights against Billy Graham.In 1951, Robinson moved to middleweight and Johnny Bratton captured the welterweight throne. His first defense came against Gavilan in May of 1951. Gavilan decisioned Bratton and became champion.Gavilan was an exciting and popular fighter. His title defense against Gil Turner, drew a gate of $269,667, a welterweight record at the time. He made seven successful title defenses until losing the crown to Johnny Saxton in one of the worst decisions in boxing history. After the Saxton fight, 20 of the 22 ringside reporters felt Gavilan was the winner.Gavilan is the man credited with inventing the bolo punch. He said the punch, which was half hook and half uppercut, was developed by years spent cutting sugar cane with a machete in his native Cuba.",
+      "runtime_min": 95,
+      "director": "Virgilio Muguerza",
+      "actors": [
+        "Cayetano Biondo",
+        "Paulette Christian",
+        "Kid Gavilan"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0325263": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOGE5OTRkM2MtNWQyMi00YmFlLThhODgtNGYzN2YxZjYzYzIwXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.8,
+      "imdb_votes": 10,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 86,
+      "director": "Hugo Reynaldo Mattar",
+      "actors": [
+        "Lucy Campbell",
+        "Ignacio Quirós",
+        "Luis Medina Castro"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0326805": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMDU3Njk2MTctMGExYy00M2Y5LTg3MmUtNDE4NjU2N2UzNDIxXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 4.8,
+      "imdb_votes": 965,
+      "content_rating": "Not Rated",
+      "plot": "Khushi (Rani Mukerji) is a careless worker always conning her boss and making excuses to bunk her duty. She meets Ranbir Malhotra (Ajay Devgan) and comes to know that the home he plans to build for his love is now a dream unfulfilled. After being dispelled from her job, her devil brain works. She locates the bungalow and moves in, informing everyone that she is Ranbir's fiancée. There she meets Ranbir's family and Pooja (Sonali Bendre), Ranbir's love. When Ranbir returns, at first he is outraged at Khushi's intrusion in his life, but then decides to play along with Khushi to make Pooja jealous and fall in love with him. During all this fun and conning, Khushi and Ranbir end up really falling in love with each other. However, Khushi's close encounter with reality and Ranbir's old commitments hold them back for a long time before they finally listen to their hearts.",
+      "runtime_min": 135,
+      "director": "Milan Luthria",
+      "actors": [
+        "Ajay Devgn",
+        "Sonali Bendre",
+        "Rani Mukerji"
+      ],
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Musical"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0354538": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMDgwNjZjYTgtYWVhZC00NWE2LTg3NDctODZjNzQzNjgxODA1XkEyXkFqcGdeQXVyODE5NzE3OTE@._V1_SX300.jpg",
+      "imdb_rating": 5.3,
+      "imdb_votes": 2227,
+      "content_rating": "Not Rated",
+      "plot": "Two petty thieves get on the bad side of two wanted criminals. On the run, they end up at the home of a Major, who takes them in thinking they are good people.",
+      "runtime_min": 144,
+      "director": "David Dhawan",
+      "actors": [
+        "Sanjay Dutt",
+        "Govinda",
+        "Amrita Arora"
+      ],
+      "genres": [
+        "Action",
+        "Comedy",
+        "Crime"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0379257": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNGYxMjFmMmEtNzJiZS00OWE5LTg2NjUtMzJlMDAyZDBkOGNmXkEyXkFqcGdeQXVyMTQ3MTA3MQ@@._V1_SX300.jpg",
+      "imdb_rating": 5.3,
+      "imdb_votes": 38,
+      "content_rating": null,
+      "plot": "Concerned about the outbreak of plague in a distant rural village in India, Dr. D.D. Sinha asks a number of prominent doctors to go there and treat the ailing and prevent the disease from spreading. No one except his protégé, Dr. Paras, is prepared to go there. Dr. Paras travels there, works with the villagers to prevent the disease and treats the ailing, and is successful in preventing it's spreading to other communities. He meets with village belle, Lajwanti alias Lajjo, and both fall in love with each other. Paras promises to return back and marry her. Lajjo awaits his return, but he does not return, the villagers taunt her, beat her senseless, she loses her eyesight, is abducted and sold into prostitution. Then one day she gets an unexpected patron, none other Dr. Paras, who is now engaged to Dr. Sinha's daughter, neurologist Manju, and would like to assist Lajjo is getting her sight back. The question is will Lajjo accept any help from a man who betrayed her, and is directly responsible for her present plight?",
+      "runtime_min": null,
+      "director": "Prahlad Sharma",
+      "actors": [
+        "Sanjeev Kumar",
+        "Hema Malini",
+        "Yogeeta Bali"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0488381": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjIyNzgxOTM4MF5BMl5BanBnXkFtZTcwNjkwMTg4Mw@@._V1_SX300.jpg",
+      "imdb_rating": 6.6,
+      "imdb_votes": 2170,
+      "content_rating": null,
+      "plot": "There is no looking back for Vinay Sehgal and the Sehgal Group of Industries when their candidate is selected as the Central Finance Minister, and soon they are invited to Delhi to liaise with an international company to manufacture and distribute a bottling plant. Their competitors, the Marwah Group of Industries, led by Dharmesh Marwah, are dismayed, but manage to win the best entrepreneur award, and a state contract for bottling a mint-based soft drink. Vinay instructs his team to find out, by hook or crook, what the details are of this plan, and a senior employee, Nishigandha Dasgupta, uses her charms to seduce Sehgal's groups employee, Pervez Merchant, and gets the details from him. This gives Vinay the edge over Dharmesh and he quickly announces \"Just Chill\" a mint-based cold drink, and he hands over this project to his wife's brother, Ritesh Shahani, who is also the live-in spouse of Nishigandha. Watch what happens when Dharmesh finds out that about the leak in his Group, and that \"Just Chill\" contains high levels of contaminants that would adversely effect the health of it's consumers, especially children and pregnant women. But in a nation like India where drinking polluted water is a way of life, will the politicians be motivated enough to take any action?",
+      "runtime_min": 142,
+      "director": "Madhur Bhandarkar",
+      "actors": [
+        "Bipasha Basu",
+        "Kay Kay Menon",
+        "Raj Babbar"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-06T10:28:29Z",
       "schema": 4
     }
   },
