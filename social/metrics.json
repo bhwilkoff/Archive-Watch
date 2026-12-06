@@ -8005,6 +8005,22 @@
     "reposts": 0,
     "replies": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3vh7upsvt2d",
+   "platform": "bluesky",
+   "id": "BulldogDrummondsRevenge720p1937",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-05T04:19:05.517041+00:00",
+   "sampled": "2026-12-06T03:56:19.216575+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
   }
  ]
 }
