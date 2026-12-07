@@ -8068,6 +8068,22 @@
     "reposts": 0,
     "replies": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3xwfqo7dr22",
+   "platform": "bluesky",
+   "id": "thephotographer_201612",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-06T03:56:09.180209+00:00",
+   "sampled": "2026-12-07T04:16:33.450079+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
   }
  ]
 }
