@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "OMDb lookup results keyed by IMDb ID. Positive = poster_url; negative = null (so we don't burn daily quota retrying items OMDb doesn't have). Populated by the scheduled omdb-backfill GitHub Action + local runs of tools/omdb_backfill.py. The exporter overlays this cache over DB rows at export time.",
-  "updated_at": "2026-12-06T10:28:29Z",
+  "updated_at": "2026-12-07T11:39:52Z",
   "entries": {
     "tt0007613": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BYzUwNTY4NWUtNGRhMy00YjVmLWEyNmQtYTQyNWQyNDZhNjFmXkEyXkFqcGc@._V1_SX300.jpg",
@@ -33844,11 +33844,11 @@
     },
     "nm0101038": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm0101038\" to type \\'Double\\''",
-      "last_tried": "2026-12-06T10:28:29Z"
+      "last_tried": "2026-12-07T11:39:52Z"
     },
     "nm1947784": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm1947784\" to type \\'Double\\''",
-      "last_tried": "2026-12-06T10:28:29Z"
+      "last_tried": "2026-12-07T11:39:52Z"
     },
     "tt0000046": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BZWM2N2MzMGMtNzNkNi00OTc2LTg5NDQtNWViNTA2MGIwNmFhXkEyXkFqcGdeQXVyNTI2NTY2MDI@._V1_SX300.jpg",
@@ -413056,6 +413056,406 @@
       ],
       "critics": null,
       "fetched_at": "2026-12-06T10:28:29Z",
+      "schema": 4
+    },
+    "tt0011305": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjQ1MDI1NjYtNGM0My00NDBmLWExOTYtYmY1MDllMjRlMWEyXkEyXkFqcGdeQXVyMjUxODE0MDY@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "Refusing to yield to her love for Harris Doreyn, a married man with an uncaring, frivolous wife, Hilda Wilson departs for Paris where she becomes a successful businesswoman. During a vacation, she meets some American show people, and when one of the women falls ill, Hilda cares for her baby, becoming strongly attached to the infant. While taking care of the child, Hilda is effected by the kindness and devotion of Blink Moran, an American pugilist on the brink of a fight with the French champion. In response to his proposal, Hilda promises to give him an answer after the fight. While watching the bout, Hilda is so overcome by the brutality of Blink's profession that she flees to London after receiving a telegram from Doreyn. He begs Hilda not to compromise her name, but her dilemma is ended when a cable arrives announcing the death of Doreyn's wife and freeing the lovers to wed.",
+      "runtime_min": null,
+      "director": "Rupert Julian",
+      "actors": [
+        "Marguerita Sylva",
+        "Thomas Holding",
+        "Nigel Barrie"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-07T11:39:52Z",
+      "schema": 4
+    },
+    "tt0069445": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNDAxOGY4NWEtNzU5NS00YWI0LWEwNmUtODNiOWZhNmMyOWViXkEyXkFqcGc@._V1_QL75_UX380_CR0,8,380,562_.jpg",
+      "imdb_rating": 6.2,
+      "imdb_votes": 565,
+      "content_rating": "R",
+      "plot": "Unicorn travels to a village troubled by gangsters in search of revenge for the murder of his parents years before. The task is made more complicated when he befriends a middle-aged woman and her son who begin to admire and depend on him.",
+      "runtime_min": 93,
+      "director": "Tang Ti",
+      "actors": [
+        "Little Unicorn",
+        "Tina Chin-Fei",
+        "Yasuaki Kurata"
+      ],
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-07T11:39:52Z",
+      "schema": 4
+    },
+    "tt0099652": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNDJiN2M4M2ItYjE4ZS00MGMzLTk3NjQtNzI1NzhmMTllYjY1XkEyXkFqcGc@._V1_QL75_UY562_CR28,0,380,562_.jpg",
+      "imdb_rating": 7.7,
+      "imdb_votes": 5676,
+      "content_rating": "Not Rated",
+      "plot": "Ajay Mehra lives with his elder brother Ashok and sister-in-law Indu. He leaves for Bangalore in order to train to become an international boxer. On his return to New Delhi, he finds that Ashok is missing. He lodges a complaint at the police station but to no avail. He decides to search for his brother himself but still does not find him. Later on, Ashok's body is found and Ajay is accused of killing him as well as having an illicit relationship with his sister-in-law. While in jail, Ajay makes friends with some other hardcore convicts, who are good at heart. Then one day, they escape the jail by overpowering the guards. Ajay only has one thing on his mind: to kill Balwant Rai, a wealthy, powerful and corrupt businessman who had used Ashok's business as a front for his illegal activities. Ajay's new friends and his love interest Varsha, a journalist, help him in his mission.",
+      "runtime_min": 163,
+      "director": "Rajkumar Santoshi",
+      "actors": [
+        "Sunny Deol",
+        "Amrish Puri",
+        "Meenakshi Sheshadri"
+      ],
+      "genres": [
+        "Action",
+        "Crime",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-07T11:39:52Z",
+      "schema": 4
+    },
+    "tt0104312": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMDAzY2UzMzgtOWU4MS00NzBhLThmZmYtZDY3ODE2ZjA2NjhlXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 8.0,
+      "imdb_votes": 41,
+      "content_rating": null,
+      "plot": "History of Argentine football, from its origins in the nineteenth century to the victory of the Argentine national team in the 1986 World Cup, using valuable archival documents.",
+      "runtime_min": 100,
+      "director": "Víctor Dínenzon",
+      "actors": [],
+      "genres": [
+        "Documentary"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-07T11:39:52Z",
+      "schema": 4
+    },
+    "tt0106653": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjA5NGJjMjAtZTBjYS00MGYyLTgwYzAtOWZiMzFmMDM3YzUyXkEyXkFqcGdeQXVyODE5NzE3OTE@._V1_SX300.jpg",
+      "imdb_rating": 5.1,
+      "imdb_votes": 135,
+      "content_rating": null,
+      "plot": "Naive, illiterate Bhola Nath lives in a small village in India, which has yet to receive electricity. Bhola is helpful to everyone around him, and even speaks out against the local politician, Chatriprasad. Perturbed by this, Chatriprasad first accedes to all of Bhola's demands, and then asks him to re-locate to Bombay, and find employment with a former villager named Jagganath Tripathi, to which Bhola agrees. Upon arrival, Bhola is welcomed by Jagganath, and is even hired to escort young women to meet with their brothers. Bhola enthusiastically takes on this opportunity and works diligently to earn the respect of everyone around him. During the course of his duties, he meets with a beautiful woman named Roopali, and it is then slowly it dawns on Bhola about the true nature of his duties - that a pimp. But will this realization be enough for Bhola to reverse the regression in order to redeem himself?",
+      "runtime_min": 160,
+      "director": "Partho Ghosh",
+      "actors": [
+        "Mithun Chakraborty",
+        "Ayesha Jhulka",
+        "Ravi Behl"
+      ],
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-07T11:39:52Z",
+      "schema": 4
+    },
+    "tt0150638": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": null,
+      "director": "Connie Rasinski",
+      "actors": [
+        "Lionel Wilson",
+        "Herschel Bernardi",
+        "Cecil Roy"
+      ],
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-07T11:39:52Z",
+      "schema": 4
+    },
+    "tt0171343": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYzY1N2Q2MjQtZDk1ZC00YTliLThlMTQtOTU4OWEzZGIwYzUzXkEyXkFqcGdeQXVyNTE1MDE2MzY@._V1_SX300.jpg",
+      "imdb_rating": 7.7,
+      "imdb_votes": 955,
+      "content_rating": null,
+      "plot": "A young idealist takes a job at a local state run winery only to discover and become disillusioned by the corruption of the Soviet State.",
+      "runtime_min": 91,
+      "director": "Otar Iosseliani",
+      "actors": [
+        "Ramaz Giorgobiani",
+        "Gogi Kharabadze",
+        "Marina Kartsivadze"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-07T11:39:52Z",
+      "schema": 4
+    },
+    "tt0178335": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYzUyOWM3YjUtOGZjYS00NzY5LTgwMDMtY2IxZTEzMTY0N2NmXkEyXkFqcGdeQXVyMzAxOTk3Nzg@._V1_SX300.jpg",
+      "imdb_rating": 6.5,
+      "imdb_votes": 79,
+      "content_rating": null,
+      "plot": "About perverse sexual gratification in a repressed Catholic environment. Delia Mañara is notorious in her quarter of Buenos Aires for the mysterious deaths of two of her fiancés. She lives in a twilight world and gains most satisfaction through the exercise of power over others. It emerges that she killed the two men by poisoning them with the sweets she makes; when this fails with her third fiancé, he is freed from her fatal attraction by the knowledge.",
+      "runtime_min": 80,
+      "director": "Manuel Antin",
+      "actors": [
+        "Graciela Borges",
+        "Raúl Aubel",
+        "Alberto Argibay"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-07T11:39:52Z",
+      "schema": 4
+    },
+    "tt0191997": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZWU4YjM0N2MtMjlmMS00MTY1LWE0MWQtNTA5MTg5NjQwZTBlXkEyXkFqcGdeQXVyOTY2MDcwNw@@._V1_SX300.jpg",
+      "imdb_rating": 4.2,
+      "imdb_votes": 11,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 95,
+      "director": "Hugo Moser",
+      "actors": [
+        "Francis Smith",
+        "Juan Carlos Dual",
+        "Ubaldo Martínez"
+      ],
+      "genres": [
+        "Musical",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-07T11:39:52Z",
+      "schema": 4
+    },
+    "tt0213890": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMzY5M2RkYjMtYmFhNC00NzdmLTgxNTUtYTE3Yjc2NDhkYTcyXkEyXkFqcGc@._V1_QL75_UY562_CR21,0,380,562_.jpg",
+      "imdb_rating": 7.1,
+      "imdb_votes": 37926,
+      "content_rating": "Not Rated",
+      "plot": "National Award winner, Yash Chopra and Aditya Chopra's MOHABBATEIN is a film that portrays the battle between love and fear - A battle between two stubborn men and their opposing beliefs. Raj Aryan (Shahrukh Khan), who stands for love, he would go to any lengths for it. Narayan Shankar (Amitabh Bachchan) - voted the Millennium star in the BBC polls) a strict disciplinarian as the head of India's most prestigious educational institute who stands for fear, he believes that love leads to pain and weakness. It is also the story of 3 young men and women who have to learn to follow their hearts against all the odds and the outcome of their love stories that will decide what will finally triumph. .. love or fear.",
+      "runtime_min": 216,
+      "director": "Aditya Chopra",
+      "actors": [
+        "Amitabh Bachchan",
+        "Shah Rukh Khan",
+        "Aishwarya Rai Bachchan"
+      ],
+      "genres": [
+        "Drama",
+        "Musical",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-07T11:39:52Z",
+      "schema": 4
+    },
+    "tt0232079": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjlmZTcxOTYtYmUwZC00NTY2LWE0ODctYjZjMDEzOTgzMGE0XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 3.7,
+      "imdb_votes": 5046,
+      "content_rating": null,
+      "plot": "Roopa, a beautiful young village belle is much loved by the villagers of Chandanpur. Chandanpur celebrates a huge Mela every year and this year, they invite a Minister to inaugurate it. In an assassination attempt that follows, a massacre takes place. Chandanpur is devastated and Roopa's family gets wiped out. She vows revenge. Into her life enter two men, the gregarious Kishan and the volatile Shankar, causing much upheaval in their relationship.",
+      "runtime_min": 172,
+      "director": "Dharmesh Darshan",
+      "actors": [
+        "Aamir Khan",
+        "Twinkle Khanna",
+        "Faisal Khan"
+      ],
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-07T11:39:52Z",
+      "schema": 4
+    },
+    "tt0280832": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNTYxODg0NmUtNTM5NS00YmZlLTllMTktZWEwMDMyNWE0NDQxXkEyXkFqcGdeQXVyNjc1MzY5NDU@._V1_SX300.jpg",
+      "imdb_rating": 3.7,
+      "imdb_votes": 164,
+      "content_rating": null,
+      "plot": "This chilling tale is about the trauma a busy lady doctor, Dr Priya (Jayaprada) goes through when she hires a new governess, Kiran (Anu Agarwal) for her kids. Kiran is efficient, charming and very good at her job but a series of weird events shatters the peace in the home. Dr Priya gradually discovers a connection between these events and Kiran. Who is this woman and why is she doing these things?",
+      "runtime_min": 147,
+      "director": "Saawan Kumar Tak",
+      "actors": [
+        "Jeetendra",
+        "Jaya Prada",
+        "Anu Agarwal"
+      ],
+      "genres": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-07T11:39:52Z",
+      "schema": 4
+    },
+    "tt0286640": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYjQyZDZmYjMtODNiMC00YmNmLWJkMzgtMTZlYWJlYTE0MzlhXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 4.4,
+      "imdb_votes": 259,
+      "content_rating": "Not Rated",
+      "plot": "Vikram's father has taught him that to win, in chess, one has to kill the king. And when his parents Harmesh and Sulbha are brutally killed he decides to apply the principles of chess to real life ! Vijay (Ajay Devgan) an illegitimate orphan grows up to be a rich industrialist with his hard work. He falls in love with Madhu (Raveena Tandon) who is retired judge Amarnath's (Satyen Kapoor) only daughter. Their love blossoms. Raja (Ajinkya Deo) who is industrialist Oberoi's (Amrish Puri) son too falls for Madhu, but when Oberoi goes to ask for Madhu's hand he finds out that before him Vijay had approached for Madhu's hand. Oberoi sides Vijay's proposal, in fact Mr. Oberoi always best owed his special liking towards Vijay. He even treated him as his own son. This became the reason of conflict between his wife Sharda (Reena Roy), his brother-in-law (Paresh Rawal), and his son Raja. Vijay was even accused to be the illegitimate son of Mr. Oberoi. Jagat Poisoned Amarnath's mind about getting his daughter married to a bastard. The love of Vijay and Madhu was shattered but Vijay fights for his love.",
+      "runtime_min": 148,
+      "director": "Ashok Gaekwad",
+      "actors": [
+        "Ajay Devgn",
+        "Raveena Tandon",
+        "Reena Roy"
+      ],
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-07T11:39:52Z",
+      "schema": 4
+    },
+    "tt0337578": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjA2NTEyODY4Ml5BMl5BanBnXkFtZTcwOTk2ODgzMQ@@._V1_SX300.jpg",
+      "imdb_rating": 7.4,
+      "imdb_votes": 17875,
+      "content_rating": "Not Rated",
+      "plot": "Raj Malhotra and wife Pooja have four sons. The sons have settled down professionally and are quite independent. However, when Raj Malhotra retires, none of his children want to be burdened with the responsibility of taking care of their parents. Strangely, it is the adopted son who proves to be the most kind hearted of them all. Salman's girlfriend eventually marries him. The question is, will Raj and Pooja's sons learn the folly of their ways and turn over a new leaf?",
+      "runtime_min": 181,
+      "director": "Ravi Chopra",
+      "actors": [
+        "Amitabh Bachchan",
+        "Hema Malini",
+        "Salman Khan"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-07T11:39:52Z",
+      "schema": 4
+    },
+    "tt0337625": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjAzMjkzOTM2N15BMl5BanBnXkFtZTgwNTI2NDgyNjE@._V1_SX300.jpg",
+      "imdb_rating": 5.1,
+      "imdb_votes": 446,
+      "content_rating": "Not Rated",
+      "plot": "Police Inspector Dayashanker Pandey is a slacker who wants a risk-free life; he's quite comfortable sharing tall tales and a desk job. But fate has other plans: whenever he goes outside, he somehow apprehends criminals or smuggled goods or drugs. He thus becomes the pride of his division, much to his discomfort: he knows that if he's publicly lauded, he'll be put into the black books of many underworld gangsters, which will rip apart his comfortable, easygoing life.",
+      "runtime_min": 169,
+      "director": "Dayal Nihalani",
+      "actors": [
+        "Govinda",
+        "Shilpa Shetty Kundra",
+        "Aditya Pancholi"
+      ],
+      "genres": [
+        "Action",
+        "Comedy",
+        "Crime"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-07T11:39:52Z",
+      "schema": 4
+    },
+    "tt0449994": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNzg5YWI5YjMtMjhmNi00MDQxLTlmNWUtM2IzOWMzMDNhOTMzXkEyXkFqcGc@._V1_QL75_UY562_CR5,0,380,562_.jpg",
+      "imdb_rating": 7.5,
+      "imdb_votes": 36925,
+      "content_rating": "Not Rated",
+      "plot": "Jodhaa Akbar is a sixteenth century love story about a marriage of alliance that gave birth to true love between a great Mughal Emperor, Akbar and a Rajput princess, Jodhaa. Politically, success knew no bounds for Emperor Akbar, After having secured the Hindu Kush, he furthered his realm by conquest until his empire extended from Afghanistan to the Bay of Bengal, and from the Himalayas to the Godhavari River. Through a shrewd blend of tolerance, generosity and force, Akbar won the allegiance of the Rajputs, the most belligerent Hindus. But little did Akbar know that when he married Jodhaa, a fiery Rajput princess, in order to further strengthen his relations with the Rajputs, he would in turn be embarking upon a new journey - the journey of true love. The daughter of King Bharmal of Amer, Jodhaa resented being reduced to a mere political pawn in this marriage of alliance, and Akbar's biggest challenge now did not merely lie in winning battles, but in winning the love of Jodhaa - a love hidden deep below resentment and extreme prejudice. Jodhaa Akbar is their untold love story.",
+      "runtime_min": 213,
+      "director": "Ashutosh Gowariker",
+      "actors": [
+        "Hrithik Roshan",
+        "Aishwarya Rai Bachchan",
+        "Sonu Sood"
+      ],
+      "genres": [
+        "Action",
+        "Drama",
+        "History"
+      ],
+      "critics": {
+        "rt": 81,
+        "mc": 69
+      },
+      "fetched_at": "2026-12-07T11:39:52Z",
+      "schema": 4
+    },
+    "tt1522329": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BODFlZjU2YzUtYjRjMy00YTczLTgyMjUtMDNkY2RiNzA0ZmE0XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.0,
+      "imdb_votes": 1918,
+      "content_rating": "Not Rated",
+      "plot": "On a flight to Mumbai, Akshay meets with his wealthy ex-girlfriend, Sanjana, who is in the company of another male, Rajeev. He, a struggling artist, recalls how he met her in Cape Town and their moving in together. Differences crop up, and get worse, when he does not meet with her busy dad, leading to their taking different paths. After the plane lands they head out to their respective destinations - little knowing the danger that awaits them after the city experiences life-threatening heavy rains and floods.",
+      "runtime_min": 140,
+      "director": "Kunal Deshmukh",
+      "actors": [
+        "Emraan Hashmi",
+        "Soha Ali Khan",
+        "Prerna Chawla"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-07T11:39:52Z",
+      "schema": 4
+    },
+    "tt1564800": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": null,
+      "director": null,
+      "actors": [],
+      "genres": [
+        "Documentary",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-07T11:39:52Z",
+      "schema": 4
+    },
+    "tt28540171": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTY5ODUxNDctZGJjNC00OTk0LWIzMzAtMWQ5NTAyMGZhY2NmXkEyXkFqcGc@._V1_QL75_UY562_CR35,0,380,562_.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "Police officers Jay Bakshi and Sandhya hunt notorious criminal Raj Solanki, but Jai discovers Raj has an important connection to his own life.",
+      "runtime_min": 170,
+      "director": "Ahmed Khan",
+      "actors": [
+        "Akshay Kumar",
+        "Suniel Shetty",
+        "Disha Patani"
+      ],
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy"
+      ],
+      "critics": {
+        "rt": 47
+      },
+      "fetched_at": "2026-12-07T11:39:52Z",
       "schema": 4
     }
   },
