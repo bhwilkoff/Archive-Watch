@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-07T14:25:17Z",
+  "updated_at": "2026-12-08T15:19:23Z",
   "description": "Public-domain film candidates discovered via Wikidata (P724 Internet Archive ID + P6216 public-domain flag), not yet in our catalogs. Drained by tools/ingest_candidates.py.",
   "stats": {
-    "total": 75906,
-    "new_this_run": 263,
-    "awaiting_ingest": 1275,
-    "with_archive_id": 67584
+    "total": 75919,
+    "new_this_run": 12,
+    "awaiting_ingest": 1023,
+    "with_archive_id": 67597
   },
   "candidates": [
     {
@@ -8957,6 +8957,21 @@
       "archiveCollection": "feature_films",
       "status": "held_modern_license",
       "discovered_at": "2026-12-07T14:20:17Z"
+    },
+    {
+      "iaid": "sprout-commercial-breaks-12-5-2026-2-30-am-4-15-am-am",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Sprout Commercial Breaks (12/5/2026) (2:30 AM-4:15 AM)",
+      "year": 2026,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-07T14:24:28Z",
+      "ingested_at": "2026-12-07T14:25:17Z"
     },
     {
       "iaid": "drunken-master-1-and-2-geekjuicemedia",
@@ -35899,6 +35914,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-07T14:20:17Z",
       "ingested_at": "2026-12-07T14:25:17Z"
+    },
+    {
+      "iaid": "battle-against-a-true-hero-complete-anything-palette-map-blood-warning",
+      "title": "Battle Against A True Hero - Complete Anything Palette MAP (blood Warning!)",
+      "year": 2020,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "animationandcartoons",
+      "status": "ingested",
+      "discovered_at": "2026-12-08T15:11:57Z",
+      "ingested_at": "2026-12-08T15:19:23Z"
     },
     {
       "iaid": "objectshowepisodes2019",
@@ -79826,6 +79855,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-07T14:20:17Z",
       "ingested_at": "2026-12-07T14:25:17Z"
+    },
+    {
+      "iaid": "battery-energy",
+      "title": "Battery Energy and Power",
+      "year": 2015,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "culturalandacademicfilms",
+      "status": "ingested",
+      "discovered_at": "2026-12-08T15:11:57Z",
+      "ingested_at": "2026-12-08T15:19:23Z"
     },
     {
       "iaid": "LongJohnSilverAppleTV2ndGen.",
@@ -155313,6 +155356,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-07T14:20:17Z",
       "ingested_at": "2026-12-07T14:25:17Z"
+    },
+    {
+      "iaid": "the-science-network-beyond-belief-candles-in-the-dark-conference-2008",
+      "title": "The Science Network — Beyond Belief: Candles in the Dark [44-Part Archived Web Video Collection] [2008] [TSN]",
+      "year": 2008,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "culturalandacademicfilms",
+      "status": "ingested",
+      "discovered_at": "2026-12-08T15:11:57Z",
+      "ingested_at": "2026-12-08T15:19:23Z"
     },
     {
       "iaid": "The_Vandhaal_Clash_with_the_Gibichungen_directors_cut_04",
@@ -242237,6 +242294,20 @@
       "ingested_at": "2026-11-30T14:46:16Z"
     },
     {
+      "iaid": "aretha-franklin-duets-1993",
+      "title": "Aretha Franklin Duets - Dustin Hoffman",
+      "year": 1993,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "classic_tv",
+      "status": "ingested",
+      "discovered_at": "2026-12-08T15:11:57Z",
+      "ingested_at": "2026-12-08T15:19:23Z"
+    },
+    {
       "iaid": "sims_liquid_selves_1992",
       "title": "Liquid Selves",
       "year": 1992,
@@ -279251,6 +279322,34 @@
       "status": "ingested",
       "discovered_at": "2026-11-30T14:39:42Z",
       "ingested_at": "2026-11-30T14:46:16Z"
+    },
+    {
+      "iaid": "ardh-satya",
+      "title": "Ardh Satya (1983)",
+      "year": 1983,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-08T15:11:57Z",
+      "ingested_at": "2026-12-08T15:19:23Z"
+    },
+    {
+      "iaid": "duel-to-the-death-chn",
+      "title": "Duel to the Death (1983)",
+      "year": 1983,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-08T15:11:57Z",
+      "ingested_at": "2026-12-08T15:19:23Z"
     },
     {
       "iaid": "piosenka",
@@ -458236,6 +458335,20 @@
       "ingested_at": "2026-12-06T13:03:28Z"
     },
     {
+      "iaid": "asi-te-quiero-1942",
+      "title": "Asi Te Quiero (1942)",
+      "year": 1942,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-08T15:11:57Z",
+      "ingested_at": "2026-12-08T15:19:23Z"
+    },
+    {
       "iaid": "ForcedLanding1941",
       "title": "Forced Landing 1941",
       "year": 1941,
@@ -487853,6 +487966,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-07T14:20:17Z",
       "ingested_at": "2026-12-07T14:25:17Z"
+    },
+    {
+      "iaid": "big_business",
+      "title": "Big Business (1929)",
+      "year": 1929,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "public_domain_day",
+      "archiveCollection": null,
+      "status": "ingested",
+      "discovered_at": "2026-12-08T15:11:57Z",
+      "ingested_at": "2026-12-08T15:19:23Z"
     },
     {
       "wikidataQID": "Q1157116",
@@ -578138,6 +578265,34 @@
       "status": "ingested",
       "discovered_at": "2026-12-04T04:58:55Z",
       "ingested_at": "2026-12-04T05:04:15Z"
+    },
+    {
+      "iaid": "armat-armat-140i",
+      "title": "VENICE, ROME, JAPAN, ETC",
+      "year": 1900,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "pd_age_backfill",
+      "archiveCollection": null,
+      "status": "ingested",
+      "discovered_at": "2026-12-08T15:11:57Z",
+      "ingested_at": "2026-12-08T15:19:23Z"
+    },
+    {
+      "iaid": "armat-armat-140c",
+      "title": "JAPANESE SCENES",
+      "year": 1900,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "pd_age_backfill",
+      "archiveCollection": null,
+      "status": "ingested",
+      "discovered_at": "2026-12-08T15:11:57Z",
+      "ingested_at": "2026-12-08T15:19:23Z"
     },
     {
       "wikidataQID": "Q2870319",
@@ -935658,6 +935813,34 @@
       "ingested_at": "2026-12-07T14:25:17Z"
     },
     {
+      "iaid": "baazi.-1995.-dvdri-p.x-264.-ac-3.-esubs.-ddr",
+      "title": "Baazi.( 1995). DVDRi P.x 264. AC 3. ESubs.[ DDR]",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-08T15:11:57Z",
+      "ingested_at": "2026-12-08T15:19:23Z"
+    },
+    {
+      "iaid": "the.-tube.-1986.-s-05-e-07.uncut",
+      "title": "The.Tube.1986.S05E07.uncut",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "classic_tv",
+      "status": "ingested",
+      "discovered_at": "2026-12-08T15:11:57Z",
+      "ingested_at": "2026-12-08T15:19:23Z"
+    },
+    {
       "iaid": null,
       "title": "The Three from the Filling Station",
       "year": 1930,
@@ -1015957,6 +1016140,19 @@
       "discovered_at": "2026-09-30T09:59:21Z"
     },
     {
+      "iaid": null,
+      "title": "Acquitted, Was She Justified?",
+      "year": 1914,
+      "imdbID": "tt0126776",
+      "wikidataQID": "Q20493752",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "wants_wikidata_age",
+      "pdEvidence": "published before 1931 (US PD by age; no P6216 flag)",
+      "status": "unresolved",
+      "discovered_at": "2026-12-07T14:19:58Z"
+    },
+    {
       "wikidataQID": "Q3007018",
       "title": "Q3007018",
       "year": 1914,
@@ -1016109,19 +1016305,6 @@
       "rightsConfidence": "high",
       "status": "unresolved",
       "discovered_at": "2026-06-01T03:38:14Z"
-    },
-    {
-      "iaid": null,
-      "title": "Acquitted, Was She Justified?",
-      "year": 1914,
-      "imdbID": "tt0126776",
-      "wikidataQID": "Q20493752",
-      "pdFlagged": true,
-      "rightsConfidence": "high",
-      "source": "wants_wikidata_age",
-      "pdEvidence": "published before 1931 (US PD by age; no P6216 flag)",
-      "status": "unresolved",
-      "discovered_at": "2026-12-07T14:19:58Z"
     },
     {
       "wikidataQID": "Q152438",
@@ -1040473,19 +1040656,19 @@
       "discovered_at": "2026-06-01T03:38:14Z"
     },
     {
-      "iaid": "sprout-commercial-breaks-12-5-2026-2-30-am-4-15-am-am",
+      "iaid": "screen-recording-20261207-154652-you-tube",
       "imdbID": null,
       "wikidataQID": null,
-      "title": "Sprout Commercial Breaks (12/5/2026) (2:30 AM-4:15 AM)",
-      "year": 2026,
+      "title": "Pepsi Commercial August 2006",
+      "year": 2006,
       "source": "commercials",
       "archiveCollection": "aw_commercials",
       "contentTypeHint": "commercial",
       "pdFlagged": true,
       "rightsConfidence": "high",
       "status": "ingested",
-      "discovered_at": "2026-12-07T14:24:28Z",
-      "ingested_at": "2026-12-07T14:25:17Z"
+      "discovered_at": "2026-12-08T15:18:27Z",
+      "ingested_at": "2026-12-08T15:19:23Z"
     }
   ]
 }
