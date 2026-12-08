@@ -8084,6 +8084,100 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3lk25qyzt2v",
+   "platform": "bluesky",
+   "id": "his_girl_friday",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-01T05:42:57.472376+00:00",
+   "sampled": "2026-12-08T04:11:59.715353+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117709458365810709",
+   "platform": "mastodon",
+   "id": "his_girl_friday",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-01T05:42:57.472376+00:00",
+   "sampled": "2026-12-08T04:11:59.715353+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3m6cun2wp2v",
+   "platform": "bluesky",
+   "id": "FattyAndMabelsMarriedLife1915",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-01T11:45:43.721088+00:00",
+   "sampled": "2026-12-08T04:11:59.715353+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3zuggnbsq2f",
+   "platform": "bluesky",
+   "id": "trouble_with_women",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-06T22:26:03.569189+00:00",
+   "sampled": "2026-12-08T04:11:59.715353+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117741715385072752",
+   "platform": "mastodon",
+   "id": "trouble_with_women",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-06T22:26:03.569189+00:00",
+   "sampled": "2026-12-08T04:11:59.715353+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n42hyisoty2v",
+   "platform": "bluesky",
+   "id": "Three_Broadway_Girls",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-07T04:16:10.714711+00:00",
+   "sampled": "2026-12-08T04:11:59.715353+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
   }
  ]
 }
