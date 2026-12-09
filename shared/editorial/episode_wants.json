@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-08T15:19:34Z",
+  "updated_at": "2026-12-09T17:48:20Z",
   "description": "Missing-episode queue: canonical episodes (from OMDb) that we don't yet have on Archive. Drained by tools/backfill_tv_episodes.py.",
   "stats": {
-    "total": 19539,
-    "wanted": 19269,
+    "total": 19540,
+    "wanted": 19270,
     "fulfilled": 270,
     "series_with_gaps": 400
   },
@@ -178412,6 +178412,16 @@
       "episodeImdbID": "tt0686724",
       "status": "wanted",
       "added_at": "2026-09-27T09:47:41Z"
+    },
+    {
+      "seriesID": "the-rifleman-1958",
+      "seriesTitle": "The Rifleman",
+      "season": 1,
+      "episode": 9,
+      "title": "The Sister",
+      "episodeImdbID": "tt0686733",
+      "status": "wanted",
+      "added_at": "2026-12-09T17:48:20Z"
     },
     {
       "seriesID": "the-rifleman-1958",
