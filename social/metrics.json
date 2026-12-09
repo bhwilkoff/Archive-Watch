@@ -8178,6 +8178,84 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3ot4ofvxp2u",
+   "platform": "bluesky",
+   "id": "1924LesRapacesGreedDeErichVonStroheimFreeDownload",
+   "slot": "double-bill",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-02T13:03:20.973417+00:00",
+   "sampled": "2026-12-09T01:23:18.651124+00:00",
+   "metrics": {
+    "likes": 1,
+    "reposts": 1,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117716852669794522",
+   "platform": "mastodon",
+   "id": "1924LesRapacesGreedDeErichVonStroheimFreeDownload",
+   "slot": "double-bill",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-02T13:03:20.973417+00:00",
+   "sampled": "2026-12-09T01:23:18.651124+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3pepbvw5f2d",
+   "platform": "bluesky",
+   "id": "the-doorway-to-hell_1930",
+   "slot": "double-bill",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-02T18:18:03.440126+00:00",
+   "sampled": "2026-12-09T01:23:18.651124+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n44y5silca2a",
+   "platform": "bluesky",
+   "id": "dishonored_lady",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-08T04:10:47.789237+00:00",
+   "sampled": "2026-12-09T01:23:18.651124+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117748732082540284",
+   "platform": "mastodon",
+   "id": "dishonored_lady",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-08T04:10:47.789237+00:00",
+   "sampled": "2026-12-09T01:23:18.651124+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
   }
  ]
 }
