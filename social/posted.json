@@ -6073,6 +6073,18 @@
    "kind": "animation",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-09T07:42:37.475783+00:00",
+   "id": "vts-01-1_20220124_0030",
+   "title": "I Love Lucy",
+   "slot": "double-bill",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n47uhicrjn2o",
+   "format": "video",
+   "kind": "tv-special",
+   "mediaId": null,
+   "reviewer": "MultiFandomJumperGal"
   }
  ]
 }

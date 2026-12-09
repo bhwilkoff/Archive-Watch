@@ -8256,6 +8256,22 @@
     "reposts": 0,
     "replies": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n45fsxgq4p2d",
+   "platform": "bluesky",
+   "id": "TheVagabond1916",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-08T08:15:16.206753+00:00",
+   "sampled": "2026-12-09T07:42:47.777186+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
   }
  ]
 }
