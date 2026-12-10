@@ -6085,6 +6085,66 @@
    "kind": "tv-special",
    "mediaId": null,
    "reviewer": "MultiFandomJumperGal"
+  },
+  {
+   "at": "2026-12-10T05:40:33.815474+00:00",
+   "id": "ladies-of-leisure_1930",
+   "title": "Ladies of Leisure",
+   "slot": "now-showing",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4c646cmct2u",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-10T05:40:33.815474+00:00",
+   "id": "ladies-of-leisure_1930",
+   "title": "Ladies of Leisure",
+   "slot": "now-showing",
+   "platform": "mastodon",
+   "url": "https://mastodon.social/@archivewatch/117760409765375444",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-10T05:40:33.815474+00:00",
+   "id": "ladies-of-leisure_1930",
+   "title": "Ladies of Leisure",
+   "slot": "now-showing",
+   "platform": "threads",
+   "url": "https://www.threads.com/@archivewatchapp/post/DgwbPd_nOqk",
+   "format": "card",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-10T05:40:33.815474+00:00",
+   "id": "ladies-of-leisure_1930",
+   "title": "Ladies of Leisure",
+   "slot": "now-showing",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DgwbUPpHLSd/",
+   "format": "card",
+   "kind": "feature-film",
+   "mediaId": "117760409390423190",
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-10T05:40:33.815474+00:00",
+   "id": "ladies-of-leisure_1930",
+   "title": "Ladies of Leisure",
+   "slot": "now-showing",
+   "platform": "youtube",
+   "url": "https://youtube.com/watch?v=dkyeAgXmjY0",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }
