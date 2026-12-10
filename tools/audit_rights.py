@@ -62,6 +62,7 @@ import re
 import sys
 import threading
 import time
+import unicodedata
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -668,8 +669,45 @@ COPYRIGHT_CLASS = {"copyright_claim_evidence", "renewed_copyright_classic",
                    "renewal_zone_commercial", "modern_copyright_confirmed"}
 
 
+# An upload's own words about the copy, not the film: "Frankenstein English",
+# "FIRE MAIDENS OF OUTER SPACE Full Movie".
+_COPY_WORDS = set("english spanish espanol ingles latino castellano doblada doblado subtitulado subtitled subs full "
+                  "movie film hd sd hq uhd 4k 480p 576p 720p 1080p dvd dvdrip bluray colorized colorised restored "
+                  "remastered version original audio".split())
+COPY_MINUTES = 2
+
+
+def film_key(title):
+    """The film's name with the copy's words taken off: letters and digits only,
+    no article, no trailing number. None when too little is left to be a name."""
+    t = unicodedata.normalize("NFD", title or "")
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn").lower()
+    w = [x for x in re.findall(r"[a-z0-9]+", t) if x not in _COPY_WORDS]
+    while len(w) > 1 and w[-1].isdigit():
+        w.pop()
+    if len(w) > 1 and w[0] in ("the", "a", "an"):
+        w = w[1:]
+    k = "".join(w)
+    return k if len(re.findall(r"[a-z]", k)) >= 5 else None
+
+
+def same_film(a, b):
+    """Two uploads of one film with no shared imdbID: the same name (the caller's
+    key), a year within one and a running time within two minutes. Two
+    different imdbIDs are two films."""
+    if a.get("imdbID") and b.get("imdbID") and a["imdbID"] != b["imdbID"]:
+        return False
+    ya, yb, ra, rb = a.get("year"), b.get("year"), a.get("runtimeSeconds"), b.get("runtimeSeconds")
+    return (isinstance(ya, int) and isinstance(yb, int) and abs(ya - yb) <= 1
+            and bool(ra) and bool(rb) and abs(ra - rb) <= COPY_MINUTES * 60)
+
+
 def copyright_siblings(items):
-    """imdbID -> (bucket, archiveID) of a copy the audit hides on a copyright claim."""
+    """imdbID -> (bucket, archiveID) of a copy the audit hides on a copyright
+    claim, and "title:<film_key>" -> the copies hidden on a claim a reader can
+    open, for the uploads no match ever reached: the renewal check asks by
+    title, so "Frankenstein English" (1931) was served beside ten hidden copies
+    of Frankenstein (2026-12-09)."""
     # The PD-by-defect list is the film's too: a copy dated a few years off
     # misses it (horror_express_ipod is dated 1976, the list says 1972), and
     # its footprint hide must not then take every correctly dated copy.
@@ -677,9 +715,14 @@ def copyright_siblings(items):
     out = {}
     for it in items:
         imdb = it.get("imdbID")
-        if not imdb or it.get("archiveID") in copyright_overrides():
+        if it.get("archiveID") in copyright_overrides():
             continue
         b = bucket(it)[0]
+        key = film_key(it.get("title")) if b == "copyright_claim_evidence" else None
+        if key:
+            out.setdefault("title:" + key, []).append(it)
+        if not imdb:
+            continue
         if b == "renewal_zone_commercial" and imdb in pd_defect:
             continue
         if b in COPYRIGHT_CLASS and imdb not in out:
@@ -690,6 +733,10 @@ def copyright_siblings(items):
 def sibling_claim(it, siblings):
     """(bucket, archiveID) of the copy whose copyright claim this copy carries, or None."""
     claim = (siblings or {}).get(it.get("imdbID") or "")
+    if not claim:
+        src = next((c for c in (siblings or {}).get(f"title:{film_key(it.get('title'))}", ())
+                    if same_film(it, c)), None)
+        claim = ("copyright_claim_evidence", src.get("archiveID")) if src else None
     if not claim or claim[1] == it.get("archiveID") or it.get("archiveID") in copyright_overrides():
         return None
     if colls(it) & (GOV - CURATED_PD):
@@ -742,7 +789,7 @@ def evidence_for(it, b):
     parts = []
     y, ad = it.get("year"), it.get("archiveDate")
     if it.get("copyrightClaimFrom"):
-        parts.append(f"another copy of {it.get('imdbID')} ({it['copyrightClaimFrom']}) is hidden as {b}")
+        parts.append(f"another copy of {it.get('imdbID') or it.get('title')} ({it['copyrightClaimFrom']}) is hidden as {b}")
     elif b == "modern_copyright_confirmed":
         parts.append(f"year {y} >= {MODERN} (born copyrighted)")
         parts.append(f"archive_date={ad}" if ad is not None else "archive_date=unknown")
@@ -832,7 +879,7 @@ _lock = threading.Lock()
 DATE_YEAR_RE = re.compile(r"(1[89]\d\d|20[0-2]\d)")
 
 
-_UA = {"User-Agent": "ArchiveWatch-rights-audit/1.0 (ben@learningischange.com)"}
+_UA = {"User-Agent": "ArchiveWatch-rights-audit/1.0 (https://archivewatch.org)"}
 
 
 def fetch_archive(aid: str, timeout=20, retries=3):

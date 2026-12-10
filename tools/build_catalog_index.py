@@ -571,7 +571,7 @@ def _signal_sql(where, order):
 
 def _topshelf_rows(pd_year):
     """(row id, display title, SQL, min items) in priority order. `pd_year` is the
-    film year that entered the US public domain most recently (current year - 95)."""
+    film year that entered the US public domain most recently (year - 96, Decision 137)."""
     votes = "COALESCE(i.imdbVotes,0) >= 1000"
     return [
         # Curated, so it leads and is allowed to be short — only 3 of the 7 picks
@@ -654,7 +654,7 @@ def write_topshelf_feed() -> None:
     import datetime
     import sqlite3
     db = sqlite3.connect(CATALOG_DB)
-    pd_year = datetime.date.today().year - 95   # rolling US PD-by-age cutoff
+    pd_year = datetime.date.today().year - 96   # the newest public-domain class
 
     seen_ids: set[str] = set()
     seen_imdb: set[str] = set()

@@ -286,6 +286,8 @@ into every session and the index alone carries every title.)
 - 185 — The viewer arranges channels and makes one from a playlist; every sync writer carries both, and an audio nudge never moves the player's clock
 - 186 — No stored key for the owner's routes, and no secret in cleartext on disk
 - 187 — A catalog writer waits in line, and a scheduled Mac job runs on Intel
+- 188 — Workers deploy with one Keychain Cloudflare token (tools/cf.sh), never wrangler login
+- 189 — A copyright claim reaches an unmatched copy by name, year and length
 
 ---
 
@@ -575,3 +577,28 @@ The retry sweeper stays as the backstop.
 - A new computer: create the token as above, copy it with Cloudflare's own Copy button, then `pbpaste | tools/cf.sh store && pbcopy < /dev/null`.
 - Revoking the token stops deploys in every repository at once. A brand-new token can be refused (code 10500) for about a minute.
 - Source: UniversalAppTemplate's `tools/cf.sh` and its `secrets-without-bookkeeping` skill (one-time steps).
+
+## 189 — A copyright claim reaches an unmatched copy by name, year and length
+*Date: 2026-12-09*
+
+`audit_rights.copyright_siblings` also indexes every copy hidden on a claim a
+reader can open under `film_key` (its title without the upload's own words:
+"English", "Full Movie", "HD", a trailing number). A copy with the same key, a
+year within one and a running time within two minutes carries that claim, unless
+the two have different imdbIDs. Decision 172's controls still apply (overrides,
+government collections, corroborated free licenses).
+
+**Why**: the owner, 2026-12-09: *"If the uploads for items are not cleared for
+the public domain, then they should [not] be available in the app."* Decision 172
+passes a claim along by imdbID, and the renewal check asks by title, so an upload
+with no match and a messy title escaped both: "Frankenstein English" (1931) was
+served beside ten hidden copies. Measured on the live catalog: 13 more uploads
+hidden, every one a copy of a claimed film (The Invisible Man, Deadline - U.S.A.,
+The Bad Sister). Two of them were Tod Browning's Dracula, cleared by hand as the
+Spanish-language Drácula: they run 74 minutes and that film runs about 104.
+
+**How to apply**: before clearing a claim in `copyright_evidence_overrides.json`,
+check the file's running time against the film you say it is. The claim lifts by
+itself once the film passes the age line: 80 hidden uploads of 1931 films do on
+January 1, 2027. A new word uploaders add to titles goes in `_COPY_WORDS`. Test:
+`test_copyright_sibling.py`.

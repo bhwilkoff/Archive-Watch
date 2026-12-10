@@ -85,6 +85,26 @@ check("control: the same film off the list would be",
       A.bucket_in(dict(hx_copy, title="Horror Expres"),
                   A.copyright_siblings([dict(hx_src, title="Horror Expres"), dict(hx_copy, title="Horror Expres")]))[1] == "hide")
 
+# 2026-12-09: "Frankenstein English" (1931, no imdbID) was served beside ten
+# hidden copies of Frankenstein: the renewal check asks by title.
+def cut(aid, title, **kw):
+    return film(aid, **{"title": title, "year": 1933, "imdbID": None, "runtimeSeconds": 4290, **kw})
+
+
+inv = cut("the-invisible-man-1933", "The Invisible Man", copyrightClaimEvidence=CLAIM, imdbID="tt0024184")
+tsib = A.copyright_siblings([inv])
+hides = lambda it: A.bucket_in(it, tsib) == ("copyright_claim_evidence", "hide")
+check("an unmatched copy with the copy's words in its title carries the claim",
+      hides(cut("invisible-man-1933-english", "Invisible Man English")))
+check("...and so does one with a stray mark and number", hides(cut("x", "The Invisible Man\u00b4 933")))
+check("another film of that name and year, longer, stays (control)",
+      not hides(cut("x", "Invisible Man", runtimeSeconds=5400)))
+check("a later film of that name stays (control)", not hides(cut("x", "Invisible Man", year=1940)))
+check("a copy matched to a different film stays (control)",
+      not hides(cut("x", "Invisible Man", imdbID="tt9999999")))
+check("a copy of unknown length stays (control)", not hides(cut("x", "Invisible Man", runtimeSeconds=None)))
+check("a name of a few letters is not evidence (control)", A.film_key("M 1931") is None)
+
 print("\napply end to end on a temp catalog, then the reconcile")
 with tempfile.TemporaryDirectory() as d:
     cat = Path(d) / "catalog.json"
