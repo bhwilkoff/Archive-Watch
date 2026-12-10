@@ -3,9 +3,13 @@
   {
    "store": "App Store",
    "platform": "Apple TV",
-   "state": "READY_FOR_SALE",
-   "version": "1.48.2",
+   "state": "PREPARE_FOR_SUBMISSION",
+   "version": "1.49.0",
    "live": "1.48.2",
+   "inFlight": {
+    "version": "1.49.0",
+    "state": "PREPARE_FOR_SUBMISSION"
+   },
    "repoVersion": "1.49.0",
    "repoBuild": "2203",
    "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution"
@@ -34,9 +38,9 @@
    "store": "Google Play",
    "platform": "Production",
    "state": "COMPLETED",
-   "version": "1.47.31",
-   "live": "1.47.31",
-   "build": "73",
+   "version": "1.49.0",
+   "live": "1.49.0",
+   "build": "74",
    "url": "https://play.google.com/console/developers/app/com.archivewatch.app"
   },
   {
@@ -112,8 +116,8 @@
    "store": "Web (PWA)",
    "platform": "archivewatch.org",
    "state": "LIVE",
-   "version": "e73526c",
-   "since": "2026-12-10T05:02:37Z",
+   "version": "eea20b7",
+   "since": "2026-12-10T05:05:56Z",
    "note": "Ships on every Pages deploy; the version is the deploy's commit, read from GitHub.",
    "url": "https://archivewatch.org",
    "api": null,
@@ -2751,10 +2755,10 @@
     "firstBuild": "70",
     "lastBuild": "73",
     "api": "30-34",
-    "stale": false,
+    "stale": true,
     "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/a6de15e9a91794d45b55e1a9282d0460/details",
     "fixedIn": null,
-    "ours": "at app.archivewatch.android.app.AppContainer$special$$inlined$-addInterceptor$1.intercept (AppContainer.java:1399)"
+    "ours": null
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2766,7 +2770,7 @@
     "firstBuild": "73",
     "lastBuild": "73",
     "api": "34-34",
-    "stale": false,
+    "stale": true,
     "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/2508e2ae81cbc84f2269339a2da9988e/details",
     "fixedIn": null,
     "ours": null
@@ -2781,7 +2785,7 @@
     "firstBuild": "73",
     "lastBuild": "73",
     "api": "34-34",
-    "stale": false,
+    "stale": true,
     "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/c9ce8c9e8bd9fc06bae51928ae95d080/details",
     "fixedIn": null,
     "ours": "at app.archivewatch.android.MainActivity.dispatchKeyEvent (MainActivity.kt:114)"
@@ -2796,7 +2800,7 @@
     "firstBuild": "73",
     "lastBuild": "73",
     "api": "34-34",
-    "stale": false,
+    "stale": true,
     "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/03910b9f3684bbbfd57b94d974411beb/details",
     "fixedIn": null,
     "ours": null
@@ -2811,7 +2815,7 @@
     "firstBuild": "73",
     "lastBuild": "73",
     "api": "34-34",
-    "stale": false,
+    "stale": true,
     "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/2b487675c0bda20e8321eef9323a1d47/details",
     "fixedIn": null,
     "ours": "at app.archivewatch.android.data.CatalogDatabase.queryRawOrThrow (CatalogDatabase.kt:1018)"
@@ -2826,7 +2830,7 @@
     "firstBuild": "73",
     "lastBuild": "73",
     "api": "34-34",
-    "stale": false,
+    "stale": true,
     "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/303a7ab741ed5298e7787c9f2af735ad/details",
     "fixedIn": null,
     "ours": null
@@ -2841,7 +2845,7 @@
     "firstBuild": "73",
     "lastBuild": "73",
     "api": "30-30",
-    "stale": false,
+    "stale": true,
     "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/436af5ccc85ff404a4c31839acb089e1/details",
     "fixedIn": null,
     "ours": "at app.archivewatch.android.data.CatalogDatabase.queryRawOrThrow (CatalogDatabase.kt:1018)"
@@ -2856,7 +2860,7 @@
     "firstBuild": "73",
     "lastBuild": "73",
     "api": "34-34",
-    "stale": false,
+    "stale": true,
     "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/43f6b82efa6a716f9c5d2261ccb49d9e/details",
     "fixedIn": null,
     "ours": null
@@ -2871,7 +2875,7 @@
     "firstBuild": "73",
     "lastBuild": "73",
     "api": "34-34",
-    "stale": false,
+    "stale": true,
     "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/4af787316dd1b3656ee068a19dd1840c/details",
     "fixedIn": null,
     "ours": "at app.archivewatch.android.data.CatalogDatabase.queryRawOrThrow (CatalogDatabase.kt:1018)"
@@ -2886,7 +2890,7 @@
     "firstBuild": "73",
     "lastBuild": "73",
     "api": "34-34",
-    "stale": false,
+    "stale": true,
     "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/6141ae1d7b525e27d0ad82236716654b/details",
     "fixedIn": null,
     "ours": "at app.archivewatch.android.app.AppContainer$special$$inlined$-addInterceptor$1.intercept (AppContainer.java:1399)"
@@ -2901,7 +2905,7 @@
     "firstBuild": "73",
     "lastBuild": "73",
     "api": "34-34",
-    "stale": false,
+    "stale": true,
     "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/6a5c95db437bc96ff14ef2d118c78ba6/details",
     "fixedIn": null,
     "ours": "at app.archivewatch.android.data.CatalogRepository.inflateRawDeflate (CatalogRepository.kt:319)"
@@ -2916,7 +2920,7 @@
     "firstBuild": "73",
     "lastBuild": "73",
     "api": "30-30",
-    "stale": false,
+    "stale": true,
     "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/7cbba910871ceb09a91c56a3d260951e/details",
     "fixedIn": null,
     "ours": null
@@ -2961,7 +2965,7 @@
     "firstBuild": "73",
     "lastBuild": "73",
     "api": "34-34",
-    "stale": false,
+    "stale": true,
     "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/b6aa56e9c5add707adcc8ba8fa63fdf1/details",
     "fixedIn": null,
     "ours": null
@@ -2976,7 +2980,7 @@
     "firstBuild": "73",
     "lastBuild": "73",
     "api": "34-34",
-    "stale": false,
+    "stale": true,
     "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/bcf8b4ca7a202d1ff20aef792767e7b9/details",
     "fixedIn": null,
     "ours": null
@@ -2991,7 +2995,7 @@
     "firstBuild": "73",
     "lastBuild": "73",
     "api": "34-34",
-    "stale": false,
+    "stale": true,
     "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/c3b61061aed4fad2ccf6fb5c80c68084/details",
     "fixedIn": null,
     "ours": "at app.archivewatch.android.app.AppContainer$special$$inlined$-addInterceptor$1.intercept (AppContainer.java:1399)"
@@ -3006,7 +3010,7 @@
     "firstBuild": "73",
     "lastBuild": "73",
     "api": "34-34",
-    "stale": false,
+    "stale": true,
     "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/debfbad8239d8bbfb434ca1077f9ec49/details",
     "fixedIn": null,
     "ours": null
@@ -3021,7 +3025,7 @@
     "firstBuild": "73",
     "lastBuild": "73",
     "api": "34-34",
-    "stale": false,
+    "stale": true,
     "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/e585dd3f05a2c86113ef89c1fca296d0/details",
     "fixedIn": {
      "build": 1704,
@@ -3048,7 +3052,7 @@
     "ours": "at app.archivewatch.android.app.AppContainer.observeForeground (AppContainer.java:124)"
    }
   ],
-  "playLiveBuild": 73,
+  "playLiveBuild": 74,
   "playUsers": {
    "daily": [
     {
@@ -10577,7 +10581,7 @@
   "apple_stores": {
    "ok": true,
    "note": "3 Apple platform(s)",
-   "at": "2026-12-10T05:02:37+00:00"
+   "at": "2026-12-10T05:11:37+00:00"
   },
   "apple_reviews": {
    "ok": true,
@@ -10602,7 +10606,7 @@
   "play_stores": {
    "ok": true,
    "note": "3 track(s)",
-   "at": "2026-12-10T05:02:39+00:00"
+   "at": "2026-12-10T05:11:39+00:00"
   },
   "play_reviews": {
    "ok": true,
@@ -10616,8 +10620,8 @@
   },
   "play_crashes": {
    "ok": true,
-   "note": "20 cluster(s), 17 still on build 73",
-   "at": "2026-12-10T05:03:18+00:00"
+   "note": "20 cluster(s), 0 still on build 74",
+   "at": "2026-12-10T05:12:02+00:00"
   },
   "play_users": {
    "ok": true,
@@ -10662,17 +10666,17 @@
   "amazon_live": {
    "ok": true,
    "note": "versionCode 73 is live on Fire TV",
-   "at": "2026-12-10T05:03:29+00:00"
+   "at": "2026-12-10T05:12:13+00:00"
   },
   "roku_engagement": {
-   "ok": false,
-   "note": "no Roku delivery for 5 days (newest row 2026-12-05). The report's own window ends ~2 days back, so past four days the SCHEDULE is the suspect: check it still exists and still points at /ingest/roku wi",
-   "at": "2026-12-10T05:03:29+00:00"
+   "ok": true,
+   "note": "no delivery waiting — the schedule fires daily at 06:00, so this is normal between runs",
+   "at": "2026-12-10T05:12:13+00:00"
   },
   "manual_stores": {
    "ok": true,
    "note": "5 declared store(s), 2 version(s) read rather than declared",
-   "at": "2026-12-10T05:03:30+00:00"
+   "at": "2026-12-10T05:12:13+00:00"
   },
   "social_program": {
    "ok": true,
@@ -12442,7 +12446,7 @@
    "urgent": 0
   }
  ],
- "generatedAt": "2026-12-10T05:03:30+00:00",
+ "generatedAt": "2026-12-10T05:12:13+00:00",
  "repoVersion": "1.49.0",
  "repoBuild": "2203",
  "_": "Written by tools/pulse_collect.py. `history` is the series and is append-only per day; everything else is the latest reading. A source that could not answer says so in `sources` — never assume a zero."
