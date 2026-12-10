@@ -142,6 +142,23 @@ enum OfflineLibrary {
         for ext in ["mp4", "partial", "resume", "jpg", "vtt"] {
             if let u = path(archiveID, ext) { try? FileManager.default.removeItem(at: u) }
         }
+        // A hard link keeps the bytes alive: without this, removing a film freed nothing.
+        try? FileManager.default.removeItem(at: exportDirectory(for: archiveID))
+    }
+
+    static func exportDirectory(for archiveID: String) -> URL {
+        FileManager.default.temporaryDirectory
+            .appendingPathComponent("Exports", isDirectory: true)
+            .appendingPathComponent(safeName(archiveID), isDirectory: true)
+    }
+
+    /// "Title (Year).mp4": the name a copy carries outside the app, where the
+    /// on-disk archiveID means nothing.
+    static func exportName(title: String, year: Int?) -> String {
+        let clean = title.components(separatedBy: CharacterSet(charactersIn: "/\\:").union(.controlCharacters).union(.newlines))
+            .joined(separator: "-").trimmingCharacters(in: CharacterSet(charactersIn: " ."))
+        let base = clean.isEmpty ? "Film" : String(clean.prefix(120))
+        return (year.map { "\(base) (\($0))" } ?? base) + ".mp4"
     }
 
     static func byteText(_ bytes: Int64) -> String {
@@ -149,6 +166,27 @@ enum OfflineLibrary {
         f.allowedUnits = [.useMB, .useGB]
         f.countStyle = .file
         return f.string(fromByteCount: bytes)
+    }
+}
+
+/// A downloaded film handed to another app or to Files (iOS-DESIGN §8.7b).
+/// `url` is a hard link named for the film: no second copy on disk, and the
+/// app's own file stays where the player looks for it.
+struct DownloadedFilmFile {
+    let url: URL
+    let name: String
+
+    init?(_ d: DownloadedFilm) {
+        guard let film = OfflineLibrary.videoURL(for: d.archiveID) else { return nil }
+        name = OfflineLibrary.exportName(title: d.title, year: d.year)
+        let dir = OfflineLibrary.exportDirectory(for: d.archiveID)
+        let link = dir.appendingPathComponent(name)
+        let fm = FileManager.default
+        if !fm.fileExists(atPath: link.path) {
+            try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
+            try? fm.linkItem(at: film, to: link)
+        }
+        url = fm.fileExists(atPath: link.path) ? link : film
     }
 }
 #endif

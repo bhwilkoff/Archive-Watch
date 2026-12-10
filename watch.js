@@ -1390,8 +1390,8 @@
         gems.forEach(r => used.add(dedupKey(r)));
         host.append(shelfSection('Hidden Gems', 'Lovingly restored, rarely watched', gems));
       }
-      // Public Domain Day: this year's newly-free class (currentYear - 95).
-      const pdYear = new Date().getFullYear() - 95;
+      // Public Domain Day: this year's newly-free class, year - 96 (Decision 137).
+      const pdYear = new Date().getFullYear() - 96;
       const pd = shuffle(Data.rows.filter(r =>
         r[2] === pdYear && Data.isPro(r) && Data.isFilm(r) && Data.plays(r) && Data.rec(r) && !used.has(dedupKey(r)))).slice(0, 16);
       if (pd.length >= 6) {

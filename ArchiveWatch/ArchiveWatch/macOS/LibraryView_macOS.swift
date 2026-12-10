@@ -1,6 +1,7 @@
 #if os(macOS)
 import SwiftUI
 import SwiftData
+import UniformTypeIdentifiers
 
 // Library = the user's state: Continue Watching, Favorites, Playlists — synced
 // through the shared CloudKit container — and Downloads, which is NOT synced
@@ -299,6 +300,9 @@ private struct LibraryDownloadsSection: View {
                         Button("Play") { router.play(item) }
                             .buttonStyle(.borderedProminent)
                     }
+                    if d.state == .completed, let file = DownloadedFilmFile(d) {
+                        Button("Save a Copy…") { file.saveCopy() }
+                    }
                     Button {
                         DownloadManager.shared.remove(d.archiveID)
                     } label: {
@@ -330,6 +334,28 @@ private struct LibraryDownloadsSection: View {
                  + "\(OfflineLibrary.byteText(expected))"
         case .paused:      return "Paused"
         case .failed:      return d.errorText ?? "Download failed"
+        }
+    }
+}
+
+extension DownloadedFilmFile {
+    @MainActor func saveCopy() {
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [.mpeg4Movie]
+        panel.nameFieldStringValue = name
+        guard panel.runModal() == .OK, let to = panel.url else { return }
+        let from = url
+        Task {
+            do {
+                try await Task.detached {
+                    let fm = FileManager.default
+                    // The panel has already asked about replacing.
+                    if fm.fileExists(atPath: to.path) { try fm.removeItem(at: to) }
+                    try fm.copyItem(at: from, to: to)
+                }.value
+            } catch {
+                NSAlert(error: error).runModal()
+            }
         }
     }
 }

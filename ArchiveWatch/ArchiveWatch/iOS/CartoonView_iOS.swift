@@ -8,6 +8,26 @@ import SwiftUI
 
 struct CartoonRoute: Hashable {}
 
+/// The Animation lists' way into Cartoon Mode (iOS-DESIGN §2.6): the shape of
+/// Browse → TV's "TV Specials" row.
+struct CartoonModeRow: View {
+    @Environment(Router.self) private var router
+
+    var body: some View {
+        Button { router.push(CartoonRoute()) } label: {
+            HStack {
+                Label("Cartoon Mode", systemImage: "pawprint.fill")
+                Spacer()
+                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.tertiary)
+            }
+            .padding(.horizontal).padding(.vertical, 12)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        Divider().padding(.leading)
+    }
+}
+
 // KidsContent (the kid-safe cartoon pool logic) is now shared with macOS in
 // Components/KidsContent.swift so the two can't drift.
 

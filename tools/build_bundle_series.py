@@ -315,6 +315,12 @@ def series_title(title: str) -> str:
     return t or (title or "").strip()
 
 
+def close_title(title: str) -> str:
+    """Drop a parenthesis the cut left open: "Leave It to Beaver (The Complete
+    Series)" was shown as "Leave It to Beaver ("."""
+    return re.sub(r"\s*\([^()]*$", "", title).strip() or title
+
+
 def _still(files: list[dict], item: str, root: str) -> str | None:
     """A frame of THIS episode from archive.org's own thumbnails, so every row
     does not wear the same picture."""
@@ -350,7 +356,9 @@ def build_spine(it: dict, rows: list[dict], files: list[dict]) -> dict:
     src = it["archiveID"]
     title = series_title(it.get("title"))
     year = it.get("year")
+    # The slug keeps the uncut words: it is the address in links and favorites.
     slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+    title = close_title(title)
     slug = f"{slug}-{year}" if year else slug
     seasons: dict = {}
     for r in rows:

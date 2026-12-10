@@ -143,7 +143,8 @@ it is seen** (2026-11-21). A viewer: *"there is a TV button ... that turns blue
 when enabled, but seemingly does nothing else. TV enable or disable applies to
 what?"* and *"can I delete a channel that I create?"* The commercial-break
 toggle lives in a Channel Options menu (`ellipsis.circle`) in words,
-"Commercial Breaks Between Programs", never as a bare icon toggle. A user
+"Commercial Breaks" (the longer "Between Programs" did not fit on an iPhone 11,
+2026-11-30), never as a bare icon toggle. A user
 channel deletes by swiping its On Now row or long-pressing its rail cell in the
 Guide, as well as from its schedule page, always with the `ch:` tombstone.
 
@@ -182,6 +183,11 @@ was removed the same day — owner: the pills "are all accessible from the
 'shuffle' button".) Only the player goes full-screen (§4.4). This
 deliberately inverts tvOS-DESIGN §9 ("a mode replaces the shell"): on the
 phone the nav bar IS the exit affordance.
+**The Animation lists open Cartoon Mode** (2026-12-09): a viewer who had once
+found its shelves wrote "I think cartoon mode is disabled ... just a huge list
+of animations", which describes the Animation grid. Browse → Type: Animation
+and the Animation category both lead with a Cartoon Mode row
+(`CartoonModeRow`), the shape of Browse → TV's TV Specials row.
 
 2.7 **Library is a list of places.** Owner, 2026-09-27: *"I'd like to figure out
 if there are better design patterns for Browse and Library (many different tabs
@@ -702,6 +708,16 @@ is active, cellular is off and the path is expensive, the sheet shows
 one transfer with cellular allowed. Turning the Settings toggle on restarts
 the transfers that are waiting, because a task keeps the policy of the
 request it was made with.
+
+8.7b **A downloaded film can leave the app** (2026-12-09). A viewer asked to
+download "so we can use a different media player if preferred"; the films are
+free to keep. A finished download carries **Save or Share File**
+(`ShareFileSheet`, presented from outside the list: a `ShareLink` in a row
+closes itself when the row is rebuilt) on its Library row and in its sheet;
+the receiver gets its own copy named "Title (Year).mp4", and the app's file
+stays where §8.7 looks for it. The Mac says **Save a Copy…** and opens a save
+panel. Never move the stored file, and never expose the Downloads folder in
+Files: deleting there would leave a row with no film.
 
 8.8 **Watch Together Studio is the PLAYER in a production mode, not a new
 surface.** The host is watching the film; the Studio adds camera, layout,

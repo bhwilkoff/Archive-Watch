@@ -760,48 +760,25 @@ keep serving it.
 
 ## Session Log
 
+### 2026-12-09 — John Howard's eighth email, and early uploads of 1931 films
+
+Owner: *"Build the fixes for John's requests that align with our work on the app,
+draft the email response, and work on the notification language"*, then *"push the
+new releases to every platform that needs them."* Version 1.49.0.
+- iPhone: Animation lists open Cartoon Mode; a finished download has Save or Share
+  File (Mac: Save a Copy…); the channel menu says "Commercial Breaks".
+- Web: a one-season show no longer wears the last show's season chips; Public Domain
+  Day (web Home, Top Shelf) is year - 96, as the apps have it (it showed 1931 early).
+- Decision 189: 13 uploads of claimed films hidden, two of them Dracula (1931).
+**Next, for January 1** (Duke's list: cspd.law.duke.edu/publicdomainday/2027):
+ingest the missing 1931 films hidden; a release run at 1 a.m. Mountain (the nightly
+audit runs on UTC and could release on December 31); the Public Domain Day page;
+on-device reminders. The owner edits docs/PUBLIC-DOMAIN-DAY-COPY.md first; App Store
+event by 2026-12-14, app updates by 2026-12-16. John's mixed-playlist channel: after
+January. The reply to John is a Gmail draft.
+
 ### 2026-11-30 — Workers deploy with the Keychain's Cloudflare token
 
 Found wrangler's login expired. Added `tools/cf.sh`, which hands wrangler the owner's shared Cloudflare API token from the Keychain (`cloudflare:CLOUDFLARE_API_TOKEN`); checked with `tools/cf.sh wrangler whoami` (signed in, read-only, nothing deployed). Deploy with `tools/cf.sh wrangler deploy`. Why and how: DECISIONS 188. Left: nothing for the owner to do.
-
-### 2026-11-21 — John Howard's seventh email: Cartoon Mode, reports, channels, Audio Sync
-
-Owner: *"Please go through and improve the things that are reasonable (or that
-need fixing)"*, then approved arranging channels, playlist channels and (native
-only) an audio nudge. Apple 1.48.2 is IN REVIEW (iOS, tvOS, macOS); 1.48.3
-(tvOS Audio Sync) is committed and waits for 1.48.2's approval before submit.
-- Cartoon Mode: whole-word shelf matching ("race" in "contraception") and no
-  sex-education subjects; that film is in mature.json. "Something wrong" opens
-  report.html (email or GitHub) on every platform.
-- Channels: Arrange (all platforms but Roku), Create > Plays a playlist, iOS
-  Commercial Breaks in words (Decision 185). Device-tested on the iPhone 12,
-  Pixel 8a, Google TV.
-- Audio Sync on tvOS and Android, measured both ways with a control at 0.
-- Also: publish-db was red 2026-11-18/19 on a listed synopsis (fixed 11-19);
-  test_web.sh had reported crashed tests as ok.
-**Open**: the reply to John is a Gmail draft. iOS/macOS Audio Sync is an owner
-call (it would cost that film the system's generated captions). The Pixel's
-phone Audio Sync row is not yet seen on screen.
-
-### 2026-11-13 — John Howard's third round: playlists, the channel strip, three removals
-
-Owner: *"There are a couple more emails from John Howard ... We also owe him a
-response."* v1.47.42.
-- **Playlist counts** read the stored ids, so a removed title still counted
-  ("Pink Panther Show: 2 titles", one visible). Every Apple count is now the
-  titles the catalog serves (`CatalogDB.storedCount`), and a playlist page
-  says "N titles in this playlist are no longer in the catalog", as shared
-  lists and the web already did. Seen on Ben Bedroom.
-- **Channel strip** (iOS) had its own clock and re-showed on the tap that hid
-  AVKit's controls; it is on `PlayerChromeTimer` now (iOS-DESIGN §2.5d).
-- **Removed on renewals**: the Spanish *El Show de la Pantera Rosa* (the same
-  cartoons as RE0000643837) and *Monty Python's Flying Circus* (RE0000929073-76,
-  filed 2006 by Python (Monty) Pictures: outside Decision 177's 28-year window,
-  which is why the checker missed it). Leave It to Beaver: 700 Office records,
-  no renewal; it stays. His missing Hubley title is Robin Hoodlum (R620075).
-- **Bundle titles**: picture tags ("576p-sd") were episode titles (Andromeda
-  Breakthrough); `_strip_quality` + test.
-**Open**: the reply to him is a Gmail draft. The sweep door removed one real
-watch-history entry (Moonbird or The Hole) on Ben Bedroom.
 
 Older entries: `docs/SESSION-LOG.md` (verbatim, back to 2026-04-17).

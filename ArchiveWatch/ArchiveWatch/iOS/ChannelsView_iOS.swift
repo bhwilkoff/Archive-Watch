@@ -89,7 +89,7 @@ struct ChannelsView: View {
                     Button("Arrange Channels…", systemImage: "arrow.up.arrow.down") { showArrange = true }
                         .disabled(guide.isEmpty)
                     Toggle(isOn: $store.channelCommercialBreaks) {
-                        Label("Commercial Breaks Between Programs", systemImage: "tv")
+                        Label("Commercial Breaks", systemImage: "tv")
                     }
                 } label: {
                     Label("Channel Options", systemImage: "ellipsis.circle")

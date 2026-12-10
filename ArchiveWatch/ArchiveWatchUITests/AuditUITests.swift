@@ -405,8 +405,8 @@ final class AuditUITests: XCTestCase {
         launch(["AW_START_TAB": "channels", "AW_CHANNELS_MODE": "onNow"])
         let options = app.navigationBars.buttons["Channel Options"]
         tapAndExpect(options, "channel options menu", appears: app.buttons["Arrange Channels…"])
-        XCTAssertTrue(app.switches["Commercial Breaks Between Programs"].exists
-                      || app.buttons["Commercial Breaks Between Programs"].exists,
+        XCTAssertTrue(app.switches["Commercial Breaks"].exists
+                      || app.buttons["Commercial Breaks"].exists,
                       "the commercial-break toggle is in words")
         tapAndExpect(app.buttons["Arrange Channels…"], "arrange sheet",
                      appears: app.navigationBars["Arrange Channels"])
@@ -1319,6 +1319,75 @@ final class AuditUITests: XCTestCase {
             "OR identifier CONTAINS[c] 'pip' OR identifier CONTAINS[c] 'picture'")).firstMatch
         XCTAssertTrue(pip.exists, "MISSING Picture in Picture control")
         if pip.exists { pip.tap(); sleep(6); snap("pip-engaged") }
+    }
+
+    /// A tap on the tab itself. AW_START_TAB selects a tab without the Duo's
+    /// strip knowing, and the next push lands on Home's hidden stack (§2.8).
+    private func goTab(_ title: String) {
+        let b = app.buttons.matching(NSPredicate(format: "label == %@", title)).firstMatch
+        XCTAssertTrue(b.waitForExistence(timeout: 15), "MISSING tab \(title)")
+        b.tap(); sleep(3)
+    }
+
+    /// The window, not the main screen: an open Duo's main screen is dark.
+    private func snapWindow(_ name: String) {
+        let win = app.windows.allElementsBoundByIndex.first { $0.frame.width > 0 }
+        let a = XCTAttachment(screenshot: win?.screenshot() ?? XCUIScreen.main.screenshot())
+        a.name = name; a.lifetime = .keepAlways
+        add(a)
+    }
+
+    /// iOS-DESIGN §2.6: both Animation lists lead with a way into Cartoon Mode.
+    func test_42_animationListsOpenCartoonMode() {
+        func cartoonModeOpens(_ from: String) {
+            snapWindow("animation-\(from)")
+            tapAndExpect(app.buttons["Cartoon Mode"].firstMatch, "cartoon mode from \(from)",
+                         appears: app.buttons["Play a Cartoon Marathon"])
+            XCTAssertTrue(app.staticTexts["Popeye"].waitForExistence(timeout: 10)
+                          || app.staticTexts["Betty Boop"].exists, "Cartoon Mode has its shelves")
+            snapWindow("cartoon-\(from)")
+            app.terminate()
+        }
+        launch()
+        goTab("Browse")
+        app.buttons["Type"].firstMatch.tap(); sleep(2)
+        app.buttons["Animation"].firstMatch.tap(); sleep(3)
+        cartoonModeOpens("browse")
+        launch(["AW_OPEN_CATEGORY": "animation"])
+        cartoonModeOpens("category")
+    }
+
+    /// iOS-DESIGN §8.7b. Needs one finished download (AW_DOWNLOAD_AUDIT=prepare).
+    /// Opens the share sheet and the Files picker; saves nothing.
+    func test_43_downloadCanLeaveTheApp() {
+        launch()
+        goTab("Library")
+        let share = app.buttons["Save or Share File"].firstMatch
+        tapAndExpect(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Downloads'")).firstMatch,
+                     "downloads", appears: share)
+        snapWindow("downloads-list")
+        guard share.exists else { return }
+        share.tap(); sleep(8)          // it once closed itself after two seconds
+        snapWindow("share-sheet")
+        let save = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Save to Files'")).firstMatch
+        XCTAssertTrue(save.exists, "the share sheet offers Save to Files")
+        guard save.exists else { return }
+        save.tap(); sleep(6)
+        snapWindow("save-to-files")
+        print("[AWSAVE] \(app.debugDescription.components(separatedBy: "\n").filter { $0.contains(".mp4") || $0.contains("(19") }.prefix(8))")
+        app.terminate()
+    }
+
+    /// The channel menu where the pose has room for it (the Duo's strip, iPad).
+    func test_44_commercialBreaksLabel() {
+        launch()
+        goTab("Channels")
+        let options = app.buttons["Channel Options"].firstMatch
+        guard options.waitForExistence(timeout: 12) else { XCTFail("MISSING Channel Options"); return }
+        options.tap(); sleep(2)
+        snapWindow("channel-options")
+        XCTAssertTrue(app.descendants(matching: .any)["Commercial Breaks"].exists, "the toggle says Commercial Breaks")
+        app.terminate()
     }
 
     // MARK: - T3 playback

@@ -30,6 +30,7 @@ struct LibraryView: View {
     @State private var newName = ""
     @State private var deleting: Playlist?
     @State private var showDelete = false
+    @State private var sharing: SharedFile?
     /// History and Favorites resolved to cards once per change of the records
     /// or the catalog — not a query per row on every render — keyed by the
     /// id each record is STORED under (a merged-away id reaches its survivor).
@@ -98,6 +99,7 @@ struct LibraryView: View {
             }
         }
         .id(store.dbVersion)
+        .sheet(item: $sharing) { ShareFileSheet(url: $0.url) }
         .task(id: historyKey) {
             historyByStored = Dictionary(store.storedItems(historyKeyIDs).map { ($0.storedID, $0.item) },
                                          uniquingKeysWith: { a, _ in a })
@@ -266,6 +268,7 @@ struct LibraryView: View {
         } else {
             List {
                 ForEach(downloads) { d in
+                    HStack(spacing: 12) {
                     Button {
                         if let item = store.item(d.archiveID) { router.openDetail(item) }
                     } label: {
@@ -287,8 +290,17 @@ struct LibraryView: View {
                                     .accessibilityLabel("Available offline")
                             }
                         }
+                        .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    if d.state == .completed, let file = DownloadedFilmFile(d) {
+                        Button { sharing = SharedFile(url: file.url) } label: {
+                            Label("Save or Share File", systemImage: "square.and.arrow.up")
+                        }
+                        .labelStyle(.iconOnly)
+                        .buttonStyle(.borderless)
+                    }
+                    }
                     // §4.3: destructive verbs are swipe actions. Pause/resume
                     // rides along because an interrupted download is the common
                     // case on the network this feature exists for.
@@ -572,8 +584,11 @@ struct LibraryView: View {
                         .buttonStyle(.plain)
                         .hoverEffect(.highlight)
                         if exists, let fileURL {
-                            ShareLink(item: fileURL) { Image(systemName: "square.and.arrow.up") }
-                                .labelStyle(.iconOnly)
+                            Button { sharing = SharedFile(url: fileURL) } label: {
+                                Label("Share Clip", systemImage: "square.and.arrow.up")
+                            }
+                            .labelStyle(.iconOnly)
+                            .buttonStyle(.borderless)
                         }
                     }
                     .contextMenu {

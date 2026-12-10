@@ -187,5 +187,12 @@ rows, _ = B.parse_bundle(files([f"EVA {i:02d} Spacewalk 2019 1011 12588{i}.mp4" 
 check("control: titles that differ only by numbers are not episode titles",
       rows is not None and B.series_evidence({"contentType": "feature-film"}, rows) is None)
 
+# leave-it-to-beaver-the-complete-series-1957-1963: the cut left "(" behind.
+check("a cut title does not end on an open parenthesis",
+      B.close_title(B.series_title("Leave It to Beaver (The Complete Series)")) == "Leave It to Beaver"
+      and B.close_title("Cooper (Complete") == "Cooper")
+check("control: a closed parenthesis is part of the title",
+      B.close_title("Follow That Man (Man Against Crime)") == "Follow That Man (Man Against Crime)")
+
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

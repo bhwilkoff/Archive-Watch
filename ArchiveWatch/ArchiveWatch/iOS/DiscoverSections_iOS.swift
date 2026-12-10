@@ -72,6 +72,7 @@ struct FilteredGridView: View {
     var body: some View {
         ScrollView {
             ContentTitle(text: route.title).padding([.horizontal, .top])
+            if route.contentType == "animation" { CartoonModeRow() }
             LazyVGrid(columns: cols, spacing: 18) {
                 ForEach(items) { item in
                     Button { open(item) } label: { PosterTile(item: item) }

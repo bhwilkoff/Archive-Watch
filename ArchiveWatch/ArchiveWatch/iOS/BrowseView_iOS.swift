@@ -113,6 +113,7 @@ struct BrowseView: View {
 
     private var filmsGrid: some View {
         ScrollView {
+            if contentType == "animation" { CartoonModeRow() }
             LazyVGrid(columns: cols, spacing: 18) {
                 ForEach(items) { item in
                     Button { router.openDetail(item) } label: { PosterTile(item: item) }

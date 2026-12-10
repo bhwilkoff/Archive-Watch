@@ -20,6 +20,7 @@ struct DownloadSheet: View {
     @State private var loading = true
     @State private var startError: String?
     @State private var confirmingRemoval = false
+    @State private var sharing: SharedFile?
 
     private var manager: DownloadManager { .shared }
     private var row: DownloadedFilm? { downloads.first { $0.archiveID == item.archiveID } }
@@ -55,6 +56,7 @@ struct DownloadSheet: View {
             }
         }
         .presentationDetents([.medium, .large])
+        .sheet(item: $sharing) { ShareFileSheet(url: $0.url) }
         .task {
             versions = await ArchiveVersions.list(itemID: item.archiveID, defaultURL: item.videoURLParsed)
             loading = false
@@ -74,6 +76,11 @@ struct DownloadSheet: View {
                     }
                 } icon: {
                     Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                }
+                if let file = DownloadedFilmFile(row) {
+                    Button { sharing = SharedFile(url: file.url) } label: {
+                        Label("Save or Share File", systemImage: "square.and.arrow.up")
+                    }
                 }
                 Button(role: .destructive) { confirmingRemoval = true } label: {
                     Label("Remove Download", systemImage: "trash")

@@ -172,7 +172,7 @@ separate tool with its own conventions (CLAUDE.md) — these rules govern the
 - **§4.1 Home** = the Marquee hero + Browse-by-Category accent tiles
   (count-gated ≥30, featured.json accents) + featured shelves + Hidden Gems
   (designed art from the popularity tail) + Public Domain Day (year =
-  currentYear−95) + Browse-by-Era tiles LAST (the apps' Home order,
+  currentYear−96, Decision 137) + Browse-by-Era tiles LAST (the apps' Home order,
   2026-06-11 parity wave)
   (horizontal scroll-snap rails). Order follows `featured.json`; items are
   **cross-shelf deduped** (first shelf claims the item — the apps' Home rule),

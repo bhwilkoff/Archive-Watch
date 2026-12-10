@@ -325,6 +325,9 @@ struct DetailView: View {
             case .completed:
                 Text(d.qualityLabel.map { "On this Mac · \($0)" } ?? "On this Mac")
                 Divider()
+                if let file = DownloadedFilmFile(d) {
+                    Button { file.saveCopy() } label: { Label("Save a Copy…", systemImage: "square.and.arrow.down") }
+                }
                 Button(role: .destructive) {
                     DownloadManager.shared.remove(item.archiveID)
                 } label: { Label("Remove Download", systemImage: "trash") }
