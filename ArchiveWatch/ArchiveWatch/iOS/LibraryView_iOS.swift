@@ -30,7 +30,7 @@ struct LibraryView: View {
     @State private var newName = ""
     @State private var deleting: Playlist?
     @State private var showDelete = false
-    @State private var sharing: SharedFile?
+    @Environment(\.share) private var share
     /// History and Favorites resolved to cards once per change of the records
     /// or the catalog — not a query per row on every render — keyed by the
     /// id each record is STORED under (a merged-away id reaches its survivor).
@@ -99,7 +99,6 @@ struct LibraryView: View {
             }
         }
         .id(store.dbVersion)
-        .sheet(item: $sharing) { ShareFileSheet(url: $0.url) }
         .task(id: historyKey) {
             historyByStored = Dictionary(store.storedItems(historyKeyIDs).map { ($0.storedID, $0.item) },
                                          uniquingKeysWith: { a, _ in a })
@@ -294,7 +293,7 @@ struct LibraryView: View {
                     }
                     .buttonStyle(.plain)
                     if d.state == .completed, let file = DownloadedFilmFile(d) {
-                        Button { sharing = SharedFile(url: file.url) } label: {
+                        Button { share(file.url) } label: {
                             Label("Save or Share File", systemImage: "square.and.arrow.up")
                         }
                         .labelStyle(.iconOnly)
@@ -464,7 +463,7 @@ struct LibraryView: View {
                     // a swipe alone was found by accident.
                     .contextMenu {
                         if let shareURL {
-                            ShareLink(item: shareURL) { Label("Share Playlist", systemImage: "square.and.arrow.up") }
+                            Button { share(shareURL) } label: { Label("Share Playlist", systemImage: "square.and.arrow.up") }
                         }
                         Button { newName = pl.name; renaming = pl; showRename = true } label: {
                             Label("Rename…", systemImage: "pencil")
@@ -476,7 +475,7 @@ struct LibraryView: View {
                     }
                     .swipeActions(edge: .leading) {
                         if let shareURL {
-                            ShareLink(item: shareURL) { Label("Share", systemImage: "square.and.arrow.up") }
+                            Button { share(shareURL) } label: { Label("Share", systemImage: "square.and.arrow.up") }
                                 .tint(.accentColor)
                         }
                     }
@@ -584,7 +583,7 @@ struct LibraryView: View {
                         .buttonStyle(.plain)
                         .hoverEffect(.highlight)
                         if exists, let fileURL {
-                            Button { sharing = SharedFile(url: fileURL) } label: {
+                            Button { share(fileURL) } label: {
                                 Label("Share Clip", systemImage: "square.and.arrow.up")
                             }
                             .labelStyle(.iconOnly)
@@ -598,7 +597,7 @@ struct LibraryView: View {
                             }
                         }
                         if exists, let fileURL {
-                            ShareLink(item: fileURL) { Label("Share…", systemImage: "square.and.arrow.up") }
+                            Button { share(fileURL) } label: { Label("Share…", systemImage: "square.and.arrow.up") }
                         }
                         Button(role: .destructive) { delete(clip) } label: {
                             Label("Delete Clip", systemImage: "trash")

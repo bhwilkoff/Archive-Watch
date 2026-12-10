@@ -288,6 +288,7 @@ into every session and the index alone carries every title.)
 - 187 — A catalog writer waits in line, and a scheduled Mac job runs on Intel
 - 188 — Workers deploy with one Keychain Cloudflare token (tools/cf.sh), never wrangler login
 - 189 — A copyright claim reaches an unmatched copy by name, year and length
+- 190 — iPhone and iPad share through one sheet outside the navigation stack, never ShareLink
 
 ---
 
@@ -602,3 +603,27 @@ check the file's running time against the film you say it is. The claim lifts by
 itself once the film passes the age line: 80 hidden uploads of 1931 films do on
 January 1, 2027. A new word uploaders add to titles goes in `_COPY_WORDS`. Test:
 `test_copyright_sibling.py`.
+
+## 190 — iPhone and iPad share through one sheet outside the navigation stack, never ShareLink
+*Date: 2026-12-10*
+
+Every iOS share button calls the `share` environment action
+(`ShareSheet_iOS.swift`). `presentsShareSheet()` sits on each navigation stack,
+on a film's own window, and on the two modals with a share button (Clip Studio,
+the download sheet), and presents a `UIActivityViewController` in one `.sheet`.
+
+**Why**: the owner, 2026-12-09: *"The share sheet keeps opening and closing very
+quickly."* On the iPhone Duo (iOS 27.1) a `ShareLink` sheet closed within a
+second anywhere in the Library tab: a playlist's menu, swipe and page, a clip's
+menu, a poster, and a film page that held when opened from Home or Browse. The
+first explanation, a List row rebuilt under its sheet (Decision 183), was wrong:
+logging showed no Library or playlist view evaluated when it closed. Removing
+Library's Join a Room button, the one toolbar sheet, changed nothing. Why
+`ShareLink` closes there is not known; the replacement held 8 s on all five
+playlist routes that had failed.
+
+**How to apply**: never add `ShareLink` to an iOS view. A new modal with a share
+button takes `presentsShareSheet()` and `ShareButton`. Test a sheet by asking
+whether it is still open seconds later, in the tab a person uses: it passed on
+Home. macOS keeps `ShareLink`, which was not seen to fail. Tests:
+`AuditUITests.test_45` to `test_48`.

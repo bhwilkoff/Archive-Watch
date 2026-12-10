@@ -133,6 +133,7 @@ struct FilmWindow: View {
             }
             .withItemDestination()
         }
+        .presentsShareSheet()
         .onAppear { router.isFilmWindow = true }
     }
 }

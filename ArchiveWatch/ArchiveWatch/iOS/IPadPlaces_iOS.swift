@@ -43,6 +43,7 @@ private struct FilmContextMenu: ViewModifier {
     @Environment(\.openWindow) private var openWindow
     @Environment(\.supportsMultipleWindows) private var supportsMultipleWindows
     @Environment(\.removeFromPlaylist) private var removeFromPlaylist
+    @Environment(\.share) private var share
     @Environment(AppStore.self) private var store
 
     /// Read when the menu opens, so a grid of tiles does not each observe
@@ -75,7 +76,7 @@ private struct FilmContextMenu: ViewModifier {
                 } label: { Label("Add to Favorites", systemImage: "heart") }
             }
             if let url = URL(string: "https://archivewatch.org/item/\(archiveID)") {
-                ShareLink(item: url) { Label("Share…", systemImage: "square.and.arrow.up") }
+                Button { share(url) } label: { Label("Share…", systemImage: "square.and.arrow.up") }
             }
             if let removeFromPlaylist {
                 Divider()

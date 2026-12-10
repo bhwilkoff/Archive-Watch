@@ -382,7 +382,9 @@ versa.
 Facets/sort = a toolbar `Menu` of Pickers (Browse's filter menu). Forms =
 `Form`/`Section` (Settings, Create Channel). Search = `.searchable` with
 `.navigationBarDrawer(displayMode: .always)` + a ~180 ms debounced
-`.task(id: query)`. Sharing = `ShareLink`. Empty/error =
+`.task(id: query)`. Sharing = the `share`
+action over `presentsShareSheet()` (`ShareSheet_iOS.swift`), never `ShareLink`
+(Decision 190). Empty/error =
 `ContentUnavailableView` (every list/grid/sheet declares loading · loaded ·
 empty · error — `universal-feature-states`).
 
@@ -712,8 +714,7 @@ request it was made with.
 8.7b **A downloaded film can leave the app** (2026-12-09). A viewer asked to
 download "so we can use a different media player if preferred"; the films are
 free to keep. A finished download carries **Save or Share File**
-(`ShareFileSheet`, presented from outside the list: a `ShareLink` in a row
-closes itself when the row is rebuilt) on its Library row and in its sheet;
+(Decision 190) on its Library row and in its sheet;
 the receiver gets its own copy named "Title (Year).mp4", and the app's file
 stays where §8.7 looks for it. The Mac says **Save a Copy…** and opens a save
 panel. Never move the stored file, and never expose the Downloads folder in

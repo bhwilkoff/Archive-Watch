@@ -1390,6 +1390,148 @@ final class AuditUITests: XCTestCase {
         app.terminate()
     }
 
+    // MARK: - share sheets (Decision 190)
+
+    private var shareSheetIsUp: Bool { app.otherElements["ActivityListView"].firstMatch.exists }
+
+    /// A share sheet must still be there eight seconds later: a ShareLink in a
+    /// Library row closed itself after two (2026-12-09). Opens and closes the
+    /// sheet; shares nothing.
+    private func expectSheetStays(_ name: String, _ button: XCUIElement) {
+        guard button.waitForExistence(timeout: 12) else {
+            snapWindow("missing-\(name)"); print("[AWSHARE] \(name) MISSING"); XCTFail("MISSING \(name)"); return
+        }
+        button.tap()
+        var seen: [String] = []
+        for t in 1...8 { sleep(1); seen.append(shareSheetIsUp ? "\(t)" : "-") }
+        print("[AWSHARE] \(name) open at: \(seen.joined(separator: " "))")
+        snapWindow("share-\(name)")
+        XCTAssertTrue(shareSheetIsUp, "\(name): the share sheet is not open after 8 s")
+        XCTAssertTrue(shareSheetIsUp && !seen.suffix(5).contains("-"), "\(name): the share sheet closed or reopened")
+        guard shareSheetIsUp else { return }
+        let close = app.buttons["Close"].firstMatch
+        if close.waitForExistence(timeout: 4) { close.tap() }
+        for _ in 0..<6 where shareSheetIsUp { sleep(1) }
+        XCTAssertFalse(shareSheetIsUp, "\(name): the share sheet closes when asked")
+    }
+
+    func test_45_shareFromFilmSeriesAndPoster() {
+        launch(["AW_START_ITEM": "his_girl_friday"])
+        let more = app.buttons["detail.more"].firstMatch
+        XCTAssertTrue(more.waitForExistence(timeout: 20), "MISSING More on Detail")
+        more.tap()
+        expectSheetStays("film", app.buttons["Share Link…"].firstMatch)
+
+        launch(["AW_START_ITEM": "series:four-star-playhouse-1952"])
+        let menu = app.buttons["Share and more"].firstMatch
+        XCTAssertTrue(menu.waitForExistence(timeout: 20), "MISSING Share on a series")
+        menu.tap()
+        expectSheetStays("series", app.buttons["Share link…"].firstMatch)
+
+        launch(["AW_OPEN_CATEGORY": "animation"])
+        sleep(3)
+        let tile = app.scrollViews.buttons.element(boundBy: 3)
+        XCTAssertTrue(tile.waitForExistence(timeout: 12), "a poster")
+        tile.press(forDuration: 1.3)
+        expectSheetStays("poster", app.buttons["Share…"].firstMatch)
+        app.terminate()
+    }
+
+    /// The film page's button, reached by tapping: the sheet held on Home
+    /// and closed itself in Library (2026-12-10).
+    func test_48_shareFromBrowseAndHome() {
+        func shareFirstFilm(_ name: String) {
+            let more = app.buttons["detail.more"].firstMatch
+            guard more.waitForExistence(timeout: 15) else { snapWindow("no-detail-\(name)"); XCTFail("no film page from \(name)"); return }
+            more.tap()
+            expectSheetStays("film from \(name)", app.buttons["Share Link…"].firstMatch)
+        }
+        launch(); goTab("Browse")
+        app.scrollViews.buttons.matching(NSPredicate(format: "label MATCHES '.*, (19|20)[0-9]{2}.*'")).firstMatch.tap()
+        shareFirstFilm("browse")
+        launch(); goTab("Browse"); goTab("Home")
+        app.scrollViews.buttons.matching(NSPredicate(format: "label MATCHES '.*, (19|20)[0-9]{2}.*'")).firstMatch.tap()
+        shareFirstFilm("home")
+        app.terminate()
+    }
+
+    /// Off the owner's cloud; the sweep at the end takes the list away again.
+    func test_46_shareFromPlaylists() {
+        let name = "Play audit share", ids = "bb_minnie_the_moocher,steamboat-willie_1928"
+        baseEnv = ["AW_NO_SYNC": "1"]
+        func openPlaylists() -> XCUIElement {
+            goTab("Library")
+            app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Playlists'")).firstMatch.tap()
+            sleep(2)
+            let row = app.staticTexts[name].firstMatch
+            XCTAssertTrue(row.waitForExistence(timeout: 10), "MISSING the test playlist")
+            return row
+        }
+        launch(["AW_START_TAB": "channels", "AW_TEST_LIST": "\(name)|\(ids)"])
+        let row = openPlaylists()
+        if row.exists {
+            row.press(forDuration: 1.3)
+            expectSheetStays("playlist menu", app.buttons["Share Playlist"].firstMatch)
+            row.swipeRight()
+            expectSheetStays("playlist swipe", app.buttons["Share"].firstMatch)
+            row.tap(); sleep(2)
+            expectSheetStays("playlist page", app.buttons.matching(NSPredicate(format: "label == 'Share'")).firstMatch)
+            let poster = app.scrollViews.buttons.matching(NSPredicate(format: "label CONTAINS 'Steamboat Willie'")).firstMatch
+            poster.press(forDuration: 1.3)
+            expectSheetStays("poster in playlist", app.buttons["Share…"].firstMatch)
+            poster.tap(); sleep(3)
+            app.buttons["detail.more"].firstMatch.tap()
+            expectSheetStays("film from playlist", app.buttons["Share Link…"].firstMatch)
+        }
+        app.terminate()
+        launch(["AW_START_TAB": "channels", "AW_TEST_SWEEP": ids])
+        goTab("Library")
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Playlists'")).firstMatch.tap(); sleep(2)
+        XCTAssertFalse(app.staticTexts[name].exists, "CLEANUP FAILED: \(name) is still in the Library")
+        app.terminate()
+    }
+
+    /// Makes one clip, shares it nowhere, and deletes it.
+    func test_47_shareFromClips() {
+        baseEnv = ["AW_NO_SYNC": "1", "AW_MUTE": "1"]
+        let rows = app.buttons.matching(NSPredicate(format: "label == 'Share Clip'"))
+        func openClips() {
+            goTab("Library")
+            app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Clips'")).firstMatch.tap(); sleep(2)
+        }
+        launch(); openClips()
+        let before = rows.count
+        launch(["AW_START_ITEM": "steamboat-willie_1928"])
+        let more = app.buttons["detail.more"].firstMatch
+        XCTAssertTrue(more.waitForExistence(timeout: 20), "MISSING More on Detail")
+        more.tap()
+        let clip = app.buttons["Create a Clip"].firstMatch
+        guard clip.waitForExistence(timeout: 6) else { XCTFail("MISSING Create a Clip"); return }
+        clip.tap()
+        let create = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Create ' AND label != 'Create a Clip'")).firstMatch
+        XCTAssertTrue(create.waitForExistence(timeout: 30), "MISSING Create in Clip Studio")
+        for _ in 0..<40 where !(create.exists && create.isEnabled) { sleep(1) }
+        _ = scrollIntoView(create)
+        create.tap()
+        let share = app.buttons.matching(NSPredicate(format: "label == 'Share'")).firstMatch
+        guard share.waitForExistence(timeout: 150) else { snapWindow("clip-not-made"); XCTFail("the clip was not made"); return }
+        expectSheetStays("new clip", share)
+        launch(); openClips()
+        XCTAssertEqual(rows.count, before + 1, "the new clip is in the Library")
+        if rows.count == before + 1 {
+            expectSheetStays("clip row", rows.firstMatch)
+            let row = app.cells.containing(NSPredicate(format: "label CONTAINS 'Steamboat Willie'")).firstMatch
+            XCTAssertTrue(row.exists, "the test clip's row")
+            guard row.exists else { return }
+            row.press(forDuration: 1.3)
+            expectSheetStays("clip menu", app.buttons["Share…"].firstMatch)
+            row.press(forDuration: 1.3)
+            app.buttons["Delete Clip"].firstMatch.tap(); sleep(2)
+            XCTAssertEqual(rows.count, before, "CLEANUP FAILED: the test clip is still in the Library")
+        }
+        app.terminate()
+    }
+
     // MARK: - T3 playback
 
     func test_10_playbackStartsAndChromeIsClean() {

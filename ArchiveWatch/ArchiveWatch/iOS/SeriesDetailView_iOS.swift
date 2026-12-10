@@ -12,6 +12,7 @@ struct SeriesRef: Hashable {
 
 struct SeriesDetailView: View {
     let card: Catalog.Item
+    @Environment(\.share) private var share
     @Environment(AppStore.self) private var store
     @Environment(Router.self) private var router
     @Environment(\.modelContext) private var modelContext
@@ -153,7 +154,7 @@ struct SeriesDetailView: View {
                     Button { Callsheet.open(Callsheet.url(for: card)) } label: {
                         Label(Callsheet.actionTitle, systemImage: Callsheet.actionIcon)
                     }
-                    ShareLink(item: shareURL) {
+                    Button { share(shareURL) } label: {
                         Label("Share link…", systemImage: "square.and.arrow.up")
                     }
                 } label: {

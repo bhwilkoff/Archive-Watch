@@ -7,6 +7,7 @@ import SwiftData
 // fullScreenCover player; favorite is a toolbar/heart toggle backed by SwiftData.
 struct DetailView: View {
     let item: Catalog.Item
+    @Environment(\.share) private var share
     @Environment(AppStore.self) private var store
     @Environment(Router.self) private var router
     @Environment(\.modelContext) private var ctx
@@ -157,7 +158,7 @@ struct DetailView: View {
                     }
                 }
                 Divider()
-                ShareLink(item: shareURL) {
+                Button { share(shareURL) } label: {
                     Label("Share Link…", systemImage: "square.and.arrow.up")
                 }
                 if Callsheet.supports(item) {

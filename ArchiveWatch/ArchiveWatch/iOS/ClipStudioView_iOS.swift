@@ -388,6 +388,7 @@ struct ClipStudioView: View {
                 Button("OK", role: .cancel) {}
             } message: { Text(model.errorMessage ?? "") }
         }
+        .presentsShareSheet()
         .preferredColorScheme(.dark)
         // A page, not a form sheet, on iPad: an editor needs the room.
         .presentationSizing(.page)
@@ -529,7 +530,7 @@ struct ClipStudioView: View {
                         Label(saved ? "Saved" : "Save", systemImage: saved ? "checkmark" : "square.and.arrow.down")
                             .frame(maxWidth: .infinity)
                     }.buttonStyle(.bordered).controlSize(.large).disabled(saved)
-                    ShareLink(item: url) {
+                    ShareButton(url: url) {
                         Label("Share", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
                     }.buttonStyle(.borderedProminent).tint(Brand.primary).controlSize(.large)
                 }

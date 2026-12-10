@@ -17,6 +17,7 @@ struct PlaylistDetailView: View {
     @Environment(Router.self) private var router
     @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.share) private var share
     @State private var sort: PlaylistSort
     @State private var editMode: EditMode = .inactive
     @State private var confirmDelete = false
@@ -97,7 +98,7 @@ struct PlaylistDetailView: View {
             // the owner could not find it (1.42.119).
             if let shareURL {
                 ToolbarItem(placement: .topBarTrailing) {
-                    ShareLink(item: shareURL) { Label("Share", systemImage: "square.and.arrow.up") }
+                    Button { share(shareURL) } label: { Label("Share", systemImage: "square.and.arrow.up") }
                 }
             }
             if !films.isEmpty {

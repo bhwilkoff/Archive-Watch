@@ -588,7 +588,8 @@ extension View {
     /// Tells the router this stack is on screen, so pushes land in it
     /// (Router.stackTab).
     func tracksStack(_ tab: Router.Tab, _ router: Router) -> some View {
-        onAppear { router.stackAppeared(tab) }
+        presentsShareSheet()
+            .onAppear { router.stackAppeared(tab) }
             .onDisappear { router.stackDisappeared(tab) }
             .background { SidebarAvailabilityProbe(router: router) }
     }
