@@ -772,6 +772,9 @@ new releases to every platform that needs them."* Version 1.49.0.
 - Decision 189: 13 uploads of claimed films hidden, two of them Dracula (1931).
 - 1.49.1 (2204) replaces 1.49.0 in Apple's queue: every iPhone share sheet stays open
   (Decision 190). Owner, 2026-12-10: stop using the iPhone Duo to test.
+- 2026-12-10: Fire TV vc74 smoke-tested on the Fire TV (Home, Detail, play) and
+  committed to Amazon review. Roku 1.0.82 uploaded: static analysis warnings only,
+  App Behavior Analysis 4/4 pass; Schedule dialog left open with notes for the owner.
 **Next, for January 1** (Duke's list: cspd.law.duke.edu/publicdomainday/2027):
 ingest the missing 1931 films hidden; a release run at 1 a.m. Mountain (the nightly
 audit runs on UTC and could release on December 31); the Public Domain Day page;
