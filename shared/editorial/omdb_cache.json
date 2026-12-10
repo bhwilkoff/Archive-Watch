@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "OMDb lookup results keyed by IMDb ID. Positive = poster_url; negative = null (so we don't burn daily quota retrying items OMDb doesn't have). Populated by the scheduled omdb-backfill GitHub Action + local runs of tools/omdb_backfill.py. The exporter overlays this cache over DB rows at export time.",
-  "updated_at": "2026-12-09T14:57:05Z",
+  "updated_at": "2026-12-10T16:55:27Z",
   "entries": {
     "tt0007613": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BYzUwNTY4NWUtNGRhMy00YjVmLWEyNmQtYTQyNWQyNDZhNjFmXkEyXkFqcGc@._V1_SX300.jpg",
@@ -33844,11 +33844,11 @@
     },
     "nm0101038": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm0101038\" to type \\'Double\\''",
-      "last_tried": "2026-12-09T14:57:05Z"
+      "last_tried": "2026-12-10T16:55:27Z"
     },
     "nm1947784": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm1947784\" to type \\'Double\\''",
-      "last_tried": "2026-12-09T14:57:05Z"
+      "last_tried": "2026-12-10T16:55:27Z"
     },
     "tt0000046": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BZWM2N2MzMGMtNzNkNi00OTc2LTg5NDQtNWViNTA2MGIwNmFhXkEyXkFqcGdeQXVyNTI2NTY2MDI@._V1_SX300.jpg",
@@ -414162,6 +414162,71 @@
       ],
       "critics": null,
       "fetched_at": "2026-12-09T14:57:05Z",
+      "schema": 4
+    },
+    "tt0084924": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BY2YyN2MwZWItODg4YS00OWMwLThjYzUtYjRhYmQ1YzA1NzlhXkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg",
+      "imdb_rating": 7.2,
+      "imdb_votes": 2712,
+      "content_rating": "R",
+      "plot": "One of the last of the Old School Hong Kong martial arts flicks, this one deals with a legendary competition in swordplay and fighting that ends up being fought between two great warriors, a Chinese man and a Japanese man, who, over the course of the film, have become friends.",
+      "runtime_min": 86,
+      "director": "Siu-Tung Ching",
+      "actors": [
+        "Norman Chu",
+        "Damian Lau",
+        "Flora Chong-Leen"
+      ],
+      "genres": [
+        "Action",
+        "Comedy",
+        "Drama"
+      ],
+      "critics": {
+        "rt": 80
+      },
+      "fetched_at": "2026-12-10T16:55:27Z",
+      "schema": 4
+    },
+    "tt0085178": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNjE4YjZiZmMtZTE5Zi00YmIzLTkzZWItZjA5ZGMxMDEyOWRlXkEyXkFqcGdeQXVyNDUzOTQ5MjY@._V1_SX300.jpg",
+      "imdb_rating": 8.1,
+      "imdb_votes": 1947,
+      "content_rating": null,
+      "plot": "After having watched his cop father abuse his mother and compel him to become a Sub-Inspector with Maharashtra Police, Anant Velankar, who had wanted to complete his MBA, re-locates to live in Bombay. It is here he meets and falls in love with a Lecturer, Jyotsna Gokhale. Proud of his profession and hoping to make a change, he soon realizes that the police are manipulated by politicians like Rama Shetty to do their bidding. Frustrated, he turns his anger on suspects held in cells and beats them mercilessly. His frustrations arise after he is sidelined for a medal while apprehending a dacoit, and being counseled by Jyotsna to resign from this job. Things only get worse after he is humiliated by Rama Shetty, who is now campaigning to be a Municipal Councillor, as well his superior, Inspector Patil. He takes to alcohol, gets suspended and with a Delhi-contact gets reinstated. Things only get worse after he brutally assaults another suspect resulting in death. It is this news that will further alienate him from Jyotsna, his parents, and compel him to seek assistance from Rama Shetty.",
+      "runtime_min": 130,
+      "director": "Govind Nihalani",
+      "actors": [
+        "Om Puri",
+        "Smita Patil",
+        "Amrish Puri"
+      ],
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-10T16:55:27Z",
+      "schema": 4
+    },
+    "tt0190245": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "A bohemian reluctant to marriage and work will get sudden wealth.",
+      "runtime_min": 86,
+      "director": "Edmo Cominetti",
+      "actors": [
+        "Tito Lusiardo",
+        "Carlos Morganti",
+        "Roberto Blanco"
+      ],
+      "genres": [
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-10T16:55:27Z",
       "schema": 4
     }
   },
