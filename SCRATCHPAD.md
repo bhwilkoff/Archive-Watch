@@ -80,7 +80,11 @@ because the loop was stopped mid-stride for a Claude update.
    defects, no App Review entries, and the only tvapps@samsung.com email is the
    10-28 drop notice (Seller Office mail goes to benwilkoff@gmail.com). TV apps
    live in the TV Seller Office (seller.samsungapps.com/tv), NOT the Galaxy Store
-   Seller Portal, which is phones and watches only. Next: a 1:1 Q&A asking why.
+   Seller Portal, which is phones and watches only.
+   **Same day, replaced with v1.49.2** (owner: *"do everything you need to"*):
+   Caption + TTS added and declared (Decision 191, docs/tizen-submission.md
+   end), all of v1.47.7 dropped, v1.49.2 SUBMITTED for 30 groups (2024-2026 +
+   the two 2023 _LIC). Pre-test passed. Older groups follow once it is live.
 
 0-NEW-2026-09-29. **FROM THE ANDROID LOOP.** (a) **No new Android version until
    the one in Play review is approved** (owner) — Android fixes since v1.42.932

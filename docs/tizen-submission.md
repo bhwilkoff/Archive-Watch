@@ -224,3 +224,19 @@ needed). Then fill App Images section 2 from
 right of the overlay), tick the agreement, Save, upload the new `.wgt`,
 replace the App Description File, and Request Release. In the Note for Tester,
 avoid double quotes: Seller Office stored them as `&amp;quot;`.
+
+**The second submission stalled too, and was replaced (2026-12-10, v1.49.2).**
+v1.47.7 sat 43 days: the 16 groups for 2022 and unlicensed 2023 TVs never left
+Submitted, and the other 30 sat in Testing from 11-19 with no defect and no
+email. What was wrong on our side: App Feature Info declared only Player.
+Seller Office says an app without **Caption and TTS** "cannot be submitted to
+model groups subject to FCC regulations", and US TVs are those groups. Fixed
+in code (Decision 191: the TV's Caption switch and Caption Settings drive our
+subtitles, Voice Guide reads clean labels, Home has `autofocus`), then:
+App Feature Info ticks Caption (App UI; test film Night of the Living Dead
+1968, via Search) and TTS; the App Description file gained an Accessibility
+slide (`ArchiveWatch_App_Description_v1.49.2.pptx`, kept only in Seller
+Office); both v1.47.7 status sets were dropped; v1.49.2 was requested for the
+30 groups of 2024-2026 plus `23TV_BASIC1_LIC`/`_LIC2`, optional update, minor
+defects Yes. Pre-test passed. The older groups wait until the app is live,
+then go as an update. Seller Office mail goes to benwilkoff@gmail.com.
