@@ -6145,6 +6145,18 @@
    "kind": "feature-film",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-10T11:20:26.620805+00:00",
+   "id": "the.-lost.-world.-1925.1080p.-blu-ray.x-264-sadpanda",
+   "title": "The Lost World",
+   "slot": "now-showing",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4cr3vl7ji2o",
+   "format": "video",
+   "kind": "silent-film",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }
