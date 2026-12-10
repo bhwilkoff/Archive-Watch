@@ -3,43 +3,39 @@
   {
    "store": "App Store",
    "platform": "Apple TV",
-   "state": "WAITING_FOR_REVIEW",
-   "version": "1.49.0",
-   "live": "1.48.2",
-   "inFlight": {
-    "version": "1.49.0",
-    "state": "WAITING_FOR_REVIEW"
-   },
-   "repoVersion": "1.49.0",
-   "repoBuild": "2203",
+   "state": "READY_FOR_SALE",
+   "version": "1.49.1",
+   "live": "1.49.1",
+   "repoVersion": "1.49.1",
+   "repoBuild": "2204",
    "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution"
   },
   {
    "store": "App Store",
    "platform": "iPhone & iPad",
    "state": "WAITING_FOR_REVIEW",
-   "version": "1.49.0",
+   "version": "1.49.1",
    "live": "1.48.2",
    "inFlight": {
-    "version": "1.49.0",
+    "version": "1.49.1",
     "state": "WAITING_FOR_REVIEW"
    },
-   "repoVersion": "1.49.0",
-   "repoBuild": "2203",
+   "repoVersion": "1.49.1",
+   "repoBuild": "2204",
    "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution"
   },
   {
    "store": "App Store",
    "platform": "Mac",
-   "state": "WAITING_FOR_REVIEW",
-   "version": "1.49.0",
+   "state": "IN_REVIEW",
+   "version": "1.49.1",
    "live": "1.48.2",
    "inFlight": {
-    "version": "1.49.0",
-    "state": "WAITING_FOR_REVIEW"
+    "version": "1.49.1",
+    "state": "IN_REVIEW"
    },
-   "repoVersion": "1.49.0",
-   "repoBuild": "2203",
+   "repoVersion": "1.49.1",
+   "repoBuild": "2204",
    "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution"
   },
   {
@@ -72,29 +68,34 @@
   {
    "store": "Amazon Appstore",
    "platform": "Fire TV",
-   "state": "LIVE",
-   "version": "vc73",
+   "state": "IN REVIEW",
+   "version": "1.42.6 (vc57)",
    "since": "2026-09-10",
    "note": "Live and in-review versions are read from the Amazon submission API. Installs come from the sales report — every free install is a $0.00 Charge row. Device coverage went 38 -> 91 with the minSdk 23 build (Decision 115).",
    "url": "https://developer.amazon.com/apps-and-games/console/apps/list.html",
    "api": "vitals",
    "route": "version read from the submission API; installs from the sales report",
    "manual": true,
-   "live": "vc73",
-   "versionCode": 73,
+   "inFlight": {
+    "version": "vc74",
+    "state": "IN REVIEW"
+   },
+   "live": "1.42.6 (vc57)",
    "read": "Amazon submission API"
   },
   {
    "store": "Roku Channel Store",
    "platform": "Roku",
    "state": "LIVE",
-   "version": "1.0.65",
-   "since": "2026-09-15",
+   "version": "1.0.81",
+   "since": "2026-12-08",
    "note": "Channel 881015. 1.0.65 published 2026-09-15 (Dashboard: Last publish Sep 15, 2026) — the first build the legacy tier can run. Roku has no API to read this from; the app's own analytics arrive daily by scheduled delivery. NOTE: sunset players on Roku OS 9.1 (Roku 2 XD etc.) are NOT offered new channels by the Streaming Store regardless of the package's v8.0.0 floor — see ROKU-SUBMISSION.md §Legacy players.",
    "url": "https://channelstore.roku.com/details/12a571a872732e40fe8d1d6c59f3849f:5ec8f46dcec2324229c8d096ea23c089/archive-watch",
    "api": null,
    "route": "no API — its Looker dashboards deliver to us daily",
-   "manual": true
+   "manual": true,
+   "live": "1.0.81",
+   "read": "seen in Roku's own delivery"
   },
   {
    "store": "LG Content Store",
@@ -124,8 +125,8 @@
    "store": "Web (PWA)",
    "platform": "archivewatch.org",
    "state": "LIVE",
-   "version": "9321322",
-   "since": "2026-12-10T07:43:50Z",
+   "version": "847ff0c",
+   "since": "2026-12-10T20:17:17Z",
    "note": "Ships on every Pages deploy; the version is the deploy's commit, read from GitHub.",
    "url": "https://archivewatch.org",
    "api": null,
@@ -2756,7 +2757,7 @@
     "stale": true,
     "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/a6de15e9a91794d45b55e1a9282d0460/details",
     "fixedIn": null,
-    "ours": "at app.archivewatch.android.app.AppContainer$special$$inlined$-addInterceptor$1.intercept (AppContainer.java:1399)"
+    "ours": null
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -4734,26 +4735,140 @@
    "console": "https://developer.amazon.com/apps-and-games/console/reports/download-center.html"
   },
   "amazonLive": {
-   "liveVersionCode": 73,
+   "liveVersionCode": 74,
    "builds": [
     {
-     "versionCode": 73,
+     "versionCode": 74,
      "name": "APK1"
     }
    ],
-   "submissionInFlight": false,
-   "readVia": "a temporary edit, created and deleted",
+   "submissionInFlight": true,
+   "readVia": "an existing edit, left untouched",
    "console": "https://developer.amazon.com/apps-and-games/console/apps/list.html"
   },
   "rokuEngagement": {
-   "daily": [],
-   "headline": {},
-   "tiles": [],
-   "dropsRead": 0,
+   "daily": [
+    {
+     "date": "2026-12-08",
+     "Error Count": 1.0,
+     "Total Count of Crashes": 1.0,
+     "Total Count of Devices with Crashes": 1.0
+    },
+    {
+     "date": "2026-12-09",
+     "Error Count": 1.0,
+     "Total Count of Crashes": 1.0,
+     "Total Count of Devices with Crashes": 1.0
+    }
+   ],
+   "headline": {
+    "Channel Crashes as % of Total Devices Streaming": 0.1,
+    "Channel Crashes per Streaming Hour": 0.0016,
+    "Average Video Start Time (Seconds)": 8.891,
+    "Average Bitrate (Megabits)": 0.127954187545,
+    "Buffering as % of Total Streaming Time": 0.71,
+    "Rebuffers per Hours Streamed": 0.12,
+    "Rebuffers Sum": 133.0
+   },
+   "tiles": [
+    "brightscript_crash_logs",
+    "brightscript_crash_logs_with_stacktraces",
+    "channel_crashes_by_product",
+    "data_transfer_speeds",
+    "devices_with_channel_crashes",
+    "devices_with_channel_crashes_by_product",
+    "rebuffers-tile"
+   ],
+   "dropsRead": 1,
    "unreadable": [],
-   "byReport": {},
-   "versionsSeen": [],
-   "reportsSeen": [],
+   "byReport": {
+    "App Health": {
+     "daily": [
+      {
+       "date": "2026-12-08",
+       "Error Count": 1.0,
+       "Total Count of Crashes": 1.0,
+       "Total Count of Devices with Crashes": 1.0
+      },
+      {
+       "date": "2026-12-09",
+       "Error Count": 1.0,
+       "Total Count of Crashes": 1.0,
+       "Total Count of Devices with Crashes": 1.0
+      }
+     ],
+     "headline": {
+      "Channel Crashes as % of Total Devices Streaming": 0.1,
+      "Channel Crashes per Streaming Hour": 0.0016,
+      "Average Video Start Time (Seconds)": 8.891,
+      "Average Bitrate (Megabits)": 0.127954187545,
+      "Buffering as % of Total Streaming Time": 0.71,
+      "Rebuffers per Hours Streamed": 0.12,
+      "Rebuffers Sum": 133.0
+     },
+     "tiles": [
+      "brightscript_crash_logs",
+      "brightscript_crash_logs_with_stacktraces",
+      "channel_crashes_by_product",
+      "data_transfer_speeds",
+      "devices_with_channel_crashes",
+      "devices_with_channel_crashes_by_product",
+      "rebuffers-tile"
+     ],
+     "tables": {
+      "brightscript_crash_logs_with_stacktraces": [
+       {
+        "Error Key Date": "2026-12-09",
+        "Error Count": "1",
+        "Platform": "View report",
+        "App": "View report",
+        "Backtrace": "View report",
+        "Error Text": "Function awtogglefavorite(id As String) As Dynamic; pkg:/components/UserStore.brs(65)"
+       },
+       {
+        "Error Key Date": "2026-12-08",
+        "Error Count": "1",
+        "Platform": "View report",
+        "App": "View report",
+        "Backtrace": "View report",
+        "Error Text": "Function awtogglefavorite(id As String) As Dynamic; pkg:/components/UserStore.brs(65)"
+       }
+      ],
+      "brightscript_crash_logs": [
+       {
+        "Date": "2026-12-08",
+        "Roku OS Release": "H0",
+        "App Version": "1.0.81",
+        "Error Text": "Function awtogglefavorite(id As String) As Dynamic; pkg:/components/UserStore.brs(65)",
+        "Total Count of Crashes": "1",
+        "Total Count of Devices with Crashes": "1"
+       },
+       {
+        "Date": "2026-12-09",
+        "Roku OS Release": "H0",
+        "App Version": "1.0.81",
+        "Error Text": "Function awtogglefavorite(id As String) As Dynamic; pkg:/components/UserStore.brs(65)",
+        "Total Count of Crashes": "1",
+        "Total Count of Devices with Crashes": "1"
+       }
+      ]
+     },
+     "emptyTiles": [
+      "channel_crashes_by_product",
+      "devices_with_channel_crashes_by_product"
+     ]
+    }
+   },
+   "versionsSeen": [
+    {
+     "version": "1.0.81",
+     "firstSeen": "2026-12-08",
+     "lastSeen": "2026-12-09"
+    }
+   ],
+   "reportsSeen": [
+    "App Health"
+   ],
    "readVia": "Looker scheduled delivery -> Worker /ingest/roku (no Roku API exists)",
    "console": "https://developer.roku.com/apps/analytics/engagement/881015"
   },
@@ -10536,7 +10651,7 @@
   "apple_stores": {
    "ok": true,
    "note": "3 Apple platform(s)",
-   "at": "2026-12-10T08:50:02+00:00"
+   "at": "2026-12-10T20:28:51+00:00"
   },
   "apple_reviews": {
    "ok": true,
@@ -10561,7 +10676,7 @@
   "play_stores": {
    "ok": true,
    "note": "3 track(s)",
-   "at": "2026-12-10T08:50:39+00:00"
+   "at": "2026-12-10T20:28:52+00:00"
   },
   "play_reviews": {
    "ok": true,
@@ -10576,7 +10691,7 @@
   "play_crashes": {
    "ok": true,
    "note": "20 cluster(s), 0 still on build 74",
-   "at": "2026-12-10T08:51:06+00:00"
+   "at": "2026-12-10T20:29:18+00:00"
   },
   "play_users": {
    "ok": true,
@@ -10620,18 +10735,18 @@
   },
   "amazon_live": {
    "ok": true,
-   "note": "versionCode 73 is live on Fire TV",
-   "at": "2026-12-10T08:51:30+00:00"
+   "note": "versionCode 74 in the OPEN edit — a submission is in flight, so this is what is staged rather than what is live",
+   "at": "2026-12-10T20:29:22+00:00"
   },
   "roku_engagement": {
    "ok": true,
-   "note": "no delivery waiting — the schedule fires daily at 06:00, so this is normal between runs",
-   "at": "2026-12-10T08:51:30+00:00"
+   "note": "1 drop(s), 2 day(s), 7 tile(s) from 1 report(s) [App Health]",
+   "at": "2026-12-10T20:29:23+00:00"
   },
   "manual_stores": {
    "ok": true,
    "note": "5 declared store(s), 2 version(s) read rather than declared",
-   "at": "2026-12-10T08:51:30+00:00"
+   "at": "2026-12-10T20:29:23+00:00"
   },
   "social_program": {
    "ok": true,
@@ -12401,8 +12516,8 @@
    "urgent": 0
   }
  ],
- "generatedAt": "2026-12-10T08:55:35+00:00",
- "repoVersion": "1.49.0",
- "repoBuild": "2203",
+ "generatedAt": "2026-12-10T20:29:23+00:00",
+ "repoVersion": "1.49.1",
+ "repoBuild": "2204",
  "_": "Written by tools/pulse_collect.py. `history` is the series and is append-only per day; everything else is the latest reading. A source that could not answer says so in `sources` — never assume a zero."
 }
