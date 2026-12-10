@@ -289,6 +289,7 @@ into every session and the index alone carries every title.)
 - 188 — Workers deploy with one Keychain Cloudflare token (tools/cf.sh), never wrangler login
 - 189 — A copyright claim reaches an unmatched copy by name, year and length
 - 190 — iPhone and iPad share through one sheet outside the navigation stack, never ShareLink
+- 191 — On a Samsung TV the set's Caption switch and Voice Guide drive our subtitles and labels, and both are declared to Seller Office
 
 ---
 
@@ -627,3 +628,36 @@ button takes `presentsShareSheet()` and `ShareButton`. Test a sheet by asking
 whether it is still open seconds later, in the tab a person uses: it passed on
 Home. macOS keeps `ShareLink`, which was not seen to fail. Tests:
 `AuditUITests.test_45` to `test_48`.
+
+## 191 — On a Samsung TV the set's Caption switch and Voice Guide drive our subtitles and labels, and both are declared to Seller Office
+*Date: 2026-12-10*
+
+In the Tizen package, `tv.js` reads `webapis.tvinfo`: the TV's Caption switch
+turns our drawn subtitles on (English first) or off until the viewer picks in
+Player Options for that film, the Caption Settings (size, colors, opacity, edge,
+font) style the cues, a change listener follows the menu mid-film, and
+`registerInAppCaptionControl` tells the set the app draws its own captions.
+Focusable names that read badly to Voice Guide get an `aria-label`: symbols
+around a label ("▶ Play" reads "Play", "♥ Favorited" reads "Favorited,
+selected"), the marquee's "Details" (now the film, year, Details), and the
+search box. The package adds `autofocus` to Home in the nav rail. Seller Office
+App Feature Info declares Caption ("Application UI") and TTS.
+
+**Why**: the owner, 2026-12-10: *"There is NO WAY that we are going to get
+approved if we just wait,"* then *"do everything you need to in order to ensure
+that we can actually have a build that passes."* Two submissions stalled for
+weeks with no defect. Seller Office says an app without Caption and TTS "cannot
+be submitted to model groups subject to FCC regulations", and ours declared
+neither (only Player). Samsung's TTS guide says the guide reads the focused
+element's name and requires an `autofocus` element at launch. The 2022 and
+unlicensed 2023 groups never left Submitted on either attempt and were dropped
+the same day; the newer groups go first.
+
+**How to apply**: a new TV control whose text starts or ends with a symbol needs
+no work, and one with no text needs its own `aria-label` (the labeler never
+overwrites one). On webOS and in the browser `tvinfo` is absent and subtitles
+keep the page default. Test: `tools/test_tv_accessibility.mjs` (23 cases, the
+TV switch on, off and changed mid-film, a viewer's pick, the no-webapis control,
+and each label rule). Measured on the S90C (Tizen 9.0): `tvinfo` present, the
+caption keys read, the listener registers, Home takes focus at launch.
+

@@ -1217,6 +1217,7 @@
       var on = chosenTrack(video);
       add('Subtitles: ' + (on < 0 || !tracks[on] ? 'Off' : trackLabel(tracks[on])), function () {
         video.dataset.awSub = String(on + 1 >= tracks.length ? -1 : on + 1);
+        video.dataset.awSubPicked = video.dataset.awItem || '';
         applySubtitles(video);
       });
     }
@@ -1414,6 +1415,12 @@
       video.dataset.awSubFor = video.dataset.awItem || '';
       video.dataset.awSub = String(tracks.findIndex(function (t) { return t.mode === 'showing'; }));
     }
+    // Samsung's Caption setting decides until the viewer picks in Player
+    // Options for this film (Seller Office "Caption", FCC model groups).
+    var tvOn = tvCaptionOn();
+    if (tvOn !== null && video.dataset.awSubPicked !== (video.dataset.awItem || '')) {
+      video.dataset.awSub = String(tvOn && tracks.length ? preferredTrack(tracks) : -1);
+    }
     var want = chosenTrack(video);
     tracks.forEach(function (t, i) { t.mode = i === want ? 'hidden' : 'disabled'; });
     if (cueTrack && cueTrack.removeEventListener) cueTrack.removeEventListener('cuechange', paintCues);
@@ -1426,8 +1433,140 @@
       stage.appendChild(cueEl);
     }
     if (cueTrack) cueTrack.addEventListener('cuechange', paintCues);
+    styleCues();
     paintCues();
   }
+
+  /* ------------------------------------------------------------------ *
+   * SAMSUNG CAPTION SETTINGS (Seller Office "Caption", required with TTS
+   * for FCC model groups). The TV's Accessibility > Caption switch turns our
+   * subtitles on and off, and its Caption Settings style the cues we draw.
+   * webapis.tvinfo exists only in the Tizen package; elsewhere every helper
+   * returns null and the layer behaves as before.
+   * ------------------------------------------------------------------ */
+
+  function tvinfo() {
+    try { return (window.webapis && window.webapis.tvinfo) || null; } catch (e) { return null; }
+  }
+
+  function tvMenu(name) {
+    var t = tvinfo();
+    if (!t || !t.TvInfoMenuKey || t.TvInfoMenuKey[name] === undefined) return null;
+    try {
+      var v = Number(t.getMenuValue(t.TvInfoMenuKey[name]));
+      return isNaN(v) ? null : v;
+    } catch (e) { return null; }
+  }
+
+  function tvCaptionOn() {
+    var v = tvMenu('CAPTION_ONOFF_KEY');
+    return v === null ? null : v === 1;
+  }
+
+  /** English first, else the first track. */
+  function preferredTrack(tracks) {
+    var i = tracks.findIndex(function (t) { return /^en/i.test(t.language || '') || /english/i.test(t.label || ''); });
+    return i < 0 ? 0 : i;
+  }
+
+  // TvInfo's colour and opacity values (TvInfo API reference).
+  var CAP_COLORS = [null, '255,255,255', '0,0,0', '255,0,0', '0,255,0', '0,0,255', '255,255,0', '255,0,255', '0,255,255'];
+  var CAP_ALPHA = { 0: 1, 1: 1, 2: 0.5, 3: 0, 5: 0.25, 6: 0.75 };
+  var CAP_SCALE = { 1: 0.75, 2: 1, 3: 1.25, 4: 1.5, 5: 0.6 };
+  var CAP_FONTS = [null, 'serif', 'serif', 'sans-serif', 'sans-serif', 'cursive', 'fantasy', 'sans-serif'];
+
+  function capColor(colorKey, alphaKey, fallbackRgb, fallbackAlpha) {
+    var c = CAP_COLORS[tvMenu(colorKey)] || fallbackRgb;
+    var a = CAP_ALPHA[tvMenu(alphaKey)];
+    return 'rgba(' + c + ',' + (a === undefined ? fallbackAlpha : a) + ')';
+  }
+
+  function styleCues() {
+    if (!cueEl || !tvinfo()) return;
+    var s = cueEl.style;
+    s.setProperty('--cue-scale', String(CAP_SCALE[tvMenu('CAPTION_FONT_SIZE_KEY')] || 1));
+    s.setProperty('--cue-fg', capColor('CAPTION_FG_COLOR_KEY', 'CAPTION_FG_OPACITY_KEY', '255,255,255', 1));
+    s.setProperty('--cue-bg', capColor('CAPTION_BG_COLOR_KEY', 'CAPTION_BG_OPACITY_KEY', '0,0,0', 0.78));
+    var font = CAP_FONTS[tvMenu('CAPTION_FONT_STYLE_KEY')];
+    if (font) s.setProperty('--cue-font', font); else s.removeProperty('--cue-font');
+    var edge = CAP_COLORS[tvMenu('CAPTION_EDGE_COLOR_KEY')] || '0,0,0';
+    var shadow = {
+      1: '-1px -1px 0 rgba(' + edge + ',1), 1px 1px 0 rgba(255,255,255,0.4)',
+      2: '1px 1px 0 rgba(' + edge + ',1), -1px -1px 0 rgba(255,255,255,0.4)',
+      3: '0 0 3px rgba(' + edge + ',1), 0 0 3px rgba(' + edge + ',1)',
+      4: '3px 3px 4px rgba(' + edge + ',1)',
+    }[tvMenu('CAPTION_EDGE_TYPE_KEY')];
+    if (shadow) s.setProperty('--cue-edge', shadow); else s.removeProperty('--cue-edge');
+  }
+
+  /** Follow the TV's caption menu while the app runs, and tell the set this
+   *  app draws its own captions. */
+  function installCaptionSettings() {
+    var t = tvinfo();
+    if (!t) return;
+    try { t.registerInAppCaptionControl(true); } catch (e) { /* older firmware */ }
+    document.addEventListener('visibilitychange', function () {
+      try { t.registerInAppCaptionControl(!document.hidden); } catch (e) { /* older firmware */ }
+    });
+    ['CAPTION_ONOFF_KEY', 'CAPTION_FONT_SIZE_KEY', 'CAPTION_FONT_STYLE_KEY',
+     'CAPTION_FG_COLOR_KEY', 'CAPTION_FG_OPACITY_KEY', 'CAPTION_BG_COLOR_KEY',
+     'CAPTION_BG_OPACITY_KEY', 'CAPTION_EDGE_TYPE_KEY', 'CAPTION_EDGE_COLOR_KEY'].forEach(function (name) {
+      if (!t.TvInfoMenuKey || t.TvInfoMenuKey[name] === undefined) return;
+      try {
+        t.addCaptionChangeListener(t.TvInfoMenuKey[name], function () {
+          var v = activeVideo();
+          if (name === 'CAPTION_ONOFF_KEY' && v) {
+            delete v.dataset.awSubPicked;   // the TV switch wins over an earlier pick
+            applySubtitles(v);
+          } else {
+            styleCues();
+          }
+        });
+      } catch (e) { /* key not offered on this model */ }
+    });
+  }
+
+  /* ------------------------------------------------------------------ *
+   * VOICE GUIDE (Seller Office "TTS"). Samsung's guide reads the focused
+   * element's name. Two kinds of name read badly: symbols that open or close
+   * a label ("▶ Play", "♡ Favorite", "✓ Default copy"), and the marquee's
+   * "Details", which does not say which film. Those get an aria-label; every
+   * other element is left to its own text. Runs on every DOM change, so a
+   * button whose text changes is relabelled.
+   * ------------------------------------------------------------------ */
+
+  var spokenTimer = 0;
+  var GLYPHS = /^[\s▶❚♡♥＋+✓◀▲▼•·]+|[\s▶❚♡♥＋+✓◀▲▼•·]+$/g;
+
+  function spokenName(el) {
+    if (el.matches && el.matches('.hero-cta')) {
+      var copy = el.closest ? el.closest('.hero-copy') : null;
+      var title = copy && copy.querySelector('.hero-title');
+      var meta = copy && copy.querySelector('.hero-meta');
+      if (title) return [title.textContent, meta && meta.textContent, 'Details'].filter(Boolean).join(', ');
+    }
+    if (el.tagName === 'INPUT' && !(el.labels && el.labels.length)) return el.getAttribute('placeholder') || 'Search';
+    var text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!text || text === text.replace(GLYPHS, '')) return null;
+    var selected = /^\s*✓/.test(text) || /^\s*♥/.test(text);
+    return text.replace(GLYPHS, '') + (selected ? ', selected' : '');
+  }
+
+  function labelForVoiceGuide() {
+    document.querySelectorAll(FOCUSABLE + ',.hero-cta').forEach(function (el) {
+      var ours = el.getAttribute('data-tv-spoken') === '1';
+      if (el.hasAttribute('aria-label') && !ours) return;   // the page's own label
+      var name = spokenName(el);
+      if (name) {
+        if (el.getAttribute('aria-label') !== name) el.setAttribute('aria-label', name);
+        el.setAttribute('data-tv-spoken', '1');
+      } else if (ours) {
+        el.removeAttribute('aria-label');
+        el.removeAttribute('data-tv-spoken');
+      }
+    });
+  }
+
 
   /** The end-of-film card owns the keys while it is up (§7.7). */
   function endcardUp() {
@@ -2130,6 +2269,7 @@
     document.documentElement.classList.add('tv', 'tv-' + PLATFORM);
 
     registerTizenKeys();
+    installCaptionSettings();
     installLifecycle();
     installOfflineNote();
     installNavAbout();
@@ -2164,6 +2304,8 @@
       if (v) adoptVideo(v);       // strip the browser's controls the moment it exists
       installJoinPad();
       heroSync();   // Home re-renders its rail asynchronously
+      clearTimeout(spokenTimer);
+      spokenTimer = setTimeout(labelForVoiceGuide, 120);
       const active = document.activeElement;
       if (!active || active === document.body) claimFocus();
     });
@@ -2189,6 +2331,7 @@
 
     tvPickers();
     heroSync();
+    labelForVoiceGuide();
     claimFocus();
     // A deep link (or a side-loaded app opened straight onto a route) fires no
     // hashchange, so arrival has to be started at boot as well.

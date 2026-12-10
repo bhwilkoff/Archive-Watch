@@ -359,8 +359,10 @@ html.tv .player-list { display: none; }   /* Player Options carries both; the tr
 .tv-cues[hidden] { display: none; }
 .tv-cues p { margin: 0 0 8px; line-height: 1.35; }
 .tv-cues span {
-  font-size: 44px; font-weight: 500; color: #fff;
-  background: rgba(0, 0, 0, 0.78); padding: 2px 14px; border-radius: 6px;
+  font-size: calc(44px * var(--cue-scale, 1)); font-weight: 500;
+  font-family: var(--cue-font, inherit);
+  color: var(--cue-fg, #fff); text-shadow: var(--cue-edge, none);
+  background: var(--cue-bg, rgba(0, 0, 0, 0.78)); padding: 2px 14px; border-radius: 6px;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 .tv-transport.on ~ .tv-cues { bottom: 300px; }

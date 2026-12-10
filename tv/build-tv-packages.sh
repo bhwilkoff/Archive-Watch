@@ -164,6 +164,10 @@ build_tizen() {
   sed -i '' 's#<script src="tv.js"></script>#<script src="$WEBAPIS/webapis/webapis.js"></script>\
   <script src="tv.js"></script>#' "$app/index.html"
   grep -q 'webapis/webapis.js' "$app/index.html" || { echo "  !! webapis.js was not added" >&2; exit 1; }
+  # VOICE GUIDE: Samsung's TTS guide requires one element to carry autofocus at
+  # launch, or the guide "will behave unexpectedly". Home in the nav rail.
+  sed -i '' 's#<a href="\#/" data-nav="home">#<a href="\#/" data-nav="home" autofocus>#' "$app/index.html"
+  grep -q 'data-nav="home" autofocus' "$app/index.html" || { echo "  !! autofocus was not added" >&2; exit 1; }
   debug_hooks "$app"
   mkdir -p "$OUT"
   if command -v tizen >/dev/null 2>&1; then
