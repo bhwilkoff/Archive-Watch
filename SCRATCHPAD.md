@@ -74,6 +74,13 @@ because the loop was stopped mid-stride for a Claude update.
    App Description, re-requested (docs/tizen-submission.md, end). Samsung
    certifies by hand, ~1-2 weeks; watch Seller Office notifications. Still
    worth one pass with the PHYSICAL remote. The 2022 floor is Decision 162.
+   **Checked 2026-12-10**: the same stall as v1.45.10. 30 groups (2024-2026 plus
+   the 2023 `_LIC` pair) moved to Testing 2026-11-19 and are still there; the 16
+   2022 and non-licensed 2023 groups have sat in Submitted since 10-28. No
+   defects, no App Review entries, and the only tvapps@samsung.com email is the
+   10-28 drop notice (Seller Office mail goes to benwilkoff@gmail.com). TV apps
+   live in the TV Seller Office (seller.samsungapps.com/tv), NOT the Galaxy Store
+   Seller Portal, which is phones and watches only. Next: a 1:1 Q&A asking why.
 
 0-NEW-2026-09-29. **FROM THE ANDROID LOOP.** (a) **No new Android version until
    the one in Play review is approved** (owner) — Android fixes since v1.42.932
