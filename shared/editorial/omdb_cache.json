@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "OMDb lookup results keyed by IMDb ID. Positive = poster_url; negative = null (so we don't burn daily quota retrying items OMDb doesn't have). Populated by the scheduled omdb-backfill GitHub Action + local runs of tools/omdb_backfill.py. The exporter overlays this cache over DB rows at export time.",
-  "updated_at": "2026-12-10T16:55:27Z",
+  "updated_at": "2026-12-11T18:16:11Z",
   "entries": {
     "tt0007613": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BYzUwNTY4NWUtNGRhMy00YjVmLWEyNmQtYTQyNWQyNDZhNjFmXkEyXkFqcGc@._V1_SX300.jpg",
@@ -33844,11 +33844,11 @@
     },
     "nm0101038": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm0101038\" to type \\'Double\\''",
-      "last_tried": "2026-12-10T16:55:27Z"
+      "last_tried": "2026-12-11T18:16:11Z"
     },
     "nm1947784": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm1947784\" to type \\'Double\\''",
-      "last_tried": "2026-12-10T16:55:27Z"
+      "last_tried": "2026-12-11T18:16:11Z"
     },
     "tt0000046": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BZWM2N2MzMGMtNzNkNi00OTc2LTg5NDQtNWViNTA2MGIwNmFhXkEyXkFqcGdeQXVyNTI2NTY2MDI@._V1_SX300.jpg",
@@ -414227,6 +414227,1203 @@
       ],
       "critics": null,
       "fetched_at": "2026-12-10T16:55:27Z",
+      "schema": 4
+    },
+    "tt0009978": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMDRjZGExNDAtNmIxNi00YWMyLTg1M2UtMDZmOTA2NWYwNzNhXkEyXkFqcGdeQXVyNjkwMTYxMTE@._V1_SX300.jpg",
+      "imdb_rating": 4.7,
+      "imdb_votes": 106,
+      "content_rating": null,
+      "plot": "Juanita Cooper is the adopted daughter of Frank and Geraldine Cooper. Geraldine backs Manuel Romero, an unscrupulous stockbroker, on a trip to Oklahoma to secure oil leases from Freedmen allottees, who are ignorant of the real value of their holding. Romero focuses on an allotment belonging to Helen, a missing allottee.",
+      "runtime_min": 4,
+      "director": "Harry A. Gant",
+      "actors": [
+        "Clarence Brooks",
+        "Anita Thompson",
+        "Webb King"
+      ],
+      "genres": [
+        "Short",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0016822": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjQzMDk1MzgtMTFhOC00YjgyLTgyNGQtNTU4NTRiZjNiYjk0XkEyXkFqcGdeQXVyMjYzMDY1NTg@._V1_SX300.jpg",
+      "imdb_rating": 7.0,
+      "imdb_votes": 1073,
+      "content_rating": "Passed",
+      "plot": "Poor Ella Cinders is much abused by her evil step-mother and step-sisters. When she wins a local beauty contest she jumps at the chance to get out of her dead-end life and go to Hollywood, where she is promised a job in the movies. When she arrives in Hollywood, she discoves that the contest was a scam and the job non-existant. But through pluck, luck, and talent, she makes it in the movies anyway, and finds true love.",
+      "runtime_min": 75,
+      "director": "Alfred E. Green",
+      "actors": [
+        "Colleen Moore",
+        "Lloyd Hughes",
+        "Vera Lewis"
+      ],
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0018106": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMGYwMWVhOTgtODczZS00MWY3LTg4ODEtYzU3ZjJkMzU4NGUwXkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg",
+      "imdb_rating": 6.3,
+      "imdb_votes": 771,
+      "content_rating": "Passed",
+      "plot": "Old flame (Busch) shows up to blackmail married businessman (Finlayson). He enlists a friend (Laurel) to keep her away from his home and wife. Confusion prevails when she crashes a house party.",
+      "runtime_min": 20,
+      "director": "Fred Guiol, F. Richard Jones",
+      "actors": [
+        "Stan Laurel",
+        "Oliver Hardy",
+        "Mae Busch"
+      ],
+      "genres": [
+        "Short",
+        "Comedy",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0032492": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMzUyMDU3ZTYtYzQ3MS00MTQyLWE2ODUtNzNhYjVlZjRjYzE5XkEyXkFqcGdeQXVyMzk3NTUwOQ@@._V1_SX300.jpg",
+      "imdb_rating": 6.2,
+      "imdb_votes": 53,
+      "content_rating": null,
+      "plot": "Stories of women who live in an all-women hotel. One (Bari) works hard and marries a millionaire; another (Hughes) cheats and goes to jail.",
+      "runtime_min": 67,
+      "director": "Ricardo Cortez",
+      "actors": [
+        "Lynn Bari",
+        "Mary Beth Hughes",
+        "Joan Davis"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0034963": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZWZkYjAxM2UtODFkZi00YmNkLWI4ZWYtOWU4NmJiM2M1NjMwXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.2,
+      "imdb_votes": 348,
+      "content_rating": "Approved",
+      "plot": "Jane Palmer is suspected of insanity after squandering her inheritance, and a young psychiatrist, Dr. Enright, is assigned to her case. Posing as her chauffeur, he drives her out west to her rich grandmother, from whom Jane hopes to recoup her fortune. The grandmother refuses her money, but allows her to work the family's played-out gold mine. As part of his treatment, Enright \"salts\" the mine with gold and, unintentionally, brings on a gold-rush and a group of government assayers. They find the mine rich in mercury ore and new riches for Hope, who is now more interested in her \"chauffeur.\"",
+      "runtime_min": 82,
+      "director": "Gregory La Cava",
+      "actors": [
+        "Irene Dunne",
+        "Patric Knowles",
+        "Ralph Bellamy"
+      ],
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0042054": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYjA2ZjFkZDEtMzFlYi00Y2M5LWI5ODQtNzY3YWYxNjcxNjNkXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.2,
+      "imdb_votes": 338,
+      "content_rating": null,
+      "plot": "A story of a corrupt party official who attempts to sell an apartment building he has appropriated from the original owner and the struggles of the tenants to prevent themselves being thrown onto the street.",
+      "runtime_min": 113,
+      "director": "Junli Zheng",
+      "actors": [
+        "Dan Zhao",
+        "Yinyan Wu",
+        "Daolin Sun"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0051497": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BY2Q2NjRkYjMtZmUzMy00NDIxLTgwNjAtNmM4ZTgzZjQwZmNkXkEyXkFqcGc@._V1_QL75_UX380_CR0,6,380,562_.jpg",
+      "imdb_rating": 5.5,
+      "imdb_votes": 312,
+      "content_rating": "Approved",
+      "plot": "Airplane passengers prepare for a crash landing in the ocean.",
+      "runtime_min": 76,
+      "director": "Fred F. Sears",
+      "actors": [
+        "Gary Merrill",
+        "Nancy Reagan",
+        "Irene Hervey"
+      ],
+      "genres": [
+        "Drama",
+        "War"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0056017": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYjcyZmFhMzYtY2QxNS00ZGU0LThmODItYWVmN2FlYzM0NWFjXkEyXkFqcGdeQXVyNjMwMjk0MTQ@._V1_SX300.jpg",
+      "imdb_rating": 7.1,
+      "imdb_votes": 1349,
+      "content_rating": null,
+      "plot": "A poignant comedy about a mute who befriends Nicole, the little daughter of a prostitute. Gleason shows his considerable talents as an actor without uttering a sound as he plays the bumbling, kind-hearted janitor, Gigot. Gleason wrote the original story and music for this film.",
+      "runtime_min": 104,
+      "director": "Gene Kelly",
+      "actors": [
+        "Jackie Gleason",
+        "Katherine Kath",
+        "Gabrielle Dorziat"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0060378": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMDUzZDg3ZTUtNDY3Zi00OGExLTgxNzMtODExMjUxYTE1NTA4XkEyXkFqcGdeQXVyMDMyNzk2Mg@@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": 20,
+      "content_rating": null,
+      "plot": "An entrepreneur encourages New Wave youth to get their own radio show on the air. Tour of great musical successes of the 60s, with the participation of Johnny Tedesco, Los Shakers, Los Gatos Salvajes and Yaco Monti.",
+      "runtime_min": 95,
+      "director": "Leo Fleider",
+      "actors": [
+        "Pucho Alberto",
+        "Mario Amaya",
+        "Ricardo Bauleo"
+      ],
+      "genres": [
+        "Musical",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0060519": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZTMwYWM1OWUtZDVhZC00YjBiLWE1ZTgtMmY2M2RkMDAwYjMwXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.3,
+      "imdb_votes": 41,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 110,
+      "director": "Fernando Ayala",
+      "actors": [
+        "Emilio Alfaro",
+        "Gogó Andreu",
+        "Tono Andreu"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0064609": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNWM3NDJlY2ItYzY0Zi00NDEyLWFmZDctMTdiMTBlYjE4YzE4XkEyXkFqcGc@._V1_QL75_UX380_CR0,11,380,562_.jpg",
+      "imdb_rating": 7.1,
+      "imdb_votes": 1370,
+      "content_rating": null,
+      "plot": "Traces episodes in the lives of three Cuban women, each named Lucía, from three different historical periods: the Cuban war of independence (with Spain), the 1930s, and the 1960s.",
+      "runtime_min": 160,
+      "director": "Humberto Solás",
+      "actors": [
+        "Raquel Revuelta",
+        "Eslinda Núñez",
+        "Adela Legrá"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": {
+        "rt": 89
+      },
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0067048": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTQzNTc0MTE5MV5BMl5BanBnXkFtZTgwMzg1ODEzMTE@._V1_QL75_UX380_CR0,4,380,562_.jpg",
+      "imdb_rating": 7.1,
+      "imdb_votes": 706,
+      "content_rating": "Not Rated",
+      "plot": "During World War II in the Casamance, the story centers on a Diola (Jola) village confronted by French colonial authorities who are attempting to forcibly requisition rice to supply the colonial army. The men of the village are conscripted or imprisoned, while the women take the lead in resisting the colonial demands. Guided by tradition, collective solidarity, and spiritual beliefs centered on Emitai, the supreme god, the community organizes a silent but determined opposition to colonial power. As pressure increases, the French administration responds with repression, violence, and executions in an effort to break the villagers' resistance. Despite suffering and loss, the community maintains its dignity and unity, turning resistance into an act of collective faith and political defiance.",
+      "runtime_min": 103,
+      "director": "Ousmane Sembène",
+      "actors": [
+        "Andongo Diabon",
+        "Robert Fontaine",
+        "Michel Renaudeau"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": {
+        "mc": 78
+      },
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0079422": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYzE3ZTU2ZGEtY2U4NS00OTNlLWEyNWItMzg3YTYwYmU5MzA5XkEyXkFqcGc@._V1_QL75_UX380_CR0,1,380,562_.jpg",
+      "imdb_rating": 7.2,
+      "imdb_votes": 578,
+      "content_rating": "Not Rated",
+      "plot": "The film is a Pied Piper-like figment of Malabar's folklore about a partly mythic and partly real magician called Kummatty (bogeyman). Kummatty materialises from nature one day to mingle with and weave a spell of carefree abandon around the children of the village. Kummatty travels from place to place and entertains children with dancing, singing and performing magic. At one such performance at a village, Kummatty starts to mingle with and weave a spell of carefree abandon around the children of the village. He turns a group of children into animals. But one boy, who was changed into a dog, is chased away and misses the moment Kummatty changed the children back to their human form. The dog-boy has to wait a year until Kummatty returns to the village to get back his human form. All ends well and Kummatty melts back into nature.",
+      "runtime_min": 90,
+      "director": "Govindan Aravindan",
+      "actors": [
+        "Master Ashokan",
+        "Sivasankaran Divakaran",
+        "Kothara Gopalkrishnan"
+      ],
+      "genres": [
+        "Drama",
+        "Fantasy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0104403": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTI1ODU3NjI4M15BMl5BanBnXkFtZTcwNjA3ODcxMQ@@._V1_SX300.jpg",
+      "imdb_rating": 7.1,
+      "imdb_votes": 444,
+      "content_rating": "Unrated",
+      "plot": "A young poet living in the North Wales countryside competes for the most coveted prize of all in Welsh Poetry - that of the chair of the National Eisteddfod, a tradition dating back a hundred years. Before the winner is announced Hedd Wyn gets sent to fight with the English in the trenches of the First World War",
+      "runtime_min": 123,
+      "director": "Paul Turner",
+      "actors": [
+        "Huw Garmon",
+        "Catrin Fychan",
+        "Ceri Cunnington"
+      ],
+      "genres": [
+        "Drama",
+        "Romance",
+        "War"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0106559": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMmZhNzNjNjktZTVkYy00ODM0LWI1YWMtZmU0MDI2NDg1MGEwXkEyXkFqcGc@._V1_QL75_UY562_CR9,0,380,562_.jpg",
+      "imdb_rating": 7.2,
+      "imdb_votes": 4316,
+      "content_rating": "Not Rated",
+      "plot": "Two snakes reformed into two beauties. White Snake chose pedagogue Xian Xu as her husband and enjoyed human life, while Green Snake played around every day. Jealous to White Snake, Green Snake kept on flirting with Xian Xu. Xian Xu eventually found they were snakes ... After being tempted by Green Snake, monk Fahai decided to imprison the two \"monsters\". He kidnapped Xian Xu. A battle began ... Just then, White Snake borned her new baby. What should monk Fahai do? Adapted from an old Chinese folk story but quite different from the original.",
+      "runtime_min": 99,
+      "director": "Hark Tsui",
+      "actors": [
+        "Joey Wang",
+        "Maggie Cheung",
+        "Wenzhuo Zhao"
+      ],
+      "genres": [
+        "Drama",
+        "Fantasy",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0108602": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTc3MWRmYTUtMjJmOS00NDYzLTgwODYtYzJiZDYwY2ZiMDYyXkEyXkFqcGc@._V1_QL75_UY562_CR5,0,380,562_.jpg",
+      "imdb_rating": 8.1,
+      "imdb_votes": 554,
+      "content_rating": null,
+      "plot": "In the 1920s, when Taiwan is Japan's colony, the small town of Chiu-Fen was famous for its gold mines. Escaping from the landlord's control, Chu and Wei join the gold rush in Chiu-Fen, hoping that they can be rich and have their own land some day. There are two kinds of women in the small town: hard-working homemakers and prostitutes. The formers are always struggling in poverty. Jou is one of them. People believe that she is doomed to be a widow. She married twice. Both of her husbands are dead. Che falls in love with her anyway. He becomes her third husband in despite of people's warnings. Many of the masters of brothels make a future from the prostitution business as well as the black market of gold. Wei loves Fumiko, a young prostitute. He decides to buy back her freedom. Unfortunately, Fumiko is infected with V.D.--and dying. A gold-mine tunnel suddenly caves in, trapping many miners; Chu is among them. Jou packs the memorial tablets of her three husbands and leaves the silent mountain.",
+      "runtime_min": 165,
+      "director": "Toon Wang",
+      "actors": [
+        "Jen Chang-bin",
+        "Xianmei Chen",
+        "Pin-Yuan Huang"
+      ],
+      "genres": [
+        "Crime",
+        "Drama",
+        "History"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0109922": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTMzNzM1NDc2Ml5BMl5BanBnXkFtZTcwNzg0MjUyMQ@@._V1_SX300.jpg",
+      "imdb_rating": 5.8,
+      "imdb_votes": 1043,
+      "content_rating": null,
+      "plot": "Gopinath lives a struggling life with his son, Tinku, wife, Chanda and mother. He works in the police force and is a long-time employee but has never received an award or granted promotion since he does not discharged his duty properly. Everyday he prays to Lord Hanuman to grant him his wish and one day when he visits the police station he finds that he has been promoted and is to be given higher wages, he decides to visit the temple and thank Lord Hanuman. From here on Gopinath finds that all his encounter is being conducted successfully with him doing nothing but gets promoted and his salary is rising up more and more. When Tinku is kidnapped by a gangster, Sawant. Gopinath must now go to negotiate the release of his son and here is where he will comes to know that he has a look-alike, Kishen, who may be responsible for getting him promoted and conducting his encounters. Will this new errant prove to be dangerous for Gopinath or will he prove to be a boon?",
+      "runtime_min": 161,
+      "director": "Mukesh Duggal",
+      "actors": [
+        "Suniel Shetty",
+        "Karisma Kapoor",
+        "Shilpa Shirodkar"
+      ],
+      "genres": [
+        "Action",
+        "Comedy",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0110140": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZDY4OWE4OTEtZjdjZi00Mzg3LThhMTctMThkYmZlZDVjNDQ4XkEyXkFqcGdeQXVyODE5NzE3OTE@._V1_SX300.jpg",
+      "imdb_rating": 3.0,
+      "imdb_votes": 315,
+      "content_rating": null,
+      "plot": "SSP Amar Nath Singh is an honest and diligent police officer. His investigations have proved that Brijbhan is involved in criminal activities, as well as terrorism, and has the full co-operation of some employees in the police department, as well as the Indian army. He has also to bring two gang-leaders, Karim Lala, and Hariharan, to stop their gang rivalry. To this extent he is successful in convincing both to stop criminal activities, and join forces with him to bring Brijbhan to justice. Hariharan and Karim Lala openly agree to do this, while they prepare a hidden agenda which will only benefit them.",
+      "runtime_min": 180,
+      "director": "Tony Juneja",
+      "actors": [
+        "Tom Alter",
+        "Sadashiv Amrapurkar",
+        "Mahesh Anand"
+      ],
+      "genres": [
+        "Action",
+        "Crime",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0110177": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYzk1YjI0NWYtMDY2NS00NDgyLWEwOTItNTE1ZDMwYTQ4ODEyXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 4.7,
+      "imdb_votes": 699,
+      "content_rating": "Not Rated",
+      "plot": "Twins by birth, Jai and Kishen are separated when their police officer father is killed by criminal elements. While Jai is blind and is taught self-dense; Kishen is a career con man who would go to any length to get a quick buck. Jai and Kishen do get to unite and together they plotted to locate and take revenge on all wrong-doers especially the ones responsible for their dad's death - who are now the leading gangsters of the city.",
+      "runtime_min": 129,
+      "director": "Sunil Agnihotri",
+      "actors": [
+        "Akshay Kumar",
+        "Ayesha Jhulka",
+        "Chandni"
+      ],
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0110254": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMDg0ZTg3YjEtOGNlMi00ZTI5LTlmNWYtMzVhYTEwZDU3YmM3XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.4,
+      "imdb_votes": 450,
+      "content_rating": null,
+      "plot": "Honest Police Inspector Siddhant Suri takes it upon himself to bring to justice the people who are involved in human flesh trading business only to aggravate his fellow colleague inspector Adarsh Vardhan who is corrupt. Adarsh decides to teach Siddhant a lesson by tendering his resignation from the police force only to join politics so that he can contest against Siddhant's father, Shastri who happens to be the Chief Minister of the region. With the help of Shastri's corrupt assistant, Kanhaiyalal Adarsh manages to outwit Shastri and is elected as the next Chief Minister of that region. But Adarsh is still not satisfy humiliating Siddhant and continues to insult him when Siddhant is assign with the task of being the security in-charge of him. Meanwhile Siddhant meets with a blind cabaret dancer, Pooja and both get married. Unknown to Siddhant that his very own brother, Nandu is involved in the flesh trading business and is responsible for Pooja losing her sight.",
+      "runtime_min": 167,
+      "director": "Iqbal Durrani",
+      "actors": [
+        "Govinda",
+        "Karisma Kapoor",
+        "Shakti Kapoor"
+      ],
+      "genres": [
+        "Action",
+        "Drama",
+        "Thriller"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0119491": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNWViNmUwYTctOGZhYS00NzNmLWI0NmYtZGQxMWJlZmI2OWExXkEyXkFqcGdeQXVyMjU4NDY1ODA@._V1_SX300.jpg",
+      "imdb_rating": 4.5,
+      "imdb_votes": 697,
+      "content_rating": null,
+      "plot": "Customs Officer Bharat Srivastav lives with his wife, Sangita, a sister, Rajni and a small son, Bunty; he gets Rajni marry to police inspector, Gautam. His attempts to expose the criminal activities of a team of 5 who call themselves, \"Shikari brothers\", Dharma, Teja, Tinnu, Chinnu and Pappu are met with success especially when he manages to seize a truck-load of cocaine. The culprits are acquitted when the case is dismissed due to the arrangement of false eye-witnesses by the Shikari brothers. Then on another occasion Bharat manages to destroy a consignment of arms and ammunition belonging to the brothers which pushes them to abduct Bharat's family and held them as hostages until he comply with their wishes. When Bharat fail to comply he receive the dead bodies of his family members which make him openly challenge the Shikari brothers. Then they arrange to have him killed which is met with success and they celebrate only to find that one by one they are getting killed. Looks like a new enemy has raised up to take them down one after the other.",
+      "runtime_min": 172,
+      "director": "Mehul Kumar",
+      "actors": [
+        "Naseeruddin Shah",
+        "Akshay Kumar",
+        "Karisma Kapoor"
+      ],
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0122591": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOGM3NmE2MWUtYjVlZS00OGFkLThkNjYtMmZkYWNmZDAyMzYxXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.9,
+      "imdb_votes": 748,
+      "content_rating": null,
+      "plot": "Nikita, haunted by the civil war, meets Luba, who is as deeply moral and lonely as he is.",
+      "runtime_min": 87,
+      "director": "Aleksandr Sokurov",
+      "actors": [
+        "Vladimir Degtyarev",
+        "Vladimir Gladyshev",
+        "Tatyana Goryacheva"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0135393": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTIyM2QzZjQtOTAzZS00N2MyLTk0MmMtMWRjYzc0YzkyNmM3XkEyXkFqcGdeQXVyODE5NzE3OTE@._V1_SX300.jpg",
+      "imdb_rating": 5.3,
+      "imdb_votes": 92,
+      "content_rating": "Not Rated",
+      "plot": "Inspector Varun Saxena is under extreme pressure especially when the henchman of gangster, Pilot Baba is let off and proved innocent by his cunning advocate Vishwaraj Diwan; though guilty of killing the inspector colleague, Inspector Deodhar. Varen then vent his frustration when his garage-mechanic friend, Suraj decides to study law so as to assist him but their friendship comes to an end when Varun arrests Suraj for attempting to rape Mrs. Deodhar. As time progresses Varun himself gets implicated for murdering a huge number of school children, is discharged and sent to prison where he clashes with Suraj and must work a way out that will bring justice for themselves.",
+      "runtime_min": 148,
+      "director": "Sameer Malkan",
+      "actors": [
+        "Vinod Khanna",
+        "Suniel Shetty",
+        "Gautami"
+      ],
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0144143": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNWJmOTZhMDEtODg2OS00MWRlLThmNTQtNmJmYmY4YmM0ZGYxXkEyXkFqcGdeQXVyMzAzODY0NzE@._V1_SX300.jpg",
+      "imdb_rating": 7.2,
+      "imdb_votes": 23,
+      "content_rating": null,
+      "plot": "A prostitute, a criminal and his passionate love - loyal to the end.",
+      "runtime_min": 115,
+      "director": "David José Kohon",
+      "actors": [
+        "María Aurelia Bisutti",
+        "Norberto Aroldi",
+        "José María Langlais"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0151073": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZmI4ZDczNjMtZGY1Yy00NTMyLWE4M2ItYzc0YmE0YzNjOTgxXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.6,
+      "imdb_votes": 515,
+      "content_rating": null,
+      "plot": "An investor planning on developing a tourist resort begins an investigation into the legends of the mysterious Io Island in the hope of exploiting its unspoiled beauty.",
+      "runtime_min": 110,
+      "director": "Kim Ki-young",
+      "actors": [
+        "Hwa-shi Lee",
+        "Jeong-cheol Kim",
+        "Yun-seok Choi"
+      ],
+      "genres": [
+        "Horror",
+        "Mystery"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0189123": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYWMxYThhZGYtMTY2ZS00NGMxLWEyM2UtZGY2ODQ3MTIxMDI0XkEyXkFqcGdeQXVyMjM5NDM1MTE@._V1_SX300.jpg",
+      "imdb_rating": 4.8,
+      "imdb_votes": 22,
+      "content_rating": null,
+      "plot": "The daughter of an archaeologist believes she has found an Inca treasure and she is protected by the super agents.",
+      "runtime_min": 90,
+      "director": "Carlos Galettini",
+      "actors": [
+        "Ricardo Bauleo",
+        "Victor Bo",
+        "Julio De Grazia"
+      ],
+      "genres": [
+        "Family",
+        "Comedy",
+        "Action"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0189545": {
+      "poster_url": null,
+      "imdb_rating": 8.0,
+      "imdb_votes": 29,
+      "content_rating": "Atp",
+      "plot": null,
+      "runtime_min": 90,
+      "director": "Eva Landeck",
+      "actors": [
+        "Luis Brandoni",
+        "Irene Morack",
+        "Adrian Ghio"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0192405": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 80,
+      "director": "Antonio Momplet",
+      "actors": [
+        "Amelia Bence",
+        "Cayetano Biondo",
+        "Olga Casares Pearson"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0197335": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMDFkZDBiMDAtZTBiYS00YzhjLWI0MTktNzYzMTRmZGQ2MzY3XkEyXkFqcGdeQXVyMDMyNzk2Mg@@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "Against the wishes of his family, a lawyer becomes a tango singer.",
+      "runtime_min": 91,
+      "director": "Manuel Romero",
+      "actors": [
+        "Tito Lusiardo",
+        "Severo Fernández",
+        "Elena Lucena"
+      ],
+      "genres": [
+        "Musical"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0200516": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNjczMjAyNTQtNGExNi00NzEyLWJmNWMtZTAxZTNkYWQ0OGM3XkEyXkFqcGdeQXVyMTQ3Njg3MQ@@._V1_SX300.jpg",
+      "imdb_rating": 6.9,
+      "imdb_votes": 16,
+      "content_rating": null,
+      "plot": "By a notice, the heir to a fortune called Juan González is summoned. There are three people with that name but only one has the right to the inheritance. To receive it, you must live with a mysterious lady and her daughter to acce...",
+      "runtime_min": 90,
+      "director": "Fernando Siro",
+      "actors": [
+        "Manuela Bravo",
+        "Elena Cruz",
+        "Juan Carlos Damia"
+      ],
+      "genres": [
+        "Musical",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0202054": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMzE3NzZhOGQtMWEwMS00ZTJjLTg4MzUtMTc5YmNmYjhkOTMxXkEyXkFqcGdeQXVyMzY2MDk0MTk@._V1_SX300.jpg",
+      "imdb_rating": 7.5,
+      "imdb_votes": 540,
+      "content_rating": null,
+      "plot": "This \"feminist\" reworking of Fritz Lang's classic M focuses on the mothers of children stalked by a deranged pedophile.",
+      "runtime_min": 90,
+      "director": "Román Viñoly Barreto",
+      "actors": [
+        "Olga Zubarry",
+        "Roberto Escalada",
+        "Nelly Panizza"
+      ],
+      "genres": [
+        "Drama",
+        "Horror",
+        "Mystery"
+      ],
+      "critics": {
+        "rt": 100
+      },
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0203751": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BODc4YWRlNjctNGNlNy00ZThiLTlhZTktNWNmMjczNDdhNzFmXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.7,
+      "imdb_votes": 292,
+      "content_rating": null,
+      "plot": "A tea master and his daughter Ogin are both Christians in feudal Japan. Ogin falls in love with a married feudal prince who shares her faith. When the Shogun bans Christianity, the situation worsens.",
+      "runtime_min": 102,
+      "director": "Kinuyo Tanaka",
+      "actors": [
+        "Ineko Arima",
+        "Tatsuya Nakadai",
+        "Ganjirô Nakamura"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0217880": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMmMyZGU4NTMtYTEyYS00MGQzLThjODMtOTcyMjA4NmZiY2M0XkEyXkFqcGdeQXVyNTA1NDY3NzY@._V1_SX300.jpg",
+      "imdb_rating": 6.7,
+      "imdb_votes": 92,
+      "content_rating": null,
+      "plot": "Isabelle, a naive dreamer, and Virginie, a very direct pragmatist, both work at a Montreal film production company called B&amp;C Films. The young women meet one day at work and quickly become friends despite their differing opinions concerning men. Isabelle is a hopeless romantic but Virginie has an aggressive attitude towards the male sex in general yet both women dream of finding and having the perfect man. Despite seeing themselves as modern women against the marginalization of their sex by the men who run society, they lose themselves in their dreams of romance that closely resemble those of Hollywood and the media. Several ideal romance options are depicted and there is strong contrast between their fantasies and realities. Isabelle becomes obsessed with Jean-Jacques, a married man and doesn't realize there is no possible future with him...",
+      "runtime_min": 90,
+      "director": "Mireille Dansereau",
+      "actors": [
+        "Liliane Lemaître-Auger",
+        "Véronique Le Flaguais",
+        "Jean-François Guité"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0223409": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYTA2ZjVlOTktZjJiNS00ZTkwLTk0M2MtNTI2N2I4N2M5MjA5XkEyXkFqcGdeQXVyNTI2NTY2MDI@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": 26,
+      "content_rating": null,
+      "plot": "Gugusse, a clown, is both astounded and bewildered upon seeing the mechanical movements of an automaton.",
+      "runtime_min": 1,
+      "director": "Georges Méliès",
+      "actors": [
+        "Gugusse"
+      ],
+      "genres": [
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0241373": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMmViNWQwYzMtN2RiMy00MGI2LThiMjEtOWZkZjNhZjRmYWViXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.3,
+      "imdb_votes": 1611,
+      "content_rating": "Not Rated",
+      "plot": "\"A little while ago there was a great convention of women's clubs of America. Mrs. Edison is interested in women's clubs and their work and she decided to entertain the Presidents of the various clubs at the Convention. Edison entered into the plan, and when 147 club women visited his workshop he showed them a working model of his new Kinetograph, for that is the name he has given to the most wonderful of all his wonderful inventions. \"The surprised and pleased club women saw a small pine box standing on the floor. There were some wheels and belts near the box, and a workman who had them in charge. In the top of the box was a hole perhaps an inch in diameter. As they looked through this hole they saw the picture of a man. It was a most marvellous picture. It bowed and smiled and waved its hands and took off its hat with the most perfect naturalness and grace. Every motion was perfect. There was not a hitch or a jerk. No wonder Edison chuckled at the effect he produced with his Kinetograph.\"",
+      "runtime_min": 1,
+      "director": "William K.L. Dickson",
+      "actors": [
+        "William K.L. Dickson"
+      ],
+      "genres": [
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0250415": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOWI3M2RmMTktMjFiYi00MWZmLTgzYTYtZDdmZjUxYmI1ZTI0XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.1,
+      "imdb_votes": 4939,
+      "content_rating": null,
+      "plot": "Raj is a struggling singer with big dreams who is still waiting for his big break. One night he witnesses an accident where a car spins out of control and lands on the tracks of an on-coming train. Raj runs over to the wreckage and rescues the occupant just in time. He takes her to the hospital and the girl's family are informed. The girl, Pooja Oberoi, survives but is in a vigil coma, a condition whereby she can hear and see everything but cannot speak nor move any part of her body. The Oberoi family is grateful to Raj and are led to believe that he is Pooja's groom, Romi. Raj is reluctant to accept this but then he changes his mind and accepts being the groom, as he has an agenda of his own and takes advantage of this accident to further his goals. But then he meets Pooja's best friend Jahnvi and falls in love with her. The situation is complicated even more when Pooja wakes up from the coma and begins to show feelings for Raj.",
+      "runtime_min": 173,
+      "director": "Raj Kanwar",
+      "actors": [
+        "Salman Khan",
+        "Preity G Zinta",
+        "Rani Mukerji"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Musical"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0255212": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZDEwODUyMzAtMGU2MC00ZDgzLWI3NDQtMjNkNDMxMjRmYTE0XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.5,
+      "imdb_votes": 2086,
+      "content_rating": null,
+      "plot": "Inspired by the Telugu film, \"Pelli Chuskundam,\" the plot follows the life of a rape victim (Aishwarya Rai). Now, a disgrace to her family, she is turned away from her house after the sexual assault. But she finds shelter in the character played by Anil Kapoor.",
+      "runtime_min": 165,
+      "director": "Satish Kaushik",
+      "actors": [
+        "Anil Kapoor",
+        "Aishwarya Rai Bachchan",
+        "Sonali Bendre"
+      ],
+      "genres": [
+        "Action",
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0277758": {
+      "poster_url": null,
+      "imdb_rating": 7.5,
+      "imdb_votes": 17,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": null,
+      "director": "Dennis Rosenblatt",
+      "actors": [
+        "Bob Smith",
+        "Lew Anderson",
+        "Bill LeCornec",
+        "Milton Berle"
+      ],
+      "genres": [],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0290183": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZTZjZmNkMjctNWI0Ny00MDlhLWEyNDYtZTgwZDFlZjc1ZThlXkEyXkFqcGdeQXVyNDUzOTQ5MjY@._V1_SX300.jpg",
+      "imdb_rating": 5.1,
+      "imdb_votes": 947,
+      "content_rating": "Not Rated",
+      "plot": "Assistant Commissioner of Police Ramakant Chaudhry lives with his wife, Revati and younger son, Vishaal. His eldest son Vikas was murdered by criminals who are still at large. Vishaal tends to be hot-headed and cannot stand injustice in any form which often gets him into trouble now and again. Ramakant's honesty and dedication towards his job starts to create problems for the criminals in Mumbai city so much that he eventually stands accused of killing one of his fellow officers, is arrested and placed before the court of law. In court, Ramakant is proved mentally unstable with orders to be confined to a mental asylum. The same day the police also arrests Vishaal for physically assaulting the Police Commissioner, Desai. Looks like a criminal gang is coming down heavily on the Chaudhry family to get them out of their way.",
+      "runtime_min": 146,
+      "director": "Guddu Dhanoa",
+      "actors": [
+        "Akshay Kumar",
+        "Amrish Puri",
+        "Madhoo"
+      ],
+      "genres": [
+        "Action",
+        "Crime",
+        "Thriller"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0298322": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNGE2YWRiOTYtODFiNy00ZWY2LTlkMzctMzk3Mzc0ZDE5ZTA0XkEyXkFqcGdeQXVyMjQ0NzgwNzY@._V1_SX300.jpg",
+      "imdb_rating": 8.8,
+      "imdb_votes": 26,
+      "content_rating": null,
+      "plot": "The life of the cotton workers in the Chaco and its struggle for wages.",
+      "runtime_min": 100,
+      "director": "Hugo del Carril",
+      "actors": [
+        "Hugo del Carril",
+        "Mario Soffici",
+        "Nelly Meden"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0319326": {
+      "poster_url": null,
+      "imdb_rating": 6.0,
+      "imdb_votes": 9,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 115,
+      "director": "Rodolfo Mórtola",
+      "actors": [
+        "Alfredo Alcón",
+        "Marcos Bauer",
+        "Gustavo Belatti"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0347400": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": 11,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": null,
+      "director": "Walter Lantz",
+      "actors": [
+        "Walter Lantz"
+      ],
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0363249": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTIyMTMxMjAyMl5BMl5BanBnXkFtZTcwMTQwMzYyMQ@@._V1_QL75_UY562_CR2,0,380,562_.jpg",
+      "imdb_rating": 6.5,
+      "imdb_votes": 2753,
+      "content_rating": "Unrated",
+      "plot": "A father and his son live together in a roof-top apartment. They have lived alone for years in their own private world, full of memories and daily rites. Sometimes they seem like brothers. Sometimes even like lovers. Following in his father's path, Aleksei attends military school. He likes sports, tends to be irresponsible and has problems with his girlfriend. She is jealous of Aleksei's close relationship with his father. Despite knowing that all sons must one day live their own lives, Aleksei is conflicted; his father knows he should accept a better job in another city, perhaps search for a new wife, but who will ease the pain of Aleksei's nightmares?",
+      "runtime_min": 97,
+      "director": "Aleksandr Sokurov",
+      "actors": [
+        "Andrei Shchetinin",
+        "Aleksei Neymyshev",
+        "Aleksandr Razbash"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": {
+        "rt": 67,
+        "mc": 64
+      },
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0375890": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNWFhMmQyYmYtNDVjNy00ZjA3LTgzMWQtMDI5Y2EyZTUyY2ZmXkEyXkFqcGdeQXVyMjU4NDY1ODA@._V1_SX300.jpg",
+      "imdb_rating": 3.4,
+      "imdb_votes": 187,
+      "content_rating": null,
+      "plot": "An evil landowner kills the family of a judge for sentencing him. But the judge's son misses the attack and plans his revenge.",
+      "runtime_min": 104,
+      "director": "Sushma Shiromani",
+      "actors": [
+        "Ajay Devgn",
+        "Urmila Matondkar",
+        "Kiran Kumar"
+      ],
+      "genres": [
+        "Action",
+        "Comedy",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0392950": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTk1MTM4NjQzOV5BMl5BanBnXkFtZTcwOTc3NjUyMQ@@._V1_SX300.jpg",
+      "imdb_rating": 3.4,
+      "imdb_votes": 173,
+      "content_rating": "Unrated",
+      "plot": "The film follows Arjun, a Hindu man played by Morea, and Khusboo, a Muslim woman played by Basu. Their fathers (portrayed by Vikram Gokhale and Alok Nath, respectively) become good friends. During a marriage ceremony, Arjun comes across Khusboo and falls in love with her. However, he decides to hide his feelings from her and his family because of their differences in religion.When Arjun is about to confess his love to Khusboo, Arjun's father has a sudden kidney failure and is admitted to a hospital. The second time he musters the courage to express his feelings, Khusboo's father has a fake heart attack. Khusboo's parents arrange a marriage for her, and she, unaware of Arjun's love, obeys. This finally prods a desperate Arjun to admit his love for Khusboo.",
+      "runtime_min": 180,
+      "director": "G. Krishna",
+      "actors": [
+        "Dino Morea",
+        "Bipasha Basu",
+        "Beena Banerjee"
+      ],
+      "genres": [
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0415908": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZmQyNmQ4MTgtMTUyYS00ZjE0LTk2ODItZTdjMDJkYmNjNDZlXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 4.7,
+      "imdb_votes": 6140,
+      "content_rating": "Not Rated",
+      "plot": "In Orbit Park, India; two British nationals are killed by a fierce man-eating tiger, followed by a few other incidents, all related to the death of human-beings. Two months later, National Geographic researcher, Krish Thapar and his photographer wife, Riya, decides to take a trip to the park to investigate on these incidents. On their way; they are introduced to five other hunters, Dev Malhotra, his girlfriend, Ishika, Vishal, Sajid and Bagga. The two groups join each other and are soon guided by Kaali Pratap Singh; little realizing that Kaali is a wrecked soul determined to take them down one after the other.",
+      "runtime_min": 126,
+      "director": "Soham Shah",
+      "actors": [
+        "Ajay Devgn",
+        "Vivek Oberoi",
+        "John Abraham"
+      ],
+      "genres": [
+        "Adventure",
+        "Horror",
+        "Mystery"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0416712": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOGQ0Y2FkMzEtMWMwZC00NmNmLWI1MzctM2Q2MTcyYWYwYWQ5XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 4.6,
+      "imdb_votes": 792,
+      "content_rating": "Not Rated",
+      "plot": "Kantilal Shah a Mumbai based businessman is killed by underworld Don Baba Sikander after he fails to pay him the extortion money,Karan adopted son of Kantilal Shah had advised him not to do so and now his daughter Anjali blames Karan for his death.Karan announces that he will find Baba Sikander where ever he is and bring him back to the country.Karan finds Baba's hideout in Italy he along with Arjun a former cop and Abhimanyu travel to the country to find him they are also followed by a journalist Priya who developed cold shoulder towards Karan after death of his father and is tracking his every move,In Italy Abhimanyu has different plans he decides to elope with his girlfriend Sonia but are held by Salim, Baba's best friend who has a score to settle with Abhimanyu,Karan and Arjun reach on time and save Abhimanyu and Sonia.Abhimanyu realizes his mistake by the time they become good friends and are waiting for a tip of Baba's hideout.",
+      "runtime_min": 159,
+      "director": "Vikram Bhatt",
+      "actors": [
+        "Arjun Rampal",
+        "Ameesha Patel",
+        "John Abraham"
+      ],
+      "genres": [
+        "Action",
+        "Thriller"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0491044": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTc0MjQ1OTM3N15BMl5BanBnXkFtZTgwNDUxMzgyMDE@._V1_SX300.jpg",
+      "imdb_rating": 6.7,
+      "imdb_votes": 3161,
+      "content_rating": null,
+      "plot": "A gang of pickpockets roam the streets of Hong Kong.",
+      "runtime_min": 87,
+      "director": "Johnnie To",
+      "actors": [
+        "Simon Yam",
+        "Kelly Lin",
+        "Ka-Tung Lam"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": {
+        "rt": 93
+      },
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0820940": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": null,
+      "director": "Jimmy Aubrey",
+      "actors": [
+        "Jimmy Aubrey"
+      ],
+      "genres": [
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt10399622": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMzA3Y2M0MGYtMzRmMS00MmNkLTg5MTUtNjc0YjBmZjc0Y2IwXkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg",
+      "imdb_rating": 6.7,
+      "imdb_votes": 2061,
+      "content_rating": null,
+      "plot": "After his sister-in-law dies in a freak motorcycle accident in Saigon, Thien is bestowed the task of delivering her body back to their countryside hometown. It is a journey in which he also takes his nephew Dao (5), who miraculously survived the crash. Amidst the mystical landscapes of rural Vietnam, Thien begins a search for his older brother who vanished years ago to hand Dao over to him - a journey which deeply questions his faith.",
+      "runtime_min": 179,
+      "director": "Thien An Pham",
+      "actors": [
+        "Le Phong Vu",
+        "Nguyen Thinh",
+        "Vu Ngoc Manh"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": {
+        "rt": 94,
+        "mc": 94
+      },
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt1158700": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZTllNGMwOGQtNTE4NS00YjZiLTk3OTktNTk0OTMyYTdlYmM4XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 1.2,
+      "imdb_votes": 6604,
+      "content_rating": "Not Rated",
+      "plot": "Rajkumar Singh Yadav alias Raja lives with his parents and grandfather in Gorakhpur, Uttar Pradesh. After his studies; Raja is encouraged by his friend, Shekhar success to re-locate to Bombay for a job where-by he has his hopes up high to be a police officer while his father wants him to take up farming as his profession. His Bombay aggression is made possible when his grandfather passed away and his constant abuse at the hands of his father. Upon his arrival Raja is faced with the harsh realities which pushes him to take the law into his own hands only to clash forces with established gangsters, corrupt high-ranking politicians and is betrayed by his lover and friend where-by he is ordered to be apprehended dead or alive for the killing of some police officers and civilians.",
+      "runtime_min": 140,
+      "director": "Jagdish A. Sharma",
+      "actors": [
+        "Kamal Rashid Khan",
+        "Gracy Singh",
+        "Hrishitaa Bhatt"
+      ],
+      "genres": [
+        "Action",
+        "Thriller"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt1185420": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMDhhYjUyNGEtMmY2My00ZDE2LWIyNjMtMTNkNzVmZGFmMmE0XkEyXkFqcGc@._V1_QL75_UY562_CR4,0,380,562_.jpg",
+      "imdb_rating": 6.4,
+      "imdb_votes": 17519,
+      "content_rating": "Not Rated",
+      "plot": "After her parents' deaths, Neha Melwani lives in Miami with her aunt and rents out a room in her apartment to two seemingly-gay Indian men, photographer Kunal Chauhan and nurse Sameer Acharya. She introduces them to her departing gay boss Murli and falls in love with her new boss, Abhimanyu Singh. She will soon realize that she has two rivals for her love: Kunal and Sameer.",
+      "runtime_min": 145,
+      "director": "Punit Malhotra, Tarun Mansukhani",
+      "actors": [
+        "Abhishek Bachchan",
+        "John Abraham",
+        "Priyanka Chopra Jonas"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
+      "critics": {
+        "rt": 76
+      },
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt1684225": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTQxODc5NjYzOF5BMl5BanBnXkFtZTcwODMwNjc4Nw@@._V1_SX300.jpg",
+      "imdb_rating": 3.6,
+      "imdb_votes": 228,
+      "content_rating": "PG",
+      "plot": "This is a family film about a thirty-five-year-old widower named J.T. O'Neil, his precocious ten-year-old daughter, and their devoted mutt Shakey. After moving from a small town to Chicago, and missing the fine print in their rental contract, J.T. is forced to try and get rid of his lovable pooch, Shakey, and Chandler won't have it, and hatches a plan to keep Shakey and teach J.T. a valuable lesson about loyalty and the importance of keeping family together.",
+      "runtime_min": 90,
+      "director": "Kevin Cooper",
+      "actors": [
+        "Steve Lemme",
+        "Beverly D'Angelo",
+        "Steve Guttenberg"
+      ],
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Family"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt2385101": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMWJmZjY5NWEtNjBkNS00ODIyLTg3MzMtNTQ1OGFiMTJkOTk2XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.3,
+      "imdb_votes": 1030,
+      "content_rating": null,
+      "plot": "Aslan is a 13-year-old loner who lives with his grandmother on a farm somewhere on the steppes of Kazakhstan. When he goes to school, he becomes the victim of bullying by the local thug Bolat. Shy and taciturn Aslan, supported by the relentless new student Mirsayin, starts to seek cruel revenge on the bully.",
+      "runtime_min": 120,
+      "director": "Emir Baigazin",
+      "actors": [
+        "Timur Aidarbekov",
+        "Aslan Anarbayev",
+        "Mukhtar Andassov"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt36582068": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjc4ZDdhNDYtNDM1YS00MTFiLThkYTYtNjZiOWQ4Zjg4ZTFmXkEyXkFqcGc@._V1_QL75_UY562_CR9,0,380,562_.jpg",
+      "imdb_rating": 7.3,
+      "imdb_votes": 8,
+      "content_rating": null,
+      "plot": "The last heir of the Karmash tribe recollects his now-forgotten ancestral traditions. He wanders through fragmented memories of his past, his lineage, and the city, which is slowly fading into the ruins of his consciousness.",
+      "runtime_min": 15,
+      "director": "Aleem Bukhari",
+      "actors": [
+        "Irfan Noor K"
+      ],
+      "genres": [
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt3706250": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": 12,
+      "content_rating": null,
+      "plot": "Miss Santley, a young, thin brunette in an elaborate evening gown, walks onto a stage with a man playing a closed grand piano. She proceeds to tell us what a good mimic she can be, and tries to prove it by doing several singing impressions, including Fanny Brice and Mae West.",
+      "runtime_min": 8,
+      "director": "Murray Roth",
+      "actors": [
+        "Zelda Santley",
+        "Victor Pelle"
+      ],
+      "genres": [
+        "Short",
+        "Musical"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt9681686": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZjQ2MDNiMDItNTU3MS00YjgxLWFjZjUtOTE5Mjc5OWExYTdjXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.4,
+      "imdb_votes": 4542,
+      "content_rating": null,
+      "plot": "Samay fights heaven and earth to find light. He wants to catch, control, cut and project that light to tell stories. Now to pursue that dream he must leave everything he loves and take a flight to find the light.",
+      "runtime_min": 110,
+      "director": "Pan Nalin",
+      "actors": [
+        "Bhavin Rabari",
+        "Richa Meena",
+        "Bhavesh Shrimali"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": {
+        "rt": 95
+      },
+      "fetched_at": "2026-12-11T18:16:11Z",
       "schema": 4
     }
   },
