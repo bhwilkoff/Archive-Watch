@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-10T19:26:22Z",
+  "updated_at": "2026-12-11T20:26:26Z",
   "description": "Public-domain film candidates discovered via Wikidata (P724 Internet Archive ID + P6216 public-domain flag), not yet in our catalogs. Drained by tools/ingest_candidates.py.",
   "stats": {
-    "total": 76521,
-    "new_this_run": 225,
-    "awaiting_ingest": 1236,
-    "with_archive_id": 68200
+    "total": 76582,
+    "new_this_run": 60,
+    "awaiting_ingest": 1072,
+    "with_archive_id": 68260
   },
   "candidates": [
     {
@@ -9298,6 +9298,48 @@
       "discovered_at": "2026-12-10T19:13:29Z"
     },
     {
+      "iaid": "super-master-v-evil-destroyer-james-lew",
+      "title": "Super Master V Evil Destroyer James Lew",
+      "year": 2026,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "sworn-to-justice-starring-cynthia-rothrock-tony-lo-bianco-and-kurt-mc-kinney",
+      "title": "Sworn To Justice [Starring Cynthia Rothrock, Tony Lo Bianco And Kurt Mc Kinney]",
+      "year": 2026,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "super-man-chu-the-master-of-kung-fu",
+      "title": "Super Man Chu The Master Of Kung Fu",
+      "year": 2026,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
       "iaid": "drunken-master-1-and-2-geekjuicemedia",
       "title": "Drunken Master 醉拳 & Drunken Master II 醉拳 2 (GeekJuiceMedia) [Both ENG DUB & SUB]",
       "year": 2025,
@@ -16009,6 +16051,76 @@
       "ingested_at": "2026-12-10T19:26:22Z"
     },
     {
+      "iaid": "studio-one-treasure-island-1952.",
+      "title": "Studio One - Treasure Island (1952).",
+      "year": 2024,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "classic_tv",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "studio-one-abraham-lincoln-1952_202406",
+      "title": "Studio One - Abraham Lincoln (1952)",
+      "year": 2024,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "classic_tv",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "studio-one-the-scarlet-letter-1950",
+      "title": "Studio One The Scarlet Letter (1950)",
+      "year": 2024,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "classic_tv",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "studio-one-pontius-pilate-1952",
+      "title": "Studio One Pontius Pilate (1952)",
+      "year": 2024,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "classic_tv",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "studio-one-the-human-barrier-1957",
+      "title": "Studio One The Human Barrier (1957)",
+      "year": 2024,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "classic_tv",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
       "iaid": "purowave-complete-archive",
       "imdbID": null,
       "wikidataQID": null,
@@ -19996,6 +20108,61 @@
       "status": "ingested",
       "discovered_at": "2026-12-10T19:13:29Z",
       "ingested_at": "2026-12-10T19:26:22Z"
+    },
+    {
+      "iaid": "studio-one-s-2-e-20-the-rockingham-tea-set-1950",
+      "title": "Studio One The Rockingham Tea Set (1950)",
+      "year": 2023,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "classic_tv",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "song-of-the-sea-oc-map-completed",
+      "title": "Song Of The Sea OC MAP[ Completed]",
+      "year": 2023,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "animationandcartoons",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "tb-dinesh-introduction-2",
+      "title": "Bringing Down a Mountain - T. B. Dinesh, Introduction",
+      "year": 2023,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "culturalandacademicfilms",
+      "status": "held_modern_license",
+      "discovered_at": "2026-12-11T20:16:45Z"
+    },
+    {
+      "iaid": "stiftung_corona_ausschuss_sitzung_143",
+      "title": "Stiftung Corona Ausschuss, Sitzung 143",
+      "year": 2023,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "culturalandacademicfilms",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
     },
     {
       "iaid": "jenny-twisted4000-hyenaedon",
@@ -25995,6 +26162,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-10T19:13:29Z",
       "ingested_at": "2026-12-10T19:26:22Z"
+    },
+    {
+      "iaid": "stiftung_corona_ausschuss_sitzung_136",
+      "title": "Stiftung Corona Ausschuss, Sitzung 136",
+      "year": 2022,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "culturalandacademicfilms",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
     },
     {
       "iaid": "noozles-complete",
@@ -37385,6 +37566,20 @@
       "ingested_at": "2026-12-10T19:26:22Z"
     },
     {
+      "iaid": "warriors-completed-2-week-into-the-wild-map",
+      "title": "WARRIORS||COMPLETED 2 WEEK INTO THE WILD MAP",
+      "year": 2020,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "animationandcartoons",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
       "iaid": "objectshowepisodes2019",
       "title": "Object Show Episodes 2010-2022 Part 5 (OUTDATED)",
       "year": 2019,
@@ -44521,6 +44716,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-10T19:13:29Z",
       "ingested_at": "2026-12-10T19:26:22Z"
+    },
+    {
+      "iaid": "somewhere-only-we-know-complete-fallen-leaves-and-hollyleaf-map-moved-to-batcvltz-720p-h-264-1",
+      "title": "Somewhere Only We Know COMPLETE Fallen Leaves And Hollyleaf MAP",
+      "year": 2019,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "animationandcartoons",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
     },
     {
       "iaid": "objectshowepisodes2018",
@@ -97636,6 +97845,20 @@
       "discovered_at": "2026-12-09T17:38:43Z"
     },
     {
+      "iaid": "story-of-yonosuke",
+      "title": "A Story of Yonosuke (2013)",
+      "year": 2013,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
       "iaid": "LostLandscapesOfDetroitYear32012",
       "title": "Lost Landscapes of Detroit (Year 3, 2012)",
       "year": 2012,
@@ -107055,6 +107278,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-10T19:13:29Z",
       "ingested_at": "2026-12-10T19:26:22Z"
+    },
+    {
+      "iaid": "space-freighter-docks-to-iss-WqciLBr6t7c",
+      "title": "Space Freighter Docks to ISS",
+      "year": 2012,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "nasa",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
     },
     {
       "iaid": "CompilationOfClassicTvFootage",
@@ -117821,6 +118058,76 @@
       "status": "ingested",
       "discovered_at": "2026-12-10T19:13:29Z",
       "ingested_at": "2026-12-10T19:26:22Z"
+    },
+    {
+      "iaid": "space-weather-forecasts-in-stereo-on-this-week-nasa-KpKwKLP2Ans",
+      "title": "Space Weather Forecasts in STEREO on This Week @NASA",
+      "year": 2011,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "nasa",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "stardustnext20110204-1280-i",
+      "title": "Date with a Comet",
+      "year": 2011,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "nasa",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "sts133-rendezvous-pitch-maneuver-VnLnkZq3yA8",
+      "title": "STS-133 Rendezvous Pitch Maneuver",
+      "year": 2011,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "nasa",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "space-station-views-tropical-storm-irene-J5jY2IsqSLA",
+      "title": "Space Station Views Tropical Storm Irene",
+      "year": 2011,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "nasa",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "susan-helms-joins-astronaut-hall-of-fame-eYxHGK61HNY",
+      "title": "Susan Helms Joins Astronaut Hall of Fame",
+      "year": 2011,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "nasa",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
     },
     {
       "iaid": "Verdura",
@@ -130321,6 +130628,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-10T19:13:29Z",
       "ingested_at": "2026-12-10T19:26:22Z"
+    },
+    {
+      "iaid": "station-cameras-obtain-birdseye-view-of-earl-and-fiona-QAArGSgSQu8",
+      "title": "Station Cameras Obtain Birds-Eye View of Earl and Fiona",
+      "year": 2010,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "nasa",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
     },
     {
       "iaid": "Closing_Credits",
@@ -170846,6 +171167,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-10T19:13:29Z",
       "ingested_at": "2026-12-10T19:26:22Z"
+    },
+    {
+      "iaid": "sozun-bittigi-yer_movie",
+      "title": "Sözün Bittiği Yer, Turkish Movie",
+      "year": 2007,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
     },
     {
       "iaid": "Text200306",
@@ -224259,6 +224594,20 @@
       "ingested_at": "2026-12-10T19:26:22Z"
     },
     {
+      "iaid": "stark-raving-mad-s1-e1-pilot",
+      "title": "Stark Raving Mad S1 E1 Pilot",
+      "year": 1999,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "classic_tv",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
       "iaid": "cartoonplanet1",
       "title": "CARTOON PLANET Ep1 \"Planet of Doom\"",
       "year": 1998,
@@ -231066,6 +231415,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-04T04:58:55Z",
       "ingested_at": "2026-12-04T05:04:15Z"
+    },
+    {
+      "iaid": "smith-and-jones-s-9x-e-6-24-july-1997",
+      "title": "Smith and Jones - Series 9, Episode 6 (1997)",
+      "year": 1997,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "classic_tv",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
     },
     {
       "iaid": "DiaryOfACamper",
@@ -262547,6 +262910,20 @@
       "ingested_at": "2026-12-10T19:26:22Z"
     },
     {
+      "iaid": "stars-in-broad-daylight-1988-arabic",
+      "title": "Stars in Broad Daylight (1988)",
+      "year": 1988,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
       "iaid": "BlackCobra_133",
       "title": "Black Cobra",
       "year": 1987,
@@ -270069,6 +270446,19 @@
       "status": "ingested",
       "discovered_at": "2026-12-09T17:38:43Z",
       "ingested_at": "2026-12-09T17:47:38Z"
+    },
+    {
+      "iaid": "svtplay-eJ49BVM",
+      "title": "Manhunter (1986)",
+      "year": 1986,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "no_video",
+      "discovered_at": "2026-12-11T20:16:45Z"
     },
     {
       "iaid": "ArchOfTriumph",
@@ -282390,6 +282780,20 @@
       "ingested_at": "2026-12-08T15:19:23Z"
     },
     {
+      "iaid": "sugar-cane-alley-martinique",
+      "title": "Sugar Cane Alley (1983)",
+      "year": 1983,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
       "iaid": "piosenka",
       "title": "Piosenka dla robotnika rannej zmiany",
       "year": 1982,
@@ -294278,6 +294682,20 @@
       "ingested_at": "2026-12-10T19:26:22Z"
     },
     {
+      "iaid": "talking-heads-pol",
+      "title": "Talking Heads (1980)",
+      "year": 1980,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
       "iaid": "svtplay-8Wv63d7",
       "title": "Alien (1979)",
       "year": 1979,
@@ -304518,6 +304936,48 @@
       "status": "ingested",
       "discovered_at": "2026-12-04T04:58:55Z",
       "ingested_at": "2026-12-04T05:04:15Z"
+    },
+    {
+      "iaid": "thamp-1978-malayalam",
+      "title": "The Circus Tent (1978)",
+      "year": 1978,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "thatsbusinessprofitforecasting",
+      "title": "That's Business: Profit Forecasting",
+      "year": 1978,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "thatsbusinesscashflowforecasting",
+      "title": "That's Business: Cash-Flow Forecasting",
+      "year": 1978,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
     },
     {
       "iaid": "jamesbondthespywholovedme",
@@ -336833,6 +337293,20 @@
       "ingested_at": "2026-12-10T19:26:22Z"
     },
     {
+      "iaid": "singing-black-bird-1979",
+      "title": "There Once Was a Singing Blackbird (1970)",
+      "year": 1970,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
       "iaid": "Gamera_Tai_Daiakuju_Giron_dubbed_pan_and_scan",
       "title": "Gamera vs. Guiron (ガメラ対大悪獣ギロン, Gamera tai Daiakaijū Giron)",
       "year": 1969,
@@ -345831,6 +346305,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-09T17:38:43Z",
       "ingested_at": "2026-12-09T17:47:38Z"
+    },
+    {
+      "iaid": "testa-di-sbarco-per-otto-implacabili-1968",
+      "title": "Testa di sbarco per otto implacabili (1968)",
+      "year": 1968,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
     },
     {
       "iaid": "Journeyt1967",
@@ -355190,6 +355678,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-09T17:38:43Z",
       "ingested_at": "2026-12-09T17:47:38Z"
+    },
+    {
+      "iaid": "thanasis-veggos-o-papatrehas-1966",
+      "title": "Thanasis Veggos in \"O Papatrehas\" (1966)",
+      "year": 1966,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "Comedy_Films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
     },
     {
       "iaid": "kwaidan_202103",
@@ -377074,6 +377576,34 @@
       "ingested_at": "2026-12-10T19:26:22Z"
     },
     {
+      "iaid": "son-of-hashimoto-1961",
+      "title": "Son of Hashimoto (1961)",
+      "year": 1961,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "strange-companion-1961",
+      "title": "Strange Companion (1961)",
+      "year": 1961,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
       "wikidataQID": "Q126041319",
       "title": "Consumers Want to Know",
       "year": 1960,
@@ -383116,6 +383646,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-10T19:13:29Z",
       "ingested_at": "2026-12-10T19:26:22Z"
+    },
+    {
+      "iaid": "stunt-men-1960",
+      "title": "Stunt Men (1960)",
+      "year": 1960,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
     },
     {
       "iaid": "theManster1959OriginaltonMitDeutschenUntertiteln2.Versuch",
@@ -411291,6 +411835,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-09T17:38:43Z",
       "ingested_at": "2026-12-09T17:47:38Z"
+    },
+    {
+      "iaid": "smiles-of-summer-night",
+      "title": "Smiles of a Summer Night (1955)",
+      "year": 1955,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
     },
     {
       "iaid": "cco_thelasttimeisawparis",
@@ -450156,6 +450714,20 @@
       "ingested_at": "2026-12-01T22:19:25Z"
     },
     {
+      "iaid": "svtplay-jQ7AEoN",
+      "title": "Pappa och vi (1947)",
+      "year": 1947,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
       "wikidataQID": "Q111351657",
       "title": "Doomsday for Pests",
       "year": 1946,
@@ -488716,6 +489288,48 @@
       "ingested_at": "2026-12-10T19:26:22Z"
     },
     {
+      "iaid": "terrytoons1930",
+      "title": "The Whole TerryToons Collection",
+      "year": 1930,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "public_domain_day",
+      "archiveCollection": null,
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "swing-you-sinners-1930",
+      "title": "Swing You Sinners! By Fleischer Studios (1930)",
+      "year": 1930,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "public_domain_day",
+      "archiveCollection": null,
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "swing-high-1930-sd",
+      "title": "Swing High (1930) SD",
+      "year": 1930,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "public_domain_day",
+      "archiveCollection": null,
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
       "wikidataQID": "Q1603098",
       "title": "Prapancha Pash",
       "year": 1929,
@@ -492443,6 +493057,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-10T19:13:29Z",
       "ingested_at": "2026-12-10T19:26:22Z"
+    },
+    {
+      "iaid": "sweetie-1929",
+      "title": "Sweetie (1929)",
+      "year": 1929,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "public_domain_day",
+      "archiveCollection": null,
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
     },
     {
       "wikidataQID": "Q1157116",
@@ -496503,6 +497131,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-10T19:13:29Z",
       "ingested_at": "2026-12-10T19:26:22Z"
+    },
+    {
+      "iaid": "tall-timber-1928",
+      "title": "Tall Timber (1928)",
+      "year": 1928,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "public_domain_day",
+      "archiveCollection": null,
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
     },
     {
       "iaid": "yasmina-khan-experiences-her-first-golden-shower-freaky-t-degraded-me-1920x-1080",
@@ -534966,6 +535608,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-10T19:13:29Z",
       "ingested_at": "2026-12-10T19:26:22Z"
+    },
+    {
+      "iaid": "sky-high-1922",
+      "title": "Sky High (1922)",
+      "year": 1922,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "pd_age_backfill",
+      "archiveCollection": null,
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
     },
     {
       "wikidataQID": "Q10467385",
@@ -584100,6 +584756,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-09T17:38:43Z",
       "ingested_at": "2026-12-09T17:47:38Z"
+    },
+    {
+      "iaid": "solar-eclipse-1900-documentary-short-1900",
+      "title": "Solar Eclipse | 1900 | Documentary, Short",
+      "year": 1900,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "pd_age_backfill",
+      "archiveCollection": null,
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
     },
     {
       "wikidataQID": "Q2870319",
@@ -944264,6 +944934,174 @@
       "ingested_at": "2026-12-10T19:26:22Z"
     },
     {
+      "iaid": "terror-by-night-1946_202405",
+      "title": "Terror By Night",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "steel-and-silk-1949-classic-film-bob-hope-lucille-ball-fran-full-movie-hd",
+      "title": "Steel And Silk (1949)",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "sunday-night-at-double-feature-drive-in-the-phantom-light-house-of-secrets",
+      "title": "Sunday Night At Double Feature Drive In The Phantom Light & House Of Secrets",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "sunday-night-at-the-double-feature-drive-in-mr-sardonicus-the-night-walker",
+      "title": "Sunday Night At The Double Feature Drive In Mr Sardonicus & The Night Walker",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "taarzan-2004-dvdrip-x-264-dd-5.1-e-subs-ddr",
+      "title": "Taarzan 2004 DVDRip X 264 DD 5.1 E Subs [ DDR]",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "soldier-of-fortune_202407",
+      "title": "Soldier Of Fortune",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "soup-to-nuts-1930-ted-healy-the-three-stooges-full-movie",
+      "title": "Soup To Nuts (1930)",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "sssshhh-2003-dv-drip-x-264-aac-5.1-esubs",
+      "title": "Sssshhh 2003 Dv DRip X 264 AAC 5.1 Esubs",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "sz6YTcano9VMTqFpVqLI8DLNhy84Fv",
+      "title": "“ DISCOVERY ‘67: MONSTERS OF THE OCEAN DEEP ” MARINELAND FLORIDA SHARKS, RAYS & OCTOPUS XD3118",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "tKjVL259mIDKq5f2MKAB5Nv77a9sT9",
+      "title": "\" REVOLT IN BERLIN \" 1954 ANTI-COMMUNIST EDUCATIONAL FILM DEPICTING 1953 EAST BERLIN RIOTS XD7212",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "uncommon-ephemera-vhs-V198-2",
+      "title": "Commercials During And After Episode of \"Buck Rogers in the 25th Century\" TV Series, ABC News Break, ABC Sunday Night Movie \"The Master Gunfighter,\" WMGC-TV Binghamton, New York April 29, 1979",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "Nmk5cth0BkL0YjxoniwaiSWasmHohx",
+      "title": "\"DREAMLAND OF THE WORLD\" 1970s UNITED STATES TRAVELOGUE FILM LAS VEGAS (IN GERMAN) PART 2 XD4765",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "ingested",
+      "discovered_at": "2026-12-11T20:16:45Z",
+      "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
       "iaid": null,
       "title": "The Three from the Filling Station",
       "year": 1930,
@@ -1028201,6 +1029039,19 @@
       "rightsConfidence": "high",
       "status": "unresolved",
       "discovered_at": "2026-06-01T03:38:14Z"
+    },
+    {
+      "iaid": null,
+      "title": "Crossed Swords",
+      "year": 1913,
+      "imdbID": "tt2414878",
+      "wikidataQID": "Q20496378",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "wants_wikidata_age",
+      "pdEvidence": "published before 1931 (US PD by age; no P6216 flag)",
+      "status": "unresolved",
+      "discovered_at": "2026-12-11T20:16:24Z"
     },
     {
       "wikidataQID": "Q766471",

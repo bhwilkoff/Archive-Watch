@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-10T19:27:07Z",
+  "updated_at": "2026-12-11T20:27:03Z",
   "description": "Missing-episode queue: canonical episodes (from OMDb) that we don't yet have on Archive. Drained by tools/backfill_tv_episodes.py.",
   "stats": {
-    "total": 19540,
-    "wanted": 19270,
+    "total": 19631,
+    "wanted": 19361,
     "fulfilled": 270,
-    "series_with_gaps": 400
+    "series_with_gaps": 401
   },
   "wants": [
     {
@@ -28888,6 +28888,916 @@
       "episodeImdbID": "tt0545022",
       "status": "wanted",
       "added_at": "2026-10-05T11:14:26Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 11,
+      "title": "Episode #1.11",
+      "episodeImdbID": "tt7822818",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 12,
+      "title": "Episode #1.12",
+      "episodeImdbID": "tt7821574",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 13,
+      "title": "Episode #1.13",
+      "episodeImdbID": "tt7822898",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 14,
+      "title": "Episode #1.14",
+      "episodeImdbID": "tt8718002",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 15,
+      "title": "Episode #1.15",
+      "episodeImdbID": "tt8718248",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 16,
+      "title": "Episode #1.16",
+      "episodeImdbID": "tt8718256",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 17,
+      "title": "Episode #1.17",
+      "episodeImdbID": "tt8718272",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 18,
+      "title": "Episode #1.18",
+      "episodeImdbID": "tt8718290",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 19,
+      "title": "Episode #1.19",
+      "episodeImdbID": "tt7827938",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 20,
+      "title": "Episode #1.20",
+      "episodeImdbID": "tt7822126",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 21,
+      "title": "Episode #1.21",
+      "episodeImdbID": "tt7822196",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 22,
+      "title": "Episode #1.22",
+      "episodeImdbID": "tt7822170",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 23,
+      "title": "Episode #1.23",
+      "episodeImdbID": "tt7827366",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 24,
+      "title": "Episode #1.24",
+      "episodeImdbID": "tt7822190",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 25,
+      "title": "Episode #1.25",
+      "episodeImdbID": "tt7827382",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 26,
+      "title": "Episode #1.26",
+      "episodeImdbID": "tt7827408",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 27,
+      "title": "Episode #1.27",
+      "episodeImdbID": "tt7828026",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 29,
+      "title": "Episode #1.29",
+      "episodeImdbID": "tt7830154",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 30,
+      "title": "Episode #1.30",
+      "episodeImdbID": "tt7822248",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 31,
+      "title": "Episode #1.31",
+      "episodeImdbID": "tt7830180",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 32,
+      "title": "Episode #1.32",
+      "episodeImdbID": "tt7830196",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 33,
+      "title": "Episode #1.33",
+      "episodeImdbID": "tt7827356",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 34,
+      "title": "Episode #1.34",
+      "episodeImdbID": "tt7830252",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 35,
+      "title": "Episode #1.35",
+      "episodeImdbID": "tt7830298",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 36,
+      "title": "Episode #1.36",
+      "episodeImdbID": "tt7830384",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 37,
+      "title": "Episode #1.37",
+      "episodeImdbID": "tt7827350",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 38,
+      "title": "Episode #1.38",
+      "episodeImdbID": "tt7830402",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 39,
+      "title": "Episode #1.39",
+      "episodeImdbID": "tt8718584",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 40,
+      "title": "Episode #1.40",
+      "episodeImdbID": "tt7830454",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 41,
+      "title": "Episode #1.41",
+      "episodeImdbID": "tt7830494",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 42,
+      "title": "Episode #1.42",
+      "episodeImdbID": "tt7830542",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 43,
+      "title": "Episode #1.43",
+      "episodeImdbID": "tt7830604",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 44,
+      "title": "Episode #1.44",
+      "episodeImdbID": "tt8727610",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 45,
+      "title": "Episode #1.45",
+      "episodeImdbID": "tt8728666",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 46,
+      "title": "Episode #1.46",
+      "episodeImdbID": "tt7830668",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 48,
+      "title": "Episode #1.48",
+      "episodeImdbID": "tt7827766",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 49,
+      "title": "Episode #1.49",
+      "episodeImdbID": "tt8732260",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 50,
+      "title": "Episode #1.50",
+      "episodeImdbID": "tt7827788",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 51,
+      "title": "Episode #1.51",
+      "episodeImdbID": "tt7830742",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 52,
+      "title": "Episode #1.52",
+      "episodeImdbID": "tt7827804",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 53,
+      "title": "Episode #1.53",
+      "episodeImdbID": "tt7834132",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 54,
+      "title": "Episode #1.54",
+      "episodeImdbID": "tt7834142",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 55,
+      "title": "Episode #1.55",
+      "episodeImdbID": "tt7827342",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 56,
+      "title": "Episode #1.56",
+      "episodeImdbID": "tt7834160",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 57,
+      "title": "Episode #1.57",
+      "episodeImdbID": "tt7821750",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 58,
+      "title": "Episode #1.58",
+      "episodeImdbID": "tt7834302",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 59,
+      "title": "Episode #1.59",
+      "episodeImdbID": "tt7834318",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 60,
+      "title": "Episode #1.60",
+      "episodeImdbID": "tt7827816",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 61,
+      "title": "Episode #1.61",
+      "episodeImdbID": "tt7837950",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 62,
+      "title": "Episode #1.62",
+      "episodeImdbID": "tt7827838",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 63,
+      "title": "Episode #1.63",
+      "episodeImdbID": "tt7834370",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 64,
+      "title": "Episode #1.64",
+      "episodeImdbID": "tt7834382",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 65,
+      "title": "Episode #1.65",
+      "episodeImdbID": "tt7827826",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 66,
+      "title": "Episode #1.66",
+      "episodeImdbID": "tt7834388",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 67,
+      "title": "Episode #1.67",
+      "episodeImdbID": "tt7827880",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 68,
+      "title": "Episode #1.68",
+      "episodeImdbID": "tt7834402",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 69,
+      "title": "Episode #1.69",
+      "episodeImdbID": "tt7834410",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 70,
+      "title": "Episode #1.70",
+      "episodeImdbID": "tt7834416",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 71,
+      "title": "Episode #1.71",
+      "episodeImdbID": "tt7834428",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 72,
+      "title": "Episode #1.72",
+      "episodeImdbID": "tt0545859",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 73,
+      "title": "Episode #1.73",
+      "episodeImdbID": "tt7834436",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 74,
+      "title": "Episode #1.74",
+      "episodeImdbID": "tt9036982",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 75,
+      "title": "Episode #1.75",
+      "episodeImdbID": "tt7827866",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 76,
+      "title": "Episode #1.76",
+      "episodeImdbID": "tt7834444",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 77,
+      "title": "Episode #1.77",
+      "episodeImdbID": "tt7834462",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 78,
+      "title": "Episode #1.78",
+      "episodeImdbID": "tt7834470",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 79,
+      "title": "Episode #1.79",
+      "episodeImdbID": "tt7834484",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 80,
+      "title": "Episode #1.80",
+      "episodeImdbID": "tt7827332",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 81,
+      "title": "Episode #1.81",
+      "episodeImdbID": "tt7837962",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 83,
+      "title": "Episode #1.83",
+      "episodeImdbID": "tt7838152",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 84,
+      "title": "Episode #1.84",
+      "episodeImdbID": "tt7827330",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 85,
+      "title": "Episode #1.85",
+      "episodeImdbID": "tt7838162",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 86,
+      "title": "Episode #1.86",
+      "episodeImdbID": "tt7838168",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 87,
+      "title": "Episode #1.87",
+      "episodeImdbID": "tt7838176",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 89,
+      "title": "Episode #1.89",
+      "episodeImdbID": "tt7838196",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 90,
+      "title": "Episode #1.90",
+      "episodeImdbID": "tt7842190",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 91,
+      "title": "Episode #1.91",
+      "episodeImdbID": "tt7842310",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 92,
+      "title": "Episode #1.92",
+      "episodeImdbID": "tt7842330",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 93,
+      "title": "Episode #1.93",
+      "episodeImdbID": "tt7827308",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 94,
+      "title": "Episode #1.94",
+      "episodeImdbID": "tt7842416",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 96,
+      "title": "Episode #1.96",
+      "episodeImdbID": "tt7827084",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 97,
+      "title": "Episode #1.97",
+      "episodeImdbID": "tt9679898",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 98,
+      "title": "Episode #1.98",
+      "episodeImdbID": "tt7842488",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 99,
+      "title": "Episode #1.99",
+      "episodeImdbID": "tt7842604",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 100,
+      "title": "Episode #1.100",
+      "episodeImdbID": "tt9679870",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 101,
+      "title": "Episode #1.101",
+      "episodeImdbID": "tt7826782",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 102,
+      "title": "Episode #1.102",
+      "episodeImdbID": "tt7826622",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 103,
+      "title": "Episode #1.103",
+      "episodeImdbID": "tt7826386",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 104,
+      "title": "Episode #1.104",
+      "episodeImdbID": "tt9675458",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 1,
+      "episode": 105,
+      "title": "Episode #1.105",
+      "episodeImdbID": "tt7842808",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
+    },
+    {
+      "seriesID": "cop-shop-incomplete-episode-1977",
+      "seriesTitle": "Cop Shop",
+      "season": 5,
+      "episode": 8,
+      "title": "Tying the Knot",
+      "episodeImdbID": "tt0545860",
+      "status": "wanted",
+      "added_at": "2026-12-11T20:27:03Z"
     },
     {
       "seriesID": "coronet-blue-1967",
