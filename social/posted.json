@@ -6205,6 +6205,18 @@
    "kind": "short-film",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-11T12:07:56.830553+00:00",
+   "id": "chinatown_after_dark",
+   "title": "Chinatown After Dark",
+   "slot": "one-line",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4fe7qyjof2v",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }
