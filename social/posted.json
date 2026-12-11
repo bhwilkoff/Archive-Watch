@@ -6157,6 +6157,54 @@
    "kind": "silent-film",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-11T07:40:11.406301+00:00",
+   "id": "SherlockHolmes-TheManWhoDisappearedfailedPilot",
+   "title": "Sherlock Holmes: The Man Who Disappeared",
+   "slot": "one-line",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4evb4ilwk26",
+   "format": "video",
+   "kind": "short-film",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-11T07:40:11.406301+00:00",
+   "id": "SherlockHolmes-TheManWhoDisappearedfailedPilot",
+   "title": "Sherlock Holmes: The Man Who Disappeared",
+   "slot": "one-line",
+   "platform": "mastodon",
+   "url": "https://mastodon.social/@archivewatch/117766544499827799",
+   "format": "video",
+   "kind": "short-film",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-11T07:40:11.406301+00:00",
+   "id": "SherlockHolmes-TheManWhoDisappearedfailedPilot",
+   "title": "Sherlock Holmes: The Man Who Disappeared",
+   "slot": "one-line",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DgzNyXgG32E/",
+   "format": "card",
+   "kind": "short-film",
+   "mediaId": "117766542630638061",
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-11T07:40:11.406301+00:00",
+   "id": "SherlockHolmes-TheManWhoDisappearedfailedPilot",
+   "title": "Sherlock Holmes: The Man Who Disappeared",
+   "slot": "one-line",
+   "platform": "youtube",
+   "url": "https://youtube.com/watch?v=6DhDGGhUNfo",
+   "format": "video",
+   "kind": "short-film",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }
