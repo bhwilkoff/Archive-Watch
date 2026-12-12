@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "OMDb lookup results keyed by IMDb ID. Positive = poster_url; negative = null (so we don't burn daily quota retrying items OMDb doesn't have). Populated by the scheduled omdb-backfill GitHub Action + local runs of tools/omdb_backfill.py. The exporter overlays this cache over DB rows at export time.",
-  "updated_at": "2026-12-11T18:16:11Z",
+  "updated_at": "2026-12-12T16:57:22Z",
   "entries": {
     "tt0007613": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BYzUwNTY4NWUtNGRhMy00YjVmLWEyNmQtYTQyNWQyNDZhNjFmXkEyXkFqcGc@._V1_SX300.jpg",
@@ -33844,11 +33844,11 @@
     },
     "nm0101038": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm0101038\" to type \\'Double\\''",
-      "last_tried": "2026-12-11T18:16:11Z"
+      "last_tried": "2026-12-12T16:57:22Z"
     },
     "nm1947784": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm1947784\" to type \\'Double\\''",
-      "last_tried": "2026-12-11T18:16:11Z"
+      "last_tried": "2026-12-12T16:57:22Z"
     },
     "tt0000046": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BZWM2N2MzMGMtNzNkNi00OTc2LTg5NDQtNWViNTA2MGIwNmFhXkEyXkFqcGdeQXVyNTI2NTY2MDI@._V1_SX300.jpg",
@@ -415424,6 +415424,574 @@
         "rt": 95
       },
       "fetched_at": "2026-12-11T18:16:11Z",
+      "schema": 4
+    },
+    "tt0034179": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOTE0OWZhMDQtNDY4Yi00NGQ1LWJhZmItYTc1NWJhYTM4MjU2XkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg",
+      "imdb_rating": 6.3,
+      "imdb_votes": 141,
+      "content_rating": "Approved",
+      "plot": "Chorus girl Gloria Winters is overjoyed that wealthy young Randy Bradford is so eager to marry her that he's asked her to elope. Before they can leave, he is contacted by Mark Willows, who runs a Wall Street financial organization founded by Randy's father. Willows stipulates that Randy will be disinherited should he elope with Gloria, who is naturally upset. When she goes to see Willows, she expects an older man and is thrown off-balance by his youth and charm. Without revealing her true identity, Gloria lands a job at Willows' firm as a switchboard operator, but her slip of the tongue costs Willows a great deal of money and he fires her. He calms down and tries to make it up to her, but when he visits the apartment she shares with fellow chorine Sally Long, he discovers who she really is, but an attraction forms, and in the end Gloria elopes with him.",
+      "runtime_min": 85,
+      "director": "Richard Wallace",
+      "actors": [
+        "Joan Bennett",
+        "Franchot Tone",
+        "John Hubbard"
+      ],
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt0040631": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTI5YmFjNTYtMjk5NS00ZDg1LWJjOWUtMjUzYzA2ZTNlZDhjXkEyXkFqcGdeQXVyMTY5Nzc4MDY@._V1_SX300.jpg",
+      "imdb_rating": 5.8,
+      "imdb_votes": 461,
+      "content_rating": "Approved",
+      "plot": "Insurance detective Steve Hastings is sent by his company to investigate the disappearance of a fellow agent. His first lead is the agent's fetching sister, Victoria, whom he trails to Mexico City. After charming his way into her confidence, Steve helps Vicki unravel the mystery.",
+      "runtime_min": 66,
+      "director": "Robert Wise",
+      "actors": [
+        "William Lundigan",
+        "Jacqueline White",
+        "Ricardo Cortez"
+      ],
+      "genres": [
+        "Crime",
+        "Mystery"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt0062532": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTcyNjI4NzUtODFiZC00MWYwLTlmMWYtZjQ0YmMwMDM1OTBmXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 4.9,
+      "imdb_votes": 44,
+      "content_rating": "18",
+      "plot": "A store clerk, film extra, aspires to live an affair with her singing idol.",
+      "runtime_min": 87,
+      "director": "Enrique Carreras",
+      "actors": [
+        "Palito Ortega",
+        "Sonia Bruno",
+        "Eddie Pequenino"
+      ],
+      "genres": [
+        "Comedy",
+        "Musical",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt0069059": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BY2MzNDYwNDUtMmY4OS00NDJkLWE3ZjAtODQxYzEzMDMwY2FkXkEyXkFqcGdeQXVyNTM3MDMyMDQ@._V1_SX300.jpg",
+      "imdb_rating": 6.3,
+      "imdb_votes": 15,
+      "content_rating": "TV-MA",
+      "plot": "Ambientado en Buenos Aires de la dÃ©cada de 1940 mostraba la formaciÃ³n, ascenso y caÃda de una pandilla criminal.",
+      "runtime_min": 90,
+      "director": "Mario David",
+      "actors": [
+        "Carlos Estrada",
+        "Luis Brandoni",
+        "Julia von Grolman"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt0078360": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BN2JiNmNkNmItZjAyZS00MzNkLTk5NTktNWFmMTgyNjJiMDY2XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.7,
+      "imdb_votes": 773,
+      "content_rating": "R",
+      "plot": "Shaolin Mantis (Orig. Tang lang) is a 1978 Shaw Brothers film directed by Lau Kar-leung. Starring David Chiang and Liu Chia Hui. Shaolin Mantis tells the story of a man who learns martial arts by observing a praying mantis.",
+      "runtime_min": 96,
+      "director": "Chia-Liang Liu",
+      "actors": [
+        "David Da-Wei Chiang",
+        "Cecilia Wong",
+        "Lily Li"
+      ],
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt0099719": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BN2QzM2FkMDUtZGUyYy00MTllLTg2NjktNGVmMjY3YzExN2U2XkEyXkFqcGc@._V1_QL75_UY562_CR4,0,380,562_.jpg",
+      "imdb_rating": 6.9,
+      "imdb_votes": 759,
+      "content_rating": null,
+      "plot": "Stretching across the canvas of the Sino-Japanese War of the 1930s, the subsequent Japanese surrender in 1945, and the onslaught of Communism, this film depicts an ill-fated romance between a talented lady novelist and a Chinese traitor working with the Japanese who fall victim to the mayhem of war and their tragic inability to reconcile political differences.",
+      "runtime_min": 94,
+      "director": "Ho Yim",
+      "actors": [
+        "Brigitte Lin",
+        "Chin Han",
+        "Maggie Cheung"
+      ],
+      "genres": [
+        "Drama",
+        "Romance",
+        "War"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt0105161": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMDAwZjMzZWQtZTJjNC00YmEyLTlmN2QtNWM3MGRkMTQ3Mjk0XkEyXkFqcGdeQXVyNTM3MDMyMDQ@._V1_SX300.jpg",
+      "imdb_rating": 4.3,
+      "imdb_votes": 137,
+      "content_rating": "Not Rated",
+      "plot": "After the \"accidental\" death of his father, Narayan Srivastav (Satyen Kappu), young Krishna is driven out of the house by his paternal uncle Sajhan (Paresh Rawal), and goes to live with his school-teacher Saraswati Devi (Raakhee), who has two children, Suraj &amp; Jyoti, of her own. Sajhan's tactics separates Suraj from his family, and giving him up for dead, Saraswati looks after Krishna and Jyoti. Years later, Krishna (Anil Kapoor) has grown up, and so has the only son of Sajhan, Raghu (Tej Sapru), a criminal lord, rapist and local goonda, protected by his dad by bribing the local police. Jyoti gets raped and killed by Raghu and two of his pals, and they also run over Saraswati rendering her crippled. Both Krishna and Saraswati swear to avenge Jyoti's death. Then Suraj (Mohsin Khan) re-enters their lives, as a police inspector, and is bent on arresting Krishna by hook or by crook, casting doubts whether he is or not on the pay-roll of Sajhan.",
+      "runtime_min": 150,
+      "director": "Rama Rao Tatineni",
+      "actors": [
+        "Rakhee Gulzar",
+        "Anil Kapoor",
+        "Madhuri Dixit"
+      ],
+      "genres": [
+        "Action",
+        "Crime",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt0105271": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMDE0ZDM1M2MtZTAzNS00MDRmLTk1YTktYzU1ZGEyZmJjYzA3XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 8.1,
+      "imdb_votes": 13950,
+      "content_rating": null,
+      "plot": "Roja, a young woman born and brought up in Southern India, prays that the handsome young man coming to see her sister will be her future brother-in-law, only to have the tables turned on her when he openly choses her over her sister (as her sister loves another). So Roja marries Rishi and they leave the village to settle in the city, where both fall in love. Rishi, who works for the Indian Government, is instructed to go to the troubled state of Kashmir on a classified mission. Roja also goes along. Then her innocent world is shattered when Rishi is abducted and held for ransom by a group of jihadist militants who want an independent Kashmir and the release of a terrorist held by the Indian military forces. Will the passionate appeal of this young woman move cold and ruthless military and politician's hearts and minds? Two of the songs are worth remembering after watching the Hindi-dubbed version of the movie: \"Dil hai chhotasa, chhotisi aasha, masti bhare man ki bholisi aasha, chand taroh koh choone ki aasha, aasmano me udhne ki aasha...\" and the unforgetably hilarious and popular \"Rukmani, Rukmani shaadi ke baad kya kya hua, kaun haara kaun jeeta, khidki mein se dekho jara....\"",
+      "runtime_min": 137,
+      "director": "Mani Ratnam",
+      "actors": [
+        "Arvind Swamy",
+        "Madhoo",
+        "Pankaj Kapur"
+      ],
+      "genres": [
+        "Drama",
+        "Romance",
+        "Thriller"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt0111040": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNjdjOTU3M2YtNmVkOS00MmMzLTljYjgtN2M5YzMzMGRhOGIwXkEyXkFqcGdeQXVyMTM3MzUwOQ@@._V1_SX300.jpg",
+      "imdb_rating": 6.5,
+      "imdb_votes": 188,
+      "content_rating": null,
+      "plot": "Parable on the Last Judgement which comes to Russia of our days. Everything appeared not so simply as behind all events a certain ambiguity, some game was read. There was a terrible suspicion that all events are a certain performance, a performance.",
+      "runtime_min": 108,
+      "director": "Konstantin Lopushanskiy",
+      "actors": [
+        "Viktor Mikhaylov",
+        "Aleksandr Ilin",
+        "Valentin Golubenko"
+      ],
+      "genres": [
+        "Drama",
+        "Fantasy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt0114234": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYmE0ODQwZTEtODI4My00OWYzLTk3ZjUtYjYyYmZhNmQwZmZjXkEyXkFqcGc@._V1_QL75_UY562_CR16,0,380,562_.jpg",
+      "imdb_rating": 7.4,
+      "imdb_votes": 11278,
+      "content_rating": "Not Rated",
+      "plot": "Mili is a middle-class Indian, who like many would like to be rich and famous one day. She wants to be an Indian actress. She is friendly with a poor man named Munna, whom she knows from her childhood. One day while she is singing and dancing on the beach, she is approached by rich, famous movie actor Raj, who wants her to act in his next movie. Raj has actually fallen in love with Mili and wants to marry her. Mili finds her dreams coming true when she gets very famous. Will Mili marry Raj and live a life full of wealth and fame forever?",
+      "runtime_min": 142,
+      "director": "Ram Gopal Varma",
+      "actors": [
+        "Aamir Khan",
+        "Urmila Matondkar",
+        "Jackie Shroff"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Musical"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt0119862": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYzAxNDY1N2UtYTVmNC00NDk5LWJmOTctYzQzYzExNzViNDU5XkEyXkFqcGc@._V1_QL75_UY562_CR6,0,380,562_.jpg",
+      "imdb_rating": 5.2,
+      "imdb_votes": 613,
+      "content_rating": null,
+      "plot": "Raju Pardesi lives a poor lifestyle in a village with his cruel stepmother and decides to relocate to Mumbai to better his life. Upon arrival he is received by his friend, Happy Singh, who arranges for his accommodation with stern landlady Mai. Raju likes to help people, so much so that he even loses to a professional wrestler so he can use the money to help others. One day he returns to his room and finds it occupied by a runaway bride, Chinni Chopra, who refuses to marry Narendra, the man her dad has chosen for her. Eventually Raju and Chinni fall in love, much to the chagrin of Mr. Chopra, who meets with Raju and asks him to accumulate one Crore rupees in one year and then only can he marry Chinni. Raju accepts the challenge and leaves. Nearing the year's end Chinni receives Raju's letter that he has been able to accumulate the stipulated amount and he is returning to Mumbai for their marriage. But Raju does not arrive and she does not hear from him again. She travels to Darjeeling to look for him and she finds him--marrying another woman, Karuna.Chinni will also find out that Raju did not earn this money--he stole it. Mr. Chopra will also arrives and accuses Raju of using Chinni to steal 5 Crore rupees from him. Where did Raju get the money? Why is he marrying Karuna?",
+      "runtime_min": 154,
+      "director": "Manoj Agrawal",
+      "actors": [
+        "Govinda",
+        "Raveena Tandon",
+        "Shilpa Shetty Kundra"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt0121628": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOTA2ZTY5YzAtMmZjZS00MjljLThhOWQtNmQxYmYyNTRlMjBlL2ltYWdlL2ltYWdlXkEyXkFqcGdeQXVyOTc2Mzg5OQ@@._V1_SX300.jpg",
+      "imdb_rating": 6.3,
+      "imdb_votes": 44,
+      "content_rating": null,
+      "plot": "An escort meets a man who visits his native Argentina after fifteen years of living in the United States.",
+      "runtime_min": 95,
+      "director": "Fernando Ayala",
+      "actors": [
+        "Susana Freyre",
+        "Duilio Marzio",
+        "Lautaro Murúa"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt0147054": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": null,
+      "director": "Dave Tendlar",
+      "actors": [
+        "Dayton Allen"
+      ],
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt0148704": {
+      "poster_url": null,
+      "imdb_rating": 3.1,
+      "imdb_votes": 15,
+      "content_rating": null,
+      "plot": "Heckle and Jeckle's New Year's resolution is to refrain from any more practical jokes, but their attempts at good deeds meet with more hostility than their annoying gags.",
+      "runtime_min": 6,
+      "director": "Dave Tendlar",
+      "actors": [
+        "Roy Halee"
+      ],
+      "genres": [
+        "Animation",
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt0161953": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNmY2NDM4MjYtMGJkYi00MmQ4LWIwMTgtMTVlOTEzMjA1YTE4XkEyXkFqcGdeQXVyNjA5MTAzODY@._V1_SX300.jpg",
+      "imdb_rating": 4.9,
+      "imdb_votes": 36,
+      "content_rating": null,
+      "plot": "Herodias, spurned by Egyptian prince who is in love with Salome, has him secretly thrown in dungeon next to the Baptist. Herodias threatens to kill her lover if Salome does not ask for death of the Baptist.",
+      "runtime_min": null,
+      "director": "Malcolm Strauss",
+      "actors": [
+        "Diana Allen",
+        "Vincent Coleman",
+        "Christine Winthrop"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt0173102": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNzFiYTk0ZmYtYWY3OC00MGQ1LWFjZGEtMjZmOTQyZWFjYjg2XkEyXkFqcGdeQXVyODE5NzE3OTE@._V1_SX300.jpg",
+      "imdb_rating": 6.7,
+      "imdb_votes": 8397,
+      "content_rating": null,
+      "plot": "Holding a degree in engineering; Raj Mathur alias Raju finds that his talent is wasted in the village so he decides to re-locate to Bombay. In Bombay he faces challenges in finding the right job until he meets and befriend the Receptionist of Chhabria Builders, Renu, who with her recommendation he manages to hold the post as Chief Engineer within that company. After this there is no turning back for Raju as he continues to climb the ladder of success. But Raju faces a draw-back when a bridge that is being built under his supervision came down crushing to death some people - this negligence not only cost Raju his job but can incarcerate him as well.",
+      "runtime_min": 152,
+      "director": "Aziz Mirza",
+      "actors": [
+        "Shah Rukh Khan",
+        "Juhi Chawla",
+        "Nana Patekar"
+      ],
+      "genres": [
+        "Comedy",
+        "Musical",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt0174059": {
+      "poster_url": null,
+      "imdb_rating": 5.4,
+      "imdb_votes": 25,
+      "content_rating": null,
+      "plot": "Propaganda documentary account of the South Vietnamese social revolution and the ways in which the United States attempted to help the Vietnamese populace modernize and defend their country.",
+      "runtime_min": 40,
+      "director": "Harry Middleton",
+      "actors": [
+        "John Wayne",
+        "Hubert H. Humphrey",
+        "Mark Nelson"
+      ],
+      "genres": [
+        "Short",
+        "Documentary"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt0248249": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMzFlYzVhMzQtMTU1NC00YWY2LTgyZjItYjdiODE1NmNlMDBjXkEyXkFqcGdeQXVyNjg2Mjk2MDg@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "Ralph Graves and Martin Loback are a streetcar team who hit the high spots one night (the highest spot being dancer Natalie Delys (Natalie Kingston) \"who shook a wicked eyebrow\". Despite an extremely poor seduction technique (\"Hey, girlie, you're great\"), Graves starts two-timing his girlfriend Marion (Alice Day) and spending money he cannot afford. After which the story fragments badly, with Graves ending up entering for a prize boxing competition. This is not too good a comedy but the writing is inadequate (for a much better Graves comedy see Yankee Doodle Duke) but a pleasant feature - and it is there in all these Graves films - is the very casual approach to the gags which are never really central to the story as they would be in a Chaplin film for instance and rarely involve Graves himself, who is essentially a kind of straight man but which give different members of the Sennett team a chance to produce some very good little vignettes.",
+      "runtime_min": null,
+      "director": "Edward F. Cline",
+      "actors": [
+        "Ralph Graves",
+        "Alice Day",
+        "Natalie Kingston"
+      ],
+      "genres": [
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt0250690": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMWE3MWNkNzktMGZiMi00ZjcyLWI3MDMtMTNhOTY3NmQyYjdlXkEyXkFqcGc@._V1_QL75_UY562_CR9,0,380,562_.jpg",
+      "imdb_rating": 5.2,
+      "imdb_votes": 2259,
+      "content_rating": null,
+      "plot": "Bihar-based Manzur Ahmed, his wife, his mother, and his daughter, decide to re-locate to East Pakistan after the partitioning of Hindustan during 1948, following the tussle between Sheikh Mujib Rehman and Pakistan's General Bhutto, which led to the formation of Bangladesh, where Manzur and several other Muslims were forced to re-locate to Pakistan. In order to do this, they cross two borders, one with India and Bangladesh, and the second with India and Pakistan. The route from Bangladesh leads from Dhaka then to Guwahati then to Delhi then to Ajmer then to Bhuj, and then on to Pakistan's Haji Peer. They get as far as Bhuj, but afterward they are assisted by Jaan Mohammad's son, known only as Refugee, who helps them trek their way across the Rann desert to Atta Mohammad's house in Pakistan. Refugee considers his clients as mere items of luggage and refuses to be emotionally involved with them. Then he meets Nazneen and he forgets this rule, and they soon both fall in love with each other. Police on both sides of the border are aware of the refugee traffic and question Refugee and Jaan several times because of this. Then, one day, Refugee assists four men to enter the Indian side of the border. These men then enlist the help of Jaan's other son to get to Delhi. Shortly thereafter, explosions take place in trains, buses, and buildings. And to complicate matters even more, BSF Officer Raghuvir Singh apprehends Refugee with a load of RDX plastic explosives. While Naaz is making preparations for her marriage with Refugee, her parents have arranged her marriage with a Pakistani Ranger named Ashraf Mohammad. The question remains what will be Refugee's fate when Ashraf finds out that he is the truth of his wife-to-be, that is if he ever gets out of the clutches of the Border Security Force.",
+      "runtime_min": 207,
+      "director": "J.P. Dutta",
+      "actors": [
+        "Jackie Shroff",
+        "Suniel Shetty",
+        "Abhishek Bachchan"
+      ],
+      "genres": [
+        "Drama",
+        "Musical",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt0411644": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BODMzODI5OWMtNDRlOC00MzkzLWFiZTEtN2I0MGRiMzIwMzA2XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 4.0,
+      "imdb_votes": 403,
+      "content_rating": null,
+      "plot": "In England, the American pathologist Dr. Richard Murray still grieves the death of his wife Carol eight months ago in a car crash. He is drinking too much whiskey due to his guilty complex since he had a love affair with a woman when Carol left home, and he has frequent blackouts, forgetting what he has done in the previous drinking night. Meanwhile a serial-killer is attacking women in the location, and the experienced American cop DCI Collins and the psychologist Frances Beale are invited to help the local police in the investigations. When Dr. Murray receives messages from beyond, he meets his friend Father Randall seeking spiritual support and explanation.",
+      "runtime_min": 102,
+      "director": "David Fairman",
+      "actors": [
+        "Jeff Fahey",
+        "Kim Thomson",
+        "Jon-Paul Gates"
+      ],
+      "genres": [
+        "Thriller"
+      ],
+      "critics": {
+        "rt": 0
+      },
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt0459516": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZDQ4YmMyYTAtYTNiZS00NzM2LWFkMmQtNGUzNDJkMDU0MWUwXkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg",
+      "imdb_rating": 8.4,
+      "imdb_votes": 9832,
+      "content_rating": "Not Rated",
+      "plot": "A slum dweller, Kokki Kumar (Dhanush) returns from a movie to find his mother murdered by his own father. As his father deranged advances towards him he runs away and starts begging on the streets until he is arrested on false charges. Prison exposes him to a whole new culture and a set of people who train him in a life of crime and violence, until Kumar becomes a consummate gangster. Delving further into the dark world, he murders many to become a powerful mob kingpin and joins hands with crooked politicians in his thirst for more power. As he continues to earn enemies everywhere, Kumar's life is threatened from all directions. Can he survive the wrath of his enemies?",
+      "runtime_min": 168,
+      "director": "K. Selvaraghavan",
+      "actors": [
+        "Dhanush",
+        "Sneha",
+        "Sonia Agarwal"
+      ],
+      "genres": [
+        "Action",
+        "Crime",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt0475627": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BY2Q0YWM0ZGMtOWUzYi00NGM4LWJiNmEtODIzZmQ4ZmMyMTBkXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.1,
+      "imdb_votes": 1235,
+      "content_rating": "Not Rated",
+      "plot": "How far can greed take a man? Can the 'greens' ever fight the money and might of the builders lobby? Can nature ever win over the bulldozer? These are the riveting issues raised by Shikhar. Pitted against each other in this battle of man vs nature are two different but equally powerful protagonists. Gaurav Gupta (aka GG) is a man who started with nothing and now believes that only money can fuel his ambitions. While Guruji, to the manor born, believes that wealth means nothing if not used for society. Caught in the tussle between the two is the unworldly Jaidev Vardhan, who while respecting his father's philosophy, falls hook, line and sinker for GG's gilt-edged dreams. While Guruji hopes that Jai will return to his roots, GG uses the glamorous Natasha to bewitch Jai and the unscrupulous politician Amrit Patil, to exploit the tribal into selling their lands. Madhavi watches the man she loves being carried away in to a world of wine, women and wealth. If Shikhar is the Pinnacle of good deeds and thoughts, Shikhar is also the height of ambition and greed. Which peak will Jai choose to scale in this battle of man vs. nature?",
+      "runtime_min": 162,
+      "director": "John Mathew Matthan",
+      "actors": [
+        "Ajay Devgn",
+        "Shahid Kapoor",
+        "Bipasha Basu"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt1230211": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTM0Mzg3NTg4Nl5BMl5BanBnXkFtZTcwNjMxNjQyMw@@._V1_SX300.jpg",
+      "imdb_rating": 5.0,
+      "imdb_votes": 2384,
+      "content_rating": "R",
+      "plot": "In the small town of Stone Cove, Maine, sheriff's deputy Dwayne Hopper is on the night-shift. He discovers Ronald Perkins in a holding cell. He's a local pharmacist and suspect in the disappearance of fourteen children over the past ten years, including Hopper's young son. Interrogating Perkins, Hopper learns that the mad pharmacist has built an army of brainwashed people. Investigating, Hopper and the police unwittingly unleash his followers on the small town and a night of terror begins as the super-strong, zombie-like warriors wreak havoc with only one thing on their minds: \"Kill for Mr. Perkins.\"",
+      "runtime_min": 95,
+      "director": "Craig Singer",
+      "actors": [
+        "Patrick O'Kane",
+        "Richard Brake",
+        "Michale Graves"
+      ],
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt14769714": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "A Swiss aviator travels to Iran and makes a travel log of his journey. It Contains the first aerial Images of Iran, specially of Mount Damavand and Tehran.",
+      "runtime_min": 81,
+      "director": "Walter Mittelholzer",
+      "actors": [],
+      "genres": [
+        "Documentary"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt1515203": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOTUyYjQ3OWItMjM0ZS00YzhiLWIwNGItM2YwYTNjN2E2MTI0XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.7,
+      "imdb_votes": 384,
+      "content_rating": null,
+      "plot": "Explores the relationship between Ake, a young man who is paralyzed from the waist down after an accident, and Pun, the male nurse who takes care of him, and of course Ake's father. Ake is at first cold towards his nurse Pun, but as Pun continues to earnestly take care of him he starts to open up his heart through candid conversations. The physical contact with Pun makes him rethink physical desires that he wants to forget. The grudge he held against his father slowly abates. All of this slowly becomes the motivating factor to confirm that he is alive, albeit with physical problems.",
+      "runtime_min": 82,
+      "director": "Anocha Suwichakornpong",
+      "actors": [
+        "Arkaney Cherkam",
+        "Paramej Noiam",
+        "Anchana Ponpitakthepkij"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt2801488": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMGY3YTEwMzUtZTFiZS00ZWExLWIyNDgtYWQwZTEyNWQ5ZjcyXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.3,
+      "imdb_votes": 53,
+      "content_rating": null,
+      "plot": "After a deadly virus wipes out most of humanity, some of the last survivors hide out in an underground bunker.",
+      "runtime_min": 30,
+      "director": "Shozin Fukui",
+      "actors": [
+        "Nozomi Hazuki",
+        "Yûya Ishikawa",
+        "Yuko Tatsushima"
+      ],
+      "genres": [
+        "Short",
+        "Horror",
+        "Sci-Fi"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt9522080": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOTNhYWUwOTctODRkOS00NGI1LWE0YTMtMTcxNjMyNWU5MTczXkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg",
+      "imdb_rating": 7.1,
+      "imdb_votes": 4176,
+      "content_rating": "R",
+      "plot": "Algiers, 1997. The country is in the hands of terrorist groups that seek to establish an archaic Islamic state. Women are particularly affected and oppressed by primitive diktas who seek to take control of their bodies and control their passage through the public space. While a frenzied hunt for unveiled women is launched, young fashion student Nedjma is determined to federate the girls of her campus to organize a fashion show challenging all that is forbidden.",
+      "runtime_min": 108,
+      "director": "Mounia Meddour",
+      "actors": [
+        "Lyna Khoudri",
+        "Shirine Boutella",
+        "Hilda Amira Douaouda"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": {
+        "rt": 88,
+        "mc": 69
+      },
+      "fetched_at": "2026-12-12T16:57:22Z",
       "schema": 4
     }
   },
