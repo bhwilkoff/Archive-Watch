@@ -8461,6 +8461,84 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3xdndz4il27",
+   "platform": "bluesky",
+   "id": "forbidden1953usafeaturingtonycurtisjoannedrulylebettgerfilmnoirfullmovie",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-05T22:20:22.297882+00:00",
+   "sampled": "2026-12-12T07:36:42.476741+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117736030680567541",
+   "platform": "mastodon",
+   "id": "forbidden1953usafeaturingtonycurtisjoannedrulylebettgerfilmnoirfullmovie",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-05T22:20:22.297882+00:00",
+   "sampled": "2026-12-12T07:36:42.476741+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3xwfqo7dr22",
+   "platform": "bluesky",
+   "id": "thephotographer_201612",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-06T03:56:09.180209+00:00",
+   "sampled": "2026-12-12T07:36:42.476741+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4evb4ilwk26",
+   "platform": "bluesky",
+   "id": "SherlockHolmes-TheManWhoDisappearedfailedPilot",
+   "slot": "one-line",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-11T07:40:11.406301+00:00",
+   "sampled": "2026-12-12T07:36:42.476741+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117766544499827799",
+   "platform": "mastodon",
+   "id": "SherlockHolmes-TheManWhoDisappearedfailedPilot",
+   "slot": "one-line",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-11T07:40:11.406301+00:00",
+   "sampled": "2026-12-12T07:36:42.476741+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
   }
  ]
 }
