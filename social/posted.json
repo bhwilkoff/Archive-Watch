@@ -6277,6 +6277,18 @@
    "kind": "silent-film",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-12T12:24:50.862379+00:00",
+   "id": "abbott-and-costello-meet-frankenstein",
+   "title": "Abbott And Costello Meet Frankenstein",
+   "slot": "now-showing",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4hvmvvxj22v",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": "1969nam"
   }
  ]
 }
