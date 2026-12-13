@@ -409,5 +409,113 @@
   "monty-pythons-flying-circus-ntsc-dvd-set": {
     "date": "2026-11-13",
     "case": "renewal RE0000929073"
+  },
+  "walterlantzoswald@e27": {
+    "date": "2026-12-13",
+    "case": "renewal R227669",
+    "until": 2027,
+    "rule": "file"
+  },
+  "walterlantzoswald@e28": {
+    "date": "2026-12-13",
+    "case": "renewal R227670",
+    "until": 2027,
+    "rule": "file"
+  },
+  "walterlantzoswald@e29": {
+    "date": "2026-12-13",
+    "case": "renewal R227671",
+    "until": 2027,
+    "rule": "file"
+  },
+  "walterlantzoswald@e30": {
+    "date": "2026-12-13",
+    "case": "renewal Re28841",
+    "until": 2027,
+    "rule": "file"
+  },
+  "walterlantzoswald@e31": {
+    "date": "2026-12-13",
+    "case": "renewal R228851",
+    "until": 2027,
+    "rule": "file"
+  },
+  "walterlantzoswald@e32": {
+    "date": "2026-12-13",
+    "case": "renewal R228856",
+    "until": 2027,
+    "rule": "file"
+  },
+  "walterlantzoswald@e33": {
+    "date": "2026-12-13",
+    "case": "renewal R228863",
+    "until": 2027,
+    "rule": "file"
+  },
+  "walterlantzoswald@e34": {
+    "date": "2026-12-13",
+    "case": "renewal R228868",
+    "until": 2027,
+    "rule": "file"
+  },
+  "walterlantzoswald@e36": {
+    "date": "2026-12-13",
+    "case": "renewal R236900",
+    "until": 2027,
+    "rule": "file"
+  },
+  "walterlantzoswald@e37": {
+    "date": "2026-12-13",
+    "case": "renewal R237093",
+    "until": 2027,
+    "rule": "file"
+  },
+  "walterlantzoswald@e38": {
+    "date": "2026-12-13",
+    "case": "renewal R237098",
+    "until": 2027,
+    "rule": "file"
+  },
+  "walterlantzoswald@e40": {
+    "date": "2026-12-13",
+    "case": "renewal R242194",
+    "until": 2027,
+    "rule": "file"
+  },
+  "walterlantzoswald@e42": {
+    "date": "2026-12-13",
+    "case": "renewal R242195",
+    "until": 2027,
+    "rule": "file"
+  },
+  "walterlantzoswald@e43": {
+    "date": "2026-12-13",
+    "case": "renewal R2435904",
+    "until": 2027,
+    "rule": "file"
+  },
+  "walterlantzoswald@e44": {
+    "date": "2026-12-13",
+    "case": "renewal Re445142",
+    "until": 2027,
+    "rule": "file"
+  },
+  "walterlantzoswald@e45": {
+    "date": "2026-12-13",
+    "case": "renewal R248573",
+    "until": 2028,
+    "rule": "file"
+  },
+  "walterlantzoswald@e47": {
+    "date": "2026-12-13",
+    "case": "renewal R248603",
+    "until": 2028,
+    "rule": "file"
+  },
+  "walterlantzoswald@e48": {
+    "date": "2026-12-13",
+    "case": "renewal R248568",
+    "until": 2028,
+    "rule": "file"
   }
 }

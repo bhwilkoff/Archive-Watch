@@ -1,0 +1,167 @@
+{
+  "version": 2,
+  "seriesID": "laurel-hardy-shorts-from-1930-1930",
+  "sourceID": "laurel-hardy-shorts-from-1930",
+  "tvmazeID": null,
+  "title": "Laurel & Hardy: Shorts from 1930",
+  "yearStart": 1930,
+  "yearEnd": null,
+  "overview": "A complete collection of 7 theatrical short films produced by Hal Roach Studios for MGM in 1930, featuring Stan Laurel and Oliver Hardy.",
+  "posterURL": "https://archive.org/services/img/laurel-hardy-shorts-from-1930",
+  "backdropURL": null,
+  "genres": [],
+  "networks": [],
+  "creator": null,
+  "seasons": [
+    {
+      "seasonNumber": 1,
+      "episodes": [
+        {
+          "archiveID": "laurel-hardy-shorts-from-1930@e07",
+          "sourceID": "laurel-hardy-shorts-from-1930",
+          "seasonNumber": 1,
+          "episodeNumber": 7,
+          "title": "Night Owls",
+          "overview": null,
+          "stillURL": "https://archive.org/download/laurel-hardy-shorts-from-1930/laurel-hardy-shorts-from-1930.thumbs/07%20-%20Night%20Owls%20%281930%29_000420.jpg",
+          "airDate": null,
+          "year": 1930,
+          "runtimeSeconds": 1246,
+          "videoFile": {
+            "name": "07 - Night Owls (1930).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 162962503,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/laurel-hardy-shorts-from-1930/07%20-%20Night%20Owls%20%281930%29.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "laurel-hardy-shorts-from-1930@e08",
+          "sourceID": "laurel-hardy-shorts-from-1930",
+          "seasonNumber": 1,
+          "episodeNumber": 8,
+          "title": "Blotto",
+          "overview": null,
+          "stillURL": "https://archive.org/download/laurel-hardy-shorts-from-1930/laurel-hardy-shorts-from-1930.thumbs/08%20-%20Blotto%20%281930%29_000540.jpg",
+          "airDate": null,
+          "year": 1930,
+          "runtimeSeconds": 1569,
+          "videoFile": {
+            "name": "08 - Blotto (1930).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 211144709,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/laurel-hardy-shorts-from-1930/08%20-%20Blotto%20%281930%29.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "laurel-hardy-shorts-from-1930@e09",
+          "sourceID": "laurel-hardy-shorts-from-1930",
+          "seasonNumber": 1,
+          "episodeNumber": 9,
+          "title": "Hog Wild",
+          "overview": null,
+          "stillURL": "https://archive.org/download/laurel-hardy-shorts-from-1930/laurel-hardy-shorts-from-1930.thumbs/09%20-%20Hog%20Wild%20%281930%29_000360.jpg",
+          "airDate": null,
+          "year": 1930,
+          "runtimeSeconds": 1165,
+          "videoFile": {
+            "name": "09 - Hog Wild (1930).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 170361038,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/laurel-hardy-shorts-from-1930/09%20-%20Hog%20Wild%20%281930%29.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "laurel-hardy-shorts-from-1930@e10",
+          "sourceID": "laurel-hardy-shorts-from-1930",
+          "seasonNumber": 1,
+          "episodeNumber": 10,
+          "title": "The Laurel-Hardy Murder Case",
+          "overview": null,
+          "stillURL": "https://archive.org/download/laurel-hardy-shorts-from-1930/laurel-hardy-shorts-from-1930.thumbs/10%20-%20The%20Laurel-Hardy%20Murder%20Case%20%281930%29_000600.jpg",
+          "airDate": null,
+          "year": 1930,
+          "runtimeSeconds": 1821,
+          "videoFile": {
+            "name": "10 - The Laurel-Hardy Murder Case (1930).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 246885987,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/laurel-hardy-shorts-from-1930/10%20-%20The%20Laurel-Hardy%20Murder%20Case%20%281930%29.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "laurel-hardy-shorts-from-1930@e11",
+          "sourceID": "laurel-hardy-shorts-from-1930",
+          "seasonNumber": 1,
+          "episodeNumber": 11,
+          "title": "Brats",
+          "overview": null,
+          "stillURL": "https://archive.org/download/laurel-hardy-shorts-from-1930/laurel-hardy-shorts-from-1930.thumbs/11%20-%20Brats%20%281930%29_000420.jpg",
+          "airDate": null,
+          "year": 1930,
+          "runtimeSeconds": 1259,
+          "videoFile": {
+            "name": "11 - Brats (1930).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 176785744,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/laurel-hardy-shorts-from-1930/11%20-%20Brats%20%281930%29.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "laurel-hardy-shorts-from-1930@e12",
+          "sourceID": "laurel-hardy-shorts-from-1930",
+          "seasonNumber": 1,
+          "episodeNumber": 12,
+          "title": "Below Zero",
+          "overview": null,
+          "stillURL": "https://archive.org/download/laurel-hardy-shorts-from-1930/laurel-hardy-shorts-from-1930.thumbs/12%20-%20Below%20Zero%20%281930%29_000420.jpg",
+          "airDate": null,
+          "year": 1930,
+          "runtimeSeconds": 1239,
+          "videoFile": {
+            "name": "12 - Below Zero (1930).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 229001545,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/laurel-hardy-shorts-from-1930/12%20-%20Below%20Zero%20%281930%29.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "laurel-hardy-shorts-from-1930@e13",
+          "sourceID": "laurel-hardy-shorts-from-1930",
+          "seasonNumber": 1,
+          "episodeNumber": 13,
+          "title": "Another Fine Mess",
+          "overview": null,
+          "stillURL": "https://archive.org/download/laurel-hardy-shorts-from-1930/laurel-hardy-shorts-from-1930.thumbs/13%20-%20Another%20Fine%20Mess%20%281930%29_000540.jpg",
+          "airDate": null,
+          "year": 1930,
+          "runtimeSeconds": 1692,
+          "videoFile": {
+            "name": "13 - Another Fine Mess (1930).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 252952187,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/laurel-hardy-shorts-from-1930/13%20-%20Another%20Fine%20Mess%20%281930%29.mp4",
+          "yearSource": "film"
+        }
+      ]
+    }
+  ],
+  "episodesCount": 7,
+  "canonicalEpisodesCount": null,
+  "tvdbID": null,
+  "artworkSource": "archive",
+  "cast": []
+}

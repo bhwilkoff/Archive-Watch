@@ -194,10 +194,116 @@
   ],
   "episodesCount": 9,
   "canonicalEpisodesCount": null,
-  "tvdbID": null,
+  "tvdbID": "70992",
   "artworkSource": "archive",
-  "cast": [],
-  "seriesImdbID": "tt0082201",
-  "canonicalEpisodeCount": 101,
-  "canonicalSeasons": 5
+  "cast": [
+    {
+      "name": "John McTernan",
+      "character": "",
+      "order": 0,
+      "profilePath": null
+    },
+    {
+      "name": "Alwyn Kurts",
+      "character": "",
+      "order": 1,
+      "profilePath": null
+    },
+    {
+      "name": "Annette Andre",
+      "character": "",
+      "order": 2,
+      "profilePath": "https://artworks.thetvdb.com/banners/v4/actor/282515/photo/69b5066b9bfed.jpg"
+    },
+    {
+      "name": "Alan Fletcher",
+      "character": "",
+      "order": 3,
+      "profilePath": null
+    },
+    {
+      "name": "Gregory Ross",
+      "character": "",
+      "order": 4,
+      "profilePath": null
+    },
+    {
+      "name": "Liz Burch",
+      "character": "",
+      "order": 5,
+      "profilePath": null
+    },
+    {
+      "name": "Lynda Stoner",
+      "character": "",
+      "order": 6,
+      "profilePath": null
+    },
+    {
+      "name": "Paula Duncan",
+      "character": "",
+      "order": 7,
+      "profilePath": null
+    },
+    {
+      "name": "Bill Stalker",
+      "character": "",
+      "order": 8,
+      "profilePath": null
+    },
+    {
+      "name": "Rowena Wallace",
+      "character": "",
+      "order": 9,
+      "profilePath": null
+    },
+    {
+      "name": "Rosie Bailey",
+      "character": "",
+      "order": 10,
+      "profilePath": null
+    },
+    {
+      "name": "Olga Tamara",
+      "character": "",
+      "order": 11,
+      "profilePath": null
+    },
+    {
+      "name": "Louise Phillip",
+      "character": "",
+      "order": 12,
+      "profilePath": null
+    },
+    {
+      "name": "John Orcsik",
+      "character": "",
+      "order": 13,
+      "profilePath": null
+    },
+    {
+      "name": "George Mallaby",
+      "character": "",
+      "order": 14,
+      "profilePath": null
+    },
+    {
+      "name": "Peter Adams",
+      "character": "",
+      "order": 15,
+      "profilePath": null
+    },
+    {
+      "name": "Nicholas Eadie",
+      "character": "",
+      "order": 16,
+      "profilePath": null
+    },
+    {
+      "name": "Tony Bonner",
+      "character": "",
+      "order": 17,
+      "profilePath": null
+    }
+  ]
 }

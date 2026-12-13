@@ -1,0 +1,625 @@
+{
+  "version": 2,
+  "seriesID": "oswald-the-lucky-rabbit-oswald-rabbit-walter-lantz-shorts-1929",
+  "sourceID": "walterlantzoswald",
+  "tvmazeID": null,
+  "title": "Oswald The Lucky Rabbit\\Oswald Rabbit (Walter Lantz shorts)",
+  "yearStart": 1929,
+  "yearEnd": null,
+  "overview": "Oswald the Lucky Rabbit, also known as Oswald the Rabbit, Oswald Rabbit, and Ozzie, is an animated cartoon character created in 1927 by Walt Disney and Ub Iwerks for Universal Pictures. He starred in the titular series of short films released to theaters from 1927 to 1938. Twenty-seven animated Oswald shorts were animated at the Walt Disney Studio and produced by Winkler Pictures, while the rest were produced by Walter Lantz Productions. After Universal took control of Oswald's character in 1928, Disney created Mickey Mouse as a replacement to Oswald, surpassing Lantz's Oswald in popularity as the series was eventually made redundant in favor of other Universal series. Some of the shorts will be modified to include the original titles if needed.",
+  "posterURL": "https://archive.org/services/img/walterlantzoswald",
+  "backdropURL": null,
+  "genres": [
+    "Animation"
+  ],
+  "networks": [],
+  "creator": null,
+  "seasons": [
+    {
+      "seasonNumber": 1,
+      "episodes": [
+        {
+          "archiveID": "walterlantzoswald@e01",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 1,
+          "title": "Race Riot (1929",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/01%20-%20Race%20Riot%20%281929%29_000120.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 389,
+          "videoFile": {
+            "name": "01 - Race Riot (1929).ia.mp4",
+            "format": "h.264 IA",
+            "sizeBytes": 41397520,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/01%20-%20Race%20Riot%20%281929%29.ia.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e02",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 2,
+          "title": "Oil's Well (1929",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/02%20-%20Oil%27s%20Well%20%281929%29_000120.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 402,
+          "videoFile": {
+            "name": "02 - Oil's Well (1929).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 39012989,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/02%20-%20Oil%27s%20Well%20%281929%29.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e03",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 3,
+          "title": "Permanent Wave (1929",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/03%20-%20Permanent%20Wave%20%281929%29_000120.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 399,
+          "videoFile": {
+            "name": "03 - Permanent Wave (1929).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 39039146,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/03%20-%20Permanent%20Wave%20%281929%29.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e04",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 4,
+          "title": "Amature Nite (Silent, 1929",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/04%20-%20Amature%20Nite%20%28Silent%2C%201929%29_000120.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 394,
+          "videoFile": {
+            "name": "04 - Amature Nite (Silent, 1929).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 38349257,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/04%20-%20Amature%20Nite%20%28Silent%2C%201929%29.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e05",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 5,
+          "title": "Hurdy Gurdy (1929",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/05-%20Hurdy%20Gurdy%20%281929%29_000120.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 371,
+          "videoFile": {
+            "name": "05- Hurdy Gurdy (1929).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 36206476,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/05-%20Hurdy%20Gurdy%20%281929%29.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e06",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 6,
+          "title": "Snow Use (1929",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/06%20-%20Snow%20Use%20%281929%29_000120.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 416,
+          "videoFile": {
+            "name": "06 - Snow Use (1929).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 40201707,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/06%20-%20Snow%20Use%20%281929%29.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e07",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 7,
+          "title": "Kounty Fair (Silent, 1930",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/07%20-%20Kounty%20Fair%20%28Silent%2C%201930%29_000120.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 412,
+          "videoFile": {
+            "name": "07 - Kounty Fair (Silent, 1930).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 40381196,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/07%20-%20Kounty%20Fair%20%28Silent%2C%201930%29.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e08",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 8,
+          "title": "Chilly Con Carmen (1930",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/08%20-%20Chilly%20Con%20Carmen%20%281930%29_000150.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 442,
+          "videoFile": {
+            "name": "08 - Chilly Con Carmen (1930).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 45191280,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/08%20-%20Chilly%20Con%20Carmen%20%281930%29.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e09",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 9,
+          "title": "Broadway Folly (1930",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/09%20-%20Broadway%20Folly%20%281930%29_000150.jpg",
+          "airDate": null,
+          "year": 1930,
+          "runtimeSeconds": 461,
+          "videoFile": {
+            "name": "09 - Broadway Folly (1930).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 44412875,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/09%20-%20Broadway%20Folly%20%281930%29.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "walterlantzoswald@e10",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 10,
+          "title": "Tramping Tramps (1930",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/10%20-%20Tramping%20Tramps%20%281930%29_000120.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 357,
+          "videoFile": {
+            "name": "10 - Tramping Tramps (1930).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 34909403,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/10%20-%20Tramping%20Tramps%20%281930%29.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e11",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 11,
+          "title": "The Hash Shop (1930",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/11%20-%20The%20Hash%20Shop%20%281930%29_000120.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 363,
+          "videoFile": {
+            "name": "11 - The Hash Shop (1930).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 35512566,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/11%20-%20The%20Hash%20Shop%20%281930%29.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e12",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 12,
+          "title": "The Prision Panic (1930",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/12%20-%20The%20Prision%20Panic%20%281930%29_000120.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 348,
+          "videoFile": {
+            "name": "12 - The Prision Panic (1930).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 33649590,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/12%20-%20The%20Prision%20Panic%20%281930%29.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e13",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 13,
+          "title": "Hot for Hollywood (1930, Silent",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/13%20-%20Hot%20for%20Hollywood%20%281930%2C%20Silent%29_000120.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 346,
+          "videoFile": {
+            "name": "13 - Hot for Hollywood (1930, Silent).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 34096627,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/13%20-%20Hot%20for%20Hollywood%20%281930%2C%20Silent%29.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e14",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 14,
+          "title": "Hells Heels (1930",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/14%20-%20Hells%20Heels%20%281930%29_000120.jpg",
+          "airDate": null,
+          "year": 1930,
+          "runtimeSeconds": 384,
+          "videoFile": {
+            "name": "14 - Hells Heels (1930).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 36848064,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/14%20-%20Hells%20Heels%20%281930%29.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "walterlantzoswald@e15",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 15,
+          "title": "My Pal Paul (1930",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/15%20-%20My%20Pal%20Paul%20%281930%29_000120.jpg",
+          "airDate": null,
+          "year": 1930,
+          "runtimeSeconds": 411,
+          "videoFile": {
+            "name": "15 - My Pal Paul (1930).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 39618026,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/15%20-%20My%20Pal%20Paul%20%281930%29.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "walterlantzoswald@e16",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 16,
+          "title": "Not So Quiet (1930",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/16%20-%20Not%20So%20Quiet%20%281930%29_000120.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 396,
+          "videoFile": {
+            "name": "16 - Not So Quiet (1930).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 38455050,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/16%20-%20Not%20So%20Quiet%20%281930%29.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e17",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 17,
+          "title": "Spooks (1930",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/17%20-%20Spooks%20%281930%29_000120.jpg",
+          "airDate": null,
+          "year": 1930,
+          "runtimeSeconds": 392,
+          "videoFile": {
+            "name": "17 - Spooks (1930).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 37568646,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/17%20-%20Spooks%20%281930%29.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "walterlantzoswald@e18",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 18,
+          "title": "Snappy Salesman (1930",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/18%20-%20Snappy%20Salesman%20%281930%29_000117.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 354,
+          "videoFile": {
+            "name": "18 - Snappy Salesman (1930).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 33834805,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/18%20-%20Snappy%20Salesman%20%281930%29.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e19",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 19,
+          "title": "Henpecked (1930",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/19%20-%20Henpecked%20%281930%29_000129.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 394,
+          "videoFile": {
+            "name": "19 - Henpecked (1930).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 38380553,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/19%20-%20Henpecked%20%281930%29.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e20",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 20,
+          "title": "The Singing Sap (1930",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/20%20-%20The%20Singing%20Sap%20%281930%29_000130.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 392,
+          "videoFile": {
+            "name": "20 - The Singing Sap (1930).ia.mp4",
+            "format": "h.264 IA",
+            "sizeBytes": 102642217,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/20%20-%20The%20Singing%20Sap%20%281930%29.ia.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e21",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 21,
+          "title": "The Detective (1930",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/21%20-%20The%20Detective%20%281930%29_000129.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 387,
+          "videoFile": {
+            "name": "21 - The Detective (1930).ia.mp4",
+            "format": "h.264 IA",
+            "sizeBytes": 392984917,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/21%20-%20The%20Detective%20%281930%29.ia.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e22",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 22,
+          "title": "The Fowl Ball (1930",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/22%20-The%20Fowl%20Ball%20%281930%29_000123.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 373,
+          "videoFile": {
+            "name": "22 -The Fowl Ball (1930).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 36656531,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/22%20-The%20Fowl%20Ball%20%281930%29.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e23",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 23,
+          "title": "The Navy (1930",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/23%20-%20The%20Navy%20%281930%29_000138.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 419,
+          "videoFile": {
+            "name": "23 - The Navy (1930).ia.mp4",
+            "format": "h.264 IA",
+            "sizeBytes": 94008733,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/23%20-%20The%20Navy%20%281930%29.ia.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e24",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 24,
+          "title": "Mexico (1930",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/24%20-%20Mexico%20%281930%29_000110.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 335,
+          "videoFile": {
+            "name": "24 - Mexico (1930).ia.mp4",
+            "format": "h.264 IA",
+            "sizeBytes": 82028588,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/24%20-%20Mexico%20%281930%29.ia.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e25",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 25,
+          "title": "Africa (1930",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/25%20-%20Africa%20%281930%29_000111.jpg",
+          "airDate": null,
+          "year": 1930,
+          "runtimeSeconds": 339,
+          "videoFile": {
+            "name": "25 - Africa (1930).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 237896681,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/25%20-%20Africa%20%281930%29.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "walterlantzoswald@e26",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 26,
+          "title": "Alaska (1930",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/26%20-%20Alaska%20%281930%29_000112.jpg",
+          "airDate": null,
+          "year": 1930,
+          "runtimeSeconds": 338,
+          "videoFile": {
+            "name": "26 - Alaska (1930).ia.mp4",
+            "format": "h.264 IA",
+            "sizeBytes": 77108336,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/26%20-%20Alaska%20%281930%29.ia.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "walterlantzoswald@e35",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 35,
+          "title": "The Bandmaster (1931",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/35%20-%20The%20Bandmaster%20%281931%29_000120.jpg",
+          "airDate": null,
+          "year": 1930,
+          "runtimeSeconds": 364,
+          "videoFile": {
+            "name": "35 - The Bandmaster (1931).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 35619040,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/35%20-%20The%20Bandmaster%20%281931%29.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "walterlantzoswald@e39",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 39,
+          "title": "Kentucky Belles (1931",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/39%20-%20Kentucky%20Belles%20%281931%29_000120.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 361,
+          "videoFile": {
+            "name": "39 - Kentucky Belles (1931).ia.mp4",
+            "format": "h.264 IA",
+            "sizeBytes": 34014667,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/39%20-%20Kentucky%20Belles%20%281931%29.ia.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e41",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 41,
+          "title": "The Hunter (1931",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/41%20-%20The%20Hunter%20%281931%29_000134.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 406,
+          "videoFile": {
+            "name": "41 - The Hunter (1931).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 26742772,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/41%20-%20The%20Hunter%20%281931%29.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e46",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 46,
+          "title": "Mechanical Man (1932",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/46%20-%20Mechanical%20Man%20%281932%29_000124.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 377,
+          "videoFile": {
+            "name": "46 - Mechanical Man (1932).mp4",
+            "format": "MPEG4",
+            "sizeBytes": 36305584,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/46%20-%20Mechanical%20Man%20%281932%29.mp4"
+        },
+        {
+          "archiveID": "walterlantzoswald@e49",
+          "sourceID": "walterlantzoswald",
+          "seasonNumber": 1,
+          "episodeNumber": 49,
+          "title": "Making Good (1932",
+          "overview": null,
+          "stillURL": "https://archive.org/download/walterlantzoswald/walterlantzoswald.thumbs/49%20-%20Making%20Good%20%281932%29_000164.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 494,
+          "videoFile": {
+            "name": "49 - Making Good (1932).ia.mp4",
+            "format": "h.264 IA",
+            "sizeBytes": 27473194,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/walterlantzoswald/49%20-%20Making%20Good%20%281932%29.ia.mp4"
+        }
+      ]
+    }
+  ],
+  "episodesCount": 31,
+  "canonicalEpisodesCount": null,
+  "tvdbID": null,
+  "artworkSource": "archive",
+  "cast": []
+}

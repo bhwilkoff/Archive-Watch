@@ -7,7 +7,7 @@
   "yearStart": 1975,
   "yearEnd": null,
   "overview": "Raffles is a 1977 television series adapted from the A. J. Raffles stories by E. W. Hornung. The stories were adapted by Philip Mackie. Set in Victorian era London, the series features the criminal adventures of gentleman thief A. J. Raffles, a renowned cricketer, and his friend, the eager but naive Bunny Manders, as they test their skills in relieving the wealthy of their valuables whilst avoiding detection, especially from Inspector Mackenzie. The episodes were largely faithful adaptations of the stories in the books, though occasionally two stories would be merged to create one episode, such as \"The Gold Cup\", which featured elements from two short stories, \"A Jubilee Present\" and \"The Criminologist's Club\". The series has been released on DVD.",
-  "posterURL": "https://archive.org/services/img/raffles-complete-series-1975",
+  "posterURL": "https://archive.org/download/archivewatch-covers/raffles-complete-series-1975.012a9832.jpg",
   "backdropURL": null,
   "genres": [
     "Mystery",
@@ -292,9 +292,6 @@
   "episodesCount": 14,
   "canonicalEpisodesCount": null,
   "tvdbID": null,
-  "artworkSource": "archive",
-  "cast": [],
-  "seriesImdbID": "tt0075563",
-  "canonicalEpisodeCount": 8,
-  "canonicalSeasons": 1
+  "artworkSource": "generated",
+  "cast": []
 }

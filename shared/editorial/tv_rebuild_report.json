@@ -234,7 +234,7 @@
    "repicked": 0,
    "deadItems": 0,
    "repickSkipped": 0,
-   "bundles": 4,
+   "bundles": 3,
    "availableEps": 125,
    "kinds": [
     "series"
@@ -403,14 +403,14 @@
    "title": "The Addams Family",
    "matched": true,
    "canonEps": 64,
-   "ourItems": 255,
+   "ourItems": 300,
    "mappedEps": 64,
-   "extras": 1,
-   "repicked": 1,
+   "extras": 0,
+   "repicked": 0,
    "deadItems": 0,
    "repickSkipped": 0,
-   "bundles": 5,
-   "availableEps": 65,
+   "bundles": 6,
+   "availableEps": 64,
    "kinds": [
     "series",
     "single"
@@ -6526,11 +6526,11 @@
    ]
   },
   {
-   "slug": "amanda-to-the-rescue-2018",
-   "tvmazeID": 39403,
-   "title": "Amanda to the Rescue",
+   "slug": "rescue-the-girl-2025",
+   "tvmazeID": 86485,
+   "title": "Rescue the Girl",
    "matched": true,
-   "canonEps": 20,
+   "canonEps": 24,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -6677,7 +6677,7 @@
    "tvmazeID": 9539,
    "title": "NBC Nightly News",
    "matched": true,
-   "canonEps": 4910,
+   "canonEps": 4917,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -6865,11 +6865,11 @@
    ]
   },
   {
-   "slug": "mr-bean-1990",
-   "tvmazeID": 1719,
+   "slug": "mr-bean-2002",
+   "tvmazeID": 5251,
    "title": "Mr. Bean",
    "matched": true,
-   "canonEps": 14,
+   "canonEps": 180,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -7273,11 +7273,11 @@
    ]
   },
   {
-   "slug": "doctor-in-the-house-1969",
-   "tvmazeID": 8096,
+   "slug": "doctor-in-the-house-2015",
+   "tvmazeID": 27875,
    "title": "Doctor in the House",
    "matched": true,
-   "canonEps": 26,
+   "canonEps": 7,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -8473,11 +8473,11 @@
    ]
   },
   {
-   "slug": "bear-in-the-big-blue-house-1997",
-   "tvmazeID": 8913,
-   "title": "Bear in the Big Blue House",
+   "slug": "the-hungry-games-alaska-s-big-bear-challenge-2024",
+   "tvmazeID": 78046,
+   "title": "The Hungry Games: Alaska's Big Bear Challenge",
    "matched": true,
-   "canonEps": 116,
+   "canonEps": 3,
    "ourItems": 0,
    "mappedEps": 0,
    "extras": 0,
@@ -9289,11 +9289,11 @@
    ]
   },
   {
-   "slug": "franklin-2024",
-   "tvmazeID": 74480,
+   "slug": "franklin-2025",
+   "tvmazeID": 84366,
    "title": "Franklin",
    "matched": true,
-   "canonEps": 8,
+   "canonEps": 6,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -9529,11 +9529,11 @@
    ]
   },
   {
-   "slug": "tv-systrar-2021",
-   "tvmazeID": 50970,
-   "title": "Två systrar",
+   "slug": "tvf-pitchers-2015",
+   "tvmazeID": 7329,
+   "title": "TVF Pitchers",
    "matched": true,
-   "canonEps": 8,
+   "canonEps": 10,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -9673,11 +9673,11 @@
    ]
   },
   {
-   "slug": "the-worst-witch-1998",
-   "tvmazeID": 11931,
+   "slug": "the-worst-witch-2017",
+   "tvmazeID": 12990,
    "title": "The Worst Witch",
    "matched": true,
-   "canonEps": 53,
+   "canonEps": 52,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -9697,11 +9697,11 @@
    ]
   },
   {
-   "slug": "greatest-holiday-commercials-countdown-2014",
-   "tvmazeID": 8933,
-   "title": "Greatest Holiday Commercials Countdown",
+   "slug": "super-bowl-s-greatest-commercials-2001",
+   "tvmazeID": 10070,
+   "title": "Super Bowl's Greatest Commercials",
    "matched": true,
-   "canonEps": 8,
+   "canonEps": 26,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -10465,11 +10465,11 @@
    ]
   },
   {
-   "slug": "the-misery-index-2019",
-   "tvmazeID": 43103,
-   "title": "The Misery Index",
+   "slug": "misery-loves-company-1995",
+   "tvmazeID": 37170,
+   "title": "Misery Loves Company",
    "matched": true,
-   "canonEps": 49,
+   "canonEps": 8,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -11305,11 +11305,11 @@
    ]
   },
   {
-   "slug": "a-league-of-their-own-2010",
-   "tvmazeID": 3983,
+   "slug": "a-league-of-their-own-2022",
+   "tvmazeID": 46094,
    "title": "A League of Their Own",
    "matched": true,
-   "canonEps": 192,
+   "canonEps": 8,
    "ourItems": 0,
    "mappedEps": 0,
    "extras": 0,
@@ -11789,7 +11789,7 @@
    "tvmazeID": 91153,
    "title": "Sydney's New Year's Eve",
    "matched": true,
-   "canonEps": 83,
+   "canonEps": 89,
    "ourItems": 0,
    "mappedEps": 0,
    "extras": 0,
@@ -12095,6 +12095,54 @@
      "ref": "les-cinq-dernieres-minutes"
     }
    ]
+  },
+  {
+   "slug": "101-dalmatians-the-series-1997",
+   "tvmazeID": 9920,
+   "title": "101 Dalmatians: The Series",
+   "matched": true,
+   "canonEps": 65,
+   "ourItems": 1,
+   "mappedEps": 0,
+   "extras": 1,
+   "repicked": 0,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 0,
+   "kinds": [
+    "single"
+   ],
+   "mergedFrom": 1,
+   "consumedRefs": [
+    {
+     "kind": "single",
+     "ref": "101-dalmatians-the-series_202608"
+    }
+   ]
+  },
+  {
+   "slug": "les-enqu-tes-du-commissaire-maigret-1968",
+   "tvmazeID": 55948,
+   "title": "Les enquêtes du commissaire Maigret",
+   "matched": true,
+   "canonEps": 1,
+   "ourItems": 1,
+   "mappedEps": 0,
+   "extras": 1,
+   "repicked": 0,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 0,
+   "kinds": [
+    "single"
+   ],
+   "mergedFrom": 1,
+   "consumedRefs": [
+    {
+     "kind": "single",
+     "ref": "les-enquetes-du-commissaire-maigret"
+    }
+   ]
   }
  ],
  "reclassifyArchiveIDs": [
@@ -12353,7 +12401,9 @@
   "TheBobNewhartShow",
   "rising-damp_202604",
   "muddling-through-complete-series",
-  "les-cinq-dernieres-minutes"
+  "les-cinq-dernieres-minutes",
+  "101-dalmatians-the-series_202608",
+  "les-enquetes-du-commissaire-maigret"
  ],
  "orphanSeriesSlugs": [],
  "unmatched": [
@@ -14232,6 +14282,20 @@
    "items": 1,
    "kind": "orphan-episode",
    "ref": "1940-der-feldzug-in-polen-1h-07m-640x-480_202302"
+  },
+  {
+   "title": "RSS 307963main IBEXGlobalImager3",
+   "year": 2009,
+   "items": 1,
+   "kind": "orphan-episode",
+   "ref": "RSS_307963main_IBEXGlobalImager320x240Podcast"
+  },
+  {
+   "title": "jsc2023m000088 Down to Earth",
+   "year": 2023,
+   "items": 1,
+   "kind": "orphan-episode",
+   "ref": "jsc2023m000088_Down_to_Earth_S2_E8_Homecoming"
   },
   {
    "title": "Lucy meets John Wayne",
@@ -23425,13 +23489,6 @@
    "ref": "drake-josh-san-diego-archives_202608"
   },
   {
-   "title": "Mister Ed Season 1",
-   "year": 1961,
-   "items": 1,
-   "kind": "single",
-   "ref": "mister-ed-s-01"
-  },
-  {
    "title": "The Dick Van Dyke Show - Season 1 of 5 - MKV",
    "year": null,
    "items": 1,
@@ -23563,6 +23620,48 @@
    "items": 1,
    "kind": "single",
    "ref": "the-flintstones-s-06-e-01-no-biz-like-show-biz"
+  },
+  {
+   "title": "Alfred Hitchcock Presents (TV Series 1955–1962) ‍S5 360p",
+   "year": 1959,
+   "items": 1,
+   "kind": "single",
+   "ref": "alfred-hitchcock-presents-s-05-360p"
+  },
+  {
+   "title": "Dark Skies (complete TV series) 1996 to 1997",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "dark-skies-Lando18"
+  },
+  {
+   "title": "Rinse Repeat - Cyber City Oedo 808 Sci Fi Channel ¦ 1997 ¦ Full Movie With Commercials",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "cyber-city-oedo-808-sci-fi-channel-1997-full-movie-with-commercials"
+  },
+  {
+   "title": "YouTube Account - RetromercialBilly",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "yt-RetromercialBilly-redownload"
+  },
+  {
+   "title": "Margie (TV Show 1961) 20 episodes",
+   "year": 1961,
+   "items": 1,
+   "kind": "single",
+   "ref": "margie-1961-tv-show"
+  },
+  {
+   "title": "So Haunt Me All Seasons",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "so-haunt-me-1992-christmas-special"
   }
  ]
 }

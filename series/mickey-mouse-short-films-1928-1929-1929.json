@@ -1,0 +1,307 @@
+{
+  "version": 2,
+  "seriesID": "mickey-mouse-short-films-1928-1929-1929",
+  "sourceID": "mm2829shorts",
+  "tvmazeID": null,
+  "title": "Mickey Mouse short films 1928-1929",
+  "yearStart": 1929,
+  "yearEnd": null,
+  "overview": "Each individual Mickey Mouse short film publicly released from 1928-1929. This also happens to be every Mickey Mouse short film distributed by Celebrity Productions.",
+  "posterURL": "https://archive.org/services/img/mm2829shorts",
+  "backdropURL": null,
+  "genres": [],
+  "networks": [],
+  "creator": null,
+  "seasons": [
+    {
+      "seasonNumber": 1,
+      "episodes": [
+        {
+          "archiveID": "mm2829shorts@e02",
+          "sourceID": "mm2829shorts",
+          "seasonNumber": 1,
+          "episodeNumber": 2,
+          "title": "The Gallopin' Gaucho",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mm2829shorts/mm2829shorts.thumbs/M02%20-%20The%20Gallopin%27%20Gaucho_000148.jpg",
+          "airDate": null,
+          "year": 1928,
+          "runtimeSeconds": 388,
+          "videoFile": {
+            "name": "M02 - The Gallopin' Gaucho.mp4",
+            "format": "h.264",
+            "sizeBytes": 37372762,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mm2829shorts/M02%20-%20The%20Gallopin%27%20Gaucho.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "mm2829shorts@e03",
+          "sourceID": "mm2829shorts",
+          "seasonNumber": 1,
+          "episodeNumber": 3,
+          "title": "The Barn Dance",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mm2829shorts/mm2829shorts.thumbs/M03%20-%20The%20Barn%20Dance_000155.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 417,
+          "videoFile": {
+            "name": "M03 - The Barn Dance.mp4",
+            "format": "h.264",
+            "sizeBytes": 40049639,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mm2829shorts/M03%20-%20The%20Barn%20Dance.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "mm2829shorts@e04",
+          "sourceID": "mm2829shorts",
+          "seasonNumber": 1,
+          "episodeNumber": 4,
+          "title": "Plane Crazy",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mm2829shorts/mm2829shorts.thumbs/M04%20-%20Plane%20Crazy_000149.jpg",
+          "airDate": null,
+          "year": 1928,
+          "runtimeSeconds": 360,
+          "videoFile": {
+            "name": "M04 - Plane Crazy.mp4",
+            "format": "h.264",
+            "sizeBytes": 34508394,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mm2829shorts/M04%20-%20Plane%20Crazy.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "mm2829shorts@e05",
+          "sourceID": "mm2829shorts",
+          "seasonNumber": 1,
+          "episodeNumber": 5,
+          "title": "The Opry House",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mm2829shorts/mm2829shorts.thumbs/M05%20-%20The%20Opry%20House_000178.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 447,
+          "videoFile": {
+            "name": "M05 - The Opry House.mp4",
+            "format": "h.264",
+            "sizeBytes": 42621429,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mm2829shorts/M05%20-%20The%20Opry%20House.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "mm2829shorts@e06",
+          "sourceID": "mm2829shorts",
+          "seasonNumber": 1,
+          "episodeNumber": 6,
+          "title": "When the Cat's Away",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mm2829shorts/mm2829shorts.thumbs/M06%20-%20When%20the%20Cat%27s%20Away_000151.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 392,
+          "videoFile": {
+            "name": "M06 - When the Cat's Away.mp4",
+            "format": "h.264",
+            "sizeBytes": 38062406,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mm2829shorts/M06%20-%20When%20the%20Cat%27s%20Away.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "mm2829shorts@e07",
+          "sourceID": "mm2829shorts",
+          "seasonNumber": 1,
+          "episodeNumber": 7,
+          "title": "The Barnyard Battle",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mm2829shorts/mm2829shorts.thumbs/M07%20-%20The%20Barnyard%20Battle_000179.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 443,
+          "videoFile": {
+            "name": "M07 - The Barnyard Battle.mp4",
+            "format": "h.264",
+            "sizeBytes": 42210061,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mm2829shorts/M07%20-%20The%20Barnyard%20Battle.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "mm2829shorts@e08",
+          "sourceID": "mm2829shorts",
+          "seasonNumber": 1,
+          "episodeNumber": 8,
+          "title": "The Plowboy",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mm2829shorts/mm2829shorts.thumbs/M08%20-%20The%20Plowboy_000149.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 374,
+          "videoFile": {
+            "name": "M08 - The Plowboy.mp4",
+            "format": "h.264",
+            "sizeBytes": 35854030,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mm2829shorts/M08%20-%20The%20Plowboy.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "mm2829shorts@e09",
+          "sourceID": "mm2829shorts",
+          "seasonNumber": 1,
+          "episodeNumber": 9,
+          "title": "The Karnival Kid",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mm2829shorts/mm2829shorts.thumbs/M09%20-%20The%20Karnival%20Kid_000178.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 461,
+          "videoFile": {
+            "name": "M09 - The Karnival Kid.mp4",
+            "format": "h.264",
+            "sizeBytes": 45014154,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mm2829shorts/M09%20-%20The%20Karnival%20Kid.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "mm2829shorts@e10",
+          "sourceID": "mm2829shorts",
+          "seasonNumber": 1,
+          "episodeNumber": 10,
+          "title": "Mickey's Follies",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mm2829shorts/mm2829shorts.thumbs/M10%20-%20Mickey%27s%20Follies_000147.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 394,
+          "videoFile": {
+            "name": "M10 - Mickey's Follies.mp4",
+            "format": "MPEG4",
+            "sizeBytes": 173104451,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mm2829shorts/M10%20-%20Mickey%27s%20Follies.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "mm2829shorts@e11",
+          "sourceID": "mm2829shorts",
+          "seasonNumber": 1,
+          "episodeNumber": 11,
+          "title": "Mickey's Choo-Choo",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mm2829shorts/mm2829shorts.thumbs/M11%20-%20Mickey%27s%20Choo-Choo_000152.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 416,
+          "videoFile": {
+            "name": "M11 - Mickey's Choo-Choo.mp4",
+            "format": "h.264",
+            "sizeBytes": 39546666,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mm2829shorts/M11%20-%20Mickey%27s%20Choo-Choo.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "mm2829shorts@e12",
+          "sourceID": "mm2829shorts",
+          "seasonNumber": 1,
+          "episodeNumber": 12,
+          "title": "The Jazz Fool",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mm2829shorts/mm2829shorts.thumbs/M12%20-%20The%20Jazz%20Fool_000150.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 350,
+          "videoFile": {
+            "name": "M12 - The Jazz Fool.mp4",
+            "format": "h.264",
+            "sizeBytes": 33241432,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mm2829shorts/M12%20-%20The%20Jazz%20Fool.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "mm2829shorts@e13",
+          "sourceID": "mm2829shorts",
+          "seasonNumber": 1,
+          "episodeNumber": 13,
+          "title": "Jungle Rhythm",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mm2829shorts/mm2829shorts.thumbs/M13%20-%20Jungle%20Rhythm_000150.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 408,
+          "videoFile": {
+            "name": "M13 - Jungle Rhythm.mp4",
+            "format": "h.264",
+            "sizeBytes": 38676826,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mm2829shorts/M13%20-%20Jungle%20Rhythm.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "mm2829shorts@e14",
+          "sourceID": "mm2829shorts",
+          "seasonNumber": 1,
+          "episodeNumber": 14,
+          "title": "The Haunted House",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mm2829shorts/mm2829shorts.thumbs/M14%20-%20The%20Haunted%20House_000151.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 408,
+          "videoFile": {
+            "name": "M14 - The Haunted House.mp4",
+            "format": "h.264",
+            "sizeBytes": 38242890,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mm2829shorts/M14%20-%20The%20Haunted%20House.mp4",
+          "yearSource": "film"
+        },
+        {
+          "archiveID": "mm2829shorts@e15",
+          "sourceID": "mm2829shorts",
+          "seasonNumber": 1,
+          "episodeNumber": 15,
+          "title": "Wild Waves",
+          "overview": null,
+          "stillURL": "https://archive.org/download/mm2829shorts/mm2829shorts.thumbs/M15%20-%20Wild%20Waves_000147.jpg",
+          "airDate": null,
+          "year": 1929,
+          "runtimeSeconds": 422,
+          "videoFile": {
+            "name": "M15 - Wild Waves.mp4",
+            "format": "h.264",
+            "sizeBytes": 39794400,
+            "tier": 1
+          },
+          "downloadURL": "https://archive.org/download/mm2829shorts/M15%20-%20Wild%20Waves.mp4",
+          "yearSource": "film"
+        }
+      ]
+    }
+  ],
+  "episodesCount": 14,
+  "canonicalEpisodesCount": null,
+  "tvdbID": null,
+  "artworkSource": "archive",
+  "cast": []
+}
