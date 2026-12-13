@@ -8555,6 +8555,84 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3zuggnbsq2f",
+   "platform": "bluesky",
+   "id": "trouble_with_women",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-06T22:26:03.569189+00:00",
+   "sampled": "2026-12-13T06:01:47.282234+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117741715385072752",
+   "platform": "mastodon",
+   "id": "trouble_with_women",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-06T22:26:03.569189+00:00",
+   "sampled": "2026-12-13T06:01:47.282234+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n42hyisoty2v",
+   "platform": "bluesky",
+   "id": "Three_Broadway_Girls",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-07T04:16:10.714711+00:00",
+   "sampled": "2026-12-13T06:01:47.282234+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4hfhadn4r2x",
+   "platform": "bluesky",
+   "id": "silent-his-wedding-night",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-12T07:35:16.045630+00:00",
+   "sampled": "2026-12-13T06:01:47.282234+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117772185869060144",
+   "platform": "mastodon",
+   "id": "silent-his-wedding-night",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-12T07:35:16.045630+00:00",
+   "sampled": "2026-12-13T06:01:47.282234+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
   }
  ]
 }

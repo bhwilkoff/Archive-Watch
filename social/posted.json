@@ -6289,6 +6289,54 @@
    "kind": "feature-film",
    "mediaId": null,
    "reviewer": "1969nam"
+  },
+  {
+   "at": "2026-12-13T06:00:41.506050+00:00",
+   "id": "gov.ntis.ava19833vnb1",
+   "title": "Trial by Fire: A Carrier Fights for Life",
+   "slot": "from-the-vaults",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4jqmzw4t52x",
+   "format": "video",
+   "kind": "newsreel",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-13T06:00:41.506050+00:00",
+   "id": "gov.ntis.ava19833vnb1",
+   "title": "Trial by Fire: A Carrier Fights for Life",
+   "slot": "from-the-vaults",
+   "platform": "mastodon",
+   "url": "https://mastodon.social/@archivewatch/117777477900870567",
+   "format": "video",
+   "kind": "newsreel",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-13T06:00:41.506050+00:00",
+   "id": "gov.ntis.ava19833vnb1",
+   "title": "Trial by Fire: A Carrier Fights for Life",
+   "slot": "from-the-vaults",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/Dg4L_Tjm7uw/",
+   "format": "card",
+   "kind": "newsreel",
+   "mediaId": "117777475705443918",
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-13T06:00:41.506050+00:00",
+   "id": "gov.ntis.ava19833vnb1",
+   "title": "Trial by Fire: A Carrier Fights for Life",
+   "slot": "from-the-vaults",
+   "platform": "youtube",
+   "url": "https://youtube.com/watch?v=n6iQgj3FB8I",
+   "format": "video",
+   "kind": "newsreel",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }
