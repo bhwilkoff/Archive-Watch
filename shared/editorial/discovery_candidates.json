@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-12T19:18:35Z",
+  "updated_at": "2026-12-13T18:49:40Z",
   "description": "Public-domain film candidates discovered via Wikidata (P724 Internet Archive ID + P6216 public-domain flag), not yet in our catalogs. Drained by tools/ingest_candidates.py.",
   "stats": {
-    "total": 76883,
-    "new_this_run": 301,
-    "awaiting_ingest": 1312,
-    "with_archive_id": 68561
+    "total": 76888,
+    "new_this_run": 3,
+    "awaiting_ingest": 1014,
+    "with_archive_id": 68564
   },
   "candidates": [
     {
@@ -479548,6 +479548,20 @@
       "ingested_at": "2026-12-12T19:18:35Z"
     },
     {
+      "iaid": "bulldog-drummonds-revenge-1937",
+      "title": "Bulldog Drummond's Revenge (1937)",
+      "year": 1937,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-13T18:40:25Z",
+      "ingested_at": "2026-12-13T18:49:40Z"
+    },
+    {
       "iaid": "OneRainyAfternoon_515",
       "title": "one rainy afternoon",
       "year": 1936,
@@ -508124,6 +508138,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-12T19:12:18Z",
       "ingested_at": "2026-12-12T19:18:35Z"
+    },
+    {
+      "iaid": "berlin-symphony-of-a-great-city-1927-tmdb222",
+      "title": "Berlin: Symphony of a Great City",
+      "year": 1927,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "pd_age_backfill",
+      "archiveCollection": null,
+      "status": "ingested",
+      "discovered_at": "2026-12-13T18:40:25Z",
+      "ingested_at": "2026-12-13T18:49:40Z"
     },
     {
       "wikidataQID": "Q1628480",
@@ -949272,6 +949300,20 @@
       "ingested_at": "2026-12-12T19:18:35Z"
     },
     {
+      "iaid": "assault-on-dome-4-1996",
+      "title": "Assault On Dome 4",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-13T18:40:25Z",
+      "ingested_at": "2026-12-13T18:49:40Z"
+    },
+    {
       "iaid": null,
       "title": "The Three from the Filling Station",
       "year": 1930,
@@ -1054098,6 +1054140,35 @@
       "rightsConfidence": "low",
       "status": "new",
       "discovered_at": "2026-06-01T03:38:14Z"
+    },
+    {
+      "iaid": "1993.06.27-usa-final-episode-of-dance-party-usa-june-27th",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "1993.06.27 - USA - Final Episode of Dance Party USA - June 27th",
+      "year": 1993,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "no_video",
+      "discovered_at": "2026-12-13T18:48:09Z"
+    },
+    {
+      "iaid": "screen-recording-12-12-2026-12-4",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Planeta U Commercial Breaks (December 12nd, 2026)",
+      "year": 2026,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-13T18:48:09Z",
+      "ingested_at": "2026-12-13T18:49:40Z"
     }
   ]
 }
