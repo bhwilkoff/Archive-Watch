@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "OMDb lookup results keyed by IMDb ID. Positive = poster_url; negative = null (so we don't burn daily quota retrying items OMDb doesn't have). Populated by the scheduled omdb-backfill GitHub Action + local runs of tools/omdb_backfill.py. The exporter overlays this cache over DB rows at export time.",
-  "updated_at": "2026-12-12T16:57:22Z",
+  "updated_at": "2026-12-13T16:03:43Z",
   "entries": {
     "tt0007613": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BYzUwNTY4NWUtNGRhMy00YjVmLWEyNmQtYTQyNWQyNDZhNjFmXkEyXkFqcGc@._V1_SX300.jpg",
@@ -33844,11 +33844,11 @@
     },
     "nm0101038": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm0101038\" to type \\'Double\\''",
-      "last_tried": "2026-12-12T16:57:22Z"
+      "last_tried": "2026-12-13T16:03:43Z"
     },
     "nm1947784": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm1947784\" to type \\'Double\\''",
-      "last_tried": "2026-12-12T16:57:22Z"
+      "last_tried": "2026-12-13T16:03:43Z"
     },
     "tt0000046": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BZWM2N2MzMGMtNzNkNi00OTc2LTg5NDQtNWViNTA2MGIwNmFhXkEyXkFqcGdeQXVyNTI2NTY2MDI@._V1_SX300.jpg",
@@ -415992,6 +415992,188 @@
         "mc": 69
       },
       "fetched_at": "2026-12-12T16:57:22Z",
+      "schema": 4
+    },
+    "tt0048641": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMGU0MmI5OTAtZGZjZi00ODhjLTkzNDctZjY5MjllODUxOWNlXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.7,
+      "imdb_votes": 14931,
+      "content_rating": "Not Rated",
+      "plot": "It's late nineteenth century Sweden. Middle aged lawyer Fredrik Egerman and his nineteen year old current wife Anne Egerman's two-year marriage has not yet been consummated. Fredrik wants to give Anne as much time as she needs to feel comfortable before losing her virginity. Although she loved Fredrik when they got married, Anne realizes she is attracted to Fredrik's adult son, Henrik Egerman, a brooding seminary student who is home following his most recent exams. Also a virgin, Henrik has been in an awkward flirtation with the Egermans' sexually experienced maid, Petra, in an effort to lose his virginity. When she first sees actress Desirée Armfeldt, Anne, without Fredrik telling her, knows that Desirée and Fredrik used to be lovers, the two who still have feelings for each other. Desirée currently is having an affair with married Count Carl-Magnus Malcolm. While he is jealous of any man who Desirée shows any attention to such as Fredrik, he is not the same with his young wife, the Countess Charlotte Malcolm, who he freely allows to have affairs of her own, or so he says. The Countess and Anne also happen to be friends. Largely orchestrated by Desirée, these interrelationships may play themselves out on one summer overnight social gathering at Desirée's mother's house, but not without the potential of some unforeseen tragic consequences.",
+      "runtime_min": 109,
+      "director": "Ingmar Bergman",
+      "actors": [
+        "Ulla Jacobsson",
+        "Eva Dahlbeck",
+        "Harriet Andersson"
+      ],
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "critics": {
+        "rt": 100
+      },
+      "fetched_at": "2026-12-13T16:03:43Z",
+      "schema": 4
+    },
+    "tt0086213": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYmYzMmRiNzktYzVlNi00MzUxLTg0ZmItZmY2NjRjYWFhNmFhXkEyXkFqcGc@._V1_QL75_UY562_CR20,0,380,562_.jpg",
+      "imdb_rating": 7.3,
+      "imdb_votes": 1135,
+      "content_rating": "PG",
+      "plot": "Martinique, in the early 1930s. Young José and his grandmother live in a small village. Nearly everyone works cutting cane and barely earning a living. The overseer can fine a worker for the smallest infraction. The way to advance is to do well in school. José studies hard and succeeds in an exam allowing him to attend school in the capital. With only a partial scholarship, the tuition is very costly. José and his grandmother move to Fort-de-France to make José's studies easier...",
+      "runtime_min": 103,
+      "director": "Euzhan Palcy",
+      "actors": [
+        "Garry Cadenat",
+        "Darling Légitimus",
+        "Douta Seck"
+      ],
+      "genres": [
+        "Drama",
+        "History"
+      ],
+      "critics": {
+        "rt": 100
+      },
+      "fetched_at": "2026-12-13T16:03:43Z",
+      "schema": 4
+    },
+    "tt0148999": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": null,
+      "director": "Connie Rasinski",
+      "actors": [
+        "John Myhers"
+      ],
+      "genres": [
+        "Animation",
+        "Short",
+        "Music"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-13T16:03:43Z",
+      "schema": 4
+    },
+    "tt0149163": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": null,
+      "director": "Mannie Davis",
+      "actors": [
+        "John Myhers"
+      ],
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-13T16:03:43Z",
+      "schema": 4
+    },
+    "tt0149200": {
+      "poster_url": null,
+      "imdb_rating": 4.6,
+      "imdb_votes": 14,
+      "content_rating": null,
+      "plot": "Heckle and Jeckle are stuntmen who try to sabotage the screen tests of the studio's newest TV star, Flint Locke, an actor who does all his own stunts.",
+      "runtime_min": 6,
+      "director": "Martin Taras",
+      "actors": [
+        "Roy Halee"
+      ],
+      "genres": [
+        "Animation",
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-13T16:03:43Z",
+      "schema": 4
+    },
+    "tt0352830": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjE4NjU5NTA0M15BMl5BanBnXkFtZTcwMzc2ODgzMQ@@._V1_SX300.jpg",
+      "imdb_rating": 4.4,
+      "imdb_votes": 404,
+      "content_rating": null,
+      "plot": "On a college campus in Simla, India there are killings taking place by an unstoppable killer. The main target is a woman by the name of Mehak Gujral who has received several threatening telephone calls and has had many horrific experiences with the killer. With everyone being a suspect the police are unable to point finger or incarcerate anyone as there are insufficient evidence.",
+      "runtime_min": 163,
+      "director": "Pavan Kaul",
+      "actors": [
+        "Tanishaa Mukerji",
+        "Dino Morea",
+        "Karan Nath"
+      ],
+      "genres": [
+        "Horror",
+        "Mystery"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-13T16:03:43Z",
+      "schema": 4
+    },
+    "tt0712546": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNDllODVhZGMtOTM2NC00NTE5LWFmYjktZmM3Yzg2YTMzM2FjXkEyXkFqcGdeQXVyMTU3NDU4MDg2._V1_SX300.jpg",
+      "imdb_rating": 5.8,
+      "imdb_votes": 48,
+      "content_rating": null,
+      "plot": "A young nurse's romance is blighted by a spirit.",
+      "runtime_min": 60,
+      "director": "Franklin J. Schaffner",
+      "actors": [
+        "Louise Allbritton",
+        "Catherine Willard",
+        "Judson Laire"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-13T16:03:43Z",
+      "schema": 4
+    },
+    "tt14270902": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMWE1YjUwODctZGUwOC00Njc4LWFhNDUtZjIzZjcyMWIzNjVkXkEyXkFqcGdeQXVyNzI1ODgyNDA@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": 43,
+      "content_rating": null,
+      "plot": "Three young girls decide to do military service on a voluntary basis after the conscription for men is reintroduced in Lithuania as a response to possible threats from neighboring Russia. The girls live and train among 600 men at an isolated military base for 9 months. By observing the physical and emotional transformation of our characters we witness the bearing of an independent woman, responsible for her own faith and happiness.",
+      "runtime_min": 75,
+      "director": "Marija Stonyte",
+      "actors": [],
+      "genres": [
+        "Documentary"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-13T16:03:43Z",
+      "schema": 4
+    },
+    "tt2151915": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNWY2ZDcwZDYtNjQwOC00OWE1LTgxNzYtZDI2NTU0MWIwMWJhXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.5,
+      "imdb_votes": 2370,
+      "content_rating": null,
+      "plot": "The year is 1987 and Japan is just reaching the peak of its economic success. Eighteen-year old Yonosuke Yokomichi arrives in Tokyo from Nagasaki. Ordinary in every way possible, he lives in a suburb far from the excitement of the big city and commutes to a university in the center of Tokyo. During his first days at school, Yonosuke befriends Ippei Kuramochi and Yui Akutsu. Soon after, he joins the Samba club and spends his leisure time learning to dance. In the Samba club, Yonosuke meets Kato, who turns out to be gay. Together, they take a driving class where Yoko, a rich girl, shows interest in Yonosuke. But he hardly notices her advances; he is infatuated with party girl Chiharu, an older woman he met by chance. Parallel to the depiction of this year of ordinary college life, the characters are shown sixteen years later in the year 2003. However, missing from these scenes is Yonosuke, who is said to have become a cameraman after college. After learning of Yonosuke's death, Yoko receives an envelope from his mother. The photos in the envelope - with the words \"For Yoko's eyes only\" written on it - captured the beauty and the \"miracle of chance\" those untroubled days enjoyed.",
+      "runtime_min": 160,
+      "director": "Shûichi Okita",
+      "actors": [
+        "Ayumi Ito",
+        "Jun Kunimura",
+        "Gô Ayano"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-13T16:03:43Z",
       "schema": 4
     }
   },
