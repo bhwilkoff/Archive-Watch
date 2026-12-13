@@ -8633,6 +8633,22 @@
     "reposts": 0,
     "replies": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4hvmvvxj22v",
+   "platform": "bluesky",
+   "id": "abbott-and-costello-meet-frankenstein",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-12T12:24:50.862379+00:00",
+   "sampled": "2026-12-13T10:07:35.648895+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
   }
  ]
 }
