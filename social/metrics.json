@@ -8649,6 +8649,68 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n44y5silca2a",
+   "platform": "bluesky",
+   "id": "dishonored_lady",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-08T04:10:47.789237+00:00",
+   "sampled": "2026-12-14T05:38:07.496677+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117748732082540284",
+   "platform": "mastodon",
+   "id": "dishonored_lady",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-08T04:10:47.789237+00:00",
+   "sampled": "2026-12-14T05:38:07.496677+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4jqmzw4t52x",
+   "platform": "bluesky",
+   "id": "gov.ntis.ava19833vnb1",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-13T06:00:41.506050+00:00",
+   "sampled": "2026-12-14T05:38:07.496677+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117777477900870567",
+   "platform": "mastodon",
+   "id": "gov.ntis.ava19833vnb1",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-13T06:00:41.506050+00:00",
+   "sampled": "2026-12-14T05:38:07.496677+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
   }
  ]
 }

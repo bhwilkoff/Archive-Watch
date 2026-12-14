@@ -6349,6 +6349,42 @@
    "kind": "ephemeral",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-14T05:37:45.456583+00:00",
+   "id": "JohnParkersDaughterOfHorror1955",
+   "title": "John Parker's DAUGHTER OF HORROR",
+   "slot": "now-showing",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4m7stpxjb25",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": "Dr.Toast"
+  },
+  {
+   "at": "2026-12-14T05:37:45.456583+00:00",
+   "id": "JohnParkersDaughterOfHorror1955",
+   "title": "John Parker's DAUGHTER OF HORROR",
+   "slot": "now-showing",
+   "platform": "mastodon",
+   "url": "https://mastodon.social/@archivewatch/117783047959615168",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": "Dr.Toast"
+  },
+  {
+   "at": "2026-12-14T05:37:45.456583+00:00",
+   "id": "JohnParkersDaughterOfHorror1955",
+   "title": "John Parker's DAUGHTER OF HORROR",
+   "slot": "now-showing",
+   "platform": "youtube",
+   "url": "https://youtube.com/watch?v=xyy09wSZlfk",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": "Dr.Toast"
   }
  ]
 }
