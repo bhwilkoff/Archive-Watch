@@ -6385,6 +6385,18 @@
    "kind": "feature-film",
    "mediaId": null,
    "reviewer": "Dr.Toast"
+  },
+  {
+   "at": "2026-12-14T10:43:52.661892+00:00",
+   "id": "silent-rescued-by-rover",
+   "title": "Rescued by Rover",
+   "slot": "now-showing",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4mqwamqle2k",
+   "format": "video",
+   "kind": "silent-film",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }
