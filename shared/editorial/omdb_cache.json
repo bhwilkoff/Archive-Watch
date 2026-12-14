@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "OMDb lookup results keyed by IMDb ID. Positive = poster_url; negative = null (so we don't burn daily quota retrying items OMDb doesn't have). Populated by the scheduled omdb-backfill GitHub Action + local runs of tools/omdb_backfill.py. The exporter overlays this cache over DB rows at export time.",
-  "updated_at": "2026-12-13T16:03:43Z",
+  "updated_at": "2026-12-14T17:31:28Z",
   "entries": {
     "tt0007613": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BYzUwNTY4NWUtNGRhMy00YjVmLWEyNmQtYTQyNWQyNDZhNjFmXkEyXkFqcGc@._V1_SX300.jpg",
@@ -33844,11 +33844,11 @@
     },
     "nm0101038": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm0101038\" to type \\'Double\\''",
-      "last_tried": "2026-12-13T16:03:43Z"
+      "last_tried": "2026-12-14T17:31:28Z"
     },
     "nm1947784": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm1947784\" to type \\'Double\\''",
-      "last_tried": "2026-12-13T16:03:43Z"
+      "last_tried": "2026-12-14T17:31:28Z"
     },
     "tt0000046": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BZWM2N2MzMGMtNzNkNi00OTc2LTg5NDQtNWViNTA2MGIwNmFhXkEyXkFqcGdeQXVyNTI2NTY2MDI@._V1_SX300.jpg",
@@ -316669,8 +316669,9 @@
       "genres": [
         "Drama"
       ],
-      "fetched_at": "2026-07-07T06:19:16Z",
-      "schema": 3
+      "critics": null,
+      "fetched_at": "2026-12-14T17:31:28Z",
+      "schema": 4
     },
     "tt0016643": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BODljMWQ1NDMtYzMzOC00N2JlLTkwN2YtZWRjMjM1OTRlN2Q1XkEyXkFqcGc@._V1_SX300.jpg",
@@ -416174,6 +416175,444 @@
       ],
       "critics": null,
       "fetched_at": "2026-12-13T16:03:43Z",
+      "schema": 4
+    },
+    "tt0021085": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNGY3ZTkxYjItNjNhMC00NjJmLWE2NWItNDc4MWQzYjE1ZWVkXkEyXkFqcGdeQXVyMTY5Nzc4MDY@._V1_SX300.jpg",
+      "imdb_rating": 5.7,
+      "imdb_votes": 68,
+      "content_rating": "Approved",
+      "plot": "After shooting a man in self-defense, Buck Duane finds himself accused of many crimes, none of which he committed. In order to prove his innocence, he joins the Texas Rangers, and also hopes to win the approval and hand of Mary Aldridge, a girl from the East. He is assigned to round up a gang of cattle rustlers who are, unknown by Mary. led by her father.",
+      "runtime_min": 64,
+      "director": "A.F. Erickson",
+      "actors": [
+        "George O'Brien",
+        "Sue Carol",
+        "Walter McGrail"
+      ],
+      "genres": [
+        "Drama",
+        "Western"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-14T17:31:28Z",
+      "schema": 4
+    },
+    "tt0031544": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYjdiMzIzMTUtZjRhYi00NGUyLWE4NjEtNWZhMDJiZmQzNTRhXkEyXkFqcGdeQXVyNzA1OTk3Mw@@._V1_SX300.jpg",
+      "imdb_rating": 6.3,
+      "imdb_votes": 131,
+      "content_rating": "Not Rated",
+      "plot": "A musician in an all-girl band and a bricklayer join forces as they both try to make it in Budapest, supporting each other through changing economic fortunes, the advances of lecherous men, and the highs and heartbreaks of love.",
+      "runtime_min": 79,
+      "director": "André De Toth",
+      "actors": [
+        "Bella Bordy",
+        "Mária Tasnádi Fekete",
+        "Piroska Vaszary"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-14T17:31:28Z",
+      "schema": 4
+    },
+    "tt0034409": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOTIyMWQ3ZWMtNThkYS00NGJiLTg3MDctNGE2NzUyMjY4MDM4XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.7,
+      "imdb_votes": 2990,
+      "content_rating": "Approved",
+      "plot": "After his wife discovers a telltale diamond bracelet, impresario Martin Cortland tries to show he's not chasing after showgirl Sheila Winthrop. Choreographer Robert Curtis gets caught in the middle of the boss's scheme. Army conscription offers Robert the perfect escape from his troubles- or does it?",
+      "runtime_min": 88,
+      "director": "Sidney Lanfield",
+      "actors": [
+        "Fred Astaire",
+        "Rita Hayworth",
+        "Robert Benchley"
+      ],
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "critics": {
+        "rt": 80
+      },
+      "fetched_at": "2026-12-14T17:31:28Z",
+      "schema": 4
+    },
+    "tt0080910": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZDQxNzYzN2UtZWI1ZC00NzJkLWIwYTgtNmMzNGYyZDIzOTZjXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.5,
+      "imdb_votes": 705,
+      "content_rating": null,
+      "plot": "The day that Pier Paolo Pasolini was killed, Glauber Rocha decided to make this film about the life of Christ in the Third World. Starting from a dialectical synthesis between capitalism and socialism, and a search of interracial relationships in Brazil, Rocha created a work of religious and prophetic tone that results in a kind of bewilderment contemplative, now lyrical, now frantic, soaked in a new messianism. In his last film, the director proposed a tune of sounds and images that build a picture of Brazil and a portrait of himself.",
+      "runtime_min": 152,
+      "director": "Glauber Rocha",
+      "actors": [
+        "Maurício do Valle",
+        "Jece Valadão",
+        "Antonio Pitanga"
+      ],
+      "genres": [
+        "Drama",
+        "Fantasy",
+        "History"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-14T17:31:28Z",
+      "schema": 4
+    },
+    "tt0084934": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYTcxODI2OTUtZjkzYS00MDk4LTk5Y2QtMTY4YmJlMzQ4MmE1XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 8.0,
+      "imdb_votes": 14805,
+      "content_rating": "PG",
+      "plot": "A harsh portrait of Turkey, its people and its authorities, shown through the stories of five prisoners given a week's home leave, and the problems they encounter in adjusting to the world outside.",
+      "runtime_min": 107,
+      "director": "Serif Gören",
+      "actors": [
+        "Tarik Akan",
+        "Serif Sezer",
+        "Halil Ergün"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": {
+        "rt": 75
+      },
+      "fetched_at": "2026-12-14T17:31:28Z",
+      "schema": 4
+    },
+    "tt0085896": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNWQ4MmNjZjgtOTMzNC00M2JiLWI0ZTQtYWI4ZGQ4YmYxYzUwXkEyXkFqcGdeQXVyODE5NzE3OTE@._V1_SX300.jpg",
+      "imdb_rating": 7.5,
+      "imdb_votes": 937,
+      "content_rating": null,
+      "plot": "This classic film is based on a classic Urdu short story 'Aanandi' by Pakistani writer Ghulam Abbas. It deals with a brothel at the heart of a city, in an area that some politicians want for its prime locality. They rally up against the brothel and its inhabitants in the name of morality, and soon everyone in the area jumps on the bandwagon. The politicians offer to put up an alternative residence for the prostitutes, only this place is miles away, isolated from the city. The madam of the house has no choice but to comply, but by the end things take a (logical) turn for the better. After all, men will be men.",
+      "runtime_min": 167,
+      "director": "Shyam Benegal",
+      "actors": [
+        "Shabana Azmi",
+        "Smita Patil",
+        "Naseeruddin Shah"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-14T17:31:28Z",
+      "schema": 4
+    },
+    "tt0120435": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOTA3MjIyNjA1OF5BMl5BanBnXkFtZTcwOTI5MDIyMQ@@._V1_SX300.jpg",
+      "imdb_rating": 4.5,
+      "imdb_votes": 908,
+      "content_rating": "R",
+      "plot": "In a desolate and treachorous region of space known as the Velocity Run, a heavily armored ship passes every six months. It carries billions of Universal Dollars between the colonies and the Central Bank on Earth. Hard currency has returned due to rampant electronic crime. Now a team of highly trained mercenaries are about to commit the perfect crime in a place where evidence and witnesses have no chance of survival. In this deadly corridor of space, a single man must stop them.",
+      "runtime_min": 86,
+      "director": "Phillip J. Roth",
+      "actors": [
+        "Olivier Gruner",
+        "Alicia Coppola",
+        "Ken Olandt"
+      ],
+      "genres": [
+        "Action",
+        "Sci-Fi"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-14T17:31:28Z",
+      "schema": 4
+    },
+    "tt0120456": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNmVhOGU1NTQtNWE3OS00ODZkLTkyZWQtN2Y4NmEyYmU3NDQ1XkEyXkFqcGdeQXVyODEzOTQwNTY@._V1_SX300.jpg",
+      "imdb_rating": 7.4,
+      "imdb_votes": 2965,
+      "content_rating": "Not Rated",
+      "plot": "After completing his studies in London, England, Shakti Thakur returns home to India in a small town where his family resides. Accompanying him is his leggy girlfriend, Anita, who he is in love with and wants to marry, much to the disapproval of his family. After a few days, Shakti starts to feel that nothing much has changed in this part of India and longs to return, as he is unable to bear the animosity between the townspeople, in general, and in particular between his Zamindar dad, Raja Thakur, and rival Zamindar Birju, none other than Raja's crippled brother. When Anita leaves the town to meet her parents elsewhere in India, Shakti too wants to follow her, but his plans change suddenly when his father passes away, and the region is ravaged by unprecedented natural calamities. Following the funeral he decides to stay on to look after the family estate and business temporarily, and that is when he meets local town belle, Gehna, who has given her heart to him years ago, hopes to marry him, with approval from his very own family. Anita returns to find that nothing is the same anymore, and that her role may be reduced to that of a mistress, she must now make a choice to either return back home, or fight and win back Shakti's love.",
+      "runtime_min": 165,
+      "director": "Priyadarshan",
+      "actors": [
+        "Anil Kapoor",
+        "Tabu",
+        "Pooja Batra"
+      ],
+      "genres": [
+        "Action",
+        "Drama",
+        "Musical"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-14T17:31:28Z",
+      "schema": 4
+    },
+    "tt0123368": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNTE0MmM5MGEtOWExZC00YmUwLWI1NDYtNjBhMGY3ZDNmMWZmXkEyXkFqcGdeQXVyNjMwMjk0MTQ@._V1_SX300.jpg",
+      "imdb_rating": 7.2,
+      "imdb_votes": 649,
+      "content_rating": "TV-MA",
+      "plot": "Dr. Braun is forbidden to practice medicine because he's a Jew living in Nazi occupied Czech Republic (then Bohemia and Moravia). He's old, seems resigned about the fate of the Jews, and even works in the Department of Confiscation of Jewish Property. One day a neighbor asks him to assist a wounded political fugitive. Dr. Braun reluctantly operates to remove the bullet, but warns that plenty of morphine will soon be needed in order to keep the man from screaming when he awakes, which would attract unwanted attention. After some soul searching, Dr. Braun decides to redeem himself and reclaim his identify as a person and doctor by continuing to provide assistance. His search for the scarce morphine takes him on a nightmarish journey which includes a brothel where local women are forced to be prostitutes for German soldiers, a bar where the locals try to drown their misery in booze and dancing, and a Jewish insane asylum with a high suicide rate. Meanwhile, in a world where there is constant propaganda instructing people to report any suspicious or disloyal activities, it may only be a matter of time before someone in Dr. Braun's apartment building call in the state police.",
+      "runtime_min": 100,
+      "director": "Zbynek Brynych",
+      "actors": [
+        "Miroslav Machácek",
+        "Olga Scheinpflugová",
+        "Zdenka Procházková"
+      ],
+      "genres": [
+        "Drama",
+        "War"
+      ],
+      "critics": {
+        "rt": 100
+      },
+      "fetched_at": "2026-12-14T17:31:28Z",
+      "schema": 4
+    },
+    "tt0144020": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYTM4NzQxNDktMDBhNi00NjRkLWJmY2UtYjVhZmExNGE0NWEzXkEyXkFqcGc@._V1_QL75_UY562_CR16,0,380,562_.jpg",
+      "imdb_rating": 7.4,
+      "imdb_votes": 3917,
+      "content_rating": "Unrated",
+      "plot": "Little pocket thief Wu never got away from the streets like his friends did. He realises that he is alone, as his old buddy doesn't invite him for his wedding. When he falls in love with a hooker he is forced to think about his future. Can he break with his criminal past?",
+      "runtime_min": 110,
+      "director": "Zhangke Jia",
+      "actors": [
+        "Hongwei Wang",
+        "Hongjian Hao",
+        "Baitao Zuo"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": {
+        "rt": 100
+      },
+      "fetched_at": "2026-12-14T17:31:28Z",
+      "schema": 4
+    },
+    "tt0149255": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": 15,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 5,
+      "director": "Martin Taras",
+      "actors": [
+        "Roy Halee"
+      ],
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-14T17:31:28Z",
+      "schema": 4
+    },
+    "tt0153181": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 5,
+      "director": "Connie Rasinski",
+      "actors": [
+        "Lionel Wilson"
+      ],
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-14T17:31:28Z",
+      "schema": 4
+    },
+    "tt0165435": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BODViM2Y0NTUtYWRmYi00ZDBiLTg2OTItMGJhNDZkZjc1MDJjL2ltYWdlL2ltYWdlXkEyXkFqcGdeQXVyMjIxMzMyMQ@@._V1_SX300.jpg",
+      "imdb_rating": 6.4,
+      "imdb_votes": 108,
+      "content_rating": null,
+      "plot": "Richard Bor brings his neighbor, the landowner Drazicky, an old book. The latter tries in vain to persuade his wife Dagmar to leave. In the book Drazicky finds the story of the Mystery of the Black Tower and he falls asleep. He goes into the tower and finds an alchemist's laboratory and the body of a man holding instructions describing how he can be revived. Drazicky successfully carries out the experiment and finds out that the man is his ancestor Jesek Drazicky who lived during the time of Rudolf II. He had become the apprentice of the alchemist Borro who had entrusted him with the mystery of the elixir of life.",
+      "runtime_min": 60,
+      "director": "Jan S. Kolár",
+      "actors": [
+        "Theodor Pistek",
+        "Anny Ondra",
+        "Josef Sváb-Malostranský"
+      ],
+      "genres": [
+        "Fantasy",
+        "Horror"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-14T17:31:28Z",
+      "schema": 4
+    },
+    "tt0169366": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMzI2OGYzZmItZjZhNy00ZTY0LWFmOTAtZTBmMDAwOGIwNWQ3XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.0,
+      "imdb_votes": 27,
+      "content_rating": null,
+      "plot": "Several couples trying to show their love in their cars in a secluded place when a fire appears.",
+      "runtime_min": 90,
+      "director": "Emilio Vieyra",
+      "actors": [
+        "Juan Carlos Altavista",
+        "Ricardo Bauleo",
+        "Nelly Beltrán"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-14T17:31:28Z",
+      "schema": 4
+    },
+    "tt0178401": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYjA4MjIzYjQtMjJlZS00MDA4LTgzZmItZjllY2M4Y2FlOTU5XkEyXkFqcGdeQXVyMjQ0NzgwNzY@._V1_SX300.jpg",
+      "imdb_rating": 1.0,
+      "imdb_votes": 13,
+      "content_rating": "Atp",
+      "plot": null,
+      "runtime_min": 85,
+      "director": "Derlis M. Beccaglia",
+      "actors": [
+        "Pablo Codevila",
+        "Ubaldo Martínez",
+        "Juan Díaz"
+      ],
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Family"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-14T17:31:28Z",
+      "schema": 4
+    },
+    "tt0192271": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZDNhZTRiMDItYmU2Mi00NDE1LWI2NTMtZDFhNGFiODBmNDBmXkEyXkFqcGdeQXVyNTY4ODAxODI@._V1_SX300.jpg",
+      "imdb_rating": 7.9,
+      "imdb_votes": 10,
+      "content_rating": null,
+      "plot": "Un lugar al sol it;s a very nice picture from argentina. Made in 1965 , un lugar al sol it's about a young guy ( Hector Pellegrini ) , close to get married with his girlfriend ( Laurenz ). They live in a very poor neighborhood , in the outskirts of Buenos aires , and in this picture you are going to see all the problems of the dairy life of the poverty people of the 1965's buenos aires.",
+      "runtime_min": 80,
+      "director": "Dino Minitti",
+      "actors": [
+        "María Cristina Laurenz",
+        "Héctor Pellegrini",
+        "Lola Palombo"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-14T17:31:28Z",
+      "schema": 4
+    },
+    "tt0202000": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMmY2ZmY4NzAtOThiYi00OWEwLWIzNmEtMzUxMTQ4YWM0OGE2XkEyXkFqcGdeQXVyNDUxNjc5NjY@._V1_SX300.jpg",
+      "imdb_rating": 5.2,
+      "imdb_votes": 16,
+      "content_rating": "Atp",
+      "plot": "A man, Raul Rossi, is sent by God to fix up some problems in the Earth. Film is based in different short stories about love, couples, human attitude towards your workmates, etc. Psycology and mentality of such moment can be discovered reading under lines of dialogs. The movie is in black and white but you can learn a lot about places and dress of that moment of time. As the duration of each story is about 10 to 15 minutes the movie draw my attention. As in 1960s there was some kind of censorship and ingenuity in the Argentine Society this movie is influenced by this two things, although can not be classified in that way. On the contrary, the director tries to show controverted themes (such as divorce, which was approved in 1985) In my view there is some influence of nouvelle vague in this movie.Horacio Buenos Aires, 2011",
+      "runtime_min": 80,
+      "director": "Román Viñoly Barreto",
+      "actors": [
+        "Raúl Rossi",
+        "Olga Zubarry",
+        "Carlos Estrada"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Fantasy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-14T17:31:28Z",
+      "schema": 4
+    },
+    "tt0222337": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMWZhNzIyN2YtYzJhNi00OGRiLThiODQtOTY1NzkyMTc2ZmUyXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.6,
+      "imdb_votes": 98,
+      "content_rating": null,
+      "plot": "This film is the one and only testimony shot in the depths of the former \"Liberated Zone\" of Dhofar, Sultanate of Oman, on a totally secular, democratic and feminist social experience in Arab and Muslim lands.",
+      "runtime_min": 62,
+      "director": "Heiny Srour",
+      "actors": [],
+      "genres": [
+        "Documentary"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-14T17:31:28Z",
+      "schema": 4
+    },
+    "tt0292740": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYWZjMWI5MGYtNjkyZS00YmY4LWIwYjYtMjg3OTYyZGNmNmE0XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 4.0,
+      "imdb_votes": 834,
+      "content_rating": "Not Rated",
+      "plot": "Two con artistes and car thieves, Vicky (Ajay Devgan) and Sakshi (Preity Zintar) run afoul of Bhanwarlal (Deep Dhillon) and his mob, when they accidentally kill his brother. Bhanwarlal and his other brother (Mayur) both swear to avenge the death of their brother and mistakenly kill Rohit Verma (also Ajay Devgan), who is a look-alike of Vicky. Sakshi thinks that her love is dead and is devastated. Unknown to Sakshi and Bhanwarlal, Vicky is still alive and has taken the place of Rohit, fooling Rohit's dad, Pratap Verma (Vikram Gokhale); Rohit's wife, Neha (Madhuri Dixit), little knowing that Pratap Verma already knows that Rohit is dead, but for some strange and mysterious reason permits Vicky to continue with the impersonation.",
+      "runtime_min": 149,
+      "director": "Deepak S. Shivdasani",
+      "actors": [
+        "Ajay Devgn",
+        "Madhuri Dixit",
+        "Preity G Zinta"
+      ],
+      "genres": [
+        "Action",
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-14T17:31:28Z",
+      "schema": 4
+    },
+    "tt13732626": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMDgyNWFlZjUtZThkYy00NGQyLWFmNDgtNmVjNzA1NTdkMTY0XkEyXkFqcGc@._V1_QL75_UX280_CR0,0,280,280_.jpg",
+      "imdb_rating": 6.6,
+      "imdb_votes": 7,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 30,
+      "director": "Robert Sahakyants, Gary Selvaggio",
+      "actors": [
+        "Sam Vincent",
+        "Andrew Kavadas",
+        "Michael Benyaer"
+      ],
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-14T17:31:28Z",
+      "schema": 4
+    },
+    "tt39303487": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMDM2MTUzN2EtZDNjZC00ZTkyLWFkYTgtZGMwODFjNTIwMzFmXkEyXkFqcGc@._V1_QL75_UY562_CR185,0,380,562_.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "The monotonous boredom of the office is briefly interrupted when the ink runs out.",
+      "runtime_min": 4,
+      "director": "Viktor Kubal",
+      "actors": [],
+      "genres": [
+        "Animation",
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-14T17:31:28Z",
       "schema": 4
     }
   },
