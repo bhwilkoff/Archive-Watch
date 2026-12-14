@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-13T18:49:40Z",
+  "updated_at": "2026-12-14T20:37:03Z",
   "description": "Public-domain film candidates discovered via Wikidata (P724 Internet Archive ID + P6216 public-domain flag), not yet in our catalogs. Drained by tools/ingest_candidates.py.",
   "stats": {
-    "total": 76888,
-    "new_this_run": 3,
-    "awaiting_ingest": 1014,
-    "with_archive_id": 68564
+    "total": 76893,
+    "new_this_run": 0,
+    "awaiting_ingest": 1011,
+    "with_archive_id": 68566
   },
   "candidates": [
     {
@@ -9431,6 +9431,21 @@
       "status": "ingested",
       "discovered_at": "2026-12-12T19:12:18Z",
       "ingested_at": "2026-12-12T19:18:35Z"
+    },
+    {
+      "iaid": "screen-recording-12-12-2026-12-4",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Planeta U Commercial Breaks (December 12nd, 2026)",
+      "year": 2026,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-13T18:48:09Z",
+      "ingested_at": "2026-12-13T18:49:40Z"
     },
     {
       "iaid": "drunken-master-1-and-2-geekjuicemedia",
@@ -245967,6 +245982,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-12T19:12:18Z",
       "ingested_at": "2026-12-12T19:18:35Z"
+    },
+    {
+      "iaid": "1993.06.27-usa-final-episode-of-dance-party-usa-june-27th",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "1993.06.27 - USA - Final Episode of Dance Party USA - June 27th",
+      "year": 1993,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "no_video",
+      "discovered_at": "2026-12-13T18:48:09Z"
     },
     {
       "iaid": "sims_liquid_selves_1992",
@@ -1054142,33 +1054171,79 @@
       "discovered_at": "2026-06-01T03:38:14Z"
     },
     {
-      "iaid": "1993.06.27-usa-final-episode-of-dance-party-usa-june-27th",
+      "iaid": "hersheys-kisses-christmas-commercial-2010-with-elsie-fisher",
       "imdbID": null,
       "wikidataQID": null,
-      "title": "1993.06.27 - USA - Final Episode of Dance Party USA - June 27th",
-      "year": 1993,
-      "source": "commercials",
-      "archiveCollection": "aw_commercials",
-      "contentTypeHint": "commercial",
-      "pdFlagged": true,
-      "rightsConfidence": "high",
-      "status": "no_video",
-      "discovered_at": "2026-12-13T18:48:09Z"
-    },
-    {
-      "iaid": "screen-recording-12-12-2026-12-4",
-      "imdbID": null,
-      "wikidataQID": null,
-      "title": "Planeta U Commercial Breaks (December 12nd, 2026)",
-      "year": 2026,
+      "title": "Hershey's Kisses Christmas Commercial, (2010) With Elsie Fisher",
+      "year": 2010,
       "source": "commercials",
       "archiveCollection": "aw_commercials",
       "contentTypeHint": "commercial",
       "pdFlagged": true,
       "rightsConfidence": "high",
       "status": "ingested",
-      "discovered_at": "2026-12-13T18:48:09Z",
-      "ingested_at": "2026-12-13T18:49:40Z"
+      "discovered_at": "2026-12-14T20:29:03Z",
+      "ingested_at": "2026-12-14T20:37:03Z"
+    },
+    {
+      "iaid": "hersheys-kisses-tv-commercial-valentine-kisses",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Hershey's Kisses TV Commercial 'Valentine Kisses'",
+      "year": 2013,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-14T20:29:03Z",
+      "ingested_at": "2026-12-14T20:37:03Z"
+    },
+    {
+      "iaid": "bernie-phyls-new-england-commercial-may-1999-expecting-someone-else",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Bernie & Phyl's (New England) Commercial, May 1999 \"Expecting Someone Else\"",
+      "year": 1999,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-14T20:29:03Z",
+      "ingested_at": "2026-12-14T20:37:03Z"
+    },
+    {
+      "iaid": "1990.06.14-usa-2-episodes-of-dance-party-usa-june-14th-15th",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "USA Network - 2 Episodes of Dance Party USA - June 14th & 15th, 1990",
+      "year": 1990,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-14T20:29:03Z",
+      "ingested_at": "2026-12-14T20:37:03Z"
+    },
+    {
+      "iaid": "1990.06.28-usa-2-episodes-of-dance-party-usa-june-28th-july-2nd",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "USA Network - 2 Episodes of Dance Party USA - June 28th & July 2nd, 1990",
+      "year": 1990,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-14T20:29:03Z",
+      "ingested_at": "2026-12-14T20:37:03Z"
     }
   ]
 }
