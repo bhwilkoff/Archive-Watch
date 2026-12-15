@@ -8743,6 +8743,100 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4776zib2q27",
+   "platform": "bluesky",
+   "id": "silent-lichtspiel-opus-1-",
+   "slot": "double-bill",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-09T01:22:04.680079+00:00",
+   "sampled": "2026-12-15T12:03:46.615751+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117753730948375469",
+   "platform": "mastodon",
+   "id": "silent-lichtspiel-opus-1-",
+   "slot": "double-bill",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-09T01:22:04.680079+00:00",
+   "sampled": "2026-12-15T12:03:46.615751+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n47uhicrjn2o",
+   "platform": "bluesky",
+   "id": "vts-01-1_20220124_0030",
+   "slot": "double-bill",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-09T07:42:37.475783+00:00",
+   "sampled": "2026-12-15T12:03:46.615751+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4m7stpxjb25",
+   "platform": "bluesky",
+   "id": "JohnParkersDaughterOfHorror1955",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-14T05:37:45.456583+00:00",
+   "sampled": "2026-12-15T12:03:46.615751+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117783047959615168",
+   "platform": "mastodon",
+   "id": "JohnParkersDaughterOfHorror1955",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-14T05:37:45.456583+00:00",
+   "sampled": "2026-12-15T12:03:46.615751+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4mqwamqle2k",
+   "platform": "bluesky",
+   "id": "silent-rescued-by-rover",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-14T10:43:52.661892+00:00",
+   "sampled": "2026-12-15T12:03:46.615751+00:00",
+   "metrics": {
+    "likes": 1,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
   }
  ]
 }

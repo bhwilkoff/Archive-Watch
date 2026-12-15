@@ -6397,6 +6397,66 @@
    "kind": "silent-film",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-15T12:02:10.733848+00:00",
+   "id": "BillSpragueCollection-MADAMEBUTTERFLY-1915-MaryPickfordRarity",
+   "title": "Madame Butterfly",
+   "slot": "viewer-said",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4pfravk3j2v",
+   "format": "video",
+   "kind": "silent-film",
+   "mediaId": null,
+   "reviewer": "josephs82"
+  },
+  {
+   "at": "2026-12-15T12:02:10.733848+00:00",
+   "id": "BillSpragueCollection-MADAMEBUTTERFLY-1915-MaryPickfordRarity",
+   "title": "Madame Butterfly",
+   "slot": "viewer-said",
+   "platform": "mastodon",
+   "url": "https://mastodon.social/@archivewatch/117790223473333592",
+   "format": "video",
+   "kind": "silent-film",
+   "mediaId": null,
+   "reviewer": "josephs82"
+  },
+  {
+   "at": "2026-12-15T12:02:10.733848+00:00",
+   "id": "BillSpragueCollection-MADAMEBUTTERFLY-1915-MaryPickfordRarity",
+   "title": "Madame Butterfly",
+   "slot": "viewer-said",
+   "platform": "threads",
+   "url": "https://www.threads.com/@archivewatchapp/post/Dg9-7xZFlF5",
+   "format": "card",
+   "kind": "silent-film",
+   "mediaId": null,
+   "reviewer": "josephs82"
+  },
+  {
+   "at": "2026-12-15T12:02:10.733848+00:00",
+   "id": "BillSpragueCollection-MADAMEBUTTERFLY-1915-MaryPickfordRarity",
+   "title": "Madame Butterfly",
+   "slot": "viewer-said",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/Dg9_AVXlrBB/",
+   "format": "card",
+   "kind": "silent-film",
+   "mediaId": "117790221694402678",
+   "reviewer": "josephs82"
+  },
+  {
+   "at": "2026-12-15T12:02:10.733848+00:00",
+   "id": "BillSpragueCollection-MADAMEBUTTERFLY-1915-MaryPickfordRarity",
+   "title": "Madame Butterfly",
+   "slot": "viewer-said",
+   "platform": "youtube",
+   "url": "https://youtube.com/watch?v=cAM3Tz_YKFs",
+   "format": "video",
+   "kind": "silent-film",
+   "mediaId": null,
+   "reviewer": "josephs82"
   }
  ]
 }
