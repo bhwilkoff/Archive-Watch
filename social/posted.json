@@ -6457,6 +6457,18 @@
    "kind": "silent-film",
    "mediaId": null,
    "reviewer": "josephs82"
+  },
+  {
+   "at": "2026-12-15T16:39:46.211565+00:00",
+   "id": "Mclintock.avi",
+   "title": "McLintock!",
+   "slot": "viewer-said",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4pvbim3hk22",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": "katpooh9"
   }
  ]
 }
