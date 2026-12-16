@@ -388,8 +388,7 @@ struct SortPicker: View {
             Label("Sort: \(sort.rawValue)", systemImage: "arrow.up.arrow.down")
         }
         .menuStyle(.button)
-        .buttonStyle(BarButtonStyle())
-        .focusEffectDisabled()
+        .secondaryButton()
     }
 }
 

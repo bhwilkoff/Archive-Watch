@@ -349,7 +349,7 @@ private fun TvEpisodeRow(
 ) {
     val name = episodeName(ep, seriesTitle) ?: ep.title ?: "Episode"
     val number = when {
-        ep.seasonNumber != null && ep.episodeNumber != null -> "S${ep.seasonNumber} · E${ep.episodeNumber}"
+        ep.seasonNumber != null && ep.episodeNumber != null -> app.archivewatch.android.data.episodeNumberLabel(ep.seasonNumber, ep.episodeNumber)
         ep.episodeNumber != null -> "Ep. ${ep.episodeNumber}"
         else -> null
     }

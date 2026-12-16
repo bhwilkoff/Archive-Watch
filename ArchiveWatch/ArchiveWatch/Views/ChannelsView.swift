@@ -117,22 +117,19 @@ struct ChannelsView: View {
             Button { withAnimation(Motion.chrome) { showCommercialOptions.toggle() } } label: {
                 Label("Commercials: \(commercialLabel)",
                       systemImage: store.channelCommercialBreaks ? "tv.fill" : "tv.slash")
-                    .font(.system(size: 20, weight: .semibold))
             }
-            .buttonStyle(BarButtonStyle())
+            .secondaryButton()
             // Analog VHS/CRT veneer over channel playback — the retro-TV companion
             // to commercial breaks. Toggled live; applied as an overlay in the player.
             Button { store.channelVHS.toggle() } label: {
                 Label("VHS: \(store.channelVHS ? "On" : "Off")",
                       systemImage: store.channelVHS ? "tv.fill" : "tv.slash")
-                    .font(.system(size: 20, weight: .semibold))
             }
-            .buttonStyle(BarButtonStyle())
+            .secondaryButton()
             Button { showCreate = true } label: {
                 Label("Create Channel", systemImage: "plus.circle.fill")
-                    .font(.system(size: 20, weight: .semibold))
             }
-            .buttonStyle(BarButtonStyle())
+            .secondaryButton()
         }
         .padding(.horizontal, 80)
         .padding(.top, 40)
@@ -637,7 +634,7 @@ private struct ChannelUnavailable: View {
                 .font(.system(size: 30, weight: .semibold))
                 .foregroundStyle(.white)
             Button("Back") { dismiss() }
-                .buttonStyle(.borderedProminent)
+                .primaryButton()
                 .focused($focused)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -733,10 +730,9 @@ private struct CreateChannelSheet: View {
                         try? ctx.save(); SyncNudge.nudge(ctx); dismiss()
                     } label: {
                         Label("Create Channel", systemImage: "plus.circle.fill")
-                            .font(.title3.weight(.semibold))
                             .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.borderedProminent).disabled(!canSave)
+                    .primaryButton().disabled(!canSave)
                     // The refusal, where Create is greyed out (the Mac's words).
                     if !canSave {
                         Text("Choose at least one filter.")
@@ -747,7 +743,7 @@ private struct CreateChannelSheet: View {
                         Text("Cancel").font(.title3.weight(.semibold))
                             .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(BarButtonStyle())
+                    .secondaryButton()
                 }
                 .padding(.top, 12)
             }

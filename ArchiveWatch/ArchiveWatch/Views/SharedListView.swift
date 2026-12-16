@@ -39,7 +39,7 @@ struct SharedListView: View {
     @State private var playing: SharedLineupBox?
     @State private var added = false
 
-    private let cols = Array(repeating: GridItem(.fixed(210), spacing: 24), count: 6)
+    private let cols = Array(repeating: GridItem(.fixed(240), spacing: 32), count: 6)
 
     /// The films this catalogue can actually serve. A shared list is only as
     /// current as the catalogue it is opened against, and ids do go away.
@@ -84,18 +84,14 @@ struct SharedListView: View {
                                 })
                             } label: {
                                 Label("Play", systemImage: "play.fill")
-                                    .font(.system(size: 22, weight: .semibold))
-                                    .padding(.horizontal, 24).padding(.vertical, 12)
                             }
-                            .buttonStyle(.borderedProminent)
+                            .primaryButton()
                         }
                         if titles.count > 1 {
                             Button { playing = SharedLineupBox(items: titles.shuffled(), start: 0) } label: {
                                 Label("Shuffle", systemImage: "shuffle")
-                                    .font(.system(size: 22, weight: .semibold))
-                                    .padding(.horizontal, 24).padding(.vertical, 12)
                             }
-                            .buttonStyle(.bordered)
+                            .secondaryButton()
                         }
 
                         if added || alreadyHave {
@@ -107,10 +103,8 @@ struct SharedListView: View {
                         } else {
                             Button(action: addToLibrary) {
                                 Label("Add to my library", systemImage: "plus.circle")
-                                    .font(.system(size: 22, weight: .semibold))
-                                    .padding(.horizontal, 24).padding(.vertical, 12)
                             }
-                            .buttonStyle(.bordered)
+                            .secondaryButton()
                         }
                     }
                     Spacer()
@@ -261,12 +255,12 @@ struct SharedListView: View {
                 } label: {
                     Label("Play", systemImage: "play.fill").frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
+                .primaryButton()
                 if titles.count > 1 {
                     Button { run = PlaylistRun(items: titles.shuffled(), start: 0) } label: {
                         Label("Shuffle", systemImage: "shuffle").frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.bordered)
+                    .secondaryButton()
                 }
             }
             .controlSize(.large)

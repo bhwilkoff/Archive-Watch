@@ -64,10 +64,10 @@ sizes or opacity steps. Each screen therefore made its own:
 
 ### B. Malformed controls
 - [x] B1 tvOS: Sort is a capsule inside a capsule; Filters is a rounded rectangle beside it. seen
-- [ ] B2 tvOS Detail: Play's icon touches the edge; five icon circles of five sizes; no gap beside a focused Play. seen
-- [ ] B3 (Movies and TV Shows done; the three overlapping grids open) tvOS: Movies and TV Shows grids stop short of the right margin; three other grids overlap by 6pt. seen / code
+- [x] B2 tvOS Detail: Play's icon touches the edge; five icon circles of five sizes; no gap beside a focused Play. seen
+- [x] B3 tvOS: Movies and TV Shows grids stop short of the right margin; three other grids overlap by 6pt. seen / code
 - [x] B4 tvOS TV Shows: the header wraps the count under the title. seen
-- [ ] B5 tvOS: primary buttons blue on Playlist and sheets, category-colored on Detail. code
+- [x] B5 tvOS: primary buttons blue on Playlist and sheets, category-colored on Detail. code
 - [ ] B6 tvOS Channels: unlabeled blocks; 14-19pt text. seen
 - [ ] B7 tvOS Continue Watching: cards of two heights. seen
 - [x] B8 iOS: poster grid minimum 110 under a 120 tile (2 columns at 375pt, 4pt gaps at 390pt). code
@@ -77,6 +77,9 @@ sizes or opacity steps. Each screen therefore made its own:
 - [ ] B12 Android TV Channels: phone controls, content 8dp from the edge, delete without asking. code
 - [ ] B13 Android TV Search: SPACE and DEL are squashed flat; "No titles match" on the first letter. seen
 - [ ] B14 Android TV posters: captions of one and two lines stagger the year line. seen
+- [x] B15 All apps: a series opened on "Play S0, E0" (season 0 is TVmaze's specials; 898 of 10,044 episodes). seen
+- [ ] B16 tvOS Library: "Favorites" is set larger than the page title "Library". seen
+- [ ] B17 tvOS: the category chip covers the title on many posters (Library, Movies, Public Domain Day). seen
 
 ### C. States and honesty
 - [ ] C1 iOS Clip Studio says "Saved" when saving failed; Android never shows its save error. code
@@ -194,3 +197,13 @@ when a person could use every control on it.
 - One poster grid for every iOS screen, and the year sits under its title.
 - Browse filters are done on Apple TV, Google TV, Fire TV, Android phone, iPhone and iPad.
   Open: the same on Mac, web and Roku is outside this audit's scope.
+
+### Tick 5, 2026-12-16: Apple TV's buttons (1.49.7)
+- Three buttons, `.primaryButton()` / `.secondaryButton()` / `.iconButton(isOn:)`; every call
+  site converted, about 95 lines of per-site styling gone. iPhone and Mac have the first two.
+- **Verified** on the bedroom 4K: Detail, Series, Playlist, Party Play, Cartoons, Channels,
+  Share, Public Domain Day. Library and Search grids: **fixed only** (compiled).
+- A series starts at its first numbered episode, and a special reads "Special". Apple TV
+  **seen** (Play S1, E1); Android **fixed only**.
+- A script pressed keys on the tvOS Home screen and opened the owner's Photos. Captures
+  deleted; presses now require our own text on screen (DEVICE-TESTING §8b).

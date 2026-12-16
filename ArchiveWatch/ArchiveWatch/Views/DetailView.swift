@@ -321,33 +321,12 @@ struct DetailView: View {
         Button {
             isPlaying = true
         } label: {
-            HStack(spacing: 14) {
-                ZStack {
-                    Circle().fill(.white).frame(width: 36, height: 36)
-                    Image(systemName: "play.fill")
-                        .font(.system(size: 16, weight: .black))
-                        .foregroundStyle(accent)
-                        .offset(x: 1)
-                }
-                // The runtime (or the remaining time on a resume) is the whole
-                // point of this label, so it must never be the thing that gives
-                // way. Up to SEVEN buttons share this row inside a 1100pt cap,
-                // and the Play label is its only flexible child — so SwiftUI
-                // compressed it and truncated the time (owner, 2026-08-31:
-                // "you should be able to see the full time of any film on the
-                // play button"). fixedSize opts it out of that compression.
-                Text(playLabel)
-                    .font(.title3.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .lineLimit(1)
-                    .fixedSize(horizontal: true, vertical: false)
-            }
-            .padding(.leading, 10)
-            .padding(.trailing, 28)
-            .padding(.vertical, 10)
+            // The time is the point of this label, and up to seven buttons share
+            // the row: fixedSize keeps it whole (owner, 2026-08-31: "you should
+            // be able to see the full time of any film on the play button").
+            Label(playLabel, systemImage: "play.fill").fixedSize()
         }
-        .buttonStyle(PrimaryCTAStyle(accent: accent))
-        .focusEffectDisabled()
+        .primaryButton()
         .disabled(item.videoURLParsed == nil)
         .focused($focusTarget, equals: .play)
     }
@@ -355,12 +334,8 @@ struct DetailView: View {
     private var favoriteButton: some View {
         Button(action: toggleFavorite) {
             Image(systemName: isFavorited ? "heart.fill" : "heart")
-                .font(.title2)
-                .foregroundStyle(isFavorited ? accent : .white)
-                .padding(18)
         }
-        .buttonStyle(CircleIconStyle())
-        .focusEffectDisabled()
+        .iconButton(isOn: isFavorited)
         .focused($focusTarget, equals: .favorite)
     }
 
@@ -372,12 +347,8 @@ struct DetailView: View {
                                           archiveID: item.archiveID)
                  SyncNudge.nudge(modelContext) } label: {
             Image(systemName: isWatched ? "checkmark.circle.fill" : "checkmark.circle")
-                .font(.title2)
-                .foregroundStyle(isWatched ? accent : .white)
-                .padding(18)
         }
-        .buttonStyle(CircleIconStyle())
-        .focusEffectDisabled()
+        .iconButton(isOn: isWatched)
         .focused($focusTarget, equals: .watched)
         .accessibilityLabel(isWatched ? "Mark as not watched" : "Mark as watched")
     }
@@ -393,12 +364,8 @@ struct DetailView: View {
             Task { await loadVersions() }
         } label: {
             Image(systemName: "rectangle.stack")
-                .font(.title2)
-                .foregroundStyle(chosenVersionName == nil ? .white : accent)
-                .padding(18)
         }
-        .buttonStyle(CircleIconStyle())
-        .focusEffectDisabled()
+        .iconButton(isOn: chosenVersionName != nil)
         .focused($focusTarget, equals: .versions)
         .accessibilityLabel("Choose version")
         // One sheet per BUTTON, which is the pattern every other action here
@@ -431,12 +398,8 @@ struct DetailView: View {
     private var shareButton: some View {
         Button { showShare = true } label: {
             Image(systemName: "square.and.arrow.up")
-                .font(.title2)
-                .foregroundStyle(.white)
-                .padding(18)
         }
-        .buttonStyle(CircleIconStyle())
-        .focusEffectDisabled()
+        .iconButton()
         .focused($focusTarget, equals: .share)
         .accessibilityLabel("Share")
         .sheet(isPresented: $showShare) { ShareSheet(item: item) }
@@ -447,12 +410,8 @@ struct DetailView: View {
     private var subtitlesButton: some View {
         Button { showGetSubtitles = true } label: {
             Image(systemName: "captions.bubble")
-                .font(.title2)
-                .foregroundStyle(.white)
-                .padding(18)
         }
-        .buttonStyle(CircleIconStyle())
-        .focusEffectDisabled()
+        .iconButton()
         .focused($focusTarget, equals: .subtitles)
         .accessibilityLabel("Find Subtitles")
         .sheet(isPresented: $showGetSubtitles) { GetSubtitlesView(item: item) }
@@ -462,12 +421,8 @@ struct DetailView: View {
     private var playlistButton: some View {
         Button { showAddPlaylist = true } label: {
             Image(systemName: "text.badge.plus")
-                .font(.title2)
-                .foregroundStyle(.white)
-                .padding(18)
         }
-        .buttonStyle(CircleIconStyle())
-        .focusEffectDisabled()
+        .iconButton()
         .focused($focusTarget, equals: .playlist)
         .accessibilityLabel("Add to Playlist")
         .sheet(isPresented: $showAddPlaylist) { AddToPlaylistSheet(archiveID: item.archiveID) }
@@ -519,6 +474,7 @@ struct DetailView: View {
                 } label: {
                     Label("Part of \(item.seriesTitle ?? "the series")", systemImage: "tv")
                 }
+                .secondaryButton()
             }
 
             // #4 (tvOS-DESIGN §2.3): tappable cast + crew — each opens a browse of
@@ -2573,16 +2529,12 @@ struct PlayerScreen: View {
                     setupPlayer()
                 } label: {
                     Label("Try Again", systemImage: "arrow.clockwise")
-                        .scaledFont(24, weight: .semibold)
-                        .padding(.horizontal, 28).padding(.vertical, 12)
                 }
-                .buttonStyle(.borderedProminent)
+                .primaryButton()
                 Button { dismiss() } label: {
                     Text("Back")
-                        .scaledFont(24, weight: .semibold)
-                        .padding(.horizontal, 28).padding(.vertical, 12)
                 }
-                .buttonStyle(BarButtonStyle())
+                .secondaryButton()
             }
             .padding(.top, 12)
         }
@@ -3206,7 +3158,8 @@ struct PersonChip: View {   // reused by SeriesDetailView's cast row
             }
             // #5: a circular focus style (glass + ring + scale), NOT .card — the
             // .card platter drew a distracting rounded rectangle behind the circle.
-            .buttonStyle(CircleIconStyle())
+            .buttonStyle(AvatarButtonStyle())
+            .focusEffectDisabled()
             .focused($isFocused)
 
             VStack(spacing: 4) {
@@ -3324,11 +3277,11 @@ struct ShareSheet: View {   // reused by SeriesDetailView (series + episodes)
 
             HStack(spacing: 24) {
                 Button("Done") { dismiss() }
-                    .buttonStyle(.borderedProminent)
+                    .primaryButton()
                     .focused($doneFocused)
                 if reportable {
                     Button(reporting ? "Share this film" : "Report a problem") { reporting.toggle() }
-                        .buttonStyle(.bordered)
+                        .secondaryButton()
                 }
             }
             .padding(.top, 8)

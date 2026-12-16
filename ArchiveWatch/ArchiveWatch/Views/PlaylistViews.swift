@@ -40,10 +40,9 @@ struct AddToPlaylistSheet: View {
                         .focused($nameFocused)
                     Button { createAndAdd() } label: {
                         Label("Create Playlist", systemImage: "plus.circle.fill")
-                            .font(.title3.weight(.semibold))
                             .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.borderedProminent)
+                    .primaryButton()
                     .disabled(newName.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
 
@@ -63,7 +62,7 @@ struct AddToPlaylistSheet: View {
                 Button { dismiss() } label: {
                     Text("Done").font(.title3.weight(.semibold)).frame(maxWidth: .infinity)
                 }
-                .buttonStyle(BarButtonStyle())
+                .secondaryButton()
                 .padding(.top, 12)
             }
             .frame(maxWidth: 1080, alignment: .leading)
@@ -144,7 +143,7 @@ struct PlaylistDetailView: View {
         _ = store.dbGeneration
         return store.dbStoredItems(playlist?.archiveIDs ?? [])
     }
-    private let cols = Array(repeating: GridItem(.fixed(210), spacing: 24), count: 6)
+    private let cols = Array(repeating: GridItem(.fixed(240), spacing: 32), count: 6)
 
     private func remove(_ archiveID: String) {
         guard let pl = playlist,
@@ -162,25 +161,23 @@ struct PlaylistDetailView: View {
             VStack(alignment: .leading, spacing: 24) {
                 HStack(spacing: 24) {
                     Text(playlist?.name ?? "Playlist")
-                        .scaledFont(48, weight: .heavy, design: .serif)
+                        .scaledFont(54, weight: .heavy, design: .serif)
                         .foregroundStyle(.white)
+                        .lineLimit(1)
+                        .padding(.trailing, 12)
                     if !items.isEmpty {
                         let titles = PlaylistPlay.playable(items)
                         if !titles.isEmpty {
                             Button { play(titles) } label: {
                                 Label("Play", systemImage: "play.fill")
-                                    .scaledFont(22, weight: .semibold)
-                                    .padding(.horizontal, 24).padding(.vertical, 12)
                             }
-                            .buttonStyle(.borderedProminent)
+                            .primaryButton()
                         }
                         if titles.count > 1 {
                             Button { playing = LineupRun(items: titles.shuffled(), start: 0) } label: {
                                 Label("Shuffle", systemImage: "shuffle")
-                                    .scaledFont(22, weight: .semibold)
-                                    .padding(.horizontal, 24).padding(.vertical, 12)
                             }
-                            .buttonStyle(.bordered)
+                            .secondaryButton()
                         }
 
                         // SHARE. A television has no share sheet and no
@@ -194,10 +191,8 @@ struct PlaylistDetailView: View {
                                                        archiveIDs: pl.archiveIDs) {
                             Button { shareURL = url.absoluteString } label: {
                                 Label("Share", systemImage: "qrcode")
-                                    .scaledFont(22, weight: .semibold)
-                                    .padding(.horizontal, 24).padding(.vertical, 12)
                             }
-                            .buttonStyle(.bordered)
+                            .secondaryButton()
                         }
                     }
                     Spacer()

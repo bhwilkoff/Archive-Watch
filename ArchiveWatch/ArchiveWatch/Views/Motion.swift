@@ -35,6 +35,9 @@ enum Motion {
     /// Focus scale factor for primary buttons.
     static let focusScaleButton: CGFloat = 1.06
 
+    /// A wide button grows as far at its ends as a round one does all over.
+    static let focusScaleWide: CGFloat = 1.03
+
     /// Focus scale factor for sidebar rows.
     static let focusScaleRow: CGFloat = 1.05
 }

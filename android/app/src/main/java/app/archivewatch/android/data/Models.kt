@@ -208,7 +208,7 @@ data class CatalogItem(
     /** "S1 · E17" / "Ep. 17" byline for an episode item, else null. */
     val episodeNumberLabel: String?
         get() = when {
-            seasonNumber != null && episodeNumber != null -> "S$seasonNumber · E$episodeNumber"
+            seasonNumber != null && episodeNumber != null -> episodeNumberLabel(seasonNumber, episodeNumber)
             episodeNumber != null -> "Ep. $episodeNumber"
             else -> null
         }
@@ -468,3 +468,9 @@ data class CollectionMeta(
     val category: String? = null,
 )
 
+/** Season 0 is where TVmaze files a show's specials: a label read "S0 · E0". */
+fun episodeNumberLabel(season: Int, episode: Int): String = when {
+    season != 0 -> "S$season · E$episode"
+    episode > 0 -> "Special $episode"
+    else -> "Special"
+}

@@ -155,8 +155,7 @@ struct TVShowsView: View {
                 } label: {
                     Label("TV Specials", systemImage: "tv")
                 }
-                .buttonStyle(BarButtonStyle())
-                .focusEffectDisabled()
+                .secondaryButton()
             }
             SortPicker(sort: $sort, shuffle: { shuffleSeed &+= 1 })
         }

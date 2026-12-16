@@ -20,7 +20,7 @@ struct PublicDomainView: View {
     private var entryYears: [Int] { Array(stride(from: thisYear, through: thisYear - 20, by: -1)) }
     private var pubYear: Int { PublicDomainDay.classYear(entering: entryYear) }
 
-    private let cols = Array(repeating: GridItem(.fixed(210), spacing: 24), count: 6)
+    private let cols = Array(repeating: GridItem(.fixed(240), spacing: 32), count: 6)
 
     var body: some View {
         ScrollView(.vertical, showsIndicators: false) {

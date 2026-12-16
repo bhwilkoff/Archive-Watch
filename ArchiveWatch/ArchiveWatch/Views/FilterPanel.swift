@@ -157,8 +157,7 @@ struct FilterButton: View {
             Label(isOpen ? "Hide Filters" : count == 0 ? "Filters" : "Filters (\(count))",
                   systemImage: "line.3.horizontal.decrease")
         }
-        .buttonStyle(BarButtonStyle())
-        .focusEffectDisabled()
+        .secondaryButton()
     }
 }
 #endif

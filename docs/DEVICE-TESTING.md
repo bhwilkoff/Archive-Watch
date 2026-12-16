@@ -314,7 +314,11 @@ Measured on Fireplace, 2026-11-04, each one read as a product defect first:
   press `up`, `right`, `select` inside one connection.
 - A launch with `--terminate-existing` over an open player can come up on the
   tvOS Home screen. Read the screen before pressing anything: a select there
-  opens whichever app has focus.
+  opens whichever app has focus. **The check must fail closed**: press only when
+  text expected from our own page is read off the screen. On 2026-12-16 a script
+  that pressed without looking opened the owner's Photos app and captured family
+  pictures (deleted). `frame_is_home_screen` is not that check: it answers "not
+  home" when it cannot read the frame, and it does not know other apps.
 
 ## 9. Severing the network without severing yourself
 

@@ -210,21 +210,15 @@ struct SeriesDetailView: View {
             if let upNext { playButton(upNext) }
             Button(action: toggleSeriesFavorite) {
                 Image(systemName: isSeriesFavorited ? "heart.fill" : "heart")
-                    .font(.title2)
-                    .foregroundStyle(isSeriesFavorited ? store.accentColor(forCategory: "tv-series") : .white)
-                    .padding(18)
             }
-            .buttonStyle(CircleIconStyle())
-            .focusEffectDisabled()
+            .iconButton(isOn: isSeriesFavorited)
             Button {
                 shareTarget = ShareTarget(id: seriesCard.archiveID,
                                           title: series?.title ?? seriesCard.title)
             } label: {
                 Image(systemName: "square.and.arrow.up")
-                    .font(.title2).foregroundStyle(.white).padding(18)
             }
-            .buttonStyle(CircleIconStyle())
-            .focusEffectDisabled()
+            .iconButton()
         }
         .padding(.top, 8)
         .focusSection()
@@ -239,26 +233,9 @@ struct SeriesDetailView: View {
         Button {
             playingEpisode = upNext.episode
         } label: {
-            HStack(spacing: 14) {
-                ZStack {
-                    Circle().fill(.white).frame(width: 36, height: 36)
-                    Image(systemName: "play.fill")
-                        .font(.system(size: 16, weight: .black))
-                        .foregroundStyle(store.accentColor(forCategory: "tv-series"))
-                        .offset(x: 1)
-                }
-                Text(upNext.label)
-                    .font(.title3.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .lineLimit(1)
-                    .fixedSize(horizontal: true, vertical: false)
-            }
-            .padding(.leading, 10)
-            .padding(.trailing, 28)
-            .padding(.vertical, 10)
+            Label(upNext.label, systemImage: "play.fill").fixedSize()
         }
-        .buttonStyle(PrimaryCTAStyle(accent: store.accentColor(forCategory: "tv-series")))
-        .focusEffectDisabled()
+        .primaryButton()
         .focused($playFocused)
         .layoutPriority(1)
     }

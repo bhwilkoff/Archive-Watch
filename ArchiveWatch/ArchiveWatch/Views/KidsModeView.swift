@@ -91,10 +91,8 @@ struct KidsModeView: View {
             Spacer()
             Button { playing = KidsLineup(items: store.kidsCartoonPool(limit: 300)) } label: {
                 Label("Play All", systemImage: "play.fill")
-                    .scaledFont(30, weight: .heavy, design: .rounded)
-                    .padding(.horizontal, 44).padding(.vertical, 24)
             }
-            .buttonStyle(.card)
+            .primaryButton()
             .focused($playAllFocused)
         }
         .padding(.horizontal, 80)
@@ -227,10 +225,8 @@ private struct KidsGroupView: View {
                         .foregroundStyle(.white)
                     Button { onPlay(group.items.shuffled()) } label: {
                         Label("Play All", systemImage: "play.fill")
-                            .scaledFont(24, weight: .heavy, design: .rounded)
-                            .padding(.horizontal, 30).padding(.vertical, 16)
                     }
-                    .buttonStyle(.card)
+                    .primaryButton()
                     Spacer()
                 }
                 .padding(.horizontal, 80)

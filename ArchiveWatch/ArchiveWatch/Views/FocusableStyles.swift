@@ -8,30 +8,6 @@ import SwiftUI
 // halo. Per docs/tvos-playbook.md §2.1: never .buttonStyle(.plain) —
 // it silently breaks focusability on tvOS.
 
-// MARK: - Poster-like content (shelves, grids)
-//
-// Poster tiles use the system .buttonStyle(.card) at call sites, not
-// this style — .card gives us Apple's parallax + focus ring for free.
-// Kept here for non-image tappable tiles.
-
-struct PosterButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        StyleBody(configuration: configuration)
-    }
-
-    struct StyleBody: View {
-        @Environment(\.isFocused) private var isFocused
-        let configuration: ButtonStyleConfiguration
-
-        var body: some View {
-            configuration.label
-                .scaleEffect(isFocused ? Motion.focusScalePoster : 1.0)
-                .shadow(color: .black.opacity(isFocused ? 0.45 : 0), radius: isFocused ? 24 : 0, y: isFocused ? 10 : 0)
-                .animation(Motion.focus, value: isFocused)
-        }
-    }
-}
-
 // MARK: - Chip / filter bubble
 
 struct ChipButtonStyle: ButtonStyle {
@@ -67,43 +43,83 @@ struct ChipButtonStyle: ButtonStyle {
     }
 }
 
-// MARK: - Primary CTA (Play, Roll Again, etc.)
+/// Brand chrome (Decision 013).
+enum Brand {
+    static let primary = Color(hex: "#FF5C35") ?? .orange
+}
+
+// MARK: - The three buttons (tvOS-DESIGN §5.3)
+//
+// A call site says which button it is and what it says. Font, padding, color
+// and size live here: when each site brought its own, Play's icon touched its
+// edge, five icon circles had five diameters, and Play was blue on one page
+// and the film's category color on another.
+
+extension View {
+    /// The one thing this page is for. Orange everywhere.
+    func primaryButton() -> some View { buttonStyle(PrimaryCTAStyle()).focusEffectDisabled() }
+    /// Any other button with words.
+    func secondaryButton() -> some View { buttonStyle(BarButtonStyle()).focusEffectDisabled() }
+    /// An action that is only a symbol. `isOn`: it is set (favorited, watched).
+    func iconButton(isOn: Bool = false) -> some View {
+        buttonStyle(CircleIconStyle(isOn: isOn)).focusEffectDisabled()
+    }
+}
 
 struct PrimaryCTAStyle: ButtonStyle {
-    let accent: Color
-
-    func makeBody(configuration: Configuration) -> some View {
-        StyleBody(configuration: configuration, accent: accent)
-    }
+    func makeBody(configuration: Configuration) -> some View { StyleBody(configuration: configuration) }
 
     struct StyleBody: View {
         @Environment(\.isFocused) private var isFocused
+        @Environment(\.isEnabled) private var isEnabled
         let configuration: ButtonStyleConfiguration
-        let accent: Color
 
         var body: some View {
             configuration.label
-                .glassEffect(.regular.tint(accent).interactive(), in: Capsule())
-                .overlay(
-                    Capsule().strokeBorder(
-                        isFocused ? Color.white : Color.white.opacity(0.2),
-                        lineWidth: isFocused ? 3 : 1
-                    )
-                )
-                .scaleEffect(isFocused ? Motion.focusScaleButton : 1.0)
-                .shadow(color: accent.opacity(isFocused ? 0.55 : 0.25),
-                        radius: isFocused ? 28 : 16, y: 6)
+                .font(.title3.weight(.semibold))
+                .lineLimit(1)
+                .foregroundStyle(.white)
+                .padding(.horizontal, 36)
+                .frame(minHeight: CircleIconStyle.diameter)
+                .background(Brand.primary, in: Capsule())
+                .overlay(Capsule().strokeBorder(.white, lineWidth: isFocused ? 4 : 0))
+                .opacity(isEnabled ? 1 : 0.4)
+                .scaleEffect(isFocused ? Motion.focusScaleWide : 1.0)
+                .shadow(color: .black.opacity(isFocused ? 0.5 : 0), radius: 18, y: 8)
                 .animation(Motion.focus, value: isFocused)
         }
     }
 }
-
-// MARK: - Icon-only circular button (Favorite heart)
 
 struct CircleIconStyle: ButtonStyle {
+    static let diameter: CGFloat = 84
+    var isOn = false
+
     func makeBody(configuration: Configuration) -> some View {
-        StyleBody(configuration: configuration)
+        StyleBody(configuration: configuration, isOn: isOn)
     }
+
+    struct StyleBody: View {
+        @Environment(\.isFocused) private var isFocused
+        let configuration: ButtonStyleConfiguration
+        let isOn: Bool
+
+        var body: some View {
+            configuration.label
+                .labelStyle(.iconOnly)
+                .font(.system(size: 34, weight: .medium))
+                .foregroundStyle(isOn ? Brand.primary : isFocused ? .black : .white)
+                .frame(width: CircleIconStyle.diameter, height: CircleIconStyle.diameter)
+                .background(Color.white.opacity(isFocused ? 1 : 0.16), in: Circle())
+                .scaleEffect(isFocused ? Motion.focusScaleButton : 1.0)
+                .animation(Motion.focus, value: isFocused)
+        }
+    }
+}
+
+/// A round picture that can be opened: a ring and a lift, no fill of its own.
+struct AvatarButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View { StyleBody(configuration: configuration) }
 
     struct StyleBody: View {
         @Environment(\.isFocused) private var isFocused
@@ -111,25 +127,13 @@ struct CircleIconStyle: ButtonStyle {
 
         var body: some View {
             configuration.label
-                .glassEffect(.regular.interactive(), in: Circle())
-                .overlay(
-                    Circle().strokeBorder(
-                        isFocused ? Color.white : Color.white.opacity(0.15),
-                        lineWidth: isFocused ? 3 : 1
-                    )
-                )
+                .overlay(Circle().strokeBorder(.white, lineWidth: isFocused ? 4 : 0))
                 .scaleEffect(isFocused ? Motion.focusScaleButton : 1.0)
                 .animation(Motion.focus, value: isFocused)
         }
     }
 }
 
-// Legible utility / chrome button for dark surfaces (Channels header, failure
-// screens, sheet secondaries). Guarantees contrast in BOTH focus states:
-// unfocused = white text on a faint capsule (reads on dark chrome); focused =
-// black text on a solid white capsule. Replaces the system `.bordered` (which
-// rendered low-contrast ACCENT text on dark) and the `.tint(.white)` hack (which
-// produced white-text-on-white-fill when focused).
 // MARK: - Reading block
 //
 // For long-form text a viewer must be able to reach, scroll to and READ: a
@@ -177,6 +181,8 @@ struct ReadingCardStyle: ButtonStyle {
     }
 }
 
+/// Secondary: white on a faint capsule, black on solid white when focused. The
+/// system `.bordered` drew low-contrast accent text on these dark pages.
 struct BarButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         StyleBody(configuration: configuration)
@@ -184,20 +190,21 @@ struct BarButtonStyle: ButtonStyle {
 
     struct StyleBody: View {
         @Environment(\.isFocused) private var isFocused
+        @Environment(\.isEnabled) private var isEnabled
         let configuration: ButtonStyleConfiguration
 
         var body: some View {
             configuration.label
+                .font(.callout.weight(.semibold))
+                .lineLimit(1)
                 .padding(.horizontal, 28)
                 .padding(.vertical, 14)
+                .opacity(isEnabled ? 1 : 0.4)
                 .foregroundStyle(isFocused ? Color.black : Color.white)
                 .background(
                     isFocused ? AnyShapeStyle(Color.white)
                               : AnyShapeStyle(Color.white.opacity(0.16)),
                     in: Capsule()
-                )
-                .overlay(
-                    Capsule().strokeBorder(Color.white.opacity(isFocused ? 0 : 0.28), lineWidth: 1)
                 )
                 .scaleEffect(isFocused ? Motion.focusScaleButton : 1.0)
                 .animation(Motion.focus, value: isFocused)

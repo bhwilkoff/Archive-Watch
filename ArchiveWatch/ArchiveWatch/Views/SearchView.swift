@@ -68,7 +68,7 @@ struct SearchView: View {
         return type.split(separator: "-").map(\.capitalized).joined(separator: " ")
     }
 
-    private let cols = Array(repeating: GridItem(.fixed(210), spacing: 24), count: 6)
+    private let cols = Array(repeating: GridItem(.fixed(200), spacing: 33), count: 7)
 
     var body: some View {
         ScrollView(.vertical, showsIndicators: false) {
@@ -108,7 +108,7 @@ struct SearchView: View {
                                 }
                                 if episodeResults.count > 5 && !allEpisodes {
                                     Button("Show all \(episodeResults.count) episodes") { allEpisodes = true }
-                                        .font(.callout.weight(.semibold))
+                                        .secondaryButton()
                                         .padding(.top, 60)
                                 }
                             }.padding(.vertical, 8)

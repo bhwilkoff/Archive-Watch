@@ -26,10 +26,8 @@ struct PartyView: View {
 
                 Button { playing = ModeLineupBox(items: store.partyLineup()) } label: {
                     Label("Start Party Play", systemImage: "sparkles.tv.fill")
-                        .font(.title2.weight(.bold))
-                        .padding(.horizontal, 44).padding(.vertical, 22)
                 }
-                .buttonStyle(.card)
+                .primaryButton()
                 .focused($startFocused)
                 .padding(.horizontal, 80)
 
@@ -75,10 +73,8 @@ struct ScreensaverHomeView: View {
 
                 Button { showSaver = true } label: {
                     Label("Start Screensaver", systemImage: "photo.stack.fill")
-                        .font(.title2.weight(.bold))
-                        .padding(.horizontal, 44).padding(.vertical, 22)
                 }
-                .buttonStyle(.card)
+                .primaryButton()
                 .focused($startFocused)
                 .padding(.horizontal, 80)
 

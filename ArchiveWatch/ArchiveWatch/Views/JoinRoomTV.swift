@@ -107,10 +107,10 @@ struct JoinRoomTV: View {
                 }
                 HStack(spacing: 20) {
                     Button("Delete") { if !typed.isEmpty { typed.removeLast(); problem = nil } }
-                        .buttonStyle(.bordered)
+                        .secondaryButton()
                         .disabled(typed.isEmpty)
                     Button("Cancel") { router.tab = .home }
-                        .buttonStyle(.bordered)
+                        .secondaryButton()
                 }
                 .padding(.top, 6)
             }

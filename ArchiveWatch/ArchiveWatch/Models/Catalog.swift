@@ -570,7 +570,7 @@ struct Catalog: Decodable, Sendable {
 
         /// "S1 · E17" / "Ep. 17" byline for an episode item, else nil.
         var episodeNumberLabel: String? {
-            if let s = seasonNumber, let e = episodeNumber { return "S\(s) · E\(e)" }
+            if let s = seasonNumber, let e = episodeNumber { return EpisodeNumber.label(season: s, episode: e) }
             if let e = episodeNumber { return "Ep. \(e)" }
             return nil
         }
@@ -829,7 +829,7 @@ struct Episode: Decodable, Sendable, Hashable, Identifiable {
     /// Compact label like "S1 · E2" or "Ep. 12" when season is unknown.
     var numberLabel: String? {
         if let s = seasonNumber, let e = episodeNumber {
-            return "S\(s) · E\(e)"
+            return EpisodeNumber.label(season: s, episode: e)
         }
         if let e = episodeNumber { return "Ep. \(e)" }
         return nil
@@ -852,3 +852,10 @@ struct EpisodeContext: Hashable, Sendable, Identifiable {
     var id: String { episode.archiveID }
 }
 
+/// Season 0 is where TVmaze files a show's specials: a label read "S0 · E0".
+enum EpisodeNumber {
+    static func label(season: Int, episode: Int, separator: String = " · ") -> String {
+        if season == 0 { return episode > 0 ? "Special \(episode)" : "Special" }
+        return "S\(season)\(separator)E\(episode)"
+    }
+}

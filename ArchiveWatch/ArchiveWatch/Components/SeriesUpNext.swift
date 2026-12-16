@@ -13,7 +13,7 @@ struct SeriesUpNext: Equatable {
 
     var label: String {
         if let s = episode.seasonNumber, let e = episode.episodeNumber {
-            return "\(verb.rawValue) S\(s), E\(e)"
+            return "\(verb.rawValue) \(EpisodeNumber.label(season: s, episode: e, separator: ", "))"
         }
         if let e = episode.episodeNumber { return "\(verb.rawValue) Episode \(e)" }
         return verb.rawValue
@@ -23,7 +23,9 @@ struct SeriesUpNext: Equatable {
     static func compute(for series: Series?, in context: ModelContext) -> SeriesUpNext? {
         let episodes = (series?.seasons ?? []).flatMap(\.episodes)
             .filter { $0.videoURLParsed != nil }
-        guard let first = episodes.first else { return nil }
+        // A show starts at its first numbered episode, not at a special filed
+        // in season 0 ahead of it.
+        guard let first = episodes.first(where: { $0.seasonNumber != 0 }) ?? episodes.first else { return nil }
         let ids = episodes.map(\.archiveID)
         let seen = (try? context.fetch(FetchDescriptor<WatchProgress>(
             predicate: #Predicate { ids.contains($0.archiveID) }))) ?? []

@@ -123,21 +123,15 @@ struct EpisodePlayerScreen: View {
                     setupPlayer(for: currentEpisode)
                 } label: {
                     Label("Try Again", systemImage: "arrow.clockwise")
-                        .font(.system(size: 24, weight: .semibold))
-                        .padding(.horizontal, 28)
-                        .padding(.vertical, 12)
                 }
-                .buttonStyle(.borderedProminent)
+                .primaryButton()
 
                 Button {
                     dismiss()
                 } label: {
                     Text("Back")
-                        .font(.system(size: 24, weight: .semibold))
-                        .padding(.horizontal, 28)
-                        .padding(.vertical, 12)
                 }
-                .buttonStyle(BarButtonStyle())
+                .secondaryButton()
             }
             .padding(.top, 12)
         }

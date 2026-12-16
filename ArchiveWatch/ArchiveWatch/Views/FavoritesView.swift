@@ -36,7 +36,7 @@ struct FavoritesView: View {
         return store.dbStoredItems(favorites.map(\.archiveID)).map(\.item)
     }
 
-    private let cols = Array(repeating: GridItem(.fixed(210), spacing: 24), count: 6)
+    private let cols = Array(repeating: GridItem(.fixed(200), spacing: 33), count: 7)
 
     var body: some View {
         ScrollView(.vertical, showsIndicators: false) {
@@ -124,13 +124,8 @@ struct FavoritesView: View {
                 router.tab = .browse
             } label: {
                 Text("Browse the Collection")
-                    .font(.title3.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 36)
-                    .padding(.vertical, 18)
             }
-            .buttonStyle(PrimaryCTAStyle(accent: Color(hex: "#FF5C35") ?? .orange))
-            .focusEffectDisabled()
+            .primaryButton()
             .focused($browseFocused)
             .padding(.top, 12)
         }

@@ -101,9 +101,11 @@ struct GetSubtitlesView: View {
             switch finder.phase {
             case .ready(let message):
                 row("checkmark.circle.fill", message, tint: .green)
+                #if !os(tvOS)   // the Apple TV's one Done is at the foot of the sheet
                 Button("Done") { dismiss() }
-                    .buttonStyle(.borderedProminent)
+                    .primaryButton()
                     .focused($doneFocused)
+                #endif
 
             case .failed(let message):
                 row("exclamationmark.triangle", message, tint: .orange)
@@ -148,7 +150,7 @@ struct GetSubtitlesView: View {
             // nothing else here is focusable — without this the only way out of
             // this screen was the Menu button.
             Button("Done") { dismiss() }
-                .buttonStyle(.borderedProminent)
+                .primaryButton()
                 .focused($doneFocused)
             #endif
         }
@@ -230,7 +232,7 @@ struct GetSubtitlesView: View {
                     } label: {
                         Label("Search OpenSubtitles", systemImage: "text.magnifyingglass")
                     }
-                    .buttonStyle(.borderedProminent)
+                    .primaryButton()
                     .disabled(!SubtitleFinder.canSearch(item))
                     row("info.circle",
                         SubtitleFinder.canSearch(item)

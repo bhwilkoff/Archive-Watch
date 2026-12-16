@@ -218,6 +218,11 @@ including a Menu in a page header, is **secondary** (`BarButtonStyle`: neutral
 capsule, white with black text when focused). An action that is only a symbol is
 **icon** (`CircleIconStyle`, one fixed diameter). A label never draws its own
 background inside a styled button: that is how Sort became a capsule in a capsule.
+Call sites say `.primaryButton()`, `.secondaryButton()` or `.iconButton(isOn:)` and
+nothing about type, padding or color (`FocusableStyles.swift`; iPhone and Mac use
+the same names, `Components/ButtonRoles.swift`). The primary keeps its orange when
+focused and takes a white ring; the others fill white. An icon that is set
+(favorited, watched) is the filled symbol in orange.
 
 5.4 **A choice has four looks, not two.** Unset, set, focused, and focused-and-set
 are all different (`ChipButtonStyle`, `FilterRowStyle`): focus is the white fill,
@@ -235,8 +240,9 @@ other; a list offers only values that give results, each with its count; the fil
 update at once, with no Apply (people here are exploring); Clear all appears once
 anything is set. Same component on Movies and TV Shows.
 
-5.6 **A poster grid fills the width between the margins**: seven 200pt posters, or
-five beside an open panel; six 240pt on TV Shows, four beside the panel.
+5.6 **A poster grid fills the width between the margins**: seven 200pt posters (Movies,
+Search, Library), six 240pt (TV Shows, playlists, Public Domain Day), or
+five and four beside an open panel.
 
 ---
 
