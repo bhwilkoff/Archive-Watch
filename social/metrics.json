@@ -8868,6 +8868,37 @@
     "reposts": 0,
     "replies": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4pfravk3j2v",
+   "platform": "bluesky",
+   "id": "BillSpragueCollection-MADAMEBUTTERFLY-1915-MaryPickfordRarity",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-15T12:02:10.733848+00:00",
+   "sampled": "2026-12-16T10:19:20.892808+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117790223473333592",
+   "platform": "mastodon",
+   "id": "BillSpragueCollection-MADAMEBUTTERFLY-1915-MaryPickfordRarity",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-15T12:02:10.733848+00:00",
+   "sampled": "2026-12-16T10:19:20.892808+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
   }
  ]
 }
