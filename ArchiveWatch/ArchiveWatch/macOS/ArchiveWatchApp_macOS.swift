@@ -58,6 +58,7 @@ struct ArchiveWatchMacApp: App {
         }
         URLCache.shared = URLCache(memoryCapacity: 64_000_000, diskCapacity: 400_000_000)
         modelContainer = Self.makeModelContainer()
+        PublicDomainReminders.shared.start { MacIntentInbox.shared.openPublicDomainDay = true }
         #if DEBUG
         // AW_KEYCHAIN_PROBE=1 — settles §6.1 on macOS from INSIDE the signed,
         // sandboxed app, which §9.rrr showed is the only place it can be
@@ -230,6 +231,7 @@ struct ArchiveWatchMacApp: App {
         }
         let parts = url.pathComponents.filter { $0 != "/" }
         let host = url.host
+        if host == "publicdomain" { router.path.append(PublicDomainRoute()); return }
         if host == "surprise" || host == "random"
             || parts.contains("surprise") || parts.contains("random") {
             if let item = store.randomFeatureFilm() { router.openDetail(item) }

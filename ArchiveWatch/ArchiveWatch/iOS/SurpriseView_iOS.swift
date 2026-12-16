@@ -117,33 +117,30 @@ private struct SurpriseTile: View {
 // MARK: - Public Domain Day (#15)
 
 // A work published in year Y is protected through December 31 of Y+95 and
-// enters the US public domain on January 1 of Y+96 (Decision 137). Year chips
-// pick the entry year; the grid shows that class.
+// enters the US public domain on January 1 of Y+96 (Decision 137). The chips are
+// the years the films were made, as printed under them (iOS-DESIGN §4.4b).
 struct PublicDomainRoute: Hashable {}
 
 struct PublicDomainView: View {
     @Environment(AppStore.self) private var store
     @Environment(Router.self) private var router
 
-    /// This year's entry year, on the rights audit's own calendar.
-    private let thisYear = StudioRights.lastPublicDomainYear() + 96
-    @State private var entryYear = 0
+    @State private var year = PublicDomainDay.currentClass()
     @State private var items: [Catalog.Item] = []
 
-    private var entryYears: [Int] { Array(stride(from: thisYear, through: thisYear - 20, by: -1)) }
-    private var pubYear: Int { entryYear - 96 }
     @Environment(\.horizontalSizeClass) private var hSize
     private var cols: [GridItem] { .posterGrid(hSize) }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("The Class of \(String(pubYear)) — works that entered the U.S. public domain on January 1, \(String(entryYear)).")
+                PublicDomainReminderCard().padding(.horizontal)
+                yearChips
+                Text(PublicDomainDay.sentence(year))
                     .font(.subheadline).foregroundStyle(.secondary)
                     .padding(.horizontal)
-                yearChips
                 if items.isEmpty {
-                    ContentUnavailableView("Nothing from \(String(pubYear)) yet", systemImage: "film",
+                    ContentUnavailableView("Nothing from \(String(year)) yet", systemImage: "film",
                         description: Text("No titles from that year are in the catalog."))
                         .padding(.top, 24)
                 } else {
@@ -160,19 +157,17 @@ struct PublicDomainView: View {
         }
         .navigationTitle("Public Domain Day")
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear {
-            if entryYear == 0 { entryYear = thisYear }
-            reload()
-        }
-        .onChange(of: entryYear) { reload() }
+        .onAppear { reload() }
+        .onChange(of: year) { reload() }
+        .onChange(of: store.dbVersion) { reload() }
     }
 
     private var yearChips: some View {
         ScrollView(.horizontal) {
             HStack(spacing: 8) {
-                ForEach(entryYears, id: \.self) { ey in
-                    let on = ey == entryYear
-                    Button(String(ey)) { entryYear = ey }
+                ForEach(PublicDomainDay.classes(), id: \.self) { y in
+                    let on = y == year
+                    Button(String(y)) { year = y }
                         .buttonStyle(ChipStyle(isOn: on))
                         .accessibilityAddTraits(on ? .isSelected : [])
                 }
@@ -183,9 +178,7 @@ struct PublicDomainView: View {
     }
 
     private func reload() {
-        guard pubYear > 1870 else { items = []; return }
-        // A surface that picks films for the viewer (Decisions 149 / 156).
-        items = store.browse(year: pubYear, sort: .popular, limit: 200).filter(\.isRecommendable)
+        items = PublicDomainDay.titles(store.browse(year: year, sort: .popular, limit: 1500))
     }
 }
 

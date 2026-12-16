@@ -355,6 +355,8 @@ or tvOS rule, that inversion is deliberate — do not "harmonize" them.
   `ChoiceChip`, which marks the one chosen. Library's five tabs fit a phone at the default
   text size. Public Domain Day and Cartoons open from Surprise, under those names, as on
   every app; on a television Public Domain Day's chips are its years and its sort a button.
+**Public Domain Day** (2026-12-16, one page on every app; the rule is here and in the other two design docs). Chips are the years the films were MADE, as printed under them, newest class to 1923: no class entered by age between 1998 and 2019. The sentence says when each entered. Until January 1 a phone, tablet or Mac offers **Remind Me**: three reminders kept on the device, in the owner's words (`docs/PUBLIC-DOMAIN-DAY-COPY.md`), never a fourth, with a way to turn them off; a refusal names itself and opens Settings. A television has no notifications and shows no button. The page leaves out what is never recommended (Decision 149).
+
 - **§6.3 M3 typography styles only** — `headlineSmall`, `titleMedium`,
   `bodyMedium/Small`, `labelMedium/Small` with weight modifiers; six
   hierarchy levels, refuse a seventh (CLAUDE.md density rule).

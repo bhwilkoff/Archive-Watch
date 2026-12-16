@@ -270,21 +270,19 @@ struct PublicDomainRoute: Hashable {}
 struct PublicDomainView: View {
     @Environment(AppStore.self) private var store
 
-    private let thisYear = Calendar.current.component(.year, from: Date())
-    @State private var entryYear = 0
+    @State private var year = PublicDomainDay.currentClass()
     @State private var items: [Catalog.Item] = []
 
-    private var entryYears: [Int] { Array(stride(from: thisYear, through: thisYear - 20, by: -1)) }
-    private var pubYear: Int { entryYear - 96 }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("The Class of \(String(pubYear)) — works that entered the U.S. public domain on January 1, \(String(entryYear)).")
-                .font(.title3).foregroundStyle(.secondary)
-                .padding([.horizontal, .top], 24)
+            PublicDomainReminderCard().frame(maxWidth: 420).padding([.horizontal, .top], 24)
             yearChips.padding(.horizontal, 24).padding(.vertical, 12)
+            Text(PublicDomainDay.sentence(year))
+                .font(.title3).foregroundStyle(.secondary)
+                .padding(.horizontal, 24).padding(.bottom, 8)
             if items.isEmpty && store.isReady {
-                ContentUnavailableView("Nothing from \(String(pubYear)) yet", systemImage: "film",
+                ContentUnavailableView("Nothing from \(String(year)) yet", systemImage: "film",
                     description: Text("No titles from that year are in the catalog."))
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
@@ -292,17 +290,16 @@ struct PublicDomainView: View {
             }
         }
         .navigationTitle("Public Domain Day")
-        .task { if entryYear == 0 { entryYear = thisYear } }
-        .task(id: entryYear) { reload() }
+        .task(id: [year, store.dbVersion]) { reload() }
     }
 
     private var yearChips: some View {
         ScrollView(.horizontal) {
             HStack(spacing: 8) {
-                ForEach(entryYears, id: \.self) { ey in
-                    let on = ey == entryYear
-                    Button { entryYear = ey } label: {
-                        Text(String(ey)).font(.callout.weight(.semibold))
+                ForEach(PublicDomainDay.classes(), id: \.self) { y in
+                    let on = y == year
+                    Button { year = y } label: {
+                        Text(String(y)).font(.callout.weight(.semibold))
                             .padding(.horizontal, 14).padding(.vertical, 6)
                             .background(on ? Color.accentColor : Color.secondary.opacity(0.15), in: .capsule)
                             .foregroundStyle(on ? .white : .primary)
@@ -315,8 +312,8 @@ struct PublicDomainView: View {
     }
 
     private func reload() {
-        guard pubYear > 1870, store.isReady else { items = []; return }
-        items = store.browse(year: pubYear, sort: .popular, limit: 200)
+        guard store.isReady else { items = []; return }
+        items = PublicDomainDay.titles(store.browse(year: year, sort: .popular, limit: 1500))
     }
 }
 #endif

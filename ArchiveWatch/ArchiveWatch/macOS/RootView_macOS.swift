@@ -138,6 +138,11 @@ struct RootView: View {
         // shape as the join above, so a cold launch still lands on the film.
         .task(id: store.dbVersion) { routeIntentFilm() }
         .onChange(of: MacIntentInbox.shared.openItemID) { routeIntentFilm() }
+        .onChange(of: MacIntentInbox.shared.openPublicDomainDay, initial: true) { _, open in
+            guard open else { return }
+            MacIntentInbox.shared.openPublicDomainDay = false
+            router.path.append(PublicDomainRoute())
+        }
     }
 
     private func routeIntentFilm() {

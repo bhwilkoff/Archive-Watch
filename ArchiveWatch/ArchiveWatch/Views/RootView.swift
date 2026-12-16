@@ -326,6 +326,10 @@ struct RootView: View {
                 router.tab = .home
                 router.homePath.append(film)
             }
+        case .publicDomainDay:
+            router.tab = .home
+            router.homePath = NavigationPath()
+            router.homePath.append(PublicDomainRoute())
         case .randomCategory:
             if let category = store.featured?.categories.randomElement() {
                 router.browsePath = NavigationPath()

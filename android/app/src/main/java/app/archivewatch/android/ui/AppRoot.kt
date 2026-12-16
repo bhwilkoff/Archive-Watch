@@ -92,6 +92,7 @@ fun AppRoot(container: AppContainer) {
                     "cartoons" -> nav.push(Route.Cartoon)
                     "settings" -> nav.push(Route.Settings)
                     "party" -> nav.push(Route.Party)
+                    "publicdomain" -> nav.push(publicDomainDayRoute())
                 }
             }
         }

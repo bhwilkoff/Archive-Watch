@@ -274,6 +274,7 @@ fun FilteredGridScreen(container: AppContainer, nav: Nav, route: Route.Filtered)
                 meta = when {
                     items == null -> "Loading…"
                     rows.isEmpty() -> "No titles match this filter in the catalog."
+                    route.pdExplorer -> app.archivewatch.android.data.PublicDomainDay.sentence(pdYearShown ?: route.year ?: 0)
                     else -> (total ?: rows.size).let { n -> "%,d %s".format(n, if (n == 1) "title" else "titles") }
                 },
                 compact = true,
@@ -299,7 +300,7 @@ fun FilteredGridScreen(container: AppContainer, nav: Nav, route: Route.Filtered)
                                  focusRequester = if (s.ordinal == 0) firstChip else null) { onSort(s) }
                 }
                 if (route.pdExplorer && route.year != null) {
-                    items((0..9).map { route.year - it }, key = { "y" + it }) { y ->
+                    items(app.archivewatch.android.data.PublicDomainDay.classes(), key = { "y" + it }) { y ->
                         TvRefineChip(y.toString(), pdYearShown == y,
                                      focusRequester = if (y == route.year) firstChip else null) { pdYearShown = y }
                     }
@@ -335,12 +336,13 @@ fun FilteredGridScreen(container: AppContainer, nav: Nav, route: Route.Filtered)
             // Outside the loading state: inside it the years vanished on every
             // tap and came back scrolled to the start.
             if (route.pdExplorer && route.year != null) {
+                app.archivewatch.android.ui.PublicDomainReminderCard(Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
                 LazyRow(
                     contentPadding = PaddingValues(horizontal = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.padding(top = 4.dp, bottom = 4.dp),
                 ) {
-                    items((0..9).map { route.year - it }, key = { it }) { y ->
+                    items(app.archivewatch.android.data.PublicDomainDay.classes(), key = { it }) { y ->
                         FilterChip(
                             selected = pdYearShown == y,
                             onClick = { pdYearShown = y },
@@ -348,6 +350,12 @@ fun FilteredGridScreen(container: AppContainer, nav: Nav, route: Route.Filtered)
                         )
                     }
                 }
+                Text(
+                    app.archivewatch.android.data.PublicDomainDay.sentence(pdYearShown ?: route.year),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                )
             }
             val list = items
             if (list == null) { LoadingBox(); return@Column }

@@ -11,6 +11,7 @@ struct ArchiveWatchApp: App {
     init() {
         URLCache.shared = URLCache(memoryCapacity: 64_000_000, diskCapacity: 400_000_000)
         modelContainer = Self.makeModelContainer()
+        PublicDomainReminders.shared.start { IntentInbox.shared.request = .publicDomainDay }
     }
 
     var body: some Scene {

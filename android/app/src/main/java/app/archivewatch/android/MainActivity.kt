@@ -260,6 +260,11 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
                 }.start()
             }
         }
+        // DEBUG `--ez aw_remind_now true`: show the first Public Domain Day
+        // reminder now, so its words and its tap can be seen before December 30.
+        if (BuildConfig.DEBUG && intent?.getBooleanExtra("aw_remind_now", false) == true) {
+            app.archivewatch.android.data.PublicDomainReminders.run { show(this@MainActivity, all[0].id) }
+        }
         if (intent?.getBooleanExtra("aw_focus_log", false) == true) {
             app.archivewatch.android.ui.tv.TvFocusLogging = true
         }
@@ -293,7 +298,7 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
         // that guesses, and it is a real deep link for a viewer too.
         if (uri.scheme == "archivewatch" && uri.host in setOf(
                 "surprise", "channels", "search", "collections", "cartoons",
-                "library", "settings", "party",
+                "library", "settings", "party", "publicdomain",
             )
         ) {
             DeepLinks.pendingAction.value = uri.host

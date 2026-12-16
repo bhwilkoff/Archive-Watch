@@ -121,6 +121,7 @@ fun TvAppRoot(container: AppContainer) {
                     "cartoons" -> nav.push(Route.Cartoon)
                     "settings" -> nav.push(Route.Settings)
                     "party" -> nav.push(Route.Party)
+                    "publicdomain" -> nav.push(app.archivewatch.android.ui.publicDomainDayRoute())
                 }
             }
         }

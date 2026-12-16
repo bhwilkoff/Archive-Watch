@@ -1362,6 +1362,23 @@ final class AuditUITests: XCTestCase {
 
     /// iOS-DESIGN §4.2a: filters combine, a list's count is the grid it opens,
     /// and a set filter is removed by its own chip.
+    /// Public Domain Day: one page on every app. Remind Me is seen and not
+    /// pressed: its permission prompt is the phone's owner's to answer.
+    func test_51_publicDomainDay() {
+        launch(["AW_NO_SYNC": "1"])
+        goTab("Home")
+        app.buttons["Surprise me"].firstMatch.tap(); sleep(2)
+        let tile = app.buttons["Public Domain Day"].firstMatch
+        XCTAssertTrue(tile.waitForExistence(timeout: 10)); tile.tap(); sleep(3)
+        snap("pdday-1")
+        XCTAssertTrue(app.buttons["Remind Me"].exists || app.buttons["Turn Off"].exists, "the reminders are offered")
+        app.buttons["1926"].firstMatch.tap(); sleep(2)
+        snap("pdday-2")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'January 1, 2022'")).firstMatch.exists,
+                      "1926's films entered in 2022")
+        XCTAssertFalse(app.buttons["1922"].exists, "no class before 1923 entered on a January 1")
+    }
+
     /// The guide grid: later programs stand further right, and the view the
     /// phone was left on is put back.
     func test_50_guideKeepsTime() {

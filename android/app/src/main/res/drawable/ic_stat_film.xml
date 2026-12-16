@@ -1,0 +1,6 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <!-- A strip of film: a frame between two rows of holes. -->
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+        android:pathData="M5,3h14a2,2 0 0 1 2,2v14a2,2 0 0 1 -2,2h-14a2,2 0 0 1 -2,-2v-14a2,2 0 0 1 2,-2z M5,5h2v2h-2z M5,9h2v2h-2z M5,13h2v2h-2z M5,17h2v2h-2z M17,5h2v2h-2z M17,9h2v2h-2z M17,13h2v2h-2z M17,17h2v2h-2z M9,6h6v5h-6z M9,13h6v5h-6z"/>
+</vector>

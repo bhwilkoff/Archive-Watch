@@ -23,6 +23,7 @@ final class IntentInbox {
         case randomCategory        // open a random category's browse view
         case openItem(String)      // open a specific title by archiveID (deep link / Top Shelf)
         case playItem(String)      // open AND start playing (Top Shelf Play button, resume)
+        case publicDomainDay       // the page (a reminder's tap, or the link)
         case openSharedList(PlaylistShare.Shared)   // a playlist someone sent as a link
     }
 
@@ -52,6 +53,7 @@ final class IntentInbox {
         case "item":   return id(url).map { .openItem($0) }
         case "play":   return id(url).map { .playItem($0) }
         case "surprise":        return .surprise
+        case "publicdomain":    return .publicDomainDay
         case "random":          return .randomFilm
         case "randomcategory":  return .randomCategory
         default:                return nil

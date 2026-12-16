@@ -274,6 +274,18 @@ enum PublicDomainDay {
     /// The January 1 this year's class entered.
     static func currentEntryYear(now: Date = Date()) -> Int { currentClass(now: now) + 96 }
 
+    /// The classes a Public Domain Day brought, newest first. Nothing entered by
+    /// age between 1998 and 2019 (the Copyright Term Extension Act), so 1923 is
+    /// the first; the page had said 1922's films entered on January 1, 2018.
+    static func classes(now: Date = Date()) -> [Int] {
+        Array(stride(from: currentClass(now: now), through: firstClass, by: -1))
+    }
+    static let firstClass = 1923
+
+    static func sentence(_ year: Int) -> String {
+        "The Class of \(String(year)) — works that entered the U.S. public domain on January 1, \(String(year + 96))."
+    }
+
     /// A class as the explorer and the Home shelf show it: never a title the
     /// catalog keeps out of recommendations (Decisions 149/156).
     static func titles(_ items: [Catalog.Item]) -> [Catalog.Item] {

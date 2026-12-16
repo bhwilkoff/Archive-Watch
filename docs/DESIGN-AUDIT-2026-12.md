@@ -95,7 +95,8 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] B23 Android phone: the Home hero was black just after a launch. Not a defect: the log has the picture up 1.4 s after the app starts loading Home.
 - [ ] B26 Apple TV, iPhone, Mac: a channel made while the guide is arranged joins its end, off the page; go to it, as Android now does. code
 - [x] B24 All platforms: Continue Watching says "0m left" on a film with under a minute to go. seen on Google TV
-- [ ] B29 **Public Domain Day is two different pages** (Apple's chips are the year a class was freed, Android's the year it was made) with no word on Android of what the day is. One page for every app, with Remind Me (A wording) on it. Next. seen
+- [x] B29 **Public Domain Day is two different pages** (Apple's chips are the year a class was freed, Android's the year it was made) with no word on Android of what the day is. One page for every app, with Remind Me (A wording) on it. Next. seen
+- [ ] B32 Remind Me on an iPhone: press it, allow it, tap a reminder. Needs the owner's yes to the permission prompt on their phone.
 - [ ] B30 Search, every app: a show stands behind its own episodes ("ozzie" gives no Ozzie and Harriet in the first row), and an Android phone's Search is blank until something is typed. seen
 - [ ] B31 "Cartoons", "Cartoon Mode" and "Cartoons!" are one place (C6). seen
 - [ ] B27 Apple TV Settings: the rows run wider than the page title's margin. seen
@@ -342,3 +343,16 @@ when a person could use every control on it.
 - Android's Public Domain Day leaves out what is never recommended (Decision 149), as Apple
   did; three Nazi party films join that list, each with its source.
 - Live: tick 13's takedowns are in the published catalog (A22).
+
+### Tick 16, 2026-12-16: one Public Domain Day page, and Remind Me (1.50.0)
+- Every app: the chips are the years the films were made, from the newest class to 1923,
+  over "The Class of 1930 — works that entered ... on January 1, 2026." Apple had offered
+  entry years back to 2006, which was false: nothing entered by age from 1998 to 2019.
+- iPhone, iPad, Mac and Android phone: Remind Me, the owner's A wording, three reminders
+  kept on the device at 10 a.m., 10 a.m. and 6 p.m. local; offered until January 1; a
+  refusal says so and opens Settings. A tap opens the page (`archivewatch://publicdomain`).
+  Televisions show no notifications and have no button.
+- **Pressed** on the Pixel: the prompt, three alarms at the right times, the words, Turn
+  Off (0 left). **Seen** on iPhone, Apple TV and Google TV. **Not done**: allowing it on an
+  iPhone (B32), the Mac, a real restart of the phone.
+- `tools/test_public_domain_day.py` holds both platforms to the document.

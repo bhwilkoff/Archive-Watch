@@ -78,6 +78,7 @@
                 <data android:host="library"/>
                 <data android:host="settings"/>
                 <data android:host="party"/>
+                <data android:host="publicdomain"/>
                 <data android:host="series"/>
             </intent-filter>
 

@@ -80,6 +80,7 @@ struct OpenFilmIntent: AppIntent {
 final class MacIntentInbox {
     static let shared = MacIntentInbox()
     var openItemID: String?
+    var openPublicDomainDay = false
 }
 
 struct ArchiveWatchShortcuts: AppShortcutsProvider {
