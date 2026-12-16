@@ -45,16 +45,29 @@ ROWS = [
     ("notorious", "Notorious", "Alfred Hitchcock", 1, "tmdb", 700, "", "hitchcock"),
     ("gen1930", "The General", None, 0, "archive", 10, "", ""),
     ("gen1926", "The General", "Clyde Bruckman", 1, "tmdb", 950, "Buster Keaton", ""),
+    ("ozziecartoon", "Ozzie of the Mounted", None, 1, "tmdb", 90, "", ""),
+    ("ozep", "Ozzie and Harriet", None, 1, "tmdb", 60, "", ""),
+    ("ozshow", "The Adventures of Ozzie and Harriet", None, 1, "tmdb", None, "", ""),
+    ("cops", "Cops", "Buster Keaton", 1, "tmdb", 300, "", ""),
+    ("bkdoc", "Buster Keaton Rides Again", "John Spotton", 1, "tmdb", 80, "", ""),
+    ("hitshow", "Alfred Hitchcock Presents", None, 1, "tmdb", None, "", ""),
+    ("kid1921", "The Kid", "Charlie Chaplin", 1, "tmdb", 900, "", ""),
+    ("kidshow", "National Kid", None, 1, "tmdb", None, "", ""),
 ]
+# (contentType, seriesID, year) where it is not a film of its own.
+KINDS = {"ozep": ("tv-special", "ozzie", 1960), "ozshow": ("tv-series", "ozzie", 1952),
+         "hitshow": ("tv-series", "hitch", 1955), "kidshow": ("tv-series", "kid", 1960)}
 
 
 def db():
     c = sqlite3.connect(":memory:")
     c.execute("CREATE TABLE items (archiveID TEXT, title TEXT, director TEXT, "
-              "hasRealArtwork INTEGER, artworkSource TEXT, popularityScore INTEGER)")
+              "hasRealArtwork INTEGER, artworkSource TEXT, popularityScore INTEGER, "
+              "contentType TEXT, seriesID TEXT, year INTEGER)")
     c.execute("CREATE VIRTUAL TABLE items_fts USING fts5(archiveID UNINDEXED, title, names, extra)")
     for aid, t, d, art, src, pop, names, extra in ROWS:
-        c.execute("INSERT INTO items VALUES (?,?,?,?,?,?)", (aid, t, d, art, src, pop))
+        c.execute("INSERT INTO items VALUES (?,?,?,?,?,?,?,?,?)",
+                  (aid, t, d, art, src, pop, *KINDS.get(aid, ("feature-film", None, 1930))))
         c.execute("INSERT INTO items_fts VALUES (?,?,?,?)",
                   (aid, t, " ".join(x for x in [names, d or ""] if x), extra))
     return c
@@ -76,6 +89,10 @@ CASES = [
     ("his girl", "hgf", "bugs"),
     ("hitchcock", "notorious", "news"),
     ("the general", "gen1926", "gen1930"),
+    ("ozzie", "ozshow", "ozep"),              # a show before its own episodes
+    ("buster keaton", "cops", "bkdoc"),       # his films before films about him
+    ("hitchcock", "notorious", "hitshow"),    # and before his television show
+    ("kid", "kid1921", "kidshow"),            # three letters lift no show
 ]
 
 

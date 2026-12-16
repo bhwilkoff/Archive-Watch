@@ -41,13 +41,16 @@ class CatalogDatabase private constructor(
         /** The Apple ranking (CatalogDB.search, tvOS-DESIGN 3.3b): the title or
          *  director typed leads, then designed art and popularity; FTS rank only
          *  breaks ties. Rank alone put a 1896 park film above Metropolis for
-         *  "metro". ?2 is the raw query. tools/test_search_rank_parity.py runs
+         *  "metro". A show leads its own episodes, and a director's full or last
+         *  name leads with their films ("ozzie", "buster keaton"). ?2 is the raw query. tools/test_search_rank_parity.py runs
          *  this string against a fixture. */
         const val SEARCH_ORDER =
+            "(i.seriesID IS NOT NULL AND i.contentType NOT IN ('tv-series', 'tv-episode')), " +
             "(LOWER(i.title) = LOWER(?2)) DESC, " +
+            "COALESCE(LOWER(i.director) = LOWER(?2) OR LOWER(i.director) LIKE '% ' || LOWER(?2), 0) DESC, " +
+            "(i.contentType = 'tv-series' AND COALESCE(i.year, 0) >= 1946 AND LENGTH(?2) >= 4 AND ' ' || LOWER(i.title) LIKE '% ' || LOWER(?2) || '%') DESC, " +
             "(LOWER(i.title) LIKE LOWER(?2) || '%' OR LOWER(i.title) LIKE 'the ' || LOWER(?2) || '%') DESC, " +
-            "(instr(LOWER(i.title), LOWER(?2)) > 0 " +
-            "OR instr(LOWER(COALESCE(i.director, '')), LOWER(?2)) > 0) DESC, " +
+            "(instr(LOWER(i.title), LOWER(?2)) > 0 OR instr(LOWER(COALESCE(i.director, '')), LOWER(?2)) > 0) DESC, " +
             "(i.hasRealArtwork = 1 AND COALESCE(i.artworkSource, '') <> 'generated') DESC, " +
             "COALESCE(i.popularityScore, 0) DESC, rank"
         private const val liteCols =

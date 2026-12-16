@@ -1015,19 +1015,22 @@ final class CatalogDB {
         // The title (or director) the viewer typed leads, then designed art and
         // popularity; FTS rank only breaks ties. Rank alone favored short records
         // that merely contained the word: "metro" led with a 1896 park film, not
-        // Metropolis, and "his girl" with a cartoon (tvOS-DESIGN §3.3b).
+        // Metropolis, and "his girl" with a cartoon (tvOS-DESIGN §3.3b). A show
+        // leads its own episodes, and a director's name their films.
         return ("""
             SELECT j.json FROM items_fts f
             JOIN item_json j ON j.archiveID = f.archiveID
             JOIN items i ON i.archiveID = f.archiveID
             WHERE items_fts MATCH ?1 AND ?2 IS NOT NULL
               AND \(where_.joined(separator: " AND ")) \(typeAnd)
-            ORDER BY (LOWER(i.title) = LOWER(?2)) DESC,
-              (LOWER(i.title) LIKE LOWER(?2) || '%' OR LOWER(i.title) LIKE 'the ' || LOWER(?2) || '%') DESC,
-              (instr(LOWER(i.title), LOWER(?2)) > 0
-                 OR instr(LOWER(COALESCE(i.director, '')), LOWER(?2)) > 0) DESC,
-              (i.hasRealArtwork = 1 AND COALESCE(i.artworkSource, '') <> 'generated') DESC,
-              COALESCE(i.popularityScore, 0) DESC, rank
+            ORDER BY (i.seriesID IS NOT NULL AND i.contentType NOT IN ('tv-series', 'tv-episode')),
+                     (LOWER(i.title) = LOWER(?2)) DESC,
+                     COALESCE(LOWER(i.director) = LOWER(?2) OR LOWER(i.director) LIKE '% ' || LOWER(?2), 0) DESC,
+                     (i.contentType = 'tv-series' AND COALESCE(i.year, 0) >= 1946 AND LENGTH(?2) >= 4 AND ' ' || LOWER(i.title) LIKE '% ' || LOWER(?2) || '%') DESC,
+                     (LOWER(i.title) LIKE LOWER(?2) || '%' OR LOWER(i.title) LIKE 'the ' || LOWER(?2) || '%') DESC,
+                     (instr(LOWER(i.title), LOWER(?2)) > 0 OR instr(LOWER(COALESCE(i.director, '')), LOWER(?2)) > 0) DESC,
+                     (i.hasRealArtwork = 1 AND COALESCE(i.artworkSource, '') <> 'generated') DESC,
+                     COALESCE(i.popularityScore, 0) DESC, rank
             LIMIT \(limit)
         """, [q, query] + binds)   // ?2 is named above so the filters' own ? start at 3
     }

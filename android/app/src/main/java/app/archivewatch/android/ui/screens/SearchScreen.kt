@@ -141,8 +141,13 @@ fun SearchScreen(container: AppContainer, nav: Nav) {
                 )
             }
             when {
-                // The field's placeholder already says what can be searched.
-                !searching -> {}
+                // A quiet glyph (tvOS-DESIGN §3.3b): the placeholder already says
+                // what can be searched, and a black page read as a failure.
+                !searching -> androidx.compose.foundation.layout.Box(
+                    Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.Center) {
+                    Icon(Icons.Default.Search, contentDescription = null, modifier = Modifier.size(56.dp),
+                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f))
+                }
                 results.isEmpty() && answered != query -> {}
                 results.isEmpty() && facets.isEmpty -> EmptyState("No matches for “$query”.")
                 results.isEmpty() -> EmptyState("Nothing matches these filters.")

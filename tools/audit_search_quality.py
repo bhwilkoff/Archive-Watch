@@ -21,11 +21,14 @@ Usage:
   python3 -c "import zlib;open('cat.sqlite','wb').write(zlib.decompress(open('cat.zz','rb').read(),-15))"
   python3 tools/audit_search_quality.py cat.sqlite [--sample 25]
 """
-import argparse, sqlite3, sys
+import argparse, re, sqlite3, sys
+from pathlib import Path
 
-# Mirrors CatalogDB.search's ordering. Keep in step with it — that is the
-# point of the tool.
-ORDER = "(LOWER(i.title) = LOWER(?)) DESC, rank, i.popularityScore DESC"
+# The order the apps ship, read from where it ships: a copy here had stayed
+# three rules behind. test_search_rank_parity holds Apple's to the same text.
+_KT = Path(__file__).resolve().parent.parent / "android/app/src/main/java/app/archivewatch/android/data/CatalogDatabase.kt"
+ORDER = "".join(re.findall(r'"((?:[^"\\]|\\.)*)"',
+                           re.search(r'const val SEARCH_ORDER =(.*?rank")', _KT.read_text(), re.S)[1]))
 
 
 def main():
@@ -44,10 +47,10 @@ def main():
     firsts, misses, bad = 0, 0, []
     for title in titles:
         q = '"' + title.replace('"', '') + '"'
-        binds = [q] + ([title] if "?" in args.order else [])
+        binds = [q, title]
         rows = db.execute(f"""SELECT i.title FROM items_fts f
             JOIN items i ON i.archiveID = f.archiveID
-            WHERE items_fts MATCH ? AND i.contentType NOT IN ('tv-special')
+            WHERE items_fts MATCH ?1 AND ?2 IS NOT NULL AND i.contentType NOT IN ('tv-special')
             ORDER BY {args.order} LIMIT 10""", binds).fetchall()
         pos = next((n for n, (t,) in enumerate(rows, 1)
                     if t.strip().lower() == title.strip().lower()), None)
