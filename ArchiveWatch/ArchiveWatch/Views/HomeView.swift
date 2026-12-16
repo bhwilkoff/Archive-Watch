@@ -22,6 +22,7 @@ import SwiftUI
 
 struct HomeView: View {
     @Environment(AppStore.self) private var store
+    @Environment(Router.self) private var router
 
     // Random seed set when HomeView first appears. Stable across the
     // view's lifetime so the hero rotation doesn't reshuffle on every
@@ -87,6 +88,7 @@ struct HomeView: View {
                 if !heroItems.isEmpty {
                     HeroCarousel(items: heroItems)
                 }
+                if PublicDomainDay.isSeason() { publicDomainRow }
                 if !Showcase.isOn { ContinueWatchingRow() }
                 CategoryTilesRow()
                 // Every shelf below is computed in ONE render-order pass sharing a
@@ -95,7 +97,8 @@ struct HomeView: View {
                 ForEach(featuredPayloads) { payload in
                     ShelfRow(shelf: payload.shelf, items: payload.items)
                 }
-                ForEach(dynamicPayloads) { payload in
+                if !PublicDomainDay.isSeason() { publicDomainRow }
+                ForEach(dynamicPayloads.filter { $0.id != Self.pdShelfID }) { payload in
                     ShelfRow(shelf: payload.shelf, items: payload.items)
                 }
                 if !directorPayloads.isEmpty {
@@ -146,6 +149,14 @@ struct HomeView: View {
             if !Showcase.isOn, let id = await Tonight.load() {
                 heroItems = Tonight.lead(heroItems, with: store.dbItem(id))
             }
+        }
+    }
+
+    private static let pdShelfID = "public-domain-day"
+
+    @ViewBuilder private var publicDomainRow: some View {
+        if let p = dynamicPayloads.first(where: { $0.id == Self.pdShelfID }) {
+            ShelfRow(shelf: p.shelf, items: p.items) { router.push(PublicDomainRoute()) }
         }
     }
 
@@ -224,6 +235,14 @@ struct HomeView: View {
                 type: "dynamic", items: nil, query: nil, sort: nil, limit: nil), items: items)
         }
 
+        // In its two weeks the row claims its films before any other.
+        func publicDomainShelf() -> ShelfPayload? {
+            dynShelf(Self.pdShelfID, "Public Domain Day", PublicDomainDay.rowSubtitle(pdYear),
+                     store.filteringWatched(store.dbBrowse(year: pdYear, sort: .popular, limit: 120)).filter(\.isRecommendable)
+                        .filter { $0.hasProfessionalArtwork })
+        }
+        let early = PublicDomainDay.isSeason() ? publicDomainShelf() : nil
+
         // Featured.json shelves, in priority order (per-shelf seeded shuffle).
         // Shuffled and de-duplicated on light rows; only the tiles shown are
         // decoded (decoding each shelf's 80 full items cost ~0.5 s a rebuild on
@@ -248,10 +267,7 @@ struct HomeView: View {
 
         // Dynamic shelves, in the same order they used to render as standalone views.
         dynamicPayloads = [
-            dynShelf("public-domain-day", "Public Domain Day",
-                     "Published in \(String(pdYear)), public domain since January 1",
-                     store.filteringWatched(store.dbBrowse(year: pdYear, sort: .popular, limit: 120)).filter(\.isRecommendable)
-                        .filter { $0.hasProfessionalArtwork }),
+            early ?? publicDomainShelf(),
             dynShelf("top-rated", "Top Rated", "Highest rated on IMDb",
                      store.filteringWatched(store.dbTopRated()).filter { $0.hasProfessionalArtwork }),
             dynShelf("watching-now", "Watching Now", "Most-viewed on archive.org this month",
@@ -504,6 +520,8 @@ private struct HeroButtonStyle: ButtonStyle {
 struct ShelfRow: View {
     let shelf: Featured.Shelf
     let items: [Catalog.Item]
+    /// A last tile that opens the row's own page.
+    var seeAll: (() -> Void)? = nil
 
     @Environment(AppStore.self) private var store
     @Environment(Router.self) private var router
@@ -528,6 +546,18 @@ struct ShelfRow: View {
                         PosterTile(item: item) {
                             router.push(item)
                         }
+                    }
+                    if let seeAll {
+                        Button(action: seeAll) {
+                            Text("See All")
+                                .font(.system(size: TVType.body, weight: .semibold))
+                                .foregroundStyle(.white)
+                                .frame(width: 240, height: 360)
+                                .background(Color(white: 0.14))
+                                .clipShape(RoundedRectangle(cornerRadius: 8))
+                        }
+                        .buttonStyle(.card)
+                        .accessibilityLabel("See all of \(shelf.title)")
                     }
                 }
                 .padding(.horizontal, 80)

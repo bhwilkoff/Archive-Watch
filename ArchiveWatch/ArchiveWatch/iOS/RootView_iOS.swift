@@ -514,8 +514,10 @@ struct RootView: View {
         case .randomCategory:
             router.tab = .browse
         case .publicDomainDay:
+            // Its own stack, or a tap while the page is open stacks a second.
             router.tab = .home
-            router.push(PublicDomainRoute())
+            router.homePath = NavigationPath()
+            router.homePath.append(PublicDomainRoute())
         case .openSharedList(let shared):
             // No catalogue wait and no retry, unlike a deep-linked ITEM: the
             // playlist travelled inside the link, so there is nothing to

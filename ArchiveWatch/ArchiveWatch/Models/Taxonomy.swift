@@ -282,6 +282,17 @@ enum PublicDomainDay {
     }
     static let firstClass = 1923
 
+    /// December 26 to January 8 on this device's calendar: Home's row stands
+    /// directly under the hero (owner, 2026-12-16).
+    static func isSeason(now: Date = Date(), calendar: Calendar = .current) -> Bool {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["AW_PD_SEASON"] != nil { return true }   // harness door
+        #endif
+        let d = calendar.dateComponents([.month, .day], from: now)
+        return (d.month == 12 && (d.day ?? 0) >= 26) || (d.month == 1 && (d.day ?? 99) <= 8)
+    }
+    static func rowSubtitle(_ year: Int) -> String { "Published in \(String(year)), public domain since January 1" }
+
     static func sentence(_ year: Int) -> String {
         "The Class of \(String(year)) — works that entered the U.S. public domain on January 1, \(String(year + 96))."
     }

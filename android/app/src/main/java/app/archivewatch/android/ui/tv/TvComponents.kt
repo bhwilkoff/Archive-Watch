@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListState
@@ -126,6 +127,8 @@ fun TvShelfRow(
     progressByID: Map<String, app.archivewatch.android.data.WatchProgress> = emptyMap(),
     /** A requester for one particular tile (the one Back returns to). */
     focusRequesterFor: ((String) -> FocusRequester?)? = null,
+    /** A last tile that opens the row's own page. */
+    onSeeAll: (() -> Unit)? = null,
 ) {
     if (items.isEmpty()) return
     val scope = rememberCoroutineScope()
@@ -179,6 +182,15 @@ fun TvShelfRow(
                         }
                     },
                 )
+            }
+            if (onSeeAll != null) item(key = "see-all") {
+                val shape = androidx.compose.foundation.shape.RoundedCornerShape(10.dp)
+                Box(
+                    Modifier.width(TvDims.PosterWidth).height(TvDims.PosterWidth * 1.5f)
+                        .tvFocusable(onClick = onSeeAll, shape = shape, focusTag = "see-all:$title")
+                        .background(app.archivewatch.android.ui.theme.BrandSecondary, shape),
+                    contentAlignment = androidx.compose.ui.Alignment.Center,
+                ) { Text("See All", fontSize = TvType.Body, fontWeight = FontWeight.Medium, color = Color.White) }
             }
         }
     }

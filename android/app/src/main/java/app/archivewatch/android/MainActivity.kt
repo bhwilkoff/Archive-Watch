@@ -260,6 +260,9 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
                 }.start()
             }
         }
+        if (BuildConfig.DEBUG && intent?.getBooleanExtra("aw_pd_season", false) == true) {
+            app.archivewatch.android.data.PublicDomainDay.forceSeason = true
+        }
         // DEBUG `--ez aw_remind_now true`: show the first Public Domain Day
         // reminder now, so its words and its tap can be seen before December 30.
         if (BuildConfig.DEBUG && intent?.getBooleanExtra("aw_remind_now", false) == true) {

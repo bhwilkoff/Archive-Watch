@@ -68,9 +68,9 @@ final class PublicDomainReminders: NSObject {
             await add(r, UNCalendarNotificationTrigger(dateMatching: r.when, repeats: false))
         }
         #if DEBUG
-        // Harness door: the first one now, to see it and tap it.
-        if ProcessInfo.processInfo.environment["AW_REMIND_NOW"] != nil {
-            await add(Self.all[0], UNTimeIntervalNotificationTrigger(timeInterval: 6, repeats: false))
+        // Harness door: AW_REMIND_NOW=<seconds> brings the first one, to tap it.
+        if let s = ProcessInfo.processInfo.environment["AW_REMIND_NOW"].flatMap(TimeInterval.init) {
+            await add(Self.all[0], UNTimeIntervalNotificationTrigger(timeInterval: s, repeats: false))
         }
         #endif
         await refresh()
@@ -92,13 +92,23 @@ final class PublicDomainReminders: NSObject {
 }
 
 extension PublicDomainReminders: UNUserNotificationCenterDelegate {
+    // The completion-handler forms, finished on the main thread. As `async` these
+    // returned on a background one, UIKit asserted, and the app crashed on the
+    // tap (iPhone 12, 2026-12-16, AuditUITests.test_52).
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter,
-                                            didReceive response: UNNotificationResponse) async {
-        await MainActor.run { open() }
+                                            didReceive response: UNNotificationResponse,
+                                            withCompletionHandler done: @escaping () -> Void) {
+        nonisolated(unsafe) let done = done
+        DispatchQueue.main.async {
+            MainActor.assumeIsolated { self.open() }
+            done()
+        }
     }
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter,
-                                            willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
-        [.banner, .sound]
+                                            willPresent notification: UNNotification,
+                                            withCompletionHandler done: @escaping (UNNotificationPresentationOptions) -> Void) {
+        nonisolated(unsafe) let done = done
+        DispatchQueue.main.async { done([.banner, .sound]) }
     }
 }
 

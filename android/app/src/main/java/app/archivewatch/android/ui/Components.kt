@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -279,9 +280,14 @@ fun PosterTile(
 }
 
 @Composable
-fun SectionHeader(title: String, subtitle: String? = null) {
+fun SectionHeader(title: String, subtitle: String? = null, opens: Boolean = false) {
     Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-        Text(title, style = MaterialTheme.typography.titleMedium)
+        androidx.compose.foundation.layout.Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            if (opens) androidx.compose.material3.Icon(
+                androidx.compose.material.icons.Icons.AutoMirrored.Filled.KeyboardArrowRight, null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
         if (subtitle != null) {
             Text(
                 subtitle,
@@ -307,7 +313,7 @@ fun ShelfRow(
         Box(
             if (onHeader != null) Modifier.clickable(onClick = onHeader) else Modifier,
         ) {
-            SectionHeader(title, subtitle)
+            SectionHeader(title, subtitle, opens = onHeader != null)
         }
         LazyRow(
             contentPadding = PaddingValues(horizontal = 16.dp),

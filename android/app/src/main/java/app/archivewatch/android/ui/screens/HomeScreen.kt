@@ -45,6 +45,7 @@ import app.archivewatch.android.BuildConfig
 import app.archivewatch.android.app.AppContainer
 import app.archivewatch.android.data.BrowseSort
 import app.archivewatch.android.data.CatalogItem
+import app.archivewatch.android.data.PublicDomainDay
 import app.archivewatch.android.ui.BackdropImage
 import app.archivewatch.android.ui.KindEyebrow
 import app.archivewatch.android.ui.LoadingBox
@@ -182,6 +183,12 @@ internal fun rememberHomePayload(container: AppContainer): State<HomePayload> {
         val (continueWatching, continueProgress) = continueWithProgress(container)
         continueWatching.forEach { seen.add(it.dedupKey) }
 
+        val pdYear = app.archivewatch.android.studio.StudioRights.lastPublicDomainYear()   // Decision 137: 1930 on 2026-01-01
+        suspend fun publicDomain() =
+            claim(db.browse(year = pdYear, limit = 120, recommendOnly = true).filter { it.hasProfessionalArtwork })
+        // In its two weeks the row claims its films before any other.
+        val early = if (PublicDomainDay.isSeason()) publicDomain() else null
+
         // Featured shelves in the CANONICAL Apple-TV order (not featured.json file order) — owner
         // 2026-06-29 shelf parity. Ids absent from the catalog are skipped.
         val byId = featured?.shelves.orEmpty().associateBy { it.id }
@@ -250,7 +257,6 @@ internal fun rememberHomePayload(container: AppContainer): State<HomePayload> {
             listOf(tonight) + hero.filter { it.archiveID != tonight.archiveID }.take(5)
         } else hero
 
-        val pdYear = app.archivewatch.android.studio.StudioRights.lastPublicDomainYear()   // Decision 137: 1930 on 2026-01-01
         // Category tiles count-gate >=30 (the apps' rule — a near-empty grid
         // never ships behind a tile).
         val categories = featured?.categories.orEmpty()
@@ -272,7 +278,7 @@ internal fun rememberHomePayload(container: AppContainer): State<HomePayload> {
                 if (films.isNotEmpty()) d to films else null
             },
             publicDomainYear = pdYear,
-            publicDomainDay = claim(db.browse(year = pdYear, limit = 120, recommendOnly = true).filter { it.hasProfessionalArtwork }),
+            publicDomainDay = early ?: publicDomain(),
             categories = categories,
             decades = db.decadeCounts(),
             loaded = true,
@@ -282,6 +288,18 @@ internal fun rememberHomePayload(container: AppContainer): State<HomePayload> {
         HomeCache.payload = built
         value = built
         qmark("producer:done")
+    }
+}
+
+private fun androidx.compose.foundation.lazy.LazyListScope.publicDomainRow(payload: HomePayload, nav: Nav) {
+    if (payload.publicDomainDay.isEmpty()) return
+    item(key = "pdday") {
+        ShelfRow(
+            "Public Domain Day", payload.publicDomainDay,
+            subtitle = PublicDomainDay.rowSubtitle(payload.publicDomainYear),
+            onHeader = { nav.push(app.archivewatch.android.ui.publicDomainDayRoute()) },
+            onItem = { nav.openItem(it.archiveID, it.seriesID, it.contentType) },
+        )
     }
 }
 
@@ -323,6 +341,7 @@ fun HomeScreen(container: AppContainer, nav: Nav) {
             if (payload.hero.isNotEmpty()) {
                 item(key = "hero") { HeroCarousel(payload.hero, payload.tonightID) { nav.openItem(it.archiveID, it.seriesID, it.contentType) } }
             }
+            if (PublicDomainDay.isSeason()) publicDomainRow(payload, nav)
             if (payload.categories.isNotEmpty()) {
                 item(key = "cats") {
                     CategoryTilesRow(payload.categories) { cat ->
@@ -391,19 +410,7 @@ fun HomeScreen(container: AppContainer, nav: Nav) {
                     })
                 }
             }
-            if (payload.publicDomainDay.isNotEmpty()) {
-                item(key = "pdday") {
-                    ShelfRow(
-                        "Public Domain Day: ${payload.publicDomainYear}",
-                        payload.publicDomainDay,
-                        subtitle = "Newly free for everyone this year",
-                        onHeader = {
-                            nav.push(app.archivewatch.android.ui.publicDomainDayRoute())
-                        },
-                        onItem = { nav.openItem(it.archiveID, it.seriesID, it.contentType) },
-                    )
-                }
-            }
+            if (!PublicDomainDay.isSeason()) publicDomainRow(payload, nav)
             if (payload.decades.isNotEmpty()) {
                 item(key = "eras") {
                     EraTilesRow(payload.decades) { decade ->

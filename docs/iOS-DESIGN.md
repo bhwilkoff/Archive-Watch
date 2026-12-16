@@ -527,7 +527,7 @@ per-view caches or third-party loaders.
 
 ---
 
-**Public Domain Day** (2026-12-16, one page on every app; the rule is here and in the other two design docs). Chips are the years the films were MADE, as printed under them, newest class to 1923: no class entered by age between 1998 and 2019. The sentence says when each entered. Until January 1 a phone, tablet or Mac offers **Remind Me**: three reminders kept on the device, in the owner's words (`docs/PUBLIC-DOMAIN-DAY-COPY.md`), never a fourth, with a way to turn them off; a refusal names itself and opens Settings. A television has no notifications and shows no button. The page leaves out what is never recommended (Decision 149).
+**Public Domain Day** (2026-12-16, one page on every app; the rule is here and in the other two design docs). Chips are the years the films were MADE, as printed under them, newest class to 1923: no class entered by age between 1998 and 2019. The sentence says when each entered. Until January 1 a phone, tablet or Mac offers **Remind Me**: three reminders kept on the device, in the owner's words (`docs/PUBLIC-DOMAIN-DAY-COPY.md`), never a fourth, with a way to turn them off; a refusal names itself and opens Settings. A television has no notifications and shows no button. The page leaves out what is never recommended (Decision 149). **From December 26 to January 8 its Home row stands directly under the hero** (owner, 2026-12-16) and claims its films before any other row; the rest of the year it keeps its place. The row opens the page all year: a heading with a chevron on a phone, a See All button on the Mac, a See All tile at its end on a television.
 
 ## §5 — Home composition (binding)
 

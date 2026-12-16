@@ -9,6 +9,7 @@ struct HomeShelf: Identifiable { let id: String; let title: String; let items: [
 
 struct HomeView: View {
     @Environment(AppStore.self) private var store
+    @Environment(AppRouter.self) private var router
     @Query(sort: \WatchProgress.lastWatchedAt, order: .reverse) private var progress: [WatchProgress]
     @Query(sort: \Favorite.addedAt, order: .reverse) private var savedFavorites: [Favorite]
     @State private var heroItems: [Catalog.Item] = []
@@ -35,13 +36,18 @@ struct HomeView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 26) {
                 if !heroItems.isEmpty { HeroCarousel(items: heroItems) }
+                if PublicDomainDay.isSeason(), let p = shelves.first(where: { $0.id == "public-domain-day" }) {
+                    ShelfRow(title: p.title, items: p.items, accent: p.accent) {
+                        Button("See All") { router.path.append(PublicDomainRoute()) }.secondaryButton()
+                    }
+                }
                 if !continueItems.isEmpty {
                     ShelfRow(title: "Continue Watching", items: continueItems,
                              progressByID: Dictionary(progress.map { ($0.archiveID, $0) },
                                                       uniquingKeysWith: { a, _ in a }))
                 }
                 CategoryTilesRow()
-                ForEach(shelves) { ShelfRow(title: $0.title, items: $0.items, accent: $0.accent) }
+                ForEach(shelves.filter { !(PublicDomainDay.isSeason() && $0.id == "public-domain-day") }) { ShelfRow(title: $0.title, items: $0.items, accent: $0.accent) }
                 DecadeTilesRow()   // last row (tvOS/iOS parity — browse-by-era at the bottom)
             }
             .padding(24)
@@ -114,13 +120,18 @@ struct HomeView: View {
             built.append(HomeShelf(id: id, title: title, items: taken, accent: accent))
         }
 
+        func addPublicDomain() {
+            add("public-domain-day", "Public Domain Day", store.browse(year: pdYear, sort: .popular, limit: 120).filter(\.isRecommendable))
+        }
+        // In its two weeks the row claims its films before any other.
+        if PublicDomainDay.isSeason() { addPublicDomain() }
         // Curated shelves in the CANONICAL Apple-TV order (Featured.homeShelfPriority), not file order.
         for shelf in (store.featured?.orderedHomeShelves ?? []) {
             addKeys(shelf.id, shelf.title,
                     store.db?.shelfKeys(shelf.id, allowStandaloneTV: shelf.isTV) ?? [])
         }
         // Then the dynamic shelves, in tvOS order.
-        add("public-domain-day", "Public Domain Day", store.browse(year: pdYear, sort: .popular, limit: 120).filter(\.isRecommendable))
+        if !PublicDomainDay.isSeason() { addPublicDomain() }
         add("top-rated", "Top Rated", store.topRated(), accent: .orange)
         add("watching-now", "Watching Now", store.watchingNow())
         add("community-favorites", "Community Favorites", store.communityFavorites())

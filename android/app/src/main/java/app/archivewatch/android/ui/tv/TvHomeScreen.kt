@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.sp
 import app.archivewatch.android.BuildConfig
 import app.archivewatch.android.app.AppContainer
 import app.archivewatch.android.data.CatalogItem
+import app.archivewatch.android.data.PublicDomainDay
 import app.archivewatch.android.ui.BackdropImage
 import app.archivewatch.android.ui.metaGenres
 import app.archivewatch.android.ui.KindEyebrow
@@ -170,6 +171,11 @@ fun TvHomeScreen(container: AppContainer, nav: Nav) {
             }
         }
 
+        fun androidx.compose.foundation.lazy.LazyListScope.publicDomain() = shelf(
+            "pdday", "Public Domain Day", PublicDomainDay.rowSubtitle(payload.publicDomainYear),
+            payload.publicDomainDay, nav, onItemFocused, focusFor,
+        ) { nav.push(app.archivewatch.android.ui.publicDomainDayRoute()) }
+
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
@@ -192,6 +198,8 @@ fun TvHomeScreen(container: AppContainer, nav: Nav) {
                     )
                 }
             }
+
+            if (PublicDomainDay.isSeason()) publicDomain()
 
             // Browse-by-Category tiles, in the phone/tvOS position (right after
             // the hero). The row was TV-branded in DiscoverScreens months ago
@@ -246,17 +254,7 @@ fun TvHomeScreen(container: AppContainer, nav: Nav) {
                 shelf("dir-$director", director, "Films by this director", films, nav, onItemFocused, focusFor)
             }
 
-            if (payload.publicDomainDay.isNotEmpty()) {
-                shelf(
-                    "pdday",
-                    "Public Domain Day ${payload.publicDomainYear}",
-                    "Entered the public domain this year",
-                    payload.publicDomainDay,
-                    nav,
-                    onItemFocused,
-                    focusFor,
-                )
-            }
+            if (!PublicDomainDay.isSeason()) publicDomain()
 
             // Era tiles are the LAST Home row on every platform (the apps' order).
             if (payload.decades.isNotEmpty()) {
@@ -284,6 +282,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.shelf(
     nav: Nav,
     onItemFocused: (CatalogItem) -> Unit,
     focusFor: (String) -> FocusRequester?,
+    onSeeAll: (() -> Unit)? = null,
 ) {
     if (items.isEmpty()) return
     item(key = key) {
@@ -294,6 +293,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.shelf(
             onItem = { nav.openItem(it.archiveID, it.seriesID, it.contentType) },
             onItemFocused = onItemFocused,
             focusRequesterFor = focusFor,
+            onSeeAll = onSeeAll,
         )
     }
 }

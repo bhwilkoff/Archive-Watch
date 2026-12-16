@@ -1379,6 +1379,37 @@ final class AuditUITests: XCTestCase {
         XCTAssertFalse(app.buttons["1922"].exists, "no class before 1923 entered on a January 1")
     }
 
+    /// The launch, end to end (owner, 2026-12-16: "Yes. You can tap remind me"):
+    /// Home's row in its two weeks, the page, Remind Me, the permission, the
+    /// reminder itself and its tap. Ends with the reminders off.
+    func test_52_publicDomainLaunch() {
+        launch(["AW_NO_SYNC": "1", "AW_PD_SEASON": "1", "AW_REMIND_NOW": "20"])
+        goTab("Home"); sleep(2)
+        snap("launch-1-home")
+        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Public Domain Day'")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 10), "the row is on Home's first screen"); row.tap(); sleep(2)
+        let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        if app.buttons["Turn Off"].exists { app.buttons["Turn Off"].tap(); sleep(1) }
+        app.buttons["Remind Me"].tap(); sleep(2)
+        if board.buttons["Allow"].waitForExistence(timeout: 4) { board.buttons["Allow"].tap() }
+        XCTAssertTrue(app.buttons["Turn Off"].waitForExistence(timeout: 6), "the page says it is set")
+        snap("launch-2-set")
+        XCUIDevice.shared.press(.home)     // nothing is photographed until our app is back
+        let banner = board.otherElements.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS 'Two days to Public Domain Day'")).firstMatch
+        XCTAssertTrue(banner.waitForExistence(timeout: 35), "the reminder arrives in the owner's words")
+        banner.tap()
+        guard app.wait(for: .runningForeground, timeout: 10) else {
+            return XCTFail("the tap did not bring the app back")   // and photograph nothing
+        }
+        sleep(3)
+        guard app.state == .runningForeground else { return XCTFail("the app closed after the tap") }
+        XCTAssertTrue(app.navigationBars["Public Domain Day"].exists, "its tap opens the page")
+        snap("launch-3-tapped")
+        app.buttons["Turn Off"].firstMatch.tap(); sleep(1)
+        XCTAssertTrue(app.buttons["Remind Me"].firstMatch.waitForExistence(timeout: 5), "the phone is left with none set")
+    }
+
     /// The guide grid: later programs stand further right, and the view the
     /// phone was left on is put back.
     func test_50_guideKeepsTime() {

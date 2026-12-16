@@ -65,6 +65,14 @@ struct HomeView: View {
         progress.filter { !$0.isComplete && $0.positionSeconds > 2 }.prefix(12).map(\.archiveID)
     }
 
+    @ViewBuilder private var publicDomainRow: some View {
+        if !pdItems.isEmpty {
+            Shelf(title: "Public Domain Day", subtitle: PublicDomainDay.rowSubtitle(pdYear), items: pdItems) {
+                router.push(PublicDomainRoute())
+            }
+        }
+    }
+
     var body: some View {
         ScrollViewReader { proxy in
         ScrollView {
@@ -72,6 +80,7 @@ struct HomeView: View {
                 if !heroItems.isEmpty {
                     HeroCarousel(items: heroItems)
                 }
+                if PublicDomainDay.isSeason() { publicDomainRow }
                 if !continueItems.isEmpty {
                     Shelf(title: "Continue Watching", subtitle: nil, items: continueItems,
                           progressByID: continueProgress)
@@ -83,10 +92,7 @@ struct HomeView: View {
                 ForEach(featuredPayloads) { payload in
                     Shelf(title: payload.shelf.title, subtitle: payload.shelf.subtitle, items: payload.items)
                 }
-                if !pdItems.isEmpty {
-                    Shelf(title: "Public Domain Day",
-                          subtitle: "Published in \(String(pdYear)), public domain since January 1", items: pdItems)
-                }
+                if !PublicDomainDay.isSeason() { publicDomainRow }
                 if !topRated.isEmpty {
                     Shelf(title: "Top Rated",
                           subtitle: "Highest rated on IMDb", items: topRated)
@@ -249,9 +255,14 @@ struct HomeView: View {
         // Claim in render order (tvOS parity): ALL featured shelves first (canonical order), then the
         // dynamic block — Public Domain Day, Top Rated, Watching Now, Community Favorites, Most
         // Discussed, Hidden Gems — then Directors.
+        func publicDomain() -> [Catalog.Item] {
+            take(store.filteringWatched(
+                store.browse(year: pdYear, sort: .popular, limit: 120).filter { $0.hasProfessionalArtwork && $0.isRecommendable }))
+        }
+        // In its two weeks the row claims its films before any other.
+        let early = PublicDomainDay.isSeason() ? publicDomain() : nil
         featuredPayloads = (store.featured?.orderedHomeShelves ?? []).compactMap(featuredPayload)
-        pdItems = take(store.filteringWatched(
-            store.browse(year: pdYear, sort: .popular, limit: 120).filter { $0.hasProfessionalArtwork && $0.isRecommendable }))
+        pdItems = early ?? publicDomain()
         let rated = store.topRated()
         topRated = take(store.filteringWatched(rated.filter(\.hasProfessionalArtwork)))
         watchingNow = take(store.filteringWatched(store.watchingNow().filter(\.hasProfessionalArtwork)))
@@ -403,14 +414,29 @@ private struct Shelf: View {
     let subtitle: String?
     let items: [Catalog.Item]
     var progressByID: [String: WatchProgress] = [:]
+    /// Opens the row's own page; the heading then carries a chevron.
+    var open: (() -> Void)? = nil
     @Environment(Router.self) private var router
+
+    private var heading: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: 6) {
+                Text(title).font(.title3).fontWeight(.semibold)
+                if open != nil {
+                    Image(systemName: "chevron.right").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                }
+            }
+            if let subtitle { Text(subtitle).font(.subheadline).foregroundStyle(.secondary) }
+        }
+        .contentShape(.rect)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.title3).fontWeight(.semibold).accessibilityAddTraits(.isHeader)
-                if let subtitle { Text(subtitle).font(.subheadline).foregroundStyle(.secondary) }
+            Group {
+                if let open { Button(action: open) { heading }.buttonStyle(.plain) } else { heading }
             }
+            .accessibilityAddTraits(.isHeader)
             .padding(.horizontal)
             ScrollView(.horizontal) {
                 LazyHStack(spacing: 14) {

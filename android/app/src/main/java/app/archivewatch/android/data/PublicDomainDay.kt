@@ -24,6 +24,21 @@ object PublicDomainDay {
     fun classes(now: Long = System.currentTimeMillis()): List<Int> =
         (StudioRights.lastPublicDomainYear(now) downTo FIRST_CLASS).toList()
 
+    /** DEBUG `--ez aw_pd_season true`: Home as it is in those two weeks. */
+    @Volatile var forceSeason = false
+
+    /** December 26 to January 8 on this device's calendar: Home's row stands
+     *  directly under the hero (owner, 2026-12-16). Apple's `isSeason`. */
+    fun isSeason(now: Long = System.currentTimeMillis()): Boolean {
+        if (forceSeason) return true
+        val c = Calendar.getInstance().apply { timeInMillis = now }
+        val day = c.get(Calendar.DAY_OF_MONTH)
+        return (c.get(Calendar.MONTH) == Calendar.DECEMBER && day >= 26) ||
+            (c.get(Calendar.MONTH) == Calendar.JANUARY && day <= 8)
+    }
+
+    fun rowSubtitle(year: Int): String = "Published in $year, public domain since January 1"
+
     fun sentence(year: Int): String =
         "The Class of $year — works that entered the U.S. public domain on January 1, ${year + 96}."
 }

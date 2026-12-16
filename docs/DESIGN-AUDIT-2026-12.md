@@ -96,8 +96,8 @@ sizes or opacity steps. Each screen therefore made its own:
 - [ ] B26 Apple TV, iPhone, Mac: a channel made while the guide is arranged joins its end, off the page; go to it, as Android now does. code
 - [x] B24 All platforms: Continue Watching says "0m left" on a film with under a minute to go. seen on Google TV
 - [x] B29 **Public Domain Day is two different pages** (Apple's chips are the year a class was freed, Android's the year it was made) with no word on Android of what the day is. One page for every app, with Remind Me (A wording) on it. Next. seen
-- [ ] B33 **Owner, 2026-12-16: "I like your plan of highlighting the row for public domain day during the new year time period"**: the Home row stands near the top from December 26 to January 8, on every app.
-- [ ] B32 (owner, 2026-12-16: "Yes. You can tap remind me") Remind Me on an iPhone: press it, allow it, tap a reminder. Needs the owner's yes to the permission prompt on their phone.
+- [x] B33 **Owner, 2026-12-16: "I like your plan of highlighting the row for public domain day during the new year time period"**: the Home row stands near the top from December 26 to January 8, on every app.
+- [x] B32 (owner, 2026-12-16: "Yes. You can tap remind me") Remind Me on an iPhone: press it, allow it, tap a reminder. Needs the owner's yes to the permission prompt on their phone.
 - [x] B30 Search, every app: a show stands behind its own episodes ("ozzie" gives no Ozzie and Harriet in the first row), and an Android phone's Search is blank until something is typed. seen
 - [ ] B31 "Cartoons", "Cartoon Mode" and "Cartoons!" are one place (C6). seen
 - [ ] B27 Apple TV Settings: the rows run wider than the page title's margin. seen
@@ -370,3 +370,12 @@ when a person could use every control on it.
   (tvOS-DESIGN §3.3b). "ozzie", "buster keaton" **seen** on Apple TV; "ozzie" on the Pixel.
 - `audit_search_quality` (publish-db) had mirrored an old order; it reads the shipped one.
 - The Android phone's empty Search shows the quiet glyph, not a black page.
+
+### Tick 17, continued: the launch on Home, and Remind Me on an iPhone (1.50.2)
+- Home's Public Domain Day row stands under the hero December 26 to January 8, on every
+  app, and opens the page all year. **Seen and pressed** on the iPhone, Pixel and Google TV,
+  **seen** on Apple TV; the Mac **built**. The dates are tested on both platforms.
+- **A tapped reminder crashed the iPhone app**: the notification callbacks returned off the
+  main thread. Fixed; `test_52` runs the launch end to end (row, page, permission, the
+  reminder, its tap, off again) and passes.
+- The cleaned titles are live: 204 suspects of 52,616, from 2,049.
