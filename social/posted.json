@@ -6541,6 +6541,66 @@
    "kind": "silent-film",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-16T22:44:03.736736+00:00",
+   "id": "five_minutes_to_live",
+   "title": "Five Minutes to Live",
+   "slot": "now-showing",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4t23x6g5a2z",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": "Moongleam"
+  },
+  {
+   "at": "2026-12-16T22:44:03.736736+00:00",
+   "id": "five_minutes_to_live",
+   "title": "Five Minutes to Live",
+   "slot": "now-showing",
+   "platform": "mastodon",
+   "url": "https://mastodon.social/@archivewatch/117798408340699275",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": "Moongleam"
+  },
+  {
+   "at": "2026-12-16T22:44:03.736736+00:00",
+   "id": "five_minutes_to_live",
+   "title": "Five Minutes to Live",
+   "slot": "now-showing",
+   "platform": "threads",
+   "url": "https://www.threads.com/@archivewatchapp/post/DhBtJVAESIN",
+   "format": "card",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": "Moongleam"
+  },
+  {
+   "at": "2026-12-16T22:44:03.736736+00:00",
+   "id": "five_minutes_to_live",
+   "title": "Five Minutes to Live",
+   "slot": "now-showing",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DhBtOIQkWtQ/",
+   "format": "card",
+   "kind": "feature-film",
+   "mediaId": "117798407992989992",
+   "reviewer": "Moongleam"
+  },
+  {
+   "at": "2026-12-16T22:44:03.736736+00:00",
+   "id": "five_minutes_to_live",
+   "title": "Five Minutes to Live",
+   "slot": "now-showing",
+   "platform": "youtube",
+   "url": "https://youtube.com/watch?v=i0hxBH1-kOg",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": "Moongleam"
   }
  ]
 }
