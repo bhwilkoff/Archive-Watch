@@ -97,6 +97,24 @@ check("  ...but a different film behind a semicolon is not",
 check("  ...and the dramatization (not a motion picture) still is not",
       not C.renewal_in([record("RE", "dramatic_work", "Gentlemen prefer blondes.  Dramatization: Kristen Sergel.", 1953)],
                        "Gentlemen Prefer Blondes", 1953))
+# Rule 4 (2026-12-16), from the Office's own records of three Warner cartoons the
+# apps were serving or would have: each is the title as printed there.
+check("'&' is 'and': Zoom & Bored, RE0000242931",
+      bool(C.renewal_in([record("RE", "motion_picture", "Zoom and bored; motion picture.  By The Vitaphone Corporation.",
+                                1957, reg="RE0000242931")], "Zoom & Bored", 1957)))
+check("a 'Motion picture.' sentence is not the title: What's Opera, Doc?, RE0000242926",
+      bool(C.renewal_in([record("RE", "motion_picture", "What's opera, Doc?  Motion picture.  By The Vitaphone Corporation.",
+                                1957, reg="RE0000242926")], "What's Opera, Doc?", 1957)))
+def dated(title, date, reg):
+    r = record("RE", "motion_picture", title, reg=reg)
+    r["hit"]["registration_date"] = date
+    return r
+duck = [dated("Duck amuck.  By The Vitaphone Corporation.", "1979-01-19", "RE0000012245")]
+check("a film registered the year before its release: Duck Amuck (1953), renewed 1979",
+      bool(C.renewal_in(duck, "Duck Amuck", 1953)))
+check("CONTROL: the same renewal says nothing of a film two years later",
+      not C.renewal_in(duck, "Duck Amuck", 1954))
+check("CONTROL: 'motion picture' inside a title stays", C.norm_title("The Motion Picture Camera") == "motionpicturecamera")
 old_rule = {"copyrightChecked": "2026-09-28"}
 check("a title checked under rule 1 is due again under rule 2",
       (old_rule.get("copyrightRule") or 1) < C.RULE)

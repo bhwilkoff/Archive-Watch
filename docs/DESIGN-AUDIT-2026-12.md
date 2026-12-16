@@ -394,3 +394,14 @@ when a person could use every control on it.
   wall came; a press every 11 s for 110 s, it did not. Two of my own explanations were
   wrong before the app was made to print what it saw.
 - Found on the way: C7, subtitle files in the wrong language.
+
+### Tick 19: renewed films the checker missed, and the failing Mac jobs
+- *Operation: Rabbit* (1952) has no renewal on record in either source, so it stays (Decision
+  151). Asking found three gaps in the match: "&" for "and", a "Motion picture." sentence,
+  and a film registered the year before its release. *Zoom & Bored*, *The Young Land* and
+  *Santa Fe & the Trail* were renewed and are hidden after the next rights audits, which
+  ask about 15,000 titles again. **Measured**: 3 of 867 sampled, 0 of 20 public-domain films.
+- C7, cause found: Android plays archive.org's raw subtitle file where a checked copy exists,
+  and 1,461 raw files were never checked. Next.
+- Verify playback and cover generation compiled ffmpeg for 80 minutes and failed from
+  December 11; Decision 193. **Verified**: the jobs pass in 6 minutes.

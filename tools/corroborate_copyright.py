@@ -61,8 +61,12 @@ RECHECK_DAYS = 90
 # RE0000523059 is record 54 of 5,525), and popular is who renewed.
 # 3: a renewal filed any time in a 1964-77 work's second term counts, and a
 # season's record ("Monty Python's flying circus. Ser. 1, ep. 1-13") is its series'.
-RULE = 3
-RENEWAL_YEARS = (27, 29)
+# 4: "&" is "and" (Zoom & Bored, RE0000242931), a "Motion picture." sentence is not
+# the title (What's Opera, Doc?, RE0000242926), and 26 years: the film's year may be
+# one after its registration, as it already could be one before (Duck Amuck, 1953,
+# registered earlier, renewed January 1979, RE0000012245).
+RULE = 4
+RENEWAL_YEARS = (26, 29)
 # From 1964 renewal is automatic (Copyright Renewal Act of 1992) and its
 # registration may be filed at any point in the second term: Python (Monty)
 # Pictures registered Flying Circus (1969) in 2006, 37 years on. Before 1964 a
@@ -95,8 +99,8 @@ def norm_title(t):
     """Title key for comparing a record to a film: the part before an
     author/claimant tail ("Kiss me deadly.  By Parklane Pictures, Inc."),
     no leading article, letters and digits only."""
-    t = (t or "").lower()
-    t = re.split(r"\s+by\s+|\s*/\s*|\s+:\s*|\s*;\s*| a motion picture", t)[0]
+    t = (t or "").lower().replace("&", " and ")
+    t = re.split(r"\s+by\s+|\s*/\s*|\s+:\s*|\s*;\s*| a motion picture|[.?!,]\s+motion picture\b", t)[0]
     t = _SEASON_TAIL.sub("", t)
     t = re.sub(r"^(the|a|an)\s+", "", t)
     return re.sub(r"[^a-z0-9]", "", t)
@@ -105,7 +109,7 @@ def norm_title(t):
 _CCE = None
 # Bumped with the Catalog of Copyright Entries table (2026-09-29): every
 # pre-1950 title checked under an older rule is asked again, once.
-CCE_RULE = 7
+CCE_RULE = 8
 
 
 def cce_renewal(title, year, minutes=None, kind=None):
@@ -285,7 +289,8 @@ def renewal_in(records, title, year):
 
     Since about 2026-10-28 the Office's search no longer returns the ORIGINAL
     registration's date, only the renewal's own. A work's renewal term came due
-    in its 28th year, so the renewal must be dated 27 to 29 years after the film;
+    in its 28th year, so the renewal must be dated 26 to 29 years after the film
+    (a year either way between registration and the film's own year);
     from 1964 it may be registered at any point after that (`renewal_fits`).
     Every renewal is a pre-1978 work: later works have no renewal term."""
     want = norm_title(title)
