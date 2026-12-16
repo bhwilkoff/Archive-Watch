@@ -121,7 +121,7 @@ fun BrowseScreen(container: AppContainer, nav: Nav) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Browse") },
+                title = { Text("Browse", fontWeight = androidx.compose.ui.text.font.FontWeight.Bold) },
                 actions = {
                     TextButton(
                         onClick = { nav.push(Route.Collections) },

@@ -65,6 +65,7 @@ fun TvSurpriseScreen(container: AppContainer, nav: Nav) {
                 primary = true,
                 exitLeftTo = railFocus,
             )
+            TvActionPill(label = "Public Domain Day", onClick = { nav.push(app.archivewatch.android.ui.publicDomainDayRoute()) })
             TvActionPill(label = "Cartoons", onClick = { nav.push(Route.Cartoon) })
             TvActionPill(label = "Party Play", onClick = { nav.push(Route.Party) })
         }

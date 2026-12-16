@@ -63,7 +63,7 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] A18 (live, verified) Pipeline: Theme lists "Silent film", "Short film" and "Black and white", which are not themes. seen
 - [x] A19 (live, verified: none left unreadable) 141 TV episodes with no artwork are missing from every Apple app: the record could not be read. App fixed; the catalog's fix reaches installed apps at the next publish (verify there). measured
 - [x] A21 Whole series wearing a same-named old film or a typed date: see tick 13. Most episodes dated before 1940 are right: serials and theatrical cartoons.
-- [ ] A22 After the next rights audit and publish: Drifters, Getter Robo, Snow White, Retribution and the "99" lectures are gone from every app, and 29 renewed cartoons with them.
+- [x] A22 After the next rights audit and publish: Drifters, Getter Robo, Snow White, Retribution and the "99" lectures are gone from every app, and 29 renewed cartoons with them.
 - [x] A20 A channel whose playlist was deleted or emptied still saves and shows nowhere, so it cannot be removed. code
 
 ### B. Malformed controls
@@ -76,7 +76,7 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] B7 tvOS Continue Watching: cards of two heights. seen
 - [x] B8 iOS: poster grid minimum 110 under a 120 tile (2 columns at 375pt, 4pt gaps at 390pt). code
 - [x] B9 iOS: Detail shelves clipped at the margin; targets under 44pt; three icon buttons with no label. code
-- [ ] B10 (only the Season menu open) Android phone: selected chips use Material's default purple-grey; facet menus are bare text; Play has no gap after its icon. code
+- [x] B10 Android phone: selected chips use Material's default purple-grey; facet menus are bare text; Play has no gap after its icon. code
 - [x] B11 Android TV: secondary buttons have no outline; Play takes the category color (grey on newsreels); era tiles clip their focus ring. code
 - [x] B12 Android TV Channels: phone controls, content 8dp from the edge, delete without asking. code
 - [x] B13 Android TV Search: SPACE and DEL are squashed flat; "No titles match" on the first letter. seen
@@ -86,17 +86,20 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] B17 tvOS: the category chip covers the title on many posters (Library, Movies, Public Domain Day). seen
 
 - [x] B18 Android TV: Version wraps to a second row of one; page titles are 14sp on Library. seen
-- [ ] B19 Android phone Library: "Clips" is cut off at the edge of the tab row. seen
+- [x] B19 Android phone Library: "Clips" is cut off at the edge of the tab row. seen
 
 - [x] B20 Channels guide, all: a program too short for its title is a blank block; on Android the current one loses its title. seen
 
 - [x] B21 Android TV Home: the category row starts left of every other row, and the next heading touches its tiles. seen
-- [ ] B22 Android: Public Domain Day opens only from a row far down Home; Apple has it in Surprise. seen
+- [x] B22 Android: Public Domain Day opens only from a row far down Home; Apple has it in Surprise. seen
 - [x] B23 Android phone: the Home hero was black just after a launch. Not a defect: the log has the picture up 1.4 s after the app starts loading Home.
 - [ ] B26 Apple TV, iPhone, Mac: a channel made while the guide is arranged joins its end, off the page; go to it, as Android now does. code
 - [x] B24 All platforms: Continue Watching says "0m left" on a film with under a minute to go. seen on Google TV
+- [ ] B29 **Public Domain Day is two different pages** (Apple's chips are the year a class was freed, Android's the year it was made) with no word on Android of what the day is. One page for every app, with Remind Me (A wording) on it. Next. seen
+- [ ] B30 Search, every app: a show stands behind its own episodes ("ozzie" gives no Ozzie and Harriet in the first row), and an Android phone's Search is blank until something is typed. seen
+- [ ] B31 "Cartoons", "Cartoon Mode" and "Cartoons!" are one place (C6). seen
 - [ ] B27 Apple TV Settings: the rows run wider than the page title's margin. seen
-- [ ] B28 Cast who play themselves read twice ("Ozzie Nelson / Ozzie Nelson"). seen
+- [x] B28 Cast who play themselves read twice ("Ozzie Nelson / Ozzie Nelson"). seen
 - [ ] B25 Android TV: Home took 16 to 30 s to appear on the Google TV and Channels as long (debug build; 6.3 s of it opening the catalog). Measure the release build before judging it. seen
 
 ### C. States and honesty
@@ -329,3 +332,13 @@ when a person could use every control on it.
   Settings, Detail, reviews, Series, Cartoons, Party Play, a playlist. Google TV: the time
   left. **Not seen**: Full text, Subtitles, Versions, Share, Go Live and Mixer at the new
   sizes; era tiles; "Specials" on a phone.
+
+### Tick 15, 2026-12-16: the Android phone's remaining pages (1.49.16)
+- Library's five tabs fit; Season is the menu every other choice uses; page titles are one
+  weight; Public Domain Day and Cartoons open from Surprise, on the television too, where
+  the years are the chips and the sort is a button. **Pressed** on the Pixel and Google TV.
+- Every app: a person who plays themselves reads "Self", once. Built, not seen.
+- A show we hold more of than its run counts says "451 episodes", not "451 of 435".
+- Android's Public Domain Day leaves out what is never recommended (Decision 149), as Apple
+  did; three Nazi party films join that list, each with its source.
+- Live: tick 13's takedowns are in the published catalog (A22).

@@ -488,7 +488,7 @@ struct DetailView: View {
                             }
                         }
                         ForEach(Array(item.cast.prefix(12)), id: \.name) { member in
-                            PersonChip(name: member.name, role: member.character,
+                            PersonChip(name: member.name, role: member.role,
                                        profilePath: member.profilePath) {
                                 router.push(BrowseFilter(person: member.name, personID: member.tmdbPersonID))
                             }

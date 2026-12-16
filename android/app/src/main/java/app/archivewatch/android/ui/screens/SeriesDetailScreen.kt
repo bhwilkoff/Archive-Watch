@@ -60,6 +60,7 @@ import app.archivewatch.android.data.isBundleFile
 import app.archivewatch.android.ui.BackdropImage
 import app.archivewatch.android.ui.EmptyState
 import app.archivewatch.android.ui.LoadingBox
+import app.archivewatch.android.ui.ChoiceChip
 import app.archivewatch.android.ui.Nav
 import app.archivewatch.android.ui.tv.LocalIsTelevision
 import app.archivewatch.android.ui.tv.tvFocusable
@@ -187,7 +188,8 @@ fun SeriesDetailScreen(container: AppContainer, nav: Nav, slug: String) {
                         .joinToString("–").ifEmpty { null },
                     current.networks.firstOrNull(),
                     current.episodesCount?.let { have ->
-                        current.canonicalEpisodesCount?.let { all -> "$have of $all episodes" }
+                        // The archive can hold more than the run's own count.
+                        current.canonicalEpisodesCount?.takeIf { it > have }?.let { all -> "$have of $all episodes" }
                             ?: "$have episodes"
                     },
                     current.ratingLine,
@@ -245,23 +247,8 @@ fun SeriesDetailScreen(container: AppContainer, nav: Nav, slug: String) {
 
 @Composable
 private fun SeasonMenu(seasonNumbers: List<Int?>, selected: Int, onSelect: (Int) -> Unit) {
-    var open by remember { mutableStateOf(false) }
-    val only = seasonNumbers.size == 1
-    // Anchored with its button (a sibling menu opens from the header's corner).
-    Box {
-        TextButton(onClick = { open = true }) {
-            Text(seasonLabel(seasonNumbers.getOrNull(selected), only))
-            if (!only) Icon(androidx.compose.material.icons.Icons.Default.ArrowDropDown, contentDescription = null)
-        }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            seasonNumbers.forEachIndexed { index, number ->
-                DropdownMenuItem(
-                    text = { Text(seasonLabel(number, only)) },
-                    onClick = { onSelect(index); open = false },
-                )
-            }
-        }
-    }
+    ChoiceChip(seasonLabel(seasonNumbers.getOrNull(selected)), seasonNumbers.indices.toList(), selected,
+               { seasonLabel(seasonNumbers[it]) }, onSelect)
 }
 
 /** seasonNumber may be null — "More Episodes" beside numbered seasons (contract

@@ -465,10 +465,11 @@ class CatalogDatabase private constructor(
         year: Int? = null,
         homeOnly: Boolean = false,
         runtime: RuntimeBand? = null,
+        recommendOnly: Boolean = false,
     ): Int {
         val (where, binds) = browseWhere(
             CatalogFacets(contentType, genre, decade, runtime, keyword, studio), year, homeOnly)
-        return countWhere(where, binds)
+        return countWhere(where + (if (recommendOnly) noRecAnd else ""), binds)
     }
 
     private suspend fun countWhere(where: String, binds: List<Any?>): Int = dbCall {

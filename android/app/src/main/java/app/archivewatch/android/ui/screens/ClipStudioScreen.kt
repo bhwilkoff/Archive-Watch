@@ -243,7 +243,7 @@ fun ClipStudioScreen(container: AppContainer, nav: Nav, archiveID: String) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Clip Studio") },
+                title = { Text("Clip Studio", fontWeight = androidx.compose.ui.text.font.FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = { exportJob?.cancel(); nav.pop() }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Cancel")

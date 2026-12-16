@@ -398,13 +398,7 @@ fun HomeScreen(container: AppContainer, nav: Nav) {
                         payload.publicDomainDay,
                         subtitle = "Newly free for everyone this year",
                         onHeader = {
-                            nav.push(
-                                Route.Filtered(
-                                    title = "Public Domain by year",
-                                    year = payload.publicDomainYear,
-                                    pdExplorer = true,
-                                ),
-                            )
+                            nav.push(app.archivewatch.android.ui.publicDomainDayRoute())
                         },
                         onItem = { nav.openItem(it.archiveID, it.seriesID, it.contentType) },
                     )

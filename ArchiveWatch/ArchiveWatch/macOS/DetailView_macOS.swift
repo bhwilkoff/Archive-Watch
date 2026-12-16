@@ -675,7 +675,7 @@ struct DetailView: View {
                         castBubble(name: d, role: "Director", profilePath: item.directorProfilePath, personID: nil)
                     }
                     ForEach(item.cast.prefix(16), id: \.name) { member in
-                        castBubble(name: member.name, role: member.character,
+                        castBubble(name: member.name, role: member.role,
                                    profilePath: member.profilePath, personID: member.tmdbPersonID)
                     }
                 }

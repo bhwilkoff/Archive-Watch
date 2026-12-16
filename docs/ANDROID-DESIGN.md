@@ -350,6 +350,11 @@ or tvOS rule, that inversion is deliberate — do not "harmonize" them.
   (`ChoiceChip`, `SortMenu`), never bare orange text. A selected chip, segment or
   tab is neutral (`BrandSelected`) with a check or icon, and its label is white:
   Material's defaults were purple-gray, and blue at 2.9:1.
+- **§6.2b One look per page bar** (2026-12-16). A page's title is `titleLarge` bold on
+  every screen; its button keeps 12dp from the edge. A menu of choices (Sort, Season) is
+  `ChoiceChip`, which marks the one chosen. Library's five tabs fit a phone at the default
+  text size. Public Domain Day and Cartoons open from Surprise, under those names, as on
+  every app; on a television Public Domain Day's chips are its years and its sort a button.
 - **§6.3 M3 typography styles only** — `headlineSmall`, `titleMedium`,
   `bodyMedium/Small`, `labelMedium/Small` with weight modifiers; six
   hierarchy levels, refuse a seventh (CLAUDE.md density rule).

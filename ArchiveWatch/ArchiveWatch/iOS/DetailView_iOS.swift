@@ -850,7 +850,7 @@ private struct CastRow: View {
                         bubble(name: d, role: "Director", profilePath: directorProfilePath, personID: nil)
                     }
                     ForEach(cast.prefix(12), id: \.name) { member in
-                        bubble(name: member.name, role: member.character,
+                        bubble(name: member.name, role: member.role,
                                profilePath: member.profilePath, personID: member.tmdbPersonID)
                     }
                 }

@@ -235,9 +235,11 @@ fun FilteredGridScreen(container: AppContainer, nav: Nav, route: Route.Filtered)
         val db = container.catalog.awaitDb()
         val year = pdYearShown ?: route.year
         total = db.browseCount(contentType = route.contentType, decade = route.decade, year = year,
-                               keyword = route.keyword)
+                               keyword = route.keyword, recommendOnly = route.pdExplorer)
         val page = db.browse(contentType = route.contentType, decade = route.decade,
-                             year = year, keyword = route.keyword, sort = sort, limit = FILTERED_PAGE)
+                             year = year, keyword = route.keyword, sort = sort, limit = FILTERED_PAGE,
+                             // Decision 149, as on Apple: this page chooses for the viewer.
+                             recommendOnly = route.pdExplorer)
         endReached = page.size < FILTERED_PAGE
         items = page
     }
@@ -249,7 +251,7 @@ fun FilteredGridScreen(container: AppContainer, nav: Nav, route: Route.Filtered)
             val db = container.catalog.awaitDb()
             val page = db.browse(contentType = route.contentType, decade = route.decade,
                                  year = pdYearShown ?: route.year, keyword = route.keyword, sort = sort,
-                                 limit = FILTERED_PAGE, offset = have.size)
+                                 limit = FILTERED_PAGE, offset = have.size, recommendOnly = route.pdExplorer)
             if (page.size < FILTERED_PAGE) endReached = true
             items = have + page
             paging = false
@@ -263,9 +265,11 @@ fun FilteredGridScreen(container: AppContainer, nav: Nav, route: Route.Filtered)
     // which is what TvBrowseScreen has always done for the same control.
     if (LocalIsTelevision.current) {
         val rows = items.orEmpty().uniqueBy { it.archiveID }
+        val firstChip = remember { FocusRequester() }
+        ClaimInitialFocus(firstChip)
         Column(Modifier.fillMaxSize()) {
             TvPageHeader(
-                eyebrow = if (route.pdExplorer) "PUBLIC DOMAIN DAY" else "BROWSE",
+                eyebrow = if (route.pdExplorer) "SURPRISE" else "BROWSE",
                 title = route.title,
                 meta = when {
                     items == null -> "Loading…"
@@ -273,7 +277,15 @@ fun FilteredGridScreen(container: AppContainer, nav: Nav, route: Route.Filtered)
                     else -> (total ?: rows.size).let { n -> "%,d %s".format(n, if (n == 1) "title" else "titles") }
                 },
                 compact = true,
-            )
+            ) {
+                // With years in the row below, the sort is one button that
+                // steps through its choices.
+                if (route.pdExplorer) {
+                    TvActionPill(label = "Sort: ${sort.label}", onClick = {
+                        onSort(BrowseSort.entries[(sort.ordinal + 1) % BrowseSort.entries.size])
+                    })
+                }
+            }
             LazyRow(
                 contentPadding = PaddingValues(
                     start = TvDims.OverscanH,
@@ -282,12 +294,14 @@ fun FilteredGridScreen(container: AppContainer, nav: Nav, route: Route.Filtered)
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.padding(bottom = 16.dp),
             ) {
-                items(BrowseSort.entries.toList(), key = { "sort-" + it.name }) { s ->
-                    TvRefineChip(s.label, s == sort) { onSort(s) }
+                if (!route.pdExplorer) items(BrowseSort.entries.toList(), key = { "sort-" + it.name }) { s ->
+                    TvRefineChip(s.label, s == sort,
+                                 focusRequester = if (s.ordinal == 0) firstChip else null) { onSort(s) }
                 }
                 if (route.pdExplorer && route.year != null) {
                     items((0..9).map { route.year - it }, key = { "y" + it }) { y ->
-                        TvRefineChip(y.toString(), pdYearShown == y) { pdYearShown = y }
+                        TvRefineChip(y.toString(), pdYearShown == y,
+                                     focusRequester = if (y == route.year) firstChip else null) { pdYearShown = y }
                     }
                 }
             }
@@ -303,13 +317,13 @@ fun FilteredGridScreen(container: AppContainer, nav: Nav, route: Route.Filtered)
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(route.title) },
+                title = { Text(route.title, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = { nav.pop() }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                     }
                 },
-                actions = { SortMenu(sort, onSort) },
+                actions = { Box(Modifier.padding(end = 12.dp)) { SortMenu(sort, onSort) } },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background,
                 ),
@@ -375,14 +389,13 @@ fun SurpriseScreen(container: AppContainer, nav: Nav) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Surprise Me") },
+                title = { Text("Surprise Me", fontWeight = androidx.compose.ui.text.font.FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = { nav.pop() }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                     }
                 },
                 actions = {
-                    TextButton(onClick = { nav.push(Route.Cartoon) }) { Text("Cartoons") }
                     Button(onClick = { roll += 1 }, modifier = Modifier.padding(end = 12.dp)) {
                         IconLabel(Icons.Default.Shuffle, "Re-roll")
                     }
@@ -403,6 +416,13 @@ fun SurpriseScreen(container: AppContainer, nav: Nav) {
             verticalArrangement = Arrangement.spacedBy(14.dp),
             modifier = Modifier.fillMaxSize().padding(padding),
         ) {
+            // The places that open from Surprise, as on every other app.
+            item(span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    SurprisePlace("Public Domain Day") { nav.push(app.archivewatch.android.ui.publicDomainDayRoute()) }
+                    SurprisePlace("Cartoons") { nav.push(Route.Cartoon) }
+                }
+            }
             items(list.uniqueBy { it.archiveID }, key = { it.archiveID }) { item ->
                 PosterTile(item, onClick = {
                     nav.openItem(item.archiveID, item.seriesID, item.contentType)
@@ -411,6 +431,10 @@ fun SurpriseScreen(container: AppContainer, nav: Nav) {
         }
     }
 }
+
+@Composable
+private fun SurprisePlace(label: String, onClick: () -> Unit) =
+    androidx.compose.material3.FilledTonalButton(onClick = onClick) { Text(label) }
 
 /** One playlist (Library → playlist): its films, sorted or in My Order, and
  *  the verbs to rename, arrange, remove a film, share and delete. */
@@ -601,7 +625,7 @@ fun PlaylistScreen(container: AppContainer, nav: Nav, playlistID: String) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(state?.first?.name ?: "Playlist") },
+                title = { Text(state?.first?.name ?: "Playlist", fontWeight = androidx.compose.ui.text.font.FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = { nav.pop() }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")

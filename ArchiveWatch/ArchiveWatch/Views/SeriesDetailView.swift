@@ -279,7 +279,7 @@ struct SeriesDetailView: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(alignment: .top, spacing: 28) {
                     ForEach(Array(cast.prefix(14)), id: \.name) { member in
-                        PersonChip(name: member.name, role: member.character,
+                        PersonChip(name: member.name, role: member.role,
                                    profilePath: member.profilePath) {
                             router.push(BrowseFilter(person: member.name, personID: member.tmdbPersonID))
                         }

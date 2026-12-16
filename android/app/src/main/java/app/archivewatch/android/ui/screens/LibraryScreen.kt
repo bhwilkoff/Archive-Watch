@@ -41,6 +41,7 @@ import app.archivewatch.android.ui.PosterTile
 import app.archivewatch.android.ui.Route
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Arrangement as RowArrangement
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items as listItems
@@ -134,7 +135,7 @@ fun LibraryScreen(container: AppContainer, nav: Nav) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Library") },
+                title = { Text("Library", fontWeight = androidx.compose.ui.text.font.FontWeight.Bold) },
                 // JOIN A ROOM (§11.9). The app bar rather than a sixth bottom
                 // tab: the bar already carries five, and this screen's own tab
                 // row had to become scrollable because five labels wrapped on
@@ -157,7 +158,9 @@ fun LibraryScreen(container: AppContainer, nav: Nav) {
             // fixed TabRow to wrap "Playlists" / "Favorites" onto two lines
             // (owner, Pixel). A scrollable row keeps each label on one line
             // and lets the bar pan, which is the M3 idiom for 4+ tabs.
-            PrimaryScrollableTabRow(selectedTabIndex = tabIndex, edgePadding = 0.dp) {
+            // Five fit a phone at the default text size, so none is cut at the
+            // edge; larger text scrolls.
+            PrimaryScrollableTabRow(selectedTabIndex = tabIndex, edgePadding = 6.dp, minTabWidth = 0.dp) {
                 LibraryTab("Favorites", tabIndex == 0) { tabIndex = 0 }
                 LibraryTab("Continue", tabIndex == 1) { tabIndex = 1 }
                 LibraryTab("Playlists", tabIndex == 2) { tabIndex = 2 }
@@ -413,7 +416,12 @@ private fun ClipsTab(container: AppContainer, clips: List<VideoClip>) {
 /** The selected tab is white over its orange line; the others are quiet. */
 @Composable
 private fun LibraryTab(label: String, selected: Boolean, onClick: () -> Unit) = Tab(
-    selected = selected, onClick = onClick, text = { Text(label) },
+    selected = selected, onClick = onClick,
     selectedContentColor = MaterialTheme.colorScheme.onSurface,
     unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-)
+) {
+    androidx.compose.foundation.layout.Box(
+        Modifier.height(48.dp).padding(horizontal = 10.dp),
+        contentAlignment = androidx.compose.ui.Alignment.Center,
+    ) { Text(label, style = MaterialTheme.typography.titleSmall, maxLines = 1) }
+}

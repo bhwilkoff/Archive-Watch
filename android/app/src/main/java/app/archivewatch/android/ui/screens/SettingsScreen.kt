@@ -100,7 +100,7 @@ fun SettingsScreen(container: AppContainer, nav: Nav) {
         topBar = {
             if (!isTv) {
                 TopAppBar(
-                    title = { Text("Settings") },
+                    title = { Text("Settings", fontWeight = androidx.compose.ui.text.font.FontWeight.Bold) },
                     navigationIcon = {
                         IconButton(onClick = { nav.pop() }) {
                             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")

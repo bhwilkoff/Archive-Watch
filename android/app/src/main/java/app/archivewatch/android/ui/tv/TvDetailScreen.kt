@@ -494,7 +494,7 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                 }))
             }
             current.cast.take(12).forEach {
-                add(TvPerson(it.name, it.character ?: "Cast", it.tmdbPersonID, it.profileURL))
+                add(TvPerson(it.name, it.role ?: "Cast", it.tmdbPersonID, it.profileURL))
             }
         }
         if (people.isNotEmpty()) {

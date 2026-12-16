@@ -638,6 +638,10 @@ struct Catalog: Decodable, Sendable {
         // Callsheet person deep-link (Decision 038, previously blocked on this).
         // Optional so older catalogs decode unchanged.
         let tmdbPersonID: Int?
+        /// The part, unless they play themselves ("Ozzie Nelson / Ozzie Nelson").
+        var role: String? {
+            character.map { $0.caseInsensitiveCompare(name) == .orderedSame ? "Self" : $0 }
+        }
     }
 
     /// A subtitle/caption track that players side-load onto the video.

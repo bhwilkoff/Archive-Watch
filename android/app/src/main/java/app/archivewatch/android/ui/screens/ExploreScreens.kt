@@ -83,7 +83,7 @@ fun CollectionsScreen(container: AppContainer, nav: Nav) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Collections") },
+                title = { Text("Collections", fontWeight = androidx.compose.ui.text.font.FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = { nav.pop() }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
@@ -201,7 +201,7 @@ fun CartoonScreen(container: AppContainer, nav: Nav) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Cartoon Mode") },
+                title = { Text("Cartoon Mode", fontWeight = androidx.compose.ui.text.font.FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = { nav.pop() }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
@@ -290,7 +290,7 @@ private fun GridScaffold(title: String, subtitle: String?, nav: Nav,
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(title) },
+                title = { Text(title, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = { nav.pop() }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")

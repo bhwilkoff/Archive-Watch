@@ -246,3 +246,10 @@ suspend fun Nav.collectStartDoors() = coroutineScope {
         }
     }
 }
+
+/** The newest year past the age line, with the years before it a chip away. */
+fun publicDomainDayRoute() = Route.Filtered(
+    title = "Public Domain Day",
+    year = app.archivewatch.android.studio.StudioRights.lastPublicDomainYear(),
+    pdExplorer = true,
+)

@@ -266,6 +266,9 @@ data class CastMember(
     // person deep-links; Android has no Callsheet integration so it's unused today.
     val tmdbPersonID: Int? = null,
 ) {
+    /** The part, unless they play themselves: "Ozzie Nelson / Ozzie Nelson". */
+    val role: String? get() = character?.let { if (it.equals(name, ignoreCase = true)) "Self" else it }
+
     /** profilePath may be a bare TMDb path — prefix w185 (contract §7). */
     val profileURL: String?
         get() = profilePath?.let {
