@@ -133,8 +133,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests
-      - name: Ensure ffmpeg/ffprobe
-        run: command -v ffprobe >/dev/null 2>&1 || brew install ffmpeg
+      # No ffmpeg: the reconcile job settles unclear verdicts on Linux (Decision 193).
       - name: Build the strict verifier
         run: swift build -c release
         working-directory: tools/PlaybackVerifierCLI

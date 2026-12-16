@@ -295,6 +295,7 @@ into every session and the index alone carries every title.)
 - 190 — iPhone and iPad share through one sheet outside the navigation stack, never ShareLink
 - 191 — On a Samsung TV the set's Caption switch and Voice Guide drive our subtitles and labels, and both are declared to Seller Office
 - 192 — A title is cleaned by rule at every publish, television's files included, and the built catalog is read for what the rules missed
+- 193 — A Mac job on Intel installs nothing from Homebrew; unclear playback verdicts are settled on Linux
 
 ---
 
@@ -476,3 +477,23 @@ title in `test_uploader_titles.py` and a control beside it that must not change:
 "Let Us Be Gay" is why "Us" needs the Navy after it, and Prelinger's "Home Movie:
 004389" keeps its number because nothing else tells it apart. The publish summary
 is where to look for the next one; it warns and never fails.
+
+## 193 — A Mac job on Intel installs nothing from Homebrew; unclear playback verdicts are settled on Linux
+*Date: 2026-12-16*
+
+Verify playback and the faststart re-verify run on `macos-15-intel` without
+ffmpeg. They hand on AVFoundation's raw verdict, and the Linux job that applies
+it settles the unclear ones with ffprobe, as it already did. Cover generation
+needs ffmpeg on the Mac, so it runs on `macos-15` (Apple silicon), with ten
+minutes to install it. This amends Decision 187 for that one job.
+
+**Why**: the owner, 2026-12-16: *"What is going on with all of the Verify
+Playback failures that take multiple hours to run on GitHub?"* Seven scheduled
+runs in a row failed from 2026-12-11 (and cover generation beside them) without
+checking a film. GitHub's new Intel image needed ffmpeg installed, Homebrew no
+longer offers it ready-made for Intel, and each shard compiled 19 packages for
+about 80 minutes before a clash with the image's own Python ended it.
+
+**How to apply**: `check_workflow_gates.py` refuses `brew install` in an Intel
+job. Before adding a tool to a Mac job, ask whether the Linux job beside it can
+do that part.

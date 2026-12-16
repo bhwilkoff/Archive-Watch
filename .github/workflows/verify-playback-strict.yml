@@ -85,13 +85,11 @@ jobs:
           python-version: '3.11'
       - run: pip install requests
 
-      # ffprobe disambiguates an AVFoundation container/parse error (apple_container_
-      # error) into faststart-quirk (keep) vs truncated (exclude) vs exotic-codec —
-      # so a valid H.264 moov-at-EOF film is never blind-excluded. Preinstalled on
-      # macos-15 runners; install only if missing.
-      - name: Ensure ffmpeg/ffprobe
-        run: command -v ffprobe >/dev/null 2>&1 || brew install ffmpeg
-
+      # No ffmpeg here (Decision 193). The shard hands on AVFoundation's raw
+      # verdict, and the publish job, on Linux, settles the unclear ones with
+      # ffprobe before anything is applied. Homebrew has no Intel copies to
+      # install: from 2026-12-11 each shard compiled 19 packages for 80 minutes
+      # and failed before it checked a film.
       - name: Build the strict verifier
         run: swift build -c release
         working-directory: tools/PlaybackVerifierCLI

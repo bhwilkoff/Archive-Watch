@@ -143,7 +143,16 @@ for f in sorted(pathlib.Path(".github/workflows").glob("*.yml")):
         if group == "catalog-writers" and not (isinstance(c, dict) and c.get("queue") == "max"):
             no_queue.append(f"{f.stem} [{where}]: catalog-writers without `queue: max`")
 
-for b in bad + untokened + reporting_fails + no_pipefail + no_queue:
+# Homebrew has no ready-made Intel copies, so `brew install` there compiles for
+# over an hour and fails (Decision 193).
+intel_brew = []
+for f in sorted(WF.glob("*.yml")):
+    for name, job in ((yaml.safe_load(f.read_text()) or {}).get("jobs") or {}).items():
+        if "intel" in str(job.get("runs-on")) and any("brew install" in str(st.get("run") or "")
+                                                       for st in job.get("steps") or []):
+            intel_brew.append(f"{f.stem} [{name}]: `brew install` on an Intel runner")
+
+for b in bad + untokened + reporting_fails + no_pipefail + no_queue + intel_brew:
     print("  " + b)
 print(f"{len(bad)} ungated step(s)" if bad else "every apply job is fully gated")
 print(f"{len(untokened)} gh step(s) with no token"
@@ -154,4 +163,4 @@ print(f"{len(no_pipefail)} workflow(s)/step(s) without pipefail"
       if no_pipefail else "every workflow runs bash with pipefail")
 print(f"{len(no_queue)} catalog writer(s) that can be displaced"
       if no_queue else "every catalog writer waits in line")
-sys.exit(1 if (bad or untokened or reporting_fails or no_pipefail or no_queue) else 0)
+sys.exit(1 if (bad or untokened or reporting_fails or no_pipefail or no_queue or intel_brew) else 0)
