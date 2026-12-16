@@ -369,6 +369,17 @@ struct PlayerView: UIViewControllerRepresentable {
         pItem.externalMetadata = playerExternalMetadata(title: overlayTitle, subtitle: overlaySubtitle,
                                                         description: overlayDescription)
         context.coordinator.fallbackMetadata = pItem.externalMetadata
+        if let url = context.coordinator.fallbackVideoURL {
+            context.coordinator.rescue.begin(title: archiveID, playing: url, own: url, baked: nil,
+                                             runtime: runtimeSeconds)
+            #if DEBUG
+            // Harness door, as on Apple TV: the first AW_FAIL_COPIES copies are not there.
+            if ProcessInfo.processInfo.environment["AW_FAIL_COPIES"] != nil,
+               let nowhere = URL(string: "https://archive.org/download/aw-no-such-item/none.mp4") {
+                pItem = AVPlayerItem(url: nowhere)
+            }
+            #endif
+        }
         pItem.preferredForwardBufferDuration = 300
         let player = AVPlayer(playerItem: pItem)
         #if DEBUG
@@ -692,6 +703,9 @@ struct PlayerView: UIViewControllerRepresentable {
         private var onCaptionedPath: Bool { recoveryAttempts == 0 }
         private var statusObs: NSKeyValueObservation?
         private var fallbackWork: DispatchWorkItem?
+        /// The search for a copy that plays (tvOS-DESIGN §8.0, one rule everywhere).
+        let rescue = CopyRescue()
+        private var switching = false
         /// Reports a title that will never play, so the host can dismiss and say
         /// so. Without it an unplayable item spins forever — see `loadWatchdog`.
         var onUnplayable: ((String) -> Void)?
@@ -889,7 +903,8 @@ struct PlayerView: UIViewControllerRepresentable {
                     case .readyToPlay:
                         self.loadWatchdog?.cancel(); self.loadWatchdog = nil
                     case .failed:
-                        guard self.fallbackVideoURL == nil || self.recoveryExhausted else { return }
+                        // With a source to recover from, `scheduleRecovery` has it.
+                        guard self.fallbackVideoURL == nil else { return }
                         self.reportUnplayable(it.error?.localizedDescription)
                     default: break
                     }
@@ -897,13 +912,21 @@ struct PlayerView: UIViewControllerRepresentable {
             }
             unplayableObs = obs
             loadWatchdog?.cancel()
+            // Nothing at all is a failure too. It used to wait for a recovery that
+            // only a REPORTED failure could start, so a silent film spun forever.
             let work = DispatchWorkItem { [weak self] in
                 guard let self, self.player?.currentItem?.status != .readyToPlay else { return }
-                guard self.fallbackVideoURL == nil || self.recoveryExhausted else { return }
-                self.reportUnplayable(nil)
+                self.switchCopy { [weak self] in
+                    let last = DispatchWorkItem { [weak self] in
+                        guard let self, self.player?.currentItem?.status != .readyToPlay else { return }
+                        self.reportUnplayable(nil)
+                    }
+                    self?.loadWatchdog = last
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 35, execute: last)
+                }
             }
             loadWatchdog = work
-            DispatchQueue.main.asyncAfter(deadline: .now() + 60, execute: work)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 25, execute: work)
         }
 
         private func reportUnplayable(_ detail: String?) {
@@ -1149,10 +1172,50 @@ struct PlayerView: UIViewControllerRepresentable {
         /// hammered five times in a second and pronounced dead before the
         /// network has had a chance to come back.
         private func scheduleRecovery() {
-            guard !recoveryExhausted else { return }
+            // A film that will not START gets another copy at once; one that stopped
+            // in the middle gets its own back first, so the resume is seamless.
+            let played = player?.currentTime().seconds ?? 0
+            if recoveryExhausted || !(played > 30) {
+                switchCopy { [weak self] in self?.retrySameCopy() }
+            } else { retrySameCopy() }
+        }
+
+        private func retrySameCopy() {
+            guard !recoveryExhausted else { return reportUnplayable(nil) }
             let delay = min(Double(recoveryAttempts) * 2.0, 8.0)
             DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
                 self?.recoverThroughLoader()
+            }
+        }
+
+        /// Play another copy of this film, where the viewer was; `none` when there is no other.
+        private func switchCopy(none: @escaping @MainActor () -> Void) {
+            guard !switching else { return }
+            switching = true
+            let id = archiveID
+            let at = player?.currentTime() ?? .zero
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                let other = await self.rescue.next()
+                self.switching = false
+                guard self.archiveID == id, let player = self.player else { return }
+                guard let other else { return none() }
+                awdiag("AWPLAY copy %d -> %@", self.rescue.tried.count + 1, other.absoluteString)
+                self.fallbackVideoURL = other
+                self.directVideoURL = other
+                self.rescue.begin(title: id, playing: other, own: other, baked: nil, runtime: nil)
+                let (asset, ldr) = ResilientStreamLoader.makeAsset(for: other)
+                self.loader = ldr
+                let item = AVPlayerItem(asset: asset)
+                let resume = at.seconds > 5 ? at
+                    : self.savedProgress().flatMap { $0 > 10 ? CMTime(seconds: $0, preferredTimescale: 600) : nil }
+                self.swap(to: item, resumingAt: resume ?? .zero, on: player)
+                self.armRecovery(on: item)
+                self.watchForUnplayable(item)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 40) { [weak self] in
+                    guard let self, self.fallbackVideoURL == other, (self.player?.rate ?? 0) > 0 else { return }
+                    self.rescue.held()
+                }
             }
         }
 
@@ -1327,7 +1390,10 @@ struct PlayerView: UIViewControllerRepresentable {
             guard let item = makeLocalItem() else { return }
             let resume = savedProgress().flatMap { $0 > 10 ? CMTime(seconds: $0, preferredTimescale: 600) : nil }
             swap(to: item, resumingAt: resume ?? .zero, on: player)
-            if fallbackVideoURL != nil { armRecovery(on: item) }
+            if let url = fallbackVideoURL {
+                rescue.begin(title: nxt.id, playing: url, own: url, baked: nil, runtime: nil)
+                armRecovery(on: item)
+            }
             publishChoice()
             guard let vc = playerVC else { return }
             if let vtt = SubtitleStore.cachedVTT(for: nxt.id) {

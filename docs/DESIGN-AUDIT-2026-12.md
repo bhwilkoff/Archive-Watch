@@ -114,14 +114,14 @@ sizes or opacity steps. Each screen therefore made its own:
 - [ ] D1 Back after hours or days: the app reopens working, with the current catalog, with no force quit. All apps, Apple TV first. reported
 - [ ] D2 First play: every start reaches a picture or says why, within Decision 077's 30 seconds. reported
 - [ ] D3 Resume: at the saved place, after the app was away, and after the film's network went. reported
-- [ ] D4 (code read: one other copy is tried, none for a picture the box cannot decode, never another upload, nothing remembered) A copy that fails: the next working copy plays by itself, at the same place, and is remembered. reported
+- [x] D4 (code read: one other copy is tried, none for a picture the box cannot decode, never another upload, nothing remembered) A copy that fails: the next working copy plays by itself, at the same place, and is remembered. reported
 - [x] C1 iOS Clip Studio says "Saved" when saving failed; Android never shows its save error. code
 - [ ] C2 Missing loading, empty or retry states: Collections, Cartoon Mode, schedules, series errors, first search. code
 - [x] C3 iOS Cartoon and channel error covers have no close button. code
 - [x] C4 Android TV player: every subtitle track shows a check. code
 - [x] C5 tvOS idle screensaver can start while someone is browsing (off by default). code
 - [ ] C6 One name per thing across entry, page and platform. code
-- [ ] C7 Subtitle files that are not what they say: in the 58 tracks of films with two or more, 16 marked English do not read as English and 28 are not UTF-8 (Moulin Rouge's "English" is Russian and its "Spanish" is another film's). 2,441 English tracks come from archive.org and have not been read this way. Some of the 16 are near-empty or silent-film files, so each needs its words looked at. Fix in the pipeline. measured
+- [x] C7 Subtitle files that are not what they say: in the 58 tracks of films with two or more, 16 marked English do not read as English and 28 are not UTF-8 (Moulin Rouge's "English" is Russian and its "Spanish" is another film's). 2,441 English tracks come from archive.org and have not been read this way. Some of the 16 are near-empty or silent-film files, so each needs its words looked at. Fix in the pipeline. measured
 
 ### D. Before any release build
 - [x] D1 (run `tools/seed_from_live.py` again just before the build) The catalog bundled in every app still holds titles removed on copyright claims
@@ -435,3 +435,14 @@ when a person could use every control on it.
 - The refresh asks again (5, 15, 60, 180 s) where one try at waking had been all, on Apple and
   Android; posters too on Apple TV. After three hours Home and the guide are chosen afresh. **Built**.
 - iPhone, iPad, Mac and Android **built**, not yet run through a long absence.
+
+### Tick 22: a copy that fails (D4, 1.52.0; tvOS-DESIGN §8.0, Decision 194), and C7 finished
+- Every player works through up to four copies of the same film, keeps the place, and
+  remembers what played. **Verified** with the first copy made to fail: Apple TV (missing, and
+  two that could not be decoded), iPhone (`test_55`), Google TV. Apple TV's episode player,
+  which gave up at the first failure, and the Mac: **built**.
+- Found by looking at the picture: the catalog's own backup for His Girl Friday was another
+  film. 765 of 2,509 were the wrong length; cleared at the next publish, for installed apps too.
+- iPhone: a film that never answered spun forever; it is answered after 25 s. **Built**.
+- C7: the catalog now names only subtitle files that have been read.
+- Open for D2: on Apple TV a missing file takes 20 s to be called missing.

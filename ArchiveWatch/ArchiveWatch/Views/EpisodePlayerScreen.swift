@@ -36,6 +36,11 @@ struct EpisodePlayerScreen: View {
     /// moment to come back to when it rebuilds the player.
     @State private var audioOffset: Double = 0
     @State private var audioSyncResume: Double?
+    /// The search for a copy that plays (§8.0), and the one it found.
+    @State private var rescue = CopyRescue()
+    @State private var otherCopy: URL?
+    @State private var retried = false
+    @State private var watched = 0
     @State private var showNextPrompt = false
     @State private var freezeGuard = PlaybackFreezeGuard()
     @State private var nowPlaying = NowPlayingController()
@@ -95,6 +100,7 @@ struct EpisodePlayerScreen: View {
         .onDisappear { store.isPlayingVideo = false; teardownPlayer(finalPersist: true) }
         .onChange(of: currentEpisode) { _, new in
             audioOffset = 0
+            rescue = CopyRescue(); otherCopy = nil; retried = false
             teardownPlayer(finalPersist: true)
             setupPlayer(for: new)
         }
@@ -118,6 +124,7 @@ struct EpisodePlayerScreen: View {
                 .frame(maxWidth: 900)
             HStack(spacing: 20) {
                 Button {
+                    rescue = CopyRescue(); otherCopy = nil; retried = false
                     teardownPlayer(finalPersist: false)
                     playback = .loading
                     setupPlayer(for: currentEpisode)
@@ -137,13 +144,41 @@ struct EpisodePlayerScreen: View {
         }
     }
 
+    /// The movie player's order (§8.0): another copy, then this one again, then say so.
+    /// One failure used to end the episode.
+    private func couldNotPlay(_ message: String) {
+        let episode = currentEpisode
+        let played = player?.currentTime().seconds ?? 0
+        let at = played.isFinite && played > 5 ? played : pendingSeek
+        let midEpisode = played.isFinite && played > 30
+        teardownPlayer(finalPersist: midEpisode)
+        playback = .loading
+        Task { @MainActor in
+            let other = midEpisode && !retried ? nil : await rescue.next()
+            guard currentEpisode == episode, player == nil, playback == .loading else { return }
+            if let other { otherCopy = other }
+            else if !retried { retried = true; if !midEpisode { otherCopy = nil } }
+            else { playback = .failed(message); return }
+            audioSyncResume = at
+            awdiag("AWLIFE episode %@ COPY -> %@ at=%.0f", episode.archiveID, (other ?? otherCopy)?.absoluteString ?? "its own", at ?? 0)
+            setupPlayer(for: episode)
+        }
+    }
+
     // MARK: - Player lifecycle
 
     private func setupPlayer(for episode: Episode) {
-        guard let url = episode.videoURLParsed else {
+        guard let own = episode.videoURLParsed else {
             playback = .failed("This episode doesn't have a playable video link.")
             return
         }
+        var url = otherCopy ?? ArchiveVersions.preferredURL(for: episode.archiveID, default: own)
+        rescue.begin(title: episode.archiveID, playing: url, own: own, baked: nil,
+                     runtime: episode.runtimeSeconds.map(Double.init))
+        #if DEBUG
+        if let n = ProcessInfo.processInfo.environment["AW_FAIL_COPIES"].flatMap(Int.init), rescue.tried.count < n,
+           let nowhere = URL(string: "https://archive.org/download/aw-no-such-item-\(n)/none.mp4") { url = nowhere }
+        #endif
         playback = .loading
         // Decision 072: ONE pipeline. The plain-URL branch (Decision 067's
         // trade for the system's generated captions) gave up every bit of
@@ -209,8 +244,8 @@ struct EpisodePlayerScreen: View {
                 case .failed:
                     let detail = observed.error?.localizedDescription
                         ?? "The video couldn't be loaded."
-                    playback = .failed(detail)
                     timeoutTask?.cancel()
+                    couldNotPlay(detail)
                 default:
                     break
                 }
@@ -223,10 +258,11 @@ struct EpisodePlayerScreen: View {
             try? await Task.sleep(for: loadTimeout)
             guard !Task.isCancelled else { return }
             if playback == .loading {
-                playback = .failed("This episode is taking too long to load. The source may be temporarily unavailable.")
+                couldNotPlay("This episode is taking too long to load. The source may be temporarily unavailable.")
             }
         }
 
+        watched = 0
         let interval = CMTime(seconds: 5, preferredTimescale: 600)
         let seriesID = series.seriesID
         let episodeTitle = episode.title
@@ -234,6 +270,9 @@ struct EpisodePlayerScreen: View {
             Task { @MainActor in
                 // A tick queued before a rebuild belongs to the old player.
                 guard player === p else { return }
+                if p.rate > 0 { watched += 5 }
+                if watched == 30 { rescue.held() }
+                if watched >= 60 { retried = false }
                 persistProgress(at: time.seconds,
                                 duration: p.currentItem?.duration.seconds,
                                 for: archiveID,

@@ -40,6 +40,9 @@ enum ArchiveVersions {
         /// The merge folded the cards and left the sound copy unreachable.
         var sourceItemID: String = ""
         var isOtherUpload = false
+        /// The uploader's file this one is, or was made from.
+        var original: String = ""
+        var seconds: Double?
         /// What a choice is remembered by: the bare file name for the title's
         /// own item (so every choice saved before this still reads), and
         /// `@item:name` for a merged upload's file.
@@ -201,9 +204,19 @@ enum ArchiveVersions {
                 heightPixels: (f["height"] as? String).flatMap { Int($0) },
                 isDerivative: (f["source"] as? String) == "derivative")
             v.sourceItemID = itemID
+            v.original = v.isDerivative ? (f["original"] as? String ?? name) : name
+            v.seconds = duration(f["length"] as? String)
             out.append(v)
         }
         return out
+    }
+
+    /// archive.org writes a length as seconds ("5534.12") or as a clock ("1:32:14").
+    static func duration(_ raw: String?) -> Double? {
+        guard let parts = raw?.split(separator: ":").map({ Double($0) }), !parts.isEmpty,
+              !parts.contains(where: { $0 == nil }) else { return nil }
+        let t = parts.compactMap { $0 }.reduce(0) { $0 * 60 + $1 }
+        return t > 0 ? t : nil
     }
 
     private static func ordered(_ out: [Version]) -> [Version] {
@@ -268,6 +281,7 @@ enum ArchiveVersions {
     }
 
     static func choose(_ version: Version?, for archiveID: String) {
+        remember(works: nil, insteadOf: "", for: archiveID)     // a person's choice starts over
         var map = defaults.dictionary(forKey: key) ?? [:]
         if let version { map[archiveID] = version.choiceKey } else { map.removeValue(forKey: archiveID) }
         defaults.set(map, forKey: key)
@@ -348,12 +362,48 @@ enum ArchiveVersions {
             awdiag("AWROOMCOPY %@ plays the room's copy %@", archiveID, room.absoluteString)
             return room
         }
-        guard let key = chosenName(for: archiveID) else { return fallback }
+        let wanted = chosenName(for: archiveID)
+        guard let key = workingKey(for: archiveID, insteadOf: wanted ?? choiceKey(of: fallback, title: archiveID))
+                ?? wanted else { return fallback }
         let (item, name) = location(of: key, title: archiveID)
         guard let encoded = name.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed),
               let url = URL(string: "https://archive.org/download/\(item)/\(encoded)")
         else { return fallback }
         return url
+    }
+
+    // MARK: - The copy that worked
+
+    /// What a play URL is remembered by (see `Version.choiceKey`).
+    static func choiceKey(of url: URL, title archiveID: String) -> String? {
+        guard let path = StudioRoomCopy.path(from: url), let slash = path.firstIndex(of: "/") else { return nil }
+        let item = String(path[..<slash]), name = String(path[path.index(after: slash)...])
+        return item == archiveItem(archiveID) ? name : "@\(item):\(name)"
+    }
+
+    private static let rememberFor: TimeInterval = 14 * 86_400
+    private static let workingStore = "aw.workingCopy.byArchiveID"
+
+    /// `works` played where `failed` would not. Kept two weeks, on this device: a
+    /// slow server recovers, and the better copy deserves another chance.
+    static func remember(works: String?, insteadOf failed: String, for archiveID: String) {
+        var map = defaults.dictionary(forKey: workingStore) ?? [:]
+        map[archiveID] = works.map { ["works": $0, "failed": failed, "at": Date().timeIntervalSince1970] as [String: Any] }
+        defaults.set(map, forKey: workingStore)
+    }
+
+    /// The copy that plays when it is not the title's own: remembered, else chosen.
+    static func playingKey(for archiveID: String, default own: URL?) -> String? {
+        let chosen = chosenName(for: archiveID)
+        return workingKey(for: archiveID, insteadOf: chosen ?? own.flatMap { choiceKey(of: $0, title: archiveID) })
+            ?? chosen
+    }
+
+    static func workingKey(for archiveID: String, insteadOf wanted: String?) -> String? {
+        guard let m = defaults.dictionary(forKey: workingStore)?[archiveID] as? [String: Any],
+              let works = m["works"] as? String, m["failed"] as? String == wanted,
+              let at = m["at"] as? Double, Date().timeIntervalSince1970 - at < rememberFor else { return nil }
+        return works
     }
 
     /// `@item:name` is a merged upload's file; anything else is a file on the

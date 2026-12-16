@@ -46,6 +46,9 @@ object ArchiveVersions {
         // cards and left the sound copy unreachable.
         val sourceItemID: String = "",
         val isOtherUpload: Boolean = false,
+        /** The uploader's file this one is, or was made from. */
+        val original: String = "",
+        val seconds: Double? = null,
     ) {
         /** Bare name for the title's own item (every saved choice still
          *  reads), `@item:name` for a merged upload's file. */
@@ -130,10 +133,19 @@ object ArchiveVersions {
                     heightPixels = f.optString("height").toIntOrNull(),
                     isDerivative = f.optString("source") == "derivative",
                     sourceItemID = itemID,
+                    original = if (f.optString("source") == "derivative")
+                        f.optString("original").ifEmpty { name } else name,
+                    seconds = duration(f.optString("length")),
                 ),
             )
         }
         return out
+    }
+
+    /** archive.org writes a length as seconds ("5534.12") or as a clock ("1:32:14"). */
+    internal fun duration(raw: String?): Double? {
+        val parts = raw?.takeIf { it.isNotEmpty() }?.split(":")?.map { it.toDoubleOrNull() ?: return null } ?: return null
+        return parts.fold(0.0) { t, p -> t * 60 + p }.takeIf { it > 0 }
     }
 
     /** One row per [Version.choiceKey], which the TV pickers key their rows
@@ -164,7 +176,13 @@ object ArchiveVersions {
     /** The copy that is playing: the viewer's choice, or else the one the
      *  pipeline picked, read off its URL — so a picker marks it either way. */
     fun playingKey(context: Context, archiveID: String, url: String): String? {
-        chosenName(context, archiveID)?.let { return it }
+        val chosen = chosenName(context, archiveID)
+        working(context, archiveID, chosen ?: keyOf(archiveID, url))?.let { return it }
+        return chosen ?: keyOf(archiveID, url)
+    }
+
+    /** What a play url is remembered by ([Version.choiceKey]). */
+    fun keyOf(archiveID: String, url: String): String? {
         val path = url.substringAfter("/download/", "").takeIf { it.isNotEmpty() } ?: return null
         val item = path.substringBefore('/')
         val name = java.net.URLDecoder.decode(path.substringAfter('/', "").replace("+", "%2B"), "UTF-8")
@@ -172,7 +190,26 @@ object ArchiveVersions {
         return if (item == archiveItemOf(archiveID)) name else "@$item:$name"
     }
 
+    private const val WORKING = "aw.workingCopy"
+    private const val REMEMBER_MS = 14L * 86_400_000
+
+    /** [works] played where [failed] would not. Two weeks, on this device: a slow
+     *  server recovers, and the better copy deserves another chance. */
+    fun remember(context: Context, archiveID: String, works: String, failed: String) =
+        context.getSharedPreferences(WORKING, Context.MODE_PRIVATE).edit {
+            putString(archiveID, listOf(System.currentTimeMillis().toString(), failed, works).joinToString("\n"))
+        }
+
+    private fun working(context: Context, archiveID: String, wanted: String?): String? {
+        val m = context.getSharedPreferences(WORKING, Context.MODE_PRIVATE)
+            .getString(archiveID, null)?.split("\n") ?: return null
+        if (m.size != 3 || m[1] != wanted) return null
+        return m[2].takeIf { System.currentTimeMillis() - (m[0].toLongOrNull() ?: 0) < REMEMBER_MS }
+    }
+
     fun choose(context: Context, archiveID: String, version: Version?) {
+        // A person's choice starts over.
+        context.getSharedPreferences(WORKING, Context.MODE_PRIVATE).edit { remove(archiveID) }
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
             if (version == null) remove(archiveID) else putString(archiveID, version.choiceKey)
         }
@@ -184,7 +221,9 @@ object ArchiveVersions {
     fun preferredURL(context: Context, archiveID: String, fallback: String): String {
         // IN A WATCH TOGETHER ROOM THE HOST CHOOSES (StudioRoomCopy).
         app.archivewatch.android.studio.StudioRoomCopy.url(archiveID, playable(fallback))?.let { return it }
-        val key = chosenName(context, archiveID) ?: return playable(fallback)
+        val chosen = chosenName(context, archiveID)
+        val key = working(context, archiveID, chosen ?: keyOf(archiveID, fallback)) ?: chosen
+            ?: return playable(fallback)
         val (item, name) = location(key, archiveID)
         return downloadURL(item, name)
     }

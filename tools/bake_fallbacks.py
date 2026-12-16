@@ -36,7 +36,7 @@ CATALOG = "catalog.json"
 MISS_FIELD = "fallbackMissAt"
 MISS_TTL_DAYS = 30
 UNKNOWN = object()   # archive.org did not answer: not evidence of "no copy"
-UA = {"User-Agent": "ArchiveWatch-pipeline (fallbacks; contact ben@learningischange.com)"}
+UA = {"User-Agent": "ArchiveWatch-pipeline (fallbacks; https://archivewatch.org)"}
 
 
 def http_json(url, timeout=20):
@@ -90,6 +90,33 @@ def miss_is_fresh(it, today):
     except ValueError:
         return False
     return (today - then).days < MISS_TTL_DAYS
+
+
+def same_length(a, b):
+    """Whether two copies can be one film by their running times. A shared imdbID is
+    not enough: an upload's match can be wrong, and an item can hold a trailer, a
+    reel or a clip. Unknown is not a match."""
+    a, b = a.get("runtimeSeconds"), b.get("runtimeSeconds")
+    return bool(a and b) and abs(a - b) <= max(20, 0.03 * a)
+
+
+def drop_misfits(items):
+    """Clear every baked copy that is not as long as its film. 229 of 1,126 were not
+    (2026-12-16): La Boheme fell back to a 30-second clip, and His Girl Friday to
+    The Saint's Girl Friday under its own captions. Remediate runs it at every publish."""
+    by_id = {it.get("archiveID"): it for it in items}
+    n = 0
+    for it in items:
+        url = it.get("fallbackVideoURL") or ""
+        if "/download/" not in url:
+            continue
+        src = urllib.parse.unquote(url.split("/download/", 1)[1].split("/", 1)[0])
+        if src == it.get("archiveID"):
+            continue                       # this item's own derivative
+        if src not in by_id or not same_length(it, by_id[src]):
+            del it["fallbackVideoURL"]
+            n += 1
+    return n
 
 
 def main():
@@ -151,7 +178,7 @@ def main():
         for sib_size, sib in sorted(
                 by_imdb.get(it.get("imdbID") or "", []),
                 key=lambda t: -(t[0] or 0)):
-            if sib is it or not sib_size or sib_size >= size // 2:
+            if sib is it or not sib_size or sib_size >= size // 2 or not same_length(it, sib):
                 continue
             cand = sib["downloadURL"]
             if head_size(cand) is not None:

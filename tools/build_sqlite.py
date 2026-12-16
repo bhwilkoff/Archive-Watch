@@ -84,6 +84,18 @@ def _slim_for_blob(it):
         if len(kept) != len(cols):
             out = out if out is not None else dict(it)
             out["collections"] = kept
+    # Only subtitle files somebody has read (build_subtitle_assets), at the address
+    # of the checked copy. Android plays `url`, which was archive.org's raw file:
+    # Moulin Rouge's "English" there was Russian (2026-12-16). Doing it here repairs
+    # the apps already installed.
+    caps = it.get("captions")
+    if caps:
+        read = [{**c, "url": c["vttURL"], "format": "vtt"} for c in caps if c.get("vttURL")]
+        out = out if out is not None else dict(it)
+        if read:
+            out["captions"] = read
+        else:
+            out.pop("captions", None)
     # The rights audit's verdict rides in the blob, because the clients decode
     # Catalog.Item FROM the blob — an `items` column alone would be invisible
     # to them (WATCH-TOGETHER §3.4). It is DERIVED here rather than stored in

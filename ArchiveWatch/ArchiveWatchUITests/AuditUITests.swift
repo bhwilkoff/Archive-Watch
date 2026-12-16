@@ -1259,6 +1259,20 @@ final class AuditUITests: XCTestCase {
         app.terminate()
     }
 
+    /// The first copy is not there (AW_FAIL_COPIES): another copy of the same film
+    /// plays, with no error shown (tvOS-DESIGN §8.0).
+    func test_55_aDeadCopyIsAnswered() {
+        baseEnv = ["AW_NO_SYNC": "1", "AW_MUTE": "1", "AW_FAIL_COPIES": "1"]
+        launch(["AW_START_ITEM": "his_girl_friday"])
+        let play = app.buttons.matching(NSPredicate(format: "label BEGINSWITH[c] 'Play' OR label BEGINSWITH[c] 'Resume'")).firstMatch
+        guard play.waitForExistence(timeout: 12) else { XCTFail("MISSING Play button"); return }
+        play.tap()
+        sleep(40)
+        snap("dead-copy-answered")
+        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS \"couldn't be played\"")).firstMatch.exists)
+        app.terminate()
+    }
+
     // MARK: - T3 playback depth (resume, captions, PiP) on A14
 
     /// Resume: play, leave, come back. Continue Watching is the shelf that

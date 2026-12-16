@@ -140,6 +140,8 @@ object DeepLinks {
     val pendingRoute = MutableStateFlow<String?>(null)
     /** DEBUG `--ez aw_mute true`: every player plays at volume 0. */
     @Volatile var forceMute = false
+    /** DEBUG `--ez aw_fail_copy true`: a title's first copy is not there. */
+    @Volatile var failCopies = 0
     /** DEBUG `--es aw_studio_item <archiveID>` — arm Watch Together Studio on it. */
     val pendingStudioItem = MutableStateFlow<String?>(null)
 

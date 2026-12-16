@@ -51,6 +51,14 @@ check("a published, corrected file is adopted and never overwritten", B.build_fo
       and "NOTE corrected" in (B.SUBS_DIR / "timed" / "en.vtt").read_text())
 check("a film whose captions are all published is not asked again",
       not B.unchecked(film("x", cap(vttURL="https://archivewatch.org/subs/x/en.vtt"))) and B.unchecked(film("x", cap())))
+import build_sqlite as Q  # noqa: E402
+raw = cap("es", url="https://archive.org/download/x/raw.srt")
+done = cap("en", vttURL="https://archivewatch.org/subs/x/en.vtt")
+blob = Q._slim_for_blob({"archiveID": "x", "captions": [done, raw]})["captions"]
+check("the apps are given the checked copy, and never an unread file",
+      [(c["lang"], c["url"], c["format"]) for c in blob] == [("en", done["vttURL"], "vtt")])
+check("a film with only unread files offers none", "captions" not in Q._slim_for_blob({"archiveID": "x", "captions": [raw]}))
+check("CONTROL: the pipeline's own record keeps its source", done["url"].endswith("x.srt") and done["format"] == "srt")
 import datetime  # noqa: E402
 import audit_dead_subtitles as D  # noqa: E402
 day = datetime.date(2026, 12, 16)

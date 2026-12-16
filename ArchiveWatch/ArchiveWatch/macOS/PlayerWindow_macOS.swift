@@ -322,6 +322,9 @@ struct PlayerSurface: View {
     /// How many times playback may be rebuilt through the resilient loader
     /// before the film is declared unplayable (iOS twin: `maxRecovery`).
     @State private var recoveryAttempts = 0
+    /// The search for a copy that plays (tvOS-DESIGN §8.0), and the one it found.
+    @State private var rescue = CopyRescue()
+    @State private var otherCopy: URL?
     @State private var recoveryReset: DispatchWorkItem?
     private static let maxRecovery = 5
     @State private var unplayableObs: NSKeyValueObservation?
@@ -608,9 +611,10 @@ struct PlayerSurface: View {
         // recoveryAttempts stayed 0, and the window span forever saying
         // nothing at all. Every shape gets the failure observer; only the
         // shapes that can trade captions away get the stall monitor.
-        if (subtitleHLS != nil || usedDirectURL || loaderIsPrimary), videoURL != nil {
+        if (subtitleHLS != nil || usedDirectURL || loaderIsPrimary), let source = videoURL {
+            rescue.begin(title: archiveID, playing: source, own: source, baked: nil, runtime: runtimeSeconds)
             statusObs = playerItem.observe(\.status, options: [.new]) { item, _ in
-                MainActor.assumeIsolated { if item.status == .failed { fallbackToResilientMP4(reason: "load failed") } }
+                MainActor.assumeIsolated { if item.status == .failed { scheduleRecovery() } }
             }
             if !loaderIsPrimary {
                 captionStall.attach(player: p, item: playerItem) { fallbackToResilientMP4(reason: "stall") }
@@ -629,21 +633,18 @@ struct PlayerSurface: View {
                 // subtitles, so the error was shown on the very `.failed` that
                 // was kicking off a recovery — the viewer read "unavailable"
                 // while the app was still trying. Report only once spent.
-                if item.status == .failed, recoveryAttempts >= Self.maxRecovery {
-                    reportUnplayable()
-                }
+                // `scheduleRecovery` reports, once no copy is left.
             }
         }
         loadWatchdog?.cancel()
         let watchdog = DispatchWorkItem {
             MainActor.assumeIsolated {
                 guard player?.currentItem?.status != .readyToPlay else { return }
-                guard recoveryAttempts >= Self.maxRecovery else { return }
-                reportUnplayable()
+                switchCopy(at: 0)      // silence is a failure too
             }
         }
         loadWatchdog = watchdog
-        DispatchQueue.main.asyncAfter(deadline: .now() + 60, execute: watchdog)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 25, execute: watchdog)
         // Periodic save (every 5s) — macOS previously saved ONLY on window close, so a crash /
         // force-quit lost the whole session and nothing synced mid-playback (owner 2026-06-29).
         // Live captions when the film carries no subtitle track of its own:
@@ -772,7 +773,7 @@ struct PlayerSurface: View {
     /// See the iOS twin for the incident: one retry per film is not a policy
     /// when archive.org resets idle connections as a matter of course.
     private func fallbackToResilientMP4(reason: String) {
-        guard recoveryAttempts < Self.maxRecovery, let url = videoURL,
+        guard recoveryAttempts < Self.maxRecovery, let url = otherCopy ?? videoURL,
               let p = player else { return }
         recoveryAttempts += 1
         // A swap is a visible event on a broadcast (the engine follows it,
@@ -807,7 +808,34 @@ struct PlayerSurface: View {
 
     /// Back off between attempts so a genuinely dead source is not hammered.
     private func scheduleRecovery() {
-        guard recoveryAttempts < Self.maxRecovery else { return }
+        // Another copy at once for a film that will not start, and once its own has
+        // been retried for one that stopped (tvOS-DESIGN §8.0). Not under a broadcast.
+        let played = player?.currentTime().seconds ?? 0
+        if recoveryAttempts >= Self.maxRecovery || !(played > 30), !StudioSession.shared.isLive {
+            switchCopy(at: played)
+            return
+        }
+        retrySameCopy()
+    }
+
+    private func switchCopy(at played: Double) {
+        Task { @MainActor in
+            guard let other = await rescue.next() else {
+                return recoveryAttempts < Self.maxRecovery ? retrySameCopy() : reportUnplayable()
+            }
+            awdiag("AWPLAYER copy %d -> %@ at=%.1fs", rescue.tried.count + 1, other.absoluteString, played)
+            otherCopy = other
+            rescue.begin(title: archiveID, playing: other, own: other, baked: nil, runtime: nil)
+            recoveryAttempts = 0
+            fallbackToResilientMP4(reason: "another copy")
+            DispatchQueue.main.asyncAfter(deadline: .now() + 40) {
+                MainActor.assumeIsolated { if otherCopy == other, (player?.rate ?? 0) > 0 { rescue.held() } }
+            }
+        }
+    }
+
+    private func retrySameCopy() {
+        guard recoveryAttempts < Self.maxRecovery else { return reportUnplayable() }
         let delay = min(Double(recoveryAttempts) * 2.0, 8.0)
         DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
             MainActor.assumeIsolated { fallbackToResilientMP4(reason: "retry") }

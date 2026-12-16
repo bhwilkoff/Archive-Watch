@@ -296,6 +296,12 @@ raw `AsyncImage` in grids.
 
 ## §8 — Player surfaces (binding; governs #5, #8, #9, #10, #16)
 
+**§8.0 A film that will not play (every platform; owner, 2026-12-16; Decision 194).** The
+viewer asked for the film, not the file. A copy that does not start in 25 seconds, fails,
+or cannot be decoded is answered with another copy of the same film at the same place, up
+to four, with nothing said. Only when none plays does the screen say so, with Try Again
+and Back. A film that stops in the middle gets its own copy once more first.
+
 8.1 **The native player owns transport.** We add only overlays/sheets, never a
 parallel transport. All remote video flows through `ResilientStreamLoader`
 (Decision 021); buffering per `tunePlaybackBuffering`.

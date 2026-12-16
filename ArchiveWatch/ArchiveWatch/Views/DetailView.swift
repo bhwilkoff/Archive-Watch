@@ -795,7 +795,8 @@ struct PlayerScreen: View {
     // catalog-baked fallbackVideoURL -> same-item smaller derivative
     // (ArchiveFallback, prefetched during the load attempt) -> one retry of
     // the primary -> an honest error naming the Archive's servers.
-    @State private var fallbackCandidate: URL?
+    /// The search for a copy that plays (§8.0).
+    @State private var rescue = CopyRescue()
     @State private var usingFallbackURL: URL?
     /// Copies of this film available on its archive.org item, for the transport
     /// menu. Loaded AFTER playback is under way — the list is a network call and
@@ -1650,7 +1651,6 @@ struct PlayerScreen: View {
     private let studioPlayheadQueue = DispatchQueue(label: "aw.studio.playhead")
     @State private var studioAudioPuller: Task<Void, Never>?
     @State private var studioSourceHasAudio: Bool?
-    @State private var fallbackProbe: Task<Void, Never>?
     @State private var sysCapProbe = SystemCaptionProbe()   // AW_SYSCAP_PROBE=1 only
     @State private var skipCount = 0         // #7: bound auto-skips in a broken lineup
     // If the native HLS-subtitle path fails to load, fall back to the direct MP4
@@ -2103,8 +2103,7 @@ struct PlayerScreen: View {
             forceDirectPlayback = false  // new item tries the HLS-subtitle path fresh
             usingFallbackURL = nil       // each item starts on its best copy
             playerVersions = []          // and offers ITS copies, not the last film's
-            fallbackCandidate = nil
-            fallbackProbe?.cancel(); fallbackProbe = nil
+            rescue = CopyRescue()
             teardownPlayer()
             playback = .loading
             setupPlayer()
@@ -2404,7 +2403,8 @@ struct PlayerScreen: View {
         // minutes in when the picture is stuttering, and backing out to change
         // it costs the viewer their place.
         if playerVersions.count > 1, !StudioRoomCopy.isActive(for: activeArchiveID) {
-            let chosen = ArchiveVersions.chosenName(for: activeArchiveID)
+            let chosen = usingFallbackURL.flatMap { ArchiveVersions.choiceKey(of: $0, title: activeArchiveID) }
+                ?? ArchiveVersions.playingKey(for: activeArchiveID, default: (current ?? catalogItem)?.videoURLParsed)
             let versionActions = playerVersions.map { version in
                 UIAction(title: version.menuTitle,
                          subtitle: version.menuSubtitle,
@@ -2470,6 +2470,7 @@ struct PlayerScreen: View {
                version.name, switchResumeSeconds ?? -1)
         // A manual choice supersedes any fallback the player fell back to.
         usingFallbackURL = nil
+        rescue = CopyRescue()
         teardownPlayer(persist: true)
         playback = .loading
         setupPlayer()
@@ -2524,6 +2525,8 @@ struct PlayerScreen: View {
                 Button {
                     autoRetried = false
                     couldNotConnect = false
+                    usingFallbackURL = nil
+                    rescue = CopyRescue()
                     teardownPlayer(persist: false)
                     playback = .loading
                     setupPlayer()
@@ -2550,34 +2553,45 @@ struct PlayerScreen: View {
             awdiag("AWLIFE screen=%@ handleLoadFailure autoRetried=%d msg=%@",
                   screenID, autoRetried ? 1 : 0, message)
         }
-        // A codec the hardware cannot decode does not heal on retry: the
-        // rebuilt player detected AV1 again, ITS failure auto-retried again,
-        // and a third player streamed audio-only over a black screen — the
-        // exact symptom the detection exists to prevent.
+        let played = player?.currentTime().seconds ?? 0
+        let midFilm = played.isFinite && played > 30
+        // ANOTHER COPY FIRST (§8.0), for a film that would not start and for a
+        // picture this box cannot decode, which no retry heals: the rebuilt player
+        // met the same AV1 again and a third one streamed audio over a black
+        // screen. A film that stopped in the middle gets its own copy once more
+        // before that, so the resume is seamless.
+        let copyIsBad = !retryable || !midFilm || autoRetried
+        guard copyIsBad, !couldNotConnect, studioFilm == nil else {
+            return retryOrGiveUp(message, retryable: retryable, played: played)
+        }
+        let id = activeArchiveID
+        // Where the viewer is, or was about to be.
+        let at = played.isFinite && played > 5 ? played : pendingSeekSeconds
+        teardownPlayer(persist: midFilm)
+        playback = .loading
+        Task { @MainActor in
+            let other = await rescue.next(limit: lineup == nil ? CopyPlan.most : 2)
+            guard activeArchiveID == id, player == nil, playback == .loading else { return }
+            guard let other else {
+                return retryOrGiveUp(message, retryable: retryable, played: played)
+            }
+            usingFallbackURL = other
+            switchResumeSeconds = at
+            awdiag("AWLIFE screen=%@ COPY %d -> %@ at=%.0f", screenID, rescue.tried.count + 1,
+                   other.absoluteString, at ?? 0)
+            setupPlayer()
+        }
+    }
+
+    private func retryOrGiveUp(_ message: String, retryable: Bool, played: Double) {
         if !retryable {
             teardownPlayer(persist: false)
             playback = .failed(message)
             return
         }
-        // FALLBACK FIRST (owner decision 2026-08-15): a startup failure with a
-        // vetted lower-quality copy in hand switches to it immediately —
-        // retrying the same URL against a node that just proved unable to
-        // serve it wastes the viewer's start budget. Only startup failures
-        // fall back (played < 30s); a mid-film failure keeps the same copy so
-        // resume is seamless.
-        let played = player?.currentTime().seconds ?? 0
-        let startupFailure = !(played.isFinite && played > 30)
-        if startupFailure, usingFallbackURL == nil,
-           let fb = (current ?? catalogItem)?.fallbackVideoURLParsed ?? fallbackCandidate {
-            usingFallbackURL = fb
-            awdiag("AWLIFE screen=%@ FALLBACK to lower-quality copy %@", screenID, fb.absoluteString)
-            teardownPlayer(persist: false)
-            playback = .loading
-            setupPlayer()
-            return
-        }
         if !autoRetried {
             autoRetried = true
+            usingFallbackURL = nil           // no copy left: its own, once more
             // If this item used the HLS-subtitle path, the retry drops it and
             // plays the MP4 directly — a broken HLS playlist must never make an
             // otherwise-playable film unplayable.
@@ -2604,7 +2618,7 @@ struct PlayerScreen: View {
             // stream a 5.7 Mbps film from that).
             let honest = couldNotConnect
                 ? "This Apple TV couldn't connect to the Internet Archive's video servers. A VPN, a DNS setting or a network filter may be blocking them."
-                : usingFallbackURL != nil || fallbackCandidate == nil
+                : usingFallbackURL != nil || !rescue.hasNext
                 ? "The Internet Archive's servers are struggling with this title right now. It usually recovers within a few hours — please try again later."
                 : message
             playback = .failed(honest)
@@ -2673,6 +2687,14 @@ struct PlayerScreen: View {
         if usingFallbackURL == nil {
             playURL = ArchiveVersions.preferredURL(for: activeArchiveID, default: playURL)
         }
+        rescue.begin(title: activeArchiveID, playing: playURL, own: active?.videoURLParsed,
+                     baked: active?.fallbackVideoURLParsed, runtime: active?.runtimeSeconds.map(Double.init))
+        #if DEBUG
+        // Harness door: the first AW_FAIL_COPIES copies are not there.
+        if let n = ProcessInfo.processInfo.environment["AW_FAIL_COPIES"].flatMap(Int.init),
+           ProcessInfo.processInfo.environment["AW_FAIL_AS"] != "codec", rescue.tried.count < n,
+           let nowhere = URL(string: "https://archive.org/download/aw-no-such-item-\(n)/none.mp4") { playURL = nowhere }
+        #endif
         // D079 Phase-1 experiment gate: route playback through the
         // LocalMediaServer instead of the custom-scheme loader. Diagnostic
         // until the cutover gates pass (byte-diff green Mac-side; this env
@@ -2757,23 +2779,6 @@ struct PlayerScreen: View {
         playerItem = chosenItem
         streamLoader = chosenLoader
 
-        // Prefetch a same-item smaller derivative WHILE the primary loads, so
-        // a 25s-budget failure can switch instantly instead of paying a
-        // metadata round-trip on top. Catalog-baked fallbacks need no fetch.
-        if usingFallbackURL == nil, fallbackCandidate == nil,
-           (current ?? catalogItem)?.fallbackVideoURLParsed == nil,
-           let primary = (current ?? catalogItem)?.videoURLParsed {
-            let itemID = activeArchiveID
-            fallbackProbe?.cancel()
-            fallbackProbe = Task { @MainActor in
-                let found = await ArchiveFallback.smallerCopy(itemID: itemID, than: primary)
-                guard !Task.isCancelled else { return }
-                fallbackCandidate = found
-                if let found, PlaybackDiag.enabled {
-                    awdiag("AWLIFE screen=%@ fallback candidate ready %@", screenID, found.lastPathComponent)
-                }
-            }
-        }
         if let active {
             playerItem.externalMetadata = makeExternalMetadata(for: active)
             // The transport bar drops a menu item with no image, so the place
@@ -2853,6 +2858,15 @@ struct PlayerScreen: View {
             Task { @MainActor in
                 switch observed.status {
                 case .readyToPlay:
+                    #if DEBUG
+                    // Harness door: AW_FAIL_AS=codec, the first AW_FAIL_COPIES open and cannot be decoded.
+                    if let n = ProcessInfo.processInfo.environment["AW_FAIL_COPIES"].flatMap(Int.init),
+                       ProcessInfo.processInfo.environment["AW_FAIL_AS"] == "codec", rescue.tried.count < n {
+                        timeoutTask?.cancel()
+                        handleLoadFailure("This copy's video can't be decoded.", retryable: false)
+                        return
+                    }
+                    #endif
                     if PlaybackDiag.enabled { awdiag("AWLIFE screen=%@ itemReady", screenID) }
                     if SystemCaptionProbe.enabled { sysCapProbe.attach(to: observed) }
                     // No Apple TV has an AV1 decoder, and AVFoundation does
@@ -2950,10 +2964,8 @@ struct PlayerScreen: View {
             // or found a state they did not expect.
             awdiag("AWLIFE screen=%@ loadTimeout@25s playback=%@ fallbackInHand=%d",
                    screenID, String(describing: playback),
-                   ((current ?? catalogItem)?.fallbackVideoURLParsed != nil
-                    || fallbackCandidate != nil) ? 1 : 0)
-            if playback == .loading, usingFallbackURL == nil,
-               ((current ?? catalogItem)?.fallbackVideoURLParsed != nil || fallbackCandidate != nil) {
+                   rescue.hasNext ? 1 : 0)
+            if playback == .loading, rescue.hasNext {
                 if PlaybackDiag.enabled { awdiag("AWLIFE screen=%@ loadTimeoutFired (fallback in hand)", screenID) }
                 handleLoadFailure("This title is taking too long to load. The source may be temporarily unavailable.")
                 return
@@ -3007,6 +3019,9 @@ struct PlayerScreen: View {
                 // A tick queued before a rebuild belongs to the old player.
                 guard player === p else { return }
                 if p.rate > 0 { lineupWatchedSeconds += 5 }
+                if lineupWatchedSeconds == 30 { rescue.held() }
+                // It has held: trouble an hour from now gets its own retry.
+                if lineupWatchedSeconds >= 60 { autoRetried = false; couldNotConnect = false }
                 persistProgress(at: time.seconds, duration: p.currentItem?.duration.seconds,
                                 archiveID: observedID)
                 SyncNudge.nudge(modelContext, periodic: p.rate > 0)

@@ -180,6 +180,10 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
             override fun getRetryDelayMsFor(
                 loadErrorInfo: LoadErrorHandlingPolicy.LoadErrorInfo,
             ): Long {
+                // A file that is not there will not appear: eight tries kept a
+                // viewer waiting 30 s for it before another copy was looked for.
+                val http = loadErrorInfo.exception as? androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException
+                if (http?.responseCode in setOf(403, 404, 410)) return C.TIME_UNSET
                 // Network drops/resets: modest linear backoff, capped at 5s.
                 // Every load error arrives as an IOException, so this applies
                 // to all of them (the check that said so was always true).
@@ -247,7 +251,7 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
                         val caps = if (e.captions.isEmpty() && i == spec.queueIndex && e.id == spec.id)
                             spec.captions else e.captions
                         MediaItem.Builder()
-                            .setUri(app.archivewatch.android.data.ArchiveVersions.preferredURL(context, e.id, e.url))
+                            .setUri(firstCopy(context, e.id, e.url))
                             .setMediaId(e.id)
                             .setSubtitleConfigurations(subtitleConfigurations(context, e.id, caps))
                             .setMediaMetadata(
@@ -263,7 +267,7 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
                     listOf(
                         MediaItem.Builder()
                             .setUri(app.archivewatch.android.ui.DeepLinks.pendingPlayURL.value
-                                ?: app.archivewatch.android.data.ArchiveVersions.preferredURL(context, spec.id, spec.url))
+                                ?: firstCopy(context, spec.id, spec.url))
                             .setMediaId(spec.id)
                             // Side-loaded subtitles (Decision 039): Media3 plays
                             // SRT/VTT natively and lists them in the subtitle
@@ -546,6 +550,46 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
         var recoveries = 0
         var lastRecoveryAt = 0L
         val maxRecoveries = 5
+        var began = false                  // this title has shown a picture
+        var watch: kotlinx.coroutines.Job? = null
+        val rescue = app.archivewatch.android.data.CopyRescue(context, scope)
+
+        fun begin() {
+            val id = player.currentMediaItem?.mediaId ?: return
+            val own = spec.queue.firstOrNull { it.id == id }?.url ?: spec.url
+            rescue.begin(id, app.archivewatch.android.data.ArchiveVersions.preferredURL(context, id, own))
+        }
+
+        fun giveUp() {
+            playbackError = if (began) {
+                "Playback stopped — the connection to archive.org was lost." +
+                    if (spec.persistProgress) " Your place is saved; try playing again in a moment."
+                    else " Try playing again in a moment."
+            } else {
+                "This title couldn't be played. The copy on archive.org may have been removed or is temporarily unavailable."
+            }
+        }
+
+        /** Another copy of this film, where the viewer was; [none] when there is no other. */
+        fun switchCopy(none: () -> Unit) {
+            val index = player.currentMediaItemIndex
+            val item = player.currentMediaItem ?: return none()
+            val pos = player.currentPosition
+            scope.launch {
+                val other = rescue.next()
+                if (player.currentMediaItem?.mediaId != item.mediaId) return@launch
+                if (other == null) return@launch none()
+                android.util.Log.i("AWPLAY", "another copy -> $other at $pos")
+                rescue.begin(item.mediaId, other)
+                recoveries = 0
+                player.replaceMediaItem(index, item.buildUpon().setUri(other).build())
+                player.seekTo(index, pos)
+                player.prepare()
+                player.play()
+                armStart(player, scope, { watch }, { watch = it }, { began }) { switchCopy(::giveUp) }
+            }
+        }
+
         val listener = object : Player.Listener {
             override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
                 val recoverable = error.errorCode in
@@ -556,13 +600,10 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
                 // film may legitimately meet several resets an hour apart, and
                 // those must not share an allowance with a burst in one minute.
                 if (now - lastRecoveryAt > 90_000L) recoveries = 0
-                if (!recoverable || recoveries >= maxRecoveries) {
-                    playbackError = "Playback stopped — the connection to archive.org was lost." +
-                        if (spec.persistProgress) {
-                            " Your place is saved; try playing again in a moment."
-                        } else {
-                            " Try playing again in a moment."
-                        }
+                // A film that never started, or a file this device cannot read, is
+                // answered with another copy; one that stopped gets its own back.
+                if (!began || !recoverable || recoveries >= maxRecoveries) {
+                    switchCopy(::giveUp)
                     return
                 }
                 recoveries++
@@ -584,6 +625,7 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
             }
 
             override fun onMediaItemTransition(item: MediaItem?, reason: Int) {
+                if (item?.mediaId != nowID) { began = false; begin() }
                 item?.mediaMetadata?.let { md ->
                     nowTitle = md.title?.toString() ?: spec.title
                     nowDescription = md.description?.toString() ?: md.subtitle?.toString()
@@ -603,6 +645,14 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
             }
 
             override fun onPlaybackStateChanged(state: Int) {
+                if (state == Player.STATE_READY && !began) {
+                    began = true
+                    watch?.cancel()
+                    watch = scope.launch {
+                        kotlinx.coroutines.delay(30_000)
+                        if (player.isPlaying) rescue.held()
+                    }
+                }
                 // OWNER ITEM 13: the film ends and the show does not, and
                 // until now nobody was told. `STATE_ENDED` is the player
                 // saying so; a frame counter reaching zero is true of
@@ -635,7 +685,9 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
             }
         }
         player.addListener(listener)
-        onDispose { player.removeListener(listener) }
+        begin()
+        armStart(player, scope, { watch }, { watch = it }, { began }) { switchCopy(::giveUp) }
+        onDispose { watch?.cancel(); player.removeListener(listener) }
     }
 
     // Publish playback presence so MainActivity can auto-enter PiP on leave, and
@@ -1787,3 +1839,21 @@ internal fun subtitleConfigurations(
         .setSelectionFlags(if (captions.none { it.lang == "en" }) C.SELECTION_FLAG_DEFAULT else 0)
         .build()
 }
+
+/** Decision 077: a film that has shown nothing in 25 seconds is answered too, not only
+ *  one that reports an error. */
+private fun armStart(
+    player: Player, scope: kotlinx.coroutines.CoroutineScope,
+    current: () -> kotlinx.coroutines.Job?, set: (kotlinx.coroutines.Job) -> Unit,
+    began: () -> Boolean, late: () -> Unit,
+) {
+    current()?.cancel()
+    set(scope.launch {
+        kotlinx.coroutines.delay(25_000)
+        if (!began() && player.playWhenReady) late()
+    })
+}
+
+private fun firstCopy(context: android.content.Context, id: String, url: String): String =
+    if (app.archivewatch.android.ui.DeepLinks.failCopies > 0) "https://archive.org/download/aw-no-such-item/none.mp4"
+    else app.archivewatch.android.data.ArchiveVersions.preferredURL(context, id, url)

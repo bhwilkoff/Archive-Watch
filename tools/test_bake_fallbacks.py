@@ -80,5 +80,21 @@ out = run([stale])
 check("a stamp older than the TTL is asked again", "bare" in asked
       and out["bare"][F.MISS_FIELD] == datetime.date.today().isoformat())
 
+# A shared imdbID is not enough (2026-12-16: 765 of 2,509 were a clip, a reel or another film).
+film = item("film", imdbID="tt1", runtimeSeconds=5504)
+other = item("saint", imdbID="tt1", runtimeSeconds=3868, videoFile={"sizeBytes": 200_000})
+twin = item("twin", imdbID="tt1", runtimeSeconds=5554, videoFile={"sizeBytes": 100_000})
+answers.update({k: none for k in ("film", "saint", "twin")})
+out = run([dict(film), dict(other), dict(twin)])
+check("the copy as long as the film is baked, though a shorter one is larger",
+      "/twin/" in out["film"].get("fallbackVideoURL", ""))
+wrong = dict(film, fallbackVideoURL=other["downloadURL"])
+own = item("own", runtimeSeconds=100, fallbackVideoURL="https://archive.org/download/own/own_512kb.mp4")
+right = dict(item("right", imdbID="tt1", runtimeSeconds=5500), fallbackVideoURL=twin["downloadURL"])
+check("a baked copy of another length is cleared, at any publish",
+      F.drop_misfits([wrong, other, twin, own, right]) == 1 and "fallbackVideoURL" not in wrong)
+check("CONTROL: the item's own derivative and a copy that fits both stay",
+      "fallbackVideoURL" in own and "fallbackVideoURL" in right)
+
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

@@ -1,61 +1,109 @@
 import Foundation
 
-// A lower-bitrate copy of the film the viewer is trying to watch, for when
-// the best copy cannot stream (owner decision 2026-08-15: "fallback is only
-// appropriate when the full version isn't feasible" — and a film must start
-// within ~30 seconds or the viewer is lost).
+// WHEN A COPY WILL NOT PLAY (tvOS-DESIGN §8.0; Android's CopyPlan.kt is this rule
+// in Kotlin, held by the same cases).
 //
-// Two vetted sources, tried in order by the player:
-//   1. `fallbackVideoURL` baked into the catalog (tools/bake_fallbacks.py):
-//      a smaller copy of the SAME film matched by imdb identity in the
-//      pipeline — Decision 026's anchoring, never a runtime title search.
-//   2. A smaller derivative on the SAME archive.org item, discovered here at
-//      runtime from the item's own /metadata — same item, same film, zero
-//      identity risk.
-//
-// The filter prefers ARCHIVE-GENERATED derivatives (`source: "derivative"`):
-// those are h.264 by construction. An uploader's original labeled "MPEG4"
-// can hide AV1 (The Oregon Trail), which no Apple TV decodes.
-enum ArchiveFallback {
+// Owner, 2026-12-16: *"the resiliency of the player ... choosing a working version
+// of a title if the default version fails to play."* One other copy was tried, none
+// for a picture the box cannot decode, never another upload of the film, and what
+// worked was forgotten.
 
-    /// The best smaller playable derivative on the item, or nil.
-    static func smallerCopy(itemID title: String, than currentURL: URL) async -> URL? {
-        let itemID = Catalog.archiveItemID(title)
-        guard let metaURL = URL(string: "https://archive.org/metadata/\(itemID)") else { return nil }
-        var req = URLRequest(url: metaURL)
-        req.timeoutInterval = 10
-        guard let (data, _) = try? await URLSession.shared.data(for: req),
-              let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let files = obj["files"] as? [[String: Any]] else { return nil }
+enum CopyPlan {
+    /// Copies of one title tried before the viewer is told.
+    static let most = 4
 
-        let currentName = (Catalog.isBundleFile(title) ? Catalog.archiveFileName(in: currentURL) : nil)
-            ?? currentURL.lastPathComponent.removingPercentEncoding ?? currentURL.lastPathComponent
-        let current = files.first { ($0["name"] as? String) == currentName }
-        let currentSize = current
-            .flatMap { $0["size"] as? String }.flatMap { Int64($0) } ?? .max
-        // Decision 166: on a whole-series item every other original is another
-        // episode, so only derivatives of this episode's own file qualify.
-        let episodeRoot = Catalog.isBundleFile(title)
-            ? (current?["original"] as? String ?? currentName) : nil
-
-        var best: (name: String, size: Int64)?
-        for f in files {
-            guard let name = f["name"] as? String,
-                  name.lowercased().hasSuffix(".mp4"),
-                  name != currentName,
-                  episodeRoot == nil || (f["original"] as? String) == episodeRoot,
-                  (f["source"] as? String) == "derivative",
-                  let sizeStr = f["size"] as? String, let size = Int64(sizeStr),
-                  size > 5_000_000,                    // not a thumbnail-sized stub
-                  size < currentSize / 2               // meaningfully lighter
-            else { continue }
-            if best == nil || size > best!.size {      // largest of the smaller = best quality
-                best = (name, size)
-            }
+    /// The untried copies that are THIS film, best bet first: a lighter copy of the
+    /// same file (the usual trouble is a slow server), then another upload (another
+    /// server), then the rest.
+    ///
+    /// A reel, a part or another episode is never offered: it would look as if it
+    /// had worked. On the title's own item only the same original's files qualify;
+    /// another upload must run as long as the copy that failed.
+    static func order(_ all: [ArchiveVersions.Version], failed: String, runtime: Double?,
+                      tried: Set<String>) -> [ArchiveVersions.Version] {
+        let bad = all.first { $0.choiceKey == failed }
+        let length = bad?.seconds ?? runtime
+        let ours = all.filter { v in
+            guard !tried.contains(v.choiceKey) else { return false }
+            if let bad, v.sourceItemID == bad.sourceItemID { return v.original == bad.original }
+            guard v.isOtherUpload || bad?.isOtherUpload == true,
+                  let s = v.seconds, let length, length > 0 else { return false }
+            return abs(s - length) <= max(20, length * 0.03)
         }
-        guard let best,
-              let encoded = best.name.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed)
-        else { return nil }
-        return URL(string: "https://archive.org/download/\(itemID)/\(encoded)")
+        func same(_ v: ArchiveVersions.Version) -> Bool { v.sourceItemID == bad?.sourceItemID }
+        let size = bad?.sizeBytes ?? .max
+        let lighter = ours.filter { same($0) && $0.sizeBytes < size / 2 }.sorted { $0.sizeBytes > $1.sizeBytes }
+        // About the size of the copy that failed, or lighter, before anything heavier:
+        // a 3.6 GB upload is a poor answer to a film that would not start. Then
+        // archive.org's own H.264, which every device plays.
+        let roomy = bad.map { $0.sizeBytes / 4 * 5 } ?? 1_500_000_000
+        func better(_ a: ArchiveVersions.Version, _ b: ArchiveVersions.Version) -> Bool {
+            let (fa, fb) = (a.sizeBytes <= roomy, b.sizeBytes <= roomy)
+            if fa != fb { return fa }
+            if a.isDerivative != b.isDerivative { return a.isDerivative }
+            return fa ? a.sizeBytes > b.sizeBytes : a.sizeBytes < b.sizeBytes
+        }
+        let first = [lighter.first, ours.filter { !same($0) }.sorted(by: better).first].compactMap { $0 }
+        return first + ours.filter { v in !first.contains { $0.choiceKey == v.choiceKey } }.sorted(by: better)
+    }
+}
+
+/// One title's search for a copy that plays. Every Apple player holds one.
+@MainActor
+final class CopyRescue {
+    private var title = ""
+    private var wanted = ""                 // the copy that should have played
+    private var playing = ""
+    private var baked: URL?
+    private var runtime: Double?
+    private var copies: [ArchiveVersions.Version]?
+    private var search: Task<Void, Never>?
+    private(set) var tried: Set<String> = []
+
+    /// `url` is about to play. The list is fetched now, so a failure can switch at once.
+    func begin(title: String, playing url: URL, own: URL?, baked: URL?, runtime: Double?) {
+        guard let key = ArchiveVersions.choiceKey(of: url, title: title) else { return }
+        playing = key
+        guard title != self.title else { return }
+        self.title = title; self.baked = baked; self.runtime = runtime
+        wanted = key
+        tried = []; copies = nil
+        search?.cancel()
+        search = Task { [weak self] in
+            let found = await ArchiveVersions.list(itemID: title, defaultURL: own)
+            guard !Task.isCancelled, let self else { return }
+            self.copies = found
+        }
+    }
+
+    private func pick(limit: Int) -> URL? {
+        guard !title.isEmpty, !StudioRoomCopy.isActive(for: title), tried.count < limit else { return nil }
+        let used = tried.union([playing])
+        if let copies, !copies.isEmpty {
+            return CopyPlan.order(copies, failed: wanted, runtime: runtime, tried: used).first?.url
+        }
+        // Only when the list could not be had: the list is checked for length here,
+        // and the catalog's own pick was once another film (2026-12-16).
+        guard let baked, let k = ArchiveVersions.choiceKey(of: baked, title: title), !used.contains(k) else { return nil }
+        return baked
+    }
+
+    /// Something to switch to, without waiting for anything.
+    var hasNext: Bool { pick(limit: CopyPlan.most) != nil }
+
+    /// The copy playing now has failed: the one to play instead, or nil.
+    func next(limit: Int = CopyPlan.most) async -> URL? {
+        guard !title.isEmpty else { return nil }
+        let id = title
+        tried.insert(playing)
+        await search?.value
+        guard id == title else { return nil }
+        return pick(limit: limit)
+    }
+
+    /// The picture has held. A copy found by failing is played first next time.
+    func held() {
+        guard !title.isEmpty, playing != wanted, tried.contains(wanted) else { return }
+        ArchiveVersions.remember(works: playing, insteadOf: wanted, for: title)
     }
 }

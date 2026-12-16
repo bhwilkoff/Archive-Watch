@@ -260,6 +260,7 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
                 }.start()
             }
         }
+        if (BuildConfig.DEBUG && intent?.getBooleanExtra("aw_fail_copy", false) == true) DeepLinks.failCopies = 1
         if (BuildConfig.DEBUG && intent?.getBooleanExtra("aw_pd_season", false) == true) {
             app.archivewatch.android.data.PublicDomainDay.forceSeason = true
         }

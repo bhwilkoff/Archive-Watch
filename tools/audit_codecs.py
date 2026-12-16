@@ -41,7 +41,7 @@ CATALOG = "catalog.json"
 SAFE_FORMAT_TOKENS = ("264",)          # "h.264", "h.264 IA", ... = derived h264
 SAFE_FORMATS = {"512Kb MPEG4", "256Kb MPEG4"}   # classic mp4v derives, decodable
 APPLE_OK = {"h264", "hevc", "mpeg4", "mjpeg", "prores"}
-UA = {"User-Agent": "ArchiveWatch-pipeline (codec audit; contact ben@learningischange.com)"}
+UA = {"User-Agent": "ArchiveWatch-pipeline (codec audit; https://archivewatch.org)"}
 
 
 def needs_probe(item):

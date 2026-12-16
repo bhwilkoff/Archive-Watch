@@ -296,6 +296,7 @@ into every session and the index alone carries every title.)
 - 191 — On a Samsung TV the set's Caption switch and Voice Guide drive our subtitles and labels, and both are declared to Seller Office
 - 192 — A title is cleaned by rule at every publish, television's files included, and the built catalog is read for what the rules missed
 - 193 — A Mac job on Intel installs nothing from Homebrew; unclear playback verdicts are settled on Linux
+- 194 — A copy that fails is answered with another copy of the same film, and a copy is the same film only if it is as long
 
 ---
 
@@ -497,3 +498,27 @@ about 80 minutes before a clash with the image's own Python ended it.
 **How to apply**: `check_workflow_gates.py` refuses `brew install` in an Intel
 job. Before adding a tool to a Mac job, ask whether the Linux job beside it can
 do that part.
+
+## 194 — A copy that fails is answered with another copy of the same film, and a copy is the same film only if it is as long
+*Date: 2026-12-16*
+
+When a title will not start, or its picture cannot be decoded, every player plays
+another copy at the same place: a lighter file of the same original, then another
+upload about as heavy, then the rest, four at most. One that stopped in the middle
+gets its own copy back first. What worked is remembered on the device for two weeks.
+The rule is `CopyPlan` in Swift and Kotlin, on the same cases. A candidate from
+another upload must run within 3% (20 seconds at least) of the copy that failed; on
+the title's own item only the same original's files qualify. `bake_fallbacks` asks the
+same, and remediate clears what fails it at every publish.
+
+**Why**: the owner, 2026-12-16: *"add to this audit the resiliency of the player ...
+choosing a working version of a title if the default version fails to play."* One other
+copy was tried, none for an undecodable picture, never another upload. And the copy the
+catalog named was often not the film: 765 of 2,509 were the wrong length, because they
+were chosen by imdbID alone. La Bohème fell back to a 30-second clip; His Girl Friday
+to The Saint's Girl Friday, under its own captions (seen on the Apple TV).
+
+**How to apply**: never offer a copy on an id. Never offer another original on the same
+item: it may be the other reel. In a Watch Together room the host's copy stands
+(Decision 143) and nothing switches. `AW_FAIL_COPIES=n` (Android `aw_fail_copy`) makes
+the first copies fail.
