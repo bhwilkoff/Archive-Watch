@@ -22,6 +22,7 @@ sealed interface Route {
     data class Player(val spec: PlaySpec) : Route
     data class Filtered(val title: String, val contentType: String? = null,
                         val decade: Int? = null, val year: Int? = null,
+                        val keyword: String? = null,
                         // Public Domain Day explorer (iOS parity): year CHIPS
                         // for recent PD-entry years ride the filtered grid.
                         val pdExplorer: Boolean = false) : Route
@@ -85,7 +86,7 @@ class Nav {
         private fun encode(r: Route): String? = when (r) {
             is Route.Detail -> "detail$SEP${r.archiveID}"
             is Route.Series -> "series$SEP${r.slug}"
-            is Route.Filtered -> "filtered$SEP${r.title}$SEP${r.contentType ?: ""}$SEP${r.decade ?: ""}$SEP${r.year ?: ""}$SEP${if (r.pdExplorer) "1" else ""}"
+            is Route.Filtered -> "filtered$SEP${r.title}$SEP${r.contentType ?: ""}$SEP${r.decade ?: ""}$SEP${r.year ?: ""}$SEP${if (r.pdExplorer) "1" else ""}$SEP${r.keyword ?: ""}"
             is Route.Playlist -> "playlist$SEP${r.playlistID}"
             // Saved through the SAME encoder the share links use. A blob is a
             // single base64url token (A-Za-z0-9-_), so it can never collide
@@ -108,7 +109,8 @@ class Nav {
             "detail" -> Route.Detail(p[1])
             "series" -> Route.Series(p[1])
             "filtered" -> Route.Filtered(p[1], p[2].ifEmpty { null }, p[3].toIntOrNull(),
-                p.getOrNull(4)?.toIntOrNull(), p.getOrNull(5) == "1")
+                p.getOrNull(4)?.toIntOrNull(), pdExplorer = p.getOrNull(5) == "1",
+                keyword = p.getOrNull(6)?.ifEmpty { null })
             "playlist" -> Route.Playlist(p[1])
             "sharedlist" -> app.archivewatch.android.data.PlaylistShare.decode(p[1])
                 ?.let { Route.SharedList(it.name, it.archiveIDs) }

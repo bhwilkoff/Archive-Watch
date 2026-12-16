@@ -38,6 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.archivewatch.android.app.AppContainer
+import app.archivewatch.android.data.CatalogFacet
 import app.archivewatch.android.data.CatalogItem
 import app.archivewatch.android.ui.Nav
 import app.archivewatch.android.ui.uniqueBy
@@ -316,8 +317,11 @@ private fun TvSearchDoors(
             }
             item(key = "themes") {
                 TvChipFlow(
-                    labels = keywords,
-                    onSelect = { nav.push(Route.Filtered(title = it, contentType = null)) },
+                    labels = keywords.map(CatalogFacet.THEME::title),
+                    onSelect = { label ->
+                        keywords.firstOrNull { CatalogFacet.THEME.title(it) == label }
+                            ?.let { nav.push(Route.Filtered(title = label, keyword = it)) }
+                    },
                 )
             }
         }

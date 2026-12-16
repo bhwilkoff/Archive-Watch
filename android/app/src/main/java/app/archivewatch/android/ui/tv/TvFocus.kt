@@ -77,6 +77,9 @@ fun Modifier.tvFocusable(
      * while other columns typed fine.
      */
     exitLeftTo: FocusRequester? = null,
+    /** §3.4: where Up goes from a grid's first row. Compose picks the nearest
+     *  thing above, and from the left columns that is the rail, not the header. */
+    exitUpTo: FocusRequester? = null,
     /** Label for the focus trace (see [TvFocusLogging]); defaults to the caller. */
     focusTag: String = "focusable",
     /** A HELD Select (Android TV's long press), for a card's secondary action. */
@@ -125,6 +128,9 @@ fun Modifier.tvFocusable(
                 ev.type == KeyEventType.KeyDown &&
                     ev.key == Key.DirectionLeft && exitLeftTo != null ->
                     runCatching { exitLeftTo.requestFocus() }.isSuccess
+                ev.type == KeyEventType.KeyDown &&
+                    ev.key == Key.DirectionUp && exitUpTo != null ->
+                    runCatching { exitUpTo.requestFocus() }.isSuccess
                 onLongClick != null && ev.type == KeyEventType.KeyDown && ev.key in SELECT_KEYS &&
                     ev.nativeKeyEvent.repeatCount > 0 -> {
                     if (!longFired[0]) { longFired[0] = true; onLongClick() }
@@ -151,11 +157,22 @@ fun Modifier.tvFocusable(
 fun ClaimInitialFocus(requester: FocusRequester, key: Any? = Unit, enabled: Boolean = true) {
     LaunchedEffect(key, enabled) {
         if (!enabled) return@LaunchedEffect
-        repeat(12) {
-            if (runCatching { requester.requestFocus() }.isSuccess) return@LaunchedEffect
-            delay(50)
-        }
+        requester.claim()
     }
+}
+
+/**
+ * Ask for focus until it is GIVEN. The no-argument `requestFocus()` returns
+ * nothing, so "it did not throw" was read as "it worked" and the retry stopped
+ * at the first frame: Browse kept focus on its header while the films loaded
+ * (Google TV, 2026-12-16). The overload that takes a direction answers.
+ */
+suspend fun FocusRequester.claim(): Boolean {
+    repeat(20) {
+        if (runCatching { requestFocus(androidx.compose.ui.focus.FocusDirection.Enter) }.getOrDefault(false)) return true
+        delay(50)
+    }
+    return false
 }
 
 /**

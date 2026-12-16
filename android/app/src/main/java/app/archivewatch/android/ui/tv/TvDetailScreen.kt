@@ -132,10 +132,7 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
     var restoreFocus by remember { mutableStateOf<FocusRequester?>(null) }
     LaunchedEffect(restoreFocus) {
         val target = restoreFocus ?: return@LaunchedEffect
-        repeat(12) {
-            if (runCatching { target.requestFocus() }.isSuccess) { restoreFocus = null; return@LaunchedEffect }
-            kotlinx.coroutines.delay(50)
-        }
+        target.claim()
         restoreFocus = null
     }
     val anchor = remember { FocusRequester() }

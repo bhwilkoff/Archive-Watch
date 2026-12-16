@@ -114,6 +114,10 @@ a direction key and nothing is highlighted. On view entry, focus is claimed
 imperatively — never left to a default. (This is the same lesson as the Apple
 build's initial-focus rule; it is universal to focus engines.)
 
+**3.1a Focus is claimed until it is given.** `FocusRequester.claim()` is the one
+way to ask. The no-argument `requestFocus()` returns nothing, so "it did not
+throw" passed for success and a page could open with focus on the wrong control.
+
 **3.2 Focus is visible from ten feet.** The focused item is distinguished by
 **at least two** of: scale (1.06–1.10×), a border/ring, and an elevation/shadow
 lift. Color alone is never sufficient — it fails for color-blind viewers and
@@ -169,6 +173,13 @@ UI is fatiguing at 10 feet. Light mode is not offered on TV.
 **exactly** those in CLAUDE.md and Decision 013. The split is binding: never a
 brand color for content meaning, never a semantic color for chrome.
 
+**4.5a Three buttons, one look each** (owner, 2026-12-16, the quiet cinematheque;
+tvOS-DESIGN §5.3). One **primary** button per page, marquee orange on every page,
+never the film's category color (a newsreel's gray Play read as disabled). Every
+other text button is **secondary**: a neutral fill, never bare text. A symbol alone
+is an **icon** button of one fixed size. A choice that is set carries a checkmark;
+focus is the ring, so set and focused are never the same look.
+
 **4.7 The Detail background is a scene, never a cropped poster.** The hero box
 is ~2.4:1; a true 16:9 backdrop crop-fills it crisply and is the hero. A 2:3
 POSTER never renders as a hard background — crop-filled it becomes a pixelated
@@ -208,7 +219,9 @@ surface and does not ship on the ten-foot build.
 Grids are for a *chosen* scope — a category, a decade, search results — where the
 user has already narrowed and wants density.
 
-**4.6a Browse filters by length** (2026-09-26): a chip group after the eras — *Any length · Under 60 minutes · 60 to 90 minutes · Over 90 minutes*, the same bands as every platform (`RuntimeBand`, index column 17 `minutes`). Words, never abbreviations, even at ten feet.
+**4.6a Browse filters by length** (2026-09-26): *Under 60 minutes · 60 to 90 minutes · Over 90 minutes*, the same bands as every platform (`RuntimeBand`, index column 17 `minutes`). Words, never abbreviations, even at ten feet. On Android TV it is a facet of the panel below; web-TV keeps it as a chip group.
+
+**4.6g Filters are a panel beside the films** (Android TV, Google TV, Fire TV, 2026-12-16; tvOS-DESIGN §5.5 has the research). Google's TV guide has no filter guidance; Apple's recommends a split view for exactly this, and it is the only layout counted that keeps the films in view. `TvFilterPanel` lists Type, Genre, Decade, Length, Theme and Studio with their values; Select opens a facet's list in place, Back returns to it, Back again closes the panel. Every facet combines with every other (`CatalogFacets.where`), a list offers only values that give results with their counts, the films change at once, and Clear all appears once anything is set. Sort opens the same panel at its own list. TV Shows is a Type, and offers Genre and Decade only. Up from any poster in the first row reaches the header (`exitUpTo`): Compose's own search picks the nav rail, which is nearer.
 
 **4.6b Scenes** (2026-09-26, WEB-DESIGN §4.4e): Android TV / Google TV Detail shows a **Scenes** row before More Like This — archive.org's own frames of the copy that will play (`ArchiveVersions.scenes`), 4:3 cards with the shared `tvFocusable` ring, each labeled with its time; Select opens the player at that second (`PlaySpec.startPositionMs`, which beats resume). Seen on the Google TV dongle (The General: 0:54, 8:54, 17:54, 26:54). Roku keeps its BIF trick-play and gets no row.
 

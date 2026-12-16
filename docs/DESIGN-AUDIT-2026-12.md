@@ -44,19 +44,19 @@ sizes or opacity steps. Each screen therefore made its own:
 
 ### A. Filters that lie
 - [x] A1 tvOS Movies: Keyword or Studio silently drops Type, Decade, Length and Genre, which stay lit (`BrowseView.computeItems`). code
-- [ ] A2 (Apple done, Android open) All apps: Documentary + a genre drops Documentary (`genre ?? "Documentary"`, `docCategory`). code
+- [x] A2 All apps: Documentary + a genre drops Documentary (`genre ?? "Documentary"`, `docCategory`). code
 - [ ] A3 (code done, live at the next catalog build; verify there) Pipeline: "Science Fiction" 229 / "Sci-Fi" 218 / "Science-Fiction" 28 are one genre in three; 136 genres include forms and spelling variants. measured
 - [x] A4 tvOS: pressing a focused chip changes nothing visible (`ChipButtonStyle`). code
 - [x] A5 tvOS TV Shows: era and genre filtering is written and has no control. code
 - [ ] A6 iOS: Keyword/Studio open a grid without the current filters; no Genre; no count; no empty state. code
 - [ ] A7 iOS: on keyword/studio/person grids, returning to Popular does nothing. code
-- [ ] A8 Android TV Search: every "By theme" chip opens the whole catalog under the theme's name. code
-- [ ] A9 Android TV Browse: no Genre, Theme or Studio; eras hardcoded; no Clear. code
+- [x] A8 Android TV Search: every "By theme" chip opens the whole catalog under the theme's name. code
+- [x] A9 Android TV Browse: no Genre, Theme or Studio; eras hardcoded; no Clear. code
 - [ ] A10 Search, all: filters act on the first 200 hits; Documentary matches type, not genre; Decade skips episodes; TV drops specials. code
 - [ ] A11 Android Search: a filter can be active with no chip to clear it; "Méliès" searches "li". code
 - [ ] A12 Create Channel, all: a combination with no films saves and never appears. code
 - [ ] A13 Settings categories, all: Documentary off hides almost nothing; collections ignore the toggles; Classic TV off leaves episodes. code
-- [ ] A14 Android: era tile counts include TV, the grid does not. code
+- [x] A14 Android: era tile counts include TV, the grid does not. code
 - [ ] A15 Android phone Public Domain Day: year chips vanish on every tap. code
 - [ ] A16 Android Person: the TMDb id filter never runs, so namesakes mix. code
 
@@ -73,6 +73,8 @@ sizes or opacity steps. Each screen therefore made its own:
 - [ ] B10 Android phone: selected chips use Material's default purple-grey; facet menus are bare text; Play has no gap after its icon. code
 - [ ] B11 Android TV: secondary buttons have no outline; Play takes the category color (grey on newsreels); era tiles clip their focus ring. code
 - [ ] B12 Android TV Channels: phone controls, content 8dp from the edge, delete without asking. code
+- [ ] B13 Android TV Search: SPACE and DEL are squashed flat; "No titles match" on the first letter. seen
+- [ ] B14 Android TV posters: captions of one and two lines stagger the year line. seen
 
 ### C. States and honesty
 - [ ] C1 iOS Clip Studio says "Saved" when saving failed; Android never shows its save error. code
@@ -81,6 +83,11 @@ sizes or opacity steps. Each screen therefore made its own:
 - [ ] C4 Android TV player: every subtitle track shows a check. code
 - [ ] C5 tvOS idle screensaver can start while someone is browsing (off by default). code
 - [ ] C6 One name per thing across entry, page and platform. code
+
+### D. Before any release build
+- [ ] D1 The catalog bundled in every app still holds titles removed on copyright claims
+  (The Pink Panther, Yojimbo). A new install shows them until its first download. Rebuild
+  `seed.sqlite` from the live catalog and check it against the live one's hidden titles. seen
 
 ## Surfaces
 
@@ -156,3 +163,13 @@ when a person could use every control on it.
 - Genre names unified in the pipeline (`tools/genre_names.py`); "Sci-Fi" was ours.
 - Seen for later: themes list "Silent film" and "Short film", which Type already answers;
   the category chip covers the title on some posters.
+
+### Tick 2, 2026-12-16: filters on Google TV and Fire TV (1.49.4)
+- `CatalogFacets` is Kotlin's one WHERE; 5 unit tests over SQLite, 8 sort tests still pass.
+- `TvFilterPanel` replaces two rows of chips on Browse. **Verified** on the Google TV with
+  the remote: Drama 4,194, Drama + Pre-code 155, Back closes to "Filters (2)".
+- Found by pressing: `requestFocus()` never reports failure, so every TV page's first-focus
+  retry stopped at once (`FocusRequester.claim()`); Up from a left column went to the rail.
+- Theme doors on TV Search open their theme (the route had no field for it). **Fixed only.**
+- Fire TV Stick 4K: **verified** too (Type to TV Shows, its Genre list).
+- Android phone Browse has the corrected query and still its old controls: next.

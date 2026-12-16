@@ -222,9 +222,10 @@ fun FilteredGridScreen(container: AppContainer, nav: Nav, route: Route.Filtered)
         items = null                     // show the loader while re-sorting
         val db = container.catalog.awaitDb()
         val year = pdYearShown ?: route.year
-        total = db.browseCount(contentType = route.contentType, decade = route.decade, year = year)
+        total = db.browseCount(contentType = route.contentType, decade = route.decade, year = year,
+                               keyword = route.keyword)
         val page = db.browse(contentType = route.contentType, decade = route.decade,
-                             year = year, sort = sort, limit = FILTERED_PAGE)
+                             year = year, keyword = route.keyword, sort = sort, limit = FILTERED_PAGE)
         endReached = page.size < FILTERED_PAGE
         items = page
     }
@@ -235,7 +236,7 @@ fun FilteredGridScreen(container: AppContainer, nav: Nav, route: Route.Filtered)
         pageScope.launch {
             val db = container.catalog.awaitDb()
             val page = db.browse(contentType = route.contentType, decade = route.decade,
-                                 year = pdYearShown ?: route.year, sort = sort,
+                                 year = pdYearShown ?: route.year, keyword = route.keyword, sort = sort,
                                  limit = FILTERED_PAGE, offset = have.size)
             if (page.size < FILTERED_PAGE) endReached = true
             items = have + page

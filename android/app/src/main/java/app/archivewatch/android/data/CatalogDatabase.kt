@@ -80,12 +80,13 @@ class CatalogDatabase private constructor(
                     demote + "$r IS NULL, $r DESC, COALESCE(i.imdbVotes, 0) DESC, " +
                         "COALESCE(i.episodesCount, 0) DESC, i.title COLLATE NOCASE ASC"
                 }
-                BrowseSort.ALPHABETICAL -> "i.title COLLATE NOCASE ASC, i.year ASC"
-                BrowseSort.REVERSE_ALPHABETICAL -> "i.title COLLATE NOCASE DESC, i.year ASC"
-                BrowseSort.NEWEST -> "i.year DESC"
+                BrowseSort.ALPHABETICAL -> "i.title COLLATE NOCASE ASC, i.year ASC, i.archiveID"
+                BrowseSort.REVERSE_ALPHABETICAL -> "i.title COLLATE NOCASE DESC, i.year ASC, i.archiveID"
+                // Ties end at the id, or a page boundary can repeat one film and skip another.
+                BrowseSort.NEWEST -> "i.year DESC, COALESCE(i.popularityScore, 0) DESC, i.archiveID"
                 // `i.year IS NULL` first: SQLite sorts NULL FIRST on ASC, so plain
                 // `i.year ASC` led "Oldest" with year-less items (Google TV, 2026-09-03).
-                BrowseSort.OLDEST -> "i.year IS NULL, i.year ASC"
+                BrowseSort.OLDEST -> "i.year IS NULL, i.year ASC, COALESCE(i.popularityScore, 0) DESC, i.archiveID"
             }
 
         /** Open + probe. A missing `meta.itemCount` means "not our DB". */
@@ -437,10 +438,9 @@ class CatalogDatabase private constructor(
          *  row), so it skips films flagged noRecommend. Browse grids leave it off. */
         recommendOnly: Boolean = false,
     ): List<CatalogItem> {
-        val (ct, gn, docAnd) = docCategory(contentType, genre)
-        val (where0, binds) = browseWhere(ct, decade, gn, year, homeOnly, heroOnly, runtime)
-        val where = where0 + docAnd + (if (recommendOnly) noRecAnd else "")
-        val (joins, joinBinds) = facetJoins(gn, keyword, studio)
+        val (where0, binds) = browseWhere(
+            CatalogFacets(contentType, genre, decade, runtime, keyword, studio), year, homeOnly, heroOnly)
+        val where = where0 + (if (recommendOnly) noRecAnd else "")
         val order = orderSQL(sort, hasTVmazeRatingColumn, demoteOrder, hasRatingRankColumn)
         // `full` decodes the per-item blob: only for callers that need fields a
         // list row does not carry (downloadURL, colorMode, synopsis) — Party
@@ -448,13 +448,13 @@ class CatalogDatabase private constructor(
         // a lite row would silently give them an empty lineup. Everything on
         // the launch path stays lite; this is a screen the viewer chose to open.
         return if (full) items(
-            "SELECT j.json FROM items i$joins JOIN item_json j ON j.archiveID = i.archiveID" +
+            "SELECT j.json FROM items i JOIN item_json j ON j.archiveID = i.archiveID" +
                 " WHERE $where ORDER BY $order LIMIT ? OFFSET ?",
-            joinBinds + binds + listOf(limit, offset),
+            binds + listOf(limit, offset),
         ) else itemsLite(
-            "SELECT $liteCols FROM items i$joins" +
+            "SELECT $liteCols FROM items i" +
                 " WHERE $where ORDER BY $order LIMIT ? OFFSET ?",
-            joinBinds + binds + listOf(limit, offset),
+            binds + listOf(limit, offset),
         )
     }
 
@@ -468,82 +468,73 @@ class CatalogDatabase private constructor(
         homeOnly: Boolean = false,
         runtime: RuntimeBand? = null,
     ): Int {
-        val (ct, gn, docAnd) = docCategory(contentType, genre)
-        val (where0, binds) = browseWhere(ct, decade, gn, year, homeOnly, runtime = runtime)
-        val where = where0 + docAnd
-        val (joins, joinBinds) = facetJoins(gn, keyword, studio)
-        return dbCall {
-            queryRaw("SELECT COUNT(*) FROM items i$joins WHERE $where", joinBinds + binds) {
-                it.getLong(0).toInt()
-            }.firstOrNull() ?: 0
-        }
+        val (where, binds) = browseWhere(
+            CatalogFacets(contentType, genre, decade, runtime, keyword, studio), year, homeOnly)
+        return countWhere(where, binds)
     }
 
-    /** Value-filter joins onto `items i` for the facet tables — genre, plus the
-        metadata-expansion keyword + studio tables (Decision 046). Each mirrors the
-        `item_genres` join exactly: `(archiveID, value)` indexed on value, so the
-        join is only paid when that filter is active. */
-    private fun facetJoins(
-        genre: String?, keyword: String?, studio: String?,
-    ): Pair<String, List<Any?>> {
-        val sb = StringBuilder()
-        val binds = mutableListOf<Any?>()
-        if (genre != null) {
-            sb.append(" JOIN item_genres g ON g.archiveID = i.archiveID AND g.genre = ?"); binds.add(genre)
-        }
-        if (keyword != null) {
-            sb.append(" JOIN item_keywords k ON k.archiveID = i.archiveID AND k.keyword = ?"); binds.add(keyword)
-        }
-        if (studio != null) {
-            sb.append(" JOIN item_studios st ON st.archiveID = i.archiveID AND st.studio = ?"); binds.add(studio)
-        }
-        return sb.toString() to binds
+    private suspend fun countWhere(where: String, binds: List<Any?>): Int = dbCall {
+        queryRaw("SELECT COUNT(*) FROM items i WHERE $where", binds) { it.getLong(0).toInt() }
+            .firstOrNull() ?: 0
     }
 
-    /** The Documentary CATEGORY resolves by GENRE, not contentType (Apple
-        parity). contentType is a FORM axis (silent/short/feature) while
-        "documentary" is a SUBJECT: only 8 items were ever typed `documentary`
-        while 1,109 carry the Documentary genre, so the tile was effectively
-        empty. Resolving by genre is ADDITIVE — a silent documentary stays in
-        Silent Era AND appears here — whereas re-typing would fill one category
-        by gutting three. Applied at the call sites because `genre` also feeds
-        facetJoins(). */
-    private fun docCategory(contentType: String?, genre: String?): Triple<String?, String?, String> =
-        if (contentType == "documentary")
-            Triple(null, genre ?: "Documentary", " AND i.contentType != 'animation'")
-        else Triple(contentType, genre, "")
+    /** A page of the filter grid. Unlike a category tile, it lists every
+     *  series, with a poster or without. */
+    suspend fun browse(facets: CatalogFacets, sort: BrowseSort, limit: Int, offset: Int = 0): List<CatalogItem> {
+        val (where, binds) = facets.where()
+        return itemsLite(
+            "SELECT $liteCols FROM items i WHERE $where$adultAnd$typeAnd ORDER BY " +
+                orderSQL(sort, hasTVmazeRatingColumn, demoteOrder, hasRatingRankColumn) + " LIMIT ? OFFSET ?",
+            binds + listOf(limit, offset),
+        )
+    }
+
+    suspend fun browseCount(facets: CatalogFacets): Int {
+        val (where, binds) = facets.where()
+        return countWhere(where + adultAnd + typeAnd, binds)
+    }
+
+    /**
+     * The choices for one facet that still give results under every OTHER facet
+     * already set, each with the number of titles it would show (Apple
+     * `CatalogDB.facetOptions`). The facet's own value is left out, so its list
+     * always offers the way to a different one.
+     */
+    suspend fun facetOptions(facet: CatalogFacet, given: CatalogFacets): List<FacetOption> {
+        val rest = given.with(facet, null)
+        val (where, binds) = rest.where()
+        val gate = adultAnd + typeAnd
+        return when (facet) {
+            // Types overlap (a silent documentary is both): each is counted as
+            // the grid it opens, never as a GROUP BY.
+            CatalogFacet.TYPE -> CatalogFacets.TYPES
+                .map { FacetOption(it, browseCount(rest.with(facet, it))) }
+            CatalogFacet.LENGTH -> RuntimeBand.entries
+                .map { FacetOption(it.name, browseCount(rest.copy(runtime = it))) }
+            CatalogFacet.DECADE -> dbCall {
+                queryRaw("SELECT i.decade, COUNT(*) FROM items i WHERE $where$gate " +
+                    "AND i.decade BETWEEN 1890 AND 2029 GROUP BY i.decade ORDER BY i.decade", binds) {
+                    FacetOption(it.getLong(0).toString(), it.getLong(1).toInt())
+                }
+            }
+            else -> dbCall {
+                queryRaw(CatalogFacets.groupedSQL(facet, where, gate), binds) {
+                    FacetOption(it.getText(0), it.getLong(1).toInt())
+                }
+            }
+        }.filter { it.count > 0 }
+    }
 
     private fun browseWhere(
-        contentType: String?,
-        decade: Int?,
-        genre: String?,
-        year: Int?,
-        homeOnly: Boolean,
-        heroOnly: Boolean = false,
-        runtime: RuntimeBand? = null,
+        facets: CatalogFacets, year: Int?, homeOnly: Boolean, heroOnly: Boolean = false,
     ): Pair<String, List<Any?>> {
-        val binds = mutableListOf<Any?>()
-        // An explicit tv-series request browses the SERIES CARDS (poster-gated:
-        // a poster-less card in a curated category grid reads as broken);
-        // otherwise series cards are excluded. The old unconditional exclusion
-        // contradicted the explicit filter and returned zero rows — the same
-        // bug that emptied Classic TV on iOS/tvOS (fixed there 2026-06-11).
-        val sb = if (contentType == "tv-series") {
-            StringBuilder("i.contentType = 'tv-series' AND i.hasRealArtwork = 1")
-        } else if (contentType == "tv-special") {
-            // The TV Specials grid (TV scope): standalone specials/episodes.
-            StringBuilder("i.contentType = 'tv-special'")
-        } else {
-            // TV never appears in Movies — neither series cards NOR tv-specials.
-            val b = StringBuilder("i.contentType NOT IN ('tv-series','tv-special','tv-episode')")
-            if (contentType != null) { b.append(" AND i.contentType = ?"); binds.add(contentType) }
-            b
-        }
-        if (decade != null) { sb.append(" AND i.decade = ?"); binds.add(decade) }
-        if (runtime != null) sb.append(" AND ").append(runtime.sql)
+        val (where, facetBinds) = facets.where()
+        val sb = StringBuilder(where)
+        val binds = facetBinds.toMutableList()
+        // The Classic TV tile is curated: a poster-less card there reads as broken.
+        if (facets.contentType == "tv-series") sb.append(" AND i.hasRealArtwork = 1")
         if (year != null) { sb.append(" AND i.year = ?"); binds.add(year) }
         sb.append(adultAnd).append(typeAnd)
-        if (contentType != "commercial") sb.append(notCommercial)
         if (homeOnly) sb.append(homeAnd)
         if (heroOnly) sb.append(heroAnd)
         return sb.toString() to binds
@@ -812,7 +803,9 @@ class CatalogDatabase private constructor(
     suspend fun decadeCounts(): List<Pair<Int, Int>> = dbCall {
         queryRaw(
             "SELECT i.decade, COUNT(*) FROM items i WHERE i.decade BETWEEN 1890 AND 2029" +
-                "$adultAnd$notCommercial GROUP BY i.decade ORDER BY i.decade",
+                // Counted as the film grid it opens counts: no television, no hidden category.
+                "$adultAnd$notCommercial$notStandaloneTV AND i.contentType != 'tv-series'$typeAnd" +
+                " GROUP BY i.decade ORDER BY i.decade",
         ) { it.getLong(0).toInt() to it.getLong(1).toInt() }
     }
 

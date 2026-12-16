@@ -50,6 +50,7 @@ fun TvPosterTile(
     modifier: Modifier = Modifier,
     focusRequester: FocusRequester? = null,
     exitLeftTo: FocusRequester? = null,
+    exitUpTo: FocusRequester? = null,
     onFocused: () -> Unit = {},
     progress: app.archivewatch.android.data.WatchProgress? = null,
     onLongClick: (() -> Unit)? = null,
@@ -66,6 +67,7 @@ fun TvPosterTile(
                     focusRequester = focusRequester,
                     onFocused = onFocused,
                     exitLeftTo = exitLeftTo,
+                    exitUpTo = exitUpTo,
                     focusTag = "tile:" + item.title.take(28),
                     onLongClick = onLongClick,
                 )
