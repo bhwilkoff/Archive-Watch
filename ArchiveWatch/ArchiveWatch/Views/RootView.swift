@@ -526,8 +526,6 @@ extension View {
     }
 }
 
-#endif
-
 /// Hears every press and swipe on the remote without taking any.
 private struct RemoteActivity: UIViewRepresentable {
     let heard: () -> Void
@@ -562,3 +560,4 @@ private struct RemoteActivity: UIViewRepresentable {
         override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) { heard(); state = .failed }
     }
 }
+#endif
