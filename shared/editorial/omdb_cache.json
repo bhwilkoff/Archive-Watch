@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "OMDb lookup results keyed by IMDb ID. Positive = poster_url; negative = null (so we don't burn daily quota retrying items OMDb doesn't have). Populated by the scheduled omdb-backfill GitHub Action + local runs of tools/omdb_backfill.py. The exporter overlays this cache over DB rows at export time.",
-  "updated_at": "2026-12-15T21:45:01Z",
+  "updated_at": "2026-12-16T13:30:45Z",
   "entries": {
     "tt0007613": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BYzUwNTY4NWUtNGRhMy00YjVmLWEyNmQtYTQyNWQyNDZhNjFmXkEyXkFqcGc@._V1_SX300.jpg",
@@ -33844,11 +33844,11 @@
     },
     "nm0101038": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm0101038\" to type \\'Double\\''",
-      "last_tried": "2026-12-14T17:31:28Z"
+      "last_tried": "2026-12-16T13:30:45Z"
     },
     "nm1947784": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm1947784\" to type \\'Double\\''",
-      "last_tried": "2026-12-14T17:31:28Z"
+      "last_tried": "2026-12-16T13:30:45Z"
     },
     "tt0000046": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BZWM2N2MzMGMtNzNkNi00OTc2LTg5NDQtNWViNTA2MGIwNmFhXkEyXkFqcGdeQXVyNTI2NTY2MDI@._V1_SX300.jpg",
@@ -118853,8 +118853,9 @@
         "Action",
         "Adventure"
       ],
-      "fetched_at": "2026-06-12T06:56:33Z",
-      "schema": 3
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
     },
     "tt0016194": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BYzBhZGRhYWYtZDQ4OC00N2Q4LWIyNTMtMzYzYzIzODQ0NmRhXkEyXkFqcGc@._V1_SX300.jpg",
@@ -416613,6 +416614,862 @@
       ],
       "critics": null,
       "fetched_at": "2026-12-14T17:31:28Z",
+      "schema": 4
+    },
+    "tt0026165": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjFjNWQwNjYtNTRmNy00ZDBmLThkYjEtOWIyYjk4MjRjMjA3XkEyXkFqcGdeQXVyMTcyODY2NDQ@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": 11,
+      "content_rating": "Approved",
+      "plot": "A reporter out to break up a criminal gang finds time to make a play for a mobster's girlfriend.",
+      "runtime_min": 67,
+      "director": "Spencer Gordon Bennet",
+      "actors": [
+        "Jack La Rue",
+        "Lillian Miles",
+        "Jack Norton"
+      ],
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0046955": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMDQ4YmZlNjItOGE5Ni00MTU1LThhOWMtNDY2YjZmY2ExZmRmXkEyXkFqcGdeQXVyNzA4ODc3ODU@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "A doctor begins an affair with a married woman, whose married life has become increasingly stressful. Faced with the need to make a decision to remove that wound from her body, the woman opts for an irreparable option.",
+      "runtime_min": 90,
+      "director": "Enrique Cahen Salaberry",
+      "actors": [
+        "Ana Mariscal",
+        "Alberto Closas",
+        "Georges Rivière"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0050535": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BODYyYmRkZGQtZTU3OS00YjgwLTlhNjYtZDlkZGJhYWFkMmFhXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.7,
+      "imdb_votes": 179,
+      "content_rating": null,
+      "plot": "The misadventures of two strange creatures in a background that mixes childish hand drawn images and collage pictures.",
+      "runtime_min": 9,
+      "director": "Walerian Borowczyk, Jan Lenica",
+      "actors": [],
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0057038": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZDc3OWEzOTYtMzNiYi00NmU4LTk4MGYtNGU0NWQ2M2I0ODE4XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.0,
+      "imdb_votes": 144,
+      "content_rating": null,
+      "plot": "When the high-born Nippur returns to Babylon following a long stay in Persia, he rescues slave-girl Tamira from the soldiers of the evil usurper, Balthazar. Nippur then pays a courtesy visit to Balthazar's court where he meets the high-priestess Ura who has ambitions to become queen and who casts a lustful eye on this new visitor. Later, shocked by the cruelty of Balthazar's reign and influenced by a group of rebels, Nippur interrupts a fiery sacrifice of virgins. Forced to flee Babylon, Nippur -- wounded by an arrow in the back -- is restored to health by the forces of the Persian king, Cyrus, who are marching toward Babylon. Nippur slips back into Babylon where he's captured and chained to a wall inside a dungeon. Using his great strength, Nippur breaks free, rescues Tamira before she can be sacrificed, and engages Balthazar in a to-the-death sword fight. The Persian army now arrives and Cyrus, before returning home, sees to it that Nippur sits on the throne of Babylon with the faithful Tamira by his side.",
+      "runtime_min": 98,
+      "director": "Siro Marcellini",
+      "actors": [
+        "Gordon Scott",
+        "Geneviève Grad",
+        "Moira Orfei"
+      ],
+      "genres": [
+        "Adventure"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0061620": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMmY2NjA5MTktYTAxOS00M2Q2LWE3OGEtMjQ0Y2UxNTE2OGE1XkEyXkFqcGdeQXVyMjI4MjA5MzA@._V1_SX300.jpg",
+      "imdb_rating": 7.0,
+      "imdb_votes": 3274,
+      "content_rating": "PG",
+      "plot": "Hedvig Jensen is a famous ropewalker and is known to her public as Elvira Madigan. She meets Lieutenant Sixten Sparre, a Swedish officer who is married and has two children. They both decide to run away, but since Sixten deserted the army, he cannot find any job and the couple encounters many hardships. Moreover, while on the run, Sixten meets a friend who tries to convince him to come back to his country and family.",
+      "runtime_min": 91,
+      "director": "Bo Widerberg",
+      "actors": [
+        "Pia Degermark",
+        "Thommy Berggren",
+        "Lennart Malmer"
+      ],
+      "genres": [
+        "Biography",
+        "Drama",
+        "Romance"
+      ],
+      "critics": {
+        "rt": 57
+      },
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0064322": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMDVkNjYyNjctNjM4Zi00YTkzLWI4ZDEtYTU5ODY1M2IyMjMxXkEyXkFqcGdeQXVyMTAxMTM4NzU@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": 241,
+      "content_rating": null,
+      "plot": "A young man returns from Europe obsessed with his sexual inhibition.",
+      "runtime_min": 80,
+      "director": "Timité Bassori",
+      "actors": [
+        "Timité Bassori",
+        "Mary Vieyra",
+        "Danielle Alloh"
+      ],
+      "genres": [
+        "Drama",
+        "Thriller"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0064522": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOWJlM2Y1NjgtYzY0MC00MTllLWEzZjEtNDVlZmE5ZTJiOWQ0XkEyXkFqcGdeQXVyOTc2Mzg5OQ@@._V1_SX300.jpg",
+      "imdb_rating": 6.7,
+      "imdb_votes": 28,
+      "content_rating": null,
+      "plot": "An exploration of an unhappy marriage and the reasons that led to it.",
+      "runtime_min": 88,
+      "director": "Raúl de la Torre",
+      "actors": [
+        "Pepe Soriano",
+        "Julia von Grolman",
+        "Milagros de la Vega"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0123312": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZjZlMDkyY2YtNjMxZS00MDVkLWI0MTEtZWY2YWVhYmY3NDgxXkEyXkFqcGdeQXVyMDMyNzk2Mg@@._V1_SX300.jpg",
+      "imdb_rating": 2.4,
+      "imdb_votes": 6,
+      "content_rating": null,
+      "plot": "Spanish conquerors arrived in the 16th century to found a population in America.",
+      "runtime_min": 93,
+      "director": "Benito Perojo",
+      "actors": [
+        "Armando Bo",
+        "Alberto Contreras",
+        "Homero Cárpena"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0140788": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTVhMjYxZTgtMjNlMC00ZmY0LThkYzMtMWM0ZTQxZGI3ZDdhXkEyXkFqcGdeQXVyMjYxMzY2NDk@._V1_SX300.jpg",
+      "imdb_rating": 6.9,
+      "imdb_votes": 1678,
+      "content_rating": "Not Rated",
+      "plot": "Forensic pathologists perform autopsies. The first two consist of examination, measurement, and checking muscles. The remaining ones involve cutting away bone to expose and examine internal organs, peeling back skin and muscle, removing organs, using syringes to extract bodily fluids, and cutting pieces of tissue. Clothes are inventoried. As each autopsy ends, bodies are covered with sheets. There is no soundtrack. We see a body with extensive burns. The work is sometimes delicate, sometimes not; but it's always gory so be warned.",
+      "runtime_min": 32,
+      "director": "Stan Brakhage",
+      "actors": [],
+      "genres": [
+        "Documentary",
+        "Short",
+        "Horror"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0142220": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYWFjODA0ZGUtMDE5My00NzAxLWFjYzItYTM5ZGJjZGE1MjA3XkEyXkFqcGdeQXVyNzQ1NjM2MDg@._V1_SX300.jpg",
+      "imdb_rating": 5.3,
+      "imdb_votes": 27,
+      "content_rating": null,
+      "plot": "When Cock Robin is found dead with an arrow in him, Pete arrests the bow-carrying Oswald. Then there is a trial in this excellent Oswald the Lucky Rabbit cartoon from Walter Lantz.The trial, which is the main part of this cartoon, is a lot of fun. It is paced like a burlesque routine, or perhaps a Marx Brothers skit. Like the best of the Walter Lantz Oswalds, it is an intensely silly effort, offered with an air of people just having a good time thinking up what can be done next.During 1930, Walter Lantz' Oswald cartoons were the best in the business Oh, Disney had the leading character and was doing some excellent experimentation with the Silly Symphony cartoons. If, however, you wanted cartoons that were fun, you had a choice between the Fleischers and Walter Lantz.",
+      "runtime_min": 6,
+      "director": "Walter Lantz, William Nolan",
+      "actors": [
+        "Pinto Colvig",
+        "Walter Lantz",
+        "William Nolan"
+      ],
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0144556": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMzI4Mzg0MDgtYTIwNC00ZTQ3LTgyYjMtYTAxMWU1YTNmZWY5XkEyXkFqcGdeQXVyMjQ0NzgwNzY@._V1_SX300.jpg",
+      "imdb_rating": 7.2,
+      "imdb_votes": 54,
+      "content_rating": null,
+      "plot": "In a span of a few hours a pawn and a dancer meet on the outskirts of Buenos Aires, they fall in love and are separated because of a man.",
+      "runtime_min": 85,
+      "director": "David José Kohon",
+      "actors": [
+        "María Vaner",
+        "Alfredo Alcón",
+        "Osvaldo Terranova"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0155954": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjBmNDI2ZDctYmM3Yi00YjM1LTgwYTktOTMwNTdiNTBmMzE1XkEyXkFqcGdeQXVyMjYzNTk1NTE@._V1_SX300.jpg",
+      "imdb_rating": 4.7,
+      "imdb_votes": 60,
+      "content_rating": null,
+      "plot": "In this short National Safety Council film, the perfect crime is presented as excess speed. Accidents at high speed often results in deaths and are rarely investigated like the robbery of a corner grocery shown at the beginning of the film. Driving too fast, particularly in poor weather conditions or at night can be deadly. Then there are those who don't properly maintain their vehicle. Alcohol is a problem. Even bad roads, railway crossings and narrow underpasses are the driver's responsibility, as they should slow down. The film ends with a plea to support the costs of new modern roads.",
+      "runtime_min": 20,
+      "director": "Robert Altman",
+      "actors": [
+        "Leonard Belove",
+        "Owen Bush",
+        "Art Ellison"
+      ],
+      "genres": [
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0178515": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZWE2M2IyNGYtYjRkMy00NDJmLTk0YzUtZDkxMzA1MjYzZTFmXkEyXkFqcGdeQXVyNDUxNjc5NjY@._V1_SX300.jpg",
+      "imdb_rating": 4.3,
+      "imdb_votes": 188,
+      "content_rating": "Not Rated",
+      "plot": "In 16th century Spain, Don Francisco reluctantly betroths his daughter, Blanca, to the arrogant Don Ramiro in order to preserve the lands in the family estate. Then Don Juan, Don Francisco's nephew and Blanca's true love, returns from the war in Flanders. Don Juan dons a mask and joins with a gypsy band led by Estella to fight against the forces of Don Ramiro. In this effort he's aided by a bare-chested muscleman and also by Captain Blasco who works for Don Ramiro but whose sympathies lie elsewhere.",
+      "runtime_min": 86,
+      "director": "Piero Pierotti",
+      "actors": [
+        "Sergio Ciani",
+        "Mimmo Palmara",
+        "José Greci"
+      ],
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0178522": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZWNmMjJkOTAtOWM5My00MmYyLWI2MmUtOGZmNjUwNzMxZWQyXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 100,
+      "director": "Ernesto Arancibia",
+      "actors": [
+        "Elisa Galvé",
+        "Roberto Escalada",
+        "Carlos Cores"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0182727": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZjNiMTkzZmItZDJkYy00NjcyLTllOTAtMzI5ZWY0Nzc0ZGI1XkEyXkFqcGdeQXVyNzA4ODc3ODU@._V1_SX300.jpg",
+      "imdb_rating": 4.1,
+      "imdb_votes": 17,
+      "content_rating": null,
+      "plot": "A young bohemian leaves his home to join a traveling music-hall company, where he will find true love.",
+      "runtime_min": 85,
+      "director": "Enrique Carreras",
+      "actors": [
+        "Palito Ortega",
+        "Mercedes Carreras",
+        "Elvia Andreoli"
+      ],
+      "genres": [
+        "Musical",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0183163": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZmNhZThlMDYtOGMzNC00ZjI2LTg5YTgtZWQ2ZTVhYzIzOTI0XkEyXkFqcGdeQXVyNjU0ODkwMTU@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 81,
+      "director": "Catrano Catrani",
+      "actors": [
+        "Pola Alonso",
+        "Juan Carlos Altavista",
+        "Luis Arata"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0183452": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZDczMmE3MmYtZWQ0ZC00MDViLWI4MGEtNmUzYWE4M2ZkY2QyXkEyXkFqcGc@._V1_QL75_UX380_CR0,112,380,562_.jpg",
+      "imdb_rating": 4.3,
+      "imdb_votes": 220,
+      "content_rating": null,
+      "plot": "Maciste is captured and forced to work as a slave in an African mine.",
+      "runtime_min": 92,
+      "director": "Piero Regnoli",
+      "actors": [
+        "Reg Park",
+        "Wandisa Guida",
+        "Bruno Piergentili"
+      ],
+      "genres": [
+        "Action"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0184950": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZDIyOGM3MTItYWJjZC00ZDUxLThiOTEtMjNmYzMzNzMxODcwXkEyXkFqcGdeQXVyNDE5MTU2MDE@._V1_SX300.jpg",
+      "imdb_rating": 7.9,
+      "imdb_votes": 1193,
+      "content_rating": null,
+      "plot": "Thou-Vou has finished the secret agents school and is now working as \"000\" along with his partner \"MAP31\". When a film director accidentally sees how goofy these two are, he presents himself as a client, giving them three assignments. Of course, all three missions are totally fake; he just wants to film their efforts, and thus making the ultimate comedy.",
+      "runtime_min": 94,
+      "director": "Thanasis Vengos",
+      "actors": [
+        "Thanasis Vengos",
+        "Antonis Papadopoulos",
+        "Vasilis Andreopoulos"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0188475": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZDVkOTFhZWUtODM4My00YTM1LTgzZGUtZDY4ZmQyMmQ4ODgxXkEyXkFqcGdeQXVyMDMyNzk2Mg@@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "The story of a family that lives in a rural area of the province of Buenos Aires through three generations.",
+      "runtime_min": 105,
+      "director": "Leo Fleider",
+      "actors": [
+        "Alfredo Almanza",
+        "Tito Alonso",
+        "Julio Di Palma"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0188884": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTIwNzI3NjMtMzgwZi00YjI3LWJlNWYtYzFmNTg4MmE1MzZhXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "Newly appointed sheriff Pat Garrett is pleased when his old friend Doc Holliday arrives in Lincoln, New Mexico on the stage. Doc is trailing his stolen horse, and it is discovered in the possession of Billy the Kid. In a surprising turnaround, Billy and Doc become friends. This causes the friendship between Doc and Pat to cool. The odd relationship between Doc and Billy grows stranger when Doc hides Billy at his girl, Rio's, place after Billy is shot. She falls for Billy, although her treats her very badly. Interaction between these four is played out against an Indian attack before a final showdown reduces the group's number.",
+      "runtime_min": 83,
+      "director": "Orestes Caviglia",
+      "actors": [
+        "Agustín Irusta",
+        "Amelia Bence",
+        "Carlos Perelli"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0189753": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 85,
+      "director": "Vlasta Lah",
+      "actors": [
+        "Mercedes Alberti",
+        "Alberto Berco",
+        "Nélida Bilbao"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0193048": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYmQyMjBmM2ItODBlNi00MDA4LTk3NmEtZGZlNmQ2NTJhNjU4XkEyXkFqcGdeQXVyNjU0ODkwMTU@._V1_SX300.jpg",
+      "imdb_rating": 7.9,
+      "imdb_votes": 34,
+      "content_rating": null,
+      "plot": "Cacho Garibaldi is the soccer player of the moment, his goals lead to delirium fans. When an eccentric millionaire named Lupus buys his transfer, he believes he has reached the pinnacle of fame.",
+      "runtime_min": 80,
+      "director": "René Múgica",
+      "actors": [
+        "Arturo Arcari",
+        "Didi Carli",
+        "Camilo Da Passano"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0194016": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYjNjMDExMDYtN2Q5OC00OGZiLTliZWMtMzA0NDIxZWFiNzdlXkEyXkFqcGdeQXVyNzA4ODc3ODU@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 90,
+      "director": "Benito Perojo",
+      "actors": [
+        "Alfredo Alaria",
+        "María Aurelia Bisutti",
+        "Héctor Calcaño"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0198405": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BY2RjM2VmYjAtZTJhZi00YjZkLWExYmQtMDkyNTc0ZDI3NTVkXkEyXkFqcGdeQXVyNzA4ODc3ODU@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 85,
+      "director": "Richard Harlan",
+      "actors": [
+        "Amanda Ledesma",
+        "Tito Guízar",
+        "Carlos Bertoldi"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0264379": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": null,
+      "director": "Miguel Coronato Paz",
+      "actors": [
+        "Olinda Bozán",
+        "Paquito Busto",
+        "Sabina Olmos",
+        "Pedro Laxalt"
+      ],
+      "genres": [],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0281588": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "Documentary survey of the activities of the United States Navy leading up to and during the first years of the American war in Vietnam. Footage of American warships during the controversial Gulf of Tonkin incident, which triggered American military action in Vietnam, is shown, as well as depictions of the landing of U.S. Marines on the beaches at Da Nang and Chu Lai. Naval advisors training South Vietnamese military personnel and Seabee construction units building military facilities and hospitals are also seen.",
+      "runtime_min": null,
+      "director": null,
+      "actors": [
+        "Chet Huntley"
+      ],
+      "genres": [
+        "Short",
+        "Documentary",
+        "War"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0316223": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 85,
+      "director": "Edgardo Togni",
+      "actors": [
+        "Ana Mariscal",
+        "Juan Carlos Thorry",
+        "George Rigaud"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0884835": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZmI3MDcwZGEtNzY0Ni00ZDlkLWI0YjYtYTdkM2Y0ZTQwNGU3XkEyXkFqcGdeQXVyNTY4ODAxODI@._V1_SX300.jpg",
+      "imdb_rating": 5.5,
+      "imdb_votes": 132,
+      "content_rating": null,
+      "plot": "Three experimental films which run simultaneously. The subject matter is colorful and provocative.",
+      "runtime_min": 3,
+      "director": "Shûji Terayama",
+      "actors": [
+        "Henriku Morisaki",
+        "Masahiro Saito",
+        "Sueshi Sasada"
+      ],
+      "genres": [
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt10299550": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMzlmMTcwMmMtMzcwZC00YzI4LWE5MDEtNGIyMjAyMmJlZTNmXkEyXkFqcGdeQXVyMDYxMTUwNg@@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "\"When In The Country\" is a stylish British public safety film, informing you how to behave whilst visiting the English countryside.",
+      "runtime_min": null,
+      "director": "Richard Taylor",
+      "actors": [],
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt12008942": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 30,
+      "director": null,
+      "actors": [],
+      "genres": [
+        "Short",
+        "Documentary"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt12529760": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 28,
+      "director": "Dermid Maclean",
+      "actors": [],
+      "genres": [
+        "Documentary",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt13160922": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "China and the Chinese is a silent travelogue of the country and its people.",
+      "runtime_min": 8,
+      "director": null,
+      "actors": [],
+      "genres": [
+        "Documentary",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt13399130": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 15,
+      "director": "Donald Koonce",
+      "actors": [
+        "Don Herbert"
+      ],
+      "genres": [
+        "Documentary",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt13912796": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 29,
+      "director": "Barry Shipman",
+      "actors": [
+        "Ed Prentiss"
+      ],
+      "genres": [
+        "Documentary",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt15313450": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 15,
+      "director": null,
+      "actors": [
+        "Nevil Lloyd",
+        "Stirling Moss",
+        "Richie Ginther"
+      ],
+      "genres": [
+        "Documentary",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt1811321": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNmMwMTc2ZjItMTIxNC00OGI4LTgwOGItZjc3ZjA4OTk4ZDlkXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.2,
+      "imdb_votes": 319,
+      "content_rating": null,
+      "plot": "Footage of the aftermath of the great San Francisco earthquake, which struck on the morning of April 18, 1906, destroying a large part of the city.",
+      "runtime_min": 13,
+      "director": null,
+      "actors": [],
+      "genres": [
+        "Documentary",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt26445320": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYzQ5ZGIzYmQtNTIxOS00NjI4LTkwYjUtMTYyYmE2MjNlNzFlXkEyXkFqcGc@._V1_QL75_UY562_CR30,0,380,562_.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": null,
+      "director": "O.W. Lamb",
+      "actors": [
+        "George D. Bates",
+        "Miriam Good",
+        "E.O. Handy"
+      ],
+      "genres": [
+        "Short",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt27626620": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 12,
+      "director": "Sargon Tamimi",
+      "actors": [],
+      "genres": [
+        "Documentary",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt28427053": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 19,
+      "director": null,
+      "actors": [
+        "Jean Behra",
+        "Eugenio Castellotti",
+        "Juan Manuel Fangio"
+      ],
+      "genres": [
+        "Documentary"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt29923471": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 31,
+      "director": "Cal Reed",
+      "actors": [
+        "Marvin Miller"
+      ],
+      "genres": [
+        "Short",
+        "Documentary"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt32604290": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 16,
+      "director": null,
+      "actors": [],
+      "genres": [
+        "Short",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt37427788": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZWRmYmQ4MzctZjE5Ni00NDc1LWJmNWUtMjQ2OTY5OTM3NGY0XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "The made-for-TV series about the future was part of a special program by SOHIO to help commemorate the company's 100th anniversary. The films were broadcast during prime time, throughout Ohio every other month during 1970.",
+      "runtime_min": 30,
+      "director": null,
+      "actors": [],
+      "genres": [
+        "History"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt6725014": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYThlOTg4MjctMWRlOC00MGVkLWJmMGMtNWRjYWI5ZTg4MWIwXkEyXkFqcGc@._V1_QL75_UY562_CR6,0,380,562_.jpg",
+      "imdb_rating": 8.3,
+      "imdb_votes": 10665,
+      "content_rating": "PG",
+      "plot": "Following two characters, Marianne and Johan, the film, in typical Bergman style, examines ontological questions of love, loneliness, being and what it means to be 'fulfilled'. As with all of Bergman's films, 'Scenes From a Marriage' is not simply a narrative about a married couple and their 'ups and downs'. Bergman successfully probes into what it means and feels like to need the love and/or security, validation of another person and the consequences of life-changing decisions.",
+      "runtime_min": 169,
+      "director": "Ingmar Bergman",
+      "actors": [
+        "Liv Ullmann",
+        "Erland Josephson",
+        "Bibi Andersson"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt7837312": {
+      "poster_url": null,
+      "imdb_rating": 5.7,
+      "imdb_votes": 14,
+      "content_rating": null,
+      "plot": "Our Job in Japan (1945) *** (out of 4)This seventeen-minute short was produced by the Army Pictorial Service and was actually written by Theodor S. Geisel who of course was better known as Dr. Seuss. The film starts off showing Japan surrendering WWII and from here we see the various bad things that they did during the war. From here a narrator explains that even though the war is over we still have to handle the people of Japan and their thoughts. From here this basically turns into a propaganda piece and a rather interesting one to say the least. The film offers up a lot of wartime footage from Japan so sensitive viewers should be warned that actual death photos are shown. It should also be noted that the narrator talks about how America doesn't judge based on race, creed or color yet we know that wasn't exactly the truth and especially when this was made. With all of that said, it is a rather interesting WWII short that history buffs should enjoy.",
+      "runtime_min": 17,
+      "director": null,
+      "actors": [],
+      "genres": [
+        "Documentary",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-16T13:30:45Z",
       "schema": 4
     }
   },
