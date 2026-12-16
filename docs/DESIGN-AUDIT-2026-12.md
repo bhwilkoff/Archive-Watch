@@ -78,19 +78,21 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] B11 Android TV: secondary buttons have no outline; Play takes the category color (grey on newsreels); era tiles clip their focus ring. code
 - [ ] B12 Android TV Channels: phone controls, content 8dp from the edge, delete without asking. code
 - [x] B13 Android TV Search: SPACE and DEL are squashed flat; "No titles match" on the first letter. seen
-- [ ] B14 Android TV posters: captions of one and two lines stagger the year line. seen
+- [x] B14 Android TV posters: captions of one and two lines stagger the year line. seen
 - [x] B15 All apps: a series opened on "Play S0, E0" (season 0 is TVmaze's specials; 898 of 10,044 episodes). seen
 - [ ] B16 tvOS Library: "Favorites" is set larger than the page title "Library". seen
 - [ ] B17 tvOS: the category chip covers the title on many posters (Library, Movies, Public Domain Day). seen
 
-- [ ] B18 Android TV: Version wraps to a second row of one; page titles are 14sp on Library. seen
+- [x] B18 Android TV: Version wraps to a second row of one; page titles are 14sp on Library. seen
 - [ ] B19 Android phone Library: "Clips" is cut off at the edge of the tab row. seen
 
 - [ ] B20 Channels guide, all: a program too short for its title is a blank block; on Android the current one loses its title. seen
 
-- [ ] B21 Android TV Home: the category row starts left of every other row, and the next heading touches its tiles. seen
+- [x] B21 Android TV Home: the category row starts left of every other row, and the next heading touches its tiles. seen
 - [ ] B22 Android: Public Domain Day opens only from a row far down Home; Apple has it in Surprise. seen
-- [ ] B23 Android phone: the Home hero is black for the first seconds after launch. seen
+- [x] B23 Android phone: the Home hero was black just after a launch. Not a defect: the log has the picture up 1.4 s after the app starts loading Home.
+- [ ] B24 All platforms: Continue Watching says "0m left" on a film with under a minute to go. seen on Google TV
+- [ ] B25 Android TV: Home took 16 to 30 s to appear on the Google TV and Channels as long (debug build; 6.3 s of it opening the catalog). Measure the release build before judging it. seen
 
 ### C. States and honesty
 - [ ] C1 iOS Clip Studio says "Saved" when saving failed; Android never shows its save error. code
@@ -261,3 +263,12 @@ when a person could use every control on it.
 - Tick 7 broke `test_search_rank_parity` (it reads CatalogDB's SQL), which gates the catalog
   publish; found and fixed before one ran. **Every tick that touches tools/ or a query runs
   `tools/run_pipeline_tests.sh` in a venv with requests and pillow before pushing.**
+
+### Tick 10, 2026-12-16: one type scale and one left edge on Android TV (1.49.12)
+- Eighteen type sizes became six, `TvType` (TV-DESIGN §4.3), held by
+  `tools/test_tv_type_scale.py`; line height follows the size. Library's title was 14sp.
+- Home's category and era rows start where every other row does, with the same gap below.
+- Detail's six buttons fit one row ("Playlist", and tighter pills). Poster years align.
+- **Seen** on Google TV (Home, Library, Detail, Channels, Surprise, Collections, Search) and
+  Fire TV (Home, Collections, Browse, Detail). **Not seen**: Series, Party Play, Share, a
+  shared list, Join a room, the filter panel and the era row at the new sizes.

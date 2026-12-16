@@ -352,7 +352,7 @@ private fun TvHero(
                     }
                     Text(
                         h.title,
-                        fontSize = 36.sp,
+                        fontSize = TvType.Hero,
                         lineHeight = 40.sp,
                         fontWeight = FontWeight.Medium,
                         color = Color.White,
@@ -365,7 +365,7 @@ private fun TvHero(
                     if (meta.isNotEmpty()) {
                         Text(
                             meta,
-                            fontSize = 14.sp,
+                            fontSize = TvType.Label,
                             color = Color(0xFFCFCFCF),
                             modifier = Modifier.padding(top = 8.dp),
                         )
@@ -375,7 +375,7 @@ private fun TvHero(
                     h.synopsis?.takeIf { it.isNotBlank() }?.let {
                         Text(
                             it,
-                            fontSize = 15.sp,
+                            fontSize = TvType.Body,
                             lineHeight = 22.sp,
                             color = Color(0xFFE0E0E0),
                             maxLines = 3,

@@ -109,14 +109,14 @@ fun TvSharedListScreen(
     Column(Modifier.fillMaxSize()) {
         Text(
             "SHARED PLAYLIST",
-            fontSize = 18.sp,
+            fontSize = TvType.Heading,
             fontWeight = FontWeight.Bold,
             color = SharedAccent,
             modifier = Modifier.padding(start = TvDims.OverscanH, top = TvDims.OverscanV),
         )
         Text(
             name,
-            fontSize = 44.sp,
+            fontSize = TvType.Hero,
             fontWeight = FontWeight.Bold,
             color = Color.White,
             modifier = Modifier.padding(start = TvDims.OverscanH, top = 4.dp),
@@ -133,7 +133,7 @@ fun TvSharedListScreen(
                         "${if (missing == 1) "is" else "are"} no longer in the catalog."
                 else -> "${rows.size} ${if (rows.size == 1) "title" else "titles"}"
             },
-            fontSize = 22.sp,
+            fontSize = TvType.Heading,
             color = Color(0xFFB9B9B9),
             modifier = Modifier.padding(start = TvDims.OverscanH, top = 8.dp, bottom = 18.dp),
         )
@@ -163,7 +163,7 @@ fun TvSharedListScreen(
                 ) {
                     Text(
                         "Play",
-                        fontSize = 24.sp,
+                        fontSize = TvType.Heading,
                         fontWeight = FontWeight.Medium,
                         color = Color.Black,
                         modifier = Modifier.padding(horizontal = 32.dp, vertical = 14.dp),
@@ -179,7 +179,7 @@ fun TvSharedListScreen(
                 ) {
                     Text(
                         "Shuffle",
-                        fontSize = 24.sp,
+                        fontSize = TvType.Heading,
                         fontWeight = FontWeight.Medium,
                         color = Color.White,
                         modifier = Modifier.padding(horizontal = 32.dp, vertical = 14.dp),
@@ -203,7 +203,7 @@ fun TvSharedListScreen(
             ) {
                 Text(
                     if (added || alreadyHave) "In your library" else "Add to my library",
-                    fontSize = 24.sp,
+                    fontSize = TvType.Heading,
                     fontWeight = FontWeight.Medium,
                     color = Color.White,
                     modifier = Modifier.padding(horizontal = 28.dp, vertical = 14.dp),

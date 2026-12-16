@@ -106,13 +106,13 @@ fun TvPartyScreen(container: AppContainer, nav: Nav) {
             ) {
                 Text(
                     "Party Play",
-                    fontSize = 32.sp, fontWeight = FontWeight.Medium, color = Color.White,
+                    fontSize = TvType.Title, fontWeight = FontWeight.Medium, color = Color.White,
                 )
                 Text(
                     // Only what the viewer cannot see: it starts silent, and where
                     // the sound is (Player Options opens on a held Select).
                     "Plays muted — hold Select for sound.",
-                    fontSize = 14.sp, color = Color(0xFF9A9A9A),
+                    fontSize = TvType.Label, color = Color(0xFF9A9A9A),
                     modifier = Modifier.padding(top = 6.dp, bottom = 14.dp),
                 )
                 Box(
@@ -147,7 +147,7 @@ fun TvPartyScreen(container: AppContainer, nav: Nav) {
                     androidx.compose.foundation.layout.Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Default.Celebration, null, tint = Color.Black,
                             modifier = Modifier.size(20.dp))
-                        Text("Start Party Play", fontSize = 16.sp, fontWeight = FontWeight.Medium,
+                        Text("Start Party Play", fontSize = TvType.Body, fontWeight = FontWeight.Medium,
                             color = Color.Black, modifier = Modifier.padding(start = 10.dp))
                     }
                 }

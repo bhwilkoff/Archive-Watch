@@ -47,6 +47,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import app.archivewatch.android.app.AppContainer
 import app.archivewatch.android.data.PlaySpec
@@ -191,7 +192,13 @@ fun TvAppRoot(container: AppContainer) {
 
     val tabStates = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
     val routeStates = app.archivewatch.android.ui.rememberRouteStates(nav)
-    CompositionLocalProvider(LocalTvRailFocus provides railFocus) {
+    // Material's body style fixes the line height at 24sp whatever the size, so
+    // a two-line 28sp title ran into itself. Here it follows the size.
+    CompositionLocalProvider(
+        LocalTvRailFocus provides railFocus,
+        androidx.compose.material3.LocalTextStyle provides
+            androidx.compose.material3.LocalTextStyle.current.copy(lineHeight = 1.25.em),
+    ) {
     Surface(color = MaterialTheme.colorScheme.background) {
         Row(Modifier.fillMaxSize()) {
             // The rail is hidden while a route is pushed: a full-screen detail
@@ -415,7 +422,7 @@ private fun TvRailButton(
         if (expanded) {
             Text(
                 item.label,
-                fontSize = 14.sp,
+                fontSize = TvType.Label,
                 fontWeight = if (item.selected) FontWeight.Medium else FontWeight.Normal,
                 color = if (item.selected) Color(0xFFFF5C35) else Color.White,
                 modifier = Modifier.padding(start = 12.dp),

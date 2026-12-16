@@ -180,7 +180,7 @@ fun TvSeriesScreen(container: AppContainer, nav: Nav, slug: String) {
                     KindEyebrow("tv-series", TvSeriesAccent, Modifier.padding(bottom = 6.dp))
                     Text(
                         current.title,
-                        fontSize = 36.sp,
+                        fontSize = TvType.Hero,
                         lineHeight = 40.sp,
                         fontWeight = FontWeight.Medium,
                         color = Color.White,
@@ -199,7 +199,7 @@ fun TvSeriesScreen(container: AppContainer, nav: Nav, slug: String) {
                         current.ratingLine,
                     ).joinToString("  ·  ")
                     if (meta.isNotEmpty()) {
-                        Text(meta, fontSize = 14.sp, color = Color(0xFFCFCFCF), modifier = Modifier.padding(top = 10.dp))
+                        Text(meta, fontSize = TvType.Label, color = Color(0xFFCFCFCF), modifier = Modifier.padding(top = 10.dp))
                     }
                 }
             }
@@ -238,7 +238,7 @@ fun TvSeriesScreen(container: AppContainer, nav: Nav, slug: String) {
                 var focused by remember { mutableStateOf(false) }
                 Text(
                     overview,
-                    fontSize = 15.sp,
+                    fontSize = TvType.Body,
                     lineHeight = 23.sp,
                     color = if (focused) Color.White else Color(0xFFDDDDDD),
                     modifier = Modifier
@@ -379,7 +379,7 @@ private fun TvEpisodeRow(
                 // repeated (truncated) title would say the same thing twice.
                 Text(
                     name.firstOrNull()?.uppercase() ?: "",
-                    fontSize = 40.sp,
+                    fontSize = TvType.Hero,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF54545E),
                 )
@@ -395,11 +395,11 @@ private fun TvEpisodeRow(
         }
         Column(Modifier.weight(1f)) {
             number?.let {
-                Text(it, fontSize = 12.sp, letterSpacing = 1.5.sp, fontWeight = FontWeight.Bold, color = Color.White.copy(alpha = 0.55f))
+                Text(it, fontSize = TvType.Meta, letterSpacing = 1.5.sp, fontWeight = FontWeight.Bold, color = Color.White.copy(alpha = 0.55f))
             }
             Text(
                 name,
-                fontSize = 18.sp,
+                fontSize = TvType.Heading,
                 fontWeight = FontWeight.Medium,
                 color = Color.White,
                 maxLines = 2,
@@ -409,7 +409,7 @@ private fun TvEpisodeRow(
             ep.overview?.takeIf { it.isNotBlank() }?.let {
                 Text(
                     it,
-                    fontSize = 14.sp,
+                    fontSize = TvType.Label,
                     lineHeight = 19.sp,
                     color = Color.White.copy(alpha = if (focused) 0.75f else 0.6f),
                     maxLines = 2,
@@ -418,7 +418,7 @@ private fun TvEpisodeRow(
                 )
             }
             if (!playable) {
-                Text("Not available yet", fontSize = 12.sp, color = Color(0xFF9A9A9A), modifier = Modifier.padding(top = 4.dp))
+                Text("Not available yet", fontSize = TvType.Meta, color = Color(0xFF9A9A9A), modifier = Modifier.padding(top = 4.dp))
             }
             progress?.let { frac ->
                 Box(Modifier.padding(top = 10.dp).fillMaxWidth(0.6f).height(3.dp).background(Color(0xFF333338))) {

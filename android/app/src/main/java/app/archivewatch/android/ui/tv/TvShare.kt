@@ -49,14 +49,14 @@ fun TvShareOverlay(title: String, url: String, onDone: () -> Unit, reportUrl: St
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(if (reporting) "Something wrong with “$title”?" else "Share “$title”",
-                fontSize = 20.sp, fontWeight = FontWeight.Medium, color = Color.White)
+                fontSize = TvType.Heading, fontWeight = FontWeight.Medium, color = Color.White)
             Text(
                 // Not "this film": the same overlay carries a PLAYLIST link,
                 // and on a television the viewer is looking at the thing they
                 // just pressed Share on — naming it wrongly is worse than not
                 // naming it.
                 if (reporting) "Scan to tell us on your phone." else "Scan with your phone to open or send it.",
-                fontSize = 13.sp, color = Color(0xFF9A9A9A),
+                fontSize = TvType.Label, color = Color(0xFF9A9A9A),
                 modifier = Modifier.padding(top = 4.dp, bottom = 20.dp),
             )
             qr?.let {
@@ -76,14 +76,14 @@ fun TvShareOverlay(title: String, url: String, onDone: () -> Unit, reportUrl: St
             } else if (url.length <= 120) {
                 Text(
                     url,
-                    fontSize = 13.sp,
+                    fontSize = TvType.Label,
                     color = Color(0xFF9A9A9A),
                     modifier = Modifier.padding(top = 16.dp),
                 )
             } else {
                 Text(
                     "This link is too long to type — the code carries it.",
-                    fontSize = 13.sp,
+                    fontSize = TvType.Label,
                     color = Color(0xFF9A9A9A),
                     modifier = Modifier.padding(top = 16.dp),
                 )
@@ -101,7 +101,7 @@ fun TvShareOverlay(title: String, url: String, onDone: () -> Unit, reportUrl: St
                         .padding(horizontal = 18.dp, vertical = 8.dp),
                 ) {
                     Text(if (reporting) "Share this film" else "Report a problem",
-                        fontSize = 14.sp, color = Color.White)
+                        fontSize = TvType.Label, color = Color.White)
                 }
             }
             val closeFocus = remember { androidx.compose.ui.focus.FocusRequester() }
@@ -111,7 +111,7 @@ fun TvShareOverlay(title: String, url: String, onDone: () -> Unit, reportUrl: St
                     .tvFocusable(onClick = onDone, focusRequester = closeFocus)
                     .padding(horizontal = 18.dp, vertical = 8.dp),
             ) {
-                Text("Close", fontSize = 14.sp, color = Color.White)
+                Text("Close", fontSize = TvType.Label, color = Color.White)
             }
             ClaimInitialFocus(if (reportUrl != null) focus else closeFocus)
         }

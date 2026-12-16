@@ -114,9 +114,9 @@ fun TvJoinRoomScreen(container: AppContainer, nav: Nav) {
         horizontalArrangement = Arrangement.spacedBy(28.dp),
     ) {
         Column(Modifier.width(264.dp)) {
-            Text("Join a room", fontSize = 30.sp, fontWeight = FontWeight.Bold, color = Color.White)
+            Text("Join a room", fontSize = TvType.Title, fontWeight = FontWeight.Bold, color = Color.White)
             Spacer(Modifier.size(8.dp))
-            Text("Enter the code your host reads out.", fontSize = 15.sp, color = Color(0xFF8A8F98))
+            Text("Enter the code your host reads out.", fontSize = TvType.Body, color = Color(0xFF8A8F98))
             Spacer(Modifier.size(20.dp))
             // The slots are DRAWN, empty ones included: from a sofa, "how many
             // more do I type" must be answerable at a glance.
@@ -129,14 +129,14 @@ fun TvJoinRoomScreen(container: AppContainer, nav: Nav) {
                             .background(Color.White.copy(alpha = if (ch.isEmpty()) 0.06f else 0.14f)),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(ch, fontSize = 40.sp, fontWeight = FontWeight.Bold,
+                        Text(ch, fontSize = TvType.Hero, fontWeight = FontWeight.Bold,
                              fontFamily = FontFamily.Monospace, color = Color.White)
                     }
                 }
             }
             problem?.let {
                 Spacer(Modifier.size(14.dp))
-                Text(it, fontSize = 15.sp, color = Color(0xFFFFA726))
+                Text(it, fontSize = TvType.Body, color = Color(0xFFFFA726))
             }
             if (working) { Spacer(Modifier.size(14.dp)); Text("Joining…", color = Color.White) }
         }
@@ -168,7 +168,7 @@ private fun KeyCell(label: String, wide: Boolean = false, onPress: () -> Unit) {
             .clickable { onPress() },
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, fontSize = if (wide) 16.sp else 22.sp, fontWeight = FontWeight.SemiBold,
+        Text(label, fontSize = if (wide) TvType.Body else TvType.Heading, fontWeight = FontWeight.SemiBold,
              fontFamily = if (wide) FontFamily.Default else FontFamily.Monospace,
              color = if (focused) Color.Black else Color.White)
     }

@@ -95,18 +95,18 @@ fun TvPageHeader(
             Column(Modifier.weight(1f)) {
                 Text(
                     eyebrow,
-                    fontSize = 15.sp,
+                    fontSize = TvType.Label,
                     fontWeight = FontWeight.Bold,
                     color = TvAccent,
                 )
                 Text(
                     title,
-                    fontSize = 32.sp,
+                    fontSize = TvType.Title,
                     fontWeight = FontWeight.Bold,
                     color = Color.White,
                 )
                 if (meta != null) {
-                    Text(meta, fontSize = 19.sp, color = Color(0xFFB9B9B9))
+                    Text(meta, fontSize = TvType.Label, color = Color(0xFFB9B9B9))
                 }
             }
             actions()
@@ -116,14 +116,14 @@ fun TvPageHeader(
     Column(modifier) {
         Text(
             eyebrow,
-            fontSize = 18.sp,
+            fontSize = TvType.Label,
             fontWeight = FontWeight.Bold,
             color = TvAccent,
             modifier = Modifier.padding(start = TvDims.OverscanH, top = TvDims.OverscanV),
         )
         Text(
             title,
-            fontSize = 44.sp,
+            fontSize = TvType.Title,
             fontWeight = FontWeight.Bold,
             color = Color.White,
             modifier = Modifier.padding(start = TvDims.OverscanH, top = 4.dp),
@@ -131,9 +131,9 @@ fun TvPageHeader(
         if (meta != null) {
             Text(
                 meta,
-                fontSize = 22.sp,
+                fontSize = TvType.Label,
                 color = Color(0xFFB9B9B9),
-                modifier = Modifier.padding(start = TvDims.OverscanH, top = 8.dp),
+                modifier = Modifier.padding(start = TvDims.OverscanH, top = 4.dp),
             )
         }
         Row(
@@ -171,14 +171,14 @@ fun TvActionPill(
                 exitLeftTo = exitLeftTo,
             )
             .background(if (primary && enabled) TvAccent else BrandSecondary, shape)
-            .padding(horizontal = 22.dp, vertical = 11.dp),
+            .padding(horizontal = 20.dp, vertical = 11.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         icon?.invoke()
         Text(
             label,
-            fontSize = 16.sp,
+            fontSize = TvType.Body,
             fontWeight = FontWeight.Medium,
             maxLines = 1,
             color = if (!enabled) Color(0xFF888888) else if (primary) Color.Black else Color.White,
@@ -264,7 +264,7 @@ fun TvRefineChip(
         if (selected) Icon(Icons.Filled.Check, null, Modifier.size(16.dp), tint = Color.White)
         Text(
             label,
-            fontSize = 15.sp,
+            fontSize = TvType.Body,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
             color = Color.White,
         )
@@ -310,11 +310,11 @@ fun TvConfirm(
                 .background(Color(0xFF161616), RoundedCornerShape(20.dp))
                 .padding(40.dp),
         ) {
-            Text(question, fontSize = 32.sp, fontWeight = FontWeight.Bold, color = Color.White)
+            Text(question, fontSize = TvType.Title, fontWeight = FontWeight.Bold, color = Color.White)
             if (detail != null) {
                 Text(
                     detail,
-                    fontSize = 20.sp,
+                    fontSize = TvType.Heading,
                     color = Color(0xFFB9B9B9),
                     modifier = Modifier.padding(top = 10.dp),
                 )
@@ -339,7 +339,7 @@ fun TvConfirm(
                 ) {
                     Text(
                         confirmLabel,
-                        fontSize = 24.sp,
+                        fontSize = TvType.Heading,
                         fontWeight = FontWeight.Medium,
                         color = Color.White,
                         modifier = Modifier.padding(horizontal = 28.dp, vertical = 14.dp),

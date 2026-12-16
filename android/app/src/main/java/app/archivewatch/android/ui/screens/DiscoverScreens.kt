@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -53,6 +54,7 @@ import app.archivewatch.android.ui.tv.TvPageHeader
 import app.archivewatch.android.ui.tv.TvPosterGrid
 import app.archivewatch.android.ui.tv.TvRefineChip
 import app.archivewatch.android.ui.tv.TvDims
+import app.archivewatch.android.ui.tv.TvType
 import app.archivewatch.android.ui.tv.LocalTvRailFocus
 import app.archivewatch.android.ui.tv.LocalIsTelevision
 import app.archivewatch.android.ui.tv.TvActionPill
@@ -101,18 +103,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 /** Category tiles — featured.json accents, count-gated ≥30 (the apps' rule). */
 @Composable
 fun CategoryTilesRow(categories: List<FeaturedCategory>, onCategory: (FeaturedCategory) -> Unit) {
-    Column {
-        Text(
-            "Browse by Category",
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
-        )
+    val tv = LocalIsTelevision.current
+    Column(Modifier.padding(bottom = if (tv) TvDims.RowSpacing else 0.dp)) {
+        TileRowHeading("Browse by Category")
         LazyRow(
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            contentPadding = PaddingValues(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(if (tv) TvDims.PosterSpacing else 10.dp),
+            contentPadding = PaddingValues(horizontal = if (tv) TvDims.OverscanH else 16.dp),
         ) {
-            items(categories, key = { it.id }) { cat ->
+            itemsIndexed(categories, key = { _, it -> it.id }) { index, cat ->
                 val accent = colorFromHex(cat.accent) ?: MaterialTheme.colorScheme.primary
                 Box(
                     modifier = Modifier
@@ -123,7 +121,8 @@ fun CategoryTilesRow(categories: List<FeaturedCategory>, onCategory: (FeaturedCa
                         // background once focus had passed through it.
                         .then(
                             if (LocalIsTelevision.current) {
-                                Modifier.tvFocusable(onClick = { onCategory(cat) }, focusTag = "category:" + cat.displayName)
+                                Modifier.tvFocusable(onClick = { onCategory(cat) }, focusTag = "category:" + cat.displayName,
+                                    exitLeftTo = if (index == 0) LocalTvRailFocus.current else null)
                             } else Modifier,
                         )
                         .clip(RoundedCornerShape(10.dp))
@@ -148,28 +147,38 @@ fun CategoryTilesRow(categories: List<FeaturedCategory>, onCategory: (FeaturedCa
     }
 }
 
+/** A tile row's heading: on a television, the same as every shelf's and on the
+ *  same line down the page (TV-DESIGN §4.2); it had kept the phone's margin. */
+@Composable
+private fun TileRowHeading(title: String) {
+    if (LocalIsTelevision.current) {
+        Text(title, fontSize = TvType.Heading, fontWeight = FontWeight.Medium, color = Color.White,
+            modifier = Modifier.padding(start = TvDims.OverscanH, bottom = 12.dp))
+    } else {
+        Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
+    }
+}
+
 /** Era tiles — the LAST Home row (the apps' order). */
 @Composable
 fun EraTilesRow(decades: List<Pair<Int, Int>>, onDecade: (Int) -> Unit) {
-    Column {
-        Text(
-            "Browse by Era",
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
-        )
+    val tv = LocalIsTelevision.current
+    Column(Modifier.padding(bottom = if (tv) TvDims.RowSpacing else 0.dp)) {
+        TileRowHeading("Browse by Era")
         LazyRow(
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            contentPadding = PaddingValues(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(if (tv) TvDims.PosterSpacing else 10.dp),
+            contentPadding = PaddingValues(horizontal = if (tv) TvDims.OverscanH else 16.dp),
         ) {
-            items(decades, key = { it.first }) { (decade, count) ->
+            itemsIndexed(decades, key = { _, it -> it.first }) { index, (decade, count) ->
                 Column(
                     modifier = Modifier
                         .size(width = 130.dp, height = 92.dp)
                         // Focus outside the clip: inside it the ring and the lift were cut off.
                         .then(
                             if (LocalIsTelevision.current) {
-                                Modifier.tvFocusable(onClick = { onDecade(decade) }, focusTag = "decade:" + decade)
+                                Modifier.tvFocusable(onClick = { onDecade(decade) }, focusTag = "decade:" + decade,
+                                    exitLeftTo = if (index == 0) LocalTvRailFocus.current else null)
                                     .clip(RoundedCornerShape(10.dp))
                             } else Modifier.clip(RoundedCornerShape(10.dp)).clickable { onDecade(decade) },
                         )
@@ -183,7 +192,7 @@ fun EraTilesRow(decades: List<Pair<Int, Int>>, onDecade: (Int) -> Unit) {
                         fontWeight = FontWeight.Black,
                     )
                     Text(
-                        "$count titles",
+                        app.archivewatch.android.ui.titleCount(count),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

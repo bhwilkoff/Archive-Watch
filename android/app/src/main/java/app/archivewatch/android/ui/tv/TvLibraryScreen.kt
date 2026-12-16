@@ -123,8 +123,8 @@ fun TvLibraryScreen(container: AppContainer, nav: Nav) {
     Column(Modifier.fillMaxSize()) {
         Text(
             "Library",
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium,
+            fontSize = TvType.Title,
+            fontWeight = FontWeight.Bold,
             color = Color.White,
             modifier = Modifier.padding(
                 start = TvDims.OverscanH,
@@ -177,7 +177,7 @@ fun TvLibraryScreen(container: AppContainer, nav: Nav) {
                                 .background(Color(0xFF141414), RoundedCornerShape(12.dp))
                                 .padding(horizontal = 26.dp, vertical = 20.dp),
                         ) {
-                            Text(pl.name, fontSize = 26.sp, color = Color.White)
+                            Text(pl.name, fontSize = TvType.Title, color = Color.White)
                         }
                     }
                 }

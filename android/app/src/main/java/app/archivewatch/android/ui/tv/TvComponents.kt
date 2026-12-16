@@ -89,9 +89,11 @@ fun TvPosterTile(
         }
         Text(
             item.title,
-            fontSize = 15.sp,
+            fontSize = TvType.Body,
             lineHeight = 20.sp,
             color = Color.White,
+            // Both lines always, so the years stand on one line (Apple TV's rule).
+            minLines = 2,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(top = 10.dp),
@@ -99,7 +101,7 @@ fun TvPosterTile(
         (progress?.remainingLabel ?: item.year?.toString())?.let {
             Text(
                 it,
-                fontSize = 12.sp,
+                fontSize = TvType.Meta,
                 color = Color(0xFFB0B0B0),
                 modifier = Modifier.padding(top = 2.dp),
             )
@@ -133,14 +135,14 @@ fun TvShelfRow(
         Column(Modifier.padding(start = TvDims.OverscanH, bottom = 12.dp)) {
             Text(
                 title,
-                fontSize = 18.sp,
+                fontSize = TvType.Heading,
                 fontWeight = FontWeight.Medium,
                 color = Color.White,
             )
             if (subtitle != null) {
                 Text(
                     subtitle,
-                    fontSize = 12.sp,
+                    fontSize = TvType.Meta,
                     color = Color(0xFF9A9A9A),
                     modifier = Modifier.padding(top = 2.dp),
                 )
@@ -187,7 +189,7 @@ fun TvShelfRow(
 fun TvSectionTitle(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
-        fontSize = 22.sp,
+        fontSize = TvType.Heading,
         fontWeight = FontWeight.Medium,
         color = Color.White,
         modifier = modifier,
@@ -201,6 +203,6 @@ fun TvMessage(text: String, modifier: Modifier = Modifier) {
         modifier.fillMaxSize().padding(TvDims.OverscanH),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, fontSize = 16.sp, color = Color(0xFFB0B0B0))
+        Text(text, fontSize = TvType.Body, color = Color(0xFFB0B0B0))
     }
 }

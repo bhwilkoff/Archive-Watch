@@ -161,9 +161,13 @@ scales by density; web-TV uses a fixed 1920×1080 viewport with CSS scaling.
 vertical at 1080p). Nothing meaningful — text, focus rings at rest, controls —
 crosses that line. Full-bleed artwork may, and must be designed to be cropped.
 
-**4.3 Type scale.** Six levels, per `mobile-first-density-design`: three weights ×
-two sizes. Minimum **body size 24px at 1080p** (the ten-foot floor); row headers
-32px; hero title 48–64px. A seventh level is refused — refactor instead.
+**4.3 Type scale.** Six levels and no seventh; on Android TV they are `TvType`, and
+a size is never written as a number (2026-12-16: there were eighteen, and a page
+title was 14sp on Library and 44 on Surprise). At 1080p a television is 960dp wide,
+so each is twice this in pixels: Hero 36 (a film's own title), Title 28 (a page's),
+Heading 20 (a row's or panel's), Body 16, Label 14, Meta 12, which is the 24px floor.
+Line height follows the size. Every row on Home, tile rows included, starts on the
+§4.2 inset.
 
 **4.4 Dark-first.** The canvas is near-black. Living rooms are dark and a bright
 UI is fatiguing at 10 feet. Light mode is not offered on TV.

@@ -149,7 +149,7 @@ fun TvSearchScreen(container: AppContainer, nav: Nav) {
             ) {
                 Text(
                     query.ifEmpty { "Search titles" },
-                    fontSize = 16.sp,
+                    fontSize = TvType.Body,
                     color = if (query.isEmpty()) Color(0xFF777777) else Color.White,
                 )
             }
@@ -187,7 +187,7 @@ fun TvSearchScreen(container: AppContainer, nav: Nav) {
                     // to centre itself and left the doors with zero height.
                     Text(
                         "No titles match “$query”.",
-                        fontSize = 16.sp,
+                        fontSize = TvType.Body,
                         color = Color(0xFFB0B0B0),
                         modifier = Modifier.padding(top = TvDims.OverscanV, bottom = 12.dp),
                     )
@@ -201,7 +201,7 @@ fun TvSearchScreen(container: AppContainer, nav: Nav) {
                     ) {
                         Text(
                             (listOf(app.archivewatch.android.ui.titleCount(total)) + facets.summary).joinToString(" · "),
-                            fontSize = 16.sp, color = Color(0xFFB0B0B0), maxLines = 1,
+                            fontSize = TvType.Body, color = Color(0xFFB0B0B0), maxLines = 1,
                             modifier = Modifier.weight(1f),
                         )
                         val set = facets.summary.size
@@ -266,7 +266,7 @@ private fun TvSearchDoors(
         item(key = "hint") {
             Text(
                 "Or browse without typing",
-                fontSize = 22.sp,
+                fontSize = TvType.Heading,
                 fontWeight = FontWeight.SemiBold,
                 color = Color.White,
                 modifier = Modifier.padding(bottom = 6.dp),
@@ -275,7 +275,7 @@ private fun TvSearchDoors(
         item(key = "decades-label") {
             Text(
                 "By decade",
-                fontSize = 14.sp,
+                fontSize = TvType.Label,
                 color = Color(0xFF9A9A9A),
                 modifier = Modifier.padding(top = 14.dp, bottom = 10.dp),
             )
@@ -294,7 +294,7 @@ private fun TvSearchDoors(
             item(key = "themes-label") {
                 Text(
                     "By theme",
-                    fontSize = 14.sp,
+                    fontSize = TvType.Label,
                     color = Color(0xFF9A9A9A),
                     modifier = Modifier.padding(top = 24.dp, bottom = 10.dp),
                 )
@@ -338,7 +338,7 @@ private fun TvChipFlow(labels: List<String>, onSelect: (String) -> Unit) {
                     .background(Color(0xFF1C1C1C), RoundedCornerShape(22.dp))
                     .padding(horizontal = 22.dp, vertical = 12.dp),
             ) {
-                Text(label, fontSize = 14.sp, color = Color.White, maxLines = 1)
+                Text(label, fontSize = TvType.Label, color = Color.White, maxLines = 1)
             }
         }
     }
@@ -368,7 +368,7 @@ private fun TvKeyCap(
     ) {
         Text(
             label,
-            fontSize = if (wide) 16.sp else 22.sp,
+            fontSize = if (wide) TvType.Body else TvType.Heading,
             fontWeight = FontWeight.Medium,
             color = Color.White,
         )

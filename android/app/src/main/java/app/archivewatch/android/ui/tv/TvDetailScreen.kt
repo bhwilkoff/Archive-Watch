@@ -260,7 +260,7 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                     KindEyebrow(current.contentType, current.accentColor, Modifier.padding(bottom = 6.dp))
                     Text(
                         current.title,
-                        fontSize = 36.sp,
+                        fontSize = TvType.Hero,
                         lineHeight = 40.sp,
                         fontWeight = FontWeight.Medium,
                         color = Color.White,
@@ -273,7 +273,7 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                     current.alsoKnownAs?.let { aka ->
                         Text(
                             "Also known as $aka",
-                            fontSize = 18.sp,
+                            fontSize = TvType.Heading,
                             fontStyle = FontStyle.Italic,
                             color = Color.White.copy(alpha = 0.75f),
                             maxLines = 1,
@@ -294,7 +294,7 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                     ).joinToString("  ·  ")
                     Text(
                         meta,
-                        fontSize = 14.sp,
+                        fontSize = TvType.Label,
                         color = Color(0xFFCFCFCF),
                         modifier = Modifier.padding(top = 10.dp),
                     )
@@ -389,7 +389,7 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                     }
                 }
                 TvActionPill(
-                    label = "Add to Playlist",
+                    label = "Playlist",
                     icon = { Icon(Icons.AutoMirrored.Filled.PlaylistAdd, null, tint = Color.White, modifier = Modifier.size(18.dp)) },
                 ) { showPlaylists = true }
                 TvActionPill(
@@ -459,7 +459,7 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                 val shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp)
                 Text(
                     synopsis,
-                    fontSize = 15.sp,
+                    fontSize = TvType.Body,
                     lineHeight = 23.sp,
                     color = if (focused) Color.White else Color(0xFFDDDDDD),
                     modifier = Modifier
@@ -477,7 +477,7 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                 item(key = "synopsis-source") {
                     Text(
                         prov,
-                        fontSize = 12.sp,
+                        fontSize = TvType.Meta,
                         color = Color(0xFF9A9A9A),
                         modifier = Modifier.padding(start = TvDims.OverscanH, end = TvDims.OverscanH, bottom = 24.dp),
                     )
@@ -524,8 +524,8 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                                     modifier = Modifier.size(40.dp).clip(CircleShape),
                                 )
                                 Column(Modifier.padding(start = 10.dp)) {
-                                    Text(person.name, fontSize = 14.sp, color = Color.White, fontWeight = FontWeight.Medium)
-                                    Text(person.role, fontSize = 12.sp, color = Color(0xFF9A9A9A))
+                                    Text(person.name, fontSize = TvType.Label, color = Color.White, fontWeight = FontWeight.Medium)
+                                    Text(person.role, fontSize = TvType.Meta, color = Color(0xFF9A9A9A))
                                 }
                             }
                         }
@@ -565,21 +565,21 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                                         .padding(16.dp),
                                 ) {
                                     r.stars?.takeIf { it > 0 }?.let { s ->
-                                        Text("★".repeat(s), fontSize = 13.sp, color = Color(0xFFE8A317))
+                                        Text("★".repeat(s), fontSize = TvType.Label, color = Color(0xFFE8A317))
                                     }
                                     r.title?.takeIf { it.isNotBlank() }?.let {
-                                        Text(it, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Color.White,
+                                        Text(it, fontSize = TvType.Label, fontWeight = FontWeight.Medium, color = Color.White,
                                             maxLines = 1, overflow = TextOverflow.Ellipsis,
                                             modifier = Modifier.padding(top = 4.dp))
                                     }
                                     r.body?.takeIf { it.isNotBlank() }?.let {
-                                        Text(it, fontSize = 13.sp, lineHeight = 19.sp, color = Color(0xFFB9B9B9),
+                                        Text(it, fontSize = TvType.Label, lineHeight = 19.sp, color = Color(0xFFB9B9B9),
                                             maxLines = 5, overflow = TextOverflow.Ellipsis,
                                             modifier = Modifier.padding(top = 6.dp))
                                     }
                                     Text(
                                         r.displayName + (r.date?.let { " · " + it } ?: ""),
-                                        fontSize = 11.sp, color = Color(0xFF808080),
+                                        fontSize = TvType.Meta, color = Color(0xFF808080),
                                         modifier = Modifier.padding(top = 8.dp),
                                     )
                                 }
@@ -595,7 +595,7 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
         if (scenes.isNotEmpty()) {
             item(key = "scenes") {
                 Column(Modifier.padding(bottom = TvDims.RowSpacing)) {
-                    Text("Scenes", fontSize = 18.sp, fontWeight = FontWeight.Medium, color = Color.White,
+                    Text("Scenes", fontSize = TvType.Heading, fontWeight = FontWeight.Medium, color = Color.White,
                         modifier = Modifier.padding(start = TvDims.OverscanH, bottom = 12.dp))
                     LazyRow(
                         contentPadding = PaddingValues(start = TvDims.OverscanH, end = TvDims.OverscanH * 2),
@@ -632,7 +632,7 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                                 Text(
                                     if (t >= 3600) "%d:%02d:%02d".format(t / 3600, t / 60 % 60, t % 60)
                                     else "%d:%02d".format(t / 60, t % 60),
-                                    fontSize = 14.sp, color = Color(0xFFB0B0B0),
+                                    fontSize = TvType.Label, color = Color(0xFFB0B0B0),
                                     modifier = Modifier.padding(top = 8.dp),
                                 )
                             }
@@ -765,7 +765,7 @@ private fun TvPlaylistOverlay(
                 .background(Color(0xFF141414))
                 .padding(horizontal = 36.dp, vertical = TvDims.OverscanV),
         ) {
-            Text("Add to Playlist", fontSize = 22.sp, fontWeight = FontWeight.Medium, color = Color.White,
+            Text("Add to Playlist", fontSize = TvType.Heading, fontWeight = FontWeight.Medium, color = Color.White,
                 modifier = Modifier.padding(bottom = 20.dp))
             LazyColumn(Modifier.weight(1f)) {
                 itemsIndexed(playlists, key = { _, pl -> pl.id }) { index, pl ->
@@ -789,7 +789,7 @@ private fun TvPlaylistOverlay(
                             .padding(horizontal = 20.dp, vertical = 14.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(pl.name, fontSize = 15.sp, color = Color.White, modifier = Modifier.weight(1f))
+                        Text(pl.name, fontSize = TvType.Body, color = Color.White, modifier = Modifier.weight(1f))
                         Icon(
                             if (contains) Icons.Default.Check else Icons.AutoMirrored.Filled.PlaylistAdd,
                             null,
@@ -840,8 +840,8 @@ private data class TvPerson(val name: String, val role: String, val pid: Int?, v
 @Composable
 private fun TvStat(value: String, caption: String) {
     Column {
-        Text(value, fontSize = 18.sp, fontWeight = FontWeight.Medium, color = Color.White)
-        Text(caption, fontSize = 12.sp, color = Color(0xFF9A9A9A))
+        Text(value, fontSize = TvType.Heading, fontWeight = FontWeight.Medium, color = Color.White)
+        Text(caption, fontSize = TvType.Meta, color = Color(0xFF9A9A9A))
     }
 }
 
@@ -880,15 +880,15 @@ private fun TvVersionOverlay(
                 .background(Color(0xFF141414))
                 .padding(horizontal = 36.dp, vertical = TvDims.OverscanV),
         ) {
-            Text("Choose a Copy", fontSize = 22.sp, fontWeight = FontWeight.Medium, color = Color.White)
+            Text("Choose a Copy", fontSize = TvType.Heading, fontWeight = FontWeight.Medium, color = Color.White)
             Text(
                 if (inRoom) "In a Watch Together room, the host chooses the copy."
                 else "The Archive often holds several transfers of the same film.",
-                fontSize = 13.sp, color = Color(0xFF9A9A9A),
+                fontSize = TvType.Label, color = Color(0xFF9A9A9A),
                 modifier = Modifier.padding(top = 4.dp, bottom = 16.dp),
             )
             when (val v = versions) {
-                null -> Text("Loading copies…", fontSize = 14.sp, color = Color(0xFF9A9A9A))
+                null -> Text("Loading copies…", fontSize = TvType.Label, color = Color(0xFF9A9A9A))
                 else -> LazyColumn(Modifier.weight(1f)) {
                     item(key = "default") {
                         TvVersionRow(
@@ -915,7 +915,7 @@ private fun TvVersionOverlay(
                     }
                     if (v.isEmpty()) {
                         item(key = "none") {
-                            Text("Couldn't load this item's file list.", fontSize = 14.sp, color = Color(0xFF9A9A9A))
+                            Text("Couldn't load this item's file list.", fontSize = TvType.Label, color = Color(0xFF9A9A9A))
                         }
                     }
                 }
@@ -950,7 +950,7 @@ private fun TvVersionRow(
             .padding(horizontal = 18.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(label, fontSize = 14.sp, color = Color.White, modifier = Modifier.weight(1f))
+        Text(label, fontSize = TvType.Label, color = Color.White, modifier = Modifier.weight(1f))
         if (selected) {
             Icon(Icons.Default.Check, null, tint = accent, modifier = Modifier.size(20.dp))
         }

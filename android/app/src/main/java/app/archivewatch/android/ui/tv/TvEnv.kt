@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.res.Configuration
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 /**
  * TV is a RUNTIME BRANCH, not a build flavor and never a fork
@@ -86,4 +87,18 @@ object TvDims {
     // overscan edge (TvAppRoot), and a fixed width has to carry it or the
     // icons are clipped away — which is exactly what happened first try.
     val NavRailCollapsed = 112.dp
+}
+
+/**
+ * The type scale (docs/TV-DESIGN.md §4.3): six levels and no seventh. There had
+ * been eighteen sizes, so a page title was 14sp on Library and 44 on Surprise.
+ * A 1080p television is 960dp wide, so 12sp is the 24px floor.
+ */
+object TvType {
+    val Hero = 36.sp      // a film's or series' own title
+    val Title = 28.sp     // a page's title
+    val Heading = 20.sp   // a row's or panel's heading
+    val Body = 16.sp      // prose, buttons, poster titles
+    val Label = 14.sp     // chips and facts
+    val Meta = 12.sp      // years, sources, counts
 }

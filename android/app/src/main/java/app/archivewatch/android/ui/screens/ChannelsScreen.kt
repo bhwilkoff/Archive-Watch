@@ -562,7 +562,8 @@ private fun ChannelGuideRow(channel: GuideChannel, startMs: Long, endMs: Long,
                         Text(
                             slot.item.title,
                             style = MaterialTheme.typography.labelMedium,
-                            fontSize = if (isTv) 20.sp else androidx.compose.ui.unit.TextUnit.Unspecified,
+                            fontSize = if (isTv) app.archivewatch.android.ui.tv.TvType.Body else androidx.compose.ui.unit.TextUnit.Unspecified,
+                            lineHeight = if (isTv) 20.sp else androidx.compose.ui.unit.TextUnit.Unspecified,
                             fontWeight = if (airing) FontWeight.Bold else FontWeight.SemiBold,
                             color = if (airing) Color.White
                                     else MaterialTheme.colorScheme.onSurface,

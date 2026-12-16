@@ -142,10 +142,10 @@ fun TvBrowseScreen(container: AppContainer, nav: Nav) {
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text("Browse", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                    Text("Browse", fontSize = TvType.Title, fontWeight = FontWeight.Bold, color = Color.White)
                     val count = NumberFormat.getIntegerInstance().format(total)
                     Text((listOf(if (total == 1) "1 title" else "$count titles") + facets.summary).joinToString(" · "),
-                        fontSize = 13.sp, color = Color(0xFFB9B9B9), maxLines = 1)
+                        fontSize = TvType.Label, color = Color(0xFFB9B9B9), maxLines = 1)
                 }
                 val set = facets.summary.size
                 TvActionPill(if (panel != null) "Hide Filters" else if (set == 0) "Filters" else "Filters ($set)",

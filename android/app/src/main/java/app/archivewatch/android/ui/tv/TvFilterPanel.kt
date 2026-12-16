@@ -96,7 +96,7 @@ fun TvFilterPanel(
                 TvFilterPage.Sort -> "Sort"
                 is TvFilterPage.Values -> p.facet.label
             },
-            fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.White,
+            fontSize = TvType.Heading, fontWeight = FontWeight.Bold, color = Color.White,
             modifier = Modifier.padding(start = 14.dp, bottom = 10.dp),
         )
         LazyColumn(
@@ -157,8 +157,8 @@ private fun LazyListScope.facetRows(
             val value = facets[f]?.let(f::title)
             PanelRow({ open(f) }, if (f == focused) focus else null, rail) {
                 Column(Modifier.weight(1f)) {
-                    Text(f.label, fontSize = 12.sp, color = Quiet)
-                    Text(value ?: "Any", fontSize = 15.sp, color = Color.White,
+                    Text(f.label, fontSize = TvType.Meta, color = Quiet)
+                    Text(value ?: "Any", fontSize = TvType.Body, color = Color.White,
                         fontWeight = if (value == null) FontWeight.Normal else FontWeight.Bold,
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
@@ -166,7 +166,7 @@ private fun LazyListScope.facetRows(
         }
     }
     if (!facets.isEmpty) item(key = "clear") {
-        PanelRow(clear, null, rail) { Text("Clear all", fontSize = 15.sp, color = Color.White) }
+        PanelRow(clear, null, rail) { Text("Clear all", fontSize = TvType.Body, color = Color.White) }
     }
 }
 
@@ -177,10 +177,10 @@ private fun ValueRow(label: String, count: Int?, on: Boolean, focus: FocusReques
         Box(Modifier.width(24.dp)) {
             if (on) Icon(Icons.Filled.Check, null, Modifier.width(16.dp), tint = Color.White)
         }
-        Text(label, fontSize = 15.sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis,
+        Text(label, fontSize = TvType.Body, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis,
             fontWeight = if (on) FontWeight.Bold else FontWeight.Normal, modifier = Modifier.weight(1f))
         if (count != null) {
-            Text(NumberFormat.getIntegerInstance().format(count), fontSize = 12.sp, color = Quiet,
+            Text(NumberFormat.getIntegerInstance().format(count), fontSize = TvType.Meta, color = Quiet,
                 modifier = Modifier.padding(start = 8.dp))
         }
     }

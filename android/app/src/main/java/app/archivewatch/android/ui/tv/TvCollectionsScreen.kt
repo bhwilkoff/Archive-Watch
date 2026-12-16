@@ -81,6 +81,8 @@ fun TvCollectionsScreen(container: AppContainer, nav: Nav) {
             contentPadding = PaddingValues(
                 start = TvDims.OverscanH,
                 end = TvDims.OverscanH,
+                // Room for the focused card, which grows past its place.
+                top = 12.dp,
                 bottom = TvDims.OverscanV,
             ),
             horizontalArrangement = Arrangement.spacedBy(20.dp),
@@ -114,7 +116,7 @@ fun TvCollectionsScreen(container: AppContainer, nav: Nav) {
                         )
                         Text(
                             meta.title,
-                            fontSize = 26.sp,
+                            fontSize = TvType.Heading,
                             fontWeight = FontWeight.SemiBold,
                             color = Color.White,
                             maxLines = 2,
@@ -123,14 +125,14 @@ fun TvCollectionsScreen(container: AppContainer, nav: Nav) {
                         )
                         Text(
                             "%,d films".format(count),
-                            fontSize = 19.sp,
+                            fontSize = TvType.Label,
                             color = TvAccent,
                             modifier = Modifier.padding(top = 4.dp),
                         )
                         meta.blurb?.let {
                             Text(
                                 it,
-                                fontSize = 19.sp,
+                                fontSize = TvType.Body,
                                 color = Color(0xFFB9B9B9),
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
