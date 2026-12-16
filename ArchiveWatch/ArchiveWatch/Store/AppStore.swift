@@ -288,11 +288,6 @@ final class AppStore {
     func dbDecadeCounts() -> [Int: Int] { db?.decadeCounts() ?? [:] }
     /// Live count of searchable titles in the loaded DB (tracks seed→full + rebuilds).
     var dbSearchableCount: Int { db?.searchableCount ?? 0 }
-    func dbTopGenres() -> [String] { db?.topGenres() ?? [] }
-    func dbTopKeywords() -> [String] { db?.topKeywords() ?? [] }     // Decision 046
-    func dbTopStudios() -> [String] { db?.topStudios() ?? [] }       // Decision 046
-    func dbByKeyword(_ keyword: String) -> [Catalog.Item] { db?.byKeyword(keyword) ?? [] }
-    func dbByStudio(_ studio: String) -> [Catalog.Item] { db?.byStudio(studio) ?? [] }
     func dbItemsByIDs(_ ids: [String]) -> [Catalog.Item] { db?.itemsByIDs(ids) ?? [] }
     /// `CatalogDB.storedItems`: titles for saved ids, with the id as stored.
     func dbStoredItems(_ ids: [String]) -> [(storedID: String, item: Catalog.Item)] {
@@ -313,17 +308,16 @@ final class AppStore {
     func dbByDirector(_ name: String, homeOnly: Bool = false) -> [Catalog.Item] { db?.byDirector(name, homeOnly: homeOnly) ?? [] }
     func dbByPerson(_ name: String) -> [Catalog.Item] { db?.byPerson(name) ?? [] }   // #4
     /// Raw JSON for a browse page — fast SQLite read on main; decode off-main.
-    func dbBrowsePageJSON(contentType: String? = nil, decade: Int? = nil, genre: String? = nil,
-                          sort: CatalogDB.Sort = .popular, limit: Int = 300, offset: Int = 0,
-                          runtime: RuntimeBand? = nil) -> [String] {
-        db?.browsePageJSON(contentType: contentType, decade: decade, genre: genre,
-                           sort: sort, limit: limit, offset: offset, runtime: runtime) ?? []
+    func dbBrowsePageJSON(_ facets: CatalogFacets, sort: CatalogDB.Sort = .popular,
+                          limit: Int = 300, offset: Int = 0) -> [String] {
+        db?.browsePageJSON(facets, sort: sort, limit: limit, offset: offset) ?? []
     }
-    func dbBrowseCount(contentType: String? = nil, decade: Int? = nil,
-                       genre: String? = nil, year: Int? = nil,
-                       runtime: RuntimeBand? = nil) -> Int {
-        db?.browseCount(contentType: contentType, decade: decade, genre: genre, year: year,
-                        runtime: runtime) ?? 0
+    func dbBrowse(_ facets: CatalogFacets, sort: CatalogDB.Sort = .popular, limit: Int = 60) -> [Catalog.Item] {
+        db?.browse(facets, sort: sort, limit: limit) ?? []
+    }
+    func dbBrowseCount(_ facets: CatalogFacets) -> Int { db?.browseCount(facets) ?? 0 }
+    func dbFacetOptions(_ facet: CatalogFacet, given facets: CatalogFacets) -> [FacetOption] {
+        db?.facetOptions(facet, given: facets) ?? []
     }
     func dbByCollection(_ id: String, limit: Int = 2000) -> [Catalog.Item] { db?.byCollection(id, limit: limit) ?? [] }
     func dbCollectionPosters(_ id: String) -> [URL] { db?.collectionPosters(id) ?? [] }

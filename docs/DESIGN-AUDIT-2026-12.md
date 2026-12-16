@@ -24,7 +24,7 @@ sizes or opacity steps. Each screen therefore made its own:
 | Corner radii | 9 | 9 | 8 | 11 |
 | Text sizes | ~35 | 12 styles + 6 fixed | 10 + 7 fixed | 18 |
 
-## Shared rules (PROPOSED)
+## Shared rules (owner chose the quiet cinematheque, 2026-12-16)
 
 1. **One primary button per page**, brand orange, same shape everywhere. Play is Play on
    Detail, Playlist, Cartoons and Party. Category color never fills a button.
@@ -43,11 +43,11 @@ sizes or opacity steps. Each screen therefore made its own:
 ## Defects to fix
 
 ### A. Filters that lie
-- [ ] A1 tvOS Movies: Keyword or Studio silently drops Type, Decade, Length and Genre, which stay lit (`BrowseView.computeItems`). code
-- [ ] A2 All apps: Documentary + a genre drops Documentary (`genre ?? "Documentary"`, `docCategory`). code
-- [ ] A3 Pipeline: "Science Fiction" 229 / "Sci-Fi" 218 / "Science-Fiction" 28 are one genre in three; 136 genres include forms and spelling variants. measured
-- [ ] A4 tvOS: pressing a focused chip changes nothing visible (`ChipButtonStyle`). code
-- [ ] A5 tvOS TV Shows: era and genre filtering is written and has no control. code
+- [x] A1 tvOS Movies: Keyword or Studio silently drops Type, Decade, Length and Genre, which stay lit (`BrowseView.computeItems`). code
+- [ ] A2 (Apple done, Android open) All apps: Documentary + a genre drops Documentary (`genre ?? "Documentary"`, `docCategory`). code
+- [ ] A3 (code done, live at the next catalog build; verify there) Pipeline: "Science Fiction" 229 / "Sci-Fi" 218 / "Science-Fiction" 28 are one genre in three; 136 genres include forms and spelling variants. measured
+- [x] A4 tvOS: pressing a focused chip changes nothing visible (`ChipButtonStyle`). code
+- [x] A5 tvOS TV Shows: era and genre filtering is written and has no control. code
 - [ ] A6 iOS: Keyword/Studio open a grid without the current filters; no Genre; no count; no empty state. code
 - [ ] A7 iOS: on keyword/studio/person grids, returning to Popular does nothing. code
 - [ ] A8 Android TV Search: every "By theme" chip opens the whole catalog under the theme's name. code
@@ -61,10 +61,10 @@ sizes or opacity steps. Each screen therefore made its own:
 - [ ] A16 Android Person: the TMDb id filter never runs, so namesakes mix. code
 
 ### B. Malformed controls
-- [ ] B1 tvOS: Sort is a capsule inside a capsule; Filters is a rounded rectangle beside it. seen
+- [x] B1 tvOS: Sort is a capsule inside a capsule; Filters is a rounded rectangle beside it. seen
 - [ ] B2 tvOS Detail: Play's icon touches the edge; five icon circles of five sizes; no gap beside a focused Play. seen
-- [ ] B3 tvOS: Movies and TV Shows grids stop short of the right margin; three other grids overlap by 6pt. seen / code
-- [ ] B4 tvOS TV Shows: the header wraps the count under the title. seen
+- [ ] B3 (Movies and TV Shows done; the three overlapping grids open) tvOS: Movies and TV Shows grids stop short of the right margin; three other grids overlap by 6pt. seen / code
+- [x] B4 tvOS TV Shows: the header wraps the count under the title. seen
 - [ ] B5 tvOS: primary buttons blue on Playlist and sheets, category-colored on Detail. code
 - [ ] B6 tvOS Channels: unlabeled blocks; 14-19pt text. seen
 - [ ] B7 tvOS Continue Watching: cards of two heights. seen
@@ -113,10 +113,28 @@ when a person could use every control on it.
 3. Every surface moved onto them, most-used first, then B and C.
 4. Full device pass, release builds, submission.
 
-## Release
+## Owner's answers, 2026-12-16
 
-Apple has posted no 2026 holiday notice. Its 2024 notice warned of slower reviews
-December 20-26. **Submission date: OPEN, owner to choose.** No store build before that.
+- **Release**: *"whenever we are done working on it. We don't need to set a date"*.
+- **Look**: quiet cinematheque. One orange main button, everything else neutral,
+  category color only on tags and category tiles.
+- **Filters**: *"If you have researched the best design interactions for filters on each
+  platform, then implement that."*
+- **Remind Me**: yes, with the A wording in docs/PUBLIC-DOMAIN-DAY-COPY.md.
+
+## What the filter research says
+
+- **TV: a panel beside the films.** Apple: pop-up and pull-down buttons are "not supported
+  in tvOS", and "a split view can work well to help people filter content". Presses on our
+  own lists, Genre + Decade: chip rows 25.7, panel 21.7, menu row 20.7; only the panel keeps
+  the films in view. Google's TV guide has no filter guidance; same panel there.
+- **Phone: a sheet, with the set filters shown as removable chips.** Baymard: filters need
+  their own layer on a phone, set filters stay visible, and a bare "Filter (3)" hides them.
+- **iPad: the panel.** Baymard: sidebars are "proven and familiar"; toolbars get troublesome
+  past 6-8 filter types, and we have seven.
+- **Results change at once**, no Apply: NN/g's advice when people are exploring.
+- No study measured filter layouts on a television; that part rests on Apple's guidance and
+  our press counts.
 
 ## Tick log
 
@@ -124,3 +142,17 @@ December 20-26. **Submission date: OPEN, owner to choose.** No store build befor
 - Inventories, live-catalog measurement and Apple TV captures done. Nothing fixed yet.
 - Not seen yet: Apple TV Library and Settings (the app was not in front when captured),
   the opened filter rows, and every iPhone, iPad and Android screen.
+
+### Tick 1, 2026-12-16: filters, shared query and Apple TV (1.49.3)
+- One query for every facet combination; list counts come from the same WHERE as the grid.
+  `tools/test_facets.swift`: 217 of 217 against plain set arithmetic on the live catalog;
+  26 fail when the old Documentary rule is put back.
+- `FilterPanel` on Movies and TV Shows. **Verified** on the bedroom 4K with the remote:
+  Drama 4,225, Drama + Pre-code 156, Clear all, Back closes to the Filters button. TV
+  Shows: Action 64, Action + 1940s 4, as its list said.
+- **Fixed only**: a series poster no longer rides high beside a two-line title.
+- First focus is now `defaultFocus(priority: .userInitiated)`; every timed claim lost to the
+  sidebar. Other tab roots still use timed claims: check each one.
+- Genre names unified in the pipeline (`tools/genre_names.py`); "Sci-Fi" was ours.
+- Seen for later: themes list "Silent film" and "Short film", which Type already answers;
+  the category chip covers the title on some posters.

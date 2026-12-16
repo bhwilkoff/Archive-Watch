@@ -210,6 +210,34 @@ meaning, never a semantic color for chrome.
 (prior native pass). Per swiftui-liquid-glass: glass on key interactive surfaces
 only, never decorate everything.
 
+5.3 **Three buttons, one look each** (owner, 2026-12-16: *"buttons are malformed
+... significant updates to our overall design language"*; chose the quiet
+cinematheque). A page has ONE **primary** button (`PrimaryCTAStyle`, marquee
+orange on every page, never the film's category color). Every other text button,
+including a Menu in a page header, is **secondary** (`BarButtonStyle`: neutral
+capsule, white with black text when focused). An action that is only a symbol is
+**icon** (`CircleIconStyle`, one fixed diameter). A label never draws its own
+background inside a styled button: that is how Sort became a capsule in a capsule.
+
+5.4 **A choice has four looks, not two.** Unset, set, focused, and focused-and-set
+are all different (`ChipButtonStyle`, `FilterRowStyle`): focus is the white fill,
+set is the checkmark. Pressing a focused control must visibly change it.
+
+5.5 **Filters are a panel beside the films.** Apple's guidelines: pop-up and
+pull-down buttons are not supported in tvOS, and *"a split view can work well to
+help people filter content. When people choose a filter category in the primary
+pane, your app can display the results in the secondary pane."* Counted on our own
+lists (2026-12-16), Genre plus Decade costs 25.7 remote presses on six chip rows,
+21.7 in a panel and 20.7 in a row of menus; only the panel keeps the films in
+view. So `FilterPanel` opens on the leading side, lists each facet with its current
+value, and a facet opens its values in place. Every facet combines with every
+other; a list offers only values that give results, each with its count; the films
+update at once, with no Apply (people here are exploring); Clear all appears once
+anything is set. Same component on Movies and TV Shows.
+
+5.6 **A poster grid fills the width between the margins**: seven 200pt posters, or
+five beside an open panel; six 240pt on TV Shows, four beside the panel.
+
 ---
 
 ## §6 — Focus contract (binding; APIs in playbook §2)

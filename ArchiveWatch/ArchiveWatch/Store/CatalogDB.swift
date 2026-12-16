@@ -37,6 +37,41 @@ enum RuntimeBand: String, CaseIterable, Hashable, Sendable, Identifiable {
     }
 }
 
+/// What a person has narrowed a catalog grid to. Every facet combines with
+/// every other (AND), and no surface may honor only some of them.
+struct CatalogFacets: Hashable, Sendable {
+    var contentType: String? = nil
+    var genre: String? = nil
+    var decade: Int? = nil
+    var runtime: RuntimeBand? = nil
+    var keyword: String? = nil
+    var studio: String? = nil
+
+    var isEmpty: Bool { self == CatalogFacets() }
+}
+
+/// One choice in a filter list, with how many titles choosing it would show.
+struct FacetOption: Hashable, Sendable, Identifiable {
+    let value: String
+    let count: Int
+    var id: String { value }
+}
+
+enum CatalogFacet: String, CaseIterable, Hashable, Sendable, Identifiable {
+    case type, genre, decade, length, theme, studio
+    var id: String { rawValue }
+    var label: String {
+        switch self {
+        case .type: return "Type"
+        case .genre: return "Genre"
+        case .decade: return "Decade"
+        case .length: return "Length"
+        case .theme: return "Theme"
+        case .studio: return "Studio"
+        }
+    }
+}
+
 final class CatalogDB {
     private let handle: OpaquePointer
     private let decoder = JSONDecoder()
@@ -590,10 +625,11 @@ final class CatalogDB {
         return items("SELECT json FROM item_json WHERE archiveID IN (\(placeholders))", ids)
     }
 
-    /// The one FROM/WHERE for a browse filter, shared by `browseSQL` and
-    /// `browseCount` so a grid's header count is the grid's own size.
-    private func browseFilter(contentType: String?, decade: Int?, genre: String?, year: Int?,
-                              runtime: RuntimeBand?) -> (join: String, where_: [String], binds: [String]) {
+    /// The one WHERE for a browse filter, shared by `browseSQL`, `browseCount`
+    /// and `facetOptions`, so a grid, its count and the counts in its filter
+    /// lists are the same titles.
+    private func browseFilter(_ f: CatalogFacets, year: Int? = nil) -> (where_: [String], binds: [String]) {
+        let decade = f.decade, runtime = f.runtime
         // Series cards are excluded from general browse grids — but when the
         // caller EXPLICITLY asks for tv-series (the Classic TV category tile),
         // they ARE the result set. The old unconditional exclusion contradicted
@@ -601,8 +637,7 @@ final class CatalogDB {
         // "the Classic TV category contains no items").
         var where_: [String] = []
         var binds: [String] = []
-        var contentType = contentType
-        var genre = genre
+        var contentType = f.contentType
         // The Documentary CATEGORY resolves by GENRE, not by contentType.
         //
         // contentType is a FORM axis (silent-film / short-film / feature-film);
@@ -620,8 +655,12 @@ final class CatalogDB {
         // `animation` is excluded: 29 genre-tagged items are cartoons (Betty
         // Boop), which are not documentaries whatever the tag says.
         if contentType == "documentary" {
+            //
+            // It is a condition of its own, never a default for `genre`: as one,
+            // Documentary + Drama dropped Documentary and returned every drama.
             contentType = nil
-            genre = genre ?? "Documentary"
+            where_.append(Self.hasGenre)
+            binds.append("Documentary")
             where_.append("i.contentType != 'animation'")
         }
         if contentType == "tv-series" {
@@ -653,23 +692,83 @@ final class CatalogDB {
         if let decade { where_.append("i.decade = \(decade)") }
         if let runtime { where_.append(runtime.sql) }
         if let year { where_.append("i.year = \(year)") }   // #15 Public Domain Day (exact year)
-        var join = ""
-        var joinBinds: [String] = []
-        if let genre {
-            join = "JOIN item_genres g ON g.archiveID = i.archiveID AND g.genre = ?"
-            joinBinds.append(genre)
+        if let genre = f.genre { where_.append(Self.hasGenre); binds.append(genre) }
+        if let keyword = f.keyword {
+            where_.append("i.archiveID IN (SELECT archiveID FROM item_keywords WHERE keyword = ?)")
+            binds.append(keyword)
         }
-        // The JOIN's placeholder comes before the WHERE's in the SQL text.
-        return (join, where_, joinBinds + binds)
+        if let studio = f.studio {
+            where_.append("i.archiveID IN (SELECT archiveID FROM item_studios WHERE studio = ?)")
+            binds.append(studio)
+        }
+        return (where_, binds)
     }
+
+    private static let hasGenre = "i.archiveID IN (SELECT archiveID FROM item_genres WHERE genre = ?)"
+
+    /// The choices for one facet that still give results under every OTHER
+    /// facet already set, with the number of titles each would show. The
+    /// facet's own choice is left out of the filter, so its list always offers
+    /// the way to a different one.
+    func facetOptions(_ facet: CatalogFacet, given f: CatalogFacets, limit: Int = 40) -> [FacetOption] {
+        var rest = f
+        func grouped(_ table: String, _ column: String) -> [FacetOption] {
+            let (where_, binds) = browseFilter(rest)
+            return scalarRows("""
+                SELECT x.\(column), COUNT(DISTINCT x.archiveID) c FROM \(table) x
+                JOIN items i ON i.archiveID = x.archiveID
+                WHERE \(where_.joined(separator: " AND ")) \(typeAnd)
+                GROUP BY x.\(column) ORDER BY c DESC, x.\(column) LIMIT \(limit)
+            """, binds).map { FacetOption(value: $0.0, count: $0.1) }
+        }
+        switch facet {
+        case .type:
+            rest.contentType = nil
+            // Types overlap (a silent documentary is both), so each is counted
+            // as the grid it opens, never as a GROUP BY.
+            return Self.filmTypes.compactMap { type in
+                var one = rest
+                one.contentType = type
+                let n = browseCount(one)
+                return n > 0 ? FacetOption(value: type, count: n) : nil
+            }
+        case .genre:
+            rest.genre = nil
+            return grouped("item_genres", "genre")
+        case .theme:
+            rest.keyword = nil
+            return grouped("item_keywords", "keyword")
+        case .studio:
+            rest.studio = nil
+            return grouped("item_studios", "studio")
+        case .decade:
+            rest.decade = nil
+            let (where_, binds) = browseFilter(rest)
+            return scalarRows("""
+                SELECT i.decade, COUNT(*) FROM items i
+                WHERE \(where_.joined(separator: " AND ")) \(typeAnd)
+                  AND i.decade BETWEEN 1890 AND 2029
+                GROUP BY i.decade ORDER BY i.decade
+            """, binds).map { FacetOption(value: $0.0, count: $0.1) }
+        case .length:
+            return RuntimeBand.allCases.compactMap { band in
+                var one = rest
+                one.runtime = band
+                let n = browseCount(one)
+                return n > 0 ? FacetOption(value: band.rawValue, count: n) : nil
+            }
+        }
+    }
+
+    /// The film grid's Type choices, in the order every platform lists them.
+    static let filmTypes = ["feature-film", "silent-film", "short-film", "animation",
+                            "documentary", "newsreel", "ephemeral"]
 
     /// Shared WHERE/ORDER builder so browse() and the off-main paging path
     /// (browsePageJSON) stay in lockstep.
-    private func browseSQL(contentType: String?, decade: Int?, genre: String?, year: Int?,
-                           sort: Sort, limit: Int, offset: Int, homeOnly: Bool,
-                           runtime: RuntimeBand? = nil) -> (String, [String]) {
-        let (join, where_, binds) = browseFilter(contentType: contentType, decade: decade,
-                                                 genre: genre, year: year, runtime: runtime)
+    private func browseSQL(_ facets: CatalogFacets, year: Int? = nil,
+                           sort: Sort, limit: Int, offset: Int, homeOnly: Bool) -> (String, [String]) {
+        let (where_, binds) = browseFilter(facets, year: year)
         let order: String
         switch sort {
         case .popular:
@@ -698,17 +797,19 @@ final class CatalogDB {
                 COALESCE(i.imdbVotes, 0) DESC, COALESCE(i.episodesCount, 0) DESC, \
                 i.title COLLATE NOCASE ASC
                 """
-        case .alphabetical:        order = "i.title COLLATE NOCASE ASC, i.year ASC"
-        case .reverseAlphabetical: order = "i.title COLLATE NOCASE DESC, i.year ASC"
-        case .newest:       order = "i.year DESC"
+        // Ties end at the id: a page boundary inside a tied year may otherwise
+        // repeat one film and skip another.
+        case .alphabetical:        order = "i.title COLLATE NOCASE ASC, i.year ASC, i.archiveID"
+        case .reverseAlphabetical: order = "i.title COLLATE NOCASE DESC, i.year ASC, i.archiveID"
+        case .newest:       order = "i.year DESC, COALESCE(i.popularityScore, 0) DESC, i.archiveID"
         // SQLite orders NULL FIRST on ASC, so "Oldest" led with year-less
         // rows — page one was modern items with no year rather than the oldest
         // films. Found by the Android TV audit and identical here.
-        case .oldest:       order = "i.year IS NULL, i.year ASC"
+        case .oldest:       order = "i.year IS NULL, i.year ASC, COALESCE(i.popularityScore, 0) DESC, i.archiveID"
         }
         let sql = """
             SELECT j.json FROM items i
-            JOIN item_json j USING(archiveID) \(join)
+            JOIN item_json j USING(archiveID)
             WHERE \(where_.joined(separator: " AND ")) \(homeOnly ? homeAnd : "") \(typeAnd)
             ORDER BY \(order)
             LIMIT \(limit) OFFSET \(offset)
@@ -720,9 +821,14 @@ final class CatalogDB {
     func browse(contentType: String? = nil, decade: Int? = nil, genre: String? = nil,
                 year: Int? = nil, sort: Sort = .popular, limit: Int = 60, offset: Int = 0,
                 homeOnly: Bool = false, runtime: RuntimeBand? = nil) -> [Catalog.Item] {
-        let (sql, binds) = browseSQL(contentType: contentType, decade: decade, genre: genre,
-                                     year: year, sort: sort, limit: limit, offset: offset,
-                                     homeOnly: homeOnly, runtime: runtime)
+        browse(CatalogFacets(contentType: contentType, genre: genre, decade: decade, runtime: runtime),
+               year: year, sort: sort, limit: limit, offset: offset, homeOnly: homeOnly)
+    }
+
+    func browse(_ facets: CatalogFacets, year: Int? = nil, sort: Sort = .popular,
+                limit: Int = 60, offset: Int = 0, homeOnly: Bool = false) -> [Catalog.Item] {
+        let (sql, binds) = browseSQL(facets, year: year, sort: sort, limit: limit,
+                                     offset: offset, homeOnly: homeOnly)
         return items(sql, binds)
     }
 
@@ -732,9 +838,8 @@ final class CatalogDB {
     /// hero rights bar) applied in SQLite. Decoding 3,000 full items in Swift
     /// to keep seven cost 0.5-1 s on an Apple TV 4K 2nd gen at every launch.
     func heroCandidates(pool: Int = 3000) -> [(id: String, playable: Bool)] {
-        let (browse, binds) = browseSQL(contentType: nil, decade: nil, genre: nil, year: nil,
-                                        sort: .popular, limit: pool, offset: 0,
-                                        homeOnly: true, runtime: nil)
+        let (browse, binds) = browseSQL(CatalogFacets(), sort: .popular, limit: pool, offset: 0,
+                                        homeOnly: true)
         let inner = browse.replacingOccurrences(
             of: "SELECT j.json FROM items i",
             with: "SELECT i.archiveID, i.playable, i.hasRealArtwork, i.artworkSource, "
@@ -758,12 +863,9 @@ final class CatalogDB {
     /// main-confined, the single connection stays thread-safe). Hand the result
     /// to `CatalogDB.decodeItems(_:)` off the main thread so paging a big grid
     /// doesn't hitch fast scrolling (the JSON decode is the expensive part).
-    func browsePageJSON(contentType: String? = nil, decade: Int? = nil, genre: String? = nil,
-                        sort: Sort = .popular, limit: Int = 300, offset: Int = 0,
-                        runtime: RuntimeBand? = nil) -> [String] {
-        let (sql, binds) = browseSQL(contentType: contentType, decade: decade, genre: genre,
-                                     year: nil, sort: sort, limit: limit, offset: offset,
-                                     homeOnly: false, runtime: runtime)
+    func browsePageJSON(_ facets: CatalogFacets, sort: Sort = .popular,
+                        limit: Int = 300, offset: Int = 0) -> [String] {
+        let (sql, binds) = browseSQL(facets, sort: sort, limit: limit, offset: offset, homeOnly: false)
         return rawColumn(sql, binds)
     }
 
@@ -798,10 +900,14 @@ final class CatalogDB {
     func browseCount(contentType: String? = nil, decade: Int? = nil,
                      genre: String? = nil, year: Int? = nil,
                      runtime: RuntimeBand? = nil) -> Int {
-        let (join, where_, binds) = browseFilter(contentType: contentType, decade: decade,
-                                                 genre: genre, year: year, runtime: runtime)
+        browseCount(CatalogFacets(contentType: contentType, genre: genre, decade: decade,
+                                  runtime: runtime), year: year)
+    }
+
+    func browseCount(_ facets: CatalogFacets, year: Int? = nil) -> Int {
+        let (where_, binds) = browseFilter(facets, year: year)
         return scalarRows("""
-            SELECT '', COUNT(*) FROM items i \(join)
+            SELECT '', COUNT(*) FROM items i
             WHERE \(where_.joined(separator: " AND ")) \(typeAnd)
         """, binds).first?.1 ?? 0
     }

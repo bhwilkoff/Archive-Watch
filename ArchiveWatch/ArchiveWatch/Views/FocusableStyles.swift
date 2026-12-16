@@ -49,103 +49,20 @@ struct ChipButtonStyle: ButtonStyle {
         let isOn: Bool
 
         var body: some View {
-            configuration.label
-                .font(.callout.weight(.semibold))
-                .foregroundStyle(chipForeground)
-                .padding(.horizontal, 26)
-                .padding(.vertical, 14)
-                .glassEffect(chipGlass, in: Capsule())
-                .overlay(
-                    Capsule()
-                        .strokeBorder(
-                            isFocused ? Color.white : (isOn ? accent : Color.white.opacity(0.12)),
-                            lineWidth: isFocused ? 3 : (isOn ? 2 : 1)
-                        )
-                )
-                .scaleEffect(isFocused ? Motion.focusScaleButton : 1.0)
-                .animation(Motion.focus, value: isFocused)
-        }
-
-        private var chipGlass: Glass {
-            if isFocused || isOn {
-                return .regular.tint(accent).interactive()
-            }
-            return .regular.interactive()
-        }
-
-        private var chipForeground: Color {
-            if isFocused { return .white }
-            if isOn { return .white }
-            return .white.opacity(0.85)
-        }
-    }
-}
-
-// MARK: - Sidebar row
-//
-// Apple TV 17.2+ sidebar pattern, upgraded to Liquid Glass for tvOS 26:
-// selection is a quiet 4pt accent bar on the leading edge + bolder
-// text. Focus pours a tinted Liquid Glass panel behind the row with
-// a soft interactive sheen. No loud accent-fill pill.
-
-struct SidebarRowStyle: ButtonStyle {
-    let selected: Bool
-    let expanded: Bool
-    let accent: Color
-
-    func makeBody(configuration: Configuration) -> some View {
-        StyleBody(configuration: configuration, selected: selected, expanded: expanded, accent: accent)
-    }
-
-    struct StyleBody: View {
-        @Environment(\.isFocused) private var isFocused
-        let configuration: ButtonStyleConfiguration
-        let selected: Bool
-        let expanded: Bool
-        let accent: Color
-
-        var body: some View {
-            HStack(spacing: 0) {
-                // Leading accent bar — persistent selection cue that
-                // doesn't shout. Absent when not selected so the rail
-                // reads quiet at rest.
-                Rectangle()
-                    .fill(selected ? accent : Color.clear)
-                    .frame(width: 4)
-                    .padding(.vertical, 6)
-
+            // §5.4: focus is the white fill, set is the checkmark, so pressing
+            // a focused chip changes it where the viewer is looking.
+            HStack(spacing: 10) {
+                if isOn { Image(systemName: "checkmark").font(.caption.weight(.bold)) }
                 configuration.label
-                    .foregroundStyle(rowForeground)
-                    .padding(.leading, expanded ? 16 : 0)
-                    .padding(.trailing, expanded ? 16 : 0)
-                    .padding(.vertical, 14)
-                    .frame(maxWidth: .infinity, alignment: expanded ? .leading : .center)
             }
-            .glassEffect(rowGlass, in: RoundedRectangle(cornerRadius: 14))
-            .padding(.horizontal, 10)
+            .font(.callout.weight(.semibold))
+            .foregroundStyle(isFocused ? Color.black : Color.white.opacity(isOn ? 1 : 0.85))
+            .padding(.horizontal, 26)
+            .padding(.vertical, 14)
+            .background(Color.white.opacity(isFocused ? 1 : isOn ? 0.28 : 0.10), in: Capsule())
+            .overlay(Capsule().strokeBorder(Color.white.opacity(isOn && !isFocused ? 0.7 : 0), lineWidth: 2))
             .scaleEffect(isFocused ? Motion.focusScaleButton : 1.0)
             .animation(Motion.focus, value: isFocused)
-            .animation(Motion.chrome, value: selected)
-        }
-
-        private var rowGlass: Glass {
-            // Focused: interactive glass that responds to Siri Remote.
-            // Unfocused + selected: a whisper of tint so the row has
-            //   presence without competing with content.
-            // Default: clear glass (which reads as near-nothing).
-            if isFocused {
-                return .regular.tint(accent.opacity(0.35)).interactive()
-            }
-            if selected {
-                return .regular.tint(accent.opacity(0.15))
-            }
-            return .clear
-        }
-
-        private var rowForeground: Color {
-            if isFocused { return .white }
-            if selected { return .white }
-            return .white.opacity(0.55)
         }
     }
 }

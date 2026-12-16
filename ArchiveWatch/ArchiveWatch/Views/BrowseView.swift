@@ -15,6 +15,16 @@ struct BrowseFilter: Hashable, Sendable {
     var keyword: String? = nil  // Decision 046: thematic keyword facet
     var studio: String? = nil   // Decision 046: production-company facet
 
+    /// The part of the filter the catalog query and the filter panel share.
+    var facets: CatalogFacets {
+        get { CatalogFacets(contentType: category, genre: genre, decade: decade,
+                            runtime: runtime, keyword: keyword, studio: studio) }
+        set {
+            (category, genre, decade) = (newValue.contentType, newValue.genre, newValue.decade)
+            (runtime, keyword, studio) = (newValue.runtime, newValue.keyword, newValue.studio)
+        }
+    }
+
     var isEmpty: Bool {
         category == nil && decade == nil && runtime == nil && genre == nil && collection == nil
             && person == nil && keyword == nil && studio == nil
@@ -75,6 +85,7 @@ struct BrowseView: View {
     @State private var queryGeneration = 0
     private let pageSize = 300
     @FocusState private var focusedArchiveID: String?
+    @FocusState private var filterButtonFocused: Bool
     // True when the view was pushed with a specific filter (from a
     // collection tile, category tile, or decade tile). In that context
     // the user has already narrowed the catalog deliberately — showing
@@ -105,12 +116,11 @@ struct BrowseView: View {
         }
     }
 
-    /// Paginable = SQL-filterable filters in a stable sort. Collection + person
-    /// browse are post-filtered / FTS, and random can't paginate meaningfully,
-    /// so those keep the single capped fetch.
+    /// Every facet is in the query, so any combination pages. A collection or
+    /// a person is its own query and a shuffle has no pages: those are one
+    /// capped fetch.
     private var paginable: Bool {
-        filter.collection == nil && filter.person == nil
-            && filter.keyword == nil && filter.studio == nil && sort != .random
+        filter.collection == nil && filter.person == nil && sort != .random
     }
 
     /// Load the first page (or the whole capped set for non-paginable filters)
@@ -123,14 +133,9 @@ struct BrowseView: View {
         loadingMore = false
         if paginable {
             let limit = Showcase.isOn ? 2000 : (keepPosition ? max(pageSize, items.count) : pageSize)
-            items = store.dbBrowse(contentType: filter.category, decade: filter.decade,
-                                   genre: filter.genre, sort: dbSort,
-                                   limit: limit, offset: 0,
-                                   runtime: filter.runtime)
+            items = store.dbBrowse(filter.facets, sort: dbSort, limit: limit)
             if Showcase.isOn { items = Showcase.ranked(items) }
-            totalCount = store.dbBrowseCount(contentType: filter.category,
-                                             decade: filter.decade, genre: filter.genre,
-                                             runtime: filter.runtime)
+            totalCount = store.dbBrowseCount(filter.facets)
         } else {
             items = computeItems()
             totalCount = items.count
@@ -144,10 +149,8 @@ struct BrowseView: View {
         guard paginable, !Showcase.isOn, !loadingMore, items.count < totalCount else { return }
         loadingMore = true
         let generation = queryGeneration
-        let jsons = store.dbBrowsePageJSON(contentType: filter.category, decade: filter.decade,
-                                           genre: filter.genre, sort: dbSort,
-                                           limit: pageSize, offset: items.count,
-                                           runtime: filter.runtime)
+        let jsons = store.dbBrowsePageJSON(filter.facets, sort: dbSort,
+                                           limit: pageSize, offset: items.count)
         Task { @MainActor in
             let decoded = await Task.detached { CatalogDB.decodeItems(jsons) }.value
             guard generation == queryGeneration else { return }
@@ -158,24 +161,18 @@ struct BrowseView: View {
     }
 
     /// Single capped fetch for the non-paginable cases (collection / person /
-    /// keyword / studio / random). Those queries come back popular-first, so
+    /// random). Those queries come back popular-first, so
     /// the chosen sort is applied in memory (`CatalogDB.ordered`).
     private func computeItems() -> [Catalog.Item] {
         var page: [Catalog.Item]
         if let p = filter.person {            // #4: the FTS names index
             page = store.dbByPerson(p)
-        } else if let k = filter.keyword {    // Decision 046: thematic keyword facet
-            page = store.dbByKeyword(k)
-        } else if let s = filter.studio {     // Decision 046: production-company facet
-            page = store.dbByStudio(s)
         } else if let c = filter.collection {
             // The collection's own membership table, not a filter over the
             // first 2,000 popular titles (which left most collections empty).
             page = store.dbByCollection(c, limit: Self.filteredGridCap)
         } else {
-            page = store.dbBrowse(contentType: filter.category, decade: filter.decade,
-                                  genre: filter.genre, sort: dbSort, limit: Self.filteredGridCap,
-                                  runtime: filter.runtime)
+            page = store.dbBrowse(filter.facets, sort: dbSort, limit: Self.filteredGridCap)
         }
         if sort != .random { return CatalogDB.ordered(page, by: dbSort) }
         var rng = SplitMix(seed: UInt64(shuffleSeed))
@@ -183,37 +180,63 @@ struct BrowseView: View {
         return page
     }
 
-    private let cols = Array(repeating: GridItem(.fixed(210), spacing: 24), count: 6)
+    /// §5.6: the grid fills the width between the margins.
+    private var cols: [GridItem] {
+        filtersShown ? Array(repeating: GridItem(.fixed(200), spacing: 40), count: 5)
+                     : Array(repeating: GridItem(.fixed(200), spacing: 33), count: 7)
+    }
 
     var body: some View {
+        HStack(alignment: .top, spacing: 40) {
+            if filtersShown {
+                FilterPanel(facets: CatalogFacet.allCases,
+                            options: { store.dbFacetOptions($0, given: filter.facets) },
+                            selection: $filter.facets, close: closeFilters)
+                    .padding(.top, 24)
+                    .transition(.opacity.combined(with: .move(edge: .leading)))
+            }
+            films
+        }
+        .padding(.horizontal, 80)
+        .background(Color.black.ignoresSafeArea())
+        // The films, not the header, are where the remote lands (§6.2). Asked
+        // of the system rather than claimed on a timer: the sidebar hands focus
+        // over after this view has appeared, and took back every early claim.
+        .defaultFocus($focusedArchiveID, items.first?.archiveID, priority: .userInitiated)
+    }
+
+    private func closeFilters() {
+        withAnimation(Motion.chrome) { filtersShown = false }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(80))
+            filterButtonFocused = true
+        }
+    }
+
+    private var films: some View {
         ScrollView(.vertical, showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 24) {
-                HStack(spacing: 20) {
-                    Text(headline)
-                        .scaledFont(54, weight: .heavy, design: .serif)  // #6: match every other page
-                        .foregroundStyle(.white)
-                    Text("\(totalCount.formatted()) titles")
-                        .font(.title3)
-                        .foregroundStyle(.white.opacity(0.5))
-                    Spacer()
+            VStack(alignment: .leading, spacing: 36) {
+                HStack(alignment: .center, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(headline)
+                            .scaledFont(54, weight: .heavy, design: .serif)  // #6: match every other page
+                            .foregroundStyle(.white)
+                            .lineLimit(1).minimumScaleFactor(0.7)
+                        Text(subtitle)
+                            .scaledFont(TVType.meta)
+                            .foregroundStyle(.white.opacity(0.6))
+                            .lineLimit(1)
+                    }
+                    Spacer(minLength: 20)
                     if !isPreFiltered {
-                        Button {
-                            withAnimation(Motion.chrome) { filtersShown.toggle() }
-                        } label: {
-                            Label(filtersShown ? "Hide Filters" : "Filters",
-                                  systemImage: filtersShown ? "chevron.up" : "line.3.horizontal.decrease")
-                                .font(.callout)
-                                .padding(.horizontal, 20)
-                                .padding(.vertical, 10)
-                                .background(Color.white.opacity(0.08))
-                                .foregroundStyle(.white)
-                                .clipShape(Capsule())
+                        FilterButton(count: filter.facets.summary.count, isOpen: filtersShown) {
+                            if filtersShown { closeFilters() }
+                            else { withAnimation(Motion.chrome) { filtersShown = true } }
                         }
-                        .buttonStyle(.card)
+                        .focused($filterButtonFocused)
                     }
                     SortPicker(sort: $sort, shuffle: { shuffleSeed &+= 1 })
                 }
-                .padding(.horizontal, 80)
                 .padding(.top, 24)
                 // Make the Filters/Sort controls reachable by pressing Up from
                 // ANY grid tile, not just the column beneath them (tvOS focus
@@ -229,13 +252,6 @@ struct BrowseView: View {
                     ReadableTextBlock(text: meta.blurb, collapsedLines: 3, title: headline)
                         .scaledFont(TVType.body, weight: .regular)
                         .frame(maxWidth: 1100, alignment: .leading)
-                        .padding(.horizontal, 80)
-                }
-
-                if filtersShown && !isPreFiltered {
-                    FilterChipBar(filter: $filter)
-                        .padding(.horizontal, 80)
-                        .transition(.opacity.combined(with: .move(edge: .top)))
                 }
 
                 if items.isEmpty {
@@ -255,19 +271,15 @@ struct BrowseView: View {
                             }
                         }
                     }
-                    .padding(.horizontal, 80)
                     .padding(.bottom, 80)
                 }
             }
         }
-        .background(Color.black.ignoresSafeArea())
+        // A focused poster lifts past the column it sits in.
+        .scrollClipDisabled()
         .task {
-            // Compute the first page once the view appears so we don't
-            // block the navigation push animation. Then defer a tick
-            // for layout + claim initial focus on the top-left cell.
+            // Once the view has appeared, so the push animation isn't blocked.
             reload()
-            try? await Task.sleep(for: .milliseconds(40))
-            focusedArchiveID = items.first?.archiveID
         }
         .onChange(of: filter) { _, _ in reload() }
         .onChange(of: sort) { _, _ in sort.remember(for: filter.sortSurface); reload() }
@@ -277,8 +289,14 @@ struct BrowseView: View {
         .onChange(of: store.dbGeneration) { _, _ in reload(keepPosition: true) }
     }
 
+    /// "214 titles · Drama · 1940s": what the grid is showing, said once.
+    private var subtitle: String {
+        let titles = "\(totalCount.formatted()) title\(totalCount == 1 ? "" : "s")"
+        return ([titles] + (isPreFiltered ? [] : filter.facets.summary)).joined(separator: " · ")
+    }
+
     private var headline: String {
-        if filter.isEmpty { return "All Titles" }
+        if !isPreFiltered { return Router.Tab.browse.title }
         if let d = filter.decade { return "The \(d)s" }
         if let c = filter.category {
             if c == "tv-special" { return "TV Specials" }
@@ -293,138 +311,7 @@ struct BrowseView: View {
     }
 }
 
-// MARK: - Filter chip bar
-
-struct FilterChipBar: View {
-    @Environment(AppStore.self) private var store
-    @Binding var filter: BrowseFilter
-    @State private var decades: [Int] = []
-    @State private var genres: [String] = []
-    @State private var keywords: [String] = []
-    @State private var studios: [String] = []
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            categoryRow
-            decadeRow
-            runtimeRow
-            genreRow
-            keywordRow
-            studioRow
-        }
-        .focusSection()
-        .task(id: store.dbGeneration) {
-            decades = store.dbDecadeCounts().keys.sorted()
-            genres = store.dbTopGenres()
-            keywords = store.dbTopKeywords()
-            studios = store.dbTopStudios()
-        }
-    }
-
-    private var categoryRow: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 12) {
-                Chip(label: "All", isOn: filter.category == nil, accent: .accentColor) {
-                    filter.category = nil
-                }
-                ForEach(store.featured?.categories ?? []) { cat in
-                    let on = filter.category == cat.id
-                    let accent = Color(hex: cat.accent) ?? .accentColor
-                    Chip(label: cat.shortName ?? cat.displayName, isOn: on, accent: accent) {
-                        filter.category = on ? nil : cat.id
-                    }
-                }
-            }
-        }
-    }
-
-    private var decadeRow: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 12) {
-                Chip(label: "All Eras", isOn: filter.decade == nil, accent: .accentColor) {
-                    filter.decade = nil
-                }
-                ForEach(decades, id: \.self) { d in
-                    let on = filter.decade == d
-                    Chip(label: "\(d)s", isOn: on, accent: .accentColor) {
-                        filter.decade = on ? nil : d
-                    }
-                }
-            }
-        }
-    }
-
-    private var runtimeRow: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 12) {
-                Chip(label: "Any Length", isOn: filter.runtime == nil, accent: .accentColor) {
-                    filter.runtime = nil
-                }
-                ForEach(RuntimeBand.allCases) { band in
-                    let on = filter.runtime == band
-                    Chip(label: band.label, isOn: on, accent: .accentColor) {
-                        filter.runtime = on ? nil : band
-                    }
-                }
-            }
-        }
-    }
-
-    private var genreRow: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 12) {
-                Chip(label: "All Genres", isOn: filter.genre == nil, accent: .accentColor) {
-                    filter.genre = nil
-                }
-                ForEach(genres, id: \.self) { g in
-                    let on = filter.genre == g
-                    Chip(label: g, isOn: on, accent: .accentColor) {
-                        filter.genre = on ? nil : g
-                    }
-                }
-            }
-        }
-    }
-
-    // Decision 046: thematic keyword + studio facets, only shown when the build
-    // produced any (empty for a catalog without the expanded metadata).
-    @ViewBuilder private var keywordRow: some View {
-        if !keywords.isEmpty {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 12) {
-                    Chip(label: "All Keywords", isOn: filter.keyword == nil, accent: .accentColor) {
-                        filter.keyword = nil
-                    }
-                    ForEach(keywords, id: \.self) { k in
-                        let on = filter.keyword == k
-                        Chip(label: k.capitalized, isOn: on, accent: .accentColor) {
-                            filter.keyword = on ? nil : k
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    @ViewBuilder private var studioRow: some View {
-        if !studios.isEmpty {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 12) {
-                    Chip(label: "All Studios", isOn: filter.studio == nil, accent: .accentColor) {
-                        filter.studio = nil
-                    }
-                    ForEach(studios, id: \.self) { s in
-                        let on = filter.studio == s
-                        Chip(label: s, isOn: on, accent: .accentColor) {
-                            filter.studio = on ? nil : s
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-}
+// MARK: - Chip
 
 struct Chip: View {
     let label: String
@@ -498,16 +385,11 @@ struct SortPicker: View {
                 Button("Shuffle again", systemImage: "shuffle", action: shuffle)
             }
         } label: {
-            HStack(spacing: 8) {
-                Image(systemName: "arrow.up.arrow.down")
-                Text("Sort: \(sort.rawValue)")
-            }
-            .font(.callout)
-            .padding(.horizontal, 20)
-            .padding(.vertical, 10)
-            .foregroundStyle(.white)
-            .glassBackground(shape: Capsule(), isOn: false, accent: .accentColor)
+            Label("Sort: \(sort.rawValue)", systemImage: "arrow.up.arrow.down")
         }
+        .menuStyle(.button)
+        .buttonStyle(BarButtonStyle())
+        .focusEffectDisabled()
     }
 }
 

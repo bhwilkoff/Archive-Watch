@@ -17,21 +17,46 @@ struct TVShowsView: View {
     @Environment(AppStore.self) private var store
     @Environment(Router.self) private var router
 
-    @State private var filter = BrowseFilter()
+    @State private var facets = CatalogFacets()
+    @State private var filtersShown = false
+    @FocusState private var filterButtonFocused: Bool
     @State private var sort = BrowseSort.remembered(for: SortMemory.tv)
     @State private var shuffleSeed = 0
     @State private var items: [Catalog.Item] = []
     @State private var specialsCount = 0
     @FocusState private var focusedArchiveID: String?
 
-    private let cols = Array(repeating: GridItem(.fixed(240), spacing: 28), count: 5)
+    /// §5.6: the grid fills the width between the margins.
+    private var cols: [GridItem] {
+        filtersShown ? Array(repeating: GridItem(.fixed(240), spacing: 66), count: 4)
+                     : Array(repeating: GridItem(.fixed(240), spacing: 32), count: 6)
+    }
 
-    private func computeItems() -> [Catalog.Item] {
-        let pool = store.dbSeriesCards().filter { it in
-            if let d = filter.decade, it.decade != d { return false }
-            if let g = filter.genre, !it.genres.contains(g) { return false }
+    private func shows(_ f: CatalogFacets) -> [Catalog.Item] {
+        store.dbSeriesCards().filter { it in
+            if let d = f.decade, it.decade != d { return false }
+            if let g = f.genre, !it.genres.contains(g) { return false }
             return true
         }
+    }
+
+    /// The few hundred series cards are already in memory, so their filter
+    /// lists are counted here, by the same rule as `CatalogDB.facetOptions`.
+    private func options(_ facet: CatalogFacet) -> [FacetOption] {
+        var rest = facets
+        rest[facet] = nil
+        var counts: [String: Int] = [:]
+        for show in shows(rest) {
+            let values = facet == .genre ? Array(Set(show.genres)) : show.decade.map { [String($0)] } ?? []
+            for value in values { counts[value, default: 0] += 1 }
+        }
+        let all = counts.map { FacetOption(value: $0.key, count: $0.value) }
+        return facet == .decade ? all.sorted { $0.value < $1.value }
+                                : all.sorted { ($1.count, $0.value) < ($0.count, $1.value) }
+    }
+
+    private func computeItems() -> [Catalog.Item] {
+        let pool = shows(facets)
         switch sort {
         case .popular:
             // The query's own order: demoted shows last, designed art first,
@@ -60,17 +85,42 @@ struct TVShowsView: View {
     }
 
     var body: some View {
+        HStack(alignment: .top, spacing: 40) {
+            if filtersShown {
+                FilterPanel(facets: [.genre, .decade], options: options,
+                            selection: $facets, close: closeFilters)
+                    .padding(.top, 24)
+                    .transition(.opacity.combined(with: .move(edge: .leading)))
+            }
+            grid
+        }
+        .padding(.horizontal, 80)
+        .background(Color.black.ignoresSafeArea())
+        // The films, not the header, are where the remote lands (§6.2). Asked
+        // of the system rather than claimed on a timer: the sidebar hands focus
+        // over after this view has appeared, and took back every early claim.
+        .defaultFocus($focusedArchiveID, items.first?.archiveID, priority: .userInitiated)
+    }
+
+    private func closeFilters() {
+        withAnimation(Motion.chrome) { filtersShown = false }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(80))
+            filterButtonFocused = true
+        }
+    }
+
+    private var grid: some View {
         ScrollView(.vertical, showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 24) {
+            VStack(alignment: .leading, spacing: 36) {
                 header
-                    .padding(.horizontal, 80)
                     .padding(.top, 24)
                     // Reach Sort by pressing Up from any grid cell, not just the
                     // rightmost column (tvOS focus section).
                     .focusSection()
 
                 if items.isEmpty {
-                    EmptyState(offersFilters: false)
+                    EmptyState(offersFilters: !facets.isEmpty)
                         .frame(maxWidth: .infinity)
                         .padding(.top, 80)
                 } else {
@@ -82,19 +132,16 @@ struct TVShowsView: View {
                             .focused($focusedArchiveID, equals: item.archiveID)
                         }
                     }
-                    .padding(.horizontal, 80)
                     .padding(.bottom, 80)
                 }
             }
         }
-        .background(Color.black.ignoresSafeArea())
+        .scrollClipDisabled()
         .task {
             items = computeItems()
             specialsCount = store.dbTVSpecialsCount()
-            try? await Task.sleep(for: .milliseconds(40))
-            focusedArchiveID = items.first?.archiveID
         }
-        .onChange(of: filter) { _, _ in items = computeItems() }
+        .onChange(of: facets) { _, _ in items = computeItems() }
         .onChange(of: sort) { _, _ in sort.remember(for: SortMemory.tv); items = computeItems() }
         .onChange(of: shuffleSeed) { _, _ in items = computeItems() }
         .onChange(of: store.dbGeneration) { _, _ in
@@ -105,24 +152,33 @@ struct TVShowsView: View {
     @ViewBuilder
     private var header: some View {
         HStack(alignment: .center, spacing: 20) {
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 4) {
                 Text("TV Shows")
                     .scaledFont(54, weight: .heavy, design: .serif)  // #6: match every other page
                     .foregroundStyle(.white)
-                Text("\(items.count) series")
-                    .font(.title3)
-                    .foregroundStyle(.white.opacity(0.5))
+                    .lineLimit(1)
+                Text((["\(items.count) series"] + facets.summary).joined(separator: " · "))
+                    .scaledFont(TVType.meta)
+                    .foregroundStyle(.white.opacity(0.6))
+                    .lineLimit(1)
             }
-            Spacer()
+            Spacer(minLength: 20)
+            FilterButton(count: facets.summary.count, isOpen: filtersShown) {
+                if filtersShown { closeFilters() }
+                else { withAnimation(Motion.chrome) { filtersShown = true } }
+            }
+            .focused($filterButtonFocused)
             // Standalone TV specials/episodes not folded into a series live here,
             // OUT of Movies (owner directive 2026-06-18). Shown only when present.
-            if specialsCount > 0 {
+            // A push to another grid, so it gives way to the open panel.
+            if specialsCount > 0, !filtersShown {
                 Button {
                     router.tvShowsPath.append(BrowseFilter(category: "tv-special"))
                 } label: {
                     Label("TV Specials", systemImage: "tv")
                 }
-                .padding(.trailing, 8)
+                .buttonStyle(BarButtonStyle())
+                .focusEffectDisabled()
             }
             SortPicker(sort: $sort, shuffle: { shuffleSeed &+= 1 })
         }
@@ -152,9 +208,8 @@ struct SeriesCardTile: View {
                 Text(item.title)
                     .scaledFont(20, weight: .semibold)
                     .foregroundStyle(.white)
-                    .lineLimit(2)
+                    .lineLimit(2, reservesSpace: true)
                     .minimumScaleFactor(0.8)
-                    .fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 8) {
                     if let yearLabel = seriesYearLabel {
                         Text(yearLabel)

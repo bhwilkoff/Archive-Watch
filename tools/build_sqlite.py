@@ -45,6 +45,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import genre_names  # noqa: E402
 import best_rating  # noqa: E402  (Decision 171: one rating rule for the DB and the index)
 
 REPO = Path(__file__).resolve().parent.parent
@@ -1278,6 +1279,10 @@ def populate_items(db, items, rotate_seed="0", skip_aids=frozenset(), rating_sta
                 for s in _shelf_ids_for(it) & TV_CATEGORY_SHELVES:
                     tv_shelf_series.setdefault(s, []).append(bundles[aid])
             continue
+        # Series cards come from TVmaze without passing through remediate, so the
+        # one name per genre is enforced here too, before the blob is written.
+        if it.get("genres"):
+            it = {**it, "genres": genre_names.canon_list(it["genres"])}
         item_rows.append((
             aid, _t(it.get("title")), it.get("year"), it.get("decade"),
             it.get("runtimeSeconds"), _t(it.get("contentType")), _t(it.get("posterURL")),
@@ -1308,7 +1313,7 @@ def populate_items(db, items, rotate_seed="0", skip_aids=frozenset(), rating_sta
         json_rows.append((aid, json.dumps(blob, ensure_ascii=False,
                                           separators=(",", ":"))))
         for g in (it.get("genres") or []):
-            if g:
+            if g and not genre_names.is_form(g):
                 genre_rows.append((aid, g))
         for c in (it.get("collections") or []):
             if c and str(c) in REGISTERED_COLLECTIONS:

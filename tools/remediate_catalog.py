@@ -44,6 +44,7 @@ _sys.path.insert(0, str(Path(__file__).resolve().parent))
 import audit_metadata as _audit  # noqa: E402
 import comment_fit as _comment_fit  # noqa: E402
 import content_type as _content_type  # noqa: E402
+import genre_names as _genre_names  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 CATALOG = REPO / "catalog.json"
@@ -58,7 +59,7 @@ def _load_subject_genres():
         raw = m.get("subjectKeywordMap") or {}
     except Exception:
         raw = {}
-    disp = {"sci-fi": "Sci-Fi"}
+    disp = {"sci-fi": "Science Fiction"}
     # "music" alone tagged Le Voyage dans la Lune (subject: music) a Musical;
     # the word for the genre is "musical". And uploaders tag in the plural —
     # 111 items with "cartoons" had no Animation, "westerns"/"comedies"/
@@ -1192,36 +1193,14 @@ _LIVE_ACTION_GENRES = {
     "thriller", "war", "crime",
 }
 
-# Canonical browse genres (the labels the app filters/shelves by — TMDb standard
-# set + the subject-map vocab). Wikidata enrichment tagged thousands of items with
-# "-film"-suffixed variants ("drama film", "crime film") that DON'T match these,
-# silently fragmenting every genre filter. Collapse "X film"/"X films" -> "X" and
-# bare-lowercase -> canonical, ONLY when X is canonical — subgenres ("comedy
-# drama", "heist film", "giallo") and ambiguous labels ("musical film" vs the
-# "Music" genre) are left untouched. Dedupe after, preserving order.
-_CANON_GENRES = {
-    "action", "adventure", "animation", "comedy", "crime", "documentary",
-    "drama", "family", "fantasy", "history", "horror", "music", "mystery",
-    "romance", "science fiction", "thriller", "war", "western",
-}
-_GENRE_FILM_SUFFIX = re.compile(r"\s+films?$", re.I)
-
-
-def _canon_genre(g):
-    base = _GENRE_FILM_SUFFIX.sub("", (g or "").strip()).strip().lower()
-    return base.title() if base in _CANON_GENRES else g
-
-
+# One name per genre (tools/genre_names.py). Wikidata's "drama film" / "crime
+# film" and the two other spellings of Science Fiction each split a filter.
+# Subgenres ("comedy drama", "heist film", "giallo") are left as they are.
 def normalize_genres(it):
     gs = it.get("genres")
     if not gs:
         return False
-    out, seen = [], set()
-    for g in gs:
-        ng = _canon_genre(g)
-        if ng and ng not in seen:
-            seen.add(ng)
-            out.append(ng)
+    out = _genre_names.canon_list(gs)
     if out != gs:
         it["genres"] = out
         return True
