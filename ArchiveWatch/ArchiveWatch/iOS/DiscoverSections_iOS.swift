@@ -39,8 +39,6 @@ struct BrowseFilterRoute: Hashable {
     var genre: String? = nil
     var year: Int? = nil
     var person: String? = nil   // #4 parity: titles featuring this cast member / director
-    var keyword: String? = nil  // Decision 046: thematic keyword facet
-    var studio: String? = nil   // Decision 046: production-company facet
 }
 
 // MARK: - Filtered grid (paged)
@@ -51,7 +49,7 @@ struct FilteredGridView: View {
     @Environment(Router.self) private var router
     @State private var items: [Catalog.Item] = []
     @State private var total = 0
-    @State private var page = 0
+    @Environment(\.horizontalSizeClass) private var hSize
     // A genre tile lands here, and until 2026-09-11 this screen had no way to
     // order what it showed — reported from the iPad: "would be nice to have
     // sort features like by year browsing through film noir". Browse itself
@@ -67,7 +65,7 @@ struct FilteredGridView: View {
         self.route = route
         _sort = State(initialValue: SortMemory.sort(for: SortMemory.surface(contentType: route.contentType)))
     }
-    private let cols = [GridItem(.adaptive(minimum: 110), spacing: 14)]
+    private var cols: [GridItem] { .posterGrid(hSize) }
 
     var body: some View {
         ScrollView {
@@ -75,7 +73,7 @@ struct FilteredGridView: View {
             if route.contentType == "animation" { CartoonModeRow() }
             LazyVGrid(columns: cols, spacing: 18) {
                 ForEach(items) { item in
-                    Button { open(item) } label: { PosterTile(item: item) }
+                    Button { open(item) } label: { PosterTile(item: item, width: nil) }
                         .buttonStyle(.plain)
                         .onAppear { if item.id == items.last?.id { loadMore() } }
                 }
@@ -108,25 +106,7 @@ struct FilteredGridView: View {
         }
         .task(id: store.dbVersion) {
             guard loadedVersion != store.dbVersion else { return }
-            page = 0
-            // The single capped fetches arrive in their own order; they are
-            // shown in the remembered one, as a re-sort would show them.
-            if let person = route.person {
-                // Person browse rides the FTS names index — single capped
-                // fetch, not paginable (same shape as tvOS BrowseFilter).
-                items = CatalogDB.ordered(store.byPerson(person), by: sort)
-                total = items.count
-            } else if let keyword = route.keyword {   // Decision 046
-                items = CatalogDB.ordered(store.byKeyword(keyword), by: sort)
-                total = items.count
-            } else if let studio = route.studio {     // Decision 046
-                items = CatalogDB.ordered(store.byStudio(studio), by: sort)
-                total = items.count
-            } else {
-                items = fetch(offset: 0)
-                total = store.browseCount(contentType: route.contentType, decade: route.decade,
-                                          genre: route.genre, year: route.year)
-            }
+            reload()
             loadedVersion = store.dbVersion
         }
         .id(store.dbVersion)
@@ -137,33 +117,25 @@ struct FilteredGridView: View {
         else { router.openDetail(item) }
     }
     private func push(_ ref: SeriesRef) { router.push(ref) }
-    private func fetch(offset: Int) -> [Catalog.Item] {
-        store.browse(contentType: route.contentType, decade: route.decade,
-                     genre: route.genre, year: route.year, sort: sort,
-                     limit: pageSize, offset: offset)
+    private var facets: CatalogFacets {
+        CatalogFacets(contentType: route.contentType, genre: route.genre, decade: route.decade)
     }
 
-    /// Re-run the current filter under a newly chosen order.
-    ///
-    /// The person / keyword / studio routes are single capped fetches
-    /// (Decision 046), so they are re-ordered in memory rather than re-queried
-    /// — the whole result set is already here. Sorting them locally is what
-    /// keeps the control from being DEAD on those three routes, which is worse
-    /// than not offering it at all.
+    /// A person is one capped fetch from the names index, ordered in memory;
+    /// every other grid is the catalog query, whose own order is asked for.
     private func reload() {
-        page = 0
-        if route.person != nil || route.keyword != nil || route.studio != nil {
-            items = CatalogDB.ordered(items, by: sort)
+        if let person = route.person {
+            items = CatalogDB.ordered(store.byPerson(person), by: sort)
+            total = items.count
         } else {
-            items = fetch(offset: 0)
+            items = store.browse(facets, year: route.year, sort: sort, limit: pageSize)
+            total = store.browseCount(facets, year: route.year)
         }
     }
 
     private func loadMore() {
-        // person / keyword / studio browse are single capped fetches (Decision 046).
-        guard route.person == nil, route.keyword == nil, route.studio == nil else { return }
-        page += 1
-        items += fetch(offset: page * pageSize)
+        guard route.person == nil, items.count < total else { return }
+        items += store.browse(facets, year: route.year, sort: sort, limit: pageSize, offset: items.count)
     }
 }
 

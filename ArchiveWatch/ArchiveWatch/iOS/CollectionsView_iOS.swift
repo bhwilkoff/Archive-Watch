@@ -66,7 +66,7 @@ struct CollectionGridView: View {
     @State private var didLoad = false
     @State private var sort = SortMemory.sort(for: SortMemory.collection)
     @Environment(\.horizontalSizeClass) private var hSize
-    private let cols = [GridItem(.adaptive(minimum: 110), spacing: 14)]
+    private var cols: [GridItem] { .posterGrid(hSize) }
 
     /// iOS-DESIGN 5.1c: Browse's sort, on the collection's own grid.
     private var items: [Catalog.Item] { CatalogDB.ordered(loaded, by: sort) }
@@ -83,7 +83,7 @@ struct CollectionGridView: View {
             }
             LazyVGrid(columns: cols, spacing: 18) {
                 ForEach(items) { item in
-                    Button { router.openDetail(item) } label: { PosterTile(item: item) }
+                    Button { router.openDetail(item) } label: { PosterTile(item: item, width: nil) }
                         .buttonStyle(.plain)
                 }
             }.padding()

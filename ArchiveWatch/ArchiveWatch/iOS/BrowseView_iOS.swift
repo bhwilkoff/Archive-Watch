@@ -2,7 +2,7 @@
 import SwiftUI
 
 // Browse: a segmented scope (Films / TV / Collections) over the catalog.
-//  • Films: poster grid + native facet/sort Menu, infinite scroll.
+//  • Films: poster grid, filters that combine (BrowseFilters_iOS), infinite scroll.
 //  • TV: series-card grid → SeriesDetailView (episodes).
 //  • Collections: curated collection list → CollectionGridView.
 // The touch idiom for the tvOS focus-chip facets + separate TV/Collections tabs.
@@ -24,34 +24,25 @@ struct BrowseView: View {
         _scope = State(initialValue: fixedScope ?? .films)
     }
 
-    // Films state
-    @State private var contentType: String? = nil
-    @State private var decade: Int? = nil
-    @State private var runtime: RuntimeBand? = nil
+    // Films
+    @State private var facets = CatalogFacets()
     @State private var sort = SortMemory.sort(for: SortMemory.browse)
     @State private var items: [Catalog.Item] = []
-    @State private var page = 0
+    @State private var total = 0
     private let pageSize = 60
-    private let cols = [GridItem(.adaptive(minimum: 110), spacing: 14)]
 
-    // TV state
-    @State private var series: [Catalog.Item] = []
+    // TV
+    @State private var allSeries: [Catalog.Item] = []
+    @State private var tvFacets = CatalogFacets()
     @State private var tvSort = SortMemory.sort(for: SortMemory.tv)
     @State private var specialsCount = 0
 
-    // Metadata-expansion facets (Decision 046) for the filter menu.
-    @State private var keywordFacets: [String] = []
-    @State private var studioFacets: [String] = []
+    @State private var showsFilters = false
     /// The catalog version this screen last loaded from. This view's own
     /// state outlives `.id(store.dbVersion)` (that resets only its content),
     /// so an is-empty guard kept the seed catalog's results after the full
     /// catalog arrived.
     @State private var loadedVersion: Int?
-
-    private let types: [(String, String?)] = [
-        ("All", nil), ("Films", "feature-film"), ("Silent", "silent-film"),
-        ("Animation", "animation"), ("Shorts", "short-film"),
-        ("Newsreels", "newsreel"), ("Documentary", "documentary"), ("Ephemera", "ephemeral")]
 
     // IPAD-DESIGN §1.2: size class, never a device check.
     @Environment(\.horizontalSizeClass) private var hSize
@@ -71,8 +62,10 @@ struct BrowseView: View {
             .padding(.horizontal).padding(.bottom, 8)
             }
 
-            if scope == .films { filterChips }
-            if scope == .tv { tvChips }
+            if scope != .collections {
+                FilterBar(facets: scope == .tv ? $tvFacets : $facets,
+                          sort: scope == .tv ? $tvSort : $sort, showsFilters: $showsFilters)
+            }
 
             switch scope {
             case .films: filmsGrid
@@ -81,10 +74,19 @@ struct BrowseView: View {
             }
         }
         .navigationTitle(fixedScope?.rawValue ?? "Browse")
+        .filterInspector(isPresented: $showsFilters,
+                         facets: scope == .tv ? SeriesFacets.facets : CatalogFacet.allCases,
+                         selection: scope == .tv ? $tvFacets : $facets,
+                         total: scope == .tv ? series.count : total,
+                         noun: scope == .tv ? "series" : total == 1 ? "title" : "titles") { facet in
+            scope == .tv ? SeriesFacets.options(facet, in: allSeries, given: tvFacets)
+                         : store.facetOptions(facet, given: facets)
+        }
+        .onChange(of: scope) { if scope == .collections { showsFilters = false } }
         .task(id: store.dbVersion) {
             #if DEBUG
             // Harness door: AW_BROWSE_FILTER="type=silent-film,decade=1920"
-            // sets chips so the sweep can photograph a filtered grid.
+            // (any CatalogFacet) sets filters so the sweep can photograph a filtered grid.
             // AW_BROWSE_SCOPE=tv|collections opens that scope.
             if let sc = ProcessInfo.processInfo.environment["AW_BROWSE_SCOPE"] {
                 scope = sc == "tv" ? .tv : sc == "collections" ? .collections : .films
@@ -93,17 +95,15 @@ struct BrowseView: View {
                 for pair in f.split(separator: ",") {
                     let kv = pair.split(separator: "=").map(String.init)
                     guard kv.count == 2 else { continue }
-                    if kv[0] == "type" { contentType = kv[1] }
-                    if kv[0] == "decade" { decade = Int(kv[1]) }
+                    if let facet = CatalogFacet(rawValue: kv[0]) { facets[facet] = kv[1] }
+                    if kv[0] == "open" { showsFilters = true }
                 }
             }
             #endif
             guard loadedVersion != store.dbVersion else { return }
             reload()
-            series = CatalogDB.ordered(store.seriesCards(), by: tvSort)
+            allSeries = store.seriesCards()
             specialsCount = store.tvSpecialsCount()
-            keywordFacets = store.topKeywords()
-            studioFacets = store.topStudios()
             loadedVersion = store.dbVersion
         }
         .id(store.dbVersion)
@@ -113,155 +113,58 @@ struct BrowseView: View {
 
     private var filmsGrid: some View {
         ScrollView {
-            if contentType == "animation" { CartoonModeRow() }
-            LazyVGrid(columns: cols, spacing: 18) {
+            countLine("\(total.formatted()) \(total == 1 ? "title" : "titles")")
+            if facets.contentType == "animation" { CartoonModeRow() }
+            LazyVGrid(columns: .posterGrid(hSize), spacing: 18) {
                 ForEach(items) { item in
-                    Button { router.openDetail(item) } label: { PosterTile(item: item) }
+                    Button { router.openDetail(item) } label: { PosterTile(item: item, width: nil) }
                         .buttonStyle(.plain)
                         .onAppear { if item.id == items.last?.id { loadMore() } }
                 }
-            }.padding()
+            }.padding([.horizontal, .bottom])
         }
-        .onChange(of: contentType) { reload() }
-        .onChange(of: decade) { reload() }
-        .onChange(of: runtime) { reload() }
+        .overlay {
+            if items.isEmpty, loadedVersion != nil { emptyState { facets = CatalogFacets() } }
+        }
+        .onChange(of: facets) { reload() }
         .onChange(of: sort) { SortMemory.remember(sort, for: SortMemory.browse); reload() }
     }
 
-    // MARK: Filters you can see (iOS-DESIGN §4.2a)
-    //
-    // Every facet and the sort used to live behind one unlabeled toolbar icon,
-    // so nothing on screen said what the grid was showing. Each is now a chip
-    // that names its current value and opens its own native menu; a chip that
-    // narrows the grid is filled, and Clear appears once anything is set.
-
-    private var typeLabel: String { types.first { $0.1 == contentType }?.0 ?? "All" }
-    private var sortLabel: String { sort.label }
-    private var anyFilter: Bool { contentType != nil || decade != nil || runtime != nil }
-
-    private var filterChips: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                // First, not last: with two filters set, the end of the row is
-                // off a 390pt screen.
-                if anyFilter {
-                    Button("Clear") {
-                        contentType = nil; decade = nil; runtime = nil
-                    }
-                    .buttonStyle(.borderless)
-                    .font(.subheadline.weight(.semibold))
-                    .padding(.horizontal, 4)
-                }
-                chip(contentType == nil ? "Type" : typeLabel, active: contentType != nil) {
-                    Picker("Type", selection: $contentType) {
-                        ForEach(types, id: \.1) { Text($0.0).tag($0.1) }
-                    }
-                }
-                chip(decade.map { "\($0)s" } ?? "Decade", active: decade != nil) {
-                    Picker("Decade", selection: $decade) {
-                        Text("All Decades").tag(Int?.none)
-                        // A decade is a label, not a quantity: verbatim, never
-                        // a LocalizedStringKey that groups "2,010s".
-                        ForEach(decades, id: \.self) { Text(verbatim: "\($0)s").tag(Int?.some($0)) }
-                    }
-                }
-                chip(runtime?.label ?? "Length", active: runtime != nil) {
-                    Picker("Length", selection: $runtime) {
-                        Text("Any Length").tag(RuntimeBand?.none)
-                        ForEach(RuntimeBand.allCases) { Text($0.label).tag(RuntimeBand?.some($0)) }
-                    }
-                }
-                chip("Sort: \(sortLabel)", active: false) {
-                    Picker("Sort", selection: $sort) {
-                        ForEach(CatalogDB.Sort.allCases, id: \.self) { Text($0.label).tag($0) }
-                    }
-                }
-                // Decision 046: keyword + studio facets open a dedicated
-                // filtered grid (join-table queries, not the paged grid).
-                if !keywordFacets.isEmpty {
-                    chip("Keyword", active: false) {
-                        ForEach(keywordFacets, id: \.self) { k in
-                            Button(k.capitalized) {
-                                router.push(BrowseFilterRoute(title: k.capitalized, keyword: k))
-                            }
-                        }
-                    }
-                }
-                if !studioFacets.isEmpty {
-                    chip("Studio", active: false) {
-                        ForEach(studioFacets, id: \.self) { st in
-                            Button(st) {
-                                router.push(BrowseFilterRoute(title: st, studio: st))
-                            }
-                        }
-                    }
-                }
-            }
+    private func countLine(_ text: String) -> some View {
+        Text(text).font(.footnote).foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal)
-            .padding(.bottom, 8)
-        }
     }
 
-    private func chip<Content: View>(_ title: String, active: Bool,
-                                     @ViewBuilder content: () -> Content) -> some View {
-        Menu {
-            content()
-        } label: {
-            HStack(spacing: 4) {
-                Text(title).lineLimit(1)
-                Image(systemName: "chevron.down").font(.caption.weight(.semibold))
-            }
-            .font(.subheadline.weight(.semibold))
-            .padding(.horizontal, 12)
-            .padding(.vertical, 7)
-            .foregroundStyle(active ? Color.white : Color.primary)
-            .background(active ? AnyShapeStyle(Brand.primary) : AnyShapeStyle(Color(.secondarySystemBackground)),
-                        in: .capsule)
+    private func emptyState(clear: @escaping () -> Void) -> some View {
+        ContentUnavailableView {
+            Label("Nothing matches these filters", systemImage: "film")
+        } actions: {
+            Button("Clear Filters", action: clear)
         }
-        .accessibilityLabel(active ? "\(title) filter, set" : title)
     }
-
-    private var decades: [Int] { store.decadeCounts().keys.sorted(by: >) }
 
     private func reload() {
-        page = 0
-        if Showcase.isOn {
-            items = Showcase.ranked(store.browse(contentType: contentType, decade: decade, sort: sort,
-                                                 limit: 2000, offset: 0, runtime: runtime))
-            return
-        }
-        items = store.browse(contentType: contentType, decade: decade, sort: sort,
-                             limit: pageSize, offset: 0, runtime: runtime)
+        total = store.browseCount(facets)
+        items = Showcase.isOn ? Showcase.ranked(store.browse(facets, sort: sort, limit: 2000))
+                              : store.browse(facets, sort: sort, limit: pageSize)
     }
     private func loadMore() {
-        if Showcase.isOn { return }
-        page += 1
-        items += store.browse(contentType: contentType, decade: decade, sort: sort,
-                              limit: pageSize, offset: page * pageSize, runtime: runtime)
+        guard !Showcase.isOn, items.count < total else { return }
+        items += store.browse(facets, sort: sort, limit: pageSize, offset: items.count)
     }
 
     // MARK: TV
 
-    /// The series grid's own Sort chip (iOS-DESIGN §4.2a), remembered with
-    /// every other television grid's: A–Z until the viewer chooses otherwise.
-    private var tvChips: some View {
-        HStack {
-            chip("Sort: \(tvSort.label)", active: false) {
-                Picker("Sort", selection: $tvSort) {
-                    ForEach(CatalogDB.Sort.allCases, id: \.self) { Text($0.label).tag($0) }
-                }
-            }
-            Spacer()
-        }
-        .padding(.horizontal).padding(.bottom, 8)
-        .onChange(of: tvSort) {
-            SortMemory.remember(tvSort, for: SortMemory.tv)
-            series = CatalogDB.ordered(store.seriesCards(), by: tvSort)
-        }
+    /// A–Z until the viewer chooses otherwise (iOS-DESIGN §4.3).
+    private var series: [Catalog.Item] {
+        CatalogDB.ordered(SeriesFacets.shows(allSeries, matching: tvFacets), by: tvSort)
     }
 
     private var tvGrid: some View {
-        ScrollView {
+        let series = series
+        return ScrollView {
+            countLine("\(series.count) series")
             // Standalone TV specials/episodes not folded into a series live here,
             // OUT of the Films grid (owner directive 2026-06-18). Shown only when present.
             if specialsCount > 0 {
@@ -279,20 +182,19 @@ struct BrowseView: View {
                 .buttonStyle(.plain)
                 Divider().padding(.leading)
             }
-            LazyVGrid(columns: cols, spacing: 18) {
+            LazyVGrid(columns: .posterGrid(hSize), spacing: 18) {
                 ForEach(series) { card in
                     Button { router.push(SeriesRef(card: card)) } label: {
-                        PosterTile(item: card)
+                        PosterTile(item: card, width: nil)
                     }
                     .buttonStyle(.plain)
                 }
             }.padding()
         }
         .overlay {
-            if series.isEmpty, loadedVersion != nil {
-                ContentUnavailableView("No series yet", systemImage: "tv")
-            }
+            if series.isEmpty, loadedVersion != nil { emptyState { tvFacets = CatalogFacets() } }
         }
+        .onChange(of: tvSort) { SortMemory.remember(tvSort, for: SortMemory.tv) }
     }
 }
 

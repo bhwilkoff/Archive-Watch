@@ -28,7 +28,8 @@ struct PlaylistDetailView: View {
     @State private var resolved = false
     @State private var unserved = 0
     @State private var run: PlaylistRun?
-    private let cols = [GridItem(.adaptive(minimum: 110), spacing: 14)]
+    @Environment(\.horizontalSizeClass) private var hSize
+    private var cols: [GridItem] { .posterGrid(hSize) }
 
     init(playlist: Playlist) {
         self.playlist = playlist
@@ -82,7 +83,7 @@ struct PlaylistDetailView: View {
                     playControls
                     LazyVGrid(columns: cols, spacing: 18) {
                         ForEach(shown) { item in
-                            Button { router.openDetail(item) } label: { PosterTile(item: item) }
+                            Button { router.openDetail(item) } label: { PosterTile(item: item, width: nil) }
                                 .buttonStyle(.plain)
                         }
                     }.padding()

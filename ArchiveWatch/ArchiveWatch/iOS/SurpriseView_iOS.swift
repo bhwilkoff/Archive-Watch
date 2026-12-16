@@ -130,7 +130,8 @@ struct PublicDomainView: View {
 
     private var entryYears: [Int] { Array(stride(from: thisYear, through: thisYear - 20, by: -1)) }
     private var pubYear: Int { entryYear - 96 }
-    private let cols = [GridItem(.adaptive(minimum: 110), spacing: 14)]
+    @Environment(\.horizontalSizeClass) private var hSize
+    private var cols: [GridItem] { .posterGrid(hSize) }
 
     var body: some View {
         ScrollView {
@@ -146,7 +147,7 @@ struct PublicDomainView: View {
                 } else {
                     LazyVGrid(columns: cols, spacing: 18) {
                         ForEach(items) { item in
-                            Button { router.openDetail(item) } label: { PosterTile(item: item) }
+                            Button { router.openDetail(item) } label: { PosterTile(item: item, width: nil) }
                                 .buttonStyle(.plain)
                         }
                     }

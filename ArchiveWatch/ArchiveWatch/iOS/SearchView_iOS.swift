@@ -27,7 +27,7 @@ struct SearchView: View {
         (contentType == nil || contentType == "tv-series") && !episodeResults.isEmpty
     }
 
-    private let cols = [GridItem(.adaptive(minimum: 110), spacing: 14)]
+    private var cols: [GridItem] { .posterGrid(hSize) }
     private let types: [(String, String?)] = [
         ("All", nil), ("Films", "feature-film"), ("TV", "tv-series"),
         ("Silent", "silent-film"), ("Animation", "animation"), ("Shorts", "short-film"),
@@ -125,7 +125,7 @@ struct SearchView: View {
                         }
                         LazyVGrid(columns: cols, spacing: 18) {
                             ForEach(filtered) { item in
-                                Button { open(item) } label: { PosterTile(item: item) }
+                                Button { open(item) } label: { PosterTile(item: item, width: nil) }
                                     .buttonStyle(.plain)
                             }
                         }.padding()

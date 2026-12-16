@@ -5,15 +5,18 @@ import SwiftUI
 // Tapping routes to Detail. Used by Home shelves, Browse grid, Search results.
 struct PosterTile: View {
     let item: Catalog.Item
-    var width: CGFloat = 120
+    /// A shelf tile has a width; nil fills the cell of a `posterGrid`.
+    var width: CGFloat? = 120
     /// Continue Watching: a bar along the poster's foot and the time left in
     /// place of the year (the Apple TV card's two facts, tvOS v1.42.858).
     var progress: WatchProgress? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            ResilientPosterArt(item: item)
-                .frame(width: width, height: width * 1.5)
+            Color.clear
+                .aspectRatio(2 / 3, contentMode: .fit)
+                .frame(width: width)
+                .overlay { ResilientPosterArt(item: item) }
                 .overlay(alignment: .bottom) {
                     if let progress {
                         ProgressView(value: progress.fraction)
@@ -24,21 +27,34 @@ struct PosterTile: View {
                 }
                 .clipShape(.rect(cornerRadius: 10))
                 .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.white.opacity(0.08)))
-            // Reserve a uniform text block (2 title lines + 1 year line) so tiles
-            // WITH a year aren't clipped by shorter year-less neighbors sharing a
-            // LazyHStack row — the row adopts one height, and an un-reserved year
-            // line gets cut on iPad where the larger metrics expose the mismatch.
-            Text(item.title)
-                .font(.caption).fontWeight(.medium)
-                .foregroundStyle(.primary)
-                .lineLimit(2, reservesSpace: true).truncationMode(.tail)
-            Text(verbatim: progress?.remainingLabel ?? item.year.map(String.init) ?? " ")
-                .font(.caption2).foregroundStyle(.secondary)
-                .lineLimit(1)
+            // Every tile reserves two title lines and a year, so a row has one
+            // height; the year sits directly under its title, with the spare
+            // line below both rather than between them.
+            ZStack(alignment: .topLeading) {
+                caption("\n", " ").hidden()
+                caption(item.title, progress?.remainingLabel ?? item.year.map(String.init) ?? " ")
+            }
         }
         .frame(width: width, alignment: .leading)
         .iPadFilmTile(item.archiveID)   // IPAD-DESIGN §11.1, §12.1
         .filmContextMenu(item.archiveID)   // §11.2
+    }
+
+    private func caption(_ title: String, _ detail: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title).font(.caption).fontWeight(.medium).foregroundStyle(.primary)
+                .lineLimit(2).truncationMode(.tail)
+            Text(verbatim: detail).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+        }
+    }
+}
+
+extension [GridItem] {
+    /// The one poster grid (iOS-DESIGN §6.5): tiles fill the width, three
+    /// across on every phone. The old columns asked for 110pt under a fixed
+    /// 120pt tile, so a 375pt phone showed two with a 58pt gap between them.
+    static func posterGrid(_ width: UserInterfaceSizeClass?) -> [GridItem] {
+        [GridItem(.adaptive(minimum: width == .regular ? 120 : 100), spacing: 12, alignment: .top)]
     }
 }
 

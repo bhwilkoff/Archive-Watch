@@ -48,8 +48,8 @@ sizes or opacity steps. Each screen therefore made its own:
 - [ ] A3 (code done, live at the next catalog build; verify there) Pipeline: "Science Fiction" 229 / "Sci-Fi" 218 / "Science-Fiction" 28 are one genre in three; 136 genres include forms and spelling variants. measured
 - [x] A4 tvOS: pressing a focused chip changes nothing visible (`ChipButtonStyle`). code
 - [x] A5 tvOS TV Shows: era and genre filtering is written and has no control. code
-- [ ] A6 iOS: Keyword/Studio open a grid without the current filters; no Genre; no count; no empty state. code
-- [ ] A7 iOS: on keyword/studio/person grids, returning to Popular does nothing. code
+- [x] A6 iOS: Keyword/Studio open a grid without the current filters; no Genre; no count; no empty state. code
+- [x] A7 iOS: on keyword/studio/person grids, returning to Popular does nothing. code
 - [x] A8 Android TV Search: every "By theme" chip opens the whole catalog under the theme's name. code
 - [x] A9 Android TV Browse: no Genre, Theme or Studio; eras hardcoded; no Clear. code
 - [ ] A10 Search, all: filters act on the first 200 hits; Documentary matches type, not genre; Decade skips episodes; TV drops specials. code
@@ -70,7 +70,7 @@ sizes or opacity steps. Each screen therefore made its own:
 - [ ] B5 tvOS: primary buttons blue on Playlist and sheets, category-colored on Detail. code
 - [ ] B6 tvOS Channels: unlabeled blocks; 14-19pt text. seen
 - [ ] B7 tvOS Continue Watching: cards of two heights. seen
-- [ ] B8 iOS: poster grid minimum 110 under a 120 tile (2 columns at 375pt, 4pt gaps at 390pt). code
+- [x] B8 iOS: poster grid minimum 110 under a 120 tile (2 columns at 375pt, 4pt gaps at 390pt). code
 - [ ] B9 iOS: Detail shelves clipped at the margin; targets under 44pt; three icon buttons with no label. code
 - [ ] B10 (chips, tab label and Sort done; Play's icon gap and Season menu open) Android phone: selected chips use Material's default purple-grey; facet menus are bare text; Play has no gap after its icon. code
 - [ ] B11 Android TV: secondary buttons have no outline; Play takes the category color (grey on newsreels); era tiles clip their focus ring. code
@@ -182,3 +182,15 @@ when a person could use every control on it.
   its chip 274, Newest reorders from the top.
 - Selected chips and the tab pill are neutral, not Material's purple-gray; the selected tab
   label is white, not blue on black.
+
+### Tick 4, 2026-12-16: filters on iPhone and iPad (1.49.6)
+- `FilterBar` + `filterInspector`: a sheet on the phone, the system panel on iPad.
+  **Verified** on the iPhone 12 by touch (`AuditUITests/test_49`): the grid holds what the
+  list promised (156), chips remove filters, everything returns when cleared; `test_42` too.
+- iPad Pro: the panel and combined filters **seen**, not tapped: UI automation timed out
+  ("enabling automation mode"), which needs the iPad unlocked once.
+- The first version passed its test with the panel's bar drawn over Browse. Only the
+  screenshot showed it; the test now asserts it.
+- One poster grid for every iOS screen, and the year sits under its title.
+- Browse filters are done on Apple TV, Google TV, Fire TV, Android phone, iPhone and iPad.
+  Open: the same on Mac, web and Roku is outside this audit's scope.

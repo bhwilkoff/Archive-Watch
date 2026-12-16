@@ -75,6 +75,11 @@ they give a one-word label a 260 pt segment, which is the same
 claim-about-importance error as §2.2 in a quieter register. On compact they
 stay full width, where that is exactly right.
 
+2.2b **Filters are a panel beside the films at regular width** (2026-12-16,
+iOS-DESIGN §4.2a): the system inspector, 280 to 340 pt on the trailing side, so the
+grid re-flows and stays in view while filters change. Baymard calls sidebar
+filtering "proven and familiar" and finds toolbars troublesome past 6 to 8 types.
+
 2.3 **The cap is on the CONTENT, not the screen.** Width-capped content sits in
 a leading-aligned column inside the available width; the surrounding space is
 deliberate, not an error to be filled. Where a surface has a natural second

@@ -1350,11 +1350,62 @@ final class AuditUITests: XCTestCase {
         }
         launch()
         goTab("Browse")
-        app.buttons["Type"].firstMatch.tap(); sleep(2)
-        app.buttons["Animation"].firstMatch.tap(); sleep(3)
+        app.buttons["Filters"].firstMatch.tap(); sleep(2)
+        app.buttons["Type, Any"].firstMatch.tap(); sleep(1)
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Animation'")).firstMatch.tap(); sleep(2)
+        closeFilters()
         cartoonModeOpens("browse")
         launch(["AW_OPEN_CATEGORY": "animation"])
         cartoonModeOpens("category")
+    }
+
+    /// The panel closes with Done, the phone's sheet with its Show button.
+    private func closeFilters() {
+        let show = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Show '")).firstMatch
+        let button = show.exists ? show : app.buttons["Done"].firstMatch
+        button.tap(); sleep(2)
+        XCTAssertFalse(button.exists, "the filters close")
+    }
+
+    /// iOS-DESIGN §4.2a: filters combine, a list's count is the grid it opens,
+    /// and a set filter is removed by its own chip.
+    func test_49_filtersCombine() {
+        func titles() -> Int {
+            let t = app.staticTexts.matching(NSPredicate(format: "label ENDSWITH ' titles'")).firstMatch
+            return Int(t.label.filter(\.isNumber)) ?? -1
+        }
+        /// Choose a value and return the count its row promised.
+        func choose(_ facet: String, _ value: String) -> Int {
+            app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", facet + ",")).firstMatch.tap(); sleep(1)
+            let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", value + ",")).firstMatch
+            XCTAssertTrue(row.waitForExistence(timeout: 6), "\(value) is offered")
+            let promised = Int(row.label.filter(\.isNumber)) ?? -2
+            snap("filters-\(facet)-list")
+            row.tap(); sleep(2)
+            return promised
+        }
+        launch(["AW_NO_SYNC": "1"])
+        goTab("Browse")
+        let all = titles()
+        snap("filters-0-browse")
+        app.buttons["Filters"].firstMatch.tap(); sleep(2)
+        snap("filters-1-open")
+        let drama = choose("Genre", "Drama")
+        snap("filters-2-drama")
+        // The panel once put its own bar over Browse and opened its lists behind itself.
+        XCTAssertTrue(app.navigationBars["Browse"].exists, "Browse keeps its own title")
+        XCTAssertFalse(app.navigationBars["Filters"].exists, "the panel has no bar on the page")
+        let both = choose("Theme", "Pre-code")
+        XCTAssertLessThan(both, drama, "the Theme list is counted under Drama")
+        closeFilters()
+        XCTAssertEqual(titles(), both, "the grid holds what its list promised")
+        snap("filters-3-both")
+        app.buttons["Remove Drama"].firstMatch.tap(); sleep(2)
+        XCTAssertGreaterThan(titles(), both, "removing a filter widens the grid")
+        snap("filters-4-removed")
+        app.buttons["Remove Pre-code"].firstMatch.tap(); sleep(2)
+        XCTAssertEqual(titles(), all, "with nothing set, everything is back")
+        XCTAssertGreaterThan(all, 20_000)
     }
 
     /// iOS-DESIGN §8.7b. Needs one finished download (AW_DOWNLOAD_AUDIT=prepare).

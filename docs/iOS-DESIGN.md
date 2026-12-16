@@ -379,7 +379,7 @@ List rows that contain two tap targets use `.borderless` so both hit-test
 versa.
 
 4.2 **Native controls only.** Scopes = segmented `Picker` (Browse; Channels at compact width, §2.5c — Library is a list of places, §2.7).
-Facets/sort = a toolbar `Menu` of Pickers (Browse's filter menu). Forms =
+Facets and sort = the filter row (§4.2a); a pushed grid's sort is a toolbar `Menu`. Forms =
 `Form`/`Section` (Settings, Create Channel). Search = `.searchable` with
 `.navigationBarDrawer(displayMode: .always)` + a ~180 ms debounced
 `.task(id: query)`. Sharing = the `share`
@@ -388,16 +388,20 @@ action over `presentsShareSheet()` (`ShareSheet_iOS.swift`), never `ShareLink`
 `ContentUnavailableView` (every list/grid/sheet declares loading · loaded ·
 empty · error — `universal-feature-states`).
 
-4.2a **Browse's filters are chips you can see.** Owner, 2026-09-27, on Browse's
-"many different tabs with different, sometimes competing, purposes." Measured on
-the iPhone 12: every facet and the sort lived behind one unlabeled toolbar icon,
-so nothing on screen said what the grid held. Under the Films / TV /
-Collections scope, a horizontally scrolling row of capsule chips — Type,
-Decade, Length, Sort, Keyword, Studio — each a native `Menu` naming its current
-value ("Silent", "1920s", "Sort: Popular"); a chip that narrows the grid is
-filled with the brand color, and **Clear** leads the row once anything is set
-(the end of the row is off a 390pt screen). Keyword and Studio still push their
-own grid (Decision 046). The same chips at regular width.
+4.2a **Browse's filters combine, and what is set is on screen** (2026-12-16; it
+replaces the 2026-09-27 row of six menu chips, whose Keyword and Studio opened a
+different grid and dropped the other filters). Under the scope, one row
+(`FilterBar`): **Filters**, **Sort: Popular**, then a chip for each filter that is
+set, which removes it. Filters opens `filterInspector`: Type, Genre, Decade,
+Length, Theme and Studio with their values, each opening its list in place. A list
+offers only values that give results under the others, with the count; the films
+change at once. It is a sheet on a phone, closed by its one orange button ("Show
+156 titles"), and at regular width the system's trailing panel beside the films.
+TV offers Genre and Decade. Why (tvOS-DESIGN §5.5 has the research): Baymard's
+testing says a phone's filters need their own layer and that set filters must stay
+visible, never a bare number. **No `NavigationStack` inside an inspector**: its bar
+and pushed pages attach to the page underneath, which put "Filters" over Browse
+and opened the Genre list behind the sheet while every tap test passed.
 
 4.2b **Search leads with films, and filters once.** Measured on the iPhone 12:
 "keaton" opened on four episode rows (one a Saturday Night Live sketch with
@@ -609,9 +613,19 @@ one meta line at most (the touch analog of tvOS-DESIGN §4.2).
 secondary subtitle**, padded horizontal — the one shelf-header pattern,
 everywhere (Home, Detail, Cartoon).
 
+6.5 **One poster grid** (`[GridItem].posterGrid`, 2026-12-16). Tiles fill the
+width: three across on every phone, about eight at regular width. A grid tile is
+`PosterTile(width: nil)`; only a shelf tile has a width. The year sits directly
+under its title, and the spare line of a one-line title falls below both.
+
 ---
 
 ## §7 — Color & materials (binding)
+
+7.1a **Three buttons and one chip** (owner, 2026-12-16, the quiet cinematheque;
+tvOS-DESIGN §5.3). One **primary** per page, `.borderedProminent` tinted
+`Brand.primary`, never blue and never a category color. Everything else is neutral.
+A chip is `ChipStyle`: neutral, inverted when it is on, 44pt to touch.
 
 7.1 **Brand vs semantic split is absolute** (Decision 013, tvOS-DESIGN §5.1).
 Chrome and CTAs use `Brand.primary` (`#FF5C35`) / `Brand.accent` (`#0047FF`)

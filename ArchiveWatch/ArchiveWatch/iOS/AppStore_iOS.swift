@@ -193,6 +193,16 @@ final class AppStore {
         db?.browseCount(contentType: contentType, decade: decade, genre: genre, year: year,
                         runtime: runtime) ?? 0
     }
+    func browse(_ facets: CatalogFacets, year: Int? = nil, sort: CatalogDB.Sort,
+                limit: Int, offset: Int = 0) -> [Catalog.Item] {
+        db?.browse(facets, year: year, sort: sort, limit: limit, offset: offset) ?? []
+    }
+    func browseCount(_ facets: CatalogFacets, year: Int? = nil) -> Int {
+        db?.browseCount(facets, year: year) ?? 0
+    }
+    func facetOptions(_ facet: CatalogFacet, given facets: CatalogFacets) -> [FacetOption] {
+        db?.facetOptions(facet, given: facets) ?? []
+    }
     func search(_ q: String) -> [Catalog.Item] { db?.search(q) ?? [] }
     func seriesCard(seriesID: String) -> Catalog.Item? { db?.seriesCard(slug: seriesID) }
     func byPerson(_ name: String) -> [Catalog.Item] { db?.byPerson(name) ?? [] }
@@ -237,11 +247,6 @@ final class AppStore {
     func decadeCounts() -> [Int: Int] { db?.decadeCounts() ?? [:] }
     func topDirectors() -> [(name: String, count: Int)] { db?.topDirectors() ?? [] }
     func byDirector(_ name: String) -> [Catalog.Item] { db?.byDirector(name, homeOnly: true) ?? [] }
-    func topGenres() -> [String] { db?.topGenres() ?? [] }
-    func topKeywords() -> [String] { db?.topKeywords() ?? [] }       // Decision 046
-    func topStudios() -> [String] { db?.topStudios() ?? [] }         // Decision 046
-    func byKeyword(_ keyword: String) -> [Catalog.Item] { db?.byKeyword(keyword) ?? [] }
-    func byStudio(_ studio: String) -> [Catalog.Item] { db?.byStudio(studio) ?? [] }
     func randomPlayable(contentType: String? = nil) -> Catalog.Item? {
         db?.randomPlayable(contentType: contentType)
     }

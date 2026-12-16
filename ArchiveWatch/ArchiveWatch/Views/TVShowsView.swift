@@ -32,31 +32,8 @@ struct TVShowsView: View {
                      : Array(repeating: GridItem(.fixed(240), spacing: 32), count: 6)
     }
 
-    private func shows(_ f: CatalogFacets) -> [Catalog.Item] {
-        store.dbSeriesCards().filter { it in
-            if let d = f.decade, it.decade != d { return false }
-            if let g = f.genre, !it.genres.contains(g) { return false }
-            return true
-        }
-    }
-
-    /// The few hundred series cards are already in memory, so their filter
-    /// lists are counted here, by the same rule as `CatalogDB.facetOptions`.
-    private func options(_ facet: CatalogFacet) -> [FacetOption] {
-        var rest = facets
-        rest[facet] = nil
-        var counts: [String: Int] = [:]
-        for show in shows(rest) {
-            let values = facet == .genre ? Array(Set(show.genres)) : show.decade.map { [String($0)] } ?? []
-            for value in values { counts[value, default: 0] += 1 }
-        }
-        let all = counts.map { FacetOption(value: $0.key, count: $0.value) }
-        return facet == .decade ? all.sorted { $0.value < $1.value }
-                                : all.sorted { ($1.count, $0.value) < ($0.count, $1.value) }
-    }
-
     private func computeItems() -> [Catalog.Item] {
-        let pool = shows(facets)
+        let pool = SeriesFacets.shows(store.dbSeriesCards(), matching: facets)
         switch sort {
         case .popular:
             // The query's own order: demoted shows last, designed art first,
@@ -87,7 +64,8 @@ struct TVShowsView: View {
     var body: some View {
         HStack(alignment: .top, spacing: 40) {
             if filtersShown {
-                FilterPanel(facets: [.genre, .decade], options: options,
+                FilterPanel(facets: SeriesFacets.facets,
+                            options: { SeriesFacets.options($0, in: store.dbSeriesCards(), given: facets) },
                             selection: $facets, close: closeFilters)
                     .padding(.top, 24)
                     .transition(.opacity.combined(with: .move(edge: .leading)))

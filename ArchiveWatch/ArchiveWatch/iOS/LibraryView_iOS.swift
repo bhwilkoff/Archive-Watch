@@ -78,7 +78,8 @@ struct LibraryView: View {
         }
     }
 
-    private let cols = [GridItem(.adaptive(minimum: 110), spacing: 14)]
+    @Environment(\.horizontalSizeClass) private var hSize
+    private var cols: [GridItem] { .posterGrid(hSize) }
 
     var body: some View {
         Group {
@@ -362,7 +363,7 @@ struct LibraryView: View {
             ScrollView {
                 LazyVGrid(columns: cols, spacing: 18) {
                     ForEach(items) { item in
-                        Button { router.openDetail(item) } label: { PosterTile(item: item) }
+                        Button { router.openDetail(item) } label: { PosterTile(item: item, width: nil) }
                             .buttonStyle(.plain)
                     }
                 }.padding()
