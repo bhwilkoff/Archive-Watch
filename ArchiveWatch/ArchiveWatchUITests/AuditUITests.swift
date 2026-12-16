@@ -1201,6 +1201,40 @@ final class AuditUITests: XCTestCase {
         return best
     }
 
+    /// A save that fails says why and offers Settings; it had said "Saved".
+    /// The clip it makes is deleted.
+    func test_53_clipSaveTellsTheTruth() {
+        baseEnv = ["AW_NO_SYNC": "1", "AW_MUTE": "1", "AW_FAIL_SAVE": "1"]
+        let rows = app.buttons.matching(NSPredicate(format: "label == 'Share Clip'"))
+        func openClips() {
+            goTab("Library")
+            app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Clips'")).firstMatch.tap(); sleep(2)
+        }
+        launch(); openClips()
+        let before = rows.count
+        launch(["AW_START_ITEM": "steamboat-willie_1928"])
+        let more = app.buttons["detail.more"].firstMatch
+        XCTAssertTrue(more.waitForExistence(timeout: 20)); more.tap()
+        app.buttons["Create a Clip"].firstMatch.tap()
+        let create = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Create ' AND label != 'Create a Clip'")).firstMatch
+        XCTAssertTrue(create.waitForExistence(timeout: 30))
+        for _ in 0..<40 where !(create.exists && create.isEnabled) { sleep(1) }
+        _ = scrollIntoView(create)
+        create.tap()
+        let save = app.buttons["Save"].firstMatch
+        guard save.waitForExistence(timeout: 150) else { XCTFail("the clip was not made"); return }
+        save.tap(); sleep(2)
+        snap("clip-save-refused")
+        XCTAssertFalse(app.buttons["Saved"].exists, "a refused save is not called Saved")
+        XCTAssertTrue(app.buttons["Open Settings"].exists && save.isEnabled, "the reason, the way out, and another try")
+        launch(); openClips()
+        guard rows.count == before + 1 else { XCTFail("the test clip's row"); return }
+        app.cells.containing(NSPredicate(format: "label CONTAINS 'Steamboat Willie'")).firstMatch.press(forDuration: 1.3)
+        app.buttons["Delete Clip"].firstMatch.tap(); sleep(2)
+        XCTAssertEqual(rows.count, before, "CLEANUP FAILED: the test clip is still in the Library")
+        app.terminate()
+    }
+
     // MARK: - T3 playback depth (resume, captions, PiP) on A14
 
     /// Resume: play, leave, come back. Continue Watching is the shelf that

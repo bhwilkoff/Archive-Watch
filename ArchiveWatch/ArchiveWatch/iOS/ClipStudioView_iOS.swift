@@ -307,10 +307,15 @@ final class ClipStudioModel {
         try? ctx.save()
     }
 
-    func saveToPhotos() async {
-        guard let url = resultURL else { return }
-        do { try await ClipExporter.shared.saveToPhotos(url, format: format) }
-        catch { errorMessage = error.localizedDescription }
+    /// -> why it was not saved, or nil when it was.
+    func saveToPhotos() async -> Error? {
+        guard let url = resultURL else { return ClipExportError.exportFailed }
+        #if DEBUG
+        // Harness door: a save that is refused, without refusing one on the phone.
+        if ProcessInfo.processInfo.environment["AW_FAIL_SAVE"] != nil { return ClipExportError.photoPermissionDenied }
+        #endif
+        do { try await ClipExporter.shared.saveToPhotos(url, format: format); return nil }
+        catch { return error }
     }
 
     func autoCaption() async {
@@ -360,6 +365,8 @@ struct ClipStudioView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var model: ClipStudioModel
     @State private var saved = false
+    /// Why the clip is not in Photos: the button had said "Saved" whatever happened.
+    @State private var saveError: Error?
     @Environment(\.horizontalSizeClass) private var hSize
 
     init(source: ClipSource) { _model = State(initialValue: ClipStudioModel(source: source)) }
@@ -526,7 +533,7 @@ struct ClipStudioView: View {
             if let url = model.resultURL {
                 resultPreview(url)
                 HStack(spacing: 12) {
-                    Button { Task { await model.saveToPhotos(); saved = true } } label: {
+                    Button { Task { saveError = await model.saveToPhotos(); saved = saveError == nil } } label: {
                         Label(saved ? "Saved" : "Save", systemImage: saved ? "checkmark" : "square.and.arrow.down")
                             .frame(maxWidth: .infinity)
                     }.secondaryButton().controlSize(.large).disabled(saved)
@@ -534,7 +541,15 @@ struct ClipStudioView: View {
                         Label("Share", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
                     }.primaryButton().controlSize(.large)
                 }
-                Button("Make another") { saved = false; model.phase = .editing }
+                if let saveError {
+                    Text(saveError.localizedDescription).font(.subheadline).multilineTextAlignment(.center)
+                    if case ClipExportError.photoPermissionDenied = saveError {
+                        Button("Open Settings") {
+                            if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                        }.secondaryButton()
+                    }
+                }
+                Button("Make another") { saved = false; saveError = nil; model.phase = .editing }
                     .font(.subheadline).foregroundStyle(.secondary)
                 attribution
             }

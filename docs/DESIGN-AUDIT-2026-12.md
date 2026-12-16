@@ -105,12 +105,13 @@ sizes or opacity steps. Each screen therefore made its own:
 - [ ] B25 Android TV: Home took 16 to 30 s to appear on the Google TV and Channels as long (debug build; 6.3 s of it opening the catalog). Measure the release build before judging it. seen
 
 ### C. States and honesty
-- [ ] C1 iOS Clip Studio says "Saved" when saving failed; Android never shows its save error. code
+- [x] C1 iOS Clip Studio says "Saved" when saving failed; Android never shows its save error. code
 - [ ] C2 Missing loading, empty or retry states: Collections, Cartoon Mode, schedules, series errors, first search. code
-- [ ] C3 iOS Cartoon and channel error covers have no close button. code
-- [ ] C4 Android TV player: every subtitle track shows a check. code
-- [ ] C5 tvOS idle screensaver can start while someone is browsing (off by default). code
+- [x] C3 iOS Cartoon and channel error covers have no close button. code
+- [x] C4 Android TV player: every subtitle track shows a check. code
+- [x] C5 tvOS idle screensaver can start while someone is browsing (off by default). code
 - [ ] C6 One name per thing across entry, page and platform. code
+- [ ] C7 Subtitle files that are not what they say: in the 58 tracks of films with two or more, 16 marked English do not read as English and 28 are not UTF-8 (Moulin Rouge's "English" is Russian and its "Spanish" is another film's). 2,441 English tracks come from archive.org and have not been read this way. Some of the 16 are near-empty or silent-film files, so each needs its words looked at. Fix in the pipeline. measured
 
 ### D. Before any release build
 - [x] D1 (run `tools/seed_from_live.py` again just before the build) The catalog bundled in every app still holds titles removed on copyright claims
@@ -379,3 +380,17 @@ when a person could use every control on it.
   main thread. Fixed; `test_52` runs the launch end to end (row, page, permission, the
   reminder, its tap, off again) and passes.
 - The cleaned titles are live: 204 suspects of 52,616, from 2,049.
+
+### Tick 18: what a screen says is true (1.50.3)
+- C1 Clip Studio: a save that fails says why and offers Settings. iPhone **verified**
+  (`test_53`, a refused save, the test clip deleted after); Android **built**.
+- C3 A full-screen cover with nothing to play has Close. **Built**, not seen.
+- C4 Android: one subtitle track is checked, the one on screen, and a file fetched with Get
+  Subtitles is in the list. Google TV **verified**: English, then Portuguese chosen and its
+  lines drawn. Phone list **built**.
+- C5 Apple TV's idle screensaver had never come: its loop read a `scenePhase` frozen at
+  "inactive" when the app started. It reads the app's state now, and any press or swipe on
+  the remote starts the count again. **Verified** both ways at 60 s (`AW_IDLE`): still, the
+  wall came; a press every 11 s for 110 s, it did not. Two of my own explanations were
+  wrong before the app was made to print what it saw.
+- Found on the way: C7, subtitle files in the wrong language.

@@ -372,18 +372,20 @@ fun ClipStudioScreen(container: AppContainer, nav: Nav, archiveID: String) {
                         aspect = aspect,
                         title = current.title,
                         saved = saved,
+                        error = error,
                         onSave = {
                             val out = resultFile ?: return@ResultPhase
                             scope.launch {
                                 val ok = withContext(Dispatchers.IO) { saveToGallery(context, out) }
-                                if (ok) saved = true else error = "Couldn't save to your gallery."
+                                error = if (ok) null else "Couldn't save to your gallery."
+                                saved = ok
                             }
                         },
                         onShare = {
                             val out = resultFile ?: return@ResultPhase
                             shareClip(context, out)
                         },
-                        onMakeAnother = { saved = false; phase = Phase.EDITING },
+                        onMakeAnother = { saved = false; error = null; phase = Phase.EDITING },
                         onDone = { nav.pop() },
                     )
                 }
@@ -768,6 +770,7 @@ private fun ResultPhase(
     aspect: ClipAspect,
     title: String,
     saved: Boolean,
+    error: String?,
     onSave: () -> Unit,
     onShare: () -> Unit,
     onMakeAnother: () -> Unit,
@@ -815,6 +818,9 @@ private fun ResultPhase(
                 Spacer(Modifier.width(8.dp))
                 Text("Share")
             }
+        }
+        error?.let {
+            Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
         }
         TextButton(onClick = onMakeAnother) { Text("Make another") }
         Text(

@@ -77,7 +77,7 @@ struct CartoonView: View {
             if let player = PlayerView(lineup: box.items, startOffset: 0) {
                 player.ignoresSafeArea()
             } else {
-                ContentUnavailableView("No cartoons available", systemImage: "tv.slash")
+                CoverUnavailable(title: "No cartoons available")
             }
         }
     }

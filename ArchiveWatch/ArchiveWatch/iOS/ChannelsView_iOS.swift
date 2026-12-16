@@ -128,7 +128,7 @@ struct ChannelsView: View {
             } else if let player = PlayerView(lineup: box.items, startOffset: box.startOffset) {
                 player.ignoresSafeArea()
             } else {
-                ContentUnavailableView("Channel unavailable", systemImage: "tv.slash")
+                CoverUnavailable(title: "Channel unavailable")
             }
         }
         .sheet(isPresented: $showCreate, onDismiss: rebuild) { CreateChannelSheet() }
@@ -373,7 +373,7 @@ private struct SurfPlayer: View {
                     .id(lineup.id)
                     .ignoresSafeArea()
             } else {
-                ContentUnavailableView("Channel unavailable", systemImage: "tv.slash")
+                CoverUnavailable(title: "Channel unavailable")
             }
             strip
                 .opacity(chrome.visible ? 1 : 0)
@@ -823,7 +823,7 @@ struct ChannelScheduleView: View {
             if let player = PlayerView(lineup: box.items, startOffset: box.startOffset) {
                 player.ignoresSafeArea()
             } else {
-                ContentUnavailableView("Channel unavailable", systemImage: "tv.slash")
+                CoverUnavailable(title: "Channel unavailable")
             }
         }
     }

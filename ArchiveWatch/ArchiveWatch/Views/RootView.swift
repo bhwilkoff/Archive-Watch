@@ -64,14 +64,22 @@ struct RootView: View {
     // #83 idle screensaver. Opt-in (store.screensaverIdleEnabled) and gated on
     // !isPlayingVideo so it can NEVER appear over a video. Counts 30s ticks of
     // low activity; resets on tab switch, scene change, or playback start/stop.
-    @State private var idleSeconds = 0
+    /// A reference, so that counting does not redraw the app.
+    private final class IdleClock { var seconds = 0 }
+    @State private var idle = IdleClock()
     @State private var showSaver = false
     // Screenshot/dev affordance only (AW_START_CHANNEL): opens a channel-context
     // player to verify the VHS overlay over live video. No-op in production.
     @State private var devChannelItems: [Catalog.Item] = []
     @State private var showDevChannel = false
     @State private var showCaptionDiag = false
-    private let idleThreshold = 300   // 5 minutes
+    #if DEBUG
+    /// Harness door: AW_IDLE=<seconds> turns the idle screensaver on, that soon.
+    private static let idleDoor = ProcessInfo.processInfo.environment["AW_IDLE"].flatMap(Int.init)
+    #else
+    private static let idleDoor: Int? = nil
+    #endif
+    private let idleThreshold = idleDoor ?? 300   // 5 minutes
 
     var body: some View {
         // Tabs are split into builder groups; one 12-tab TabView closure trips the
@@ -301,16 +309,21 @@ struct RootView: View {
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(30))
                 if Task.isCancelled { break }
-                guard store.screensaverIdleEnabled, !store.isPlayingVideo,
-                      scenePhase == .active, !showSaver else { idleSeconds = 0; continue }
-                idleSeconds += 30
-                if idleSeconds >= idleThreshold { idleSeconds = 0; showSaver = true }
+                guard store.screensaverIdleEnabled || Self.idleDoor != nil, !store.isPlayingVideo,
+                      // Not scenePhase: this closure keeps the value it had at launch,
+                      // "inactive", and the screensaver never came.
+                      UIApplication.shared.applicationState == .active, !showSaver else { idle.seconds = 0; continue }
+                idle.seconds += 30
+                if idle.seconds >= idleThreshold { idle.seconds = 0; showSaver = true }
             }
         }
-        .onChange(of: router.tab) { _, _ in idleSeconds = 0 }
-        .onChange(of: store.isPlayingVideo) { _, _ in idleSeconds = 0 }
-        .onChange(of: scenePhase) { _, _ in idleSeconds = 0 }
-        .onChange(of: showSaver) { _, shown in if !shown { idleSeconds = 0 } }
+        // Any press or swipe on the remote is someone being here: only a change
+        // of tab had counted, so five minutes of browsing was an empty room.
+        .background { RemoteActivity { idle.seconds = 0 } }
+        .onChange(of: router.tab) { _, _ in idle.seconds = 0 }
+        .onChange(of: store.isPlayingVideo) { _, _ in idle.seconds = 0 }
+        .onChange(of: scenePhase) { _, _ in idle.seconds = 0 }
+        .onChange(of: showSaver) { _, shown in if !shown { idle.seconds = 0 } }
     }
 
     /// Route a Siri/Shortcuts request into the live navigation state.
@@ -514,3 +527,38 @@ extension View {
 }
 
 #endif
+
+/// Hears every press and swipe on the remote without taking any.
+private struct RemoteActivity: UIViewRepresentable {
+    let heard: () -> Void
+
+    func makeUIView(context: Context) -> Probe { Probe(heard) }
+    func updateUIView(_ view: Probe, context: Context) {}
+
+    final class Probe: UIView {
+        private let listener: Listener
+        init(_ heard: @escaping () -> Void) {
+            listener = Listener(heard)
+            super.init(frame: .zero)
+            isUserInteractionEnabled = false
+        }
+        @available(*, unavailable) required init?(coder: NSCoder) { nil }
+        override func willMove(toWindow new: UIWindow?) {
+            window?.removeGestureRecognizer(listener)
+            new?.addGestureRecognizer(listener)
+        }
+    }
+
+    final class Listener: UIGestureRecognizer {
+        private let heard: () -> Void
+        init(_ heard: @escaping () -> Void) {
+            self.heard = heard
+            super.init(target: nil, action: nil)
+            cancelsTouchesInView = false
+            allowedPressTypes = [UIPress.PressType.upArrow, .downArrow, .leftArrow, .rightArrow, .select, .menu, .playPause]
+                .map { NSNumber(value: $0.rawValue) }
+        }
+        override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent) { heard(); state = .failed }
+        override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) { heard(); state = .failed }
+    }
+}

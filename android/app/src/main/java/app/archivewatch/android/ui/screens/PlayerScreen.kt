@@ -1269,9 +1269,8 @@ private fun PhonePlayerOptionsSheet(
     var textOff by remember {
         mutableStateOf(player.trackSelectionParameters.disabledTrackTypes.contains(C.TRACK_TYPE_TEXT))
     }
-    var textLang by remember {
-        mutableStateOf(player.trackSelectionParameters.preferredTextLanguages.firstOrNull() ?: "en")
-    }
+    val tracks = remember(spec.id) { subtitleTracks(player) }
+    var shownTrack by remember { mutableStateOf(shownSubtitle(player)) }
     var versions by remember {
         mutableStateOf<List<app.archivewatch.android.data.ArchiveVersions.Version>?>(null)
     }
@@ -1350,7 +1349,7 @@ private fun PhonePlayerOptionsSheet(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 4.dp),
             )
-            if (captions.isEmpty()) {
+            if (tracks.isEmpty()) {
                 Text(
                     "No subtitles are published for this copy. Use Get Subtitles on the title page.",
                     style = MaterialTheme.typography.bodyMedium,
@@ -1367,20 +1366,14 @@ private fun PhonePlayerOptionsSheet(
                         textOff = true
                     },
                 )
-                captions.forEach { c ->
+                tracks.forEach { t ->
                     ListItem(
-                        headlineContent = { Text(c.displayLabel) },
-                        leadingContent = {
-                            RadioButton(selected = !textOff && textLang == c.lang, onClick = null)
-                        },
+                        headlineContent = { Text(t.label.orEmpty()) },
+                        leadingContent = { RadioButton(selected = !textOff && shownTrack == t.label, onClick = null) },
                         modifier = Modifier.clickable {
-                            player.trackSelectionParameters = player.trackSelectionParameters
-                                .buildUpon()
-                                .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
-                                .setPreferredTextLanguage(c.lang)
-                                .build()
+                            chooseSubtitle(player, t)
                             textOff = false
-                            textLang = c.lang
+                            shownTrack = t.label
                         },
                     )
                 }
@@ -1486,6 +1479,8 @@ private fun TvPlayerOptionsPanel(
     var textOff by remember {
         mutableStateOf(player.trackSelectionParameters.disabledTrackTypes.contains(C.TRACK_TYPE_TEXT))
     }
+    val tracks = remember(spec.id) { subtitleTracks(player) }
+    var shownTrack by remember { mutableStateOf(shownSubtitle(player)) }
     LaunchedEffect(spec.id) {
         if (spec.queue.isEmpty()) {
             versions = if (app.archivewatch.android.studio.StudioRoomCopy.isActive(spec.id)) null else app.archivewatch.android.data.ArchiveVersions.list(spec.id, spec.url)
@@ -1571,7 +1566,7 @@ private fun TvPlayerOptionsPanel(
                         }
                     }
                 }
-                if (captions.isNotEmpty()) {
+                if (tracks.isNotEmpty()) {
                     item(key = "subs-head") {
                         Text("Subtitles", style = MaterialTheme.typography.labelLarge,
                             color = Color(0xFF9A9A9A), modifier = Modifier.padding(top = 10.dp))
@@ -1583,15 +1578,12 @@ private fun TvPlayerOptionsPanel(
                             textOff = true
                         }
                     }
-                    items(captions.size, key = { "sub" + it }) { i ->
-                        val c = captions[i]
-                        TvMenuRow(c.displayLabel, if (!textOff) "✓" else null, null) {
-                            player.trackSelectionParameters = player.trackSelectionParameters
-                                .buildUpon()
-                                .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
-                                .setPreferredTextLanguage(c.lang)
-                                .build()
+                    items(tracks.size, key = { "sub" + it }) { i ->
+                        val t = tracks[i]
+                        TvMenuRow(t.label.orEmpty(), if (!textOff && shownTrack == t.label) "✓" else null, null) {
+                            chooseSubtitle(player, t)
                             textOff = false
+                            shownTrack = t.label
                         }
                     }
                 }
@@ -1741,6 +1733,30 @@ private fun UpNextCard(
         }
     }
     if (isTv) LaunchedEffect(Unit) { runCatching { playFocus.requestFocus() } }
+}
+
+/** The subtitle tracks this copy really has: the published ones and the file the
+ *  viewer fetched, which the menus had never listed. */
+private fun subtitleTracks(player: Player): List<MediaItem.SubtitleConfiguration> =
+    player.currentMediaItem?.localConfiguration?.subtitleConfigurations.orEmpty()
+
+/** The label of the track on screen. By label, not language: a film can carry two
+ *  English ones. */
+private fun shownSubtitle(player: Player): String? =
+    player.currentTracks.groups.firstOrNull { it.type == C.TRACK_TYPE_TEXT && it.isSelected }?.let { g ->
+        (0 until g.length).firstOrNull { g.isTrackSelected(it) }?.let { g.getTrackFormat(it).label }
+    }
+
+private fun chooseSubtitle(player: Player, track: MediaItem.SubtitleConfiguration) {
+    val params = player.trackSelectionParameters.buildUpon()
+        .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
+        .setPreferredTextLanguage(track.language)
+    for (g in player.currentTracks.groups.filter { it.type == C.TRACK_TYPE_TEXT }) {
+        val i = (0 until g.length).firstOrNull { g.getTrackFormat(it).label == track.label } ?: continue
+        params.setOverrideForType(androidx.media3.common.TrackSelectionOverride(g.mediaTrackGroup, i))
+        break
+    }
+    player.trackSelectionParameters = params.build()
 }
 
 /**
