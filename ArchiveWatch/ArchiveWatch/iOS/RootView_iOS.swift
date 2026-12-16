@@ -477,7 +477,7 @@ struct RootView: View {
                 }
                 // load() is memoized and runs once per process; without this a
                 // resumed app keeps serving its cold-launch catalog.
-                Task { await store.refreshCatalogIfStale() }
+                Task { await store.returned() }
             }
             // Keyed on scenePhase deliberately: an unkeyed .task captures the
             // View struct once, so the `scenePhase` it read was frozen at

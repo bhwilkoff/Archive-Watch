@@ -41,12 +41,10 @@ struct ContentView: View {
         // second Apple TV picks up changes made on the first), and arm the
         // What's New background refresh when leaving.
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background { BackgroundRefresh.schedule() }
+            if phase == .background { BackgroundRefresh.schedule(); store.left() }
             else if phase == .active {
                 Task { await CloudKitSyncService.shared.sync(modelContext) }
-                // The launch download runs once per process; without this an
-                // app resumed after days keeps serving its cold-launch catalog.
-                Task { await store.refreshCatalogIfStale() }
+                Task { await store.returned() }
             }
         }
         // #11b live sync: a gentle periodic pull while in use, so two TVs left on

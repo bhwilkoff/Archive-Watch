@@ -138,46 +138,89 @@ final class LocalMediaServer: @unchecked Sendable {
 
     // MARK: Listener
 
+    /// The port films were handed. A restart asks for it again, so a film paused
+    /// before the app was suspended keeps a URL that works.
+    private var lastPort: UInt16 = 0
+
     private func startLocked() {
         guard listener == nil else { return }
+        if let p = NWEndpoint.Port(rawValue: lastPort), lastPort != 0, openLocked(on: p) { return }
+        _ = openLocked(on: .any)
+    }
+
+    private func openLocked(on wanted: NWEndpoint.Port) -> Bool {
         do {
             let params = NWParameters.tcp
             params.requiredInterfaceType = .loopback
             params.allowLocalEndpointReuse = true
-            let l = try NWListener(using: params, on: .any)
+            let l = try NWListener(using: params, on: wanted)
             let ready = DispatchSemaphore(value: 0)
             l.newConnectionHandler = { [weak self] conn in
                 self?.handle(conn)
             }
-            l.stateUpdateHandler = { [weak self] state in
-                let server = self   // a constant, not the captured weak var
+            l.stateUpdateHandler = { [weak self, weak l] state in
+                let server = self, l = l   // constants, not the captured weak vars
                 switch state {
                 case .ready:
-                    let p = l.port?.rawValue ?? 0
-                    server?.queue.async { server?.port = p }
-                    awdiag("AWPROXY listening on 127.0.0.1:%d", Int(p))
+                    awdiag("AWPROXY listening on 127.0.0.1:%d", Int(l?.port?.rawValue ?? 0))
                     ready.signal()
                 case .failed(let err):
                     awdiag("AWPROXY listener failed: %@", "\(err)")
-                    server?.queue.async { server?.listener = nil; server?.port = 0 }
+                    server?.queue.async {
+                        // Only its own: a restart may already have replaced it.
+                        guard let server, let l, server.listener === l else { return }
+                        server.listener = nil; server.port = 0
+                    }
                     ready.signal()
                 default: break
                 }
             }
             l.start(queue: listenerQueue)
-            listener = l
-            // Wait for readiness (bounded) so the FIRST proxyURL call
-            // returns a complete URL. Safe: the handler runs on
-            // listenerQueue, not the registry queue this method holds —
-            // but it writes `port` via queue.async onto the HELD queue,
-            // so read the port from the listener directly here.
+            // Wait for readiness (bounded) so the FIRST proxyURL call returns a
+            // complete URL. Safe: the handler runs on listenerQueue, not the
+            // registry queue this method holds.
             _ = ready.wait(timeout: .now() + 2)
-            if port == 0, let p = l.port?.rawValue { port = p }
+            guard case .ready = l.state, let p = l.port?.rawValue, p != 0 else { l.cancel(); return false }
+            listener = l; port = p; lastPort = p
+            return true
         } catch {
             awdiag("AWPROXY failed to start: %@", "\(error)")
-            listener = nil
+            return false
         }
     }
+
+    /// Call when the app comes back. The system takes a suspended app's listening
+    /// socket and does not always say so: `listener` is still there, nothing
+    /// answers, and every film fails until the app is quit (owner, 2026-12-16).
+    /// So it is ASKED, and restarted when it does not answer.
+    func revive() async {
+        let p = queue.sync { lastPort }
+        guard p != 0 else { return }          // never started; the first film starts it
+        if await answers(on: p) { awdiag("AWPROXY on return: answering on %d", Int(p)); return }
+        awdiag("AWPROXY on return: no answer on %d", Int(p))
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["AW_NO_REVIVE"] != nil { return }   // the control
+        #endif
+        queue.sync {
+            listener?.cancel(); listener = nil; port = 0
+            startLocked()
+            awdiag("AWPROXY restarted on %d", Int(port))
+        }
+    }
+
+    private func answers(on p: UInt16) async -> Bool {
+        let c = URLSessionConfiguration.ephemeral
+        c.timeoutIntervalForRequest = 2
+        let session = URLSession(configuration: c)
+        defer { session.finishTasksAndInvalidate() }
+        guard let url = URL(string: "http://127.0.0.1:\(p)/ping") else { return false }
+        return (try? await session.data(from: url)) != nil    // any status is an answer
+    }
+
+    #if DEBUG
+    /// Harness door (AW_FAULT=server): the socket goes and nobody is told.
+    func dropSilently() { queue.sync { listener?.stateUpdateHandler = nil; listener?.cancel() } }
+    #endif
 
     /// Called on the listener's queue; `handlers` belongs to `queue`, the
     /// same queue `connectionEnded` removes from.

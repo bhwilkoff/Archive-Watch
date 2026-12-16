@@ -130,7 +130,14 @@ class CatalogRepository(
             kotlinx.coroutines.delay(SETTLE_AFTER_LAUNCH_MS)
             if (!isStale(ttlMillis)) return
         }
-        refresh()
+        // Until the release has answered: a device waking has no network for its
+        // first seconds, and one try left a resumed app on an old catalog.
+        for (wait in longArrayOf(0, 5_000, 15_000, 60_000, 180_000)) {
+            kotlinx.coroutines.delay(wait)
+            if (!onScreen && wait > 0) return
+            refresh()
+            if (!isStale(ttlMillis) || pendingFile.exists()) return
+        }
     }
 
     /** Set by the app's lifecycle. A new catalog is not swapped in under a viewer. */

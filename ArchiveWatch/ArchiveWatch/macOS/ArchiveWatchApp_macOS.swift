@@ -124,7 +124,7 @@ struct ArchiveWatchMacApp: App {
                     }
                     // load() runs once per process; a Mac left open for days
                     // would otherwise never see a newer catalog.
-                    Task { await store.refreshCatalogIfStale() }
+                    Task { await store.returned() }
                 }
                 // Deep links (archivewatch://item/{id} · /surprise · /random) and
                 // Universal Links (https://archivewatch.org/item/{id}) — the share URLs

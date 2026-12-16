@@ -34,6 +34,7 @@ struct HomeView: View {
     // with the per-shelf id to give each shelf its own permutation.
     @State private var shelfSeed: UInt64 = UInt64.random(in: 0..<UInt64.max)
 
+    @State private var visit = 0
     @State private var heroItems: [Catalog.Item] = []
     // All Home shelves, computed in one render-order pass with a single shared
     // seen-set so no title repeats across any of them (see rebuild()).
@@ -137,6 +138,10 @@ struct HomeView: View {
                 try? await Task.sleep(for: .milliseconds(300))
                 if Task.isCancelled { return }
             }
+            if store.visits != visit {        // hours away: choose afresh
+                visit = store.visits
+                heroSeed = .random(in: 0..<1_000_000); shelfSeed = .random(in: 0..<UInt64.max)
+            }
             let t0 = Date()
             rebuild()
             HomeBuildCache.entry = .init(dataKey: homeDataKey, at: Date(), heroSeed: heroSeed,
@@ -145,7 +150,7 @@ struct HomeView: View {
                                          directors: directorPayloads)
             awdiag("AWPERF home rebuild %.3fs", Date().timeIntervalSince(t0))
         }
-        .task {
+        .task(id: store.visits) {
             if !Showcase.isOn, let id = await Tonight.load() {
                 heroItems = Tonight.lead(heroItems, with: store.dbItem(id))
             }
@@ -161,7 +166,7 @@ struct HomeView: View {
     }
 
     private var homeDataKey: String {
-        "\(store.dbGeneration)-\(store.hideWatchedOnHome)-\(store.completedArchiveIDs.count)-\(store.continueArchiveIDs.count)"
+        "\(store.visits)-\(store.dbGeneration)-\(store.hideWatchedOnHome)-\(store.completedArchiveIDs.count)-\(store.continueArchiveIDs.count)"
     }
 
     @MainActor fileprivate enum HomeBuildCache {

@@ -993,3 +993,23 @@ the system Home screen is the most visible quality failure the app can have.
 15.8 **Budget: ≤5 rows, ≤8 tiles each** (WWDC guidance). The extension is a
 separate ~16 MB process — hand the system image URLs, never decode or resize
 art there, and never block first paint on the network.
+
+## §16 — Coming back (binding; owner, 2026-12-16)
+
+*"I continue to see issues with trying to open the app after a long time away from it
+(multiple hours to multiple days) ... I have to force quit it on the apple tv and load it
+again to get it working again."* A resumed app is checked, never assumed. On every return
+(`AppStore.returned()`; iPhone, iPad and Mac do the same):
+
+1. **The catalog is read**, from both ends of the file. One that does not read is opened
+   again; failing that the app shows its bundled catalog while a whole one downloads.
+2. **The local media server is asked**, not looked up. The system takes a suspended app's
+   listening socket without saying so: measured on an Apple TV 4K, eight minutes away was
+   enough, no failure was reported, and every film failed from then on. No answer, and it
+   restarts on the SAME port, so a paused film keeps its address.
+3. **The refresh is asked until it is answered** (0, 5, 15, 60, 180 s). The television wakes
+   before its network does. A poster that fails for want of a network is asked again too.
+4. **After three hours it is a new visit**: Home is chosen afresh, unless a film is playing.
+
+A new long-lived resource (a socket, an open file, a schedule) joins this list in the change
+that adds it. `AW_FAULT=server|db`, `AW_AWAY_HOURS` and `AW_NO_REVIVE` (the control) reproduce it.

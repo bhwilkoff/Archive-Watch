@@ -114,7 +114,7 @@ sizes or opacity steps. Each screen therefore made its own:
 - [ ] D1 Back after hours or days: the app reopens working, with the current catalog, with no force quit. All apps, Apple TV first. reported
 - [ ] D2 First play: every start reaches a picture or says why, within Decision 077's 30 seconds. reported
 - [ ] D3 Resume: at the saved place, after the app was away, and after the film's network went. reported
-- [ ] D4 A copy that fails: the next working copy plays by itself, at the same place, and is remembered. reported
+- [ ] D4 (code read: one other copy is tried, none for a picture the box cannot decode, never another upload, nothing remembered) A copy that fails: the next working copy plays by itself, at the same place, and is remembered. reported
 - [x] C1 iOS Clip Studio says "Saved" when saving failed; Android never shows its save error. code
 - [ ] C2 Missing loading, empty or retry states: Collections, Cartoon Mode, schedules, series errors, first search. code
 - [x] C3 iOS Cartoon and channel error covers have no close button. code
@@ -423,3 +423,15 @@ when a person could use every control on it.
 - C7: 1,459 unread subtitle files were read: 1,148 published, 302 dropped (no lines, not English,
   another film's), 9 to ask again. Weekly from now on.
 - 1.50.3 did not build for iPhone or Mac; fixed in 1.50.4 with `test_platform_guard`.
+
+### Tick 21: back after hours (D1, 1.51.0; tvOS-DESIGN §16)
+- **Cause, measured** on an Apple TV 4K: eight minutes away and the local media server no
+  longer answered, with no failure reported. Every film on tvOS 27 plays through it, so a
+  resumed film sat on a black screen and a spinner until the app was quit (photographed).
+- Now it is asked on every return and restarted on the same port. **Verified** with the socket
+  killed while away: the same film played on. The same eight minutes with the fix: to re-run.
+- A catalog that cannot be read is replaced at once, not at the next launch. **Verified**: the
+  file cut short while away, back on a whole catalog in 3 s.
+- The refresh asks again (5, 15, 60, 180 s) where one try at waking had been all, on Apple and
+  Android; posters too on Apple TV. After three hours Home and the guide are chosen afresh. **Built**.
+- iPhone, iPad, Mac and Android **built**, not yet run through a long absence.

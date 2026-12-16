@@ -158,9 +158,52 @@ final class AppStore {
                 dbVersion += 1
             }
         }
-        guard let path = await CatalogRefreshService.shared.refreshIfStale(),
-              let full = CatalogDB(path: path) else { return }
-        swap(full, path: path)
+        // Until the release has answered, as on the television (AppStore).
+        for wait in [0, 5, 15, 60, 180] {
+            try? await Task.sleep(for: .seconds(wait))
+            if Task.isCancelled { return }
+            if let path = await CatalogRefreshService.shared.refreshIfStale(),
+               let full = CatalogDB(path: path) {
+                swap(full, path: path)
+                return
+            }
+            if await !CatalogRefreshService.shared.isStale() { return }
+        }
+    }
+
+    // MARK: - Coming back (tvOS-DESIGN §16, the same checks)
+
+    /// Everything a long suspension can take, checked rather than assumed.
+    func returned() async {
+        guard db != nil else { return }
+        if let db, !db.canBeRead { reopenCatalog() }
+        await LocalMediaServer.shared.revive()
+        await refreshCatalogIfStale()
+    }
+
+    private var reopening = false
+
+    private func reopenCatalog() {
+        guard !reopening else { return }
+        reopening = true
+        Task {
+            defer { reopening = false }
+            if let p = dbPath, let again = CatalogDB(path: p), again.canBeRead {
+                swap(again, path: p, reopened: true)
+                return
+            }
+            await CatalogRefreshService.shared.discardCachedDatabase(reason: "unreadable")
+            if let seed = Bundle.main.path(forResource: "seed", ofType: "sqlite"),
+               let seedDB = CatalogDB(path: seed) { swap(seedDB, path: seed) }
+            for wait in [0, 5, 15, 60, 180] {
+                try? await Task.sleep(for: .seconds(wait))
+                if let path = await CatalogRefreshService.shared.downloadDatabase(onlyIfChanged: true),
+                   let full = CatalogDB(path: path), full.canBeRead {
+                    swap(full, path: path)
+                    return
+                }
+            }
+        }
     }
 
     /// The file currently open as `db` — a swap to the SAME file is a no-op,
@@ -168,8 +211,9 @@ final class AppStore {
     /// content that has not changed.
     private(set) var dbPath: String?
 
-    private func swap(_ newDB: CatalogDB, path: String? = nil) {
-        if let path, path == dbPath, db != nil { return }
+    private func swap(_ newDB: CatalogDB, path: String? = nil, reopened: Bool = false) {
+        if let path, path == dbPath, db != nil, !reopened { return }
+        newDB.onUnreadable = { [weak self] in self?.reopenCatalog() }
         newDB.hideAdult = hideAdultContent
         newDB.hiddenTypes = Self.contentTypes(for: hiddenCategories)
         newDB.demotedIDs = Set(featured?.deprioritizedSeries ?? [])

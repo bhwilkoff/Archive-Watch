@@ -236,12 +236,80 @@ final class AppStore {
                 dbGeneration += 1
             }
         }
-        guard let path = await CatalogRefreshService.shared.refreshIfStale(),
-              let fullDB = CatalogDB(path: path),
-              CatalogDB.isPlausibleReplacement(itemCount: fullDB.itemCount,
-                                                replacing: db?.itemCount ?? 0) else { return }
-        swapDB(fullDB, path: path)
-        print("[AppStore] refreshed catalog on resume: \(fullDB.itemCount) items")
+        // Until the release has answered: the first try comes as the television
+        // wakes, often before its network does, and one try left a resumed app on
+        // an old catalog until it was quit (owner, 2026-12-16).
+        for wait in [0, 5, 15, 60, 180] {
+            try? await Task.sleep(for: .seconds(wait))
+            if Task.isCancelled { return }
+            if let path = await CatalogRefreshService.shared.refreshIfStale(),
+               let fullDB = CatalogDB(path: path),
+               CatalogDB.isPlausibleReplacement(itemCount: fullDB.itemCount,
+                                                 replacing: db?.itemCount ?? 0) {
+                swapDB(fullDB, path: path)
+                awdiag("AWDB refreshed on return items=%d", fullDB.itemCount)
+                return
+            }
+            if await !CatalogRefreshService.shared.isStale() { return }
+            awdiag("AWDB refresh had no answer; trying again")
+        }
+    }
+
+    // MARK: - Coming back (tvOS-DESIGN §16)
+
+    /// Bumped when the viewer returns after hours: Home is chosen afresh.
+    private(set) var visits = 0
+    private var leftAt: Date?
+    private static let newVisitAfter: TimeInterval = 3 * 3600
+
+    func left() { leftAt = Date() }
+
+    /// Everything a long suspension can take, checked rather than assumed.
+    func returned() async {
+        guard isReady else { return }
+        var away = leftAt.map { Date().timeIntervalSince($0) } ?? 0
+        leftAt = nil
+        #if DEBUG
+        let env = ProcessInfo.processInfo.environment
+        if let h = env["AW_AWAY_HOURS"].flatMap(Double.init), away > 0 { away = h * 3600 }
+        if env["AW_FAULT"] == "server", away > 0 { LocalMediaServer.shared.dropSilently() }
+        if env["AW_FAULT"] == "db", away > 0, let dbPath { truncate(dbPath, 200_000) }
+        #endif
+        awdiag("AWRETURN away=%.0fs", away)
+        if let db, !db.canBeRead { reopenCatalog() }
+        if away >= Self.newVisitAfter, !isPlayingVideo { visits += 1 }
+        await LocalMediaServer.shared.revive()
+        await refreshCatalogIfStale()
+    }
+
+    private var reopening = false
+
+    /// The open catalog stopped answering. The same file opened again, if it
+    /// reads; else the one in the app, while a whole one downloads.
+    private func reopenCatalog() {
+        guard !reopening else { return }
+        reopening = true
+        Task {
+            defer { reopening = false }
+            if let p = dbPath, let again = CatalogDB(path: p), again.canBeRead {
+                swapDB(again, path: p, reopened: true)
+                awdiag("AWDB reopened the same file")
+                return
+            }
+            await CatalogRefreshService.shared.discardCachedDatabase(reason: "unreadable")
+            if let seed = Bundle.main.path(forResource: "seed", ofType: "sqlite"),
+               let seedDB = CatalogDB(path: seed) { swapDB(seedDB, path: seed) }
+            awdiag("AWDB on the bundled catalog while a new one downloads")
+            for wait in [0, 5, 15, 60, 180] {
+                try? await Task.sleep(for: .seconds(wait))
+                if let path = await CatalogRefreshService.shared.downloadDatabase(onlyIfChanged: true),
+                   let full = CatalogDB(path: path), full.canBeRead {
+                    swapDB(full, path: path)
+                    awdiag("AWDB replaced items=%d", full.itemCount)
+                    return
+                }
+            }
+        }
     }
 
     /// Items assigned to the given shelf id (SQLite, Decision 017).
@@ -260,11 +328,12 @@ final class AppStore {
     /// user nothing new.
     private(set) var dbPath: String?
 
-    func swapDB(_ newDB: CatalogDB, path: String? = nil) {
-        if let path, path == dbPath, db != nil { return }   // same file — nothing to do
+    func swapDB(_ newDB: CatalogDB, path: String? = nil, reopened: Bool = false) {
+        if let path, path == dbPath, db != nil, !reopened { return }   // same file — nothing to do
         newDB.hideAdult = hideAdultContent
         newDB.hiddenTypes = Self.contentTypes(for: hiddenCategories)
         newDB.demotedIDs = Set(featured?.deprioritizedSeries ?? [])
+        newDB.onUnreadable = { [weak self] in self?.reopenCatalog() }
         db = newDB
         ArchiveVersions.mergedIDs = { [weak newDB] id in newDB?.mergedIDs(into: id) ?? [] }
         dbPath = path

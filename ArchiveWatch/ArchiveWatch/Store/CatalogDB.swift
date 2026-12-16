@@ -206,6 +206,22 @@ final class CatalogDB {
     /// than global: each opened file answers for itself, and it keeps the flag
     /// off shared mutable state.
     private var sawCorruption = false
+    /// Told once, on the main actor, when the file behind this handle cannot be
+    /// read. Discarding it and waiting for the next launch left every shelf empty
+    /// until the viewer quit the app (owner, 2026-12-16).
+    var onUnreadable: (@MainActor () -> Void)?
+
+    /// Reads from the far end of the file as well as the near one: a torn
+    /// download opens cleanly and fails only further in.
+    var canBeRead: Bool {
+        for sql in ["SELECT COUNT(*) FROM items", "SELECT json FROM item_json ORDER BY rowid DESC LIMIT 1"] {
+            var stmt: OpaquePointer?
+            guard sqlite3_prepare_v2(handle, sql, -1, &stmt, nil) == SQLITE_OK else { return false }
+            defer { sqlite3_finalize(stmt) }
+            guard sqlite3_step(stmt) == SQLITE_ROW else { return false }
+        }
+        return true
+    }
 
     private func items(_ sql: String, _ binds: [String] = []) -> [Catalog.Item] {
         var stmt: OpaquePointer?
@@ -258,10 +274,10 @@ final class CatalogDB {
         }
         guard !sawCorruption else { return }   // report once, not once per query
         sawCorruption = true
-        print("[CatalogDB] CORRUPT catalog (rc=\(rc)) — discarding the cached copy")
-        // The service is an actor; hop rather than block the read that is
-        // already failing.
-        Task { await CatalogRefreshService.shared.discardCachedDatabase(reason: "sqlite rc=\(rc)") }
+        awdiag("AWDB unreadable catalog rc=%d", Int(rc))
+        // Hop rather than block the read that is already failing.
+        let tell = onUnreadable
+        Task { @MainActor in tell?() }
     }
 
     private func scalarRows(_ sql: String, _ binds: [String] = []) -> [(String, Int)] {

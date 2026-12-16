@@ -33,6 +33,7 @@ actor ImageLoader {
         config.urlCache = URLCache.shared
         config.requestCachePolicy = .returnCacheDataElseLoad
         config.httpMaximumConnectionsPerHost = 8
+        config.timeoutIntervalForRequest = 20
         session = URLSession(configuration: config)
     }
 
@@ -59,7 +60,7 @@ actor ImageLoader {
                 fetchURL = comps.url ?? url
             }
 
-            let (data, response) = try await session.data(from: fetchURL)
+            let (data, response) = try await fetch(fetchURL)
             try Task.checkCancellation()
 
             // Validate BEFORE handing the bytes to ImageIO — non-image
@@ -88,6 +89,19 @@ actor ImageLoader {
         inFlight[key] = task
         defer { inFlight[key] = nil }
         return try await task.value
+    }
+
+    /// A television waking has no network for its first seconds. One try then left
+    /// a page of placeholders for as long as the app stayed open.
+    private func fetch(_ url: URL) async throws -> (Data, URLResponse) {
+        let offline: Set<URLError.Code> = [.notConnectedToInternet, .networkConnectionLost, .cannotFindHost,
+                                           .cannotConnectToHost, .dnsLookupFailed, .timedOut]
+        for wait in [1, 3, 8] {
+            do { return try await session.data(from: url) } catch let e as URLError where offline.contains(e.code) {
+                try await Task.sleep(for: .seconds(wait))
+            }
+        }
+        return try await session.data(from: url)
     }
 
     private static func cacheKey(_ url: URL, targetSize: CGSize, scale: CGFloat) -> String {

@@ -57,7 +57,7 @@ struct ChannelsView: View {
             }
         }
         .background(Color.black.ignoresSafeArea())
-        .task { await load() }
+        .task(id: store.visits) { await load() }
         .task {
             while !Task.isCancelled {
                 let second = Calendar.current.component(.second, from: Date())

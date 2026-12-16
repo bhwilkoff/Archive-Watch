@@ -59,7 +59,8 @@ actor CatalogRefreshService {
     }
 
     /// Throw away a cached catalog the reader could not get through, so the
-    /// next launch re-downloads instead of reopening the same broken file.
+    /// store's `reopenCatalog` downloads a whole one, and no later launch
+    /// reopens the same broken file.
     ///
     /// `sqlite3_open` reads pages near the START of the file, and `init?`
     /// confirms the schema with one `meta` lookup — so a download torn further
@@ -81,7 +82,7 @@ actor CatalogRefreshService {
         UserDefaults.standard.removeObject(forKey: Self.dbETagKey)
         UserDefaults.standard.removeObject(forKey: Self.dbFilenameKey)
         if let path { try? FileManager.default.removeItem(atPath: path) }
-        print("[AppStore] discarded cached catalog (\(reason)) — next launch refetches")
+        print("[AppStore] discarded cached catalog (\(reason))")
     }
 
     /// Every catalog file handed to the app in this process. Any of them may
