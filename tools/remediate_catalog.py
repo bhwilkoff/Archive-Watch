@@ -45,6 +45,7 @@ import audit_metadata as _audit  # noqa: E402
 import comment_fit as _comment_fit  # noqa: E402
 import content_type as _content_type  # noqa: E402
 import genre_names as _genre_names  # noqa: E402
+import nasa_titles as _nasa_titles  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 CATALOG = REPO / "catalog.json"
@@ -2686,6 +2687,10 @@ def sanitize_title(it):
     if not raw or it.get("titleSource") == "agent-reviewed":   # the corrections table has the last word
         return False
     orig = raw
+    nasa = _nasa_titles.clean(raw, it.get("archiveID"))
+    if nasa:
+        it["title"] = nasa
+        return True
     # An uploader who QUOTES the whole name ('"Intolerance"', "''The Bing
     # Crosby Show''", '" Girl To Woman "') — 60 visible. Only a wrap: a title
     # with quotes inside ('"Ten Pretty Girls" and "I\'ll Make You Mine"') keeps them.

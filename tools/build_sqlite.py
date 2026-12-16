@@ -1324,7 +1324,10 @@ def populate_items(db, items, rotate_seed="0", skip_aids=frozenset(), rating_sta
             coll_rows.append((aid, member_list))
         for kw in (it.get("keywords") or []):
             if kw:
-                kw_rows.append((aid, str(kw)))
+                # The facet only: a Theme is what a film is about, and these say how
+                # it was made, which Type answers. The keyword stays in the record.
+                if str(kw).strip().lower() not in genre_names.NOT_THEMES:
+                    kw_rows.append((aid, str(kw)))
         for st in (it.get("studios") or []):
             if st:
                 studio_rows.append((aid, str(st)))

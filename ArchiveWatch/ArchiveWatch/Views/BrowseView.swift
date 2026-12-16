@@ -12,6 +12,7 @@ struct BrowseFilter: Hashable, Sendable {
     var genre: String? = nil
     var collection: String? = nil
     var person: String? = nil   // #4: films featuring this cast member / director
+    var personID: Int? = nil    // TMDb's id, where the credit carries one: names are shared
     var keyword: String? = nil  // Decision 046: thematic keyword facet
     var studio: String? = nil   // Decision 046: production-company facet
 
@@ -166,7 +167,7 @@ struct BrowseView: View {
     private func computeItems() -> [Catalog.Item] {
         var page: [Catalog.Item]
         if let p = filter.person {            // #4: the FTS names index
-            page = store.dbByPerson(p)
+            page = store.dbByPerson(p, id: filter.personID)
         } else if let c = filter.collection {
             // The collection's own membership table, not a filter over the
             // first 2,000 popular titles (which left most collections empty).

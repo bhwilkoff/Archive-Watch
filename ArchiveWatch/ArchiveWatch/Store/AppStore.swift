@@ -306,7 +306,7 @@ final class AppStore {
     func dbHeroCandidates() -> [(id: String, playable: Bool)] { db?.heroCandidates() ?? [] }
     func dbTopDirectors() -> [(name: String, count: Int)] { db?.topDirectors() ?? [] }
     func dbByDirector(_ name: String, homeOnly: Bool = false) -> [Catalog.Item] { db?.byDirector(name, homeOnly: homeOnly) ?? [] }
-    func dbByPerson(_ name: String) -> [Catalog.Item] { db?.byPerson(name) ?? [] }   // #4
+    func dbByPerson(_ name: String, id: Int? = nil) -> [Catalog.Item] { db?.byPerson(name, id: id) ?? [] }   // #4
     /// Raw JSON for a browse page — fast SQLite read on main; decode off-main.
     func dbBrowsePageJSON(_ facets: CatalogFacets, sort: CatalogDB.Sort = .popular,
                           limit: Int = 300, offset: Int = 0) -> [String] {

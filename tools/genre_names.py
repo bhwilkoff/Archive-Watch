@@ -17,6 +17,9 @@ ALIASES = {"sci-fi": "Science Fiction", "science-fiction": "Science Fiction",
            "children": "Family"}
 # How a work was made or shown, which the Type filter already answers.
 FORMS = {"short", "silent", "tv movie"}
+NOT_THEMES = {"silent film", "silent", "silent cinema", "short film", "documentary short",
+              "black and white", "color", "colorized", "cartoon", "animation",
+              "ephemeral film", "film", "movie"}
 _FILM_SUFFIX = re.compile(r"\s+films?$", re.I)
 
 

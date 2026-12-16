@@ -141,6 +141,15 @@ struct FacetTest {
             }
         }
         check("accents", db.searchCount("méliès"), db.searchCount("melies"))
+        // Two people called Charles King: each page holds only its own films.
+        let king = db.byPerson("Charles King", id: 117675), other = db.byPerson("Charles King", id: 1516030)
+        check("namesakes share no credited film", Set(king.map(\.archiveID)).intersection(other.map(\.archiveID))
+            .filter { id in king.first { $0.archiveID == id }!.cast.contains { $0.name == "Charles King" && $0.tmdbPersonID != nil } }.count, 0)
+        check("every Charles King film names him", king.filter { i in
+            !((i.cast.map(\.name) + [i.director ?? "", i.writer ?? "", i.producer ?? "", i.composer ?? "", i.cinematographer ?? ""])
+                .joined(separator: " ").localizedCaseInsensitiveContains("Charles King")) }.count, 0)
+        check("the better known one has most of them", king.count > 60 && other.count < king.count ? 1 : 0, 1)
+
         // A category hidden in Settings hides what its own grid shows.
         for type in ["documentary", "silent-film", "animation"] {
             let grid = Set(db.browse(CatalogFacets(contentType: type), limit: 100_000).map(\.archiveID))

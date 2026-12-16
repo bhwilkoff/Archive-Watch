@@ -1238,20 +1238,28 @@ final class CatalogDB {
 
     /// Items featuring a person (cast OR director), via the FTS `names` column
     /// (#4). Matches all name tokens so "John Wayne" doesn't pull every John.
-    func byPerson(_ name: String, limit: Int = 120) -> [Catalog.Item] {
-        let tokens = name.lowercased()
-            .components(separatedBy: CharacterSet.alphanumerics.inverted)
-            .filter { $0.count >= 2 }
-        guard !tokens.isEmpty else { return [] }
-        let q = tokens.map { "names:\"\($0)\"*" }.joined(separator: " ")
-        return items("""
+    ///
+    /// The name is matched whole: word by word, "Charles King" also found every
+    /// film with a Charles and a King in it. 133 names belong to more than one
+    /// person, so with `id` (TMDb's) a film where that name is credited only to
+    /// somebody else is left out. A credit with no id is kept.
+    func byPerson(_ name: String, id: Int? = nil, limit: Int = 300) -> [Catalog.Item] {
+        let words = name.lowercased()
+            .components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty }
+        guard !words.isEmpty else { return [] }
+        let hits = items("""
             SELECT j.json FROM items_fts f
             JOIN item_json j ON j.archiveID = f.archiveID
             JOIN items i ON i.archiveID = f.archiveID
             WHERE items_fts MATCH ? \(adultAnd) \(typeAnd)
             ORDER BY i.popularityScore DESC
             LIMIT \(limit)
-        """, [q])
+        """, ["names:\"\(words.joined(separator: " "))\""])
+        guard let id else { return hits }
+        return hits.filter { item in
+            let credits = item.cast.filter { $0.name.caseInsensitiveCompare(name) == .orderedSame }
+            return credits.isEmpty || credits.contains { $0.tmdbPersonID == nil || $0.tmdbPersonID == id }
+        }
     }
 
     /// Items in a registered collection (CollectionsView / collection browse).

@@ -209,7 +209,7 @@ final class AppStore {
         db?.search(q, facets: facets) ?? []
     }
     func seriesCard(seriesID: String) -> Catalog.Item? { db?.seriesCard(slug: seriesID) }
-    func byPerson(_ name: String) -> [Catalog.Item] { db?.byPerson(name) ?? [] }
+    func byPerson(_ name: String, id: Int? = nil) -> [Catalog.Item] { db?.byPerson(name, id: id) ?? [] }
     func item(_ id: String) -> Catalog.Item? { db?.item(id) }
     /// The hero's candidates as one query (ids + playability), as on tvOS.
     func dbHeroCandidates() -> [(id: String, playable: Bool)] { db?.heroCandidates() ?? [] }

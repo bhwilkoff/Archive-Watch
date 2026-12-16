@@ -861,7 +861,7 @@ private struct CastRow: View {
 
     private func bubble(name: String, role: String?, profilePath: String?, personID: Int?) -> some View {
         Button {
-            router.push(BrowseFilterRoute(title: name, person: name))
+            router.push(BrowseFilterRoute(title: name, person: name, personID: personID))
         } label: {
             VStack(spacing: 4) {
                 Group {

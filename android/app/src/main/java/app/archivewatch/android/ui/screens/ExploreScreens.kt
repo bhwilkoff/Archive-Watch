@@ -182,17 +182,7 @@ fun CollectionGridScreen(container: AppContainer, nav: Nav, route: Route.Collect
 fun PersonScreen(container: AppContainer, nav: Nav, name: String, tmdbPersonID: Int? = null) {
     val dbVersion by container.catalog.dbVersion.collectAsState()
     val items by produceState<List<CatalogItem>?>(null, dbVersion, tmdbPersonID) {
-        val hits = container.catalog.awaitDb().search(name, limit = 120)
-        value = if (tmdbPersonID != null) {
-            // Keep only titles whose cast/crew actually carries this person id; fall
-            // back to the raw name hits if none are tagged (older items lack the id).
-            val exact = hits.filter { item ->
-                item.cast.any { it.tmdbPersonID == tmdbPersonID }
-            }
-            exact.ifEmpty { hits }
-        } else {
-            hits
-        }
+        value = container.catalog.awaitDb().byPerson(name, tmdbPersonID)
     }
     GridScaffold(title = name, subtitle = null, nav = nav, items = items,
                  eyebrow = "FILMOGRAPHY")

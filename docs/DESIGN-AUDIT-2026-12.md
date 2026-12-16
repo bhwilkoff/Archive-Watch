@@ -45,7 +45,7 @@ sizes or opacity steps. Each screen therefore made its own:
 ### A. Filters that lie
 - [x] A1 tvOS Movies: Keyword or Studio silently drops Type, Decade, Length and Genre, which stay lit (`BrowseView.computeItems`). code
 - [x] A2 All apps: Documentary + a genre drops Documentary (`genre ?? "Documentary"`, `docCategory`). code
-- [ ] A3 (code done, live at the next catalog build; verify there) Pipeline: "Science Fiction" 229 / "Sci-Fi" 218 / "Science-Fiction" 28 are one genre in three; 136 genres include forms and spelling variants. measured
+- [x] A3 (live: one Science Fiction, 473 titles) Pipeline: "Science Fiction" 229 / "Sci-Fi" 218 / "Science-Fiction" 28 are one genre in three; 136 genres include forms and spelling variants. measured
 - [x] A4 tvOS: pressing a focused chip changes nothing visible (`ChipButtonStyle`). code
 - [x] A5 tvOS TV Shows: era and genre filtering is written and has no control. code
 - [x] A6 iOS: Keyword/Studio open a grid without the current filters; no Genre; no count; no empty state. code
@@ -57,10 +57,10 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] A12 Create Channel, all: a combination with no films saves and never appears. code
 - [x] A13 Settings categories, all: Documentary off hides almost nothing; collections ignore the toggles; Classic TV off leaves episodes. code
 - [x] A14 Android: era tile counts include TV, the grid does not. code
-- [ ] A15 Android phone Public Domain Day: year chips vanish on every tap. code
-- [ ] A16 Android Person: the TMDb id filter never runs, so namesakes mix. code
-- [ ] A17 Pipeline: 371 NASA titles open with a file code ("jsc2023m000160 NASAs SpaceX Crew-6..."), and lead Newest. measured
-- [ ] A18 Pipeline: Theme lists "Silent film", "Short film" and "Black and white", which are not themes. seen
+- [x] A15 Android phone Public Domain Day: year chips vanish on every tap. code
+- [x] A16 Android Person: the TMDb id filter never runs, so namesakes mix. code
+- [ ] A17 (code done; verify at the next publish) Pipeline: 371 NASA titles open with a file code ("jsc2023m000160 NASAs SpaceX Crew-6..."), and lead Newest. measured
+- [ ] A18 (code done; verify at the next publish) Pipeline: Theme lists "Silent film", "Short film" and "Black and white", which are not themes. seen
 - [ ] A19 141 TV episodes with no artwork are missing from every Apple app: the record could not be read. App fixed; the catalog's fix reaches installed apps at the next publish (verify there). measured
 - [ ] A20 A channel whose playlist was deleted or emptied still saves and shows nowhere, so it cannot be removed. code
 
@@ -88,6 +88,10 @@ sizes or opacity steps. Each screen therefore made its own:
 
 - [ ] B20 Channels guide, all: a program too short for its title is a blank block; on Android the current one loses its title. seen
 
+- [ ] B21 Android TV Home: the category row starts left of every other row, and the next heading touches its tiles. seen
+- [ ] B22 Android: Public Domain Day opens only from a row far down Home; Apple has it in Surprise. seen
+- [ ] B23 Android phone: the Home hero is black for the first seconds after launch. seen
+
 ### C. States and honesty
 - [ ] C1 iOS Clip Studio says "Saved" when saving failed; Android never shows its save error. code
 - [ ] C2 Missing loading, empty or retry states: Collections, Cartoon Mode, schedules, series errors, first search. code
@@ -97,7 +101,7 @@ sizes or opacity steps. Each screen therefore made its own:
 - [ ] C6 One name per thing across entry, page and platform. code
 
 ### D. Before any release build
-- [ ] D1 The catalog bundled in every app still holds titles removed on copyright claims
+- [x] D1 (run `tools/seed_from_live.py` again just before the build) The catalog bundled in every app still holds titles removed on copyright claims
   (The Pink Panther, Yojimbo). A new install shows them until its first download. Rebuild
   `seed.sqlite` from the live catalog and check it against the live one's hidden titles. seen
 
@@ -245,3 +249,12 @@ when a person could use every control on it.
 - Android gains the Classic TV switch, and its other settings leave "Show categories".
 - Cartoon Mode says so when Animation is hidden, instead of loading for ever (C2 in part).
 - tvOS: the Name field was a box in a box; chip rows no longer clip.
+
+### Tick 9, 2026-12-16: the last filters, the catalog, and the bundled file (1.49.11)
+- Android Public Domain Day keeps its years while loading: **verified** on the Pixel.
+- A person's page is that person: the name is matched whole, and a film where it is credited
+  only to a namesake is left out (133 shared names). Apple and Android; **seen** on the Pixel.
+- Live now for installed apps: one Science Fiction. Next publish: 369 NASA titles without
+  tape numbers (`tools/nasa_titles.py`), themes without forms, the 141 episodes (A19).
+- The bundled catalog held 261 removed titles. `tools/seed_from_live.py` cuts it from the
+  live one and checks it. **Seen** on a clean first launch on the Fire TV.

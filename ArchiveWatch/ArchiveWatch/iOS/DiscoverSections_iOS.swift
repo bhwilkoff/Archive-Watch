@@ -39,6 +39,7 @@ struct BrowseFilterRoute: Hashable {
     var genre: String? = nil
     var year: Int? = nil
     var person: String? = nil   // #4 parity: titles featuring this cast member / director
+    var personID: Int? = nil    // TMDb's id, where the credit carries one: names are shared
 }
 
 // MARK: - Filtered grid (paged)
@@ -125,7 +126,7 @@ struct FilteredGridView: View {
     /// every other grid is the catalog query, whose own order is asked for.
     private func reload() {
         if let person = route.person {
-            items = CatalogDB.ordered(store.byPerson(person), by: sort)
+            items = CatalogDB.ordered(store.byPerson(person, id: route.personID), by: sort)
             total = items.count
         } else {
             items = store.browse(facets, year: route.year, sort: sort, limit: pageSize)

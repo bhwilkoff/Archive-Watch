@@ -308,42 +308,46 @@ fun FilteredGridScreen(container: AppContainer, nav: Nav, route: Route.Filtered)
         },
         containerColor = MaterialTheme.colorScheme.background,
     ) { padding ->
-        val list = items
-        when {
-            list == null -> LoadingBox(Modifier.padding(padding))
-            list.isEmpty() -> Box(Modifier.padding(padding)) {
-                EmptyState("No titles match this filter in the catalog.")
-            }
-            else -> Column(Modifier.fillMaxSize().padding(padding)) {
-                if (route.pdExplorer && route.year != null) {
-                    LazyRow(
-                        contentPadding = PaddingValues(horizontal = 16.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.padding(top = 4.dp, bottom = 4.dp),
-                    ) {
-                        items((0..9).map { route.year - it }, key = { it }) { y ->
-                            FilterChip(
-                                selected = pdYearShown == y,
-                                onClick = { pdYearShown = y },
-                                label = { Text(y.toString()) },
-                            )
-                        }
+        Column(Modifier.fillMaxSize().padding(padding)) {
+            // Outside the loading state: inside it the years vanished on every
+            // tap and came back scrolled to the start.
+            if (route.pdExplorer && route.year != null) {
+                LazyRow(
+                    contentPadding = PaddingValues(horizontal = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.padding(top = 4.dp, bottom = 4.dp),
+                ) {
+                    items((0..9).map { route.year - it }, key = { it }) { y ->
+                        FilterChip(
+                            selected = pdYearShown == y,
+                            onClick = { pdYearShown = y },
+                            label = { Text(y.toString()) },
+                        )
                     }
                 }
-                LazyVerticalGrid(
-                    columns = GridCells.Adaptive(minSize = 110.dp),
-                    contentPadding = PaddingValues(16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp),
-                    modifier = Modifier.fillMaxSize(),
-                ) {
-                    val unique = list.uniqueBy { it.archiveID }
-                    itemsIndexed(unique, key = { _, item -> item.archiveID }) { index, item ->
-                        if (index >= unique.size - 12) LaunchedEffect(unique.size) { loadMore() }
-                        PosterTile(item, onClick = {
-                            nav.openItem(item.archiveID, item.seriesID, item.contentType)
-                        })
-                    }
+            }
+            val list = items
+            if (list == null) { LoadingBox(); return@Column }
+            if (list.isEmpty()) { EmptyState("No titles match this filter in the catalog."); return@Column }
+            Text(
+                app.archivewatch.android.ui.titleCount(total ?: list.size),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+            )
+            LazyVerticalGrid(
+                columns = GridCells.Adaptive(minSize = 110.dp),
+                contentPadding = PaddingValues(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+                modifier = Modifier.fillMaxSize(),
+            ) {
+                val unique = list.uniqueBy { it.archiveID }
+                itemsIndexed(unique, key = { _, item -> item.archiveID }) { index, item ->
+                    if (index >= unique.size - 12) LaunchedEffect(unique.size) { loadMore() }
+                    PosterTile(item, onClick = {
+                        nav.openItem(item.archiveID, item.seriesID, item.contentType)
+                    })
                 }
             }
         }

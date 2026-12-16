@@ -590,6 +590,30 @@ class CatalogDatabase private constructor(
         hitsFor = match
     }
 
+    /**
+     * A person's titles (Apple `CatalogDB.byPerson`): the name matched whole,
+     * and a film where that name is credited only to somebody else left out.
+     * 133 names belong to more than one person; a credit with no id is kept.
+     * Full rows: the cast is not in a list row, so the id had matched nothing.
+     */
+    suspend fun byPerson(name: String, id: Int?, limit: Int = 300): List<CatalogItem> {
+        val words = name.lowercase().split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotEmpty() }
+        if (words.isEmpty()) return emptyList()
+        val hits = items(
+            """SELECT j.json FROM items_fts f
+               JOIN item_json j ON j.archiveID = f.archiveID
+               JOIN items i ON i.archiveID = f.archiveID
+               WHERE items_fts MATCH ?$adultAnd$typeAnd
+               ORDER BY i.popularityScore DESC LIMIT ?""",
+            listOf("names:\"${words.joinToString(" ")}\"", limit),
+        )
+        if (id == null) return hits
+        return hits.filter { item ->
+            val credits = item.cast.filter { it.name.equals(name, ignoreCase = true) }
+            credits.isEmpty() || credits.any { it.tmdbPersonID == null || it.tmdbPersonID == id }
+        }
+    }
+
     /** Query hygiene per contract §5: quote each token + `*` suffix. */
     private fun ftsQuery(raw: String): String? {
         val tokens = raw.lowercase()

@@ -215,11 +215,14 @@ the real-artwork band — a poster-less tile never leads.
 
 ### seed.sqlite selection
 
-Same schema, subset of items (post-`excluded` filter): every
-`contentType == "tv-series"` card, every item with a non-empty `shelves`
-array, plus the top **1,500** by `popularityScore`. All series/episodes rows
-included. Purpose: instant first paint from the bundle while the full DB
-downloads; swap when the full DB validates.
+Cut from the LIVE database by `tools/seed_from_live.py` (2026-12-16), never from a
+local catalog.json: every `tv-series` card, each shelf's leading 40, and the top
+**1,500** by `popularityScore`; no materialized episodes; all series/episodes rows.
+Purpose: instant first paint from the bundle while the full DB downloads; swap when
+the full DB validates. The hand-built file had gone four months stale and showed new
+installs 261 removed titles. **Before every store build** run
+`tools/seed_from_live.py --check`; it fails on any title the live one does not serve,
+or at 14 days old.
 
 ---
 
