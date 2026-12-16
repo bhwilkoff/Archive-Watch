@@ -258,3 +258,6 @@ when a person could use every control on it.
   tape numbers (`tools/nasa_titles.py`), themes without forms, the 141 episodes (A19).
 - The bundled catalog held 261 removed titles. `tools/seed_from_live.py` cuts it from the
   live one and checks it. **Seen** on a clean first launch on the Fire TV.
+- Tick 7 broke `test_search_rank_parity` (it reads CatalogDB's SQL), which gates the catalog
+  publish; found and fixed before one ran. **Every tick that touches tools/ or a query runs
+  `tools/run_pipeline_tests.sh` in a venv with requests and pillow before pushing.**

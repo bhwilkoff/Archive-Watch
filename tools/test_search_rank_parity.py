@@ -19,7 +19,8 @@ KOTLIN = ROOT / "android/app/src/main/java/app/archivewatch/android/data/Catalog
 
 def swift_order() -> str:
     s = SWIFT.read_text()
-    m = re.search(r"WHERE items_fts MATCH \?1[^\n]*\n\s*ORDER BY (.*?)\n\s*LIMIT", s, re.S)
+    # The filters' own clauses stand between the MATCH and the ORDER BY.
+    m = re.search(r"WHERE items_fts MATCH \?1 (?:(?!WHERE).)*?ORDER BY (.*?)\n\s*LIMIT", s, re.S)
     if not m:
         sys.exit("FAIL: ORDER BY not found in CatalogDB.search")
     return m.group(1)
