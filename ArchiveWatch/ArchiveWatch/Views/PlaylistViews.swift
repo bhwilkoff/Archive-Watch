@@ -30,13 +30,7 @@ struct AddToPlaylistSheet: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("New Playlist").scaledFont(24, weight: .bold)
                         .foregroundStyle(.white.opacity(0.85))
-                    TextField("Name", text: $newName)
-                        .textFieldStyle(.plain)
-                        .font(.title3)
-                        .padding(.horizontal, 24).padding(.vertical, 18)
-                        .background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
-                        .overlay(RoundedRectangle(cornerRadius: 14)
-                            .strokeBorder(.white.opacity(0.12), lineWidth: 1))
+                    TextField("Name", text: $newName)   // tvOS draws the field's own box
                         .focused($nameFocused)
                     Button { createAndAdd() } label: {
                         Label("Create Playlist", systemImage: "plus.circle.fill")

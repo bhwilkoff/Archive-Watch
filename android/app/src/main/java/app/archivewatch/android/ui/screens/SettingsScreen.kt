@@ -156,15 +156,17 @@ fun SettingsScreen(container: AppContainer, nav: Nav) {
             // tvOS parity: per-category visibility. Hiding a category removes
             // it from every surface (the filter is applied at the DB layer).
             SectionLabel("Show categories")
+            // The category tiles' own names and order (featured.json), as on Apple.
             listOf(
-                "Feature films" to "feature-film",
-                "Short films" to "short-film",
-                "Silent era" to "silent-film",
+                "Feature Films" to "feature-film",
+                "Classic TV" to "tv-series",
+                "Silent Era" to "silent-film",
                 "Animation" to "animation",
-                "Newsreels" to "newsreel",
-                "Documentaries" to "documentary",
-                "Ephemeral films" to "ephemeral",
-                "Commercials" to "commercial",
+                "Newsreels & Footage" to "newsreel",
+                "Documentary" to "documentary",
+                "Ephemeral & Educational" to "ephemeral",
+                "Short Films" to "short-film",
+                "Vintage Commercials" to "commercial",
             ).forEach { (label, type) ->
                 ToggleRow(
                     title = label,
@@ -182,6 +184,7 @@ fun SettingsScreen(container: AppContainer, nav: Nav) {
                 )
             }
 
+            SectionLabel("Watching")
             ToggleRow(
                 title = "Hide watched titles on Home",
                 subtitle = null,

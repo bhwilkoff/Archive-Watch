@@ -75,7 +75,10 @@ import app.archivewatch.android.data.guide
 import app.archivewatch.android.data.ChannelArrangement
 import app.archivewatch.android.data.ChannelScheduler
 import app.archivewatch.android.data.GuideChannel
+import app.archivewatch.android.data.CatalogFacet
+import app.archivewatch.android.data.CatalogFacets
 import app.archivewatch.android.data.CatalogItem
+import app.archivewatch.android.data.FacetOption
 import kotlinx.coroutines.flow.first
 import app.archivewatch.android.data.ChannelSurf
 import app.archivewatch.android.data.ScheduledProgram
@@ -383,11 +386,7 @@ private suspend fun tune(container: AppContainer, nav: Nav,
 /** Vintage commercials between programs (#89), same as the Apple apps. */
 internal suspend fun channelAds(container: AppContainer): List<CatalogItem> =
     if (!container.settings.channelCommercialBreaks.first()) emptyList()
-    else container.catalog.db
-        ?.browse(contentType = "commercial", limit = 60, full = true)
-        ?.filter { it.downloadURL != null }
-        .orEmpty()
-        .shuffled()
+    else container.catalog.db?.breakCommercials().orEmpty()
 
 @Composable
 private fun Ruler(startMs: Long, windowMinutes: Int, railW: androidx.compose.ui.unit.Dp,
@@ -619,27 +618,22 @@ private fun ChannelGuideRow(channel: GuideChannel, startMs: Long, endMs: Long,
 private fun CreateChannelDialog(container: AppContainer, onDone: () -> Unit) {
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     var name by remember { mutableStateOf("") }
-    var genre by remember { mutableStateOf<String?>(null) }
-    var type by remember { mutableStateOf<String?>(null) }
-    var decade by remember { mutableStateOf<Int?>(null) }
+    var facets by remember { mutableStateOf(CatalogFacets()) }
+    // Browse's lists, each narrowed by the others, so a channel that matches
+    // nothing cannot be made: it was saved and then never appeared.
+    val options by produceState(emptyMap<CatalogFacet, List<FacetOption>>(), facets) {
+        val db = container.catalog.awaitDb()
+        value = CHANNEL_FACETS.associateWith { f ->
+            db.facetOptions(f, facets).filter { it.value != "tv-series" }
+        }
+    }
     var playlistID by remember { mutableStateOf<String?>(null) }
     val playlists by produceState(emptyList<app.archivewatch.android.data.UserPlaylist>()) {
         value = container.userState.playlists().sortedBy { it.name.lowercase() }
     }
-    // Apple's lists and words (ChannelsView_iOS): the chips read "feature film"
-    // and "silent fi…", raw type ids, where every other surface says "Feature
-    // Film". Documentary, not TV Special: a channel is built from films.
-    val genres = listOf("Drama", "Comedy", "Crime", "Thriller", "Romance",
-                        "Action", "Horror", "Mystery", "Western", "Documentary",
-                        "Adventure", "War", "Fantasy", "Family", "Music", "Science Fiction")
-    val typeLabels = linkedMapOf(
-        "feature-film" to "Feature Film", "animation" to "Animation", "silent-film" to "Silent Film",
-        "short-film" to "Short Film", "newsreel" to "Newsreel", "documentary" to "Documentary",
-    )
-    val decades = (1900..2010 step 10).toList()
     val autoName = playlistID?.let { pid -> playlists.firstOrNull { it.id == pid }?.name }
-        ?: listOfNotNull(decade?.let { "" + it + "s" }, genre,
-            type?.let { typeLabels[it] }).joinToString(" ").ifEmpty { "My Channel" }
+        ?: listOf(CatalogFacet.DECADE, CatalogFacet.GENRE, CatalogFacet.TYPE)
+            .mapNotNull { f -> facets[f]?.let(f::title) }.joinToString(" ").ifEmpty { "My Channel" }
 
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDone,
@@ -649,11 +643,11 @@ private fun CreateChannelDialog(container: AppContainer, onDone: () -> Unit) {
                 onClick = {
                     scope.launch {
                         container.userState.createUserChannel(
-                            name.trim().ifEmpty { autoName }, genre, type, decade, playlistID)
+                            name.trim().ifEmpty { autoName }, facets.genre, facets.contentType, facets.decade, playlistID)
                         onDone()
                     }
                 },
-                enabled = playlistID != null || genre != null || type != null || decade != null,
+                enabled = playlistID != null || !facets.isEmpty,
             ) { Text("Create") }
         },
         dismissButton = {
@@ -665,12 +659,8 @@ private fun CreateChannelDialog(container: AppContainer, onDone: () -> Unit) {
                     PlaysRow(playlists, playlistID) { playlistID = it }
                 }
                 if (playlistID == null) {
-                    PickRow("Genre", genres, genre) { genre = it }
-                    PickRow("Type", typeLabels.values.toList(), type?.let { typeLabels[it] }) { sel ->
-                        type = typeLabels.entries.firstOrNull { it.value == sel }?.key
-                    }
-                    PickRow("Era", decades.map { "" + it + "s" }, decade?.let { "" + it + "s" }) { sel ->
-                        decade = sel?.removeSuffix("s")?.toIntOrNull()
+                    CHANNEL_FACETS.forEach { f ->
+                        PickRow(f, options[f].orEmpty(), facets[f]) { facets = facets.with(f, it) }
                     }
                 }
                 androidx.compose.material3.OutlinedTextField(
@@ -832,28 +822,27 @@ private fun ChannelMenuDialog(channel: GuideChannel, index: Int, count: Int,
 }
 
 /** One-line horizontal chip picker (tap again to clear). */
+private val CHANNEL_FACETS = listOf(CatalogFacet.GENRE, CatalogFacet.TYPE, CatalogFacet.DECADE)
+
 @Composable
-private fun PickRow(label: String, options: List<String>, selected: String?,
-                    onPick: (String?) -> Unit) {
+private fun PickRow(facet: CatalogFacet, options: List<FacetOption>, selected: String?, onPick: (String?) -> Unit) {
     Column(Modifier.padding(vertical = 4.dp)) {
-        Text(label, style = MaterialTheme.typography.labelMedium,
+        Text(facet.label, style = MaterialTheme.typography.labelMedium,
              color = MaterialTheme.colorScheme.onSurfaceVariant)
         androidx.compose.foundation.lazy.LazyRow(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            val choices = options.distinct()
-            items(choices.size, key = { choices[it] }) { i ->
-                val opt = choices[i]
+            items(options.size, key = { options[it].value }) { i ->
+                val o = options[i]
                 androidx.compose.material3.FilterChip(
-                    selected = selected == opt,
-                    onClick = { onPick(if (selected == opt) null else opt) },
-                    label = { Text(opt) },
+                    selected = selected == o.value,
+                    onClick = { onPick(if (selected == o.value) null else o.value) },
+                    label = { Text("${facet.title(o.value)} (${"%,d".format(o.count)})") },
                 )
             }
         }
     }
 }
-
 
 /** Per-channel rail glyph — the Material twin of the iOS preset SF Symbols
     (Models/Channels.swift); user-created channels get a star. */

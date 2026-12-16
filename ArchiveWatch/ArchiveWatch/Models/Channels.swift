@@ -81,6 +81,18 @@ extension GuideChannel {
 /// filter channel shuffles its pool daily, as the presets do.
 @MainActor
 enum UserChannelLineup {
+    /// The filters a new channel can have: Browse's lists (tvOS-DESIGN §5.5), each
+    /// narrowed by the others, so a channel that matches nothing cannot be made.
+    /// Fixed lists let one be saved that then never appeared in the guide.
+    static let facets: [CatalogFacet] = [.genre, .type, .decade]
+    static func options(_ f: CatalogFacets, db: CatalogDB?) -> [CatalogFacet: [FacetOption]] {
+        Dictionary(uniqueKeysWithValues: facets.map { ($0, db?.facetOptions($0, given: f, limit: 24) ?? []) })
+    }
+    static func autoName(_ f: CatalogFacets) -> String {
+        let parts = [CatalogFacet.decade, .genre, .type].compactMap { facet in f[facet].map(facet.title(for:)) }
+        return parts.isEmpty ? "My Channel" : parts.joined(separator: " ")
+    }
+
     static func slots(_ uc: UserChannel, store: AppStore, playlists: [Playlist], now: Date) -> [ScheduledProgram] {
         let id = "user-\(uc.id)"
         if let pid = uc.playlistID {

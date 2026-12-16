@@ -903,29 +903,18 @@ private struct CreateChannelSheet: View {
     @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss
     @State private var name = ""
-    @State private var genre: String?
-    @State private var type: String?
-    @State private var decade: Int?
+    @Environment(AppStore.self) private var store
+    @State private var facets = CatalogFacets()
+    @State private var options: [CatalogFacet: [FacetOption]] = [:]
     @State private var playlistID: String?
     @Query(sort: \Playlist.name) private var playlists: [Playlist]
 
-    private let genres = ["Drama", "Comedy", "Crime", "Thriller", "Romance",
-                          "Action", "Horror", "Mystery", "Western", "Documentary",
-                          "Adventure", "War", "Fantasy", "Family", "Music", "Science Fiction"]
-    private let types = ["feature-film", "animation", "silent-film",
-                         "short-film", "newsreel", "documentary"]
-    private let decades = [1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010]
-
-    private func typeLabel(_ t: String) -> String {
-        ContentType.label(t)
-    }
     private var autoName: String {
         if let pid = playlistID, let list = playlists.first(where: { $0.id == pid }) { return list.name }
-        let parts = [decade.map { "\(String($0))s" }, genre, type.map(typeLabel)].compactMap { $0 }
-        return parts.isEmpty ? "My Channel" : parts.joined(separator: " ")
+        return UserChannelLineup.autoName(facets)
     }
     private var canSave: Bool {
-        UserChannel.canCreate(genre: genre, contentType: type, decade: decade, playlistID: playlistID)
+        playlistID != nil || !facets.isEmpty
     }
 
     var body: some View {
@@ -941,18 +930,12 @@ private struct CreateChannelSheet: View {
                 }
                 if playlistID == nil {
                 Section {
-                    Picker("Genre", selection: $genre) {
-                        Text("Any").tag(String?.none)
-                        ForEach(genres, id: \.self) { Text($0).tag(String?.some($0)) }
-                    }
-                    Picker("Type", selection: $type) {
-                        Text("Any").tag(String?.none)
-                        ForEach(types, id: \.self) { Text(typeLabel($0)).tag(String?.some($0)) }
-                    }
-                    Picker("Era", selection: $decade) {
-                        Text("Any").tag(Int?.none)
-                        ForEach(decades, id: \.self) {
-                            Text(verbatim: "\($0)s").tag(Int?.some($0))
+                    ForEach(UserChannelLineup.facets) { facet in
+                        Picker(facet.label, selection: $facets[facet]) {
+                            Text("Any").tag(String?.none)
+                            ForEach(options[facet] ?? []) { o in
+                                Text("\(facet.title(for: o.value)) (\(o.count.formatted()))").tag(String?.some(o.value))
+                            }
                         }
                     }
                 } header: {
@@ -968,6 +951,7 @@ private struct CreateChannelSheet: View {
                 }
             }
             .navigationTitle("Create a Channel")
+            .task(id: facets) { options = UserChannelLineup.options(facets, db: store.db) }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -978,9 +962,9 @@ private struct CreateChannelSheet: View {
                         let n = name.trimmingCharacters(in: .whitespaces)
                         let fromList = playlistID != nil
                         ctx.insert(UserChannel(name: n.isEmpty ? autoName : n,
-                                               genre: fromList ? nil : genre,
-                                               contentType: fromList ? nil : type,
-                                               decade: fromList ? nil : decade,
+                                               genre: fromList ? nil : facets.genre,
+                                               contentType: fromList ? nil : facets.contentType,
+                                               decade: fromList ? nil : facets.decade,
                                                playlistID: playlistID))
                         try? ctx.save()
                         SyncNudge.nudge(ctx)

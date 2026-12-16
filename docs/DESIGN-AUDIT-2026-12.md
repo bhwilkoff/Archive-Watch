@@ -54,14 +54,15 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] A9 Android TV Browse: no Genre, Theme or Studio; eras hardcoded; no Clear. code
 - [x] A10 Search, all: filters act on the first 200 hits; Documentary matches type, not genre; Decade skips episodes; TV drops specials. code
 - [x] A11 Android Search: a filter can be active with no chip to clear it; "Méliès" searches "li". code
-- [ ] A12 Create Channel, all: a combination with no films saves and never appears. code
-- [ ] A13 Settings categories, all: Documentary off hides almost nothing; collections ignore the toggles; Classic TV off leaves episodes. code
+- [x] A12 Create Channel, all: a combination with no films saves and never appears. code
+- [x] A13 Settings categories, all: Documentary off hides almost nothing; collections ignore the toggles; Classic TV off leaves episodes. code
 - [x] A14 Android: era tile counts include TV, the grid does not. code
 - [ ] A15 Android phone Public Domain Day: year chips vanish on every tap. code
 - [ ] A16 Android Person: the TMDb id filter never runs, so namesakes mix. code
 - [ ] A17 Pipeline: 371 NASA titles open with a file code ("jsc2023m000160 NASAs SpaceX Crew-6..."), and lead Newest. measured
 - [ ] A18 Pipeline: Theme lists "Silent film", "Short film" and "Black and white", which are not themes. seen
 - [ ] A19 141 TV episodes with no artwork are missing from every Apple app: the record could not be read. App fixed; the catalog's fix reaches installed apps at the next publish (verify there). measured
+- [ ] A20 A channel whose playlist was deleted or emptied still saves and shows nowhere, so it cannot be removed. code
 
 ### B. Malformed controls
 - [x] B1 tvOS: Sort is a capsule inside a capsule; Filters is a rounded rectangle beside it. seen
@@ -84,6 +85,8 @@ sizes or opacity steps. Each screen therefore made its own:
 
 - [ ] B18 Android TV: Version wraps to a second row of one; page titles are 14sp on Library. seen
 - [ ] B19 Android phone Library: "Clips" is cut off at the edge of the tab row. seen
+
+- [ ] B20 Channels guide, all: a program too short for its title is a blank block; on Android the current one loses its title. seen
 
 ### C. States and honesty
 - [ ] C1 iOS Clip Studio says "Saved" when saving failed; Android never shows its save error. code
@@ -233,3 +236,12 @@ when a person could use every control on it.
 - The TV keyboard's SPACE and DEL are whole keys again; no "No titles match" on one letter.
 - **Fixed only**: the first row's clipped ring on TV Search, and the phone's keyboard
   returning when the sheet closes.
+
+### Tick 8, 2026-12-16: channels and category switches (1.49.10)
+- Create Channel uses the filter lists with live counts. **Seen** on the Apple TV and the
+  Pixel (Drama takes 1890s from 170 to 7). iPhone's form: **fixed only**.
+- Documentary off hides documentaries: **verified** on the Pixel, 39,790 to 37,872, and the
+  Type goes. `test_facets.swift` 294 checks, Kotlin 6. Apple's switch: tested, not seen.
+- Android gains the Classic TV switch, and its other settings leave "Show categories".
+- Cartoon Mode says so when Animation is hidden, instead of loading for ever (C2 in part).
+- tvOS: the Name field was a box in a box; chip rows no longer clip.

@@ -51,7 +51,8 @@ struct KidsModeView: View {
                     }
                 }
                 if characters.isEmpty && collections.isEmpty {
-                    Text("Loading cartoons…")
+                    Text(store.hiddenCategories.contains("animation")
+                         ? "Animation is hidden in Settings." : "Loading cartoons…")
                         .scaledFont(30, weight: .bold, design: .rounded)
                         .foregroundStyle(.white.opacity(0.85))
                         .padding(.horizontal, 80)

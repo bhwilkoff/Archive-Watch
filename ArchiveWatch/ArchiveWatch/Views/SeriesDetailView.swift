@@ -371,7 +371,7 @@ struct SeriesDetailView: View {
                         } label: {
                             Text(season.displayTitle)
                         }
-                        .buttonStyle(ChipButtonStyle(accent: .accentColor, isOn: on))
+                        .buttonStyle(ChipButtonStyle(isOn: on))
                         .focused($focusedSeason, equals: idx)
                     }
                 }

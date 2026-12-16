@@ -11,18 +11,16 @@ import SwiftUI
 // MARK: - Chip / filter bubble
 
 struct ChipButtonStyle: ButtonStyle {
-    let accent: Color
     let isOn: Bool
 
     func makeBody(configuration: Configuration) -> some View {
-        StyleBody(configuration: configuration, accent: accent, isOn: isOn)
+        StyleBody(configuration: configuration, isOn: isOn)
     }
 
     struct StyleBody: View {
         @Environment(\.isFocused) private var isFocused
         let configuration: ButtonStyleConfiguration
-        let accent: Color
-        let isOn: Bool
+            let isOn: Bool
 
         var body: some View {
             // §5.4: focus is the white fill, set is the checkmark, so pressing

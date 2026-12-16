@@ -243,6 +243,13 @@ of the query** (`CatalogDB.search(_:facets:)`), so a count is of every match, no
 the first 200; TV Shows there means series, specials and episodes; filters hold
 while a search is typed and clear with it.
 
+5.5a **A channel is made from the same lists** (2026-12-16). Create Channel offers
+Genre, Type and Decade from `facetOptions`, each narrowed by the others and showing
+its count, on every app. Fixed lists let a viewer save a channel that matched
+nothing and then never appeared. **A category hidden in Settings hides exactly what
+its own page shows**, in collections too: Documentary by genre, TV with its specials
+and episodes, and Surprise drops its tile. Commercial breaks keep their own switch.
+
 5.6 **A poster grid fills the width between the margins**: seven 200pt posters (Movies,
 Search, Library), six 240pt (TV Shows, playlists, Public Domain Day), or
 five and four beside an open panel.

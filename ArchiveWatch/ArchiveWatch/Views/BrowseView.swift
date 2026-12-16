@@ -316,14 +316,13 @@ struct BrowseView: View {
 struct Chip: View {
     let label: String
     let isOn: Bool
-    let accent: Color
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             Text(label)
         }
-        .buttonStyle(ChipButtonStyle(accent: accent, isOn: isOn))
+        .buttonStyle(ChipButtonStyle(isOn: isOn))
         .focusEffectDisabled()
     }
 }
@@ -337,7 +336,6 @@ struct PillSelectRow<T: Hashable>: View {
     let options: [T]
     let label: (T) -> String
     @Binding var selection: T?
-    var accent: Color = .accentColor
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -346,16 +344,17 @@ struct PillSelectRow<T: Hashable>: View {
                 .foregroundStyle(.white.opacity(0.85))
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 14) {
-                    Chip(label: "Any", isOn: selection == nil, accent: accent) { selection = nil }
+                    Chip(label: "Any", isOn: selection == nil) { selection = nil }
                     ForEach(options, id: \.self) { opt in
                         let on = selection == opt
-                        Chip(label: label(opt), isOn: on, accent: accent) {
+                        Chip(label: label(opt), isOn: on) {
                             selection = on ? nil : opt
                         }
                     }
                 }
                 .padding(.vertical, 6)
             }
+            .scrollClipDisabled()   // a focused chip lifts past the row's edge
         }
     }
 }

@@ -319,7 +319,17 @@ final class CatalogDB {
     private var typeAnd: String {
         guard !hiddenTypes.isEmpty else { return "" }
         let list = hiddenTypes.map { "'\($0)'" }.joined(separator: ",")
-        return "AND i.contentType NOT IN (\(list))"
+        var clause = "AND i.contentType NOT IN (\(list))"
+        // Documentary is a subject, so its category is found by genre (see
+        // browseFilter) and must be hidden by it: by type alone the Settings
+        // switch hid 12 titles of about 1,900.
+        if hiddenTypes.contains("documentary") {
+            clause += """
+                 AND (i.contentType IN ('animation','tv-series','tv-special','tv-episode')
+                      OR i.archiveID NOT IN (SELECT archiveID FROM item_genres WHERE genre = 'Documentary'))
+                """
+        }
+        return clause
     }
 
     /// Editorial demotion (featured.json `deprioritizedSeries`): series whose
@@ -1250,7 +1260,7 @@ final class CatalogDB {
             SELECT j.json FROM item_collections c
             JOIN item_json j ON j.archiveID = c.archiveID
             JOIN items i ON i.archiveID = c.archiveID
-            WHERE c.collection = ? \(adultAnd)
+            WHERE c.collection = ? \(adultAnd) \(typeAnd)
             ORDER BY i.popularityScore DESC LIMIT \(limit)
         """, [collection])
     }
@@ -1285,7 +1295,7 @@ final class CatalogDB {
     func collectionCount(_ collection: String) -> Int {
         scalarRows("""
             SELECT '', COUNT(*) FROM item_collections c JOIN items i USING(archiveID)
-            WHERE c.collection = ? \(adultAnd)
+            WHERE c.collection = ? \(adultAnd) \(typeAnd)
         """, [collection]).first?.1 ?? 0
     }
 
@@ -1295,7 +1305,7 @@ final class CatalogDB {
     func collectionPosters(_ collection: String, limit: Int = 3) -> [URL] {
         rawColumn("""
             SELECT i.posterURL FROM item_collections c JOIN items i USING(archiveID)
-            WHERE c.collection = ? AND COALESCE(i.posterURL, '') <> '' \(adultAnd)
+            WHERE c.collection = ? AND COALESCE(i.posterURL, '') <> '' \(adultAnd) \(typeAnd)
             ORDER BY COALESCE(i.hasRealArtwork, COALESCE(i.artworkSource, '') <> 'archive') DESC,
               i.popularityScore DESC
             LIMIT \(limit)
@@ -1339,7 +1349,7 @@ final class CatalogDB {
     func randomCommercials(limit: Int = 12) -> [Catalog.Item] {
         items("""
             SELECT j.json FROM items i JOIN item_json j USING(archiveID)
-            WHERE i.contentType = 'commercial' \(adultAnd) \(typeAnd)
+            WHERE i.contentType = 'commercial' \(adultAnd)
             ORDER BY RANDOM() LIMIT \(limit)
         """)
     }
@@ -1348,7 +1358,7 @@ final class CatalogDB {
     func randomSeries() -> Catalog.Item? {
         items("""
             SELECT j.json FROM items i JOIN item_json j USING(archiveID)
-            WHERE i.contentType = 'tv-series' \(typeAnd)
+            WHERE i.contentType = 'tv-series' \(adultAnd) \(typeAnd)
             ORDER BY RANDOM() LIMIT 1
         """).first
     }

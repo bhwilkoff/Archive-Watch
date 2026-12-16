@@ -141,6 +141,15 @@ struct FacetTest {
             }
         }
         check("accents", db.searchCount("méliès"), db.searchCount("melies"))
+        // A category hidden in Settings hides what its own grid shows.
+        for type in ["documentary", "silent-film", "animation"] {
+            let grid = Set(db.browse(CatalogFacets(contentType: type), limit: 100_000).map(\.archiveID))
+            db.hiddenTypes = [type]
+            check("hidden \(type) grid", db.browseCount(CatalogFacets(contentType: type)), 0)
+            check("hidden \(type) in Movies", db.browse(limit: 100_000).filter { grid.contains($0.archiveID) }.count, 0)
+            check("hidden \(type) in Film Noir", db.byCollection("Film_Noir").filter { grid.contains($0.archiveID) }.count, 0)
+            db.hiddenTypes = []
+        }
         let t2 = Date()
         for facet in CatalogFacet.allCases { _ = db.facetOptions(facet, given: .init(), matching: "the") }
         print("all six lists under a broad search: \(Int(Date().timeIntervalSince(t2) * 1000)) ms")

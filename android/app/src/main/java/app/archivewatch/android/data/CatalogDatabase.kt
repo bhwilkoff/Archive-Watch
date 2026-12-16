@@ -181,9 +181,7 @@ class CatalogDatabase private constructor(
     // --- the four standard filter clauses (contract §5) ---
 
     private val adultAnd: String get() = if (hideAdult) " AND i.isAdult = 0" else ""
-    private val typeAnd: String
-        get() = if (hiddenTypes.isEmpty()) "" else
-            " AND i.contentType NOT IN (${hiddenTypes.joinToString(",") { "'${it.replace("'", "")}'" }})"
+    private val typeAnd: String get() = CatalogFacets.hiddenSQL(hiddenTypes)
     /**
      * HOME ASKS THE AUDIT, NOT THE UPLOADER — the same correction Apple took
      * on 2026-09-20, arriving here by parity rather than by waiting for the
@@ -605,7 +603,7 @@ class CatalogDatabase private constructor(
     suspend fun byCollection(collection: String, limit: Int = 240, offset: Int = 0): List<CatalogItem> = itemsLite(
         """SELECT $liteCols FROM item_collections c
            JOIN items i ON i.archiveID = c.archiveID
-           WHERE c.collection = ?$adultAnd
+           WHERE c.collection = ?$adultAnd$typeAnd
            ORDER BY i.popularityScore DESC, i.archiveID LIMIT ? OFFSET ?""",
         listOf(collection, limit, offset),
     )
@@ -615,7 +613,7 @@ class CatalogDatabase private constructor(
         queryRaw(
             """SELECT COUNT(*) FROM item_collections c
                JOIN items i ON i.archiveID = c.archiveID
-               WHERE c.collection = ?$adultAnd""",
+               WHERE c.collection = ?$adultAnd$typeAnd""",
             listOf(collection),
         ) { it.getLong(0).toInt() }.firstOrNull() ?: 0
     }
@@ -875,8 +873,15 @@ class CatalogDatabase private constructor(
             "(SELECT i.archiveID FROM items i WHERE $where$verifiedAnd ORDER BY RANDOM() " +
             "LIMIT ${if (hasPlayableColumn) count else count + 19})"
 
+    /** Playable commercials for channel breaks, which have their own switch:
+     *  hiding the category had silently ended the breaks. */
+    suspend fun breakCommercials(limit: Int = 60): List<CatalogItem> = items(
+        "SELECT j.json FROM items i JOIN item_json j ON j.archiveID = i.archiveID " +
+            "WHERE i.contentType = 'commercial'$adultAnd ORDER BY RANDOM() LIMIT ?", listOf(limit),
+    ).filter { it.downloadURL != null }
+
     suspend fun randomSeries(): CatalogItem? = itemsLite(
-        "$itemSelect WHERE i.contentType = 'tv-series'$typeAnd ORDER BY RANDOM() LIMIT 1",
+        "$itemSelect WHERE i.contentType = 'tv-series'$adultAnd$typeAnd ORDER BY RANDOM() LIMIT 1",
         emptyList(),
     ).firstOrNull()
 

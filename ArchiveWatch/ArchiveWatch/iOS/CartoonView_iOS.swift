@@ -60,6 +60,13 @@ struct CartoonView: View {
             }
             .padding(.vertical)
         }
+        .overlay {
+            if characters.isEmpty && collections.isEmpty {
+                if store.hiddenCategories.contains("animation") {
+                    ContentUnavailableView("Animation is hidden in Settings", systemImage: "pawprint")
+                } else { ProgressView() }
+            }
+        }
         .navigationTitle("Cartoon Mode")
         .navigationBarTitleDisplayMode(.large)
         .task(id: store.dbVersion) {

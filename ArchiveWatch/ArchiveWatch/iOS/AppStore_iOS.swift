@@ -51,10 +51,10 @@ final class AppStore {
             dbVersion += 1
         }
     }
-    /// A hidden "tv-series" category covers both series cards and tv-specials.
+    /// A hidden "tv-series" category covers series cards, specials and episodes.
     static func contentTypes(for categories: Set<String>) -> Set<String> {
         var types = categories
-        if categories.contains("tv-series") { types.insert("tv-special") }
+        if categories.contains("tv-series") { types.formUnion(["tv-special", "tv-episode"]) }
         return types
     }
 

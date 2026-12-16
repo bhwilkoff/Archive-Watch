@@ -369,8 +369,7 @@ struct CommercialBreakControl: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 14) {
                     ForEach(opts) { o in
-                        Chip(label: o.label, isOn: isActive(o),
-                             accent: Color(hex: "#FF5C35") ?? .orange) {
+                        Chip(label: o.label, isOn: isActive(o)) {
                             store.channelCommercialBreaks = o.on
                             if o.on { store.commercialBreakMaxSeconds = o.secs }
                         }
@@ -649,22 +648,11 @@ private struct CreateChannelSheet: View {
     @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss
     @State private var name = ""
-    @State private var genre: String?
-    @State private var type: String?
-    @State private var decade: Int?
+    @Environment(AppStore.self) private var store
+    @State private var facets = CatalogFacets()
+    @State private var options: [CatalogFacet: [FacetOption]] = [:]
     @State private var playlistID: String?
     @State private var playlists: [Playlist] = []
-
-    private let genres = ["Drama", "Comedy", "Crime", "Thriller", "Romance",
-                          "Action", "Horror", "Mystery", "Western", "Documentary",
-                          "Adventure", "War", "Fantasy", "Family", "Music", "Science Fiction"]
-    private let types = ["feature-film", "animation", "silent-film",
-                         "short-film", "newsreel", "documentary"]
-    private let decades = [1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010]
-
-    private func typeLabel(_ t: String) -> String {
-        ContentType.label(t)
-    }
 
     private func playlistName(_ id: String) -> String {
         playlists.first { $0.id == id }?.name ?? ""
@@ -673,12 +661,11 @@ private struct CreateChannelSheet: View {
     /// Name the channel from its filters when the curator doesn't type one.
     private var autoName: String {
         if let playlistID { return playlistName(playlistID) }
-        let parts = [decade.map { "\(String($0))s" }, genre, type.map(typeLabel)].compactMap { $0 }
-        return parts.isEmpty ? "My Channel" : parts.joined(separator: " ")
+        return UserChannelLineup.autoName(facets)
     }
 
     private var canSave: Bool {
-        UserChannel.canCreate(genre: genre, contentType: type, decade: decade, playlistID: playlistID)
+        playlistID != nil || !facets.isEmpty
     }
 
     var body: some View {
@@ -694,27 +681,24 @@ private struct CreateChannelSheet: View {
 
                 if !playlists.isEmpty {
                     PillSelectRow(title: "Playlist", options: playlists.map(\.id), label: playlistName,
-                                  selection: $playlistID, accent: Color(hex: "#0047FF") ?? .blue)
+                                  selection: $playlistID)
                 }
                 if playlistID == nil {
-                    PillSelectRow(title: "Genre", options: genres, label: { $0 },
-                                  selection: $genre, accent: Color(hex: "#FF5C35") ?? .orange)
-                    PillSelectRow(title: "Type", options: types, label: typeLabel,
-                                  selection: $type, accent: Color(hex: "#2D5BFF") ?? .blue)
-                    PillSelectRow(title: "Era", options: decades, label: { "\(String($0))s" },
-                                  selection: $decade, accent: Color(hex: "#C9A66B") ?? .brown)
+                    ForEach(UserChannelLineup.facets) { facet in
+                        let list = options[facet] ?? []
+                        PillSelectRow(title: facet.label, options: list.map(\.value),
+                                      label: { v in
+                                          let n = list.first { $0.value == v }?.count ?? 0
+                                          return "\(facet.title(for: v))  \(n.formatted())"
+                                      },
+                                      selection: $facets[facet])
+                    }
                 }
 
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Name").font(.system(size: 24, weight: .bold))
                         .foregroundStyle(.white.opacity(0.85))
-                    TextField(autoName, text: $name)
-                        .textFieldStyle(.plain)
-                        .font(.title3)
-                        .padding(.horizontal, 24).padding(.vertical, 18)
-                        .background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
-                        .overlay(RoundedRectangle(cornerRadius: 14)
-                            .strokeBorder(.white.opacity(0.12), lineWidth: 1))
+                    TextField(autoName, text: $name)   // tvOS draws the field's own box
                 }
 
                 // Uniform full-width primary + secondary buttons (#4).
@@ -723,9 +707,9 @@ private struct CreateChannelSheet: View {
                         let n = name.trimmingCharacters(in: .whitespaces)
                         let fromList = playlistID != nil
                         ctx.insert(UserChannel(name: n.isEmpty ? autoName : n,
-                                               genre: fromList ? nil : genre,
-                                               contentType: fromList ? nil : type,
-                                               decade: fromList ? nil : decade,
+                                               genre: fromList ? nil : facets.genre,
+                                               contentType: fromList ? nil : facets.contentType,
+                                               decade: fromList ? nil : facets.decade,
                                                playlistID: playlistID))
                         try? ctx.save(); SyncNudge.nudge(ctx); dismiss()
                     } label: {
@@ -740,7 +724,7 @@ private struct CreateChannelSheet: View {
                     }
 
                     Button { dismiss() } label: {
-                        Text("Cancel").font(.title3.weight(.semibold))
+                        Text("Cancel")
                             .frame(maxWidth: .infinity)
                     }
                     .secondaryButton()
@@ -753,6 +737,7 @@ private struct CreateChannelSheet: View {
             .padding(.vertical, 80)
         }
         .background(Color.black.ignoresSafeArea())
+        .task(id: facets) { options = UserChannelLineup.options(facets, db: store.db) }
         .onAppear {
             playlists = ((try? ctx.fetch(FetchDescriptor<Playlist>())) ?? [])
                 .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }

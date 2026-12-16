@@ -24,7 +24,7 @@ struct SurpriseView: View {
     }
 
     // Palette mirrors the per-category accents (Decision 013).
-    private let actions: [Action] = [
+    private let allActions: [Action] = [
         .init(id: "film",      title: "Random Film",            icon: "film.fill",            hex: "#FF5C35"),
         .init(id: "tv",        title: "Random TV Episode",      icon: "tv.fill",              hex: "#2D5BFF"),
         .init(id: "animation", title: "Random Animation",       icon: "paintbrush.fill",      hex: "#FF4D8D"),
@@ -38,6 +38,8 @@ struct SurpriseView: View {
         .init(id: "cartoon",   title: "Cartoon Mode",           icon: "pawprint.fill",        hex: "#3FA796"),
         .init(id: "saver",     title: "Cover Art Wall",         icon: "square.grid.3x3.fill", hex: "#0047FF"),
     ]
+    /// A tile for a category hidden in Settings had nothing to open.
+    private var actions: [Action] { allActions.filter { !store.hiddenCategories.contains(SurpriseCategory.of($0.id) ?? "") } }
     private let cols = Array(repeating: GridItem(.flexible(), spacing: 32), count: 4)
 
     var body: some View {
@@ -82,7 +84,7 @@ struct SurpriseView: View {
         case "animation":
             if let item = store.dbRandomPlayable(contentType: "animation") { router.push(item) }
         case "scifi":
-            if let item = store.dbRandomByGenre(["Science Fiction", "Sci-Fi", "Horror"]) { router.push(item) }
+            if let item = store.dbRandomByGenre(["Science Fiction", "Horror"]) { router.push(item) }
         case "newsreel":
             if let item = store.dbRandomPlayable(contentType: "newsreel") { router.push(item) }
         case "ephemera":

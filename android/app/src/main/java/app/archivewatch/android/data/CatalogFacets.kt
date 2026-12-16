@@ -121,6 +121,21 @@ data class CatalogFacets(
         val TYPES = listOf("feature-film", "tv-series", "silent-film", "short-film", "animation",
             "documentary", "newsreel", "ephemeral")
 
+        /**
+         * The AND clause for the categories hidden in Settings. Television takes
+         * its specials and episodes with it. Documentary is a subject, found by
+         * genre, so it is hidden by genre: by type alone the switch hid 12
+         * titles of about 1,900.
+         */
+        fun hiddenSQL(hidden: Set<String>): String {
+            if (hidden.isEmpty()) return ""
+            val types = if ("tv-series" in hidden) hidden + setOf("tv-special", "tv-episode") else hidden
+            val list = types.joinToString(",") { "'${it.replace("'", "")}'" }
+            return " AND i.contentType NOT IN ($list)" + if ("documentary" !in hidden) "" else
+                " AND (i.contentType IN ('animation','tv-series','tv-special','tv-episode') OR " +
+                    "i.archiveID NOT IN (SELECT archiveID FROM item_genres WHERE genre = 'Documentary'))"
+        }
+
         /** The choices for a joined facet, most titles first. [gate] is the app-wide AND clauses. */
         fun groupedSQL(facet: CatalogFacet, where: String, gate: String): String {
             val (table, column) = when (facet) {

@@ -77,6 +77,19 @@ class CatalogFacetsTest {
     }
 
     @Test
+    fun aHiddenCategoryHidesWhatItsGridShows() {
+        fun left(hidden: Set<String>) = db.createStatement().use { st ->
+            st.executeQuery("SELECT i.archiveID FROM items i WHERE 1 = 1" + CatalogFacets.hiddenSQL(hidden)).use { rs ->
+                buildSet { while (rs.next()) add(rs.getString(1)) }
+            }
+        }
+        // By subject, not by type; a cartoon tagged Documentary is not one.
+        assertTrue("docDrama" !in left(setOf("documentary")))
+        assertTrue(left(setOf("documentary")).containsAll(setOf("cartoonDoc", "drama", "show")))
+        assertTrue("show" !in left(setOf("tv-series")))
+    }
+
+    @Test
     fun namesReadAsWords() {
         assertEquals("World War II", CatalogFacet.THEME.title("world war ii"))
         assertEquals("Based on novel or book", CatalogFacet.THEME.title("based on novel or book"))
