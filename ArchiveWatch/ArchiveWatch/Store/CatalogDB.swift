@@ -628,7 +628,11 @@ final class CatalogDB {
     /// The one WHERE for a browse filter, shared by `browseSQL`, `browseCount`
     /// and `facetOptions`, so a grid, its count and the counts in its filter
     /// lists are the same titles.
-    private func browseFilter(_ f: CatalogFacets, year: Int? = nil) -> (where_: [String], binds: [String]) {
+    ///
+    /// `searching` widens "no type chosen" from films to everything findable,
+    /// and the TV type from series cards to a show's specials and episodes too.
+    private func browseFilter(_ f: CatalogFacets, year: Int? = nil,
+                              searching: Bool = false) -> (where_: [String], binds: [String]) {
         let decade = f.decade, runtime = f.runtime
         // Series cards are excluded from general browse grids — but when the
         // caller EXPLICITLY asks for tv-series (the Classic TV category tile),
@@ -663,7 +667,11 @@ final class CatalogDB {
             binds.append("Documentary")
             where_.append("i.contentType != 'animation'")
         }
-        if contentType == "tv-series" {
+        if searching, contentType == "tv-series" {
+            where_.append("i.contentType IN ('tv-series','tv-special','tv-episode')")
+        } else if searching, contentType == nil {
+            // Films, shows and episodes alike.
+        } else if contentType == "tv-series" {
             // The Classic TV category grid: series cards only, and only ones
             // with a real poster — a poster-less card in a curated category
             // tile reads as broken (owner direction 2026-06-11; the 28
@@ -710,10 +718,19 @@ final class CatalogDB {
     /// facet already set, with the number of titles each would show. The
     /// facet's own choice is left out of the filter, so its list always offers
     /// the way to a different one.
-    func facetOptions(_ facet: CatalogFacet, given f: CatalogFacets, limit: Int = 40) -> [FacetOption] {
+    ///
+    /// `matching` is a search in progress: the lists then count its results.
+    func facetOptions(_ facet: CatalogFacet, given f: CatalogFacets, matching query: String? = nil,
+                      limit: Int = 40) -> [FacetOption] {
         var rest = f
+        func narrowed() -> (where_: [String], binds: [String]) {
+            query.map { searchFilter($0, rest) } ?? browseFilter(rest)
+        }
+        func count(_ one: CatalogFacets) -> Int {
+            query.map { searchCount($0, one) } ?? browseCount(one)
+        }
         func grouped(_ table: String, _ column: String) -> [FacetOption] {
-            let (where_, binds) = browseFilter(rest)
+            let (where_, binds) = narrowed()
             return scalarRows("""
                 SELECT x.\(column), COUNT(DISTINCT x.archiveID) c FROM \(table) x
                 JOIN items i ON i.archiveID = x.archiveID
@@ -726,10 +743,10 @@ final class CatalogDB {
             rest.contentType = nil
             // Types overlap (a silent documentary is both), so each is counted
             // as the grid it opens, never as a GROUP BY.
-            return Self.filmTypes.compactMap { type in
+            return (query == nil ? Self.filmTypes : Self.searchTypes).compactMap { type in
                 var one = rest
                 one.contentType = type
-                let n = browseCount(one)
+                let n = count(one)
                 return n > 0 ? FacetOption(value: type, count: n) : nil
             }
         case .genre:
@@ -743,7 +760,7 @@ final class CatalogDB {
             return grouped("item_studios", "studio")
         case .decade:
             rest.decade = nil
-            let (where_, binds) = browseFilter(rest)
+            let (where_, binds) = narrowed()
             return scalarRows("""
                 SELECT i.decade, COUNT(*) FROM items i
                 WHERE \(where_.joined(separator: " AND ")) \(typeAnd)
@@ -754,7 +771,7 @@ final class CatalogDB {
             return RuntimeBand.allCases.compactMap { band in
                 var one = rest
                 one.runtime = band
-                let n = browseCount(one)
+                let n = count(one)
                 return n > 0 ? FacetOption(value: band.rawValue, count: n) : nil
             }
         }
@@ -763,6 +780,8 @@ final class CatalogDB {
     /// The film grid's Type choices, in the order every platform lists them.
     static let filmTypes = ["feature-film", "silent-film", "short-film", "animation",
                             "documentary", "newsreel", "ephemeral"]
+    /// Search finds television too.
+    static let searchTypes = ["feature-film", "tv-series"] + filmTypes.dropFirst()
 
     /// Shared WHERE/ORDER builder so browse() and the off-main paging path
     /// (browsePageJSON) stay in lockstep.
@@ -924,27 +943,65 @@ final class CatalogDB {
     /// Popularity is the LAST term, not the first: it breaks ties between
     /// equally relevant matches without letting a famous film outrank an exact
     /// title match, which is the failure mode of ordering by popularity alone.
-    func search(_ query: String, limit: Int = 200) -> [Catalog.Item] {
+    func search(_ query: String, facets: CatalogFacets = .init(), limit: Int = 200) -> [Catalog.Item] {
         // A PASTED archive.org LINK opens what it points at (2026-09-26, the
         // Orphaned Films research; WEB-DESIGN §4.3b): the film we keep, or
         // the film a merged upload became (itemsByIDs follows item_aliases).
         // Anything else is simply not here — no results, never a guess.
         if let id = ArchiveLink.id(from: query) { return itemsByIDs([id]) }
-        guard let built = searchSQL(query, limit: limit) else { return [] }
+        guard let built = searchSQL(query, facets, limit: limit) else { return [] }
         return items(built.sql, built.binds)
     }
 
     /// `search`'s rows as raw item_json, for a caller that decodes off the main
     /// thread (`CatalogDB.decodeItems`). A pasted archive.org link is not a
     /// text search: route it through `search`, which follows merged ids.
-    func searchJSON(_ query: String, limit: Int = 200) -> [String] {
-        guard let built = searchSQL(query, limit: limit) else { return [] }
+    func searchJSON(_ query: String, facets: CatalogFacets = .init(), limit: Int = 200) -> [String] {
+        guard let built = searchSQL(query, facets, limit: limit) else { return [] }
         return rawColumn(built.sql, built.binds)
     }
 
-    private func searchSQL(_ query: String, limit: Int) -> (sql: String, binds: [String])? {
+    /// How many titles a search finds under these filters, past any page limit.
+    func searchCount(_ query: String, _ facets: CatalogFacets = .init()) -> Int {
+        if ArchiveLink.id(from: query) != nil { return search(query).count }
+        let (where_, binds) = searchFilter(query, facets)
+        return scalarRows("""
+            SELECT '', COUNT(*) FROM items i
+            WHERE \(where_.joined(separator: " AND ")) \(typeAnd)
+        """, binds).first?.1 ?? 0
+    }
+
+    private func searchFilter(_ query: String, _ facets: CatalogFacets) -> (where_: [String], binds: [String]) {
+        let (where_, binds) = browseFilter(facets, searching: true)
+        let q = ftsQuery(query)
+        guard !q.isEmpty else { return (["0"], []) }
+        loadHits(q)
+        return (["i.archiveID IN (SELECT archiveID FROM temp.search_hits)"] + where_, binds)
+    }
+
+    /// The titles the current search matches, kept for its count and its filter
+    /// lists: asking the index again for each of them took 1.4 s on a Mac.
+    private var hitsFor: String?
+    private func loadHits(_ q: String) {
+        guard hitsFor != q else { return }
+        sqlite3_exec(handle, """
+            PRAGMA temp_store = MEMORY;
+            CREATE TEMP TABLE IF NOT EXISTS search_hits (archiveID TEXT PRIMARY KEY) WITHOUT ROWID;
+            DELETE FROM temp.search_hits;
+            """, nil, nil, nil)
+        var stmt: OpaquePointer?
+        guard sqlite3_prepare_v2(handle, """
+            INSERT OR IGNORE INTO temp.search_hits SELECT archiveID FROM items_fts WHERE items_fts MATCH ?
+            """, -1, &stmt, nil) == SQLITE_OK else { return }
+        defer { sqlite3_finalize(stmt) }
+        sqlite3_bind_text(stmt, 1, q, -1, SQLITE_TRANSIENT)
+        if sqlite3_step(stmt) == SQLITE_DONE { hitsFor = q }
+    }
+
+    private func searchSQL(_ query: String, _ facets: CatalogFacets, limit: Int) -> (sql: String, binds: [String])? {
         let q = ftsQuery(query)
         guard !q.isEmpty else { return nil }
+        let (where_, binds) = browseFilter(facets, searching: true)
         // The title (or director) the viewer typed leads, then designed art and
         // popularity; FTS rank only breaks ties. Rank alone favored short records
         // that merely contained the word: "metro" led with a 1896 park film, not
@@ -953,7 +1010,8 @@ final class CatalogDB {
             SELECT j.json FROM items_fts f
             JOIN item_json j ON j.archiveID = f.archiveID
             JOIN items i ON i.archiveID = f.archiveID
-            WHERE items_fts MATCH ?1 \(adultAnd) \(notCommercial) \(typeAnd)
+            WHERE items_fts MATCH ?1 AND ?2 IS NOT NULL
+              AND \(where_.joined(separator: " AND ")) \(typeAnd)
             ORDER BY (LOWER(i.title) = LOWER(?2)) DESC,
               (LOWER(i.title) LIKE LOWER(?2) || '%' OR LOWER(i.title) LIKE 'the ' || LOWER(?2) || '%') DESC,
               (instr(LOWER(i.title), LOWER(?2)) > 0
@@ -961,7 +1019,7 @@ final class CatalogDB {
               (i.hasRealArtwork = 1 AND COALESCE(i.artworkSource, '') <> 'generated') DESC,
               COALESCE(i.popularityScore, 0) DESC, rank
             LIMIT \(limit)
-        """, [q, query])
+        """, [q, query] + binds)   // ?2 is named above so the filters' own ? start at 3
     }
 
     /// All TV series cards (small set — ~hundreds).

@@ -8,6 +8,7 @@ extension CatalogFacet {
         case .type:
             switch value {
             case "feature-film": return "Films"
+            case "tv-series": return "TV Shows"
             case "silent-film": return "Silent"
             case "short-film": return "Shorts"
             case "animation": return "Animation"

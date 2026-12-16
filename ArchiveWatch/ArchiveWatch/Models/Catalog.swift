@@ -120,7 +120,10 @@ struct Catalog: Decodable, Sendable {
         let posterURL: String?
         let backdropURL: String?
         let hasRealArtwork: Bool?
-        let artworkSource: String
+        /// Optional because a record with no art has none: required, it made the
+        /// whole record unreadable, and 141 TV episodes were missing from every
+        /// Apple app with nothing to say so (2026-12-16).
+        let artworkSource: String?
         let contentType: String
         @DefaultEmptyArray var genres: [String]
         @DefaultEmptyArray var countries: [String]
@@ -419,7 +422,7 @@ struct Catalog: Decodable, Sendable {
         /// True when the poster is a real designed artwork (TMDb, Wikidata, Commons, TVmaze),
         /// false when it's just the Archive first-frame thumbnail.
         var hasDesignedArtwork: Bool {
-            hasRealArtwork ?? (artworkSource != "archive")
+            hasRealArtwork ?? ((artworkSource ?? "archive") != "archive")
         }
 
         /// Real *professional* poster art — excludes our frame-extracted

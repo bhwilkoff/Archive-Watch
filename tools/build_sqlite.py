@@ -1481,7 +1481,11 @@ def _episode_item(ep, sid, series_title, series_poster, series_backdrop):
         "hasRealArtwork": bool(poster) and "services/img" not in (poster or ""),
         "artworkSource": ("archive" if "services/img" in (poster or "")
                           else "external" if still
-                          else "series" if series_poster else None),
+                          else "series" if series_poster
+                          # Never null: the Apple apps before 1.49.9 require a
+                          # value and skip the whole record without one, which hid
+                          # 141 episodes. "archive" is what no art already means.
+                          else "archive"),
         # NOTE: `playable` is deliberately NOT set here, so every materialized
         # episode carries the column default 0. That is HONEST — these rows are
         # built from a series spine and have never been through the strict

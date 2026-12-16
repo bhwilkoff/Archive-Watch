@@ -500,17 +500,20 @@ class CatalogDatabase private constructor(
      * `CatalogDB.facetOptions`). The facet's own value is left out, so its list
      * always offers the way to a different one.
      */
-    suspend fun facetOptions(facet: CatalogFacet, given: CatalogFacets): List<FacetOption> {
+    suspend fun facetOptions(facet: CatalogFacet, given: CatalogFacets,
+                             /** A search in progress: the lists then count its results. */
+                             matching: String? = null): List<FacetOption> {
         val rest = given.with(facet, null)
-        val (where, binds) = rest.where()
+        val (where, binds) = if (matching != null) searchWhere(matching, rest) else rest.where()
         val gate = adultAnd + typeAnd
+        suspend fun count(f: CatalogFacets) = if (matching != null) searchCount(matching, f) else browseCount(f)
         return when (facet) {
             // Types overlap (a silent documentary is both): each is counted as
             // the grid it opens, never as a GROUP BY.
             CatalogFacet.TYPE -> CatalogFacets.TYPES
-                .map { FacetOption(it, browseCount(rest.with(facet, it))) }
+                .map { FacetOption(it, count(rest.with(facet, it))) }
             CatalogFacet.LENGTH -> RuntimeBand.entries
-                .map { FacetOption(it.name, browseCount(rest.copy(runtime = it))) }
+                .map { FacetOption(it.name, count(rest.copy(runtime = it))) }
             CatalogFacet.DECADE -> dbCall {
                 queryRaw("SELECT i.decade, COUNT(*) FROM items i WHERE $where$gate " +
                     "AND i.decade BETWEEN 1890 AND 2029 GROUP BY i.decade ORDER BY i.decade", binds) {
@@ -540,18 +543,20 @@ class CatalogDatabase private constructor(
         return sb.toString() to binds
     }
 
-    suspend fun search(query: String, limit: Int = 200): List<CatalogItem> {
+    suspend fun search(query: String, facets: CatalogFacets = CatalogFacets(), limit: Int = 200): List<CatalogItem> {
         // A PASTED archive.org LINK opens what it points at (2026-09-26; the
         // web's ArchiveAddress): the film we keep, or the film a merged upload
         // became (itemsByIDs follows item_aliases). Otherwise: not here.
         archiveIdFromLink(query)?.let { return itemsByIDs(listOf(it)) }
         val match = ftsQuery(query) ?: return emptyList()
+        // ?1 to ?3 are named first, so the filters' own ? start at 4.
+        val (where, binds) = facets.where(searching = true)
         return itemsLite(
             """SELECT $liteCols FROM items_fts f
                JOIN items i ON i.archiveID = f.archiveID
-               WHERE items_fts MATCH ?1$adultAnd$notCommercial$typeAnd
+               WHERE items_fts MATCH ?1 AND ?2 IS NOT NULL AND ?3 > 0 AND $where$adultAnd$typeAnd
                ORDER BY $SEARCH_ORDER LIMIT ?3""",
-            listOf(match, query.trim(), limit),
+            listOf(match, query.trim(), limit) + binds,
         )
     }
 
@@ -560,22 +565,38 @@ class CatalogDatabase private constructor(
      *  under-sold a common stem ("200 results" for a stem with thousands),
      *  where Browse honestly shows its full total (the Roku lesson,
      *  2026-09-04). */
-    suspend fun searchCount(query: String): Int {
-        val match = ftsQuery(query) ?: return 0
-        return dbCall {
-            queryRaw(
-                """SELECT COUNT(*) FROM items_fts f
-                   JOIN items i ON i.archiveID = f.archiveID
-                   WHERE items_fts MATCH ?$adultAnd$notCommercial$typeAnd""",
-                listOf(match),
-            ) { it.getLong(0).toInt() }.firstOrNull() ?: 0
+    suspend fun searchCount(query: String, facets: CatalogFacets = CatalogFacets()): Int {
+        if (archiveIdFromLink(query) != null) return search(query).size
+        val (where, binds) = searchWhere(query, facets)
+        return countWhere(where + adultAnd + typeAnd, binds)
+    }
+
+    private suspend fun searchWhere(query: String, facets: CatalogFacets): Pair<String, List<Any?>> {
+        val match = ftsQuery(query) ?: return "0" to emptyList()
+        loadHits(match)
+        val (where, binds) = facets.where(searching = true)
+        return "i.archiveID IN (SELECT archiveID FROM temp.search_hits) AND $where" to binds
+    }
+
+    /** The titles the current search matches, kept for its count and its filter
+     *  lists: asking the index again for each of them is slow on a TV box. */
+    private var hitsFor: String? = null
+    private suspend fun loadHits(match: String) {
+        if (hitsFor == match) return
+        dbCall {
+            queryRaw("CREATE TEMP TABLE IF NOT EXISTS search_hits (archiveID TEXT PRIMARY KEY) WITHOUT ROWID") { }
+            queryRaw("DELETE FROM temp.search_hits") { }
+            queryRaw("INSERT OR IGNORE INTO temp.search_hits SELECT archiveID FROM items_fts WHERE items_fts MATCH ?",
+                listOf(match)) { }
         }
+        hitsFor = match
     }
 
     /** Query hygiene per contract §5: quote each token + `*` suffix. */
     private fun ftsQuery(raw: String): String? {
         val tokens = raw.lowercase()
-            .split(Regex("[^a-z0-9]+"))
+            // Letters of any alphabet: "Méliès" was searched as "li".
+            .split(Regex("[^\\p{L}\\p{N}]+"))
             .filter { it.length >= 2 }
         if (tokens.isEmpty()) return null
         return tokens.joinToString(" ") { "\"$it\"*" }

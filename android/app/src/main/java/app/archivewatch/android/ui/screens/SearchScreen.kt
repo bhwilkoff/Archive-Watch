@@ -18,16 +18,10 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -39,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -50,24 +45,20 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.archivewatch.android.app.AppContainer
+import app.archivewatch.android.data.CatalogFacets
+import app.archivewatch.android.data.CatalogFacetsSaver
 import app.archivewatch.android.data.CatalogItem
 import app.archivewatch.android.ui.BackdropImage
 import app.archivewatch.android.ui.uniqueBy
 import app.archivewatch.android.ui.EmptyState
+import app.archivewatch.android.ui.FilterBar
+import app.archivewatch.android.ui.FilterSheet
 import app.archivewatch.android.ui.Nav
+import app.archivewatch.android.ui.titleCount
 import app.archivewatch.android.ui.PosterTile
 import app.archivewatch.android.ui.Route
 import app.archivewatch.android.ui.accentColor
 import kotlinx.coroutines.delay
-
-// Search filter vocabulary — the Browse facet types (iOS parity: the Search
-// tab's type/decade menus narrow FTS results without re-querying).
-private val TYPE_FILTERS = listOf(
-    "Films" to "feature-film", "TV" to "tv-series", "Silent" to "silent-film",
-    "Animation" to "animation", "Shorts" to "short-film",
-    "Newsreels" to "newsreel", "Documentary" to "documentary",
-    "Ephemera" to "ephemeral", "Commercials" to "commercial",
-)
 
 /** Full-text search over the catalog's FTS5 index (contract §5 `search`). */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -76,33 +67,39 @@ fun SearchScreen(container: AppContainer, nav: Nav) {
     val dbVersion by container.catalog.dbVersion.collectAsState()
     var query by rememberSaveable { mutableStateOf("") }
     var results by remember { mutableStateOf<List<CatalogItem>>(emptyList()) }
-    var searched by remember { mutableStateOf(false) }
-    var typeFilter by rememberSaveable { mutableStateOf<Pair<String, String>?>(null) }
-    var decadeFilter by rememberSaveable { mutableStateOf<Int?>(null) }
+    var total by remember { mutableIntStateOf(0) }
+    // What `results` answers, so the page never says "nothing" before it has looked.
+    var answered by remember { mutableStateOf<String?>(null) }
+    var facets by rememberSaveable(stateSaver = CatalogFacetsSaver) { mutableStateOf(CatalogFacets()) }
+    var sheetOpen by rememberSaveable { mutableStateOf(false) }
+    val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
 
-    // ~180 ms debounce, re-run on DB swap.
-    LaunchedEffect(query, dbVersion) {
-        if (query.isBlank()) {
+    // ~180 ms debounce while typing, re-run on a filter or a DB swap. One
+    // letter is never searched.
+    LaunchedEffect(query, facets, dbVersion) {
+        if (query.trim().length < 2) {
             results = emptyList()
-            searched = false
+            total = 0
+            answered = null
+            facets = CatalogFacets()     // filters hold while a search is typed, and go with it
             return@LaunchedEffect
         }
-        delay(180)
+        if (answered != query) delay(180)
         val db = container.catalog.awaitDb()
-        results = db.search(query)
-        searched = true
+        total = db.searchCount(query, facets)
+        results = db.search(query, facets)
+        answered = query
     }
 
-    // Episode items (Decision 045) come back in `results` like any item; group them
-    // into their own section. Films/shows get the type/decade filters.
+    // Films and shows first, episodes after (iOS-DESIGN §4.2b).
     val episodeItems = results.filter { it.isEpisode }
-    val filtered = results.filter { item ->
-        !item.isEpisode &&
-            (typeFilter == null || item.contentType == typeFilter!!.second) &&
-            (decadeFilter == null || item.decade == decadeFilter)
-    }
-    // Episodes shown unless filtered to a non-TV type.
-    val showEpisodes = (typeFilter == null || typeFilter!!.second == "tv-series") && episodeItems.isNotEmpty()
+    val films = results.filter { !it.isEpisode }
+
+    if (sheetOpen) FilterSheet(
+        facets = facets, onFacets = { facets = it }, total = total,
+        options = { container.catalog.awaitDb().facetOptions(it, facets, matching = query) },
+        onDismiss = { sheetOpen = false },
+    )
 
     Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
@@ -132,124 +129,53 @@ fun SearchScreen(container: AppContainer, nav: Nav) {
                 onExpandedChange = {},
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
             ) {}
-            if (searched && results.isNotEmpty()) {
-                FilterRow(
-                    results = results,
-                    typeFilter = typeFilter,
-                    decadeFilter = decadeFilter,
-                    onType = { typeFilter = it },
-                    onDecade = { decadeFilter = it },
+            val searching = query.trim().length >= 2
+            if (searching && (results.isNotEmpty() || !facets.isEmpty)) {
+                // Let go of the field, or the keyboard returns when the sheet closes.
+                FilterBar(facets, { facets = it }, { focusManager.clearFocus(); sheetOpen = true })
+                Text(
+                    titleCount(total),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
                 )
             }
             when {
                 // The field's placeholder already says what can be searched.
-                query.isBlank() -> {}
-                searched && results.isEmpty() -> EmptyState("No matches for “$query”.")
-                searched && filtered.isEmpty() && !showEpisodes -> EmptyState("No matches with these filters — clear one to widen the net.")
+                !searching -> {}
+                results.isEmpty() && answered != query -> {}
+                results.isEmpty() && facets.isEmpty -> EmptyState("No matches for “$query”.")
+                results.isEmpty() -> EmptyState("Nothing matches these filters.")
                 else -> LazyVerticalGrid(
                     columns = GridCells.Adaptive(minSize = 110.dp),
                     // A new query starts at the top (the grid otherwise keeps
                     // the old first result's KEY on screen as the query grows).
-                    state = remember(query, typeFilter, decadeFilter) {
+                    state = remember(query, facets) {
                         androidx.compose.foundation.lazy.grid.LazyGridState()
                     },
                     contentPadding = PaddingValues(16.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    if (showEpisodes) {
+                    if (films.isNotEmpty() && episodeItems.isNotEmpty()) {
                         item(span = { GridItemSpan(maxLineSpan) }) {
-                            Text("Episodes", style = MaterialTheme.typography.titleLarge)
+                            Text("Films & Shows", style = MaterialTheme.typography.titleMedium)
+                        }
+                    }
+                    items(films.uniqueBy { it.archiveID }, key = { it.archiveID }) { item ->
+                        PosterTile(item, onClick = {
+                            nav.openItem(item.archiveID, item.seriesID, item.contentType)
+                        })
+                    }
+                    if (episodeItems.isNotEmpty()) {
+                        item(span = { GridItemSpan(maxLineSpan) }) {
+                            Text("Episodes", style = MaterialTheme.typography.titleMedium)
                         }
                         items(episodeItems.uniqueBy { it.archiveID }, span = { GridItemSpan(maxLineSpan) },
                               key = { "ep-" + it.archiveID }) { ep ->
                             // Tapping opens the episode's OWN Detail (play/favorite/share/clip).
                             EpisodeItemRow(ep) { nav.openItem(ep.archiveID, ep.seriesID, ep.contentType) }
                         }
-                        if (filtered.isNotEmpty()) {
-                            item(span = { GridItemSpan(maxLineSpan) }) {
-                                Text("Films & Shows", style = MaterialTheme.typography.titleLarge)
-                            }
-                        }
-                    }
-                    items(filtered.uniqueBy { it.archiveID }, key = { it.archiveID }) { item ->
-                        PosterTile(item, onClick = {
-                            nav.openItem(item.archiveID, item.seriesID, item.contentType)
-                        })
-                    }
-                }
-            }
-        }
-    }
-}
-
-/** Type + decade chips over the result set; only facets present in the
-    results are offered, so a filter can never zero the grid blindly. */
-@Composable
-private fun FilterRow(
-    results: List<CatalogItem>,
-    typeFilter: Pair<String, String>?,
-    decadeFilter: Int?,
-    onType: (Pair<String, String>?) -> Unit,
-    onDecade: (Int?) -> Unit,
-) {
-    var typeMenu by remember { mutableStateOf(false) }
-    var decadeMenu by remember { mutableStateOf(false) }
-    val presentTypes = results.map { it.contentType }.toSet()
-    val typeChoices = TYPE_FILTERS.filter { it.second in presentTypes }
-    val decadeChoices = results.mapNotNull { it.decade }.distinct().sorted()
-
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        if (typeChoices.size > 1) {
-            Column {
-                FilterChip(
-                    selected = typeFilter != null,
-                    onClick = { if (typeFilter != null) onType(null) else typeMenu = true },
-                    label = { Text(typeFilter?.first ?: "Type") },
-                    trailingIcon = {
-                        Icon(
-                            if (typeFilter != null) Icons.Default.Close
-                            else Icons.Default.ArrowDropDown,
-                            contentDescription = if (typeFilter != null) "Clear type filter" else null,
-                        )
-                    },
-                )
-                DropdownMenu(expanded = typeMenu, onDismissRequest = { typeMenu = false }) {
-                    typeChoices.forEach { choice ->
-                        DropdownMenuItem(
-                            text = { Text(choice.first) },
-                            onClick = { onType(choice); typeMenu = false },
-                        )
-                    }
-                }
-            }
-        }
-        if (decadeChoices.size > 1) {
-            Column {
-                FilterChip(
-                    selected = decadeFilter != null,
-                    onClick = { if (decadeFilter != null) onDecade(null) else decadeMenu = true },
-                    label = { Text(decadeFilter?.let { "${it}s" } ?: "Decade") },
-                    trailingIcon = {
-                        Icon(
-                            if (decadeFilter != null) Icons.Default.Close
-                            else Icons.Default.ArrowDropDown,
-                            contentDescription = if (decadeFilter != null) "Clear decade filter" else null,
-                        )
-                    },
-                )
-                DropdownMenu(expanded = decadeMenu, onDismissRequest = { decadeMenu = false }) {
-                    decadeChoices.forEach { d ->
-                        DropdownMenuItem(
-                            text = { Text("${d}s") },
-                            onClick = { onDecade(d); decadeMenu = false },
-                        )
                     }
                 }
             }

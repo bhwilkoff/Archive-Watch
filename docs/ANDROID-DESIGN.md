@@ -118,6 +118,9 @@ or tvOS rule, that inversion is deliberate — do not "harmonize" them.
   Ranked like the Apple apps (tvOS-DESIGN §3.3b): `CatalogDatabase.SEARCH_ORDER` —
   exact title, title prefix (or "the " + it), title or director containing the
   query, designed art, popularity, then FTS rank (2026-09-28).
+  Filters are Browse's (§4.2), part of the query (2026-12-16): every match is
+  counted, TV Shows includes specials and episodes, and letters of any alphabet
+  are searched ("Méliès" had been split to "li"). Films first, then episodes.
 - **§4.4 Detail** = backdrop header → title/meta → **tagline (italic)** → Play
   + Favorite → synopsis → **rich-metadata rows** (writer / music / cinematography
   / studio / series / awards — Decision 046, each shown only when present) → cast

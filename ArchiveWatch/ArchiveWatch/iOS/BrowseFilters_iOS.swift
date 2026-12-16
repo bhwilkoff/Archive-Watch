@@ -5,7 +5,8 @@ import SwiftUI
 /// chip for each filter that is set, which removes it.
 struct FilterBar: View {
     @Binding var facets: CatalogFacets
-    @Binding var sort: CatalogDB.Sort
+    /// nil where the order is the page's own (Search ranks by the match).
+    var sort: Binding<CatalogDB.Sort>?
     @Binding var showsFilters: Bool
 
     var body: some View {
@@ -15,17 +16,19 @@ struct FilterBar: View {
                     Label("Filters", systemImage: "line.3.horizontal.decrease")
                 }
                 .buttonStyle(ChipStyle(isOn: !facets.isEmpty))
-                Menu {
-                    Picker("Sort", selection: $sort) {
-                        ForEach(CatalogDB.Sort.allCases, id: \.self) { Text($0.label).tag($0) }
+                if let sort {
+                    Menu {
+                        Picker("Sort", selection: sort) {
+                            ForEach(CatalogDB.Sort.allCases, id: \.self) { Text($0.label).tag($0) }
+                        }
+                    } label: {
+                        HStack(spacing: 4) {
+                            Text("Sort: \(sort.wrappedValue.label)")
+                            Image(systemName: "chevron.down").font(.caption.weight(.semibold))
+                        }
                     }
-                } label: {
-                    HStack(spacing: 4) {
-                        Text("Sort: \(sort.label)")
-                        Image(systemName: "chevron.down").font(.caption.weight(.semibold))
-                    }
+                    .buttonStyle(ChipStyle())
                 }
-                .buttonStyle(ChipStyle())
                 ForEach(CatalogFacet.allCases) { facet in
                     if let value = facets[facet] {
                         let name = facet.title(for: value)

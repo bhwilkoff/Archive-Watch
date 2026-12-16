@@ -52,8 +52,8 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] A7 iOS: on keyword/studio/person grids, returning to Popular does nothing. code
 - [x] A8 Android TV Search: every "By theme" chip opens the whole catalog under the theme's name. code
 - [x] A9 Android TV Browse: no Genre, Theme or Studio; eras hardcoded; no Clear. code
-- [ ] A10 Search, all: filters act on the first 200 hits; Documentary matches type, not genre; Decade skips episodes; TV drops specials. code
-- [ ] A11 Android Search: a filter can be active with no chip to clear it; "Méliès" searches "li". code
+- [x] A10 Search, all: filters act on the first 200 hits; Documentary matches type, not genre; Decade skips episodes; TV drops specials. code
+- [x] A11 Android Search: a filter can be active with no chip to clear it; "Méliès" searches "li". code
 - [ ] A12 Create Channel, all: a combination with no films saves and never appears. code
 - [ ] A13 Settings categories, all: Documentary off hides almost nothing; collections ignore the toggles; Classic TV off leaves episodes. code
 - [x] A14 Android: era tile counts include TV, the grid does not. code
@@ -61,6 +61,7 @@ sizes or opacity steps. Each screen therefore made its own:
 - [ ] A16 Android Person: the TMDb id filter never runs, so namesakes mix. code
 - [ ] A17 Pipeline: 371 NASA titles open with a file code ("jsc2023m000160 NASAs SpaceX Crew-6..."), and lead Newest. measured
 - [ ] A18 Pipeline: Theme lists "Silent film", "Short film" and "Black and white", which are not themes. seen
+- [ ] A19 141 TV episodes with no artwork are missing from every Apple app: the record could not be read. App fixed; the catalog's fix reaches installed apps at the next publish (verify there). measured
 
 ### B. Malformed controls
 - [x] B1 tvOS: Sort is a capsule inside a capsule; Filters is a rounded rectangle beside it. seen
@@ -75,7 +76,7 @@ sizes or opacity steps. Each screen therefore made its own:
 - [ ] B10 (only the Season menu open) Android phone: selected chips use Material's default purple-grey; facet menus are bare text; Play has no gap after its icon. code
 - [x] B11 Android TV: secondary buttons have no outline; Play takes the category color (grey on newsreels); era tiles clip their focus ring. code
 - [ ] B12 Android TV Channels: phone controls, content 8dp from the edge, delete without asking. code
-- [ ] B13 Android TV Search: SPACE and DEL are squashed flat; "No titles match" on the first letter. seen
+- [x] B13 Android TV Search: SPACE and DEL are squashed flat; "No titles match" on the first letter. seen
 - [ ] B14 Android TV posters: captions of one and two lines stagger the year line. seen
 - [x] B15 All apps: a series opened on "Play S0, E0" (season 0 is TVmaze's specials; 898 of 10,044 episodes). seen
 - [ ] B16 tvOS Library: "Favorites" is set larger than the page title "Library". seen
@@ -222,3 +223,13 @@ when a person could use every control on it.
   Play is orange, not the category's color. **Seen** on the Google TV (Browse, Detail,
   Library) and the Pixel (Browse, Detail, Channels, Library). Season chips and era tiles:
   **fixed only**.
+
+### Tick 7, 2026-12-16: search filters everywhere (1.49.9)
+- The six filters are part of the search query on every app, with Browse's own controls.
+  `test_facets.swift` grew to 285 checks, including that every record can be read.
+- **Verified**: iPhone 12 (`test_21`, the count its list promised), bedroom Apple TV
+  ("keaton" 85, TV Shows 11), Pixel (the same two numbers), Google TV ("KEA" 144, TV Shows 14).
+- Found by the test: 141 episodes no Apple app could read (A19).
+- The TV keyboard's SPACE and DEL are whole keys again; no "No titles match" on one letter.
+- **Fixed only**: the first row's clipped ring on TV Search, and the phone's keyboard
+  returning when the sheet closes.

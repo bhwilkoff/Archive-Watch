@@ -77,16 +77,22 @@ data class CatalogFacets(
      * typed `documentary`, over a thousand carry the genre). It is a condition
      * of its own, never a default for `genre`: as one, Documentary + Drama
      * dropped Documentary and returned every drama.
+     *
+     * [searching] widens "no type chosen" from films to everything findable,
+     * and TV Shows from series cards to their specials and episodes too.
      */
-    fun where(): Pair<String, List<Any?>> {
+    fun where(searching: Boolean = false): Pair<String, List<Any?>> {
         val sql = mutableListOf<String>()
         val binds = mutableListOf<Any?>()
         when (contentType) {
-            "tv-series" -> sql += "i.contentType = 'tv-series'"
+            "tv-series" -> sql += if (searching) "i.contentType IN ('tv-series','tv-special','tv-episode')"
+                else "i.contentType = 'tv-series'"
             "tv-special" -> sql += "i.contentType = 'tv-special'"
             else -> {
                 // TV never appears in Movies: no series card, special or episode.
-                sql += "i.contentType NOT IN ('tv-series','tv-special','tv-episode')"
+                if (!searching || (contentType != null && contentType != "documentary")) {
+                    sql += "i.contentType NOT IN ('tv-series','tv-special','tv-episode')"
+                }
                 if (contentType == "documentary") {
                     sql += HAS_GENRE; binds += "Documentary"
                     sql += "i.contentType != 'animation'"

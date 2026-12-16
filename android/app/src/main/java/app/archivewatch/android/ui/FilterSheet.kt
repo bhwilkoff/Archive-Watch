@@ -64,7 +64,8 @@ fun titleCount(n: Int): String =
 @Composable
 fun FilterBar(
     facets: CatalogFacets, onFacets: (CatalogFacets) -> Unit, onOpen: () -> Unit,
-    sort: BrowseSort, onSort: (BrowseSort) -> Unit,
+    /** Null where the order is the page's own (Search ranks by the match). */
+    sort: BrowseSort? = null, onSort: (BrowseSort) -> Unit = {},
 ) {
     Row(
         Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
@@ -74,7 +75,7 @@ fun FilterBar(
             selected = !facets.isEmpty, onClick = onOpen, label = { Text("Filters") },
             leadingIcon = { Icon(Icons.Filled.Tune, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurface) },
         )
-        SortMenu(sort, onSort)
+        if (sort != null) SortMenu(sort, onSort)
         CatalogFacet.entries.forEach { facet ->
             facets[facet]?.let { value ->
                 val name = facet.title(value)

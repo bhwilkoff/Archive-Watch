@@ -1123,38 +1123,31 @@ final class AuditUITests: XCTestCase {
         guard field.waitForExistence(timeout: 12) else { XCTFail("no field"); return }
         field.tap(); field.typeText("chaplin"); sleep(5)
 
-        // The control is now inline with the results, labelled by what it
-        // filters ("Type" / "Era"), not a bar item called "Filter".
-        func filterExists() -> Bool {
-            app.buttons["Type"].firstMatch.exists || app.buttons["Era"].firstMatch.exists
-        }
-        let filterWhileTyping = filterExists()
-        // Return / dismiss the keyboard the way a viewer would.
+        func filterExists() -> Bool { app.buttons["Filters"].firstMatch.exists }
+        let whileTyping = filterExists()
         app.typeText("\n"); sleep(2)
         snap("search-keyboard-dismissed")
-        let filterAfterReturn = filterExists()
+        XCTAssertTrue(whileTyping || filterExists(), "UNREACHABLE Search filter")
 
-        app.swipeUp(); sleep(2)
-        snap("search-scrolled")
-        let filterAfterScroll = filterExists()
-
-        print("[AWFILTER] whileTyping=\(filterWhileTyping) afterReturn=\(filterAfterReturn) " +
-              "afterScroll=\(filterAfterScroll)")
-        XCTAssertTrue(filterWhileTyping || filterAfterReturn || filterAfterScroll,
-                      "UNREACHABLE Search filter — never appears in any state")
-
-        // And it must DO something: filter to TV and the film results change.
-        let typeButton = app.buttons["Type"].firstMatch
-        if typeButton.exists, scrollIntoView(typeButton) {
-            let before = app.buttons.count
-            typeButton.tap(); sleep(2); snap("search-filter-open")
-            let tv = app.buttons["TV Series"].firstMatch
-            if tv.waitForExistence(timeout: 4) {
-                tv.tap(); sleep(4); snap("search-filtered-tv")
-                XCTAssertNotEqual(before, app.buttons.count,
-                                  "DEAD Search filter — result set unchanged")
-            }
+        // The whole search is filtered, not the first 200 hits of it.
+        func titles() -> Int {
+            let t = app.staticTexts.matching(NSPredicate(format: "label MATCHES '[0-9,]+ titles?'")).firstMatch
+            return Int(t.label.filter(\.isNumber)) ?? -1
         }
+        let all = titles()
+        app.buttons["Filters"].firstMatch.tap(); sleep(2)
+        app.buttons["Type, Any"].firstMatch.tap(); sleep(2)
+        snap("search-type-list")
+        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Documentary,'")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 6), "Documentary is offered for chaplin")
+        let promised = Int(row.label.filter(\.isNumber)) ?? -2
+        row.tap(); sleep(2)
+        closeFilters()
+        XCTAssertEqual(titles(), promised, "the results are what the list promised")
+        XCTAssertLessThan(promised, all)
+        snap("search-documentary")
+        app.buttons["Remove Documentary"].firstMatch.tap(); sleep(2)
+        XCTAssertEqual(titles(), all, "removing the filter brings the search back")
     }
 
     /// Archive.org reviews were clamped to six lines with no way to read the

@@ -409,6 +409,9 @@ Michael Keaton) and the films sat below the first screen; the Type and decade
 filters existed twice, as chips and again in a toolbar menu. Now Films & Shows
 come first, Episodes after them at five rows with "Show all N episodes", and the
 chip row (Type, Decade — the word Browse uses) is the only filter.
+Search uses Browse's filters (§4.2a) inside its own query (2026-12-16): a Type or
+Decade menu over the first 200 hits found almost no documentaries and ignored
+episodes. The page never says "no results" before it has looked.
 
 **Length** (2026-09-26, from the Orphaned Films research): Browse filters by how long the upload runs — *Any length · Under 60 minutes · 60 to 90 minutes · Over 90 minutes* — the same bands on every platform (Apple/Android `RuntimeBand`, web `LENGTHS`, index column 17 `minutes`). Bands were chosen from the catalog (~12% / ~60% / ~28% of features); an unknown runtime never matches. Words, never abbreviations.
 

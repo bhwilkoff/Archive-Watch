@@ -6,12 +6,13 @@ struct SearchView: View {
     @Environment(Router.self) private var router
     @State private var query: String = ""
     @State private var results: [Catalog.Item] = []
-    // Result filters — iOS and Android have had type/decade filters over FTS
-    // results since the 2026-06 waves; the platform the feature started on
-    // never got them. Only facets PRESENT in the current results are offered
-    // (the iOS rule), and both reset when the query changes.
-    @State private var typeFilter: String? = nil
-    @State private var decadeFilter: Int? = nil
+    /// The same filters as Movies (§5.5), applied by the search itself.
+    @State private var facets = CatalogFacets()
+    @State private var filtersShown = false
+    @FocusState private var filterButtonFocused: Bool
+    @State private var total = 0
+    /// What `results` answers, so a screen never says "nothing" before it has looked.
+    @State private var answered: String?
     @State private var allEpisodes = false
     @State private var searchTask: Task<Void, Never>?
 
@@ -25,68 +26,100 @@ struct SearchView: View {
     private func runSearch(debounce: Bool = true) {
         searchTask?.cancel()
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard q.count >= 2, let db = store.db else { results = []; return }
+        guard q.count >= 2, let db = store.db else { results = []; total = 0; answered = nil; return }
+        let facets = facets
         searchTask = Task { @MainActor in
             if debounce { try? await Task.sleep(for: .milliseconds(250)) }
             guard !Task.isCancelled else { return }
-            if ArchiveLink.id(from: q) != nil { results = db.search(q); return }
-            let jsons = db.searchJSON(q)
+            if ArchiveLink.id(from: q) != nil {
+                results = db.search(q); total = results.count; answered = q
+                return
+            }
+            total = db.searchCount(q, facets)
+            let jsons = db.searchJSON(q, facets: facets)
             let decoded = await Task.detached { CatalogDB.decodeItems(jsons) }.value
             guard !Task.isCancelled else { return }
             results = decoded
+            answered = q
         }
     }
 
-    private var filtered: [Catalog.Item] {
-        results.filter { item in
-            if let t = typeFilter, item.contentType != t { return false }
-            if let d = decadeFilter, item.decade != d { return false }
-            return true
-        }
-    }
-    private var episodeResults: [Catalog.Item] { filtered.filter(\.isEpisode) }
-    private var filmResults: [Catalog.Item] { filtered.filter { !$0.isEpisode } }
+    private var episodeResults: [Catalog.Item] { results.filter(\.isEpisode) }
+    private var filmResults: [Catalog.Item] { results.filter { !$0.isEpisode } }
+    private var trimmed: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
 
-    /// Facet values actually present in the unfiltered results, largest first —
-    /// a chip for a type with no hits is a dead control.
-    private var presentTypes: [(type: String, count: Int)] {
-        Dictionary(grouping: results, by: \.contentType)
-            .map { ($0.key, $0.value.count) }
-            .sorted { $0.1 > $1.1 }
+    private var cols: [GridItem] {
+        filtersShown ? Array(repeating: GridItem(.fixed(200), spacing: 40), count: 5)
+                     : Array(repeating: GridItem(.fixed(200), spacing: 33), count: 7)
     }
-    private var presentDecades: [Int] {
-        Set(results.compactMap(\.decade)).sorted()
-    }
-
-    private func typeLabel(_ type: String) -> String {
-        if type == "tv-special" { return "TV Specials" }
-        if type == "tv-episode" { return "Episodes" }
-        if type == "tv-series" { return "TV Series" }
-        if let cat = store.featured?.category(id: type) {
-            return cat.shortName ?? cat.displayName
-        }
-        return type.split(separator: "-").map(\.capitalized).joined(separator: " ")
-    }
-
-    private let cols = Array(repeating: GridItem(.fixed(200), spacing: 33), count: 7)
 
     var body: some View {
+        HStack(alignment: .top, spacing: 40) {
+            if filtersShown {
+                FilterPanel(facets: CatalogFacet.allCases,
+                            options: { store.db?.facetOptions($0, given: facets, matching: trimmed) ?? [] },
+                            selection: $facets, close: closeFilters)
+            }
+            resultsColumn
+        }
+        .padding(.horizontal, 80)
+        .searchable(text: $query, placement: .automatic,
+                    prompt: "Search by title, director, actor, or genre")
+        // Pad the whole search surface (field + keyboard + content) down from the
+        // top so it clears the floating sidebar's area, like every other tab.
+        .padding(.top, 60)
+        // Black must be the OUTERMOST layer so it fills behind the top padding
+        // too — otherwise that 60pt strip shows the system's grey nav material.
+        .background(Color.black.ignoresSafeArea())
+        .onChange(of: query) { _, _ in
+            allEpisodes = false
+            // Filters hold while a search is typed, and go with it.
+            if trimmed.count < 2 { facets = CatalogFacets(); filtersShown = false }
+            runSearch()
+        }
+        .onChange(of: facets) { _, _ in runSearch(debounce: false) }
+        #if DEBUG
+        // Harness door: AW_SEARCH=<query> types it, for the device sweep (the
+        // iOS twin). Unset in production (no-op).
+        .onAppear {
+            if query.isEmpty, let q = ProcessInfo.processInfo.environment["AW_SEARCH"] { query = q }
+        }
+        #endif
+        .onChange(of: store.dbGeneration) { _, _ in runSearch(debounce: false) }
+    }
+
+    private func closeFilters() {
+        withAnimation(Motion.chrome) { filtersShown = false }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(80))
+            filterButtonFocused = true
+        }
+    }
+
+    private var resultsColumn: some View {
         ScrollView(.vertical, showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 24) {
-                if query.trimmingCharacters(in: .whitespaces).count < 2 {
+            VStack(alignment: .leading, spacing: 28) {
+                if trimmed.count < 2 {
                     placeholder
-                } else if results.isEmpty {
-                    EmptyState(offersFilters: false)
-                        .frame(maxWidth: .infinity)
-                        .padding(.top, 60)
+                } else if results.isEmpty && facets.isEmpty {
+                    if answered == trimmed {
+                        EmptyState(offersFilters: false).frame(maxWidth: .infinity).padding(.top, 60)
+                    }
                 } else {
-                    filterChips
-                    if filtered.isEmpty {
-                        // The filters can empty a non-empty result set; the
-                        // chips must stay visible so the viewer can back out.
-                        EmptyState()
-                            .frame(maxWidth: .infinity)
-                            .padding(.top, 40)
+                    HStack {
+                        Text((["\(total.formatted()) title\(total == 1 ? "" : "s")"] + facets.summary)
+                            .joined(separator: " · "))
+                            .scaledFont(TVType.meta).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
+                        Spacer()
+                        FilterButton(count: facets.summary.count, isOpen: filtersShown) {
+                            if filtersShown { closeFilters() }
+                            else { withAnimation(Motion.chrome) { filtersShown = true } }
+                        }
+                        .focused($filterButtonFocused)
+                    }
+                    .focusSection()
+                    if results.isEmpty, answered == trimmed {
+                        EmptyState().frame(maxWidth: .infinity).padding(.top, 40)
                     }
                     // Films and shows first, episodes after (iOS-DESIGN §4.2b,
                     // tvOS-DESIGN §3.3b): "keaton" led with four episode cards,
@@ -94,12 +127,12 @@ struct SearchView: View {
                     // below the first screen of the television.
                     if !filmResults.isEmpty {
                         if !episodeResults.isEmpty {
-                            Text("Films & Shows").font(.title2.bold()).foregroundStyle(.white)
+                            Text("Films & Shows").font(.title3.bold()).foregroundStyle(.white)
                         }
                         resultGrid
                     }
                     if !episodeResults.isEmpty {
-                        Text("Episodes").font(.title2.bold()).foregroundStyle(.white)
+                        Text("Episodes").font(.title3.bold()).foregroundStyle(.white)
                             .padding(.top, filmResults.isEmpty ? 0 : 12)
                         ScrollView(.horizontal, showsIndicators: false) {
                             LazyHStack(alignment: .top, spacing: 30) {
@@ -111,75 +144,16 @@ struct SearchView: View {
                                         .secondaryButton()
                                         .padding(.top, 60)
                                 }
-                            }.padding(.vertical, 8)
+                            }.padding(.vertical, 24)
                         }
+                        .scrollClipDisabled()
                     }
                 }
             }
-            .padding(.horizontal, 80)
             .padding(.bottom, 80)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .searchable(text: $query, placement: .automatic,
-                    prompt: "Search by title, director, actor, or genre")
-        // Pad the whole search surface (field + keyboard + content) down from the
-        // top so it clears the floating sidebar's area, like every other tab.
-        .padding(.top, 60)
-        // Black must be the OUTERMOST layer so it fills behind the top padding
-        // too — otherwise that 60pt strip shows the system's grey nav material.
-        .background(Color.black.ignoresSafeArea())
-        .onChange(of: query) { _, _ in
-            typeFilter = nil
-            decadeFilter = nil
-            allEpisodes = false
-            runSearch()
-        }
-        #if DEBUG
-        // Harness door: AW_SEARCH=<query> types it, for the device sweep (the
-        // iOS twin). Unset in production (no-op).
-        .onAppear {
-            if query.isEmpty, let q = ProcessInfo.processInfo.environment["AW_SEARCH"] { query = q }
-        }
-        #endif
-        .onChange(of: store.dbGeneration) { _, _ in runSearch(debounce: false) }
-    }
-
-    /// Type + era chips over the results (Browse's own chip control). Offered
-    /// only when a facet could narrow anything; the active chip clears itself.
-    @ViewBuilder
-    private var filterChips: some View {
-        let types = presentTypes
-        let decades = presentDecades
-        if types.count > 1 || decades.count > 1 {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 14) {
-                    if types.count > 1 {
-                        Chip(label: "All", isOn: typeFilter == nil, accent: .accentColor) {
-                            typeFilter = nil
-                        }
-                        ForEach(types, id: \.type) { entry in
-                            let accent = store.featured?.category(id: entry.type)
-                                .flatMap { Color(hex: $0.accent) } ?? .accentColor
-                            Chip(label: "\(typeLabel(entry.type)) (\(entry.count))",
-                                 isOn: typeFilter == entry.type, accent: accent) {
-                                typeFilter = typeFilter == entry.type ? nil : entry.type
-                            }
-                        }
-                    }
-                    if decades.count > 1 {
-                        Chip(label: "All Eras", isOn: decadeFilter == nil, accent: .accentColor) {
-                            decadeFilter = nil
-                        }
-                        ForEach(decades, id: \.self) { d in
-                            Chip(label: "\(d)s", isOn: decadeFilter == d, accent: .accentColor) {
-                                decadeFilter = decadeFilter == d ? nil : d
-                            }
-                        }
-                    }
-                }
-                .padding(.vertical, 6)
-            }
-        }
+        .scrollClipDisabled()
     }
 
     // Before a query, only a quiet glyph: the field's prompt already names what

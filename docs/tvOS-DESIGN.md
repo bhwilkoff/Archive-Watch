@@ -238,7 +238,10 @@ view. So `FilterPanel` opens on the leading side, lists each facet with its curr
 value, and a facet opens its values in place. Every facet combines with every
 other; a list offers only values that give results, each with its count; the films
 update at once, with no Apply (people here are exploring); Clear all appears once
-anything is set. Same component on Movies and TV Shows.
+anything is set. Same component on Movies, TV Shows and Search. **In Search the filters are part
+of the query** (`CatalogDB.search(_:facets:)`), so a count is of every match, not of
+the first 200; TV Shows there means series, specials and episodes; filters hold
+while a search is typed and clear with it.
 
 5.6 **A poster grid fills the width between the margins**: seven 200pt posters (Movies,
 Search, Library), six 240pt (TV Shows, playlists, Public Domain Day), or

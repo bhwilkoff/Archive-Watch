@@ -200,10 +200,14 @@ final class AppStore {
     func browseCount(_ facets: CatalogFacets, year: Int? = nil) -> Int {
         db?.browseCount(facets, year: year) ?? 0
     }
-    func facetOptions(_ facet: CatalogFacet, given facets: CatalogFacets) -> [FacetOption] {
-        db?.facetOptions(facet, given: facets) ?? []
+    func facetOptions(_ facet: CatalogFacet, given facets: CatalogFacets,
+                      matching query: String? = nil) -> [FacetOption] {
+        db?.facetOptions(facet, given: facets, matching: query) ?? []
     }
-    func search(_ q: String) -> [Catalog.Item] { db?.search(q) ?? [] }
+    func searchCount(_ q: String, _ facets: CatalogFacets) -> Int { db?.searchCount(q, facets) ?? 0 }
+    func search(_ q: String, facets: CatalogFacets = .init()) -> [Catalog.Item] {
+        db?.search(q, facets: facets) ?? []
+    }
     func seriesCard(seriesID: String) -> Catalog.Item? { db?.seriesCard(slug: seriesID) }
     func byPerson(_ name: String) -> [Catalog.Item] { db?.byPerson(name) ?? [] }
     func item(_ id: String) -> Catalog.Item? { db?.item(id) }

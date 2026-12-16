@@ -10,8 +10,12 @@ struct SearchView: View {
     @Environment(Router.self) private var router
     @State private var query = ""
     @State private var results: [Catalog.Item] = []
-    @State private var contentType: String? = nil
-    @State private var decade: Int? = nil
+    /// The same filters as Browse (§4.2a), applied by the search itself.
+    @State private var facets = CatalogFacets()
+    @State private var showsFilters = false
+    @State private var total = 0
+    /// What `results` answers, so the page never says "nothing" before it has looked.
+    @State private var answered: String?
     /// Episodes follow the films and open at five (iOS-DESIGN §4.2b).
     @State private var allEpisodes = false
     @Environment(\.horizontalSizeClass) private var hSize
@@ -20,113 +24,52 @@ struct SearchView: View {
                           : [GridItem(.flexible())]
     }
 
-    // Episode items (Decision 045) come back in `results` like any item; we just
-    // group them into their own section. Shown unless filtered to a non-TV type.
     private var episodeResults: [Catalog.Item] { results.filter(\.isEpisode) }
-    private var showEpisodes: Bool {
-        (contentType == nil || contentType == "tv-series") && !episodeResults.isEmpty
-    }
+    private var filmResults: [Catalog.Item] { results.filter { !$0.isEpisode } }
 
     private var cols: [GridItem] { .posterGrid(hSize) }
-    private let types: [(String, String?)] = [
-        ("All", nil), ("Films", "feature-film"), ("TV", "tv-series"),
-        ("Silent", "silent-film"), ("Animation", "animation"), ("Shorts", "short-film"),
-        ("Newsreels", "newsreel"), ("Documentary", "documentary"), ("Ephemera", "ephemeral")]
-
-    private var filtered: [Catalog.Item] {
-        results.filter { item in
-            !item.isEpisode &&   // episodes have their own section
-            (contentType == nil || item.contentType == contentType) &&
-            (decade == nil || item.year.map { ($0 / 10) * 10 == decade! } == true)
-        }
-    }
-    private var filterActive: Bool { contentType != nil || decade != nil }
-
-    /// The type/decade filters, rendered WITH the results.
-    ///
-    /// They used to live only in `.toolbar(placement: .topBarTrailing)`, and on
-    /// iOS 26 the search tab draws no trailing bar item once the field has
-    /// focus — measured on the device, the Filter button did not exist while
-    /// typing, after Return, or after scrolling, so the filters shipped in June
-    /// were unreachable in every state a viewer could be in. A control that
-    /// scrolls with what it filters cannot be hidden by the chrome.
-    @ViewBuilder private var filterBar: some View {
-        HStack(spacing: 10) {
-            Menu {
-                Picker("Type", selection: $contentType) {
-                    ForEach(types, id: \.1) { Text($0.0).tag($0.1) }
-                }
-            } label: {
-                Label(contentType.flatMap { t in types.first { $0.1 == t }?.0 } ?? "Type",
-                      systemImage: "film")
-            }
-            .buttonStyle(ChipStyle(isOn: contentType != nil))
-
-            Menu {
-                Picker("Decade", selection: $decade) {
-                    Text("All Decades").tag(Int?.none)
-                    ForEach(decades, id: \.self) { Text(verbatim: "\($0)s").tag(Int?.some($0)) }
-                }
-            } label: {
-                Label(decade.map { "\($0)s" } ?? "Decade", systemImage: "calendar")
-            }
-            .buttonStyle(ChipStyle(isOn: decade != nil))
-
-            if filterActive {
-                Button {
-                    contentType = nil; decade = nil
-                } label: {
-                    Label("Clear", systemImage: "xmark")
-                }
-                .buttonStyle(ChipStyle())
-            }
-            Spacer(minLength: 0)
-        }
-        .padding(.horizontal)
-        .padding(.top, 8)
-    }
-
     var body: some View {
         Group {
             // One letter is never searched (see the task), so it has no
             // results to report as missing.
             if query.count < 2 {
                 ContentUnavailableView("Search the archive", systemImage: "magnifyingglass")
-            } else if filtered.isEmpty && !showEpisodes {
-                if filterActive && !results.isEmpty {
-                    VStack {
-                        ContentUnavailableView("No matches with these filters",
-                            systemImage: "line.3.horizontal.decrease.circle",
-                            description: Text("\(results.count) results are hidden by the "
-                                              + "type/decade filters. Clear them to see all."))
-                        // The filters that emptied the screen must be reachable
-                        // FROM that screen, or the only way out is a new search.
-                        filterBar
-                    }
-                } else {
-                    ContentUnavailableView.search(text: query)
-                }
+            } else if results.isEmpty && facets.isEmpty {
+                if answered == query { ContentUnavailableView.search(text: query) } else { Color.clear }
             } else {
+                // Rendered WITH the results: on iOS 26 the search tab draws no
+                // trailing bar item once the field has focus, so filters in the
+                // toolbar were unreachable (measured on the device).
                 ScrollView {
-                    filterBar
+                    FilterBar(facets: $facets, showsFilters: $showsFilters)
+                    Text("\(total.formatted()) \(total == 1 ? "title" : "titles")")
+                        .font(.footnote).foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal)
+                    if results.isEmpty, answered == query {
+                        ContentUnavailableView {
+                            Label("Nothing matches these filters", systemImage: "film")
+                        } actions: {
+                            Button("Clear Filters") { facets = CatalogFacets() }
+                        }
+                    }
                     // Films and shows first, episodes after (§4.2b): "keaton"
                     // led with four episode rows, one a Saturday Night Live
                     // sketch with Michael Keaton, and pushed the films below
                     // the first screen of a 390pt phone.
-                    if !filtered.isEmpty {
-                        if showEpisodes {
+                    if !filmResults.isEmpty {
+                        if !episodeResults.isEmpty {
                             Text("Films & Shows").font(.title3.bold()).accessibilityAddTraits(.isHeader)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding([.horizontal, .top])
                         }
                         LazyVGrid(columns: cols, spacing: 18) {
-                            ForEach(filtered) { item in
+                            ForEach(filmResults) { item in
                                 Button { open(item) } label: { PosterTile(item: item, width: nil) }
                                     .buttonStyle(.plain)
                             }
                         }.padding()
                     }
-                    if showEpisodes {
+                    if !episodeResults.isEmpty {
                         VStack(alignment: .leading, spacing: 6) {
                             Text("Episodes").font(.title3.bold()).padding(.horizontal).accessibilityAddTraits(.isHeader)
                             // Columns at regular width (IPAD-DESIGN §2.1): one
@@ -158,17 +101,28 @@ struct SearchView: View {
         #endif
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always),
                     prompt: "Films, shows, people…")
+        .filterInspector(isPresented: $showsFilters, facets: CatalogFacet.allCases, selection: $facets,
+                         total: total, noun: total == 1 ? "title" : "titles") {
+            store.facetOptions($0, given: facets, matching: query)
+        }
         .task(id: query) {
             allEpisodes = false
-            guard query.count >= 2 else { results = []; return }
-            try? await Task.sleep(for: .milliseconds(180))   // debounce
-            if !Task.isCancelled {
-                results = store.search(query)
+            guard query.count >= 2 else {
+                // Filters hold while a search is typed, and go with it.
+                results = []; total = 0; answered = nil; facets = CatalogFacets(); showsFilters = false
+                return
             }
+            try? await Task.sleep(for: .milliseconds(180))   // debounce
+            if !Task.isCancelled { runSearch() }
         }
+        .onChange(of: facets) { if query.count >= 2 { runSearch() } }
     }
 
-    private var decades: [Int] { store.decadeCounts().keys.sorted(by: >) }
+    private func runSearch() {
+        results = store.search(query, facets: facets)
+        total = store.searchCount(query, facets)
+        answered = query
+    }
 
     private func open(_ item: Catalog.Item) {
         if item.contentType == "tv-series" {

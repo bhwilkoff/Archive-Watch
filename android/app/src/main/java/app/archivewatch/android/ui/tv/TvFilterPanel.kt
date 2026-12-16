@@ -60,11 +60,11 @@ sealed interface TvFilterPage {
 fun TvFilterPanel(
     facets: CatalogFacets,
     onFacets: (CatalogFacets) -> Unit,
-    sort: BrowseSort,
-    onSort: (BrowseSort) -> Unit,
     options: suspend (CatalogFacet) -> List<FacetOption>,
-    start: TvFilterPage,
     onClose: () -> Unit,
+    sort: BrowseSort = BrowseSort.POPULAR,
+    onSort: (BrowseSort) -> Unit = {},
+    start: TvFilterPage = TvFilterPage.Filters,
 ) {
     var page by remember { mutableStateOf(start) }
     var values by remember { mutableStateOf<List<FacetOption>>(emptyList()) }

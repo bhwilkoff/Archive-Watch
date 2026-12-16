@@ -28,6 +28,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -39,12 +40,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.archivewatch.android.app.AppContainer
 import app.archivewatch.android.data.CatalogFacet
+import app.archivewatch.android.data.CatalogFacets
+import app.archivewatch.android.data.CatalogFacetsSaver
 import app.archivewatch.android.data.CatalogItem
 import app.archivewatch.android.ui.Nav
 import app.archivewatch.android.ui.uniqueBy
 import app.archivewatch.android.ui.kindLabel
 import app.archivewatch.android.ui.Route
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * TV Search (docs/TV-DESIGN.md §3.6 — "text entry is the last resort").
@@ -60,8 +64,10 @@ import kotlinx.coroutines.delay
  * would make Search a dead end for anyone unwilling to spell a title with a
  * remote.
  */
-private val KeySize = 58.dp
-private val KeyGap = 8.dp
+// Seven rows must fit 540 dp with the field above them: at 58 the last row,
+// SPACE and DEL, was squashed to a sliver.
+private val KeySize = 50.dp
+private val KeyGap = 6.dp
 private val KeyboardWidth = KeySize * 6 + KeyGap * 5
 
 private val KEY_ROWS = listOf(
@@ -79,10 +85,13 @@ fun TvSearchScreen(container: AppContainer, nav: Nav) {
     var query by rememberSaveable { mutableStateOf("") }
     var results by remember { mutableStateOf<List<CatalogItem>>(emptyList()) }
     var total by remember { mutableIntStateOf(0) }
-    // Result filters (tvOS audit fix #4 parity): only facets PRESENT in the
-    // results are offered; the active chip clears itself; reset on new query.
-    var typeFilter by rememberSaveable { mutableStateOf<String?>(null) }
-    var decadeFilter by rememberSaveable { mutableStateOf<Int?>(null) }
+    // What `results` answers: "No titles match" is never said before looking.
+    var answered by remember { mutableStateOf<String?>(null) }
+    // The same filters as Browse (§4.6g), applied by the search itself.
+    var facets by rememberSaveable(stateSaver = CatalogFacetsSaver) { mutableStateOf(CatalogFacets()) }
+    var panel by remember { mutableStateOf(false) }
+    val filterButton = remember { FocusRequester() }
+    val scope = rememberCoroutineScope()
     var decades by remember { mutableStateOf<List<Pair<Int, Int>>>(emptyList()) }
     var keywords by remember { mutableStateOf<List<String>>(emptyList()) }
 
@@ -94,26 +103,33 @@ fun TvSearchScreen(container: AppContainer, nav: Nav) {
         keywords = db.topKeywords(limit = 18)
     }
 
-    // Same 180ms debounce as the phone screen, re-run on DB swap.
-    LaunchedEffect(query, dbVersion) {
-        if (query.isBlank()) {
+    // Same 180ms debounce as the phone screen, re-run on a filter or a DB swap.
+    LaunchedEffect(query, facets, dbVersion) {
+        if (query.trim().length < 2) {
             results = emptyList()
             total = 0
+            answered = null
+            facets = CatalogFacets()
             return@LaunchedEffect
         }
-        delay(180)
+        if (answered != query) delay(180)
         val db = container.catalog.awaitDb()
-        results = db.search(query)
-        total = db.searchCount(query)
-        typeFilter = null
-        decadeFilter = null
+        total = db.searchCount(query, facets)
+        results = db.search(query, facets)
+        answered = query
     }
 
     ClaimInitialFocus(firstKey)
 
     Row(Modifier.fillMaxSize()) {
-        // ---- left: the optional keyboard --------------------------------
-        Column(
+        // ---- left: the optional keyboard, or the filters in its place ---
+        if (panel) Column(Modifier.padding(start = TvDims.OverscanH, top = TvDims.OverscanV, end = 24.dp)) {
+            TvFilterPanel(
+                facets = facets, onFacets = { facets = it },
+                options = { container.catalog.awaitDb().facetOptions(it, facets, matching = query) },
+                onClose = { panel = false; scope.launch { filterButton.claim() } },
+            )
+        } else Column(
             Modifier
                 .fillMaxHeight()
                 .padding(start = TvDims.OverscanH, top = TvDims.OverscanV, end = 20.dp)
@@ -138,7 +154,7 @@ fun TvSearchScreen(container: AppContainer, nav: Nav) {
                 )
             }
 
-            Column(Modifier.padding(top = 18.dp)) {
+            Column(Modifier.padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(KeyGap)) {
                 KEY_ROWS.forEachIndexed { rowIndex, row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(KeyGap)) {
                         row.forEachIndexed { colIndex, ch ->
@@ -152,10 +168,7 @@ fun TvSearchScreen(container: AppContainer, nav: Nav) {
                         }
                     }
                 }
-                Row(
-                    Modifier.padding(top = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(KeyGap)) {
                     TvKeyCap(label = "SPACE", wide = true, exitLeft = true) { query += " " }
                     TvKeyCap(label = "DEL", wide = true) { query = query.dropLast(1) }
                 }
@@ -164,12 +177,12 @@ fun TvSearchScreen(container: AppContainer, nav: Nav) {
 
         // ---- right: results, or the no-typing doors ---------------------
         Box(Modifier.fillMaxSize()) {
-            if (query.isBlank()) {
+            if (query.trim().length < 2) {
                 TvSearchDoors(decades, keywords, nav)
-            } else if (results.isEmpty()) {
+            } else if (results.isEmpty() && facets.isEmpty) {
                 // Not a dead end: say so, then offer the doors (the Roku empty
                 // state — a viewer who typed a miss is one press from a shelf).
-                Column(Modifier.fillMaxSize()) {
+                if (answered == query) Column(Modifier.fillMaxSize()) {
                     // A plain line, not TvMessage: that one fills the whole box
                     // to centre itself and left the doors with zero height.
                     Text(
@@ -181,56 +194,25 @@ fun TvSearchScreen(container: AppContainer, nav: Nav) {
                     TvSearchDoors(decades, keywords, nav)
                 }
             } else {
-                val shown = results.filter {
-                    (typeFilter == null || it.contentType == typeFilter) &&
-                        (decadeFilter == null || it.decade == decadeFilter)
-                }
-                val typesPresent = results.mapNotNull { it.contentType.takeIf(String::isNotBlank) }
-                    .groupingBy { it }.eachCount().entries.sortedByDescending { it.value }
-                val decadesPresent = results.mapNotNull { it.decade }
-                    .groupingBy { it }.eachCount().entries.sortedBy { it.key }
                 Column(Modifier.fillMaxSize()) {
-                    // The true match count when no chip narrows the view; the
-                    // narrowed subset (over the fetched rows) when one does.
-                    val narrowed = typeFilter != null || decadeFilter != null
-                    val n = if (narrowed) shown.size else maxOf(total, results.size)
-                    Text(
-                        "${"%,d".format(n)} title${if (n == 1) "" else "s"} match",
-                        fontSize = 16.sp,
-                        color = Color(0xFFB0B0B0),
-                        modifier = Modifier.padding(top = TvDims.OverscanV, bottom = 10.dp),
-                    )
-                    if (typesPresent.size > 1 || decadesPresent.size > 1) {
-                        androidx.compose.foundation.lazy.LazyRow(
-                            contentPadding = PaddingValues(end = TvDims.OverscanH),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            modifier = Modifier.padding(bottom = 12.dp),
-                        ) {
-                            if (typesPresent.size > 1) {
-                                items(typesPresent.size, key = { "t" + typesPresent[it].key }) { i ->
-                                    val (ct, n) = typesPresent[i]
-                                    TvRefineChip(
-                                        // The shelf word, not the slug: "Episode", not "Tv episode".
-                                        label = kindLabel(ct) + " ($n)",
-                                        selected = typeFilter == ct,
-                                    ) { typeFilter = if (typeFilter == ct) null else ct }
-                                }
-                            }
-                            if (decadesPresent.size > 1) {
-                                items(decadesPresent.size, key = { "d" + decadesPresent[it].key }) { i ->
-                                    val (d, n) = decadesPresent[i]
-                                    TvRefineChip(
-                                        label = "${d}s ($n)",
-                                        selected = decadeFilter == d,
-                                    ) { decadeFilter = if (decadeFilter == d) null else d }
-                                }
-                            }
-                        }
+                    Row(
+                        Modifier.fillMaxWidth().padding(top = TvDims.OverscanV, end = TvDims.OverscanH, bottom = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            (listOf(app.archivewatch.android.ui.titleCount(total)) + facets.summary).joinToString(" · "),
+                            fontSize = 16.sp, color = Color(0xFFB0B0B0), maxLines = 1,
+                            modifier = Modifier.weight(1f),
+                        )
+                        val set = facets.summary.size
+                        TvActionPill(if (panel) "Hide Filters" else if (set == 0) "Filters" else "Filters ($set)",
+                            { panel = !panel }, filterButton)
                     }
+                    if (results.isEmpty() && answered == query) TvMessage("Nothing matches these filters.")
                     // A new query starts at the top. The grid anchors on the
                     // first visible KEY, so typing "noi" -> "noir" kept the old
                     // first result at the top and hid four new ones above it.
-                    val resultsState = remember(query, typeFilter, decadeFilter) {
+                    val resultsState = remember(query, facets) {
                         androidx.compose.foundation.lazy.grid.LazyGridState()
                     }
                     LazyVerticalGrid(
@@ -240,13 +222,15 @@ fun TvSearchScreen(container: AppContainer, nav: Nav) {
                         columns = GridCells.Adaptive(100.dp),
                         state = resultsState,
                         contentPadding = PaddingValues(
+                            // Room for the first row to lift and show its ring.
+                            start = 6.dp, top = 12.dp,
                             end = TvDims.OverscanH,
                             bottom = TvDims.OverscanV * 2,
                         ),
                         horizontalArrangement = Arrangement.spacedBy(TvDims.PosterSpacing),
                         verticalArrangement = Arrangement.spacedBy(22.dp),
                     ) {
-                        items(shown.uniqueBy { it.archiveID }, key = { it.archiveID }) { item ->
+                        items(results.uniqueBy { it.archiveID }, key = { it.archiveID }) { item ->
                             TvPosterTile(
                                 item = item,
                                 onClick = {
@@ -378,13 +362,13 @@ private fun TvKeyCap(
                 scaleWhenFocused = 1.10f,
                 exitLeftTo = if (exitLeft) railFocus else null,
             )
-            .then(if (wide) Modifier.width(126.dp) else Modifier.size(KeySize))
+            .then(if (wide) Modifier.size((KeyboardWidth - KeyGap) / 2, KeySize) else Modifier.size(KeySize))
             .background(Color(0xFF232323), RoundedCornerShape(8.dp)),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             label,
-            fontSize = if (wide) 18.sp else 26.sp,
+            fontSize = if (wide) 16.sp else 22.sp,
             fontWeight = FontWeight.Medium,
             color = Color.White,
         )

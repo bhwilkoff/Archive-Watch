@@ -110,6 +110,40 @@ struct FacetTest {
                 }
             }
         }
+        // A record the app cannot decode is a title that silently is not there.
+        var records = 0, unreadable = 0
+        each("SELECT json FROM item_json") { s in
+            records += 1
+            if CatalogDB.decodeItems([text(s, 0)]).isEmpty { unreadable += 1 }
+        }
+        check("every one of \(records) records can be read", unreadable, 0)
+
+        // Search: the same rule over the titles a query matches. Every match is
+        // reachable and counted, not the first 200 of them.
+        for q in ["keaton", "the", "méliès", "war"] {
+            let all = Set(db.search(q, limit: 100_000).map(\.archiveID))
+            check("search \(q) count", db.searchCount(q), all.count)
+            for f in [CatalogFacets(contentType: "documentary"), .init(contentType: "tv-series"),
+                      .init(genre: "Comedy", decade: 1920), .init(contentType: "tv-series", decade: 1950)] {
+                let hits = db.search(q, facets: f, limit: 100_000)
+                check("search \(q) \(f.summary)", db.searchCount(q, f), hits.count)
+                check("search \(q) \(f.summary) inside the search", Set(hits.map(\.archiveID)).subtracting(all).count, 0)
+                if f.contentType == "documentary" {
+                    // A search finds television documentaries too.
+                    let want = db.search(q, limit: 100_000).filter {
+                        $0.contentType != "animation" && genres["Documentary"]!.contains($0.archiveID)
+                    }
+                    check("search \(q) documentaries", hits.count, want.count)
+                }
+            }
+            for o in db.facetOptions(.type, given: .init(), matching: q) {
+                check("search \(q) > Type \(o.value)", o.count, db.search(q, facets: .init(contentType: o.value), limit: 100_000).count)
+            }
+        }
+        check("accents", db.searchCount("méliès"), db.searchCount("melies"))
+        let t2 = Date()
+        for facet in CatalogFacet.allCases { _ = db.facetOptions(facet, given: .init(), matching: "the") }
+        print("all six lists under a broad search: \(Int(Date().timeIntervalSince(t2) * 1000)) ms")
         let start = Date()
         for facet in CatalogFacet.allCases { _ = db.facetOptions(facet, given: .init()) }
         print("all six lists, nothing set: \(Int(Date().timeIntervalSince(start) * 1000)) ms")
