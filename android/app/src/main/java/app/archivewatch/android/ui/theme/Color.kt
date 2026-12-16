@@ -10,6 +10,7 @@ val BrandAccent = Color(0xFF0047FF)    // links, interactive
 val BrandBackground = Color(0xFF0A0A0A)
 val BrandSurface = Color(0xFF141414)
 val BrandSurfaceHigh = Color(0xFF1E1E1E)
+val BrandSelected = Color(0xFF3A3A3A)       // a chosen chip or tab: neutral, with its check
 
 /** featured.json accent hex → Color (semantic category accents). */
 fun colorFromHex(hex: String?): Color? {

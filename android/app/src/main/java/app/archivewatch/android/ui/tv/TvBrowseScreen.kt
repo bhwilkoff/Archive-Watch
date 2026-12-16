@@ -21,7 +21,6 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -33,8 +32,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.archivewatch.android.app.AppContainer
-import app.archivewatch.android.data.CatalogFacet
 import app.archivewatch.android.data.CatalogFacets
+import app.archivewatch.android.data.CatalogFacetsSaver
 import app.archivewatch.android.data.CatalogItem
 import app.archivewatch.android.data.SortMemory
 import app.archivewatch.android.ui.Nav
@@ -43,15 +42,6 @@ import kotlinx.coroutines.launch
 import java.text.NumberFormat
 
 private const val PAGE_SIZE = 60
-
-val CatalogFacetsSaver = listSaver<CatalogFacets, String>(
-    save = { f -> CatalogFacet.entries.map { f[it].orEmpty() } },
-    restore = { saved ->
-        CatalogFacet.entries.foldIndexed(CatalogFacets()) { i, f, facet ->
-            f.with(facet, saved[i].ifEmpty { null })
-        }
-    },
-)
 
 /**
  * TV Browse (docs/TV-DESIGN.md §4.6, §4.6g): a poster grid, narrowed from a

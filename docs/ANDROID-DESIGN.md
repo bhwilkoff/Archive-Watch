@@ -99,15 +99,18 @@ or tvOS rule, that inversion is deliberate — do not "harmonize" them.
 - **§4.1a** **New to Archive Watch** (`new-arrivals`, owner 2026-09-25: "Yes, all platforms"): the films the catalog GAINED in the last 45 days, from each item's `addedAt` stamp. Membership is computed ONCE in the pipeline (`build_sqlite._shelf_ids_for`, Decision 050) and gated by the MARQUEE's evidence bar rather than the shelf rule (`new_arrival_rights_ok` = `hero_safe`; owner 2026-10-14, *"often items that are not fully vetted"*: the newest titles have had the least time in the audits, and studio features on `presumed_pd` and wrong-match years were reaching the row), plus professional art and plays. Only the stamp counts: an item with no `addedAt` is not new. It is the SECOND featured shelf in the canonical order, after `popular-features`, and it obeys this platform's shelf floor: a quiet month has no row, never an apology.
 - **§4.1b** **An Hour or Less** (`hour-or-less`, 2026-09-26, from the Orphaned Films research, adapted): feature films (not documentaries, which have their own shelf) whose upload runs 40–60 minutes — the B-westerns, second features and programmers this catalog is rich in (about 1,200 titles). A plain rule over `runtimeSeconds` and `contentType`, computed ONCE in the pipeline (`build_sqlite._shelf_ids_for`, Decision 050), gated like every shelf; no model picks it and no copy is written for it (CLAUDE.md). "Under 90 minutes" was measured and refused: 8,093 of 11,006 features already run under 90, so it would describe the catalog rather than help someone choose. It sits after `wikidata-pd` in the canonical order.
 - **§4.1c** **Tonight** (2026-09-26, WEB-DESIGN §4.1c): the hero's first page is the pipeline's film for the device's local date, read from `tonight.json` (the same schedule the web and Roku read) and gated again by `isHeroRightsSafe` and a backdrop; its eyebrow reads TONIGHT. The phone hero has no eyebrow otherwise. No file, no entry, or a film that fails the gate: the hero is unchanged.
-- **§4.2 Browse** = scope FilterChips (All/Films/TV/Silent/Animation/Shorts/
-  Newsreels/Documentary/Ephemera) + decade, sort, **keyword and studio**
-  dropdowns + adaptive `LazyVerticalGrid` with paging-on-scroll (60/page) and
-  the REAL total from `browseCount`. The TV scope shows `seriesCards` →
-  SeriesDetail. The keyword/studio facets (Decision 046, metadata expansion)
-  query the value-indexed `item_keywords`/`item_studios` join tables exactly
-  like the genre join — `browse`/`browseCount` gained parallel `keyword`/`studio`
-  params, and `topKeywords`/`topStudios` feed the facet menus (count-floored,
-  hidden when empty; not offered in the TV scope).
+- **§4.2 Browse** = one row (`FilterBar`) over an adaptive `LazyVerticalGrid`
+  (60 a page) with the REAL total: **Filters** opens the filter sheet, **Sort**
+  its menu, and each filter that is set stands beside them as a chip that removes
+  itself. `FilterSheet` lists Type, Genre, Decade, Length, Theme and Studio with
+  their values; a facet opens its list in place, offering only values that give
+  results under the others, each with its count; the grid changes at once and the
+  button says how many titles it will show. Every facet combines with every other
+  (`CatalogFacets.where`). TV Shows is a Type and offers Genre and Decade only.
+  Why a sheet (2026-12-16): Baymard's testing says filters need their own layer on
+  a phone and that set filters must stay visible, never just a number; NN/g says
+  results should change at once when people are exploring. It replaced nine scope
+  chips over five bare-text menus that showed nothing of what was set.
 - **§4.2a** **Length** (2026-09-26, from the Orphaned Films research): Browse filters by how long the upload runs — *Any length · Under 60 minutes · 60 to 90 minutes · Over 90 minutes* — the same bands on every platform (Apple/Android `RuntimeBand`, web `LENGTHS`, index column 17 `minutes`). Bands were chosen from the catalog (~12% / ~60% / ~28% of features); an unknown runtime never matches. Words, never abbreviations.
 - **§4.2b** **Scenes** (2026-09-26, WEB-DESIGN §4.4e): on the phone Detail, between the community line and More Like This, up to 12 of archive.org's own per-minute frames of the copy that will PLAY (`ArchiveVersions.scenes`, through `preferredURL`, so a room's or a chosen copy's frames), each labeled with its time; a frame opens the player at that second (`PlaySpec.startPositionMs`). Hidden under four frames. Seen on the Pixel 8a (The General: 0:54, 8:54, 17:54...). Television Detail carries the same row (TV-DESIGN 4.6b).
 - **§4.3 Search** = debounced (~180 ms) full-text search over the catalog's
@@ -336,6 +339,12 @@ or tvOS rule, that inversion is deliberate — do not "harmonize" them.
   `#FF5C35` and accent `#0047FF` are chrome/CTA only; per-category accents
   from `featured.json` carry content meaning only. Never a brand color for
   meaning, never a semantic accent for chrome.
+- **§6.2a Controls** (owner, 2026-12-16, the quiet cinematheque; tvOS-DESIGN §5.3).
+  One filled orange button per page is the primary action. Picking one value from a
+  list is a chip that names the current value and carries a down arrow
+  (`ChoiceChip`, `SortMenu`), never bare orange text. A selected chip, segment or
+  tab is neutral (`BrandSelected`) with a check or icon, and its label is white:
+  Material's defaults were purple-gray, and blue at 2.9:1.
 - **§6.3 M3 typography styles only** — `headlineSmall`, `titleMedium`,
   `bodyMedium/Small`, `labelMedium/Small` with weight modifiers; six
   hierarchy levels, refuse a seventh (CLAUDE.md density rule).

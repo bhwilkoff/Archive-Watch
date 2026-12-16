@@ -23,8 +23,13 @@ fun ArchiveWatchTheme(content: @Composable () -> Unit) {
 private val BrandDarkColors = darkColorScheme(
     primary = BrandPrimary,
     onPrimary = Color.Black,
-    secondary = BrandAccent,
-    onSecondary = Color.White,
+    // The selected tab's label. Accent blue on the dark bar measured 2.9:1.
+    secondary = Color.White,
+    onSecondary = Color.Black,
+    // Selected chips, segmented buttons and the nav pill. Unset, Material fills
+    // them with its own purple-gray (ANDROID-DESIGN §6.2a).
+    secondaryContainer = BrandSelected,
+    onSecondaryContainer = Color.White,
     background = BrandBackground,
     onBackground = Color.White,
     surface = BrandBackground,

@@ -59,6 +59,8 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] A14 Android: era tile counts include TV, the grid does not. code
 - [ ] A15 Android phone Public Domain Day: year chips vanish on every tap. code
 - [ ] A16 Android Person: the TMDb id filter never runs, so namesakes mix. code
+- [ ] A17 Pipeline: 371 NASA titles open with a file code ("jsc2023m000160 NASAs SpaceX Crew-6..."), and lead Newest. measured
+- [ ] A18 Pipeline: Theme lists "Silent film", "Short film" and "Black and white", which are not themes. seen
 
 ### B. Malformed controls
 - [x] B1 tvOS: Sort is a capsule inside a capsule; Filters is a rounded rectangle beside it. seen
@@ -70,7 +72,7 @@ sizes or opacity steps. Each screen therefore made its own:
 - [ ] B7 tvOS Continue Watching: cards of two heights. seen
 - [ ] B8 iOS: poster grid minimum 110 under a 120 tile (2 columns at 375pt, 4pt gaps at 390pt). code
 - [ ] B9 iOS: Detail shelves clipped at the margin; targets under 44pt; three icon buttons with no label. code
-- [ ] B10 Android phone: selected chips use Material's default purple-grey; facet menus are bare text; Play has no gap after its icon. code
+- [ ] B10 (chips, tab label and Sort done; Play's icon gap and Season menu open) Android phone: selected chips use Material's default purple-grey; facet menus are bare text; Play has no gap after its icon. code
 - [ ] B11 Android TV: secondary buttons have no outline; Play takes the category color (grey on newsreels); era tiles clip their focus ring. code
 - [ ] B12 Android TV Channels: phone controls, content 8dp from the edge, delete without asking. code
 - [ ] B13 Android TV Search: SPACE and DEL are squashed flat; "No titles match" on the first letter. seen
@@ -173,3 +175,10 @@ when a person could use every control on it.
 - Theme doors on TV Search open their theme (the route had no field for it). **Fixed only.**
 - Fire TV Stick 4K: **verified** too (Type to TV Shows, its Genre list).
 - Android phone Browse has the corrected query and still its old controls: next.
+
+### Tick 3, 2026-12-16: filters on the Android phone (1.49.5)
+- `FilterBar` + `FilterSheet` replace nine scope chips and five bare-text menus.
+  **Verified** on the Pixel 8a by tapping: Drama 4,194, + Pre-code 155, removing Drama by
+  its chip 274, Newest reorders from the top.
+- Selected chips and the tab pill are neutral, not Material's purple-gray; the selected tab
+  label is white, not blue on black.

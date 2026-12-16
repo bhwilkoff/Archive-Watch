@@ -82,6 +82,7 @@ import app.archivewatch.android.data.SortMemory
 import app.archivewatch.android.data.CatalogItem
 import app.archivewatch.android.data.FeaturedCategory
 import app.archivewatch.android.ui.EmptyState
+import app.archivewatch.android.ui.SortMenu
 import app.archivewatch.android.ui.uniqueBy
 import app.archivewatch.android.ui.LoadingBox
 import app.archivewatch.android.ui.Nav
