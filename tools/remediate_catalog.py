@@ -500,6 +500,77 @@ def fragment_of(it):
     return None
 
 
+def strip_named_wrong_film(it):
+    """A match judged to be another work outright: what only that film could have
+    given goes with it, without waiting for the item's own archive.org record
+    (scrub_cleared_match does). A reviewed year, or one the title or id states,
+    stays. The year is what had made these public domain by age."""
+    if it.get("year") is not None and it.get("yearSource") != "agent-reviewed" and not _names_year(it, it["year"]):
+        it["yearWas"] = it["year"]
+        it["year"] = it["decade"] = it["yearSource"] = None
+        it["isSilentFilm"] = False
+        if it.get("contentType") == "silent-film":
+            it["contentTypeWas"] = "silent-film"
+            it["contentType"] = "short-film"
+    if it.get("rightsEvidence") == "pre_1930":
+        it["rightsEvidence"] = None
+    if (it.get("synopsisSource") or "").lower() in ("wikipedia", "wikidata", "tmdb", "omdb"):
+        it["synopsis"] = it["synopsisSource"] = None
+    it["director"] = it["wikidataQID"] = None
+    it["cast"] = []
+
+
+_BUNDLE_LENGTHS = None
+
+
+def _bundle_lengths():
+    """{archiveID: (videos, total minutes)} for items whose files are a series."""
+    global _BUNDLE_LENGTHS
+    if _BUNDLE_LENGTHS is None:
+        _BUNDLE_LENGTHS = {}
+        try:
+            scan = json.loads((REPO / "shared/editorial/bundle_scan.json").read_text())
+        except Exception:
+            scan = {}
+        for aid, e in (scan.get("items", scan)).items():
+            if not isinstance(e, dict) or e.get("verdict") != "bundle":
+                continue
+            videos = {}
+            for f in e.get("files") or []:
+                name = f.get("name") or ""
+                if ".thumbs/" in name or not re.search(r"\.(mp4|mpe?g4?|avi|mkv|ogv|m4v|mov|webm)$", name, re.I):
+                    continue
+                raw = str(f.get("length") or "0").split(":")
+                try:
+                    secs = sum(float(x) * 60 ** k for k, x in enumerate(reversed(raw)))
+                except ValueError:
+                    continue
+                stem = re.sub(r"(\.ia|_512kb)?\.[A-Za-z0-9]{2,5}$", "", name)
+                videos[stem] = max(videos.get(stem, 0), secs)
+            times = [v for v in videos.values() if v]
+            if times:
+                _BUNDLE_LENGTHS[aid] = (len(times), sum(times) / 60)
+    return _BUNDLE_LENGTHS
+
+
+def bundle_contradicts_match(it, lengths=None, omdb=None):
+    """-> a reason when a whole-series upload wears the identity of a film of the
+    same name, else None. A serial's chapters add up to its film record's length
+    and a television record gives one episode's; "Drifters", twelve 24-minute
+    episodes, was Grierson's 49-minute documentary of 1929: its poster, its
+    synopsis, and by its year the public domain."""
+    if not it.get("imdbID") or it.get("archiveID") in _runtime_keep():
+        return None
+    n, total = (lengths if lengths is not None else _bundle_lengths()).get(it.get("archiveID")) or (0, 0)
+    rec = (omdb if omdb is not None else _omdb_cache()).get(it["imdbID"])
+    film = (rec.get("runtime_min") or 0) if isinstance(rec, dict) else 0
+    # Under 40 minutes a record is a short or one episode; near the files' own
+    # length it is a version of the film, or again one episode.
+    if n < 4 or film < 40 or total / film <= 1.8 or 0.65 <= total / n / film <= 1.5:
+        return None
+    return f"{n} files, {round(total)} min, matched to a {round(film)} min film"
+
+
 def _clear_wrong_artwork(it, new_year):
     """Strip a wrong external (TMDb/OMDb) match: drop its poster/backdrop, NULL the
     wrong identity (imdbID/tmdbID — otherwise the next enrichment cron re-fetches
@@ -3730,6 +3801,11 @@ def _load_match_rejects():
     return {k: v for k, v in json.loads(p.read_text()).items() if not k.startswith("_")}
 
 
+def _load_likely_modern():
+    p = REPO / "shared/editorial/likely_modern.json"
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
 def _load_synopsis_rejects():
     p = REPO / "shared/editorial/synopsis_rejects.json"
     if not p.exists():
@@ -4096,8 +4172,22 @@ def remediate(items):
             _clear_wrong_artwork(it, None)
             it["matchVerdict"] = "cleared_editorial"
             it["matchVerified"] = True
+            # Judged modern as well (likely_modern.json): the year it wore was
+            # the film's. Other entries may be old shorts with a year of their own.
+            if it.get("archiveID") in _load_likely_modern():
+                strip_named_wrong_film(it)
             strip_unanchored_tmdb_residue(it)
             stats["editorial_match_cleared"] += 1
+
+        bm = bundle_contradicts_match(it)
+        if bm:
+            _clear_wrong_artwork(it, None)
+            it["matchVerdict"] = "cleared_bundle_length"
+            it["matchVerified"] = True
+            strip_named_wrong_film(it)
+            it["matchBundleConflict"] = bm
+            strip_unanchored_tmdb_residue(it)
+            stats["bundle_match_cleared"] += 1
 
         yc = yearless_match_conflict(it)
         if yc:

@@ -254,6 +254,10 @@ def compilation_claims(spines, age_line):
                 mins = (e.get("runtimeSeconds") or 0) / 60
                 hits = [r for r in _CCE.get(bare, []) if not r.get("s")
                         and span[0] <= r["y"] <= span[1] and same_length(r.get("rl"), mins, "animation")]
+                # A date the file or its uploader states settles which film it is:
+                # UPA's The Tell-Tale Heart (1953) is not MGM's of 1941.
+                if e.get("yearSource") in ("title", "description") and isinstance(e.get("year"), int):
+                    hits = [r for r in hits if abs(r["y"] - e["year"]) <= 1]
                 if hits:
                     found.append((e, hits))
         names = {}

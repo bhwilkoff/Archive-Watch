@@ -419,14 +419,30 @@ def film_years(items: list[dict]) -> dict:
     return out
 
 
+_LISTED = re.compile(r"(?:^|[-–—:\n])\s*([^()\n]{2,90}?)\s*\((?:[A-Z][a-z]+\.? \d{1,2}, )?((?:18|19|20)\d\d)\)")
+
+
+def listed_years(text: str | None) -> dict:
+    """{title key: year} from a description that lists each file with its date:
+    "Looney Tunes - Hyde and Hare (August 27, 1955)". A title listed under two
+    years dates nothing, and fewer than five is prose, not a list."""
+    out: dict = {}
+    for title, year in _LISTED.findall(text or ""):
+        out.setdefault(CC.norm_title(title.rsplit(" - ", 1)[-1]), set()).add(int(year))
+    return {k: min(v) for k, v in out.items() if k and len(v) == 1} if len(out) >= 5 else {}
+
+
 def stamp_years(spine: dict, films: dict) -> None:
     """Give a file the year it can show for itself, in place of the one year the
     whole item carries (Decision 179): the date its own title prints, else the
     release of the same-titled film record inside the compilation's run."""
     span = CC.run_of(spine)
+    listed = listed_years(spine.get("overview"))
     for s in spine.get("seasons") or []:
         for e in s.get("episodes") or []:
             y, why = CC.stated_year(e.get("title")), "title"
+            if not y:
+                y, why = listed.get(CC.norm_title(CC.file_title(e.get("title"), spine.get("title")))), "description"
             if not y and span:
                 mins = (e.get("runtimeSeconds") or 0) / 60
                 known = {v for v, m in films.get(CC.norm_title(CC.file_title(e.get("title"), spine.get("title"))), ())
@@ -436,6 +452,12 @@ def stamp_years(spine: dict, films: dict) -> None:
                     y, why = min(known), "film"
             if y:
                 e["year"], e["yearSource"] = y, why
+    if listed:
+        # The run is what the files say, not ten years from the first: the renewal
+        # check reads only inside it (100 cartoons of 1907 to 1966 had passed).
+        dated = [e["year"] for s in spine["seasons"] for e in s["episodes"] if e.get("yearSource")]
+        if dated and isinstance(spine.get("yearStart"), int) and max(dated) > spine["yearStart"]:
+            spine["yearEnd"] = max(dated)
 
 
 # ── catalog + cache ────────────────────────────────────────────────────────

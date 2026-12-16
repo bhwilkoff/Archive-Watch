@@ -517,5 +517,179 @@
     "case": "renewal R248568",
     "until": 2028,
     "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e26": {
+    "date": "2026-12-16",
+    "case": "renewal R219238",
+    "until": 2027,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e27": {
+    "date": "2026-12-16",
+    "case": "renewal R219241",
+    "until": 2027,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e29": {
+    "date": "2026-12-16",
+    "case": "renewal R246307",
+    "until": 2028,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e30": {
+    "date": "2026-12-16",
+    "case": "renewal R246310",
+    "until": 2028,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e31": {
+    "date": "2026-12-16",
+    "case": "renewal R248101",
+    "until": 2028,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e35": {
+    "date": "2026-12-16",
+    "case": "renewal R272001",
+    "until": 2029,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e36": {
+    "date": "2026-12-16",
+    "case": "renewal R257952",
+    "until": 2029,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e37": {
+    "date": "2026-12-16",
+    "case": "renewal R273612",
+    "until": 2029,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e38": {
+    "date": "2026-12-16",
+    "case": "renewal R273624",
+    "until": 2029,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e39": {
+    "date": "2026-12-16",
+    "case": "renewal R273634",
+    "until": 2030,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e41": {
+    "date": "2026-12-16",
+    "case": "renewal R281394",
+    "until": 2030,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e42": {
+    "date": "2026-12-16",
+    "case": "renewal R303061",
+    "until": 2031,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e43": {
+    "date": "2026-12-16",
+    "case": "renewal R325929",
+    "until": 2031,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e44": {
+    "date": "2026-12-16",
+    "case": "renewal R331549",
+    "until": 2032,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e47": {
+    "date": "2026-12-16",
+    "case": "renewal R344109",
+    "until": 2033,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e48": {
+    "date": "2026-12-16",
+    "case": "renewal R346879",
+    "until": 2033,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e49": {
+    "date": "2026-12-16",
+    "case": "renewal R354236",
+    "until": 2033,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e50": {
+    "date": "2026-12-16",
+    "case": "renewal R391446",
+    "until": 2034,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e52": {
+    "date": "2026-12-16",
+    "case": "renewal R378448",
+    "until": 2034,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e53": {
+    "date": "2026-12-16",
+    "case": "renewal R398809",
+    "until": 2035,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e56": {
+    "date": "2026-12-16",
+    "case": "renewal R398824",
+    "until": 2035,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e58": {
+    "date": "2026-12-16",
+    "case": "renewal R435887",
+    "until": 2036,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e61": {
+    "date": "2026-12-16",
+    "case": "renewal R4552e4",
+    "until": 2038,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e66": {
+    "date": "2026-12-16",
+    "case": "renewal R486991",
+    "until": 2039,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e68": {
+    "date": "2026-12-16",
+    "case": "renewal R525336",
+    "until": 2041,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e70": {
+    "date": "2026-12-16",
+    "case": "renewal R544859",
+    "until": 2042,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e72": {
+    "date": "2026-12-16",
+    "case": "renewal R576597",
+    "until": 2043,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e76": {
+    "date": "2026-12-16",
+    "case": "renewal R636120",
+    "until": 2045,
+    "rule": "file"
+  },
+  "100-horror-themed-golden-age-cartoons@e80": {
+    "date": "2026-12-16",
+    "case": "renewal R681338",
+    "until": 2047,
+    "rule": "file"
   }
 }

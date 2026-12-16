@@ -59,10 +59,11 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] A14 Android: era tile counts include TV, the grid does not. code
 - [x] A15 Android phone Public Domain Day: year chips vanish on every tap. code
 - [x] A16 Android Person: the TMDb id filter never runs, so namesakes mix. code
-- [ ] A17 (code done; verify at the next publish) Pipeline: 371 NASA titles open with a file code ("jsc2023m000160 NASAs SpaceX Crew-6..."), and lead Newest. measured
-- [ ] A18 (code done; verify at the next publish) Pipeline: Theme lists "Silent film", "Short film" and "Black and white", which are not themes. seen
-- [ ] A19 141 TV episodes with no artwork are missing from every Apple app: the record could not be read. App fixed; the catalog's fix reaches installed apps at the next publish (verify there). measured
-- [ ] A21 TV episodes dated before television: a Cheyenne episode (1955) reads 1929. seen
+- [x] A17 (live, verified) Pipeline: 371 NASA titles open with a file code ("jsc2023m000160 NASAs SpaceX Crew-6..."), and lead Newest. measured
+- [x] A18 (live, verified) Pipeline: Theme lists "Silent film", "Short film" and "Black and white", which are not themes. seen
+- [x] A19 (live, verified: none left unreadable) 141 TV episodes with no artwork are missing from every Apple app: the record could not be read. App fixed; the catalog's fix reaches installed apps at the next publish (verify there). measured
+- [x] A21 Whole series wearing a same-named old film or a typed date: see tick 13. Most episodes dated before 1940 are right: serials and theatrical cartoons.
+- [ ] A22 After the next rights audit and publish: Drifters, Getter Robo, Snow White, Retribution and the "99" lectures are gone from every app, and 29 renewed cartoons with them.
 - [x] A20 A channel whose playlist was deleted or emptied still saves and shows nowhere, so it cannot be removed. code
 
 ### B. Malformed controls
@@ -302,3 +303,14 @@ when a person could use every control on it.
 - iPhone's guide now asks before deleting, as the televisions and Android do.
 - The Android TV side menu keeps its labels on one line while it opens.
 - Not re-run on the Fire TV: the same code as the Google TV.
+
+### Tick 13, 2026-12-16: modern shows filed as old films (pipeline only, no version)
+- Found through B20's new line above the guide. *Drifters* (a modern anime) was Grierson's
+  1929 documentary: its poster, synopsis and, by its year, the public domain. So were 29
+  episodes of a modern Snow White (1916), 75 videos by a living creator (1921) and 27
+  university lectures ("99", 1918); Getter Robo Armageddon (1998) had a typed 1925.
+- `bundle_contradicts_match`: an upload of a whole series whose files run far past the film
+  it is matched to loses that identity and the year with it. Hidden by Decisions 140/159.
+- A compilation's files take the dates its description lists (100 cartoons had all read
+  1907). 29 have a printed renewal and are down until each expires (Decision 179).
+- `tools/test_bundle_match.py`; pipeline tests 87/87.
