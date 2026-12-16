@@ -194,5 +194,11 @@ check("a cut title does not end on an open parenthesis",
 check("control: a closed parenthesis is part of the title",
       B.close_title("Follow That Man (Man Against Crime)") == "Follow That Man (Man Against Crime)")
 
+# oswald-collection: every file ended in ")", so the shared tail took each one's own.
+rows, _ = B.parse_bundle(files([f"Oswald Episode {i:02d} - {t}.mp4" for i, t in enumerate(
+    ["The Mechanical Cow (Disney, 1927)", "Africa (1930)", "Great Guns (Disney, 1927)", "Snow Use (Lantz, 1929)"], 1)]))
+check("a bracket every file shares stays with each title",
+      [r["title"] for r in rows] == ["The Mechanical Cow (Disney, 1927)", "Africa (1930)", "Great Guns (Disney, 1927)", "Snow Use (Lantz, 1929)"])
+
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

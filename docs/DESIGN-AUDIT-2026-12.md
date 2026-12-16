@@ -356,3 +356,9 @@ when a person could use every control on it.
   Off (0 left). **Seen** on iPhone, Apple TV and Google TV. **Not done**: allowing it on an
   iPhone (B32), the Mac, a real restart of the phone.
 - `tools/test_public_domain_day.py` holds both platforms to the document.
+
+### Tick 16, continued: uploader leftovers in titles (owner, same day; pipeline only)
+- Owner on the Public Domain Day screenshot; then: fix it in the pipelines, not the entry.
+- `tools/uploader_titles.py` at every publish, `clean_series_titles.py` for shows' files,
+  `audit_served_titles.py` on the built database (Decision 192).
+- 17 sermon recordings wore old films' names, years and casts: cleared, undated, hidden.

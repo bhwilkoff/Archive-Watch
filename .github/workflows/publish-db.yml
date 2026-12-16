@@ -205,6 +205,12 @@ jobs:
           head -6 search.log >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
 
+      # Films are cleaned by remediate_catalog above, whatever job wrote them.
+      # This counts what still reads like an uploader's, so a new habit in next
+      # month's uploads is seen here first. Report-only.
+      - name: Served title check
+        run: python3 tools/audit_served_titles.py catalog.sqlite --summary "$GITHUB_STEP_SUMMARY" || true
+
       # A chip the grid will not serve. The facet queries and the grid do not
       # share a WHERE clause, so a filter can be offered on rows browse then
       # drops — which is how the Classic TV tile came to return zero for weeks.

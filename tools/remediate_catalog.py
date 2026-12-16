@@ -46,6 +46,7 @@ import comment_fit as _comment_fit  # noqa: E402
 import content_type as _content_type  # noqa: E402
 import genre_names as _genre_names  # noqa: E402
 import nasa_titles as _nasa_titles  # noqa: E402
+import uploader_titles as _uploader_titles  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 CATALOG = REPO / "catalog.json"
@@ -2754,6 +2755,16 @@ def _strip_editorial_prefix(t):
 
 
 def sanitize_title(it):
+    """The cleaning chain, then what an uploader left that the chain does not know."""
+    if it.get("titleSource") == "agent-reviewed":     # the corrections table has the last word
+        return False
+    before = it.get("title")
+    _clean_title(it)
+    it["title"] = _uploader_titles.clean(it.get("title"), it)
+    return it["title"] != before
+
+
+def _clean_title(it):
     raw = (it.get("title") or "").strip()
     if not raw or it.get("titleSource") == "agent-reviewed":   # the corrections table has the last word
         return False
@@ -3274,6 +3285,12 @@ def flag_propaganda(items, stats, table=None):
             it["noRecommend"] = True
             it["noRecommendReason"] = "fragment — " + frag
             it["fragmentOf"] = it.get("imdbID")
+        elif _uploader_titles.is_untitled(it):
+            # "Prelinger Archives 000714": footage nobody has named.
+            if not it.get("noRecommend"):
+                stats["untitled_flagged"] += 1
+            it["noRecommend"] = True
+            it["noRecommendReason"] = "untitled footage"
         elif it.get("noRecommend"):
             it.pop("noRecommend", None)
             it.pop("noRecommendReason", None)
@@ -4178,6 +4195,17 @@ def remediate(items):
                 strip_named_wrong_film(it)
             strip_unanchored_tmdb_residue(it)
             stats["editorial_match_cleared"] += 1
+
+        # SermonIndex is recordings of preachers: "A Final Warning to the
+        # Indulgent Church by Carter Conlon" wore the 1928 film The Warning.
+        if (it.get("imdbID") or it.get("tmdbID")) \
+                and any(str(c).lower().startswith("sermonindex") for c in it.get("collections") or []):
+            _clear_wrong_artwork(it, None)
+            it["matchVerdict"] = "cleared_sermon"
+            it["matchVerified"] = True
+            strip_named_wrong_film(it)
+            strip_unanchored_tmdb_residue(it)
+            stats["sermon_match_cleared"] += 1
 
         bm = bundle_contradicts_match(it)
         if bm:

@@ -236,6 +236,10 @@ def parse_bundle(files: list[dict]) -> tuple[list[dict] | None, str]:
             core = _strip_quality(st[len(prefix):] if prefix and st.startswith(prefix) else st)
             if suffix and core.endswith(suffix) and len(core) > len(suffix):
                 core = core[: -len(suffix)]
+                # Files that all end in ")" share it as a tail, and each lost its
+                # own: "The Mechanical Cow (Disney, 1927".
+                if core.count("(") > core.count(")") and ")" in suffix:
+                    core += suffix[: suffix.index(")") + 1]
             core = _SXE.sub(" ", core)
             core = _NXN.sub(" ", core)
             core = _WORD.sub(" ", core)

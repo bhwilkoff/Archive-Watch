@@ -182,6 +182,12 @@ jobs:
           echo '--- repair ---'     >> $GITHUB_STEP_SUMMARY; tail -3 tvrepair.log >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
 
+      # A show's page reads these files, not the catalog, so the films' cleaner
+      # never saw their titles. After every builder, before the commit.
+      - name: Clean titles in the series files
+        if: ${{ !cancelled() }}
+        run: python tools/clean_series_titles.py
+
       # Commit the git-tracked TV outputs straight to main. With catalog.json
       # out of git (Decision 018) the diff is now just series/*.json spines +
       # the discovery queue + report — small, reviewable in history, and free
