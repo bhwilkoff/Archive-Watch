@@ -29,6 +29,7 @@ struct ChannelsView: View {
     @State private var playing: ChannelLineup?
     @State private var showCreate = false
     @State private var showArrange = false
+    @State private var deletingChannel: GuideChannel?
     /// The guide window's left edge. nil = "live": the window starts at NOW.
     @State private var windowStart: Date?
     @State private var scheduleMissing = false
@@ -62,7 +63,7 @@ struct ChannelsView: View {
                         OnNowList(channels: guide,
                                   onTune: tune(_:from:),
                                   onSchedule: { router.push(ChannelScheduleRoute(channelID: $0.id)) },
-                                  onDelete: deleteUserChannel(_:))
+                                  onDelete: { deletingChannel = $0 })
                     } else {
                         EPGGuide(channels: guide,
                                  windowStart: windowStart ?? Date(),
@@ -72,7 +73,7 @@ struct ChannelsView: View {
                                  onJumpToNow: { windowStart = nil },
                                  onTune: tune(_:from:),
                                  onRail: { router.push(ChannelScheduleRoute(channelID: $0.id)) },
-                                 onDelete: deleteUserChannel(_:))
+                                 onDelete: { deletingChannel = $0 })
                     }
                 }
             }
@@ -110,6 +111,14 @@ struct ChannelsView: View {
                PhoneMode(rawValue: m) != nil { phoneMode = m }
         }
         #endif
+        .alert("Delete \u{201C}\(deletingChannel?.title ?? "")\u{201D}?",
+               isPresented: Binding(get: { deletingChannel != nil }, set: { if !$0 { deletingChannel = nil } }),
+               presenting: deletingChannel) { ch in
+            Button("Delete Channel", role: .destructive) { deleteUserChannel(ch) }
+            Button("Cancel", role: .cancel) {}
+        } message: { _ in
+            Text("It is removed from your other devices too.")
+        }
         .onChange(of: userChannels.count) { rebuild() }
         .onChange(of: arrangements.first?.modifiedAt) { rebuild() }
         .fullScreenCover(item: $playing) { box in
@@ -177,14 +186,8 @@ struct ChannelsView: View {
         let now = Date()
         var out: [GuideChannel] = []
         var number = 2
-        for uc in userChannels {
-            let slots = UserChannelLineup.slots(uc, store: store, playlists: playlists, now: now)
-            guard !slots.isEmpty else { continue }
-            out.append(GuideChannel(id: "user-\(uc.id)", number: number, title: uc.name,
-                                    accent: Color(hex: "#0047FF") ?? .blue,
-                                    icon: "dot.radiowaves.left.and.right", slots: slots))
-            number += 1
-        }
+        out += UserChannelLineup.guide(userChannels, store: store, playlists: playlists, now: now)
+        number += out.count
         if let file = ChannelSchedule.current {
             out += ChannelSchedule.guide(file, store: store, firstNumber: number, now: now)
         }
@@ -268,7 +271,7 @@ private struct OnNowList: View {
         let next = ch.slots.first { $0.start >= (current?.end ?? now) }
         HStack(alignment: .top, spacing: 12) {
             Button {
-                if let slot = current ?? next { onTune(ch, slot) }
+                if let slot = current ?? next { onTune(ch, slot) } else if ch.id.hasPrefix("user-") { onDelete(ch) }
             } label: {
                 HStack(alignment: .top, spacing: 12) {
                     Image(systemName: ch.icon)
@@ -300,6 +303,9 @@ private struct OnNowList: View {
                                 .font(.subheadline.monospacedDigit())
                                 .foregroundStyle(.secondary)
                         }
+                        if ch.slots.isEmpty {
+                            Text("Nothing to play").font(.headline).foregroundStyle(.secondary)
+                        }
                         if current != nil, let slot = next {
                             Text("Next: \(slot.item.title) · \(slot.start.formatted(date: .omitted, time: .shortened))")
                                 .font(.subheadline)
@@ -313,7 +319,7 @@ private struct OnNowList: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(current.map { "\(ch.title), on now: \($0.item.title)" } ?? ch.title)
-            .accessibilityHint("Tunes in")
+            .accessibilityHint(ch.slots.isEmpty ? "Asks to delete this channel" : "Tunes in")
 
             Button { onSchedule(ch) } label: {
                 Image(systemName: "calendar")
@@ -645,6 +651,16 @@ private struct EPGGuide: View {
     private func timeline(_ ch: GuideChannel, ppm: CGFloat, timelineW: CGFloat,
                           now: Date) -> some View {
         HStack(spacing: 2) {
+            if ch.slots.isEmpty, ch.id.hasPrefix("user-") {
+                Button { onDelete(ch) } label: {
+                    Text("Nothing to play")
+                        .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                        .padding(.horizontal, 9)
+                        .frame(width: timelineW, height: rowH, alignment: .leading)
+                        .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 8))
+                }
+                .buttonStyle(.plain)
+            }
             ForEach(GuideChannel.blocks(ch.slots, from: windowStart, to: windowEnd,
                                         pointsPerMinute: ppm, spacing: 2, minWidth: 8)) { block in
                 programBlock(block.slot, channel: ch, width: block.width, airing: block.slot.contains(now))

@@ -117,6 +117,27 @@ enum UserChannelLineup {
         return parts.isEmpty ? "My Channel" : parts.joined(separator: " ")
     }
 
+    /// The viewer's channels as the guide shows them. One with nothing to play
+    /// (its playlist deleted or emptied, its titles hidden) stays, so it can be
+    /// deleted: it was saved on every device and shown on none.
+    static func guide(_ channels: [UserChannel], store: AppStore, playlists: [Playlist],
+                      now: Date) -> [GuideChannel] {
+        func entry(_ id: String, _ name: String, _ n: Int, _ slots: [ScheduledProgram]) -> GuideChannel {
+            GuideChannel(id: "user-\(id)", number: n + 2, title: name, accent: Color(hex: "#0047FF") ?? .blue,
+                         icon: "dot.radiowaves.left.and.right", slots: slots)
+        }
+        var out = channels.enumerated().map { n, uc in
+            entry(uc.id, uc.name, n, slots(uc, store: store, playlists: playlists, now: now))
+        }
+        #if DEBUG
+        // Harness door: an emptied channel, without touching the owner's own.
+        if ProcessInfo.processInfo.environment["AW_EMPTY_CHANNEL"] != nil {
+            out.insert(entry("harness", "Emptied Channel", 0, []), at: 0)
+        }
+        #endif
+        return out
+    }
+
     static func slots(_ uc: UserChannel, store: AppStore, playlists: [Playlist], now: Date) -> [ScheduledProgram] {
         let id = "user-\(uc.id)"
         if let pid = uc.playlistID {

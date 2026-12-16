@@ -507,7 +507,7 @@ class UserStateStore(context: Context) {
     }
 
     suspend fun createUserChannel(name: String, genre: String?, contentType: String?, decade: Int?,
-                                  playlistID: String? = null) {
+                                  playlistID: String? = null): String {
         val now = System.currentTimeMillis()
         val fromList = playlistID != null
         dbCall {
@@ -520,6 +520,7 @@ class UserStateStore(context: Context) {
             )
         }
         _changes.value += 1
+        return "uc-" + now.toString(36)
     }
 
     // --- channel order ---

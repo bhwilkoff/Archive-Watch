@@ -426,6 +426,9 @@ private fun TvRailButton(
                 fontWeight = if (item.selected) FontWeight.Medium else FontWeight.Normal,
                 color = if (item.selected) Color(0xFFFF5C35) else Color.White,
                 modifier = Modifier.padding(start = 12.dp),
+                // One line while the rail is still widening.
+                maxLines = 1,
+                softWrap = false,
             )
         }
     }

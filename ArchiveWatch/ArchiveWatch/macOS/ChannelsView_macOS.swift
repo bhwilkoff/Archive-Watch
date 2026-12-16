@@ -255,6 +255,10 @@ struct ChannelsView: View {
 
     private func timeline(_ ch: GuideChannel, ppm: CGFloat, timelineW: CGFloat) -> some View {
         HStack(spacing: 2) {
+            if ch.slots.isEmpty, ch.id.hasPrefix("user-") {
+                Text("Nothing to play")
+                    .font(.caption).foregroundStyle(.secondary).padding(.leading, 9)
+            }
             ForEach(GuideChannel.blocks(ch.slots, from: winStart, to: winEnd,
                                         pointsPerMinute: ppm, spacing: 2, minWidth: 8)) { block in
                 programBlock(block.slot, channel: ch, width: block.width, airing: block.slot.contains(nowTick))
@@ -316,14 +320,8 @@ struct ChannelsView: View {
         let now = nowTick
         var out: [GuideChannel] = []
         var number = 2
-        for uc in userChannels {
-            let slots = UserChannelLineup.slots(uc, store: store, playlists: playlists, now: now)
-            guard !slots.isEmpty else { continue }
-            out.append(GuideChannel(id: "user-\(uc.id)", number: number, title: uc.name,
-                                    accent: Color(hex: "#0047FF") ?? .blue,
-                                    icon: "dot.radiowaves.left.and.right", slots: slots))
-            number += 1
-        }
+        out += UserChannelLineup.guide(userChannels, store: store, playlists: playlists, now: now)
+        number += out.count
         if let file = ChannelSchedule.current {
             out += ChannelSchedule.guide(file, store: store, firstNumber: number, now: now)
         }

@@ -1365,7 +1365,7 @@ final class AuditUITests: XCTestCase {
     /// The guide grid: later programs stand further right, and the view the
     /// phone was left on is put back.
     func test_50_guideKeepsTime() {
-        launch(["AW_NO_SYNC": "1"])
+        launch(["AW_NO_SYNC": "1", "AW_EMPTY_CHANNEL": "1"])
         goTab("Channels")
         let guide = app.buttons["Guide"].firstMatch, onNow = app.buttons["On Now"].firstMatch
         XCTAssertTrue(guide.waitForExistence(timeout: 20))
@@ -1374,7 +1374,15 @@ final class AuditUITests: XCTestCase {
             (wasGuide ? guide : onNow).tap(); sleep(1)
             XCTAssertEqual(guide.isSelected, wasGuide, "the phone's own view is restored")
         }
+        onNow.tap(); sleep(2)
+        snap("guide-0-now")
         guide.tap(); sleep(2)
+        // A channel with nothing to play is shown, and tapping it asks.
+        app.buttons["Nothing to play"].firstMatch.tap(); sleep(1)
+        snap("guide-0-ask")
+        let ask = app.alerts.firstMatch
+        XCTAssertTrue(ask.exists && ask.label.contains("Emptied Channel"), "it asks before deleting")
+        ask.buttons["Cancel"].tap(); sleep(1)
         snap("guide-1")
         app.swipeUp(); sleep(1)
         snap("guide-2")

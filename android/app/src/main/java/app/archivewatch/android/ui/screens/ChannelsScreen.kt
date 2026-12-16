@@ -88,6 +88,9 @@ import app.archivewatch.android.ui.Nav
 import app.archivewatch.android.ui.tv.TvPageHeader
 import app.archivewatch.android.ui.tv.TvActionPill
 import app.archivewatch.android.ui.tv.LocalIsTelevision
+import androidx.compose.foundation.verticalScroll
+import app.archivewatch.android.ui.tv.TvRefineChip
+import app.archivewatch.android.ui.tv.TvConfirm
 import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.draw.drawBehind
 import app.archivewatch.android.ui.theme.BrandSurfaceHigh
@@ -95,9 +98,11 @@ import app.archivewatch.android.ui.theme.BrandSelected
 import app.archivewatch.android.ui.tv.TvType
 import app.archivewatch.android.ui.tv.TvDims
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.foundation.focusGroup
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.onFocusChanged
 import app.archivewatch.android.ui.tv.ClaimInitialFocus
 import app.archivewatch.android.ui.tv.tvFocusable
-import app.archivewatch.android.ui.tv.tvTextFieldEscape
 import app.archivewatch.android.ui.Route
 import app.archivewatch.android.ui.theme.colorFromHex
 import kotlinx.coroutines.launch
@@ -140,13 +145,14 @@ fun ChannelsScreen(container: AppContainer, nav: Nav) {
         val nowMs = System.currentTimeMillis()
         // User channels lead the guide (same as the Apple apps).
         val playlists = container.userState.playlists().associateBy { it.id }
-        val user = container.userState.userChannels().mapNotNull { uc ->
+        // One with nothing to play (its playlist deleted or emptied) stays, so
+        // it can be deleted: it was saved and shown nowhere.
+        val user = container.userState.userChannels().map { uc ->
             uc.playlistID?.let { pid ->
-                val list = playlists[pid] ?: return@mapNotNull null
-                val programs = ChannelScheduler.playlistPrograms(db.itemsByIDs(list.archiveIDs.take(300)))
-                val slots = ChannelScheduler.loop(programs, nowMs)
-                return@mapNotNull if (slots.isEmpty()) null
-                    else GuideChannel("user-${uc.id}", uc.name, "#0047FF", slots)
+                val ids = playlists[pid]?.archiveIDs.orEmpty().take(300)
+                val programs = ChannelScheduler.playlistPrograms(db.itemsByIDs(ids))
+                return@map GuideChannel("user-${uc.id}", uc.name, "#0047FF",
+                    if (programs.isEmpty()) emptyList() else ChannelScheduler.loop(programs, nowMs))
             }
             // full = true: the lite list row carries no downloadURL, so this
             // filter emptied every pool and the guide rendered ZERO rows
@@ -158,8 +164,7 @@ fun ChannelsScreen(container: AppContainer, nav: Nav) {
                 decade = uc.decade, limit = 150, full = true, recommendOnly = true,
             ).filter { it.downloadURL != null }
             val slots = ChannelScheduler.schedule("user-${uc.id}", pool, nowMs)
-            if (slots.isEmpty()) null
-            else GuideChannel("user-${uc.id}", uc.name, "#0047FF", slots)
+            GuideChannel("user-${uc.id}", uc.name, "#0047FF", slots)
         }
         // Presets play the ONE published timeline (ANDROID-DESIGN §4.6):
         // the same program at the same instant for every viewer anywhere.
@@ -186,8 +191,12 @@ fun ChannelsScreen(container: AppContainer, nav: Nav) {
     // follows it to its new row instead of landing on the first.
     var movedFocus by remember { mutableStateOf<Pair<String, Int>?>(null) }
     // The program focused last, named over the ruler on a television.
+    // A channel just made joins the end of an arranged guide, off the page, so
+    // the guide goes to it.
+    var createdID by remember { mutableStateOf<String?>(null) }
+    val guideList = androidx.compose.foundation.lazy.rememberLazyListState()
     val headerFocus = remember { FocusRequester() }
-    var focusedProgram by remember { mutableStateOf<Pair<GuideChannel, ScheduledProgram>?>(null) }
+    var focusedProgram by remember { mutableStateOf<Pair<GuideChannel, ScheduledProgram?>?>(null) }
 
     // The GUIDE below has been TV-aware for a long time (row heights, the
     // initial focus claim, the proportional blocks). Its CHROME was not: a
@@ -239,6 +248,13 @@ fun ChannelsScreen(container: AppContainer, nav: Nav) {
             return@Scaffold
         }
         val fmt = rememberTimeFormat()
+        androidx.compose.runtime.LaunchedEffect(channels, createdID, showCreate) {
+            val i = channels.indexOfFirst { it.id == createdID }
+            if (i < 0 || showCreate) return@LaunchedEffect
+            movedFocus = channels[i].id to ((movedFocus?.second ?: 0) + 1)
+            guideList.scrollToItem(i + 1)   // the ruler is item 0
+            createdID = null
+        }
 
         val nowMs = clockMs
         val isCompact = with(androidx.compose.ui.platform.LocalDensity.current) {
@@ -248,8 +264,20 @@ fun ChannelsScreen(container: AppContainer, nav: Nav) {
         val start = windowStartMs ?: nowMs
         val endMs = start + windowMinutes * 60_000L
 
+        // The deleted row held the focus, which fell to the side menu.
+        fun focusNeighbor(ch: GuideChannel) {
+            val i = channels.indexOfFirst { it.id == ch.id }
+            (channels.getOrNull(i + 1) ?: channels.getOrNull(i - 1))?.let {
+                movedFocus = it.id to ((movedFocus?.second ?: 0) + 1)
+            }
+            focusedProgram = null
+        }
+        if (showCreate && tvChrome) {
+            TvCreateChannel(container) { id -> showCreate = false; id?.let { createdID = "user-$it" } }
+            return@Scaffold
+        }
         if (showCreate) {
-            CreateChannelDialog(container) { showCreate = false }
+            CreateChannelDialog(container) { id -> showCreate = false; id?.let { createdID = "user-$it" } }
         }
         if (showArrange) {
             ArrangeChannelsDialog(
@@ -277,6 +305,7 @@ fun ChannelsScreen(container: AppContainer, nav: Nav) {
                 },
                 onDelete = if (ch.id.startsWith("user-")) ({
                     channelMenuFor = null
+                    focusNeighbor(ch)
                     scope.launch { container.userState.deleteUserChannel(ch.id.removePrefix("user-")) }
                 }) else null,
                 onDismiss = { channelMenuFor = null },
@@ -308,8 +337,8 @@ fun ChannelsScreen(container: AppContainer, nav: Nav) {
                 val first = channels.firstOrNull()
                 FocusLine(
                     // Earlier and Later can leave it off the page.
-                    focusedProgram?.takeIf { (_, slot) -> slot.endMs > start && slot.startMs < endMs }
-                        ?: first?.slots?.firstOrNull { it.endMs > start }?.let { first to it },
+                    focusedProgram?.takeIf { (_, slot) -> slot == null || (slot.endMs > start && slot.startMs < endMs) }
+                        ?: first?.let { ch -> ch to ch.slots.firstOrNull { it.endMs > start } },
                     fmt,
                 )
             } else Row(
@@ -338,7 +367,7 @@ fun ChannelsScreen(container: AppContainer, nav: Nav) {
             }
 
             val railW = if (tvChrome) 104.dp else 76.dp
-            LazyColumn(Modifier.fillMaxSize()) {
+            LazyColumn(Modifier.fillMaxSize(), state = guideList) {
                 stickyHeader(key = "ruler") {
                     Ruler(startMs = start, windowMinutes = windowMinutes,
                           railW = railW, isLive = windowStartMs == null)
@@ -359,6 +388,7 @@ fun ChannelsScreen(container: AppContainer, nav: Nav) {
                         claimKey = movedFocus?.takeIf { it.first == ch.id }?.second,
                         onTune = { slot -> tune(container, nav, channels, idx, slot) },
                         onDelete = if (ch.id.startsWith("user-")) ({
+                            focusNeighbor(ch)
                             container.userState.deleteUserChannel(ch.id.removePrefix("user-"))
                         }) else null,
                         onMenu = if (tvChrome) ({ channelMenuFor = ch }) else null,
@@ -419,13 +449,14 @@ internal suspend fun channelAds(container: AppContainer): List<CatalogItem> =
 
 /** What the guide has focused: title, then channel, times and year. */
 @Composable
-private fun FocusLine(shown: Pair<GuideChannel, ScheduledProgram>?, fmt: java.text.DateFormat) {
+private fun FocusLine(shown: Pair<GuideChannel, ScheduledProgram?>?, fmt: java.text.DateFormat) {
     Column(Modifier.padding(start = TvDims.OverscanH, end = TvDims.OverscanH, bottom = 8.dp)) {
-        Text(shown?.second?.item?.title ?: " ", fontSize = TvType.Heading, fontWeight = FontWeight.SemiBold,
+        Text(shown?.let { (ch, slot) -> slot?.item?.title ?: ch.title } ?: " ", fontSize = TvType.Heading, fontWeight = FontWeight.SemiBold,
              color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(
             shown?.let { (ch, slot) ->
-                listOfNotNull(ch.title, "${timeLabel(slot.startMs, fmt)} – ${timeLabel(slot.endMs, fmt)}",
+                if (slot == null) "Nothing to play"
+                else listOfNotNull(ch.title, "${timeLabel(slot.startMs, fmt)} – ${timeLabel(slot.endMs, fmt)}",
                               slot.item.year?.toString()).joinToString(" · ")
             } ?: " ",
             fontSize = TvType.Label, color = Color(0xFFB9B9B9), maxLines = 1,
@@ -483,7 +514,7 @@ private fun guideInset() = if (LocalIsTelevision.current) TvDims.OverscanH else 
 private fun ChannelGuideRow(channel: GuideChannel, startMs: Long, endMs: Long,
                             windowMinutes: Int, railW: androidx.compose.ui.unit.Dp,
                             nowMs: Long, onTune: suspend (ScheduledProgram) -> Unit,
-                            onFocused: (ScheduledProgram) -> Unit = {},
+                            onFocused: (ScheduledProgram?) -> Unit = {},
                             exitUpTo: FocusRequester? = null,
                             onDelete: (suspend () -> Unit)? = null,
                             onMenu: (() -> Unit)? = null,
@@ -494,7 +525,9 @@ private fun ChannelGuideRow(channel: GuideChannel, startMs: Long, endMs: Long,
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val isTv = LocalIsTelevision.current
     var confirmDelete by remember { mutableStateOf(false) }
-    if (confirmDelete && onDelete != null) {
+    if (confirmDelete && onDelete != null && isTv) {
+        TvDeleteChannel(channel, { confirmDelete = false; scope.launch { onDelete() } }) { confirmDelete = false }
+    } else if (confirmDelete && onDelete != null) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { confirmDelete = false },
             title = { Text("Delete “${channel.title}”?") },
@@ -555,6 +588,26 @@ private fun ChannelGuideRow(channel: GuideChannel, startMs: Long, endMs: Long,
             )
         }
         if (claimInitialFocus) ClaimInitialFocus(nowFocus, key = channel.id to claimKey)
+        if (channel.slots.isEmpty()) {
+            // Select asks whether to delete it: there is nothing to play.
+            val shape = RoundedCornerShape(8.dp)
+            Box(
+                Modifier.weight(1f).height(if (isTv) 60.dp else 64.dp)
+                    .then(
+                        if (isTv) Modifier.tvFocusable(
+                            onClick = { confirmDelete = true }, onLongClick = onMenu, shape = shape,
+                            focusRequester = if (claimInitialFocus) nowFocus else null,
+                            scaleWhenFocused = 1f, exitUpTo = exitUpTo, onFocused = { onFocused(null) }, focusTag = "empty:" + channel.title,
+                        ) else Modifier.clickable { confirmDelete = true },
+                    )
+                    .clip(shape).background(BrandSurfaceHigh).padding(horizontal = 12.dp),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text("Nothing to play", color = MaterialTheme.colorScheme.onSurfaceVariant,
+                     fontSize = if (isTv) TvType.Body else 14.sp)
+            }
+            return@Row
+        }
         // Timeline strip: proportional blocks placed by minute offset.
         androidx.compose.ui.layout.Layout(
             content = {
@@ -687,43 +740,35 @@ private fun ChannelGuideRow(channel: GuideChannel, startMs: Long, endMs: Long,
 
 /** Create a channel: genre / type / era filters (the Apple apps' form). */
 @Composable
-private fun CreateChannelDialog(container: AppContainer, onDone: () -> Unit) {
+private fun CreateChannelDialog(container: AppContainer, onDone: (String?) -> Unit) {
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     var name by remember { mutableStateOf("") }
     var facets by remember { mutableStateOf(CatalogFacets()) }
-    // Browse's lists, each narrowed by the others, so a channel that matches
-    // nothing cannot be made: it was saved and then never appeared.
     val options by produceState(emptyMap<CatalogFacet, List<FacetOption>>(), facets) {
-        val db = container.catalog.awaitDb()
-        value = CHANNEL_FACETS.associateWith { f ->
-            db.facetOptions(f, facets).filter { it.value != "tv-series" }
-        }
+        value = channelOptions(container, facets)
     }
     var playlistID by remember { mutableStateOf<String?>(null) }
     val playlists by produceState(emptyList<app.archivewatch.android.data.UserPlaylist>()) {
         value = container.userState.playlists().sortedBy { it.name.lowercase() }
     }
-    val autoName = playlistID?.let { pid -> playlists.firstOrNull { it.id == pid }?.name }
-        ?: listOf(CatalogFacet.DECADE, CatalogFacet.GENRE, CatalogFacet.TYPE)
-            .mapNotNull { f -> facets[f]?.let(f::title) }.joinToString(" ").ifEmpty { "My Channel" }
+    val autoName = channelName(facets, playlists.firstOrNull { it.id == playlistID }?.name)
 
     androidx.compose.material3.AlertDialog(
-        onDismissRequest = onDone,
+        onDismissRequest = { onDone(null) },
         title = { Text("Create a Channel") },
         confirmButton = {
             androidx.compose.material3.TextButton(
                 onClick = {
                     scope.launch {
-                        container.userState.createUserChannel(
-                            name.trim().ifEmpty { autoName }, facets.genre, facets.contentType, facets.decade, playlistID)
-                        onDone()
+                        onDone(container.userState.createUserChannel(
+                            name.trim().ifEmpty { autoName }, facets.genre, facets.contentType, facets.decade, playlistID))
                     }
                 },
                 enabled = playlistID != null || !facets.isEmpty,
             ) { Text("Create") }
         },
         dismissButton = {
-            androidx.compose.material3.TextButton(onClick = onDone) { Text("Cancel") }
+            androidx.compose.material3.TextButton(onClick = { onDone(null) }) { Text("Cancel") }
         },
         text = {
             Column {
@@ -738,12 +783,6 @@ private fun CreateChannelDialog(container: AppContainer, onDone: () -> Unit) {
                 androidx.compose.material3.OutlinedTextField(
                     value = name, onValueChange = { name = it },
                     label = { Text(autoName) }, singleLine = true,
-                    // On a TV the field consumes every DPAD press, so Create and
-                    // Cancel below it were unreachable and the channel could
-                    // never be created (measured on the Google TV 2026-09-03).
-                    modifier = if (LocalIsTelevision.current) {
-                        Modifier.tvTextFieldEscape()
-                    } else Modifier,
                 )
             }
         },
@@ -862,38 +901,137 @@ private fun ArrangeChannelsDialog(channels: List<GuideChannel>,
 private fun ChannelMenuDialog(channel: GuideChannel, index: Int, count: Int,
                               onMove: (Int) -> Unit, onDelete: (() -> Unit)?,
                               onDismiss: () -> Unit) {
-    val first = remember { FocusRequester() }
     var confirming by remember { mutableStateOf(false) }
-    androidx.compose.material3.AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(if (confirming) "Delete “${channel.title}”?" else channel.title) },
-        confirmButton = {},
-        dismissButton = {
-            androidx.compose.material3.TextButton(onClick = onDismiss) { Text("Cancel") }
-        },
-        text = {
-            Column {
-                val options = if (confirming) listOf("Delete" to { onDelete?.invoke(); Unit })
-                else buildList<Pair<String, () -> Unit>> {
-                    if (index > 0) {
-                        add("Move to top" to { onMove(ChannelArrangement.TO_TOP) })
-                        add("Move up" to { onMove(-1) })
-                    }
-                    if (index in 0 until count - 1) add("Move down" to { onMove(1) })
-                    if (onDelete != null) add("Delete channel" to { confirming = true })
-                }
-                options.forEachIndexed { i, (label, action) ->
-                    androidx.compose.material3.TextButton(
-                        onClick = action,
-                        modifier = Modifier.fillMaxWidth()
-                            .then(if (i == 0) Modifier.focusRequester(first) else Modifier),
-                    ) { Text(label, modifier = Modifier.fillMaxWidth()) }
-                }
-                if (options.isNotEmpty()) ClaimInitialFocus(first)
+    if (confirming && onDelete != null) {
+        TvDeleteChannel(channel, onDelete, onDismiss)
+        return
+    }
+    val first = remember { FocusRequester() }
+    val options = buildList<Pair<String, () -> Unit>> {
+        if (index > 0) {
+            add("Move to top" to { onMove(ChannelArrangement.TO_TOP) })
+            add("Move up" to { onMove(-1) })
+        }
+        if (index in 0 until count - 1) add("Move down" to { onMove(1) })
+        if (onDelete != null) add("Delete channel" to { confirming = true })
+        add("Cancel" to onDismiss)
+    }
+    androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
+        Column(
+            Modifier.width(300.dp).clip(RoundedCornerShape(16.dp)).background(BrandSurfaceHigh).padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(channel.title, fontSize = TvType.Heading, fontWeight = FontWeight.Bold, color = Color.White,
+                 maxLines = 1, overflow = TextOverflow.Ellipsis)
+            options.forEachIndexed { i, (label, action) ->
+                TvActionPill(label = label, onClick = action, focusRequester = if (i == 0) first else null)
             }
-        },
-    )
+            ClaimInitialFocus(first)
+        }
+    }
 }
+
+@Composable
+private fun TvDeleteChannel(channel: GuideChannel, onConfirm: () -> Unit, onCancel: () -> Unit) =
+    androidx.compose.ui.window.Dialog(
+        onDismissRequest = onCancel,
+        properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
+    ) {
+        TvConfirm("Delete “${channel.title}”?", null, "Delete", onConfirm, onCancel)
+    }
+
+/** Create a channel with a remote (TV-DESIGN §4.6d): chosen from lists and named
+ *  from the choices. A name box opened its keyboard over the form. */
+@Composable
+private fun TvCreateChannel(container: AppContainer, onDone: (String?) -> Unit) {
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val first = remember { FocusRequester() }
+    val create = remember { FocusRequester() }
+    val rail = app.archivewatch.android.ui.tv.LocalTvRailFocus.current
+    var facets by remember { mutableStateOf(CatalogFacets()) }
+    var playlistID by remember { mutableStateOf<String?>(null) }
+    val options by produceState(emptyMap<CatalogFacet, List<FacetOption>>(), facets) {
+        value = channelOptions(container, facets)
+    }
+    val playlists by produceState(emptyList<app.archivewatch.android.data.UserPlaylist>()) {
+        value = container.userState.playlists().sortedBy { it.name.lowercase() }
+    }
+    val ready = playlistID != null || !facets.isEmpty
+    val name = channelName(facets, playlists.firstOrNull { it.id == playlistID }?.name)
+    androidx.activity.compose.BackHandler { onDone(null) }
+
+    Column(Modifier.fillMaxSize().verticalScroll(androidx.compose.foundation.rememberScrollState())) {
+        TvPageHeader(eyebrow = "CHANNELS", title = "Create a Channel", meta = null, compact = true)
+        if (playlists.isNotEmpty()) {
+            TvChipRow("Playlist", playlists.map { it.id to it.name }, playlistID, rail) { playlistID = it }
+        }
+        if (playlistID == null) {
+            CHANNEL_FACETS.forEachIndexed { i, f ->
+                TvChipRow(f.label, options[f].orEmpty().map { it.value to "${f.title(it.value)}  ${"%,d".format(it.count)}" },
+                          facets[f], rail, if (i == 0) first else null) { facets = facets.with(f, it) }
+            }
+        }
+        Row(
+            // Down from any chip reaches Create, never Cancel by being nearer.
+            Modifier.padding(start = TvDims.OverscanH, top = 12.dp, bottom = TvDims.OverscanV)
+                .focusProperties { onEnter = { create.requestFocus() } }.focusGroup(),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TvActionPill(
+                label = if (ready) "Create “$name”" else "Create", primary = true, enabled = ready, exitLeftTo = rail,
+                focusRequester = create,
+                onClick = {
+                    scope.launch {
+                        onDone(container.userState.createUserChannel(
+                            name, facets.genre, facets.contentType, facets.decade, playlistID))
+                    }
+                },
+            )
+            TvActionPill(label = "Cancel", onClick = { onDone(null) })
+            if (!ready) Text("Choose at least one filter.", fontSize = TvType.Label, color = Color(0xFFB9B9B9))
+        }
+    }
+    ClaimInitialFocus(first, key = options.isNotEmpty())
+}
+
+/** One row of choices; selecting the chosen one again clears it. */
+@Composable
+private fun TvChipRow(title: String, options: List<Pair<String, String>>, selected: String?,
+                      rail: FocusRequester?, first: FocusRequester? = null, onPick: (String?) -> Unit) {
+    Text(title, fontSize = TvType.Label, color = Color(0xFFB9B9B9),
+         modifier = Modifier.padding(start = TvDims.OverscanH, top = 6.dp, bottom = 6.dp))
+    // Another row's choice recounts and reorders this one; the chosen chip had
+    // ended up off the left edge.
+    val state = androidx.compose.foundation.lazy.rememberLazyListState()
+    var focusedHere by remember { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(options) {
+        if (!focusedHere) state.scrollToItem(options.indexOfFirst { it.first == selected }.coerceAtLeast(0))
+    }
+    androidx.compose.foundation.lazy.LazyRow(
+        state = state,
+        modifier = Modifier.onFocusChanged { focusedHere = it.hasFocus },
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = TvDims.OverscanH, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        items(options.size, key = { options[it].first }) { i ->
+            val (value, label) = options[i]
+            TvRefineChip(label, value == selected, focusRequester = if (i == 0) first else null,
+                         exitLeftTo = if (i == 0) rail else null) { onPick(if (value == selected) null else value) }
+        }
+    }
+}
+
+/** Browse's lists, each narrowed by the others, so a channel that matches
+ *  nothing cannot be made: it was saved and then never appeared. */
+private suspend fun channelOptions(container: AppContainer, facets: CatalogFacets): Map<CatalogFacet, List<FacetOption>> {
+    val db = container.catalog.awaitDb()
+    return CHANNEL_FACETS.associateWith { f -> db.facetOptions(f, facets).filter { it.value != "tv-series" } }
+}
+
+private fun channelName(facets: CatalogFacets, playlist: String?): String =
+    playlist ?: listOf(CatalogFacet.DECADE, CatalogFacet.GENRE, CatalogFacet.TYPE)
+        .mapNotNull { f -> facets[f]?.let(f::title) }.joinToString(" ").ifEmpty { "My Channel" }
 
 /** One-line horizontal chip picker (tap again to clear). */
 private val CHANNEL_FACETS = listOf(CatalogFacet.GENRE, CatalogFacet.TYPE, CatalogFacet.DECADE)

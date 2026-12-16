@@ -62,7 +62,8 @@ sizes or opacity steps. Each screen therefore made its own:
 - [ ] A17 (code done; verify at the next publish) Pipeline: 371 NASA titles open with a file code ("jsc2023m000160 NASAs SpaceX Crew-6..."), and lead Newest. measured
 - [ ] A18 (code done; verify at the next publish) Pipeline: Theme lists "Silent film", "Short film" and "Black and white", which are not themes. seen
 - [ ] A19 141 TV episodes with no artwork are missing from every Apple app: the record could not be read. App fixed; the catalog's fix reaches installed apps at the next publish (verify there). measured
-- [ ] A20 A channel whose playlist was deleted or emptied still saves and shows nowhere, so it cannot be removed. code
+- [ ] A21 TV episodes dated before television: a Cheyenne episode (1955) reads 1929. seen
+- [x] A20 A channel whose playlist was deleted or emptied still saves and shows nowhere, so it cannot be removed. code
 
 ### B. Malformed controls
 - [x] B1 tvOS: Sort is a capsule inside a capsule; Filters is a rounded rectangle beside it. seen
@@ -76,7 +77,7 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] B9 iOS: Detail shelves clipped at the margin; targets under 44pt; three icon buttons with no label. code
 - [ ] B10 (only the Season menu open) Android phone: selected chips use Material's default purple-grey; facet menus are bare text; Play has no gap after its icon. code
 - [x] B11 Android TV: secondary buttons have no outline; Play takes the category color (grey on newsreels); era tiles clip their focus ring. code
-- [ ] B12 (guide done; Create Channel is still a phone dialog that opens its keyboard over the form; the new delete question is not yet pressed) Android TV Channels: phone controls, content 8dp from the edge, delete without asking. code
+- [x] B12 Android TV Channels: phone controls, content 8dp from the edge, delete without asking. code
 - [x] B13 Android TV Search: SPACE and DEL are squashed flat; "No titles match" on the first letter. seen
 - [x] B14 Android TV posters: captions of one and two lines stagger the year line. seen
 - [x] B15 All apps: a series opened on "Play S0, E0" (season 0 is TVmaze's specials; 898 of 10,044 episodes). seen
@@ -91,6 +92,7 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] B21 Android TV Home: the category row starts left of every other row, and the next heading touches its tiles. seen
 - [ ] B22 Android: Public Domain Day opens only from a row far down Home; Apple has it in Surprise. seen
 - [x] B23 Android phone: the Home hero was black just after a launch. Not a defect: the log has the picture up 1.4 s after the app starts loading Home.
+- [ ] B26 Apple TV, iPhone, Mac: a channel made while the guide is arranged joins its end, off the page; go to it, as Android now does. code
 - [ ] B24 All platforms: Continue Watching says "0m left" on a film with under a minute to go. seen on Google TV
 - [ ] B25 Android TV: Home took 16 to 30 s to appear on the Google TV and Channels as long (debug build; 6.3 s of it opening the catalog). Measure the release build before judging it. seen
 
@@ -288,3 +290,15 @@ when a person could use every control on it.
 - Android TV: on the overscan line, Earlier / Now / Later are page buttons, Up from the top
   row reaches them, the ruler is on the clock's half hours (phone too), deleting asks.
 - Apple TV: nothing under 23pt; the ruler no longer scrolls away; channel numbers are gone.
+
+### Tick 12, 2026-12-16: making and removing a channel (1.49.14)
+- Android TV creates a channel on a page of chips, named from the choices, no keyboard; the
+  guide then goes to it (phone too). A held Select's menu and the delete question are TV
+  buttons, Cancel first; after a delete the focus stays in the guide. **Pressed** end to end
+  on the Google TV: made, moved through, deleted.
+- Every app: a channel with nothing to play stays in the guide as "Nothing to play", and
+  selecting it asks whether to delete it (TV-DESIGN §4.6i). **Pressed** on Google TV, Apple
+  TV and iPhone (`AW_EMPTY_CHANNEL`, `test_50`); Mac **built**, deleted by its context menu.
+- iPhone's guide now asks before deleting, as the televisions and Android do.
+- The Android TV side menu keeps its labels on one line while it opens.
+- Not re-run on the Fire TV: the same code as the Google TV.

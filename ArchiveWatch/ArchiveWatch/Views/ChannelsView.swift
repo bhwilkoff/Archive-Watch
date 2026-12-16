@@ -160,14 +160,8 @@ struct ChannelsView: View {
         // Fetched, not @Query'd: a second @Query here risks the macro's
         // cascade of resolution errors on tvOS (CLAUDE.md, commit e62601c).
         let playlists = (try? modelContext.fetch(FetchDescriptor<Playlist>())) ?? []
-        for uc in userChannels {
-            let slots = UserChannelLineup.slots(uc, store: store, playlists: playlists, now: now)
-            guard !slots.isEmpty else { continue }
-            out.append(GuideChannel(id: "user-\(uc.id)", number: number, title: uc.name,
-                                    accent: Color(hex: "#0047FF") ?? .blue,
-                                    icon: "dot.radiowaves.left.and.right", slots: slots))
-            number += 1
-        }
+        out += UserChannelLineup.guide(userChannels, store: store, playlists: playlists, now: now)
+        number += out.count
         if let file = ChannelSchedule.current {
             out += ChannelSchedule.guide(file, store: store, firstNumber: number, now: now)
         }
@@ -409,7 +403,7 @@ private struct ChannelGuide: View {
     private let rowH: CGFloat = 92
     /// What the line above the grid names (tvOS-DESIGN §9.1b): the program
     /// focused last, so it holds while the header has focus.
-    @State private var focusedSlot: (channel: GuideChannel, slot: ScheduledProgram)?
+    @State private var focusedSlot: (channel: GuideChannel, slot: ScheduledProgram?)?
     private let windowMinutes: Double = 180   // 3-hour glanceable window
     private var windowEnd: Date { now.addingTimeInterval(windowMinutes * 60) }
 
@@ -448,12 +442,12 @@ private struct ChannelGuide: View {
     }
 
     private var focusLine: some View {
-        let first = channels.first.flatMap { ch in
-            ch.slots.first { $0.contains(now) }.map { (channel: ch, slot: $0) }
+        let first = channels.first.map { ch in
+            (channel: ch, slot: ch.slots.first { $0.contains(now) })
         }
         let shown = focusedSlot ?? first
         return VStack(alignment: .leading, spacing: 2) {
-            Text(shown?.slot.item.title ?? " ")
+            Text(shown.map { $0.slot?.item.title ?? $0.channel.title } ?? " ")
                 .font(.system(size: 38, weight: .semibold))
                 .foregroundStyle(.white)
             Text(verbatim: shown.map(facts) ?? " ")
@@ -465,11 +459,12 @@ private struct ChannelGuide: View {
         .accessibilityHidden(true)   // each block's own label says the same
     }
 
-    private func facts(_ f: (channel: GuideChannel, slot: ScheduledProgram)) -> String {
+    private func facts(_ f: (channel: GuideChannel, slot: ScheduledProgram?)) -> String {
+        guard let slot = f.slot else { return "Nothing to play" }
         let time = Date.FormatStyle(date: .omitted, time: .shortened)
         return [f.channel.title,
-                "\(f.slot.start.formatted(time)) – \(f.slot.end.formatted(time))",
-                f.slot.item.year.map(String.init)].compactMap { $0 }.joined(separator: " · ")
+                "\(slot.start.formatted(time)) – \(slot.end.formatted(time))",
+                slot.item.year.map(String.init)].compactMap { $0 }.joined(separator: " · ")
     }
 
     // NOW at the left edge, then the clock's own :00 and :30 marks at their
@@ -519,7 +514,7 @@ private struct ChannelRow: View {
     let ppm: CGFloat
     let timelineW: CGFloat
     let onTune: (GuideChannel, ScheduledProgram) -> Void
-    let onFocus: (ScheduledProgram) -> Void
+    let onFocus: (ScheduledProgram?) -> Void
     var onDeleteChannel: (() -> Void)? = nil
     var isFirst = false
     var isLast = false
@@ -534,6 +529,11 @@ private struct ChannelRow: View {
         HStack(spacing: 8) {
             rail
             HStack(spacing: 4) {
+                if channel.slots.isEmpty, let onDeleteChannel {
+                    // Select asks whether to delete it: there is nothing to play.
+                    EmptyChannelBlock(width: timelineW, height: rowH,
+                                      onFocus: { onFocus(nil) }, action: onDeleteChannel)
+                }
                 ForEach(blocks) { block in
                     let slot = block.slot
                     ProgramBlock(slot: slot,
@@ -620,6 +620,29 @@ private struct ProgramBlock: View {
         .focused($focused)
         .onChange(of: focused) { _, on in if on { onFocus() } }
         .zIndex(focused ? 1 : 0)
+    }
+}
+
+private struct EmptyChannelBlock: View {
+    let width: CGFloat
+    let height: CGFloat
+    let onFocus: () -> Void
+    let action: () -> Void
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        Button(action: action) {
+            Text("Nothing to play")
+                .font(.system(size: 24, weight: .semibold))
+                .foregroundStyle(focused ? .black : .white.opacity(0.6))
+                .padding(.horizontal, 18)
+                .frame(width: width, height: height, alignment: .leading)
+                .background(focused ? Color.white : Color(white: 0.12))
+                .clipShape(.rect(cornerRadius: 8))
+        }
+        .buttonStyle(.card)
+        .focused($focused)
+        .onChange(of: focused) { _, on in if on { onFocus() } }
     }
 }
 
