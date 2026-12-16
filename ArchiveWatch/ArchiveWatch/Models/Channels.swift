@@ -43,7 +43,31 @@ struct GuideChannel: Identifiable {
     let slots: [ScheduledProgram]
 }
 
+/// One program's place in a guide row: the space before it and its width.
+struct GuideBlock: Identifiable {
+    let slot: ScheduledProgram
+    let lead: CGFloat
+    let width: CGFloat
+    var id: ScheduledProgram.ID { slot.id }
+}
+
 extension GuideChannel {
+    /// A row's blocks, each starting where its time falls. Stacked end to end
+    /// they drifted: the schedule leaves a gap after every program for the
+    /// commercials, so a row of cartoons was twenty minutes out by its end.
+    static func blocks(_ slots: [ScheduledProgram], from start: Date, to end: Date,
+                       pointsPerMinute ppm: CGFloat, spacing: CGFloat, minWidth: CGFloat) -> [GuideBlock] {
+        var cursor: CGFloat = 0
+        return slots.filter { $0.end > start && $0.start < end }.map { slot in
+            let x = CGFloat(max(slot.start, start).timeIntervalSince(start) / 60) * ppm
+            let right = CGFloat(min(slot.end, end).timeIntervalSince(start) / 60) * ppm
+            let left = max(x, cursor)
+            let width = max(minWidth, right - left - spacing)
+            defer { cursor = left + width + spacing }
+            return GuideBlock(slot: slot, lead: left - cursor, width: width)
+        }
+    }
+
     /// The guide in the viewer's order: the ids `order` names first, in its
     /// order, then every other channel where it already stood. Numbers stay
     /// with their channels, as on a television.

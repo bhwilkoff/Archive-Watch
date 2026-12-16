@@ -88,6 +88,12 @@ import app.archivewatch.android.ui.Nav
 import app.archivewatch.android.ui.tv.TvPageHeader
 import app.archivewatch.android.ui.tv.TvActionPill
 import app.archivewatch.android.ui.tv.LocalIsTelevision
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.draw.drawBehind
+import app.archivewatch.android.ui.theme.BrandSurfaceHigh
+import app.archivewatch.android.ui.theme.BrandSelected
+import app.archivewatch.android.ui.tv.TvType
+import app.archivewatch.android.ui.tv.TvDims
 import androidx.compose.ui.focus.FocusRequester
 import app.archivewatch.android.ui.tv.ClaimInitialFocus
 import app.archivewatch.android.ui.tv.tvFocusable
@@ -179,6 +185,9 @@ fun ChannelsScreen(container: AppContainer, nav: Nav) {
     // The channel a remote just moved, and how many moves so far: focus
     // follows it to its new row instead of landing on the first.
     var movedFocus by remember { mutableStateOf<Pair<String, Int>?>(null) }
+    // The program focused last, named over the ruler on a television.
+    val headerFocus = remember { FocusRequester() }
+    var focusedProgram by remember { mutableStateOf<Pair<GuideChannel, ScheduledProgram>?>(null) }
 
     // The GUIDE below has been TV-aware for a long time (row heights, the
     // initial focus claim, the proportional blocks). Its CHROME was not: a
@@ -278,14 +287,32 @@ fun ChannelsScreen(container: AppContainer, nav: Nav) {
                 TvPageHeader(
                     eyebrow = "LIVE",
                     title = "Channels",
-                    meta = "${channels.size} channels · what is on now",
+                    meta = null,
                     compact = true,
                 ) {
+                    TvActionPill(label = "Earlier", focusRequester = headerFocus, onClick = {
+                        windowStartMs = shift(windowStartMs, -90, nowMs, scheduleFloorMs)
+                    })
+                    if (windowStartMs != null) {
+                        TvActionPill(label = "Now", onClick = { windowStartMs = null })
+                    }
+                    TvActionPill(label = "Later", onClick = {
+                        windowStartMs = shift(windowStartMs, 90, nowMs, scheduleFloorMs)
+                    })
                     TvActionPill(label = "Create channel", onClick = { showCreate = true })
                 }
             }
-            // Window controls: earlier / label / later / now.
-            Row(
+            // A television says what is focused here (TV-DESIGN §4.6h); its
+            // Earlier, Later and Now are in the header.
+            if (tvChrome) {
+                val first = channels.firstOrNull()
+                FocusLine(
+                    // Earlier and Later can leave it off the page.
+                    focusedProgram?.takeIf { (_, slot) -> slot.endMs > start && slot.startMs < endMs }
+                        ?: first?.slots?.firstOrNull { it.endMs > start }?.let { first to it },
+                    fmt,
+                )
+            } else Row(
                 Modifier.fillMaxWidth().padding(horizontal = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -310,7 +337,7 @@ fun ChannelsScreen(container: AppContainer, nav: Nav) {
                 }
             }
 
-            val railW = 76.dp
+            val railW = if (tvChrome) 104.dp else 76.dp
             LazyColumn(Modifier.fillMaxSize()) {
                 stickyHeader(key = "ruler") {
                     Ruler(startMs = start, windowMinutes = windowMinutes,
@@ -319,6 +346,8 @@ fun ChannelsScreen(container: AppContainer, nav: Nav) {
                 items(channels.size, key = { channels[it].id }) { idx ->
                     val ch = channels[idx]
                     ChannelGuideRow(
+                        onFocused = { slot -> focusedProgram = ch to slot },
+                        exitUpTo = if (tvChrome && idx == 0) headerFocus else null,
                         channel = ch, startMs = start, endMs = endMs,
                         windowMinutes = windowMinutes, railW = railW, nowMs = nowMs,
                         // §3.3 — content, not chrome. Only the FIRST row claims,
@@ -388,38 +417,74 @@ internal suspend fun channelAds(container: AppContainer): List<CatalogItem> =
     if (!container.settings.channelCommercialBreaks.first()) emptyList()
     else container.catalog.db?.breakCommercials().orEmpty()
 
+/** What the guide has focused: title, then channel, times and year. */
+@Composable
+private fun FocusLine(shown: Pair<GuideChannel, ScheduledProgram>?, fmt: java.text.DateFormat) {
+    Column(Modifier.padding(start = TvDims.OverscanH, end = TvDims.OverscanH, bottom = 8.dp)) {
+        Text(shown?.second?.item?.title ?: " ", fontSize = TvType.Heading, fontWeight = FontWeight.SemiBold,
+             color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(
+            shown?.let { (ch, slot) ->
+                listOfNotNull(ch.title, "${timeLabel(slot.startMs, fmt)} – ${timeLabel(slot.endMs, fmt)}",
+                              slot.item.year?.toString()).joinToString(" · ")
+            } ?: " ",
+            fontSize = TvType.Label, color = Color(0xFFB9B9B9), maxLines = 1,
+        )
+    }
+}
+
+/** The window's left edge, then the clock's own :00 and :30 marks where they
+ *  fall: evenly spaced labels read "10:52, 11:22". */
 @Composable
 private fun Ruler(startMs: Long, windowMinutes: Int, railW: androidx.compose.ui.unit.Dp,
                   isLive: Boolean) {
     val fmt = rememberTimeFormat()
-    val ticks = windowMinutes / 30
+    val tv = LocalIsTelevision.current
+    val half = 1800_000L
+    val firstMark = (startMs / half + 1) * half
+    val marks = (0 until windowMinutes / 30).map { firstMark + it * half }
+        .filter { it < startMs + (windowMinutes - 15) * 60_000L }
+    @Composable
+    fun mark(text: String, strong: Boolean, modifier: Modifier = Modifier) = Text(
+        text,
+        modifier = modifier,
+        style = MaterialTheme.typography.labelSmall,
+        fontSize = if (tv) TvType.Meta else androidx.compose.ui.unit.TextUnit.Unspecified,
+        fontWeight = FontWeight.Bold,
+        color = if (strong) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 1,
+        softWrap = false,
+    )
     Row(
         Modifier
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = guideInset())
+            .padding(bottom = 4.dp),
     ) {
         Spacer(Modifier.width(railW + 4.dp))
-        Row(Modifier.weight(1f)) {
-            repeat(ticks) { i ->
-                Text(
-                    if (isLive && i == 0) "NOW" else timeLabel(startMs + i * 1800_000L, fmt),
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = if (isLive && i == 0) MaterialTheme.colorScheme.primary
-                            else MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.weight(1f),
-                    maxLines = 1,
-                )
+        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f)) {
+            val perMinute = maxWidth / windowMinutes
+            mark(if (isLive) "NOW" else timeLabel(startMs, fmt), isLive)
+            marks.forEach { t ->
+                val x = perMinute * ((t - startMs) / 60_000f)
+                // A mark too close to the first would print over it.
+                if (x > 64.dp) mark(timeLabel(t, fmt), false, Modifier.offset(x = x))
             }
         }
     }
 }
 
+/** The guide's side margin: the overscan line on a television (TV-DESIGN §4.2). */
+@Composable
+private fun guideInset() = if (LocalIsTelevision.current) TvDims.OverscanH else 8.dp
+
 @Composable
 private fun ChannelGuideRow(channel: GuideChannel, startMs: Long, endMs: Long,
                             windowMinutes: Int, railW: androidx.compose.ui.unit.Dp,
                             nowMs: Long, onTune: suspend (ScheduledProgram) -> Unit,
+                            onFocused: (ScheduledProgram) -> Unit = {},
+                            exitUpTo: FocusRequester? = null,
                             onDelete: (suspend () -> Unit)? = null,
                             onMenu: (() -> Unit)? = null,
                             claimInitialFocus: Boolean = false,
@@ -448,7 +513,7 @@ private fun ChannelGuideRow(channel: GuideChannel, startMs: Long, endMs: Long,
     // button and not the nav rail — owns focus when Channels opens.
     val nowFocus = remember { FocusRequester() }
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 2.dp),
+        Modifier.fillMaxWidth().padding(horizontal = guideInset(), vertical = 2.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         // Rail: accent chip + name; long-press a user channel's rail to delete.
@@ -456,7 +521,7 @@ private fun ChannelGuideRow(channel: GuideChannel, startMs: Long, endMs: Long,
         // so a plain tap doesn't read as a broken button.
         val railInteraction = remember { MutableInteractionSource() }
         Column(
-            Modifier.width(railW).height(if (isTv) 84.dp else 64.dp)
+            Modifier.width(railW).height(if (isTv) 60.dp else 64.dp)
                 .then(if (onDelete != null) {
                     Modifier.combinedClickable(
                         interactionSource = railInteraction,
@@ -483,6 +548,7 @@ private fun ChannelGuideRow(channel: GuideChannel, startMs: Long, endMs: Long,
             Text(
                 channel.title,
                 style = MaterialTheme.typography.labelSmall,
+                fontSize = if (isTv) TvType.Meta else androidx.compose.ui.unit.TextUnit.Unspecified,
                 maxLines = 2,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -510,14 +576,13 @@ private fun ChannelGuideRow(channel: GuideChannel, startMs: Long, endMs: Long,
                 visible.forEach { slot ->
                     val airing = slot.contains(nowMs)
                     androidx.compose.foundation.layout.BoxWithConstraints(propagateMinConstraints = true) {
-                    // A block too narrow for its title shows none (tvOS-DESIGN,
-                    // v1.42.852): a sliver had wrapped a title a letter a line
-                    // ("I · 1", "P A ' T"). Not even when focused: at 24 dp the
-                    // title would wrap the same way.
-                    val roomForText = maxWidth >= (if (isTv) 110.dp else 72.dp)
+                    // A narrow block keeps its title to one line: wrapped, it
+                    // broke into a letter a line. A sliver holds no word.
+                    val roomForText = maxWidth >= (if (isTv) 64.dp else 44.dp)
+                    val twoLines = maxWidth >= (if (isTv) 110.dp else 72.dp)
                     Column(
                         Modifier
-                            .height(if (isTv) 84.dp else 64.dp)
+                            .height(if (isTv) 60.dp else 64.dp)
                             // `clickable` alone gives NO D-pad focus, so on a TV
                             // the entire guide was unreachable by remote — every
                             // press fell through to the nav rail (a TV-DP
@@ -533,6 +598,8 @@ private fun ChannelGuideRow(channel: GuideChannel, startMs: Long, endMs: Long,
                                         shape = RoundedCornerShape(8.dp),
                                         ringColor = Color.White,
                                         scaleWhenFocused = 1f,
+                                        onFocused = { onFocused(slot) },
+                                        exitUpTo = exitUpTo,
                                         focusTag = "program:" + slot.item.title.take(24),
                                         onLongClick = onMenu,
                                     )
@@ -553,38 +620,42 @@ private fun ChannelGuideRow(channel: GuideChannel, startMs: Long, endMs: Long,
                             // under its ring.
                             .clip(RoundedCornerShape(8.dp))
                             .background(
-                                if (airing) accent
-                                else MaterialTheme.colorScheme.surfaceVariant,
+                                if (airing) BrandSelected else BrandSurfaceHigh,
                             )
-                            .padding(horizontal = if (isTv) 10.dp else 6.dp, vertical = 5.dp),
+                            // The channel's color is a bar, never the fill.
+                            .drawBehind {
+                                if (airing) drawRect(accent, size = size.copy(width = (if (isTv) 4 else 3).dp.toPx()))
+                            }
+                            .padding(start = if (isTv) 12.dp else 8.dp, end = 4.dp, top = 5.dp, bottom = 5.dp),
                     ) {
                         if (roomForText) {
                         Text(
                             slot.item.title,
                             style = MaterialTheme.typography.labelMedium,
-                            fontSize = if (isTv) app.archivewatch.android.ui.tv.TvType.Body else androidx.compose.ui.unit.TextUnit.Unspecified,
+                            fontSize = if (isTv) TvType.Body else androidx.compose.ui.unit.TextUnit.Unspecified,
                             lineHeight = if (isTv) 20.sp else androidx.compose.ui.unit.TextUnit.Unspecified,
                             fontWeight = if (airing) FontWeight.Bold else FontWeight.SemiBold,
-                            color = if (airing) Color.White
-                                    else MaterialTheme.colorScheme.onSurface,
-                            maxLines = 2,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = if (twoLines) 2 else 1,
                             overflow = TextOverflow.Ellipsis,
                         )
+                        // On a television the line over the ruler has the times.
+                        if (!isTv && twoLines) {
                         Spacer(Modifier.weight(1f))
                         Text(
                             timeLabel(slot.startMs, fmt),
                             style = MaterialTheme.typography.labelSmall,
-                            color = if (airing) Color.White.copy(alpha = 0.85f)
-                                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                        }
                         }
                     }
                     }
                 }
             },
-            // The blocks' own height: at 64 dp a TV block (84) was squeezed and
-            // a two-line title ran into its time.
-            modifier = Modifier.weight(1f).height(if (isTv) 84.dp else 64.dp).clipToBounds(),
+            // The blocks' own height: two lines of the title on a
+            // television, the title over its time on a phone.
+            modifier = Modifier.weight(1f).height(if (isTv) 60.dp else 64.dp).clipToBounds(),
         ) { measurables, constraints ->
             val totalW = constraints.maxWidth
             val pxPerMin = totalW.toFloat() / windowMinutes
@@ -792,22 +863,24 @@ private fun ChannelMenuDialog(channel: GuideChannel, index: Int, count: Int,
                               onMove: (Int) -> Unit, onDelete: (() -> Unit)?,
                               onDismiss: () -> Unit) {
     val first = remember { FocusRequester() }
+    var confirming by remember { mutableStateOf(false) }
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(channel.title) },
+        title = { Text(if (confirming) "Delete “${channel.title}”?" else channel.title) },
         confirmButton = {},
         dismissButton = {
             androidx.compose.material3.TextButton(onClick = onDismiss) { Text("Cancel") }
         },
         text = {
             Column {
-                val options = buildList<Pair<String, () -> Unit>> {
+                val options = if (confirming) listOf("Delete" to { onDelete?.invoke(); Unit })
+                else buildList<Pair<String, () -> Unit>> {
                     if (index > 0) {
                         add("Move to top" to { onMove(ChannelArrangement.TO_TOP) })
                         add("Move up" to { onMove(-1) })
                     }
                     if (index in 0 until count - 1) add("Move down" to { onMove(1) })
-                    onDelete?.let { add("Delete channel" to it) }
+                    if (onDelete != null) add("Delete channel" to { confirming = true })
                 }
                 options.forEachIndexed { i, (label, action) ->
                     androidx.compose.material3.TextButton(

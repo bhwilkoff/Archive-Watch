@@ -644,18 +644,11 @@ private struct EPGGuide: View {
 
     private func timeline(_ ch: GuideChannel, ppm: CGFloat, timelineW: CGFloat,
                           now: Date) -> some View {
-        let visible = ch.slots.filter { $0.end > windowStart && $0.start < windowEnd }
-        return HStack(spacing: 2) {
-            // Lead-in gap when the first visible program starts inside the window.
-            if let first = visible.first, first.start > windowStart {
-                Color.clear
-                    .frame(width: CGFloat(first.start.timeIntervalSince(windowStart) / 60) * ppm)
-            }
-            ForEach(visible) { slot in
-                let visStart = max(slot.start, windowStart)
-                let visEnd = min(slot.end, windowEnd)
-                let w = max(8, CGFloat(visEnd.timeIntervalSince(visStart) / 60) * ppm - 2)
-                programBlock(slot, channel: ch, width: w, airing: slot.contains(now))
+        HStack(spacing: 2) {
+            ForEach(GuideChannel.blocks(ch.slots, from: windowStart, to: windowEnd,
+                                        pointsPerMinute: ppm, spacing: 2, minWidth: 8)) { block in
+                programBlock(block.slot, channel: ch, width: block.width, airing: block.slot.contains(now))
+                    .padding(.leading, block.lead)
             }
             Spacer(minLength: 0)
         }
@@ -671,34 +664,32 @@ private struct EPGGuide: View {
             // single letters. Its name is in the accessibility label and in
             // the channel's schedule.
             VStack(alignment: .leading, spacing: 2) {
-                // 84pt, not 44: between the two a title still broke mid-word
-                // ("Moo / nbird") on the iPad guide.
-                if width >= 84 {
+                // Between 44 and 84pt a wrapped title broke mid-word ("Moo /
+                // nbird"), so there it keeps to one line with an ellipsis.
+                if width >= 44 {
                     Text(slot.item.title)
                         .font(.caption.weight(airing ? .bold : .semibold))
-                        .lineLimit(2)
-                        .foregroundStyle(airing ? .white : .primary)
+                        .lineLimit(width >= 84 ? 2 : 1)
+                        .foregroundStyle(.primary)
                 }
                 Spacer(minLength: 0)
                 if width >= 72 {
                     Text(slot.start, style: .time)
                         .font(.caption2.monospacedDigit())
                         .lineLimit(1)
-                        .foregroundStyle(airing ? .white.opacity(0.85) : .secondary)
+                        .foregroundStyle(.secondary)
                 }
             }
-            .padding(.horizontal, 6)
+            .padding(.leading, airing ? 9 : 6)
+            .padding(.trailing, 4)
             .padding(.vertical, 5)
             .frame(width: width, height: rowH, alignment: .topLeading)
-            .background(
-                airing ? AnyShapeStyle(channel.accent.gradient)
-                       : AnyShapeStyle(Color(.secondarySystemBackground)),
-                in: .rect(cornerRadius: 8)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 8)
-                    .strokeBorder(channel.accent.opacity(airing ? 0 : 0.35), lineWidth: 1)
-            )
+            // Neutral; the channel's color is the bar (tvOS-DESIGN §9.1b).
+            .background(Color(airing ? .systemGray4 : .secondarySystemBackground))
+            .overlay(alignment: .leading) {
+                if airing { Rectangle().fill(channel.accent).frame(width: 3) }
+            }
+            .clipShape(.rect(cornerRadius: 8))
         }
         .buttonStyle(.plain)
         .hoverEffect(.highlight)   // IPAD-DESIGN §11.1

@@ -254,17 +254,11 @@ struct ChannelsView: View {
     }
 
     private func timeline(_ ch: GuideChannel, ppm: CGFloat, timelineW: CGFloat) -> some View {
-        let visible = ch.slots.filter { $0.end > winStart && $0.start < winEnd }
-        return HStack(spacing: 2) {
-            // Lead-in gap when the first visible program starts inside the window.
-            if let first = visible.first, first.start > winStart {
-                Color.clear.frame(width: CGFloat(first.start.timeIntervalSince(winStart) / 60) * ppm)
-            }
-            ForEach(visible) { slot in
-                let visStart = max(slot.start, winStart)
-                let visEnd = min(slot.end, winEnd)
-                let w = max(8, CGFloat(visEnd.timeIntervalSince(visStart) / 60) * ppm - 2)
-                programBlock(slot, channel: ch, width: w, airing: slot.contains(nowTick))
+        HStack(spacing: 2) {
+            ForEach(GuideChannel.blocks(ch.slots, from: winStart, to: winEnd,
+                                        pointsPerMinute: ppm, spacing: 2, minWidth: 8)) { block in
+                programBlock(block.slot, channel: ch, width: block.width, airing: block.slot.contains(nowTick))
+                    .padding(.leading, block.lead)
             }
             Spacer(minLength: 0)
         }
@@ -283,27 +277,24 @@ struct ChannelsView: View {
                     Text(slot.item.title)
                         .font(.caption.weight(airing ? .bold : .medium))
                         .lineLimit(2)
-                        .foregroundStyle(airing ? .white : .primary)
+                        .foregroundStyle(.primary)
                 }
                 Spacer(minLength: 0)
                 if width >= 80 {
                     Text(slot.start, style: .time)
                         .font(.caption2.monospacedDigit())
                         .lineLimit(1)
-                        .foregroundStyle(airing ? .white.opacity(0.85) : .secondary)
+                        .foregroundStyle(.secondary)
                 }
             }
             .padding(.horizontal, width >= 48 ? 7 : 0).padding(.vertical, 5)
             .frame(width: width, height: rowH - 8, alignment: .topLeading)
-            .background(
-                airing ? AnyShapeStyle(channel.accent.gradient)
-                       : AnyShapeStyle(Color(nsColor: .controlBackgroundColor)),
-                in: .rect(cornerRadius: 7)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 7)
-                    .strokeBorder(channel.accent.opacity(airing ? 0 : 0.35), lineWidth: 1)
-            )
+            // Neutral; the channel's color is the bar (tvOS-DESIGN §9.1b).
+            .background(airing ? AnyShapeStyle(.quaternary) : AnyShapeStyle(Color(nsColor: .controlBackgroundColor)))
+            .overlay(alignment: .leading) {
+                if airing { Rectangle().fill(channel.accent).frame(width: 3) }
+            }
+            .clipShape(.rect(cornerRadius: 7))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

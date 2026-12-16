@@ -1362,6 +1362,24 @@ final class AuditUITests: XCTestCase {
 
     /// iOS-DESIGN §4.2a: filters combine, a list's count is the grid it opens,
     /// and a set filter is removed by its own chip.
+    /// The guide grid: later programs stand further right, and the view the
+    /// phone was left on is put back.
+    func test_50_guideKeepsTime() {
+        launch(["AW_NO_SYNC": "1"])
+        goTab("Channels")
+        let guide = app.buttons["Guide"].firstMatch, onNow = app.buttons["On Now"].firstMatch
+        XCTAssertTrue(guide.waitForExistence(timeout: 20))
+        let wasGuide = guide.isSelected
+        defer {
+            (wasGuide ? guide : onNow).tap(); sleep(1)
+            XCTAssertEqual(guide.isSelected, wasGuide, "the phone's own view is restored")
+        }
+        guide.tap(); sleep(2)
+        snap("guide-1")
+        app.swipeUp(); sleep(1)
+        snap("guide-2")
+    }
+
     func test_49_filtersCombine() {
         func titles() -> Int {
             let t = app.staticTexts.matching(NSPredicate(format: "label ENDSWITH ' titles'")).firstMatch

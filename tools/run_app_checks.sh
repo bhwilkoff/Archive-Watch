@@ -4,7 +4,7 @@
 set -u
 cd "$(dirname "$0")/.."
 fail=0; n=0
-for t in us_english platform_shape android_list_keys tv_type_scale hero_rule_parity search_rank_parity; do
+for t in us_english platform_shape android_list_keys tv_type_scale guide_blocks hero_rule_parity search_rank_parity; do
   n=$((n+1))
   if ! out=$(python3 "tools/test_$t.py" 2>&1 </dev/null); then
     fail=$((fail+1)); echo "FAIL test_$t"; echo "$out" | tail -8

@@ -70,13 +70,13 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] B3 tvOS: Movies and TV Shows grids stop short of the right margin; three other grids overlap by 6pt. seen / code
 - [x] B4 tvOS TV Shows: the header wraps the count under the title. seen
 - [x] B5 tvOS: primary buttons blue on Playlist and sheets, category-colored on Detail. code
-- [ ] B6 tvOS Channels: unlabeled blocks; 14-19pt text. seen
+- [x] B6 tvOS Channels: unlabeled blocks; 14-19pt text. seen
 - [ ] B7 tvOS Continue Watching: cards of two heights. seen
 - [x] B8 iOS: poster grid minimum 110 under a 120 tile (2 columns at 375pt, 4pt gaps at 390pt). code
 - [x] B9 iOS: Detail shelves clipped at the margin; targets under 44pt; three icon buttons with no label. code
 - [ ] B10 (only the Season menu open) Android phone: selected chips use Material's default purple-grey; facet menus are bare text; Play has no gap after its icon. code
 - [x] B11 Android TV: secondary buttons have no outline; Play takes the category color (grey on newsreels); era tiles clip their focus ring. code
-- [ ] B12 Android TV Channels: phone controls, content 8dp from the edge, delete without asking. code
+- [ ] B12 (guide done; Create Channel is still a phone dialog that opens its keyboard over the form; the new delete question is not yet pressed) Android TV Channels: phone controls, content 8dp from the edge, delete without asking. code
 - [x] B13 Android TV Search: SPACE and DEL are squashed flat; "No titles match" on the first letter. seen
 - [x] B14 Android TV posters: captions of one and two lines stagger the year line. seen
 - [x] B15 All apps: a series opened on "Play S0, E0" (season 0 is TVmaze's specials; 898 of 10,044 episodes). seen
@@ -86,7 +86,7 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] B18 Android TV: Version wraps to a second row of one; page titles are 14sp on Library. seen
 - [ ] B19 Android phone Library: "Clips" is cut off at the edge of the tab row. seen
 
-- [ ] B20 Channels guide, all: a program too short for its title is a blank block; on Android the current one loses its title. seen
+- [x] B20 Channels guide, all: a program too short for its title is a blank block; on Android the current one loses its title. seen
 
 - [x] B21 Android TV Home: the category row starts left of every other row, and the next heading touches its tiles. seen
 - [ ] B22 Android: Public Domain Day opens only from a row far down Home; Apple has it in Surprise. seen
@@ -274,3 +274,17 @@ when a person could use every control on it.
   shared list, Join a room, the filter panel and the era row at the new sizes.
 - The suite is a fixed list: `nasa_titles` and `genre_names` were not in it and now are
   (86/86 in a clean checkout). App checks: **run `tools/run_app_checks.sh` before every push.**
+
+### Tick 11, 2026-12-16: the Channels guide (1.49.13)
+- TVs: the focused program is named over the grid with its channel, times and year
+  (tvOS-DESIGN §9.1b, TV-DESIGN §4.6h). Research: guides either widen the focused cell or
+  show its details above; widening moved the row, so the line. **Pressed** on Apple TV,
+  Google TV and Fire TV.
+- All: blocks are neutral with a bar of the channel's color; a narrow one keeps one line.
+- Apple TV, iPhone, iPad, Mac: **blocks stand at their times.** They were stacked end to end
+  and the schedule leaves 90 s after each program, so cartoons drifted about 20 minutes over
+  the page (`tools/test_guide_blocks.py`). iPhone **seen** (`test_50`, view restored); iPad
+  and Mac **built, not seen**.
+- Android TV: on the overscan line, Earlier / Now / Later are page buttons, Up from the top
+  row reaches them, the ruler is on the clock's half hours (phone too), deleting asks.
+- Apple TV: nothing under 23pt; the ruler no longer scrolls away; channel numbers are gone.

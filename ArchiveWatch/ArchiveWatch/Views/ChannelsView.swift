@@ -405,8 +405,11 @@ private struct ChannelGuide: View {
     var onDeleteChannel: ((GuideChannel) -> Void)? = nil
     var onMove: ((GuideChannel, Int) -> Void)? = nil
 
-    private let railW: CGFloat = 220
+    private let railW: CGFloat = 250
     private let rowH: CGFloat = 92
+    /// What the line above the grid names (tvOS-DESIGN §9.1b): the program
+    /// focused last, so it holds while the header has focus.
+    @State private var focusedSlot: (channel: GuideChannel, slot: ScheduledProgram)?
     private let windowMinutes: Double = 180   // 3-hour glanceable window
     private var windowEnd: Date { now.addingTimeInterval(windowMinutes * 60) }
 
@@ -414,13 +417,16 @@ private struct ChannelGuide: View {
         GeometryReader { geo in
             let timelineW = max(600, geo.size.width - railW - 120)   // 60pt padding each side
             let ppm = timelineW / windowMinutes
+            VStack(alignment: .leading, spacing: 10) {
+            focusLine.padding(.horizontal, 80)
+            ruler(timelineW: timelineW).padding(.horizontal, 60)
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(spacing: 8) {
-                    ruler(timelineW: timelineW)
                     ForEach(channels) { ch in
                         ChannelRow(channel: ch, now: now, windowEnd: windowEnd,
                                    railW: railW, rowH: rowH, ppm: ppm, timelineW: timelineW,
                                    onTune: onTune,
+                                   onFocus: { slot in focusedSlot = (ch, slot) },
                                    onDeleteChannel: ch.id.hasPrefix("user-")
                                        ? onDeleteChannel.map { del in { del(ch) } }
                                        : nil,
@@ -430,13 +436,40 @@ private struct ChannelGuide: View {
                     }
                 }
                 .padding(.horizontal, 60)
+                .padding(.top, 8)
                 .padding(.bottom, 40)
+            }
             }
         }
         // A guide is a time axis: its blocks are sized by minutes and its rows
         // by the rail, so text cannot reflow into them. Held at the default
         // Text Size (tvOS-DESIGN §4.1a); focus names a program in full.
         .dynamicTypeSize(...DynamicTypeSize.large)
+    }
+
+    private var focusLine: some View {
+        let first = channels.first.flatMap { ch in
+            ch.slots.first { $0.contains(now) }.map { (channel: ch, slot: $0) }
+        }
+        let shown = focusedSlot ?? first
+        return VStack(alignment: .leading, spacing: 2) {
+            Text(shown?.slot.item.title ?? " ")
+                .font(.system(size: 38, weight: .semibold))
+                .foregroundStyle(.white)
+            Text(verbatim: shown.map(facts) ?? " ")
+                .font(.system(size: 25))
+                .foregroundStyle(.white.opacity(0.7))
+        }
+        .lineLimit(1)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityHidden(true)   // each block's own label says the same
+    }
+
+    private func facts(_ f: (channel: GuideChannel, slot: ScheduledProgram)) -> String {
+        let time = Date.FormatStyle(date: .omitted, time: .shortened)
+        return [f.channel.title,
+                "\(f.slot.start.formatted(time)) – \(f.slot.end.formatted(time))",
+                f.slot.item.year.map(String.init)].compactMap { $0 }.joined(separator: " · ")
     }
 
     // NOW at the left edge, then the clock's own :00 and :30 marks at their
@@ -456,7 +489,7 @@ private struct ChannelGuide: View {
             ForEach(marks, id: \.self) { t in
                 let x = railW + CGFloat(t.timeIntervalSince(now) / 60) * ppm
                 // A mark too close to NOW would print over it.
-                if x - railW > 90 {
+                if x - railW > 110 {
                     tick(t.formatted(date: .omitted, time: .shortened), strong: false)
                         .offset(x: x)
                 }
@@ -468,7 +501,7 @@ private struct ChannelGuide: View {
 
     private func tick(_ label: String, strong: Bool) -> some View {
         Text(label)
-            .font(.system(size: 17, weight: .bold))
+            .font(.system(size: 23, weight: .bold))
             .foregroundStyle(strong ? Color(hex: "#FF5C35") ?? .orange : .white.opacity(0.6))
             .padding(.leading, 6)
             .overlay(alignment: .leading) {
@@ -486,28 +519,31 @@ private struct ChannelRow: View {
     let ppm: CGFloat
     let timelineW: CGFloat
     let onTune: (GuideChannel, ScheduledProgram) -> Void
+    let onFocus: (ScheduledProgram) -> Void
     var onDeleteChannel: (() -> Void)? = nil
     var isFirst = false
     var isLast = false
     var onMove: ((Int) -> Void)? = nil
 
-    private var visible: [ScheduledProgram] {
-        channel.slots.filter { $0.end > now && $0.start < windowEnd }
+    private var blocks: [GuideBlock] {
+        GuideChannel.blocks(channel.slots, from: now, to: windowEnd,
+                            pointsPerMinute: ppm, spacing: 4, minWidth: 18)
     }
 
     var body: some View {
         HStack(spacing: 8) {
             rail
-            HStack(spacing: 3) {
-                ForEach(visible) { slot in
-                    let visStart = max(slot.start, now)
-                    let visEnd = min(slot.end, windowEnd)
-                    let w = max(28, CGFloat(visEnd.timeIntervalSince(visStart) / 60) * ppm - 3)
+            HStack(spacing: 4) {
+                ForEach(blocks) { block in
+                    let slot = block.slot
                     ProgramBlock(slot: slot,
                                  isNow: slot.start <= now && slot.end > now,
-                                 accent: channel.accent, width: w, height: rowH) {
+                                 accent: channel.accent, width: block.width, height: rowH,
+                                 onFocus: { onFocus(slot) }) {
                         onTune(channel, slot)
                     }
+                    .accessibilityLabel("\(slot.item.title), \(slot.start.formatted(date: .omitted, time: .shortened)), \(channel.title)")
+                    .padding(.leading, block.lead)
                     // User channels only: long-press → delete. The mirror of
                     // iOS's swipe-delete; same SwiftData delete + tombstone.
                     .contextMenu {
@@ -532,31 +568,23 @@ private struct ChannelRow: View {
                 }
                 Spacer(minLength: 0)
             }
-            // No .clipped(): clipping cut the focus-expanded block (#3b/#3d). The
-            // blocks already sum to ~timelineW (slots are capped at windowEnd), so
-            // only a focused block briefly overflows — which is what we want.
             .frame(width: timelineW, height: rowH, alignment: .leading)
         }
     }
 
     private var rail: some View {
         HStack(spacing: 12) {
-            Image(systemName: channel.icon).font(.system(size: 24))
+            Image(systemName: channel.icon).font(.system(size: 26))
                 .foregroundStyle(channel.accent)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(channel.title).font(.system(size: 19, weight: .bold))
-                    .foregroundStyle(.white)
-                    .lineLimit(2)                       // #3a: don't truncate channel names
-                    .minimumScaleFactor(0.8)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text("CH \(channel.number)").font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.5))
-            }
+                .frame(width: 36)
+            Text(channel.title).font(.system(size: 23, weight: .semibold))
+                .foregroundStyle(.white.opacity(0.85))
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 14)
+        .padding(.horizontal, 10)
         .frame(width: railW, height: rowH, alignment: .leading)
-        .background(channel.accent.opacity(0.18), in: RoundedRectangle(cornerRadius: 10))
     }
 }
 
@@ -566,60 +594,31 @@ private struct ProgramBlock: View {
     let accent: Color
     let width: CGFloat
     let height: CGFloat
+    let onFocus: () -> Void
     let action: () -> Void
-    // #1: drive focus visuals from @FocusState (the BUTTON's focus), not
-    // @Environment(\.isFocused) read at this parent level — that stayed false, so
-    // the width expansion / opaque fill never fired (only .card's own highlight
-    // showed). With this, short programs actually expand on highlight.
+    // The BUTTON's focus; @Environment(\.isFocused) read here stayed false.
     @FocusState private var focused: Bool
-
-    // #3d: a focused block expands rightward to a readable width so even very
-    // short programs (cartoons, ad breaks) reveal their title + info. 460pt
-    // holds most titles in two lines at 17pt.
-    private var renderWidth: CGFloat { focused ? max(width, 460) : width }
-
-    private var metaLine: String? {
-        let year = (focused || width > 150) ? slot.item.year.map { String($0) } : nil
-        let parts = [isNow ? "ON NOW" : nil, year].compactMap { $0 }
-        return parts.isEmpty ? nil : parts.joined(separator: " · ")
-    }
 
     var body: some View {
         Button(action: action) {
-            // The block is a fixed row height (92pt), so its text must fit it:
-            // "ON NOW" and the year share ONE line, leaving room for two title
-            // lines that end in an ellipsis. The focused block used to allow
-            // four title lines plus two more lines above and below; the card
-            // shape cropped the overflow mid-glyph and the year vanished
-            // (truncation audit #14, 2026-09-28).
-            VStack(alignment: .leading, spacing: 4) {
-                if let metaLine {
-                    Text(verbatim: metaLine).font(.system(size: 14, weight: .heavy))
-                        .foregroundStyle(focused ? .white : (isNow ? accent : .white.opacity(0.75)))
-                        .lineLimit(1)
+            // Narrower than this the block holds no word; the line above the
+            // grid names it when focused (tvOS-DESIGN §9.1b).
+            Text(width >= 96 ? slot.item.title : "")
+                .font(.system(size: 24, weight: .semibold))
+                .foregroundStyle(focused ? .black : .white.opacity(isNow ? 1 : 0.8))
+                .lineLimit(width >= 190 ? 2 : 1)
+                .truncationMode(.tail)
+                .padding(.leading, isNow ? 18 : 12).padding(.trailing, 8).padding(.vertical, 10)
+                .frame(width: width, height: height, alignment: .topLeading)
+                .background(focused ? Color.white : Color(white: isNow ? 0.24 : 0.12))
+                .overlay(alignment: .leading) {
+                    if isNow { Rectangle().fill(accent).frame(width: 6) }
                 }
-                // A sliver cannot hold a word: it broke titles into
-                // "Episod / es in…". Focus widens the block and names it.
-                if focused || width >= 110 {
-                    Text(slot.item.title)
-                        .font(.system(size: 17, weight: .semibold))
-                        .foregroundStyle(.white)
-                        .lineLimit(2)
-                        .truncationMode(.tail)
-                        .layoutPriority(1)
-                }
-                Spacer(minLength: 0)
-            }
-            .padding(.horizontal, 12).padding(.vertical, 9)
-            .frame(width: renderWidth, height: height, alignment: .topLeading)
-            // Fully opaque fill (#3b: never let neighbors show through the
-            // focused block — the old accent.opacity(0.9) was the culprit).
-            .background(RoundedRectangle(cornerRadius: 8)
-                .fill(focused ? accent : Color(white: 0.12)))
-            .animation(Motion.focus, value: focused)
+                .clipShape(.rect(cornerRadius: 8))
         }
         .buttonStyle(.card)
         .focused($focused)
+        .onChange(of: focused) { _, on in if on { onFocus() } }
         .zIndex(focused ? 1 : 0)
     }
 }
