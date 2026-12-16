@@ -520,46 +520,6 @@
           "yearSource": "description"
         },
         {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e26",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 26,
-          "title": "The Herring Murder Case",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/026.%20The%20Herring%20Murder%20Case_000167.jpg",
-          "airDate": null,
-          "year": 1931,
-          "runtimeSeconds": 335,
-          "videoFile": {
-            "name": "026. The Herring Murder Case.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 148018574,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/026.%20The%20Herring%20Murder%20Case.mp4",
-          "yearSource": "description"
-        },
-        {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e27",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 27,
-          "title": "Bimbo’s Initiation",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/027.%20Bimbo%E2%80%99s%20Initiation_000195.jpg",
-          "airDate": null,
-          "year": 1931,
-          "runtimeSeconds": 391,
-          "videoFile": {
-            "name": "027. Bimbo’s Initiation.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 165056461,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/027.%20Bimbo%E2%80%99s%20Initiation.mp4",
-          "yearSource": "description"
-        },
-        {
           "archiveID": "100-horror-themed-golden-age-cartoons@e28",
           "sourceID": "100-horror-themed-golden-age-cartoons",
           "seasonNumber": 1,
@@ -577,66 +537,6 @@
             "tier": 1
           },
           "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/028.%20Wot%20a%20Night.ia.mp4",
-          "yearSource": "description"
-        },
-        {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e29",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 29,
-          "title": "Minnie the Moocher",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/029.%20Minnie%20the%20Moocher_000235.jpg",
-          "airDate": null,
-          "year": 1932,
-          "runtimeSeconds": 471,
-          "videoFile": {
-            "name": "029. Minnie the Moocher.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 169576398,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/029.%20Minnie%20the%20Moocher.mp4",
-          "yearSource": "description"
-        },
-        {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e30",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 30,
-          "title": "Betty Boop, M D",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/030.%20Betty%20Boop%2C%20M.D._000214.jpg",
-          "airDate": null,
-          "year": 1932,
-          "runtimeSeconds": 428,
-          "videoFile": {
-            "name": "030. Betty Boop, M.D..mp4",
-            "format": "MPEG4",
-            "sizeBytes": 92454833,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/030.%20Betty%20Boop%2C%20M.D..mp4",
-          "yearSource": "description"
-        },
-        {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e31",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 31,
-          "title": "Betty Boop’s Museum",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/031.%20Betty%20Boop%E2%80%99s%20Museum_000214.jpg",
-          "airDate": null,
-          "year": 1932,
-          "runtimeSeconds": 428,
-          "videoFile": {
-            "name": "031. Betty Boop’s Museum.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 190505818,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/031.%20Betty%20Boop%E2%80%99s%20Museum.mp4",
           "yearSource": "description"
         },
         {
@@ -700,106 +600,6 @@
           "yearSource": "description"
         },
         {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e35",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 35,
-          "title": "Snow-White",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/035.%20Snow-White_000213.jpg",
-          "airDate": null,
-          "year": 1933,
-          "runtimeSeconds": 427,
-          "videoFile": {
-            "name": "035. Snow-White.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 172410013,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/035.%20Snow-White.mp4",
-          "yearSource": "description"
-        },
-        {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e36",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 36,
-          "title": "Mickey’s Mechanical Man",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/036.%20Mickey%E2%80%99s%20Mechanical%20Man_000205.jpg",
-          "airDate": null,
-          "year": 1933,
-          "runtimeSeconds": 411,
-          "videoFile": {
-            "name": "036. Mickey’s Mechanical Man.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 38356185,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/036.%20Mickey%E2%80%99s%20Mechanical%20Man.mp4",
-          "yearSource": "description"
-        },
-        {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e37",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 37,
-          "title": "The Old Man of the Mountain",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/037.%20The%20Old%20Man%20of%20the%20Mountain_000208.jpg",
-          "airDate": null,
-          "year": 1933,
-          "runtimeSeconds": 416,
-          "videoFile": {
-            "name": "037. The Old Man of the Mountain.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 169024657,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/037.%20The%20Old%20Man%20of%20the%20Mountain.mp4",
-          "yearSource": "description"
-        },
-        {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e38",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 38,
-          "title": "Betty Boop’s Hallowe’en Party",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/038.%20Betty%20Boop%E2%80%99s%20Hallowe%E2%80%99en%20Party_000197.jpg",
-          "airDate": null,
-          "year": 1933,
-          "runtimeSeconds": 394,
-          "videoFile": {
-            "name": "038. Betty Boop’s Hallowe’en Party.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 153383950,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/038.%20Betty%20Boop%E2%80%99s%20Hallowe%E2%80%99en%20Party.mp4",
-          "yearSource": "description"
-        },
-        {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e39",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 39,
-          "title": "Red Hot Mamma",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/039.%20Red%20Hot%20Mamma_000195.jpg",
-          "airDate": null,
-          "year": 1934,
-          "runtimeSeconds": 390,
-          "videoFile": {
-            "name": "039. Red Hot Mamma.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 79123216,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/039.%20Red%20Hot%20Mamma.mp4",
-          "yearSource": "description"
-        },
-        {
           "archiveID": "100-horror-themed-golden-age-cartoons@e40",
           "sourceID": "100-horror-themed-golden-age-cartoons",
           "seasonNumber": 1,
@@ -817,86 +617,6 @@
             "tier": 1
           },
           "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/040.%20Ha%21%20Ha%21%20Ha%21.mp4",
-          "yearSource": "description"
-        },
-        {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e41",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 41,
-          "title": "Shiver Me Timbers",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/041.%20Shiver%20Me%20Timbers_000201.jpg",
-          "airDate": null,
-          "year": 1934,
-          "runtimeSeconds": 402,
-          "videoFile": {
-            "name": "041. Shiver Me Timbers.ia.mp4",
-            "format": "h.264 IA",
-            "sizeBytes": 102566188,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/041.%20Shiver%20Me%20Timbers.ia.mp4",
-          "yearSource": "description"
-        },
-        {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e42",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 42,
-          "title": "Pluto’s Judgment Day",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/042.%20Pluto%E2%80%99s%20Judgment%20Day_000164.jpg",
-          "airDate": null,
-          "year": 1935,
-          "runtimeSeconds": 494,
-          "videoFile": {
-            "name": "042. Pluto’s Judgment Day.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 47184428,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/042.%20Pluto%E2%80%99s%20Judgment%20Day.mp4",
-          "yearSource": "description"
-        },
-        {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e43",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 43,
-          "title": "A Cartoonist’s Nightmare",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/043.%20A%20Cartoonist%E2%80%99s%20Nightmare_000225.jpg",
-          "airDate": null,
-          "year": 1935,
-          "runtimeSeconds": 451,
-          "videoFile": {
-            "name": "043. A Cartoonist’s Nightmare.ia.mp4",
-            "format": "h.264 IA",
-            "sizeBytes": 294356675,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/043.%20A%20Cartoonist%E2%80%99s%20Nightmare.ia.mp4",
-          "yearSource": "description"
-        },
-        {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e44",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 44,
-          "title": "The Blow Out",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/044.%20The%20Blow%20Out_000225.jpg",
-          "airDate": null,
-          "year": 1936,
-          "runtimeSeconds": 451,
-          "videoFile": {
-            "name": "044. The Blow Out.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 274942747,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/044.%20The%20Blow%20Out.mp4",
           "yearSource": "description"
         },
         {
@@ -940,86 +660,6 @@
           "yearSource": "description"
         },
         {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e47",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 47,
-          "title": "Pigs Is Pigs",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/047.%20Pigs%20Is%20Pigs_000218.jpg",
-          "airDate": null,
-          "year": 1937,
-          "runtimeSeconds": 436,
-          "videoFile": {
-            "name": "047. Pigs Is Pigs.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 321797263,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/047.%20Pigs%20Is%20Pigs.mp4",
-          "yearSource": "description"
-        },
-        {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e48",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 48,
-          "title": "The Old Mill",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/048.%20The%20Old%20Mill_000261.jpg",
-          "airDate": null,
-          "year": 1937,
-          "runtimeSeconds": 522,
-          "videoFile": {
-            "name": "048. The Old Mill.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 50400959,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/048.%20The%20Old%20Mill.mp4",
-          "yearSource": "description"
-        },
-        {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e49",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 49,
-          "title": "Lonesome Ghosts",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/049.%20Lonesome%20Ghosts_000263.jpg",
-          "airDate": null,
-          "year": 1937,
-          "runtimeSeconds": 526,
-          "videoFile": {
-            "name": "049. Lonesome Ghosts.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 50282503,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/049.%20Lonesome%20Ghosts.mp4",
-          "yearSource": "description"
-        },
-        {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e50",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 50,
-          "title": "Wholly Smoke",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/050.%20Wholly%20Smoke_000218.jpg",
-          "airDate": null,
-          "year": 1938,
-          "runtimeSeconds": 437,
-          "videoFile": {
-            "name": "050. Wholly Smoke.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 284851699,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/050.%20Wholly%20Smoke.mp4",
-          "yearSource": "description"
-        },
-        {
           "archiveID": "100-horror-themed-golden-age-cartoons@e51",
           "sourceID": "100-horror-themed-golden-age-cartoons",
           "seasonNumber": 1,
@@ -1037,46 +677,6 @@
             "tier": 1
           },
           "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/051.%20Porky%20in%20Wackyland.mp4",
-          "yearSource": "description"
-        },
-        {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e52",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 52,
-          "title": "Goonland",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/052.%20Goonland_000241.jpg",
-          "airDate": null,
-          "year": 1938,
-          "runtimeSeconds": 483,
-          "videoFile": {
-            "name": "052. Goonland.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 46440320,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/052.%20Goonland.mp4",
-          "yearSource": "description"
-        },
-        {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e53",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 53,
-          "title": "It’s an Ill Wind",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/053.%20It%E2%80%99s%20an%20Ill%20Wind_000224.jpg",
-          "airDate": null,
-          "year": 1939,
-          "runtimeSeconds": 449,
-          "videoFile": {
-            "name": "053. It’s an Ill Wind.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 190134599,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/053.%20It%E2%80%99s%20an%20Ill%20Wind.mp4",
           "yearSource": "description"
         },
         {
@@ -1120,26 +720,6 @@
           "yearSource": "description"
         },
         {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e56",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 56,
-          "title": "Jeepers Creepers",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/056.%20Jeepers%20Creepers_000262.jpg",
-          "airDate": null,
-          "year": 1939,
-          "runtimeSeconds": 525,
-          "videoFile": {
-            "name": "056. Jeepers Creepers.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 48454848,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/056.%20Jeepers%20Creepers.mp4",
-          "yearSource": "description"
-        },
-        {
           "archiveID": "100-horror-themed-golden-age-cartoons@e57",
           "sourceID": "100-horror-themed-golden-age-cartoons",
           "seasonNumber": 1,
@@ -1157,26 +737,6 @@
             "tier": 1
           },
           "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/057.%20The%20Fresh%20Vegetable%20Mystery.mp4",
-          "yearSource": "description"
-        },
-        {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e58",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 58,
-          "title": "Ghost Wanted",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/058.%20Ghost%20Wanted_000228.jpg",
-          "airDate": null,
-          "year": 1940,
-          "runtimeSeconds": 456,
-          "videoFile": {
-            "name": "058. Ghost Wanted.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 299509047,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/058.%20Ghost%20Wanted.mp4",
           "yearSource": "description"
         },
         {
@@ -1217,26 +777,6 @@
             "tier": 1
           },
           "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/060.%20The%20Mechanical%20Monster.mp4",
-          "yearSource": "description"
-        },
-        {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e61",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 61,
-          "title": "Fraidy Cat",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/061.%20Fraidy%20Cat_000001.jpg",
-          "airDate": null,
-          "year": 1942,
-          "runtimeSeconds": 498,
-          "videoFile": {
-            "name": "061. Fraidy Cat.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 47400475,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/061.%20Fraidy%20Cat.mp4",
           "yearSource": "description"
         },
         {
@@ -1320,26 +860,6 @@
           "yearSource": "description"
         },
         {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e66",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 66,
-          "title": "Who Killed Who",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/066.%20Who%20Killed%20Who_000233.jpg",
-          "airDate": null,
-          "year": 1943,
-          "runtimeSeconds": 466,
-          "videoFile": {
-            "name": "066. Who Killed Who.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 346948360,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/066.%20Who%20Killed%20Who.mp4",
-          "yearSource": "description"
-        },
-        {
           "archiveID": "100-horror-themed-golden-age-cartoons@e67",
           "sourceID": "100-horror-themed-golden-age-cartoons",
           "seasonNumber": 1,
@@ -1357,26 +877,6 @@
             "tier": 1
           },
           "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/067.%20Donald%20Duck%20and%20the%20Gorilla.mp4",
-          "yearSource": "description"
-        },
-        {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e68",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 68,
-          "title": "Duck Pimples",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/068.%20Duck%20Pimples_000232.jpg",
-          "airDate": null,
-          "year": 1945,
-          "runtimeSeconds": 464,
-          "videoFile": {
-            "name": "068. Duck Pimples.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 44703310,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/068.%20Duck%20Pimples.mp4",
           "yearSource": "description"
         },
         {
@@ -1400,26 +900,6 @@
           "yearSource": "description"
         },
         {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e70",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 70,
-          "title": "Hair-Raising Hare",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/070.%20Hair-Raising%20Hare_000231.jpg",
-          "airDate": null,
-          "year": 1946,
-          "runtimeSeconds": 462,
-          "videoFile": {
-            "name": "070. Hair-Raising Hare.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 300946543,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/070.%20Hair-Raising%20Hare.mp4",
-          "yearSource": "description"
-        },
-        {
           "archiveID": "100-horror-themed-golden-age-cartoons@e71",
           "sourceID": "100-horror-themed-golden-age-cartoons",
           "seasonNumber": 1,
@@ -1437,26 +917,6 @@
             "tier": 1
           },
           "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/071.%20The%20Great%20Piggy%20Bank%20Robbery.mp4",
-          "yearSource": "description"
-        },
-        {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e72",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 72,
-          "title": "Birth of a Notion",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/072.%20Birth%20of%20a%20Notion_000211.jpg",
-          "airDate": null,
-          "year": 1947,
-          "runtimeSeconds": 422,
-          "videoFile": {
-            "name": "072. Birth of a Notion.ia.mp4",
-            "format": "h.264 IA",
-            "sizeBytes": 235059577,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/072.%20Birth%20of%20a%20Notion.ia.mp4",
           "yearSource": "description"
         },
         {
@@ -1520,26 +980,6 @@
           "yearSource": "description"
         },
         {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e76",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 76,
-          "title": "Heavenly Puss",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/076.%20Heavenly%20Puss_000233.jpg",
-          "airDate": null,
-          "year": 1949,
-          "runtimeSeconds": 467,
-          "videoFile": {
-            "name": "076. Heavenly Puss.ia.mp4",
-            "format": "h.264 IA",
-            "sizeBytes": 44824214,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/076.%20Heavenly%20Puss.ia.mp4",
-          "yearSource": "description"
-        },
-        {
           "archiveID": "100-horror-themed-golden-age-cartoons@e77",
           "sourceID": "100-horror-themed-golden-age-cartoons",
           "seasonNumber": 1,
@@ -1597,26 +1037,6 @@
             "tier": 1
           },
           "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/079.%20To%20Boo%20or%20Not%20to%20Boo.mp4",
-          "yearSource": "description"
-        },
-        {
-          "archiveID": "100-horror-themed-golden-age-cartoons@e80",
-          "sourceID": "100-horror-themed-golden-age-cartoons",
-          "seasonNumber": 1,
-          "episodeNumber": 80,
-          "title": "The Prize Pest",
-          "overview": null,
-          "stillURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/100-horror-themed-golden-age-cartoons.thumbs/080.%20The%20Prize%20Pest_000218.jpg",
-          "airDate": null,
-          "year": 1951,
-          "runtimeSeconds": 436,
-          "videoFile": {
-            "name": "080. The Prize Pest.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 265240234,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/100-horror-themed-golden-age-cartoons/080.%20The%20Prize%20Pest.mp4",
           "yearSource": "description"
         },
         {
@@ -2022,7 +1442,7 @@
       ]
     }
   ],
-  "episodesCount": 100,
+  "episodesCount": 71,
   "canonicalEpisodesCount": null,
   "tvdbID": null,
   "artworkSource": "archive",
