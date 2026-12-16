@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-16T00:18:14Z",
+  "updated_at": "2026-12-16T15:09:25Z",
   "description": "Public-domain film candidates discovered via Wikidata (P724 Internet Archive ID + P6216 public-domain flag), not yet in our catalogs. Drained by tools/ingest_candidates.py.",
   "stats": {
-    "total": 76895,
-    "new_this_run": 0,
-    "awaiting_ingest": 1012,
-    "with_archive_id": 68572
+    "total": 76899,
+    "new_this_run": 4,
+    "awaiting_ingest": 1015,
+    "with_archive_id": 68577
   },
   "candidates": [
     {
@@ -82047,6 +82047,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-10T19:13:29Z",
       "ingested_at": "2026-12-10T19:26:22Z"
+    },
+    {
+      "iaid": "moor-2015",
+      "title": "Mother (2015)",
+      "year": 2015,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-16T15:01:21Z",
+      "ingested_at": "2026-12-16T15:09:25Z"
     },
     {
       "iaid": "LongJohnSilverAppleTV2ndGen.",
@@ -196654,6 +196668,20 @@
       "ingested_at": "2026-12-12T19:18:35Z"
     },
     {
+      "iaid": "SVS-2733",
+      "title": "Great Zoom into the Kodak Theater with Spin (Los Angeles, CA)",
+      "year": 2004,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "nasa",
+      "status": "ingested",
+      "discovered_at": "2026-12-16T15:01:21Z",
+      "ingested_at": "2026-12-16T15:09:25Z"
+    },
+    {
       "iaid": "winnie-the-pooh-hunny-bs-cereal-canada-commercial",
       "imdbID": null,
       "wikidataQID": null,
@@ -256843,6 +256871,21 @@
       "status": "ingested",
       "discovered_at": "2026-12-14T20:29:03Z",
       "ingested_at": "2026-12-14T20:37:03Z"
+    },
+    {
+      "iaid": "1990.05.21-usa-2-episodes-of-dance-party-usa-may-21st-22nd",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "USA Network - 2 Episodes of Dance Party USA - May 21st & 22nd, 1990",
+      "year": 1990,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-16T00:17:13Z",
+      "ingested_at": "2026-12-16T00:18:14Z"
     },
     {
       "iaid": "slipstream-1989",
@@ -322017,6 +322060,20 @@
       "archiveCollection": "ephemera",
       "status": "no_video",
       "discovered_at": "2026-12-12T19:12:18Z"
+    },
+    {
+      "iaid": "harmonica-iran",
+      "title": "Harmonica (1974)",
+      "year": 1974,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-16T15:01:21Z",
+      "ingested_at": "2026-12-16T15:09:25Z"
     },
     {
       "iaid": "la-piel-del-amor-1973",
@@ -949430,6 +949487,20 @@
       "ingested_at": "2026-12-13T18:49:40Z"
     },
     {
+      "iaid": "204263_Home_Movie_003868",
+      "title": "Home Movie: 003868",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "prelinger",
+      "status": "ingested",
+      "discovered_at": "2026-12-16T15:01:21Z",
+      "ingested_at": "2026-12-16T15:09:25Z"
+    },
+    {
       "iaid": null,
       "title": "The Three from the Filling Station",
       "year": 1930,
@@ -1054256,21 +1054327,6 @@
       "rightsConfidence": "low",
       "status": "new",
       "discovered_at": "2026-06-01T03:38:14Z"
-    },
-    {
-      "iaid": "1990.05.21-usa-2-episodes-of-dance-party-usa-may-21st-22nd",
-      "imdbID": null,
-      "wikidataQID": null,
-      "title": "USA Network - 2 Episodes of Dance Party USA - May 21st & 22nd, 1990",
-      "year": 1990,
-      "source": "commercials",
-      "archiveCollection": "aw_commercials",
-      "contentTypeHint": "commercial",
-      "pdFlagged": true,
-      "rightsConfidence": "high",
-      "status": "ingested",
-      "discovered_at": "2026-12-16T00:17:13Z",
-      "ingested_at": "2026-12-16T00:18:14Z"
     }
   ]
 }

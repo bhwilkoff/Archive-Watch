@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-16T00:18:26Z",
+  "updated_at": "2026-12-16T15:35:43Z",
   "description": "Missing-episode queue: canonical episodes (from OMDb) that we don't yet have on Archive. Drained by tools/backfill_tv_episodes.py.",
   "stats": {
-    "total": 19631,
+    "total": 19632,
     "wanted": 19361,
-    "fulfilled": 270,
+    "fulfilled": 271,
     "series_with_gaps": 401
   },
   "wants": [
@@ -166782,8 +166782,9 @@
       "episode": 17,
       "title": "The Judy Garland Christmas Show",
       "episodeImdbID": "tt0617344",
-      "status": "wanted",
-      "added_at": "2026-06-20T07:57:19Z"
+      "status": "fulfilled",
+      "added_at": "2026-06-20T07:57:19Z",
+      "fulfilled_at": "2026-12-16T15:35:43Z"
     },
     {
       "seriesID": "the-judy-garland-show-1963",
@@ -180284,6 +180285,16 @@
       "episodeImdbID": "tt0686688",
       "status": "wanted",
       "added_at": "2026-09-27T09:47:41Z"
+    },
+    {
+      "seriesID": "the-rifleman-1958",
+      "seriesTitle": "The Rifleman",
+      "season": 5,
+      "episode": 1,
+      "title": "Waste: Part 1",
+      "episodeImdbID": "tt0686750",
+      "status": "wanted",
+      "added_at": "2026-12-16T15:09:35Z"
     },
     {
       "seriesID": "the-rifleman-1958",
