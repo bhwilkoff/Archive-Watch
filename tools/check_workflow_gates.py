@@ -146,7 +146,7 @@ for f in sorted(pathlib.Path(".github/workflows").glob("*.yml")):
 # Homebrew has no ready-made Intel copies, so `brew install` there compiles for
 # over an hour and fails (Decision 193).
 intel_brew = []
-for f in sorted(WF.glob("*.yml")):
+for f in sorted(pathlib.Path(".github/workflows").glob("*.yml")):
     for name, job in ((yaml.safe_load(f.read_text()) or {}).get("jobs") or {}).items():
         if "intel" in str(job.get("runs-on")) and any("brew install" in str(st.get("run") or "")
                                                        for st in job.get("steps") or []):
@@ -163,4 +163,6 @@ print(f"{len(no_pipefail)} workflow(s)/step(s) without pipefail"
       if no_pipefail else "every workflow runs bash with pipefail")
 print(f"{len(no_queue)} catalog writer(s) that can be displaced"
       if no_queue else "every catalog writer waits in line")
+print(f"{len(intel_brew)} Intel job(s) that would compile from Homebrew"
+      if intel_brew else "no Intel job installs from Homebrew")
 sys.exit(1 if (bad or untokened or reporting_fails or no_pipefail or no_queue or intel_brew) else 0)
