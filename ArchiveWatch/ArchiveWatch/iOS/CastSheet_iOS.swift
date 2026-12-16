@@ -350,7 +350,7 @@ struct CastSheet: View {
             Button(role: .destructive) { cast.stopCasting() } label: {
                 Text("Stop casting")
             }
-            .buttonStyle(.bordered)
+            .secondaryButton()
         }
         .padding(.horizontal, 24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

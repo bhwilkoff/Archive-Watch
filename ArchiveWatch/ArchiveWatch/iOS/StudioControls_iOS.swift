@@ -91,7 +91,9 @@ struct StudioHealthCapsule: View {
 
             Button(action: onOpenControls) {
                 Image(systemName: "slider.horizontal.3")
+                    .frame(minWidth: 44, minHeight: 32).contentShape(.rect)
             }
+            .accessibilityLabel("Studio controls")
             .tint(.white)
         }
         .foregroundStyle(.white)
@@ -273,7 +275,7 @@ struct StudioControlsSheet: View {
                         Text(s.text).font(.subheadline).lineLimit(3)
                     }
                     Spacer()
-                    Button("Take down", action: onTakeDown).buttonStyle(.bordered)
+                    Button("Take down", action: onTakeDown).secondaryButton()
                 }
             }
             // Newest first: a phone list reads top-down, and the message a
@@ -448,7 +450,9 @@ struct StudioControlsSheet: View {
                 } label: {
                     Image(systemName: muted.wrappedValue ? "speaker.slash.fill" : "speaker.wave.2.fill")
                         .foregroundStyle(muted.wrappedValue ? Brand.primary : .secondary)
+                        .frame(minWidth: 44, minHeight: 44).contentShape(.rect)
                 }
+                .accessibilityLabel(muted.wrappedValue ? "Unmute \(label)" : "Mute \(label)")
                 .buttonStyle(.borderless)
             }
             // The meter reads on the FADER'S scale, not linearly. A linear

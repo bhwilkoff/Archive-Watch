@@ -71,15 +71,18 @@ sizes or opacity steps. Each screen therefore made its own:
 - [ ] B6 tvOS Channels: unlabeled blocks; 14-19pt text. seen
 - [ ] B7 tvOS Continue Watching: cards of two heights. seen
 - [x] B8 iOS: poster grid minimum 110 under a 120 tile (2 columns at 375pt, 4pt gaps at 390pt). code
-- [ ] B9 iOS: Detail shelves clipped at the margin; targets under 44pt; three icon buttons with no label. code
-- [ ] B10 (chips, tab label and Sort done; Play's icon gap and Season menu open) Android phone: selected chips use Material's default purple-grey; facet menus are bare text; Play has no gap after its icon. code
-- [ ] B11 Android TV: secondary buttons have no outline; Play takes the category color (grey on newsreels); era tiles clip their focus ring. code
+- [x] B9 iOS: Detail shelves clipped at the margin; targets under 44pt; three icon buttons with no label. code
+- [ ] B10 (only the Season menu open) Android phone: selected chips use Material's default purple-grey; facet menus are bare text; Play has no gap after its icon. code
+- [x] B11 Android TV: secondary buttons have no outline; Play takes the category color (grey on newsreels); era tiles clip their focus ring. code
 - [ ] B12 Android TV Channels: phone controls, content 8dp from the edge, delete without asking. code
 - [ ] B13 Android TV Search: SPACE and DEL are squashed flat; "No titles match" on the first letter. seen
 - [ ] B14 Android TV posters: captions of one and two lines stagger the year line. seen
 - [x] B15 All apps: a series opened on "Play S0, E0" (season 0 is TVmaze's specials; 898 of 10,044 episodes). seen
 - [ ] B16 tvOS Library: "Favorites" is set larger than the page title "Library". seen
 - [ ] B17 tvOS: the category chip covers the title on many posters (Library, Movies, Public Domain Day). seen
+
+- [ ] B18 Android TV: Version wraps to a second row of one; page titles are 14sp on Library. seen
+- [ ] B19 Android phone Library: "Clips" is cut off at the edge of the tab row. seen
 
 ### C. States and honesty
 - [ ] C1 iOS Clip Studio says "Saved" when saving failed; Android never shows its save error. code
@@ -207,3 +210,15 @@ when a person could use every control on it.
   **seen** (Play S1, E1); Android **fixed only**.
 - A script pressed keys on the tvOS Home screen and opened the owner's Photos. Captures
   deleted; presses now require our own text on screen (DEVICE-TESTING §8b).
+
+### Tick 6, 2026-12-16: buttons on iPhone, iPad and Android (1.49.8)
+- iPhone: one orange button per page, neutral tabs, toolbar, links and list icons; Cartoon
+  Marathon is no longer teal; chips on Search and Public Domain Day; 44pt players' Previous
+  and Next and guide arrows; names for the mute and Studio buttons; Detail's rows reach the
+  edge. **Seen** on the iPhone 12 (Home, Detail, Channels, Library, Settings).
+- iPad: the first version hid the selected sidebar row (white on white). **Fixed only**: the
+  iPad kept leaving the app, so someone was probably using it.
+- Android: two TV buttons and seven chip copies became `TvActionPill` and `TvRefineChip`;
+  Play is orange, not the category's color. **Seen** on the Google TV (Browse, Detail,
+  Library) and the Pixel (Browse, Detail, Channels, Library). Season chips and era tiles:
+  **fixed only**.

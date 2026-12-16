@@ -329,6 +329,13 @@ struct RootView: View {
                 // Browse and Collections fell into the overflow (§2.8).
                 if showsPlaces { sidebarPlaces }
             }
+            // Neutral chrome (iOS-DESIGN §7.1a): tabs, sidebar, toolbar icons
+            // and links. The page's one primary button names its own orange,
+            // and a white switch would hide its white knob.
+            // A sidebar fills its selected row with the tint and writes on it in
+            // white, so there the tint is a gray: white on white hid "Home".
+            .tint(showsPlaces ? Color(.systemGray2) : Color.primary)
+            .toggleStyle(SwitchToggleStyle(tint: Brand.primary))
             // A window that loses the sidebar places (narrowed to compact
             // width, the Duo closed or turned to its strip) hands a selected
             // place over to the tab that holds it.
@@ -589,6 +596,7 @@ extension View {
     /// (Router.stackTab).
     func tracksStack(_ tab: Router.Tab, _ router: Router) -> some View {
         presentsShareSheet()
+            .tint(.primary)
             .onAppear { router.stackAppeared(tab) }
             .onDisappear { router.stackDisappeared(tab) }
             .background { SidebarAvailabilityProbe(router: router) }

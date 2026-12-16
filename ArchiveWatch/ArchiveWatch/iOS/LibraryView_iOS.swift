@@ -202,7 +202,7 @@ struct LibraryView: View {
                         HStack(spacing: 14) {
                             Image(systemName: place.icon)
                                 .font(.title3)
-                                .foregroundStyle(Brand.primary)
+                                .foregroundStyle(.primary)
                                 .frame(minWidth: 30)
                             // Name and count side by side while they fit; at
                             // the accessibility sizes "Downloads" broke in two,

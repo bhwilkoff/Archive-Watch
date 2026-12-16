@@ -151,12 +151,12 @@ struct PlaylistDetailView: View {
                 Button { play(titles) } label: {
                     Label("Play", systemImage: "play.fill").frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
+                .primaryButton()
                 if titles.count > 1 {
                     Button { run = PlaylistRun(items: titles.shuffled(), start: 0) } label: {
                         Label("Shuffle", systemImage: "shuffle").frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.bordered)
+                    .secondaryButton()
                 }
             }
             .controlSize(.large)

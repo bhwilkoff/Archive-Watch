@@ -59,10 +59,8 @@ struct SearchView: View {
             } label: {
                 Label(contentType.flatMap { t in types.first { $0.1 == t }?.0 } ?? "Type",
                       systemImage: "film")
-                    .font(.subheadline)
             }
-            .buttonStyle(.bordered)
-            .tint(contentType == nil ? nil : Brand.primary)
+            .buttonStyle(ChipStyle(isOn: contentType != nil))
 
             Menu {
                 Picker("Decade", selection: $decade) {
@@ -71,18 +69,16 @@ struct SearchView: View {
                 }
             } label: {
                 Label(decade.map { "\($0)s" } ?? "Decade", systemImage: "calendar")
-                    .font(.subheadline)
             }
-            .buttonStyle(.bordered)
-            .tint(decade == nil ? nil : Brand.primary)
+            .buttonStyle(ChipStyle(isOn: decade != nil))
 
             if filterActive {
                 Button {
                     contentType = nil; decade = nil
                 } label: {
-                    Label("Clear", systemImage: "xmark.circle.fill").font(.subheadline)
+                    Label("Clear", systemImage: "xmark")
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(ChipStyle())
             }
             Spacer(minLength: 0)
         }

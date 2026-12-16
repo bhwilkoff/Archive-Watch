@@ -43,18 +43,10 @@ struct CartoonView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 24) {
                 Button { startMarathon() } label: {
-                    HStack {
-                        Image(systemName: "play.fill")
-                        Text("Play a Cartoon Marathon").fontWeight(.bold)
-                    }
-                    .font(.headline)
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .background((Color(hex: "#3FA796") ?? .teal).gradient,
-                                in: .rect(cornerRadius: 14))
+                    Label("Play a Cartoon Marathon", systemImage: "play.fill").frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.plain)
+                .primaryButton()
+                .controlSize(.large)
                 // IPAD-DESIGN §2.2: a primary control is capped at 480pt.
                 .frame(maxWidth: hSize == .regular ? 480 : .infinity)
                 .padding(.horizontal)

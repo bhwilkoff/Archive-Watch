@@ -42,19 +42,19 @@ struct PlaylistPlayerContainer: View {
                 HStack(spacing: 10) {
                     CaptionChoiceCapsule(handle: handle)
                     if run.items.count > 1 {
-                        HStack(spacing: 18) {
-                            Button { step(-1) } label: { Image(systemName: "backward.end.fill") }
+                        HStack(spacing: 4) {
+                            Button { step(-1) } label: { Image(systemName: "backward.end.fill").frame(minWidth: 44, minHeight: 44).contentShape(.rect) }
                                 .disabled(!hasPrev)
                                 .accessibilityLabel("Previous")
                             Text(PlaylistPlay.position(index, of: run.items.count))
                                 .font(.caption.weight(.semibold)).foregroundStyle(.white)
-                            Button { step(1) } label: { Image(systemName: "forward.end.fill") }
+                            Button { step(1) } label: { Image(systemName: "forward.end.fill").frame(minWidth: 44, minHeight: 44).contentShape(.rect) }
                                 .disabled(!hasNext)
                                 .accessibilityLabel("Next")
                         }
                         .font(.body)
                         .tint(.white)
-                        .padding(.horizontal, 14).padding(.vertical, 8)
+                        .padding(.horizontal, 6)
                         .background(.black.opacity(0.45), in: .capsule)
                     }
                 }

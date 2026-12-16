@@ -340,7 +340,9 @@ or tvOS rule, that inversion is deliberate — do not "harmonize" them.
   from `featured.json` carry content meaning only. Never a brand color for
   meaning, never a semantic accent for chrome.
 - **§6.2a Controls** (owner, 2026-12-16, the quiet cinematheque; tvOS-DESIGN §5.3).
-  One filled orange button per page is the primary action. Picking one value from a
+  One filled orange button per page is the primary action; its icon and word take
+  Material's own gap (`IconLabel`). An icon action is neutral until it is SET
+  (favorited, watched), then orange. Picking one value from a
   list is a chip that names the current value and carries a down arrow
   (`ChoiceChip`, `SortMenu`), never bare orange text. A selected chip, segment or
   tab is neutral (`BrandSelected`) with a check or icon, and its label is white:

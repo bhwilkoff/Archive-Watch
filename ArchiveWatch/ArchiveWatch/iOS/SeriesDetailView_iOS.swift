@@ -54,14 +54,13 @@ struct SeriesDetailView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 6)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(Brand.primary)
+                .primaryButton()
                 Button(action: toggleFavorite) {
                     Label(isFavorited ? "Favorited" : "Favorite",
                           systemImage: isFavorited ? "heart.fill" : "heart")
                         .padding(.vertical, 6)
                 }
-                .buttonStyle(.bordered)
+                .secondaryButton()
             }
             .frame(maxWidth: 480, alignment: .leading)
         }
@@ -129,7 +128,7 @@ struct SeriesDetailView: View {
                             Label("Couldn't load episodes", systemImage: "wifi.exclamationmark")
                         } actions: {
                             Button("Retry") { Task { await load() } }
-                                .buttonStyle(.bordered)
+                                .secondaryButton()
                         }
                         .frame(maxWidth: .infinity).padding(.vertical, 16)
                     } else if shownEpisodes.isEmpty {
@@ -329,9 +328,9 @@ struct EpisodePlayerContainer: View {
                 HStack(spacing: 10) {
                     CaptionChoiceCapsule(handle: handle)
                     if series != nil, prev != nil || next != nil {
-                        HStack(spacing: 18) {
+                        HStack(spacing: 4) {
                             Button { step(to: prev) } label: {
-                                Image(systemName: "backward.end.fill")
+                                Image(systemName: "backward.end.fill").frame(minWidth: 44, minHeight: 44).contentShape(.rect)
                             }
                             .disabled(prev == nil)
                             .accessibilityLabel("Previous")
@@ -339,14 +338,14 @@ struct EpisodePlayerContainer: View {
                                 Text(n).font(.caption.weight(.semibold)).foregroundStyle(.white)
                             }
                             Button { step(to: next) } label: {
-                                Image(systemName: "forward.end.fill")
+                                Image(systemName: "forward.end.fill").frame(minWidth: 44, minHeight: 44).contentShape(.rect)
                             }
                             .disabled(next == nil)
                             .accessibilityLabel("Next")
                         }
                         .font(.body)
                         .tint(.white)
-                        .padding(.horizontal, 14).padding(.vertical, 8)
+                        .padding(.horizontal, 6)
                         .background(.black.opacity(0.45), in: .capsule)
                     }
                 }

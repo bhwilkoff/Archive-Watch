@@ -515,7 +515,7 @@ struct ClipStudioView: View {
                     Label("Create \(model.format.label)", systemImage: "wand.and.stars")
                         .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent).tint(Brand.primary)
+                .primaryButton()
                 .controlSize(.large).disabled(!model.canExport)
 
                 attribution
@@ -529,10 +529,10 @@ struct ClipStudioView: View {
                     Button { Task { await model.saveToPhotos(); saved = true } } label: {
                         Label(saved ? "Saved" : "Save", systemImage: saved ? "checkmark" : "square.and.arrow.down")
                             .frame(maxWidth: .infinity)
-                    }.buttonStyle(.bordered).controlSize(.large).disabled(saved)
+                    }.secondaryButton().controlSize(.large).disabled(saved)
                     ShareButton(url: url) {
                         Label("Share", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
-                    }.buttonStyle(.borderedProminent).tint(Brand.primary).controlSize(.large)
+                    }.primaryButton().controlSize(.large)
                 }
                 Button("Make another") { saved = false; model.phase = .editing }
                     .font(.subheadline).foregroundStyle(.secondary)
@@ -634,11 +634,11 @@ struct ClipStudioView: View {
                 // keyboard keeps its letters).
                 Button { model.setStart() } label: {
                     Label("Set Start", systemImage: "arrow.left.to.line").frame(maxWidth: .infinity)
-                }.buttonStyle(.bordered)
+                }.secondaryButton()
                 .keyboardShortcut("i", modifiers: [])
                 Button { model.setEnd() } label: {
                     Label("Set End", systemImage: "arrow.right.to.line").frame(maxWidth: .infinity)
-                }.buttonStyle(.bordered)
+                }.secondaryButton()
                 .keyboardShortcut("o", modifiers: [])
             }
             Text("Drag the filmstrip to scrub · pinch to zoom · mark Set Start/End at the playhead, or drag the handles.")

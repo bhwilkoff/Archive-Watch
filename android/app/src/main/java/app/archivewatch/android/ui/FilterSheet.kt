@@ -72,7 +72,7 @@ fun FilterBar(
     ) {
         FilterChip(
             selected = !facets.isEmpty, onClick = onOpen, label = { Text("Filters") },
-            leadingIcon = { Icon(Icons.Filled.Tune, null, Modifier.size(18.dp)) },
+            leadingIcon = { Icon(Icons.Filled.Tune, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurface) },
         )
         SortMenu(sort, onSort)
         CatalogFacet.entries.forEach { facet ->
@@ -85,6 +85,14 @@ fun FilterBar(
             }
         }
     }
+}
+
+/** A button's icon and word, with Material's own gap between them. */
+@Composable
+fun IconLabel(icon: androidx.compose.ui.graphics.vector.ImageVector, text: String) {
+    Icon(icon, null, Modifier.size(androidx.compose.material3.ButtonDefaults.IconSize))
+    androidx.compose.foundation.layout.Spacer(Modifier.size(androidx.compose.material3.ButtonDefaults.IconSpacing))
+    Text(text, maxLines = 1)
 }
 
 /** The one sort control: it names the order, and opens the others. */

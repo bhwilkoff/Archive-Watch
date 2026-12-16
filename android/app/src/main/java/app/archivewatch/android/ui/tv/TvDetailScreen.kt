@@ -331,13 +331,12 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 val playable = current.downloadURL != null
-                TvActionButton(
+                TvActionPill(
                     label = if (playable) "Play" else "Not playable",
                     icon = { Icon(Icons.Default.PlayArrow, null, tint = Color.Black, modifier = Modifier.size(20.dp)) },
                     focusRequester = playFocus,
                     primary = true,
                     enabled = playable,
-                    accent = current.accentColor,
                 ) {
                     current.downloadURL?.let { url ->
                         scope.launch {
@@ -363,7 +362,7 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                         }
                     }
                 }
-                TvActionButton(
+                TvActionPill(
                     label = if (favorite) "Favorited" else "Favorite",
                     icon = {
                         Icon(
@@ -371,35 +370,31 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                             null, tint = Color.White, modifier = Modifier.size(18.dp),
                         )
                     },
-                    accent = current.accentColor,
                 ) {
                     scope.launch { favorite = app.archivewatch.android.ui.toggleFavoriteStored(container, current.archiveID, aliases) }
                 }
-                TvActionButton(
+                TvActionPill(
                     label = if (watched) "Watched" else "Mark Watched",
                     icon = {
                         Icon(
                             Icons.Default.Visibility, null,
-                            tint = if (watched) current.accentColor else Color.White,
+                            tint = if (watched) TvAccent else Color.White,
                             modifier = Modifier.size(18.dp),
                         )
                     },
-                    accent = current.accentColor,
                 ) {
                     scope.launch {
                         container.userState.setWatched(current.archiveID, !watched)
                         watched = !watched
                     }
                 }
-                TvActionButton(
+                TvActionPill(
                     label = "Add to Playlist",
                     icon = { Icon(Icons.AutoMirrored.Filled.PlaylistAdd, null, tint = Color.White, modifier = Modifier.size(18.dp)) },
-                    accent = current.accentColor,
                 ) { showPlaylists = true }
-                TvActionButton(
+                TvActionPill(
                     label = "Share",
                     icon = { Icon(Icons.Default.Share, null, tint = Color.White, modifier = Modifier.size(18.dp)) },
-                    accent = current.accentColor,
                     focusRequester = shareFocus,
                 ) { showShare = true }
                 // ANDROID-DESIGN §9.2 — ONE entry, meaning the WORLD half: there
@@ -414,13 +409,12 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                 // Continuity Camera is an Apple arrangement, which is why tvOS
                 // keeps this entry and Google TV and Fire TV do not.
                 if (current.downloadURL != null && ctx.canHostWatchTogether()) {
-                    TvActionButton(
+                    TvActionPill(
                         label = "Watch Together",
                         icon = {
                             Icon(Icons.Default.Podcasts, null, tint = Color.White,
                                  modifier = Modifier.size(18.dp))
                         },
-                        accent = current.accentColor,
                     ) {
                         // §9.11 — the CONFIRMATION first, on the television as
                         // on the phone. This armed and pushed straight to the
@@ -432,18 +426,16 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                         showGoLive = true
                     }
                 }
-                TvActionButton(
+                TvActionPill(
                     label = "Version",
                     icon = { Icon(Icons.Default.Tune, null, tint = Color.White, modifier = Modifier.size(18.dp)) },
-                    accent = current.accentColor,
                     focusRequester = versionFocus,
                 ) { showVersions = true }
                 // Decision 045 — an episode is a door back to its series.
                 if (current.isEpisode && current.seriesID != null) {
-                    TvActionButton(
+                    TvActionPill(
                         label = "Part of " + (current.seriesTitle ?: "the series"),
                         icon = { Icon(Icons.Default.Tv, null, tint = Color.White, modifier = Modifier.size(18.dp)) },
-                        accent = current.accentColor,
                     ) { nav.push(Route.Series(current.seriesID)) }
                 }
             }
@@ -821,12 +813,11 @@ private fun TvPlaylistOverlay(
                 Modifier.padding(top = 14.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                TvActionButton(
+                TvActionPill(
                     label = "Create",
                     icon = { Icon(Icons.AutoMirrored.Filled.PlaylistAdd, null, tint = Color.Black, modifier = Modifier.size(18.dp)) },
                     primary = true,
                     enabled = newName.isNotBlank(),
-                    accent = accent,
                 ) {
                     scope.launch {
                         container.userState.createPlaylist(newName.trim(), archiveID)
@@ -834,65 +825,13 @@ private fun TvPlaylistOverlay(
                         version += 1
                     }
                 }
-                TvActionButton(
+                TvActionPill(
                     label = "Done",
                     icon = { Icon(Icons.Default.Check, null, tint = Color.White, modifier = Modifier.size(18.dp)) },
-                    accent = accent,
                     focusRequester = doneFocus,
                 ) { onDone() }
             }
         }
-    }
-}
-
-/**
- * A ten-foot action button. Deliberately NOT Material3 `Button`: the phone
- * button is sized for a fingertip and its ripple/elevation carry pressed state,
- * neither of which reads at ten feet. Here focus is the state that matters
- * (§3.2 — scale + ring + lift), so the button is a focusable surface.
- */
-@Composable
-internal fun TvActionButton(
-    label: String,
-    icon: @Composable () -> Unit,
-    accent: Color,
-    focusRequester: FocusRequester? = null,
-    primary: Boolean = false,
-    enabled: Boolean = true,
-    onClick: () -> Unit,
-) {
-    Row(
-        Modifier
-            .tvFocusable(
-                onClick = { if (enabled) onClick() },
-                focusRequester = focusRequester,
-                shape = RoundedCornerShape(28.dp),
-                ringColor = Color.White,
-                scaleWhenFocused = 1.05f,
-            )
-            .background(
-                when {
-                    !enabled -> Color(0xFF2A2A2A)
-                    primary -> accent
-                    else -> Color(0xFF1C1C1C)
-                },
-                RoundedCornerShape(28.dp),
-            )
-            .padding(horizontal = 20.dp, vertical = 11.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        icon()
-        Text(
-            label,
-            fontSize = 15.sp,
-            fontWeight = if (primary) FontWeight.Medium else FontWeight.Normal,
-            color = when {
-                !enabled -> Color(0xFF888888)
-                primary -> Color.Black
-                else -> Color.White
-            },
-        )
     }
 }
 
@@ -981,10 +920,9 @@ private fun TvVersionOverlay(
                     }
                 }
             }
-            TvActionButton(
+            TvActionPill(
                 label = "Done",
                 icon = { Icon(Icons.Default.Check, null, tint = Color.White, modifier = Modifier.size(18.dp)) },
-                accent = accent,
             ) { onDone() }
         }
     }

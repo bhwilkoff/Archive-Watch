@@ -148,9 +148,9 @@ fun TvBrowseScreen(container: AppContainer, nav: Nav) {
                         fontSize = 13.sp, color = Color(0xFFB9B9B9), maxLines = 1)
                 }
                 val set = facets.summary.size
-                TvHeaderButton(if (panel != null) "Hide Filters" else if (set == 0) "Filters" else "Filters ($set)",
+                TvActionPill(if (panel != null) "Hide Filters" else if (set == 0) "Filters" else "Filters ($set)",
                     { if (panel != null) close() else panel = TvFilterPage.Filters }, filterButton)
-                TvHeaderButton("Sort: ${sort.label}", { panel = TvFilterPage.Sort }, sortButton)
+                TvActionPill("Sort: ${sort.label}", { panel = TvFilterPage.Sort }, sortButton)
             }
             if (items.isEmpty()) {
                 TvMessage(if (loading) "Loading…" else "Nothing matches these filters.")

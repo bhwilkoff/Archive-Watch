@@ -152,15 +152,13 @@ fun SharedListScreen(
                                     ?.let { nav.push(Route.Player(it)) }
                             }
                         }) {
-                            Icon(Icons.Default.PlayArrow, contentDescription = null)
-                            Text("Play")
+                            app.archivewatch.android.ui.IconLabel(Icons.Default.PlayArrow, "Play")
                         }
                         if (playable > 1) {
                             FilledTonalButton(onClick = {
                                 PlaylistPlay.shuffle(shown)?.let { nav.push(Route.Player(it)) }
                             }) {
-                                Icon(Icons.Default.Shuffle, contentDescription = null)
-                                Text("Shuffle")
+                                app.archivewatch.android.ui.IconLabel(Icons.Default.Shuffle, "Shuffle")
                             }
                         }
                     }

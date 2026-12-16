@@ -169,7 +169,7 @@ fun SeriesDetailScreen(container: AppContainer, nav: Nav, slug: String) {
                         Icon(
                             if (favorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                             contentDescription = "Favorite",
-                            tint = MaterialTheme.colorScheme.primary,
+                            tint = if (favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                         )
                     }
                     IconButton(onClick = {
@@ -179,7 +179,7 @@ fun SeriesDetailScreen(container: AppContainer, nav: Nav, slug: String) {
                         }
                         context.startActivity(Intent.createChooser(send, null))
                     }) {
-                        Icon(Icons.Default.Share, contentDescription = "Share", tint = MaterialTheme.colorScheme.primary)
+                        Icon(Icons.Default.Share, contentDescription = "Share")
                     }
                 }
                 val meta = listOfNotNull(

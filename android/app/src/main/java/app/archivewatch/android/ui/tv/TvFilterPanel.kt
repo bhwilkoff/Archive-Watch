@@ -198,16 +198,3 @@ private fun PanelRow(onClick: () -> Unit, focus: FocusRequester?, rail: FocusReq
         verticalAlignment = Alignment.CenterVertically,
         content = content,
     )
-
-/** A page-header control: the one secondary button (TV-DESIGN §4.5a). */
-@Composable
-fun TvHeaderButton(label: String, onClick: () -> Unit, focusRequester: FocusRequester? = null) {
-    val shape = RoundedCornerShape(24.dp)
-    Text(
-        label, fontSize = 15.sp, fontWeight = FontWeight.Medium, color = Color.White, maxLines = 1,
-        modifier = Modifier
-            .tvFocusable(onClick = onClick, focusRequester = focusRequester, shape = shape, scaleWhenFocused = 1.04f)
-            .background(Color(0xFF2A2A2A), shape)
-            .padding(horizontal = 20.dp, vertical = 9.dp),
-    )
-}

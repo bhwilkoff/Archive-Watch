@@ -178,7 +178,9 @@ tvOS-DESIGN §5.3). One **primary** button per page, marquee orange on every pag
 never the film's category color (a newsreel's gray Play read as disabled). Every
 other text button is **secondary**: a neutral fill, never bare text. A symbol alone
 is an **icon** button of one fixed size. A choice that is set carries a checkmark;
-focus is the ring, so set and focused are never the same look.
+focus is the ring, so set and focused are never the same look. On Android TV these
+are `TvActionPill` (with or without an icon) and `TvRefineChip`, and nothing else:
+there had been two buttons and seven copies of the chip.
 
 **4.7 The Detail background is a scene, never a cropped poster.** The hero box
 is ~2.4:1; a true 16:9 backdrop crop-fills it crisply and is the hero. A 2:3

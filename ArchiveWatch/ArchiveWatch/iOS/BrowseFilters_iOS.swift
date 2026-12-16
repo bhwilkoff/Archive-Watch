@@ -119,9 +119,8 @@ private struct FilterList: View {
             .contentMargins(.top, 4, for: .scrollContent)
             if let showTitle, open == nil {
                 Button { isPresented = false } label: { Text(showTitle).frame(maxWidth: .infinity) }
-                    .buttonStyle(.borderedProminent)
+                    .primaryButton()
                     .controlSize(.large)
-                    .tint(Brand.primary)
                     .padding([.horizontal, .bottom])
             }
         }

@@ -236,9 +236,7 @@ fun CartoonScreen(container: AppContainer, nav: Nav) {
                         },
                         modifier = Modifier.padding(end = 12.dp),
                     ) {
-                        Icon(Icons.Default.PlayArrow, contentDescription = null,
-                             modifier = Modifier.size(18.dp))
-                        Text(" Marathon")
+                        app.archivewatch.android.ui.IconLabel(Icons.Default.PlayArrow, "Marathon")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(

@@ -212,7 +212,7 @@ fun TvSeriesScreen(container: AppContainer, nav: Nav, slug: String) {
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                TvActionButton(
+                TvActionPill(
                     label = if (favorite) "Favorited" else "Favorite",
                     icon = {
                         Icon(
@@ -221,12 +221,10 @@ fun TvSeriesScreen(container: AppContainer, nav: Nav, slug: String) {
                         )
                     },
                     focusRequester = firstFocus,
-                    accent = TvSeriesAccent,
                 ) { scope.launch { favorite = container.userState.toggleFavorite(seriesFavID) } }
-                TvActionButton(
+                TvActionPill(
                     label = "Share",
                     icon = { Icon(Icons.Default.Share, null, tint = Color.White, modifier = Modifier.size(18.dp)) },
-                    accent = TvSeriesAccent,
                 ) { showShare = true }
             }
           }
@@ -273,19 +271,8 @@ fun TvSeriesScreen(container: AppContainer, nav: Nav, slug: String) {
                         val on = idx == seasonIndex
                         // The season changes as focus moves across the chips — no
                         // extra Select press (the Apple TV app's behaviour).
-                        Box(
-                            Modifier
-                                .tvFocusable(onClick = { seasonIndex = idx }, shape = RoundedCornerShape(24.dp), onFocused = { seasonIndex = idx })
-                                .background(if (on) TvSeriesAccent else Color(0xFF1E1E22), RoundedCornerShape(24.dp))
-                                .padding(horizontal = 22.dp, vertical = 10.dp),
-                        ) {
-                            Text(
-                                seasonLabel(s.seasonNumber, onlySeason),
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight.Medium,
-                                color = Color.White,
-                            )
-                        }
+                        TvRefineChip(seasonLabel(s.seasonNumber, onlySeason), on,
+                            onFocused = { seasonIndex = idx }) { seasonIndex = idx }
                     }
                 }
             }

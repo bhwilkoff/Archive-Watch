@@ -533,21 +533,20 @@ private struct EPGGuide: View {
     private var controls: some View {
         HStack(spacing: 10) {
             Button { onShift(-90) } label: {
-                Image(systemName: "chevron.left").frame(minWidth: 32, minHeight: 32)
+                Image(systemName: "chevron.left").frame(minWidth: 44, minHeight: 44).contentShape(.rect)
             }
             .accessibilityLabel("Earlier")
             Text(windowLabel)
                 .font(.subheadline.weight(.semibold).monospacedDigit())
                 .frame(maxWidth: .infinity)
             Button { onShift(90) } label: {
-                Image(systemName: "chevron.right").frame(minWidth: 32, minHeight: 32)
+                Image(systemName: "chevron.right").frame(minWidth: 44, minHeight: 44).contentShape(.rect)
             }
             .accessibilityLabel("Later")
             if !isLive {
                 Button("Now") { onJumpToNow() }
-                    .buttonStyle(.borderedProminent)
+                    .primaryButton()
                     .controlSize(.small)
-                    .tint(Brand.primary)
             }
         }
         .padding(.horizontal, 12)

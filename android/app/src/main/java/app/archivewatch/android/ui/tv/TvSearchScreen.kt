@@ -209,7 +209,7 @@ fun TvSearchScreen(container: AppContainer, nav: Nav) {
                             if (typesPresent.size > 1) {
                                 items(typesPresent.size, key = { "t" + typesPresent[it].key }) { i ->
                                     val (ct, n) = typesPresent[i]
-                                    TvFilterChip(
+                                    TvRefineChip(
                                         // The shelf word, not the slug: "Episode", not "Tv episode".
                                         label = kindLabel(ct) + " ($n)",
                                         selected = typeFilter == ct,
@@ -219,7 +219,7 @@ fun TvSearchScreen(container: AppContainer, nav: Nav) {
                             if (decadesPresent.size > 1) {
                                 items(decadesPresent.size, key = { "d" + decadesPresent[it].key }) { i ->
                                     val (d, n) = decadesPresent[i]
-                                    TvFilterChip(
+                                    TvRefineChip(
                                         label = "${d}s ($n)",
                                         selected = decadeFilter == d,
                                     ) { decadeFilter = if (decadeFilter == d) null else d }
@@ -387,30 +387,6 @@ private fun TvKeyCap(
             fontSize = if (wide) 18.sp else 26.sp,
             fontWeight = FontWeight.Medium,
             color = Color.White,
-        )
-    }
-}
-
-@Composable
-private fun TvFilterChip(label: String, selected: Boolean, onClick: () -> Unit) {
-    Box(
-        Modifier
-            .tvFocusable(
-                onClick = onClick,
-                shape = RoundedCornerShape(20.dp),
-                scaleWhenFocused = 1.04f,
-            )
-            .background(
-                if (selected) Color(0xFFFF5C35) else Color(0xFF1C1C1C),
-                RoundedCornerShape(20.dp),
-            )
-            .padding(horizontal = 20.dp, vertical = 10.dp),
-    ) {
-        Text(
-            label,
-            fontSize = 13.sp,
-            fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal,
-            color = if (selected) Color.Black else Color.White,
         )
     }
 }

@@ -318,7 +318,10 @@ Measured on Fireplace, 2026-11-04, each one read as a product defect first:
   text expected from our own page is read off the screen. On 2026-12-16 a script
   that pressed without looking opened the owner's Photos app and captured family
   pictures (deleted). `frame_is_home_screen` is not that check: it answers "not
-  home" when it cannot read the frame, and it does not know other apps.
+  home" when it cannot read the frame, and it does not know other apps. The same
+  goes for keeping a picture: an iPad launch left the owner's Home screen up, and
+  the capture was of that. Keep a frame only when our own words are on it, and
+  stop if a device keeps leaving our app: someone is using it.
 
 ## 9. Severing the network without severing yourself
 

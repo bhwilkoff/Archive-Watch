@@ -139,29 +139,11 @@ fun TvLibraryScreen(container: AppContainer, nav: Nav) {
         ) {
             val railFocus = LocalTvRailFocus.current
             LibSection.entries.forEachIndexed { index, s ->
-                val selected = s == section
-                Box(
-                    Modifier
-                        .tvFocusable(
-                            onClick = { section = s },
-                            focusRequester = if (index == 0) firstTab else null,
-                            shape = RoundedCornerShape(24.dp),
-                            scaleWhenFocused = 1.04f,
-                            exitLeftTo = if (index == 0) railFocus else null,
-                        )
-                        .background(
-                            if (selected) Color(0xFFFF5C35) else Color(0xFF1C1C1C),
-                            RoundedCornerShape(24.dp),
-                        )
-                        .padding(horizontal = 18.dp, vertical = 8.dp),
-                ) {
-                    Text(
-                        s.label,
-                        fontSize = 14.sp,
-                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                        color = if (selected) Color.Black else Color.White,
-                    )
-                }
+                TvRefineChip(
+                    s.label, s == section,
+                    focusRequester = if (index == 0) firstTab else null,
+                    exitLeftTo = if (index == 0) railFocus else null,
+                ) { section = s }
             }
         }
 

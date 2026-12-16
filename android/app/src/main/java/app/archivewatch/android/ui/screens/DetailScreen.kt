@@ -309,17 +309,17 @@ fun DetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                 add(DetailAction(
                     "Favorite",
                     if (favorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                    MaterialTheme.colorScheme.primary,
+                    if (favorite) MaterialTheme.colorScheme.primary else null,
                 ) { scope.launch { favorite = app.archivewatch.android.ui.toggleFavoriteStored(container, current.archiveID, aliases) } })
                 add(DetailAction("Add to playlist", Icons.AutoMirrored.Filled.PlaylistAdd) { showPlaylists = true })
                 // Create (Clip Studio) — rights-gated (CREATE-STUDIO-PLAN §2).
                 // Hidden, not disabled, when the item isn't clippable.
                 if (current.isClippable) {
-                    add(DetailAction("Create a clip", Icons.Default.ContentCut, MaterialTheme.colorScheme.primary) {
+                    add(DetailAction("Create a clip", Icons.Default.ContentCut) {
                         nav.push(Route.ClipStudio(current.archiveID))
                     })
                 }
-                add(DetailAction("Share", Icons.Default.Share, MaterialTheme.colorScheme.primary) {
+                add(DetailAction("Share", Icons.Default.Share) {
                     val send = Intent(Intent.ACTION_SEND).apply {
                         type = "text/plain"
                         putExtra(Intent.EXTRA_TEXT,
@@ -352,7 +352,7 @@ fun DetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
             }
             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
                 // Play's width is its words; each icon is 48 dp and a 4 dp gap.
-                val playWidth = if (current.downloadURL != null) 116.dp else 170.dp
+                val playWidth = if (current.downloadURL != null) 120.dp else 174.dp
                 val room = ((maxWidth - playWidth - 52.dp) / 52.dp).toInt().coerceAtLeast(0)
                 val inRow = actions.take(room)
                 val inMenu = actions.drop(room)
@@ -388,8 +388,8 @@ fun DetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                     },
                     enabled = current.downloadURL != null,
                 ) {
-                    Icon(Icons.Default.PlayArrow, contentDescription = null)
-                    Text(if (current.downloadURL != null) "Play" else "Not playable")
+                    app.archivewatch.android.ui.IconLabel(Icons.Default.PlayArrow,
+                        if (current.downloadURL != null) "Play" else "Not playable")
                 }
                 inRow.forEach { a ->
                     IconButton(onClick = a.onClick) {

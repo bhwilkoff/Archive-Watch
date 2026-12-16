@@ -100,7 +100,7 @@ struct WatchTogetherLanding: View {
             Text(WatchTogetherHere.summary)
         } actions: {
             Button("Join a Room") { joining = true }
-                .buttonStyle(.borderedProminent)
+                .primaryButton()
         }
         .navigationTitle("Watch Together")
         .sheet(isPresented: $joining) { JoinRoomSheet_iOS() }

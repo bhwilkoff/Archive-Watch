@@ -263,7 +263,7 @@ struct DetailView: View {
                         // 12.9-inch screen.
                         .frame(maxWidth: hSize == .regular ? 480 : .infinity)
                 }
-                .buttonStyle(.borderedProminent).tint(Brand.primary)
+                .primaryButton()
                 .controlSize(.large)
                 .disabled(item.videoURLParsed == nil)
 
@@ -320,7 +320,7 @@ struct DetailView: View {
                     } label: {
                         Label("Part of \(item.seriesTitle ?? "the series")", systemImage: "tv")
                     }
-                    .buttonStyle(.bordered)
+                    .secondaryButton()
                 }
     }
 
@@ -709,7 +709,7 @@ struct DetailView: View {
         VStack(alignment: .leading, spacing: 8) {
             if !scenes.isEmpty {
                 Text("Scenes").font(.title3).fontWeight(.semibold).accessibilityAddTraits(.isHeader)
-                ScrollView(.horizontal) {
+                ScrollView(.horizontal, showsIndicators: false) {
                     LazyHStack(spacing: 14) {
                         ForEach(scenes, id: \.seconds) { s in
                             Button {
@@ -726,7 +726,8 @@ struct DetailView: View {
                             .accessibilityLabel("Play from \(Self.clock(s.seconds))")
                         }
                     }
-                }.scrollIndicators(.hidden)
+                }
+                .scrollClipDisabled()   // runs to the screen's edge, as Home's shelves do
             }
         }
         .task(id: "\(item.archiveID)|\(chosenVersionName ?? "")") {
@@ -756,14 +757,15 @@ struct DetailView: View {
         if !related.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
                 Text("More Like This").font(.title3).fontWeight(.semibold).accessibilityAddTraits(.isHeader)
-                ScrollView(.horizontal) {
+                ScrollView(.horizontal, showsIndicators: false) {
                     LazyHStack(spacing: 14) {
                         ForEach(related) { r in
                             Button { router.openDetail(r) } label: { PosterTile(item: r, width: 100) }
                                 .buttonStyle(.plain)
                         }
                     }
-                }.scrollIndicators(.hidden)
+                }
+                .scrollClipDisabled()   // runs to the screen's edge, as Home's shelves do
             }
         }
     }
@@ -840,7 +842,7 @@ private struct CastRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Cast & Crew").font(.title3).fontWeight(.semibold).accessibilityAddTraits(.isHeader)
-            ScrollView(.horizontal) {
+            ScrollView(.horizontal, showsIndicators: false) {
                 // Not lazy: at most thirteen people, and a lazy row takes its
                 // height from the first one, clipping a two-line name.
                 HStack(alignment: .top, spacing: 16) {
@@ -852,7 +854,8 @@ private struct CastRow: View {
                                profilePath: member.profilePath, personID: member.tmdbPersonID)
                     }
                 }
-            }.scrollIndicators(.hidden)
+            }
+            .scrollClipDisabled()   // runs to the screen's edge, as Home's shelves do
         }
     }
 

@@ -170,15 +170,9 @@ struct PublicDomainView: View {
             HStack(spacing: 8) {
                 ForEach(entryYears, id: \.self) { ey in
                     let on = ey == entryYear
-                    Button { entryYear = ey } label: {
-                        Text(String(ey))
-                            .font(.subheadline.weight(.semibold))
-                            .padding(.horizontal, 14).padding(.vertical, 7)
-                            .background(on ? Brand.primary : Color(.secondarySystemFill),
-                                        in: .capsule)
-                            .foregroundStyle(on ? .white : .primary)
-                    }
-                    .buttonStyle(.plain)
+                    Button(String(ey)) { entryYear = ey }
+                        .buttonStyle(ChipStyle(isOn: on))
+                        .accessibilityAddTraits(on ? .isSelected : [])
                 }
             }
             .padding(.horizontal)

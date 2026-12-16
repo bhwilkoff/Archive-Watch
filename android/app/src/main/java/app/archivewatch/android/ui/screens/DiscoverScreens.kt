@@ -82,6 +82,7 @@ import app.archivewatch.android.data.SortMemory
 import app.archivewatch.android.data.CatalogItem
 import app.archivewatch.android.data.FeaturedCategory
 import app.archivewatch.android.ui.EmptyState
+import app.archivewatch.android.ui.IconLabel
 import app.archivewatch.android.ui.SortMenu
 import app.archivewatch.android.ui.uniqueBy
 import app.archivewatch.android.ui.LoadingBox
@@ -165,13 +166,14 @@ fun EraTilesRow(decades: List<Pair<Int, Int>>, onDecade: (Int) -> Unit) {
                 Column(
                     modifier = Modifier
                         .size(width = 130.dp, height = 92.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant)
+                        // Focus outside the clip: inside it the ring and the lift were cut off.
                         .then(
                             if (LocalIsTelevision.current) {
                                 Modifier.tvFocusable(onClick = { onDecade(decade) }, focusTag = "decade:" + decade)
-                            } else Modifier.clickable { onDecade(decade) },
+                                    .clip(RoundedCornerShape(10.dp))
+                            } else Modifier.clip(RoundedCornerShape(10.dp)).clickable { onDecade(decade) },
                         )
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
                         .padding(12.dp),
                     verticalArrangement = Arrangement.SpaceBetween,
                 ) {
@@ -369,9 +371,7 @@ fun SurpriseScreen(container: AppContainer, nav: Nav) {
                 actions = {
                     TextButton(onClick = { nav.push(Route.Cartoon) }) { Text("Cartoons") }
                     Button(onClick = { roll += 1 }, modifier = Modifier.padding(end = 12.dp)) {
-                        Icon(Icons.Default.Shuffle, contentDescription = null,
-                             modifier = Modifier.size(18.dp))
-                        Text("  Re-roll")
+                        IconLabel(Icons.Default.Shuffle, "Re-roll")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -649,13 +649,11 @@ fun PlaylistScreen(container: AppContainer, nav: Nav, playlistID: String) {
                     item(key = "play-head", span = { GridItemSpan(maxLineSpan) }) {
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             Button(onClick = { onPlay(shown) }) {
-                                Icon(Icons.Default.PlayArrow, contentDescription = null)
-                                Text("Play")
+                                IconLabel(Icons.Default.PlayArrow, "Play")
                             }
                             if (playableCount > 1) {
                                 FilledTonalButton(onClick = { onShuffle(shown) }) {
-                                    Icon(Icons.Default.Shuffle, contentDescription = null)
-                                    Text("Shuffle")
+                                    IconLabel(Icons.Default.Shuffle, "Shuffle")
                                 }
                             }
                         }

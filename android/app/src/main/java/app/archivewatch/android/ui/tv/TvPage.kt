@@ -14,6 +14,10 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.foundation.layout.widthIn
@@ -30,6 +34,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.archivewatch.android.data.CatalogItem
+import app.archivewatch.android.ui.theme.BrandSecondary
+import app.archivewatch.android.ui.theme.BrandSelected
+import app.archivewatch.android.ui.theme.BrandSurfaceHigh
 
 /** The brand orange, used for a page's eyebrow and its primary action. */
 val TvAccent = Color(0xFFFF5C35)
@@ -137,7 +144,12 @@ fun TvPageHeader(
     }
 }
 
-/** A pill a remote can land on. `primary` fills it; otherwise it is an outline. */
+/**
+ * The television button (TV-DESIGN §4.5a). `primary` is the page's one orange
+ * button; every other is the neutral fill. One size, one type size, with or
+ * without an icon: a second copy of this once drew its secondary buttons with
+ * no fill at all, and Detail filled Play with the film's category color.
+ */
 @Composable
 fun TvActionPill(
     label: String,
@@ -145,29 +157,45 @@ fun TvActionPill(
     focusRequester: FocusRequester? = null,
     primary: Boolean = false,
     exitLeftTo: FocusRequester? = null,
+    enabled: Boolean = true,
+    icon: (@Composable () -> Unit)? = null,
 ) {
-    Box(
+    val shape = RoundedCornerShape(28.dp)
+    Row(
         Modifier
             .tvFocusable(
-                onClick = onClick,
+                onClick = { if (enabled) onClick() },
                 focusRequester = focusRequester,
-                shape = RoundedCornerShape(28.dp),
+                shape = shape,
+                scaleWhenFocused = 1.05f,
                 exitLeftTo = exitLeftTo,
             )
-            .then(
-                if (primary) Modifier.background(TvAccent, RoundedCornerShape(28.dp))
-                else Modifier,
-            ),
+            .background(if (primary && enabled) TvAccent else BrandSecondary, shape)
+            .padding(horizontal = 22.dp, vertical = 11.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
+        icon?.invoke()
         Text(
             label,
-            fontSize = 24.sp,
+            fontSize = 16.sp,
             fontWeight = FontWeight.Medium,
-            color = if (primary) Color.Black else Color.White,
-            modifier = Modifier.padding(horizontal = if (primary) 32.dp else 28.dp, vertical = 14.dp),
+            maxLines = 1,
+            color = if (!enabled) Color(0xFF888888) else if (primary) Color.Black else Color.White,
         )
     }
 }
+
+/** The same button with its icon, for a row of actions. */
+@Composable
+fun TvActionPill(
+    label: String,
+    icon: @Composable () -> Unit,
+    focusRequester: FocusRequester? = null,
+    primary: Boolean = false,
+    enabled: Boolean = true,
+    onClick: () -> Unit,
+) = TvActionPill(label, onClick, focusRequester, primary, null, enabled, icon)
 
 /** The grid every TV page uses: fixed columns, overscan-inset, rail-aware. */
 @Composable
@@ -214,25 +242,31 @@ fun TvPosterGrid(
  * every option visible, one press each.
  */
 @Composable
-fun TvRefineChip(label: String, selected: Boolean, onClick: () -> Unit) {
-    Box(
+fun TvRefineChip(
+    label: String, selected: Boolean,
+    focusRequester: FocusRequester? = null,
+    exitLeftTo: FocusRequester? = null,
+    onFocused: () -> Unit = {},
+    onClick: () -> Unit,
+) {
+    val shape = RoundedCornerShape(24.dp)
+    Row(
         Modifier
             .tvFocusable(
-                onClick = onClick,
-                shape = RoundedCornerShape(24.dp),
-                scaleWhenFocused = 1.04f,
+                onClick = onClick, focusRequester = focusRequester, shape = shape,
+                scaleWhenFocused = 1.04f, onFocused = onFocused, exitLeftTo = exitLeftTo,
             )
-            .background(
-                if (selected) TvAccent else Color(0xFF1C1C1C),
-                RoundedCornerShape(24.dp),
-            )
-            .padding(horizontal = 20.dp, vertical = 10.dp),
+            .background(if (selected) BrandSelected else BrandSurfaceHigh, shape)
+            .padding(horizontal = 18.dp, vertical = 9.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
+        if (selected) Icon(Icons.Filled.Check, null, Modifier.size(16.dp), tint = Color.White)
         Text(
             label,
-            fontSize = 19.sp,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-            color = if (selected) Color.Black else Color.White,
+            fontSize = 15.sp,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+            color = Color.White,
         )
     }
 }

@@ -158,11 +158,11 @@ fun LibraryScreen(container: AppContainer, nav: Nav) {
             // (owner, Pixel). A scrollable row keeps each label on one line
             // and lets the bar pan, which is the M3 idiom for 4+ tabs.
             PrimaryScrollableTabRow(selectedTabIndex = tabIndex, edgePadding = 0.dp) {
-                Tab(selected = tabIndex == 0, onClick = { tabIndex = 0 }, text = { Text("Favorites") })
-                Tab(selected = tabIndex == 1, onClick = { tabIndex = 1 }, text = { Text("Continue") })
-                Tab(selected = tabIndex == 2, onClick = { tabIndex = 2 }, text = { Text("Playlists") })
-                Tab(selected = tabIndex == 3, onClick = { tabIndex = 3 }, text = { Text("History") })
-                Tab(selected = tabIndex == 4, onClick = { tabIndex = 4 }, text = { Text("Clips") })
+                LibraryTab("Favorites", tabIndex == 0) { tabIndex = 0 }
+                LibraryTab("Continue", tabIndex == 1) { tabIndex = 1 }
+                LibraryTab("Playlists", tabIndex == 2) { tabIndex = 2 }
+                LibraryTab("History", tabIndex == 3) { tabIndex = 3 }
+                LibraryTab("Clips", tabIndex == 4) { tabIndex = 4 }
             }
             if (tabIndex == 4) {
                 ClipsTab(container, clips)
@@ -409,3 +409,11 @@ private fun ClipsTab(container: AppContainer, clips: List<VideoClip>) {
         }
     }
 }
+
+/** The selected tab is white over its orange line; the others are quiet. */
+@Composable
+private fun LibraryTab(label: String, selected: Boolean, onClick: () -> Unit) = Tab(
+    selected = selected, onClick = onClick, text = { Text(label) },
+    selectedContentColor = MaterialTheme.colorScheme.onSurface,
+    unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+)

@@ -624,7 +624,12 @@ under its title, and the spare line of a one-line title falls below both.
 
 7.1a **Three buttons and one chip** (owner, 2026-12-16, the quiet cinematheque;
 tvOS-DESIGN §5.3). One **primary** per page, `.borderedProminent` tinted
-`Brand.primary`, never blue and never a category color. Everything else is neutral.
+`Brand.primary`, never blue and never a category color. Everything else is neutral:
+tabs, sidebar, toolbar icons, links and list icons are white, switches are orange.
+Say `.primaryButton()` / `.secondaryButton()` (`Components/ButtonRoles.swift`). The
+shell tints the app (`RootView`); where there is a sidebar that tint is a gray,
+because the selected row is filled with it and written on in white. Every control
+is at least 44pt to touch, and a symbol alone has an accessibility label.
 A chip is `ChipStyle`: neutral, inverted when it is on, 44pt to touch.
 
 7.1 **Brand vs semantic split is absolute** (Decision 013, tvOS-DESIGN §5.1).
