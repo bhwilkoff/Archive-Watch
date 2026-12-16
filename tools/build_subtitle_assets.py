@@ -406,53 +406,84 @@ def safe_dir(archive_id: str) -> str:
     return re.sub(r"[^A-Za-z0-9._-]", "_", archive_id)
 
 
-def build_for(item, session) -> str:
+def _fetch(url, session):
+    """(bytes, gone). `gone` is True only for an answer that says the file is not
+    there; an outage is (None, False), and condemns nothing."""
+    for attempt in range(3):                  # archive.org 503s under load; retry
+        try:
+            r = session.get(url, headers={"User-Agent": A.UA}, timeout=40)
+            if r.status_code == 200 and r.content.strip():
+                return r.content, False
+            if r.status_code not in (200, 429, 500, 502, 503, 504):
+                return None, r.status_code in (403, 404, 410)
+        except requests.RequestException:
+            pass
+        time.sleep(1.5 * (attempt + 1))       # linear backoff
+    return None, False
+
+
+def _readable(raw, c, item):
+    """(vtt, why): the file as we would publish it, or None and what is wrong."""
+    text, note = decode_subtitle(raw)         # BYTES, not r.text — see there
+    if text is None:
+        return None, f"unusable payload ({note})"
+    vtt = text if c["url"].lower().endswith(".vtt") else srt_to_vtt(text)
+    # A .vtt from upstream still gets normalized: several arrive with SRT
+    # comma timestamps, which a WebVTT parser rejects.
+    if "-->" in vtt and "," in vtt:
+        vtt = srt_to_vtt(vtt.split("\n\n", 1)[-1] if vtt.startswith("WEBVTT") else vtt)
+    vtt, _paced = pace_vtt(vtt)
+    ok, why = validate_vtt(vtt, item.get("runtimeSeconds") or 0, lang=c["lang"])
+    return (vtt, why) if ok else (None, why)
+
+
+def unchecked(item) -> bool:
+    """Carries a caption nobody has read: a source file with no published copy."""
+    return any(not c.get("vttURL") for c in item.get("captions") or [])
+
+
+def build_for(item, session, fetch=_fetch) -> str:
+    """Publish a checked copy of every caption that has none. A caption that
+    already has one is left exactly as it is: its file may carry a timing
+    correction its source does not."""
     caps = item.get("captions") or []
     if not caps or not item.get("downloadURL"):
         return "skip"
     sid = safe_dir(item["archiveID"])
     out = SUBS_DIR / sid
     base = f"{PAGES_BASE}/{sid}"
-    langs = []
+    kept, new, waiting = [], False, False
     for c in caps:
-        text = None
-        for attempt in range(3):              # archive.org 503s under load; retry
-            try:
-                r = session.get(c["url"], headers={"User-Agent": A.UA}, timeout=40)
-                if r.status_code == 200 and r.content.strip():
-                    # BYTES, not r.text — see decode_subtitle.
-                    text, note = decode_subtitle(r.content)
-                    if text is None:
-                        print(f"  [subs] {item['archiveID'][:38]} {c['lang']}: "
-                              f"unusable payload ({note})", flush=True)
-                    break
-                if r.status_code not in (429, 500, 502, 503, 504):
-                    break                     # a real 404/permission error: give up
-            except requests.RequestException:
-                pass
-            time.sleep(1.5 * (attempt + 1))   # linear backoff
-        if text is None:
+        if c.get("vttURL"):
+            kept.append(c)
             continue
-        vtt = text if c["url"].lower().endswith(".vtt") else srt_to_vtt(text)
-        # A .vtt from upstream still gets normalized: several arrive with SRT
-        # comma timestamps, which a WebVTT parser rejects.
-        if "-->" in vtt and "," in vtt:
-            vtt = srt_to_vtt(vtt.split("\n\n", 1)[-1] if vtt.startswith("WEBVTT") else vtt)
-        vtt, paced = pace_vtt(vtt)
-        if paced:
-            print(f"  [subs] {item['archiveID'][:38]} {c['lang']}: paced {paced} cues "
-                  "(overlap / too brief to read)", flush=True)
-        ok, why = validate_vtt(vtt, item.get("runtimeSeconds") or 0, lang=c["lang"])
-        if not ok:
-            print(f"  [subs] {item['archiveID'][:38]} {c['lang']}: rejected ({why})",
-                  flush=True)
-            continue
-        out.mkdir(parents=True, exist_ok=True)
         fname = f"{c['lang']}.vtt"
-        (out / fname).write_text(vtt, encoding="utf-8")
-        c["vttURL"] = f"{base}/{fname}"        # web reader uses this (CORS-OK)
-        langs.append((c["lang"], c.get("label") or c["lang"].upper(), fname))
-    if not langs:
+        existing = out / fname
+        if any(k.get("vttURL") == f"{base}/{fname}" for k in caps):
+            continue                          # that language is already published
+        if existing.exists():
+            # Published before the catalog recorded where: judge that copy, and
+            # never overwrite it with the uncorrected source.
+            vtt = existing.read_text(encoding="utf-8", errors="replace")
+            ok, why = validate_vtt(vtt, item.get("runtimeSeconds") or 0, lang=c["lang"])
+            vtt = vtt if ok else None
+        else:
+            raw, gone = fetch(c["url"], session)
+            if raw is None and not gone:
+                waiting = True                # an outage: ask again next time
+                kept.append(c)
+                continue
+            vtt, why = _readable(raw, c, item) if raw else (None, "the file is gone")
+        if vtt is None:
+            print(f"  [subs] {item['archiveID'][:38]} {c['lang']}: rejected ({why})", flush=True)
+            continue
+        if not existing.exists():
+            out.mkdir(parents=True, exist_ok=True)
+            existing.write_text(vtt, encoding="utf-8")
+        c["vttURL"] = f"{base}/{fname}"       # every client reads this
+        kept.append(c)
+        new = True
+    if not kept:
         # Nothing usable survived validation. Drop the claim entirely: a caption
         # entry with no playable file gives the viewer a CC button that shows
         # nothing, which is worse than no button at all — and reads to them as
@@ -460,16 +491,18 @@ def build_for(item, session) -> str:
         item.pop("captions", None)
         item.pop("subtitleHLS", None)
         return "empty"
-    # Keep only the tracks that were actually written and validated.
-    kept = {l for l, _lbl, _f in langs}
-    item["captions"] = [c for c in caps if c.get("lang") in kept and c.get("vttURL")]
-    master, video, subs = hls_manifests(item["downloadURL"], item.get("runtimeSeconds") or 0, langs)
-    (out / "master.m3u8").write_text(master, encoding="utf-8")
-    (out / "video.m3u8").write_text(video, encoding="utf-8")
-    for lang, body in subs.items():
-        (out / f"subs.{lang}.m3u8").write_text(body, encoding="utf-8")
-    item["subtitleHLS"] = f"{base}/master.m3u8"   # Apple reader uses this
-    return "built"
+    item["captions"] = kept
+    langs = [(c["lang"], c.get("label") or c["lang"].upper(), f"{c['lang']}.vtt")
+             for c in kept if (c.get("vttURL") or "").startswith(base + "/")]
+    if new and langs:
+        master, video, subs = hls_manifests(item["downloadURL"], item.get("runtimeSeconds") or 0, langs)
+        (out / "master.m3u8").write_text(master, encoding="utf-8")
+        (out / "video.m3u8").write_text(video, encoding="utf-8")
+        for lang, body in subs.items():
+            (out / f"subs.{lang}.m3u8").write_text(body, encoding="utf-8")
+        item["subtitleHLS"] = f"{base}/master.m3u8"   # Apple reader uses this
+        item["subtitleBuiltAt"] = time.strftime("%Y-%m-%d", time.gmtime())
+    return "built" if new else "waiting" if waiting else "trimmed"
 
 
 def main() -> int:
@@ -497,7 +530,7 @@ def main() -> int:
 
     targets = [i for i in items if (i.get("captions") and i.get("downloadURL")
                                     and not i.get("excluded")
-                                    and not i.get("subtitleHLS"))]
+                                    and unchecked(i))]
     targets.sort(key=lambda i: i.get("popularityScore") or 0, reverse=True)
     if args.limit:
         targets = targets[:args.limit]

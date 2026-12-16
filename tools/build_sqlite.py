@@ -56,7 +56,8 @@ FEATURED = REPO / "featured.json"
 # isAdult is computed at build time so the app filters via a WHERE clause
 # instead of scanning each item's collections at runtime.
 LEDGER_FIELDS = frozenset({"colorTried", "codecProbeTried", "coverTried",
-                           "wpSynopsisTried", "wdPosterTried", "tmdbFillTried"})
+                           "wpSynopsisTried", "wdPosterTried", "tmdbFillTried",
+                           "subtitleBuiltAt"})
 
 
 def _slim_for_blob(it):

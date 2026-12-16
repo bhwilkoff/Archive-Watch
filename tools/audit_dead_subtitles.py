@@ -23,7 +23,7 @@ Usage (inside the fetch/publish wrap):
   python tools/audit_dead_subtitles.py [--limit N] [--workers 8] [--apply]
   python tools/catalog_release.py publish
 """
-import argparse, json, urllib.error, urllib.request
+import argparse, datetime, json, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 from subtitle_asset import published_vtt_url
@@ -40,6 +40,16 @@ def vtt_url(item):
 
 def master_url(archive_id):
     return f"https://archivewatch.org/subs/{archive_id}/master.m3u8"
+
+
+def just_built(item, today=None):
+    """Published to the release but perhaps not deployed yet. A 404 in the first
+    two days is the website catching up, not a dead file."""
+    today = today or datetime.datetime.now(datetime.timezone.utc).date()
+    try:
+        return (today - datetime.date.fromisoformat(item.get("subtitleBuiltAt") or "")).days < 2
+    except ValueError:
+        return False
 
 
 def probe(item):
@@ -67,7 +77,7 @@ def main():
     with open(CATALOG) as f:
         catalog = json.load(f)
     targets = [i for i in catalog["items"]
-               if i.get("subtitleHLS") and not i.get("excluded")]
+               if i.get("subtitleHLS") and not i.get("excluded") and not just_built(i)]
     # Items this audit condemned BEFORE are re-probed, or the marker is
     # permanent by construction: the target set is "has subtitleHLS", and the
     # first thing a condemnation does is remove it. That is how 35 healthy
