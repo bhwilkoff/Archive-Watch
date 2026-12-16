@@ -272,3 +272,5 @@ when a person could use every control on it.
 - **Seen** on Google TV (Home, Library, Detail, Channels, Surprise, Collections, Search) and
   Fire TV (Home, Collections, Browse, Detail). **Not seen**: Series, Party Play, Share, a
   shared list, Join a room, the filter panel and the era row at the new sizes.
+- The suite is a fixed list: `nasa_titles` and `genre_names` were not in it and now are
+  (86/86 in a clean checkout). App checks: **run `tools/run_app_checks.sh` before every push.**
