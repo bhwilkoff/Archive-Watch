@@ -80,16 +80,16 @@ struct StudioTVHealth: View {
                     .fill(isLive ? Color.red : Color.gray)
                     .frame(width: 18, height: 18)
                 Text(health.showState.label)
-                    .font(.system(size: 34, weight: .bold))
+                    .font(.system(size: TVType.heading, weight: .bold))
                 Text("\(kbps) kbps")
-                    .font(.system(size: 30, weight: .medium))
+                    .font(.system(size: TVType.body, weight: .medium))
                     .monospacedDigit()
                     .foregroundStyle(.white.opacity(0.75))
                 // §D27 — how many are watching, once the platform says so.
                 if let n = StudioSession.shared.audienceCount {
                     Label(n == 1 ? "1 watching" : "\(n.formatted()) watching",
                           systemImage: "person.2.fill")
-                        .font(.system(size: 30, weight: .medium))
+                        .font(.system(size: TVType.body, weight: .medium))
                         .monospacedDigit()
                         .foregroundStyle(.white.opacity(0.75))
                 }
@@ -102,13 +102,13 @@ struct StudioTVHealth: View {
             // proved. Not shipped: a host has no use for it.
             #if DEBUG
             Text("audio: \(health.audioSessionState)")
-                .font(.system(size: 26, weight: .medium))
+                .font(.system(size: TVType.body, weight: .medium))
                 .foregroundStyle(.white.opacity(0.7))
             // A television cannot reach the bench destination that gates the
             // machine-readable health line (owner item 8a), so the encoder's
             // identity is put on the GLASS where a screenshot can read it.
             Text("encoder: \(health.encoderIsHardware.map { $0 ? "hardware" : "SOFTWARE" } ?? "-")")
-                .font(.system(size: 26, weight: .medium))
+                .font(.system(size: TVType.body, weight: .medium))
                 .foregroundStyle(.white.opacity(0.7))
             #endif
             // §5's adaptive step, on its OWN line.
@@ -125,7 +125,7 @@ struct StudioTVHealth: View {
                     Image(systemName: "speedometer")
                     Text(note)
                 }
-                .font(.system(size: 27, weight: .medium))
+                .font(.system(size: TVType.body, weight: .medium))
                 .foregroundStyle(.white.opacity(0.85))
             }
             if let problem {
@@ -133,7 +133,7 @@ struct StudioTVHealth: View {
                     Image(systemName: "exclamationmark.triangle.fill")
                     Text(problem)
                 }
-                .font(.system(size: 29, weight: .medium))     // §4's floor
+                .font(.system(size: TVType.body, weight: .medium))     // §4's floor
                 // Marquee orange, the brand's own accent — chrome, not
                 // content meaning (CLAUDE.md's split). tvOS has no `Brand`
                 // helper; the rest of this target uses Color(hex:).

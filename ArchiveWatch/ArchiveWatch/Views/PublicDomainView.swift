@@ -43,10 +43,10 @@ struct PublicDomainView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Public Domain Day")
-                .font(.system(size: 57, weight: .heavy, design: .serif))
+                .font(.system(size: TVType.title, weight: .heavy, design: .serif))
                 .foregroundStyle(.white)
             Text("The Class of \(verbatimYear(pubYear)) — works that entered the U.S. public domain on January 1, \(verbatimYear(entryYear)).")
-                .font(.system(size: 26))
+                .font(.system(size: TVType.body))
                 .foregroundStyle(.white.opacity(0.7))
         }
     }
@@ -58,7 +58,7 @@ struct PublicDomainView: View {
                     let on = ey == entryYear
                     Button { entryYear = ey } label: {
                         Text(verbatimYear(ey))
-                            .font(.system(size: 24, weight: .semibold))
+                            .font(.system(size: TVType.meta, weight: .semibold))
                             .padding(.horizontal, 22).padding(.vertical, 12)
                     }
                     .buttonStyle(PDYearChipStyle(isOn: on))
@@ -73,7 +73,7 @@ struct PublicDomainView: View {
     private var grid: some View {
         if items.isEmpty {
             Text("No titles from \(verbatimYear(pubYear)) in the catalog yet.")
-                .font(.system(size: 24))
+                .font(.system(size: TVType.meta))
                 .foregroundStyle(.white.opacity(0.5))
                 .padding(.top, 40)
         } else {

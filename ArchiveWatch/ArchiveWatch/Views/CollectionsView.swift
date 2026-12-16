@@ -32,7 +32,7 @@ struct CollectionsView: View {
             VStack(alignment: .leading, spacing: 32) {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Collections")
-                        .scaledFont(54, weight: .heavy, design: .serif)
+                        .scaledFont(TVType.title, weight: .heavy, design: .serif)
                         .foregroundStyle(.white)
                 }
                 .padding(.horizontal, 80)
@@ -74,8 +74,11 @@ struct CollectionCard: View {
                 .clipped()
 
             LinearGradient(
-                colors: [.clear, .black.opacity(0.65), .black.opacity(0.95)],
-                startPoint: .center, endPoint: .bottom
+                // Dark by the first line of text, which sits a third of the way
+                // down: the posters' own lettering read through the titles.
+                stops: [.init(color: .clear, location: 0.1), .init(color: .black.opacity(0.8), location: 0.45),
+                        .init(color: .black.opacity(0.97), location: 1)],
+                startPoint: .top, endPoint: .bottom
             )
 
             VStack(alignment: .leading, spacing: 10) {
@@ -84,18 +87,18 @@ struct CollectionCard: View {
                         .fill(data.accent)
                         .frame(width: 32, height: 4)
                     Text("\(data.itemCount) titles")
-                        .font(.system(size: 19, weight: .semibold))
+                        .font(.system(size: TVType.meta, weight: .semibold))
                         .foregroundStyle(.white.opacity(0.85))
                 }
                 // Two lines, never shrunk: a long collection name was cut to
                 // one line and scaled down (the Mac and iPhone let it wrap).
                 Text(data.title)
-                    .font(.system(size: 38, weight: .heavy, design: .serif))
+                    .font(.system(size: TVType.heading, weight: .heavy, design: .serif))
                     .foregroundStyle(.white)
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(data.blurb)
-                    .font(.system(size: 23, weight: .regular))
+                    .font(.system(size: TVType.meta, weight: .regular))
                     .foregroundStyle(.white.opacity(0.75))
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)

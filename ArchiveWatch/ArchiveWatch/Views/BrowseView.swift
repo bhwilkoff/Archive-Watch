@@ -220,7 +220,7 @@ struct BrowseView: View {
                 HStack(alignment: .center, spacing: 20) {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(headline)
-                            .scaledFont(54, weight: .heavy, design: .serif)  // #6: match every other page
+                            .scaledFont(TVType.title, weight: .heavy, design: .serif)  // #6: match every other page
                             .foregroundStyle(.white)
                             .lineLimit(1).minimumScaleFactor(0.7)
                         Text(subtitle)
@@ -341,7 +341,7 @@ struct PillSelectRow<T: Hashable>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(title)
-                .scaledFont(24, weight: .bold)
+                .scaledFont(TVType.meta, weight: .bold)
                 .foregroundStyle(.white.opacity(0.85))
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 14) {
@@ -421,14 +421,13 @@ struct CompactTile: View {
                 // PosterTile): a grid centers its cells, so Voyage to the
                 // Planet rode higher and The Pink Panther (no year) lower.
                 Text(item.title)
-                    .scaledFont(19, weight: .semibold)
+                    .scaledFont(TVType.meta, weight: .semibold)
                     .foregroundStyle(.white)
                     .lineLimit(2, reservesSpace: true)
                     .multilineTextAlignment(.leading)
-                    .minimumScaleFactor(0.78)
                     .truncationMode(.tail)
                 Text(verbatim: item.year.map(String.init) ?? " ")
-                    .scaledFont(17, weight: .regular)
+                    .scaledFont(TVType.meta, weight: .regular)
                     .foregroundStyle(.white.opacity(0.55))
                     .accessibilityHidden(item.year == nil)
             }

@@ -51,12 +51,15 @@ final class WatchProgress {
     /// One wording for Continue Watching on every Apple platform.
     var remainingLabel: String {
         if durationSeconds > 0 {
-            let m = max(0, Int(durationSeconds - positionSeconds)) / 60
+            let m = minutes(durationSeconds - positionSeconds)
             if m >= 60 { return "\(m / 60)h \(m % 60)m left" }
             return "\(m)m left"
         }
-        return "\(Int(positionSeconds) / 60)m watched"
+        return "\(minutes(positionSeconds))m watched"
     }
+
+    /// Rounded up: a film with forty seconds to go read "0m left".
+    private func minutes(_ seconds: Double) -> Int { max(1, Int((seconds / 60).rounded(.up))) }
 
     var isComplete: Bool {
         guard durationSeconds > 0 else { return false }

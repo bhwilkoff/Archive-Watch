@@ -767,11 +767,22 @@ struct Series: Decodable, Sendable, Hashable, Identifiable {
     let networks: [String]
     let creator: String?
     let cast: [Catalog.CastMember]?   // from TVmaze (tools/enrich_tv_cast.py)
-    let seasons: [Season]
+    private let fileSeasons: [Season]
     let episodesCount: Int?
     /// Total episodes in the canonical run (TVmaze), vs `episodesCount` which
     /// is how many we actually have playable. Drives the "X of Y" affordance.
     let canonicalEpisodesCount: Int?
+
+    /// Specials (season 0) after the numbered seasons: the page opened on them.
+    var seasons: [Season] {
+        fileSeasons.filter { $0.seasonNumber != 0 } + fileSeasons.filter { $0.seasonNumber == 0 }
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case version, seriesID, title, yearStart, yearEnd, overview, posterURL, backdropURL, genres
+        case networks, creator, cast, episodesCount, canonicalEpisodesCount
+        case fileSeasons = "seasons"
+    }
 
     var id: String { seriesID }
     var posterURLParsed: URL? { posterURL.flatMap(URL.init(string:)) }
@@ -807,7 +818,7 @@ struct Season: Decodable, Sendable, Hashable {
     let episodes: [Episode]
 
     var displayTitle: String {
-        if let n = seasonNumber { return "Season \(n)" }
+        if let n = seasonNumber { return n == 0 ? "Specials" : "Season \(n)" }
         return "More Episodes"
     }
 }

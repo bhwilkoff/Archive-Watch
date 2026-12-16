@@ -103,6 +103,8 @@ class EditorialRepository(
         return withContext(Dispatchers.IO) {
             fetch("$RAW_BASE/series/${Uri.encode(slug)}.json")?.let {
                 runCatching { json.decodeFromString<SeriesDetail>(it) }.getOrNull()
+                    // Specials (season 0) last: the page opened on them.
+                    ?.let { d -> d.copy(seasons = d.seasons.sortedBy { it.seasonNumber == 0 }) }
             }?.also { seriesCache[slug] = it }
         }
     }

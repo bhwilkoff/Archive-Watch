@@ -105,7 +105,7 @@ struct CircleIconStyle: ButtonStyle {
         var body: some View {
             configuration.label
                 .labelStyle(.iconOnly)
-                .font(.system(size: 34, weight: .medium))
+                .font(.system(size: TVType.heading, weight: .medium))
                 .foregroundStyle(isOn ? Brand.primary : isFocused ? .black : .white)
                 .frame(width: CircleIconStyle.diameter, height: CircleIconStyle.diameter)
                 .background(Color.white.opacity(isFocused ? 1 : 0.16), in: Circle())

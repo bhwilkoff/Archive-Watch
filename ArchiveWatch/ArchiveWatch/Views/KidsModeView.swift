@@ -53,7 +53,7 @@ struct KidsModeView: View {
                 if characters.isEmpty && collections.isEmpty {
                     Text(store.hiddenCategories.contains("animation")
                          ? "Animation is hidden in Settings." : "Loading cartoons…")
-                        .scaledFont(30, weight: .bold, design: .rounded)
+                        .scaledFont(TVType.body, weight: .bold, design: .rounded)
                         .foregroundStyle(.white.opacity(0.85))
                         .padding(.horizontal, 80)
                 }
@@ -85,7 +85,7 @@ struct KidsModeView: View {
         HStack(alignment: .center, spacing: 28) {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Cartoons!")
-                    .scaledFont(72, weight: .black, design: .rounded)
+                    .scaledFont(TVType.display, weight: .black, design: .rounded)
                     .foregroundStyle(.white)
                     .shadow(color: .black.opacity(0.25), radius: 6, y: 3)
             }
@@ -158,7 +158,7 @@ private struct KidsRow<Content: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             Text(title)
-                .scaledFont(34, weight: .heavy, design: .rounded)
+                .scaledFont(TVType.heading, weight: .heavy, design: .rounded)
                 .foregroundStyle(.white)
                 .padding(.horizontal, 80)
             ScrollView(.horizontal, showsIndicators: false) {
@@ -199,7 +199,7 @@ private struct KidsTile: View {
                 .shadow(color: .black.opacity(0.35), radius: 10, y: 6)
 
             Text(title)
-                .scaledFont(26, weight: .heavy, design: .rounded)
+                .scaledFont(TVType.body, weight: .heavy, design: .rounded)
                 .foregroundStyle(.white)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
@@ -222,7 +222,7 @@ private struct KidsGroupView: View {
             VStack(alignment: .leading, spacing: 28) {
                 HStack(spacing: 28) {
                     Text(group.title)
-                        .scaledFont(54, weight: .black, design: .rounded)
+                        .scaledFont(TVType.title, weight: .black, design: .rounded)
                         .foregroundStyle(.white)
                     Button { onPlay(group.items.shuffled()) } label: {
                         Label("Play All", systemImage: "play.fill")
@@ -268,7 +268,7 @@ private struct KidsPoster: View {
                 .clipShape(RoundedRectangle(cornerRadius: 18))
                 .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(.white.opacity(0.7), lineWidth: 4))
             Text(item.title)
-                .scaledFont(19, weight: .bold, design: .rounded)
+                .scaledFont(TVType.meta, weight: .bold, design: .rounded)
                 .foregroundStyle(.white)
                 .lineLimit(2)
                 .multilineTextAlignment(.center)

@@ -73,7 +73,7 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] B4 tvOS TV Shows: the header wraps the count under the title. seen
 - [x] B5 tvOS: primary buttons blue on Playlist and sheets, category-colored on Detail. code
 - [x] B6 tvOS Channels: unlabeled blocks; 14-19pt text. seen
-- [ ] B7 tvOS Continue Watching: cards of two heights. seen
+- [x] B7 tvOS Continue Watching: cards of two heights. seen
 - [x] B8 iOS: poster grid minimum 110 under a 120 tile (2 columns at 375pt, 4pt gaps at 390pt). code
 - [x] B9 iOS: Detail shelves clipped at the margin; targets under 44pt; three icon buttons with no label. code
 - [ ] B10 (only the Season menu open) Android phone: selected chips use Material's default purple-grey; facet menus are bare text; Play has no gap after its icon. code
@@ -82,8 +82,8 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] B13 Android TV Search: SPACE and DEL are squashed flat; "No titles match" on the first letter. seen
 - [x] B14 Android TV posters: captions of one and two lines stagger the year line. seen
 - [x] B15 All apps: a series opened on "Play S0, E0" (season 0 is TVmaze's specials; 898 of 10,044 episodes). seen
-- [ ] B16 tvOS Library: "Favorites" is set larger than the page title "Library". seen
-- [ ] B17 tvOS: the category chip covers the title on many posters (Library, Movies, Public Domain Day). seen
+- [x] B16 tvOS Library: "Favorites" is set larger than the page title "Library". seen
+- [x] B17 tvOS: the category chip covers the title on many posters (Library, Movies, Public Domain Day). seen
 
 - [x] B18 Android TV: Version wraps to a second row of one; page titles are 14sp on Library. seen
 - [ ] B19 Android phone Library: "Clips" is cut off at the edge of the tab row. seen
@@ -94,7 +94,9 @@ sizes or opacity steps. Each screen therefore made its own:
 - [ ] B22 Android: Public Domain Day opens only from a row far down Home; Apple has it in Surprise. seen
 - [x] B23 Android phone: the Home hero was black just after a launch. Not a defect: the log has the picture up 1.4 s after the app starts loading Home.
 - [ ] B26 Apple TV, iPhone, Mac: a channel made while the guide is arranged joins its end, off the page; go to it, as Android now does. code
-- [ ] B24 All platforms: Continue Watching says "0m left" on a film with under a minute to go. seen on Google TV
+- [x] B24 All platforms: Continue Watching says "0m left" on a film with under a minute to go. seen on Google TV
+- [ ] B27 Apple TV Settings: the rows run wider than the page title's margin. seen
+- [ ] B28 Cast who play themselves read twice ("Ozzie Nelson / Ozzie Nelson"). seen
 - [ ] B25 Android TV: Home took 16 to 30 s to appear on the Google TV and Channels as long (debug build; 6.3 s of it opening the catalog). Measure the release build before judging it. seen
 
 ### C. States and honesty
@@ -314,3 +316,16 @@ when a person could use every control on it.
 - A compilation's files take the dates its description lists (100 cartoons had all read
   1907). 29 have a printed renewal and are down until each expires (Decision 179).
 - `tools/test_bundle_match.py`; pipeline tests 87/87.
+
+### Tick 14, 2026-12-16: one type ramp on Apple TV (1.49.15)
+- Thirty text sizes became the five of tvOS-DESIGN §4.1; `test_tv_type_scale.py` now guards
+  both televisions. Poster titles went from 19pt to 23, section headings from 57 to 38,
+  under the page title instead of over it; no dot before one, no title shrunk to fit.
+- Nothing over a poster but the watched mark (§6.0a). Continue Watching cards are one size,
+  the time left under the title, rounded up on every app ("1m left", never "0m").
+- Collections' names stand on a dark ground; era tiles are neutral; a series' years and
+  episode count keep one line; season 0 is "Specials" and comes last, on every app.
+- **Seen** on the Apple TV: Home, Movies, TV Shows, Collections, Library, Search, Surprise,
+  Settings, Detail, reviews, Series, Cartoons, Party Play, a playlist. Google TV: the time
+  left. **Not seen**: Full text, Subtitles, Versions, Share, Go Live and Mixer at the new
+  sizes; era tiles; "Specials" on a phone.

@@ -70,7 +70,7 @@ struct JoinRoomTV: View {
                     let ch = i < typed.count
                         ? String(Array(typed)[i]) : ""
                     Text(ch.isEmpty ? " " : ch)
-                        .font(.system(size: 78, weight: .bold, design: .monospaced))
+                        .font(.system(size: TVType.display, weight: .bold, design: .monospaced))
                         .frame(width: 96, height: 120)
                         .background(.white.opacity(ch.isEmpty ? 0.06 : 0.14),
                                     in: .rect(cornerRadius: 14))
@@ -93,7 +93,7 @@ struct JoinRoomTV: View {
                                 append(ch)
                             } label: {
                                 Text(String(ch))
-                                    .font(.system(size: 34, weight: .semibold, design: .monospaced))
+                                    .font(.system(size: TVType.heading, weight: .semibold, design: .monospaced))
                                     .frame(width: 84, height: 74)
                             }
                             // NEVER `.plain` on tvOS (it destroys focusability).

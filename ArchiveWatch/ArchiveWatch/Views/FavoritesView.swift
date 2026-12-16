@@ -42,7 +42,7 @@ struct FavoritesView: View {
         ScrollView(.vertical, showsIndicators: false) {
             VStack(alignment: .leading, spacing: 28) {
                 Text("Library")
-                    .font(.system(size: 54, weight: .heavy, design: .serif))
+                    .font(.system(size: TVType.title, weight: .heavy, design: .serif))
                     .foregroundStyle(.white)
                     .padding(.horizontal, 80)
                     .padding(.top, 24)
@@ -63,10 +63,10 @@ struct FavoritesView: View {
                 } else {
                     HStack(alignment: .firstTextBaseline, spacing: 16) {
                         Text("Favorites")
-                            .font(.title2.bold())
+                            .font(.system(size: TVType.heading, weight: .semibold))
                             .foregroundStyle(.white)
                         Text("\(items.count)")
-                            .font(.title3)
+                            .font(.system(size: TVType.body))
                             .foregroundStyle(.white.opacity(0.45))
                     }
                     .padding(.horizontal, 80)

@@ -166,7 +166,11 @@ active, with a visible exit + Back (§9). Channels, Cartoon, Party, Screensaver.
 
 4.1 **Six levels, period.** Three weights × two sizes, on the tvOS ramp
 (76/57/38/29/23). Body floor 29pt; never below 23pt. A seventh level is refused —
-refactor (CLAUDE.md density rule). Use the playbook's tokens, never hardcode.
+refactor (CLAUDE.md density rule). Use the tokens (`TVType`), never a number:
+`tools/test_tv_type_scale.py` refuses one (2026-12-16: there were thirty sizes; a
+poster's title was 19pt, its tag 15, and a section heading outsized its page's
+title). Page titles are `.title`, every row's heading `.heading` semibold, with no
+colored dot before it. An icon may have its own size.
 
 4.1a **Reading surfaces follow Text Size** (tvOS 27 Dynamic Type, 2026-09-28).
 Detail, the series page, the full-text page, Subtitles, Choose Version and the
@@ -257,6 +261,13 @@ five and four beside an open panel.
 ---
 
 ## §6 — Focus contract (binding; APIs in playbook §2)
+
+6.0a **Nothing is printed over a poster but the watched mark** (2026-12-16). The
+kind ("SHORT", "SILENT") covered the title on many posters and no other app had it;
+runtime and the page say it. A Continue Watching card is one size, 320 × 180, for
+every kind: a still fills it, a poster is shown whole (Decision 097), the bar is on
+the card and the time left is under the title, rounded up, never "0m left". Era
+tiles are neutral: the category colors mean a kind of film (Decision 013).
 
 6.1 The five unbreakable rules hold everywhere: dark-first/29pt/90×60 safe area ·
 Back sacred · full reachability · **never `.buttonStyle(.plain)`** · preserve

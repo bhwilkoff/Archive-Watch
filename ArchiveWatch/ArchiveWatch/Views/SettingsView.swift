@@ -29,7 +29,7 @@ struct SettingsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text("Settings")
-                .font(.system(size: 54, weight: .heavy, design: .serif))
+                .font(.system(size: TVType.title, weight: .heavy, design: .serif))
                 .foregroundStyle(.white)
                 .padding(.horizontal, 80)
                 .padding(.top, 40)
@@ -226,7 +226,7 @@ struct SettingsView: View {
         Section {
             HStack(spacing: 16) {
                 Text("TMDB")
-                    .font(.system(size: 22, weight: .heavy, design: .rounded))
+                    .font(.system(size: TVType.meta, weight: .heavy, design: .rounded))
                     .foregroundStyle(.white)
                     .padding(.horizontal, 12).padding(.vertical, 6)
                     .background(
@@ -392,7 +392,7 @@ struct AppleSignInButtonStyle: ButtonStyle {
         @Environment(\.isFocused) private var isFocused
         var body: some View {
             configuration.label
-                .font(.system(size: 26, weight: .semibold))
+                .font(.system(size: TVType.body, weight: .semibold))
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 18)

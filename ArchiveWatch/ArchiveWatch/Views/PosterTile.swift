@@ -45,11 +45,10 @@ struct PosterTile: View {
                 // a film with no year sat lower than its row (Voyage to the
                 // Planet, The Pink Panther on Kitchen; the Mac's v1.42.804).
                 Text(item.title)
-                    .scaledFont(19, weight: .semibold)
+                    .scaledFont(TVType.meta, weight: .semibold)
                     .foregroundStyle(.white)
                     .lineLimit(2, reservesSpace: true)
                     .multilineTextAlignment(.leading)
-                    .minimumScaleFactor(0.78)
                     .truncationMode(.tail)
                 HStack(spacing: 8) {
                     if let year = item.year { Text(String(year)) }
@@ -61,7 +60,7 @@ struct PosterTile: View {
                         Text(verbatim: " ").accessibilityHidden(true)
                     }
                 }
-                .scaledFont(17, weight: .regular)
+                .scaledFont(TVType.meta, weight: .regular)
                 .foregroundStyle(.white.opacity(0.55))
             }
             .frame(width: cardWidth, alignment: .leading)
@@ -126,17 +125,6 @@ struct PosterArt: View {
                 )
             }
             posterOverlay
-            if let chip = categoryChipLabel {
-                Text(chip.uppercased())
-                    .font(.system(size: 15, weight: .bold))
-                    .tracking(1.4)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(.black.opacity(0.6))
-                    .foregroundStyle(.white)
-                    .clipShape(Capsule())
-                    .padding(10)
-            }
         }
         .frame(width: width, height: height)
         .clipShape(RoundedRectangle(cornerRadius: 8))
@@ -160,19 +148,6 @@ struct PosterArt: View {
                         placeholder: .clear,
                         onLoadFailed: { stage = 1; posterShown = false },
                         onLoaded: { posterShown = true })
-        }
-    }
-
-    private var categoryChipLabel: String? {
-        switch item.contentType {
-        case "tv-series", "tv-special": return "TV"
-        case "silent-film":             return "Silent"
-        case "animation":               return "Animation"
-        case "newsreel":                return "Newsreel"
-        case "documentary":             return "Doc"
-        case "ephemeral":               return "Ephemeral"
-        case "short-film":              return "Short"
-        default:                        return nil
         }
     }
 

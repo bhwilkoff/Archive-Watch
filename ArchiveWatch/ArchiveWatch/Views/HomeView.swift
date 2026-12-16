@@ -101,7 +101,7 @@ struct HomeView: View {
                 if !directorPayloads.isEmpty {
                     VStack(alignment: .leading, spacing: 48) {
                         Text("Directors")
-                            .font(.title.bold())
+                            .font(.system(size: TVType.heading, weight: .semibold))
                             .foregroundStyle(.white)
                             .padding(.horizontal, 80)
                         ForEach(directorPayloads) { payload in
@@ -422,11 +422,11 @@ struct HeroBanner: View {
     private var heroOverlay: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(categoryLabel.uppercased())
-                .scaledFont(15, weight: .bold)
+                .scaledFont(TVType.meta, weight: .bold)
                 .tracking(2.2)
                 .foregroundStyle(store.accentColor(forCategory: categoryID))
             Text(item.title)
-                .scaledFont(64, weight: .heavy, design: .serif)
+                .scaledFont(TVType.title, weight: .heavy, design: .serif)
                 .foregroundStyle(.white)
                 .lineLimit(2)
                 .minimumScaleFactor(0.55)
@@ -438,7 +438,7 @@ struct HeroBanner: View {
                 if let r = item.runtimeSeconds, r > 0 { Text(formatRuntime(r)) }
                 if let byline = item.byline { Text(byline) }
             }
-            .scaledFont(25, weight: .regular)
+            .scaledFont(TVType.meta, weight: .regular)
             .foregroundStyle(.white.opacity(0.85))
         }
         .frame(maxWidth: 1200, alignment: .leading)
@@ -511,14 +511,9 @@ struct ShelfRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 12) {
-                    Circle()
-                        .fill(store.accentColor(forCategory: shelf.category))
-                        .frame(width: 10, height: 10)
-                    Text(shelf.title)
-                        .font(.title2.bold())
-                        .foregroundStyle(.white)
-                }
+                Text(shelf.title)
+                    .font(.system(size: TVType.heading, weight: .semibold))
+                    .foregroundStyle(.white)
                 if let subtitle = shelf.subtitle {
                     Text(subtitle)
                         .font(.callout)
@@ -563,7 +558,7 @@ struct CategoryTilesRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Browse by Category")
-                .font(.title2.bold())
+                .font(.system(size: TVType.heading, weight: .semibold))
                 .foregroundStyle(.white)
                 .padding(.horizontal, 80)
 
@@ -605,7 +600,7 @@ struct CategoryTile: View {
                     .foregroundStyle(.white.opacity(0.9))
                 Spacer(minLength: 0)
                 Text(category.displayName)
-                    .font(.system(size: 23, weight: .semibold))
+                    .font(.system(size: TVType.meta, weight: .semibold))
                     .foregroundStyle(.white)
                     .lineLimit(2)
                     .minimumScaleFactor(0.85)
@@ -645,7 +640,7 @@ struct DecadeTilesRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Browse by Era")
-                .font(.title2.bold())
+                .font(.system(size: TVType.heading, weight: .semibold))
                 .foregroundStyle(.white)
                 .padding(.horizontal, 80)
 
@@ -675,41 +670,40 @@ struct DecadeTile: View {
     let decade: Int
     let count: Int
 
-    private var era: (label: String, accent: Color) {
+    private var era: String {
         switch decade {
-        case ..<1910:     return ("Earliest",   Color(hex: "#C9A66B") ?? .brown)
-        case 1910...1927: return ("Silent Era", Color(hex: "#C9A66B") ?? .brown)
-        case 1928...1939: return ("Pre-Code",   Color(hex: "#FF5C35") ?? .orange)
-        case 1940...1949: return ("Wartime",    Color(hex: "#8A8F98") ?? .gray)
-        case 1950...1959: return ("Atomic Age", Color(hex: "#2D5BFF") ?? .blue)
-        case 1960...1969: return ("New Wave",   Color(hex: "#FF4D8D") ?? .pink)
-        case 1970...1979: return ("Analog",     Color(hex: "#7C5BBA") ?? .purple)
-        case 1980...1989: return ("Home Video", Color(hex: "#3FA796") ?? .teal)
-        default:          return ("Modern",     Color(hex: "#E8A317") ?? .yellow)
+        case ..<1910:     return "Earliest"
+        case 1910...1927: return "Silent Era"
+        case 1928...1939: return "Pre-Code"
+        case 1940...1949: return "Wartime"
+        case 1950...1959: return "Atomic Age"
+        case 1960...1969: return "New Wave"
+        case 1970...1979: return "Analog"
+        case 1980...1989: return "Home Video"
+        default:          return "Modern"
         }
     }
 
     var body: some View {
         ZStack(alignment: .bottomLeading) {
-            LinearGradient(
-                colors: [era.accent.opacity(0.9), era.accent.mix(with: .black, 0.5)],
-                startPoint: .topLeading, endPoint: .bottomTrailing
-            )
+            // Neutral: the category colors mean a kind of film, not a decade
+            // (Decision 013).
+            Color(white: 0.14)
             VStack(alignment: .leading, spacing: 6) {
                 // verbatim: SwiftUI's LocalizedStringKey interpolation formats an
                 // Int with locale grouping → "1,960s"; verbatim keeps it "1960s".
                 Text(verbatim: "\(decade)s")
-                    .font(.system(size: 48, weight: .black, design: .serif))
+                    .font(.system(size: TVType.title, weight: .black, design: .serif))
                     .foregroundStyle(.white)
-                Text(era.label.uppercased())
-                    .font(.system(size: 15, weight: .bold))
+                Text(era.uppercased())
+                    .font(.system(size: TVType.meta, weight: .bold))
                     .tracking(1.8)
                     .foregroundStyle(.white.opacity(0.9))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
                 Spacer(minLength: 0)
                 Text("\(count) titles")
-                    .font(.system(size: 19, weight: .regular))
+                    .font(.system(size: TVType.meta, weight: .regular))
                     .foregroundStyle(.white.opacity(0.75))
             }
             .padding(22)

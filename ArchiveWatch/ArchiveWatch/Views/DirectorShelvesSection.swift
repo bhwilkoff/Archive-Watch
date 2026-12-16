@@ -59,7 +59,7 @@ struct DirectorShelvesSection: View {
     private var directorShelves: some View {
         VStack(alignment: .leading, spacing: 48) {
                 Text("Directors")
-                    .font(.title.bold())
+                    .font(.system(size: TVType.heading, weight: .semibold))
                     .foregroundStyle(.white)
                     .padding(.horizontal, 80)
                 ForEach(groups) { group in

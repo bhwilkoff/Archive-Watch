@@ -107,7 +107,7 @@ struct ChannelsView: View {
         @Bindable var store = store
         return HStack(alignment: .center, spacing: 16) {
             Text("Channels")
-                .font(.system(size: 54, weight: .heavy, design: .serif))
+                .font(.system(size: TVType.title, weight: .heavy, design: .serif))
                 .foregroundStyle(.white)
             Spacer()
             // #3e: set commercial breaks (on/off + length) right from the guide,
@@ -358,7 +358,7 @@ struct CommercialBreakControl: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Commercial breaks between titles")
-                .font(.system(size: 22, weight: .bold))
+                .font(.system(size: TVType.meta, weight: .bold))
                 .foregroundStyle(.white.opacity(0.85))
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 14) {
@@ -448,10 +448,10 @@ private struct ChannelGuide: View {
         let shown = focusedSlot ?? first
         return VStack(alignment: .leading, spacing: 2) {
             Text(shown.map { $0.slot?.item.title ?? $0.channel.title } ?? " ")
-                .font(.system(size: 38, weight: .semibold))
+                .font(.system(size: TVType.heading, weight: .semibold))
                 .foregroundStyle(.white)
             Text(verbatim: shown.map(facts) ?? " ")
-                .font(.system(size: 25))
+                .font(.system(size: TVType.meta))
                 .foregroundStyle(.white.opacity(0.7))
         }
         .lineLimit(1)
@@ -496,7 +496,7 @@ private struct ChannelGuide: View {
 
     private func tick(_ label: String, strong: Bool) -> some View {
         Text(label)
-            .font(.system(size: 23, weight: .bold))
+            .font(.system(size: TVType.meta, weight: .bold))
             .foregroundStyle(strong ? Color(hex: "#FF5C35") ?? .orange : .white.opacity(0.6))
             .padding(.leading, 6)
             .overlay(alignment: .leading) {
@@ -577,7 +577,7 @@ private struct ChannelRow: View {
             Image(systemName: channel.icon).font(.system(size: 26))
                 .foregroundStyle(channel.accent)
                 .frame(width: 36)
-            Text(channel.title).font(.system(size: 23, weight: .semibold))
+            Text(channel.title).font(.system(size: TVType.meta, weight: .semibold))
                 .foregroundStyle(.white.opacity(0.85))
                 .lineLimit(2)
                 .fixedSize(horizontal: false, vertical: true)
@@ -604,7 +604,7 @@ private struct ProgramBlock: View {
             // Narrower than this the block holds no word; the line above the
             // grid names it when focused (tvOS-DESIGN §9.1b).
             Text(width >= 96 ? slot.item.title : "")
-                .font(.system(size: 24, weight: .semibold))
+                .font(.system(size: TVType.meta, weight: .semibold))
                 .foregroundStyle(focused ? .black : .white.opacity(isNow ? 1 : 0.8))
                 .lineLimit(width >= 190 ? 2 : 1)
                 .truncationMode(.tail)
@@ -633,7 +633,7 @@ private struct EmptyChannelBlock: View {
     var body: some View {
         Button(action: action) {
             Text("Nothing to play")
-                .font(.system(size: 24, weight: .semibold))
+                .font(.system(size: TVType.meta, weight: .semibold))
                 .foregroundStyle(focused ? .black : .white.opacity(0.6))
                 .padding(.horizontal, 18)
                 .frame(width: width, height: height, alignment: .leading)
@@ -652,7 +652,7 @@ private struct ChannelUnavailable: View {
     var body: some View {
         VStack(spacing: 24) {
             Text("This channel has no playable titles yet.")
-                .font(.system(size: 30, weight: .semibold))
+                .font(.system(size: TVType.body, weight: .semibold))
                 .foregroundStyle(.white)
             Button("Back") { dismiss() }
                 .primaryButton()
@@ -697,7 +697,7 @@ private struct CreateChannelSheet: View {
             VStack(alignment: .leading, spacing: 40) {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Create a Channel")
-                        .font(.system(size: 48, weight: .heavy, design: .serif))
+                        .font(.system(size: TVType.title, weight: .heavy, design: .serif))
                         .foregroundStyle(.white)
                 }
 
@@ -718,7 +718,7 @@ private struct CreateChannelSheet: View {
                 }
 
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("Name").font(.system(size: 24, weight: .bold))
+                    Text("Name").font(.system(size: TVType.meta, weight: .bold))
                         .foregroundStyle(.white.opacity(0.85))
                     TextField(autoName, text: $name)   // tvOS draws the field's own box
                 }

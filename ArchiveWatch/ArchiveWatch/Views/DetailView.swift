@@ -198,7 +198,7 @@ struct DetailView: View {
     private var heroInfoOverlay: some View {
         VStack(alignment: .leading, spacing: 20) {
             Text(categoryLabel.uppercased())
-                .scaledFont(14, weight: .bold)
+                .scaledFont(TVType.meta, weight: .bold)
                 .tracking(2.5)
                 .foregroundStyle(accent)
 
@@ -214,7 +214,7 @@ struct DetailView: View {
             // synopsis under it opens with another name for the same film.
             if let aka = item.alsoKnownAs {
                 Text("Also known as \(aka)")
-                    .scaledFont(26, weight: .regular, design: .serif)
+                    .scaledFont(TVType.body, weight: .regular, design: .serif)
                     .italic()
                     .foregroundStyle(.white.opacity(0.75))
                     .lineLimit(1)
@@ -242,7 +242,7 @@ struct DetailView: View {
                 }
                 if let rated = item.contentRating {
                     Text(rated)
-                        .scaledFont(21, weight: .semibold)
+                        .scaledFont(TVType.meta, weight: .semibold)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 3)
                         .overlay(RoundedRectangle(cornerRadius: 5)
@@ -437,7 +437,7 @@ struct DetailView: View {
         VStack(alignment: .leading, spacing: 20) {
             if let tagline = item.tagline, !tagline.isEmpty {
                 Text(tagline)
-                    .scaledFont(26, weight: .regular, design: .serif)
+                    .scaledFont(TVType.body, weight: .regular, design: .serif)
                     .italic()
                     .foregroundStyle(.white.opacity(0.6))
                     .frame(maxWidth: proseWidth, alignment: .leading)
@@ -515,7 +515,7 @@ struct DetailView: View {
             }
 
             Text(sourceBadge)
-                .scaledFont(19, weight: .medium)
+                .scaledFont(TVType.meta, weight: .medium)
                 .tracking(1)
                 .foregroundStyle(.white.opacity(0.35))
                 .padding(.top, 6)
@@ -530,10 +530,10 @@ struct DetailView: View {
                 ForEach(rows, id: \.0) { row in
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
                         Text(row.0)
-                            .scaledFont(22, weight: .semibold)
+                            .scaledFont(TVType.meta, weight: .semibold)
                             .foregroundStyle(.white.opacity(0.5))
                         Text(row.1)
-                            .scaledFont(22, weight: .regular)
+                            .scaledFont(TVType.meta, weight: .regular)
                             .foregroundStyle(.white.opacity(0.8))
                     }
                 }
@@ -583,7 +583,7 @@ struct DetailView: View {
                                     if direction == .up { focusTarget = .play }
                                 }
                                 Text(Self.sceneClock(s.seconds))
-                                    .font(.system(size: 24, weight: .medium))
+                                    .font(.system(size: TVType.meta, weight: .medium))
                                     .foregroundStyle(.white.opacity(0.7))
                             }
                         }
@@ -2516,7 +2516,7 @@ struct PlayerScreen: View {
                 .scaledFont(TVType.heading, weight: .bold)
                 .foregroundStyle(.white)
             Text(message)
-                .scaledFont(24)
+                .scaledFont(TVType.meta)
                 .foregroundStyle(.white.opacity(0.7))
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: 900)
@@ -3150,7 +3150,7 @@ struct PersonChip: View {   // reused by SeriesDetailView's cast row
                             .clipShape(Circle())
                     } else {
                         Text(initials)
-                            .font(.system(size: 48, weight: .bold))
+                            .font(.system(size: TVType.title, weight: .bold))
                             .foregroundStyle(.white.opacity(0.7))
                     }
                 }
@@ -3164,14 +3164,14 @@ struct PersonChip: View {   // reused by SeriesDetailView's cast row
 
             VStack(spacing: 4) {
                 Text(name)
-                    .scaledFont(20, weight: .semibold)
+                    .scaledFont(TVType.meta, weight: .semibold)
                     .foregroundStyle(.white)
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.7)
                 if let role, !role.isEmpty {
                     Text(role)
-                        .scaledFont(16, weight: .regular)
+                        .scaledFont(TVType.meta, weight: .regular)
                         .foregroundStyle(.white.opacity(0.55))
                         .lineLimit(2)
                         .multilineTextAlignment(.center)
@@ -3264,7 +3264,7 @@ struct ShareSheet: View {   // reused by SeriesDetailView (series + episodes)
 
             VStack(spacing: 6) {
                 Text(reporting ? "Scan to tell us on your phone" : "Scan to watch on archivewatch.org")
-                    .scaledFont(22)
+                    .scaledFont(TVType.meta)
                     .foregroundStyle(.white.opacity(0.6))
                 // A playlist link carries its whole list and cannot be typed;
                 // only a link someone could type is printed under the code.

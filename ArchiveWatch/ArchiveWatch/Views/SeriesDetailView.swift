@@ -148,11 +148,11 @@ struct SeriesDetailView: View {
     private var heroText: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("SERIES")
-                .scaledFont(15, weight: .bold)
+                .scaledFont(TVType.meta, weight: .bold)
                 .tracking(2.2)
                 .foregroundStyle(store.accentColor(forCategory: "tv-series"))
             Text(series?.title ?? seriesCard.title)
-                .scaledFont(64, weight: .heavy, design: .serif)
+                .scaledFont(TVType.title, weight: .heavy, design: .serif)
                 .foregroundStyle(.white)
                 .lineLimit(2)
                 .minimumScaleFactor(0.55)
@@ -191,7 +191,7 @@ struct SeriesDetailView: View {
                     Text("Aired on \(net)")
                 }
             }
-            .scaledFont(22, weight: .regular)
+            .scaledFont(TVType.meta, weight: .regular)
             .foregroundStyle(.white.opacity(0.85))
             // #3: overview + cast moved OUT of the hero (they used to overlay the
             // poster); only the title/metadata + actions sit on the artwork now.
@@ -456,7 +456,7 @@ struct EpisodeCard: View {
             VStack(alignment: .leading, spacing: 6) {
                 if let num = episode.numberLabel {
                     Text(num)
-                        .scaledFont(15, weight: .bold)
+                        .scaledFont(TVType.meta, weight: .bold)
                         .tracking(1.6)
                         .foregroundStyle(.white.opacity(0.55))
                 }

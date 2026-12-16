@@ -67,7 +67,8 @@ struct ProceduralPoster: View {
 
                     Spacer().frame(height: 12 * scale)
 
-                    HStack(alignment: .bottom) {
+                    // A wide card has no room under its title for these.
+                    if aspectRatio < 1 { HStack(alignment: .bottom) {
                         // Year in numeric block
                         if let year = item.year {
                             Text(String(year))
@@ -79,7 +80,7 @@ struct ProceduralPoster: View {
                         Image(systemName: "film.fill")
                             .font(.system(size: 18 * scale))
                             .foregroundStyle(.white.opacity(0.5))
-                    }
+                    } }
                 }
                 .padding(.horizontal, 20 * scale)
                 .padding(.vertical, 22 * scale)

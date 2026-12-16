@@ -69,7 +69,7 @@ struct SurpriseView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Surprise Me")
-                .scaledFont(52, weight: .heavy, design: .serif)
+                .scaledFont(TVType.title, weight: .heavy, design: .serif)
                 .foregroundStyle(.white)
         }
         .padding(.horizontal, 80)
@@ -127,7 +127,7 @@ private struct SurpriseTile: View {
                     .foregroundStyle(.white)
                 Spacer(minLength: 0)
                 Text(action.title)
-                    .font(.system(size: 24, weight: .bold))
+                    .font(.system(size: TVType.meta, weight: .bold))
                     .foregroundStyle(.white)
                     .lineLimit(2)
                     .minimumScaleFactor(0.8)

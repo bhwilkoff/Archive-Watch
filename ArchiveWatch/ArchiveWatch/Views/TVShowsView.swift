@@ -132,7 +132,7 @@ struct TVShowsView: View {
         HStack(alignment: .center, spacing: 20) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("TV Shows")
-                    .scaledFont(54, weight: .heavy, design: .serif)  // #6: match every other page
+                    .scaledFont(TVType.title, weight: .heavy, design: .serif)  // #6: match every other page
                     .foregroundStyle(.white)
                     .lineLimit(1)
                 Text((["\(items.count) series"] + facets.summary).joined(separator: " · "))
@@ -183,26 +183,26 @@ struct SeriesCardTile: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(item.title)
-                    .scaledFont(20, weight: .semibold)
+                    .scaledFont(TVType.meta, weight: .semibold)
                     .foregroundStyle(.white)
                     .lineLimit(2, reservesSpace: true)
+                // One line: as separate texts the years wrapped ("1959– / 1960").
+                Text(verbatim: facts.isEmpty ? " " : facts)
+                    .lineLimit(1)
                     .minimumScaleFactor(0.8)
-                HStack(spacing: 8) {
-                    if let yearLabel = seriesYearLabel {
-                        Text(yearLabel)
-                    }
-                    if let n = item.episodesCount, n > 0 {
-                        Text("·")
-                        Text("\(n) episode\(n == 1 ? "" : "s")")
-                    }
-                }
-                .scaledFont(17, weight: .regular)
+                .scaledFont(TVType.meta, weight: .regular)
                 .foregroundStyle(.white.opacity(0.55))
             }
             .frame(width: cardWidth, alignment: .leading)
             .opacity(isFocused ? 1.0 : 0.85)
             .animation(Motion.focus, value: isFocused)
         }
+    }
+
+    private var facts: String {
+        let n = item.episodesCount ?? 0
+        return [seriesYearLabel, n > 0 ? "\(n) episode\(n == 1 ? "" : "s")" : nil]
+            .compactMap { $0 }.joined(separator: " · ")
     }
 
     private var seriesYearLabel: String? {

@@ -40,11 +40,14 @@ data class WatchProgress(
     val remainingLabel: String
         get() {
             if (durationMs > 0) {
-                val m = maxOf(0L, durationMs - positionMs) / 60_000
+                val m = minutes(durationMs - positionMs)
                 return if (m >= 60) "${m / 60}h ${m % 60}m left" else "${m}m left"
             }
-            return "${positionMs / 60_000}m watched"
+            return "${minutes(positionMs)}m watched"
         }
+
+    /** Rounded up: a film with forty seconds to go read "0m left". */
+    private fun minutes(ms: Long): Long = maxOf(1L, (ms + 59_999) / 60_000)
 }
 
 data class UserChannelRec(

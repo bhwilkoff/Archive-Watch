@@ -81,7 +81,7 @@ struct ContinueWatchingRow: View {
         } else {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Continue Watching")
-                    .font(.title2.bold())
+                    .font(.system(size: TVType.heading, weight: .semibold))
                     .foregroundStyle(.white)
                     .padding(.horizontal, 80)
 
@@ -113,81 +113,53 @@ struct ContinueWatchingTile: View {
     @Environment(AppStore.self) private var store
     @FocusState private var isFocused: Bool
 
-    private var isLandscape: Bool {
-        item.contentType == "tv-series" || item.contentType == "tv-special" ||
-        item.contentType == "newsreel" || item.contentType == "documentary" ||
-        item.contentType == "home-movie"
-    }
-
-    private var cardHeight: CGFloat { isLandscape ? 180 : 240 }
+    // One size for every kind (tvOS-DESIGN §6.0a): television had been shorter
+    // than film, so the row's titles stood on two lines.
+    private let size = CGSize(width: 320, height: 180)
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 24) {
             Button(action: action) {
-                ZStack(alignment: .bottom) {
-                    // Sized to the card: filled art of another shape set the
-                    // stack's size, so the clip cut the time line to
-                    // "h 30m left" (wide art) or removed it (a tall poster).
-                    posterArea
-                        .frame(width: 320, height: cardHeight)
-                        .clipped()
-                    VStack(spacing: 0) {
-                        Spacer(minLength: 0)
-                        LinearGradient(
-                            colors: [.clear, .black.opacity(0.75)],
-                            startPoint: .top, endPoint: .bottom
-                        )
-                        .frame(height: 88)
-                    }
-                    VStack(spacing: 6) {
-                        Spacer(minLength: 0)
-                        HStack(spacing: 8) {
-                            Image(systemName: "play.fill")
-                                .font(.system(size: 19, weight: .bold))
-                            Text(remainingLabel)
-                                .font(.system(size: 19, weight: .semibold))
-                            Spacer()
-                        }
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 14)
+                artwork
+                    .frame(width: size.width, height: size.height)
+                    .background(Color(white: 0.12))
+                    .overlay(alignment: .bottom) {
                         ProgressBar(fraction: progress.fraction)
-                            .padding(.horizontal, 14)
-                            .padding(.bottom, 12)
+                            .padding(.horizontal, 14).padding(.vertical, 12)
+                            .background(LinearGradient(colors: [.clear, .black.opacity(0.7)],
+                                                       startPoint: .top, endPoint: .bottom))
                     }
-                }
-                .frame(width: 320, height: cardHeight)
-                .clipShape(RoundedRectangle(cornerRadius: 10))
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
             }
             .buttonStyle(.card)
             .focused($isFocused)
 
-            Text(item.title)
-                .scaledFont(19, weight: .semibold)
-                .foregroundStyle(.white)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-                .frame(width: 320, alignment: .leading)
-                .opacity(isFocused ? 1.0 : 0.85)
-                .animation(Motion.focus, value: isFocused)
-                .padding(.top, 14)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(item.title)
+                    .scaledFont(TVType.meta, weight: .semibold)
+                    .foregroundStyle(.white)
+                Text(progress.remainingLabel)   // shared wording (WatchProgress)
+                    .scaledFont(TVType.meta)
+                    .foregroundStyle(.white.opacity(0.55))
+            }
+            .lineLimit(1)
+            .frame(width: size.width, alignment: .leading)
+            .opacity(isFocused ? 1.0 : 0.85)
+            .animation(Motion.focus, value: isFocused)
         }
     }
 
+    /// A still fills the card; a poster is shown whole, since filled it was a
+    /// slice of its own middle (Decision 097).
     @ViewBuilder
-    private var posterArea: some View {
-        let url = item.backdropURLParsed ?? item.posterURLParsed
-        if item.hasDesignedArtwork, let url {
-            RemoteImage(
-                url: url,
-                targetSize: CGSize(width: 320, height: cardHeight),
-                contentMode: .fill
-            )
+    private var artwork: some View {
+        if let url = item.backdropURLParsed {
+            RemoteImage(url: url, targetSize: size, contentMode: .fill)
+        } else if item.hasDesignedArtwork, let url = item.posterURLParsed {
+            RemoteImage(url: url, targetSize: size, contentMode: .fit)
         } else {
-            ProceduralPoster(
-                item: item,
-                accent: store.accentColor(forCategory: categoryID),
-                aspectRatio: isLandscape ? 16.0/9.0 : 4.0/3.0
-            )
+            ProceduralPoster(item: item, accent: store.accentColor(forCategory: categoryID),
+                             aspectRatio: 16.0 / 9.0)
         }
     }
 
@@ -204,7 +176,6 @@ struct ContinueWatchingTile: View {
         }
     }
 
-    private var remainingLabel: String { progress.remainingLabel }   // shared wording (WatchProgress)
 }
 
 #endif

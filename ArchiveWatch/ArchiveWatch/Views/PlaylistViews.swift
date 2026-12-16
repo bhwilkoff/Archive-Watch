@@ -22,13 +22,13 @@ struct AddToPlaylistSheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 36) {
                 Text("Add to Playlist")
-                    .scaledFont(48, weight: .heavy, design: .serif)
+                    .scaledFont(TVType.title, weight: .heavy, design: .serif)
                     .foregroundStyle(.white)
 
                 // New playlist: full-width field, then a full-width primary action
                 // (stacked, so it never collides with the field and stays uniform).
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("New Playlist").scaledFont(24, weight: .bold)
+                    Text("New Playlist").scaledFont(TVType.meta, weight: .bold)
                         .foregroundStyle(.white.opacity(0.85))
                     TextField("Name", text: $newName)   // tvOS draws the field's own box
                         .focused($nameFocused)
@@ -41,7 +41,7 @@ struct AddToPlaylistSheet: View {
                 }
 
                 if !playlists.isEmpty {
-                    Text("Your Playlists").scaledFont(24, weight: .bold)
+                    Text("Your Playlists").scaledFont(TVType.meta, weight: .bold)
                         .foregroundStyle(.white.opacity(0.85))
                         .padding(.top, 8)
                     LazyVStack(spacing: 14) {
@@ -99,12 +99,12 @@ private struct PlaylistPickRow: View {
                 Image(systemName: isOn ? "checkmark.circle.fill" : "circle")
                     .font(.system(size: 30))
                     .foregroundStyle(isOn ? (Color(hex: "#FF5C35") ?? .orange) : .white.opacity(0.5))
-                Text(name).scaledFont(24, weight: .semibold)
+                Text(name).scaledFont(TVType.meta, weight: .semibold)
                     .foregroundStyle(.white)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer()
                 Text("\(count) \(count == 1 ? "title" : "titles")")
-                    .scaledFont(20).foregroundStyle(.white.opacity(0.5))
+                    .scaledFont(TVType.meta).foregroundStyle(.white.opacity(0.5))
             }
             .padding(.horizontal, 28).padding(.vertical, 20)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -155,7 +155,7 @@ struct PlaylistDetailView: View {
             VStack(alignment: .leading, spacing: 24) {
                 HStack(spacing: 24) {
                     Text(playlist?.name ?? "Playlist")
-                        .scaledFont(54, weight: .heavy, design: .serif)
+                        .scaledFont(TVType.title, weight: .heavy, design: .serif)
                         .foregroundStyle(.white)
                         .lineLimit(1)
                         .padding(.trailing, 12)
@@ -192,7 +192,7 @@ struct PlaylistDetailView: View {
                     Spacer()
                 }
                 if let line = PlaylistCount.missingLine(store.dbUnservedCount(playlist?.archiveIDs ?? [])) {
-                    Text(line).scaledFont(20).foregroundStyle(.white.opacity(0.55))
+                    Text(line).scaledFont(TVType.meta).foregroundStyle(.white.opacity(0.55))
                 }
                 if items.isEmpty {
                     Text("This playlist is empty. Add titles from their detail page.")
@@ -273,7 +273,7 @@ struct HistorySection: View {
         if !rows.isEmpty {
             VStack(alignment: .leading, spacing: 16) {
                 Text("History")
-                    .font(.title2.bold()).foregroundStyle(.white)
+                    .font(.system(size: TVType.heading, weight: .semibold)).foregroundStyle(.white)
                     .padding(.horizontal, 80)
                 ScrollView(.horizontal, showsIndicators: false) {
                     LazyHStack(alignment: .top, spacing: 40) {
@@ -333,7 +333,7 @@ struct PlaylistsSection: View {
         if !playlists.isEmpty {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Your Playlists")
-                    .font(.title2.bold()).foregroundStyle(.white)
+                    .font(.system(size: TVType.heading, weight: .semibold)).foregroundStyle(.white)
                     .padding(.horizontal, 80)
                 ScrollView(.horizontal, showsIndicators: false) {
                     LazyHStack(alignment: .top, spacing: 40) {
@@ -412,15 +412,14 @@ private struct PlaylistTile: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(playlist.name)
-                    .font(.system(size: 19, weight: .semibold))
+                    .font(.system(size: TVType.meta, weight: .semibold))
                     .foregroundStyle(.white)
                     .lineLimit(2)
                     .multilineTextAlignment(.leading)
-                    .minimumScaleFactor(0.78)
                     .truncationMode(.tail)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(PlaylistCount.label(store.dbStoredCount(playlist.archiveIDs)))
-                    .font(.system(size: 17, weight: .regular))
+                    .font(.system(size: TVType.meta, weight: .regular))
                     .foregroundStyle(.white.opacity(0.55))
             }
             .frame(width: cardWidth, alignment: .leading)

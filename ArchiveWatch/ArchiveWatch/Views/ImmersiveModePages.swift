@@ -114,7 +114,7 @@ private struct ModeHeader: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title)
-                .scaledFont(54, weight: .heavy, design: .serif)
+                .scaledFont(TVType.title, weight: .heavy, design: .serif)
                 .foregroundStyle(.white)
         }
         .padding(.horizontal, 80)
@@ -177,13 +177,13 @@ private struct PosterZoomView: View {
                     .shadow(color: .black.opacity(0.5), radius: 20, y: 10)
                 VStack(spacing: 6) {
                     Text(item.title)
-                        .scaledFont(30, weight: .bold)
+                        .scaledFont(TVType.body, weight: .bold)
                         .foregroundStyle(.white)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                     if let y = item.year {
                         Text(verbatim: String(y))
-                            .scaledFont(23).foregroundStyle(.white.opacity(0.6))
+                            .scaledFont(TVType.meta).foregroundStyle(.white.opacity(0.6))
                     }
                 }
                 // The poster gives way, never the title under it.

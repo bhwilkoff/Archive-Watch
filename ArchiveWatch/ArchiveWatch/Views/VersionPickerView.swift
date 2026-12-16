@@ -25,13 +25,13 @@ struct VersionPickerView: View {
         VStack(alignment: .leading, spacing: 28) {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Choose Version")
-                    .scaledFont(46, weight: .bold)
+                    .scaledFont(TVType.title, weight: .bold)
                 // Only a fact the viewer cannot see from the list. The old
                 // paragraph explained the control, claimed "more than one
                 // transfer" over a single copy, and was cut to one line.
                 if !isLoading, versions.count == 1 {
                     Text("This is the only copy on the Internet Archive.")
-                        .scaledFont(24)
+                        .scaledFont(TVType.meta)
                         .foregroundStyle(.white.opacity(0.65))
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -45,7 +45,7 @@ struct VersionPickerView: View {
                 // "there is only one copy" and should not be dressed up as it.
                 Text("Couldn't reach the Internet Archive for this title's file "
                      + "list. The film still plays — try again in a moment.")
-                    .scaledFont(24)
+                    .scaledFont(TVType.meta)
                     .foregroundStyle(.white.opacity(0.65))
                     .frame(maxWidth: 900, alignment: .leading)
                     .padding(.vertical, 20)
@@ -86,12 +86,12 @@ struct VersionPickerView: View {
                 .foregroundStyle(playing ? .white : .white.opacity(0.35))
             VStack(alignment: .leading, spacing: 4) {
                 Text(version.label)
-                    .scaledFont(26, weight: .medium)
+                    .scaledFont(TVType.body, weight: .medium)
                     .foregroundStyle(.white)
                     .fixedSize(horizontal: false, vertical: true)
                 if !version.isOtherUpload, version.name == pipelineChoiceName {
                     Text("Currently playing by default")
-                        .scaledFont(20)
+                        .scaledFont(TVType.meta)
                         .foregroundStyle(.white.opacity(0.5))
                 }
             }

@@ -268,7 +268,7 @@ private fun SeasonMenu(seasonNumbers: List<Int?>, selected: Int, onSelect: (Int)
  *  §6.3), and plain "Episodes" when it is the ONLY group: most archive spines
  *  are entirely unnumbered, and "More" than nothing reads wrong. */
 internal fun seasonLabel(number: Int?, only: Boolean = false): String =
-    number?.let { "Season $it" } ?: if (only) "Episodes" else "More Episodes"
+    number?.let { if (it == 0) "Specials" else "Season $it" } ?: if (only) "Episodes" else "More Episodes"
 
 internal fun episodeLabel(episode: SeriesEpisode, seriesTitle: String?): String {
     val sxe = if (episode.seasonNumber != null && episode.episodeNumber != null) {
