@@ -24,7 +24,7 @@ struct CartoonView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 24) {
                 Button { startMarathon() } label: {
-                    Label("Play a Cartoon Marathon", systemImage: "play.fill")
+                    Label("Play All", systemImage: "play.fill")
                         .font(.headline).foregroundStyle(.white)
                         .frame(maxWidth: .infinity).padding(.vertical, 14)
                         .background((Color(hex: "#3FA796") ?? .teal).gradient, in: .rect(cornerRadius: 14))

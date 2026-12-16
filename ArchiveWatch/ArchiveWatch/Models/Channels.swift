@@ -71,7 +71,14 @@ extension GuideChannel {
     /// The guide in the viewer's order: the ids `order` names first, in its
     /// order, then every other channel where it already stood. Numbers stay
     /// with their channels, as on a television.
-    static func arranged(_ channels: [GuideChannel], by order: [String]) -> [GuideChannel] {
+    static func arranged(_ channels: [GuideChannel], by saved: [String]) -> [GuideChannel] {
+        var order = saved
+        #if DEBUG
+        // Harness door: an arranged guide, so a new channel joins the end.
+        if ProcessInfo.processInfo.environment["AW_ARRANGED"] != nil {
+            order = channels.map(\.id).filter { !$0.hasPrefix("user-") }
+        }
+        #endif
         guard !order.isEmpty else { return channels }
         let rank = Dictionary(order.enumerated().map { ($1, $0) }, uniquingKeysWith: { a, _ in a })
         let named = channels.filter { rank[$0.id] != nil }.sorted { rank[$0.id]! < rank[$1.id]! }

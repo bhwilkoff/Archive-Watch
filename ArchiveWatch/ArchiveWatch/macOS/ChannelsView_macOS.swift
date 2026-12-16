@@ -27,6 +27,8 @@ struct ChannelsView: View {
     @State private var showArrange = false
     @State private var playing: ChannelLineup?
     @State private var showCreate = false
+    /// The channel just made. An arranged guide puts it last, off the page: go to it.
+    @State private var made: String?
     @State private var nowTick = Date()
     /// The visible window's left edge. nil = "live": the window starts at NOW.
     @State private var windowStart: Date?
@@ -42,6 +44,7 @@ struct ChannelsView: View {
     private var isLive: Bool { windowStart == nil }
 
     var body: some View {
+        ScrollViewReader { proxy in
         Group {
             if scheduleMissing {
                 ChannelGuideUnavailable { Task { await load() } }
@@ -55,6 +58,12 @@ struct ChannelsView: View {
                     epg
                 }
             }
+        }
+        .onChange(of: guide.map(\.id)) { _, ids in
+            guard let made, ids.contains(made) else { return }
+            self.made = nil
+            withAnimation { proxy.scrollTo(made, anchor: .center) }
+        }
         }
         .navigationTitle("Channels")
         .toolbar {
@@ -107,7 +116,7 @@ struct ChannelsView: View {
             if let slot = ch.slots.first(where: { $0.contains(now) }) { tune(ch, from: slot) }
         }
         #endif
-        .sheet(isPresented: $showCreate, onDismiss: rebuild) { CreateChannelSheet() }
+        .sheet(isPresented: $showCreate, onDismiss: rebuild) { CreateChannelSheet { made = $0 } }
     }
 
     // MARK: - Window controls
@@ -512,6 +521,7 @@ private struct ArrowKeyMonitor: NSViewRepresentable {
 // MARK: - Create a channel (native macOS Form sheet)
 
 private struct CreateChannelSheet: View {
+    let onCreate: (String) -> Void
     @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss
     @State private var name = ""
@@ -596,12 +606,14 @@ private struct CreateChannelSheet: View {
     private func create() {
         let n = name.trimmingCharacters(in: .whitespaces)
         let fromList = playlistID != nil
-        ctx.insert(UserChannel(name: n.isEmpty ? autoName : n,
+        let channel = UserChannel(name: n.isEmpty ? autoName : n,
                                genre: fromList ? nil : genre,
                                contentType: fromList ? nil : type,
                                decade: fromList ? nil : decade,
-                               playlistID: playlistID))
+                               playlistID: playlistID)
+        ctx.insert(channel)
         try? ctx.save()
+        onCreate("user-\(channel.id)")
         SyncNudge.nudge(ctx)
         dismiss()
     }

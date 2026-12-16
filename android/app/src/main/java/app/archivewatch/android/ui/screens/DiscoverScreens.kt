@@ -428,7 +428,7 @@ fun SurpriseScreen(container: AppContainer, nav: Nav) {
             item(span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     SurprisePlace("Public Domain Day") { nav.push(app.archivewatch.android.ui.publicDomainDayRoute()) }
-                    SurprisePlace("Cartoons") { nav.push(Route.Cartoon) }
+                    SurprisePlace("Cartoon Mode") { nav.push(Route.Cartoon) }
                 }
             }
             items(list.uniqueBy { it.archiveID }, key = { it.archiveID }) { item ->

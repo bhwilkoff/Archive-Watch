@@ -67,7 +67,7 @@ fun TvCartoonScreen(container: AppContainer, nav: Nav) {
             // something focusable (§3.1), and a no-op until there is a queue —
             // the alternative is a surface where the remote goes dead.
             TvActionPill(
-                label = "Marathon",
+                label = "Play All",
                 onClick = {
                     val queue = pool.shuffled().mapNotNull { item ->
                         item.downloadURL?.let {

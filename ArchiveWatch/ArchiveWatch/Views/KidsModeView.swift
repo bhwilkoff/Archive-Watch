@@ -84,10 +84,9 @@ struct KidsModeView: View {
     private var header: some View {
         HStack(alignment: .center, spacing: 28) {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Cartoons!")
-                    .scaledFont(TVType.display, weight: .black, design: .rounded)
+                Text("Cartoon Mode")
+                    .font(.system(size: TVType.title, weight: .heavy, design: .serif))
                     .foregroundStyle(.white)
-                    .shadow(color: .black.opacity(0.25), radius: 6, y: 3)
             }
             Spacer()
             Button { playing = KidsLineup(items: store.kidsCartoonPool(limit: 300)) } label: {

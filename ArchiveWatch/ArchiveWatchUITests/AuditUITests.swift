@@ -463,6 +463,30 @@ final class AuditUITests: XCTestCase {
         app.navigationBars["Create a Channel"].buttons["Cancel"].tap()
     }
 
+    /// In an arranged guide a new channel joins the end, off the page: the app
+    /// goes to it, in both of the phone's views. Swept afterwards.
+    func test_54_newChannelIsShown() {
+        let ids = "bb_minnie_the_moocher,steamboat-willie_1928"
+        baseEnv = ["AW_NO_SYNC": "1", "AW_ARRANGED": "1"]
+        for mode in ["onNow", "guide"] {
+            launch(["AW_START_TAB": "channels", "AW_CHANNELS_MODE": mode, "AW_TEST_LIST": "Play audit channel|\(ids)"])
+            let create = app.navigationBars.buttons["Create channel"]
+            XCTAssertTrue(create.waitForExistence(timeout: 12)); create.tap()
+            app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Plays'")).firstMatch.tap()
+            app.buttons["Play audit channel"].tap(); sleep(1)
+            app.navigationBars["Create a Channel"].buttons["Create"].tap(); sleep(4)
+            snap("made-\(mode)")
+            let row = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Play audit channel'")).firstMatch
+            XCTAssertTrue(row.exists && app.frame.insetBy(dx: 0, dy: 60).contains(CGPoint(x: row.frame.midX, y: row.frame.midY)),
+                          "\(mode): the new channel is on the page")
+            app.terminate()
+            launch(["AW_START_TAB": "channels", "AW_TEST_SWEEP": ids]); sleep(2)
+            XCTAssertFalse(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Play audit channel'"))
+                            .firstMatch.exists, "CLEANUP FAILED")
+            app.terminate()
+        }
+    }
+
     func test_01_everyTabOpens() {
         launch()
         // Search LAST: on iOS 26 the search tab REPLACES the tab bar with a

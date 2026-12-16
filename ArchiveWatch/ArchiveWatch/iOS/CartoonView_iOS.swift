@@ -43,7 +43,7 @@ struct CartoonView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 24) {
                 Button { startMarathon() } label: {
-                    Label("Play a Cartoon Marathon", systemImage: "play.fill").frame(maxWidth: .infinity)
+                    Label("Play All", systemImage: "play.fill").frame(maxWidth: .infinity)
                 }
                 .primaryButton()
                 .controlSize(.large)

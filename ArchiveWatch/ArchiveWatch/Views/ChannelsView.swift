@@ -24,6 +24,8 @@ struct ChannelsView: View {
     /// follow the clock while the page stays open.
     @State private var clock = Date()
     @State private var scheduleMissing = false
+    /// The channel just made: the remote lands on it, wherever the arranged guide put it.
+    @State private var made: String?
     @State private var deletingChannel: GuideChannel?
     @State private var showDeleteChannel = false
 
@@ -50,7 +52,8 @@ struct ChannelsView: View {
                 ChannelGuide(channels: guide, now: clock,
                              onTune: { ch, slot in tune(ch, from: slot) },
                              onDeleteChannel: { ch in deletingChannel = ch; showDeleteChannel = true },
-                             onMove: move(_:by:))
+                             onMove: move(_:by:),
+                             landOn: made, onLanded: { made = nil })
             }
         }
         .background(Color.black.ignoresSafeArea())
@@ -100,7 +103,7 @@ struct ChannelsView: View {
         #endif
         // fullScreenCover (not .sheet): a tvOS sheet leaves the TabView sidebar
         // visible at the edge, overlapping the modal's title (#4).
-        .fullScreenCover(isPresented: $showCreate, onDismiss: rebuild) { CreateChannelSheet() }
+        .fullScreenCover(isPresented: $showCreate, onDismiss: rebuild) { CreateChannelSheet { made = $0 } }
     }
 
     private var header: some View {
@@ -398,6 +401,8 @@ private struct ChannelGuide: View {
     /// blocks, which are.
     var onDeleteChannel: ((GuideChannel) -> Void)? = nil
     var onMove: ((GuideChannel, Int) -> Void)? = nil
+    var landOn: String? = nil
+    var onLanded: () -> Void = {}
 
     private let railW: CGFloat = 250
     private let rowH: CGFloat = 92
@@ -420,10 +425,14 @@ private struct ChannelGuide: View {
                         ChannelRow(channel: ch, now: now, windowEnd: windowEnd,
                                    railW: railW, rowH: rowH, ppm: ppm, timelineW: timelineW,
                                    onTune: onTune,
-                                   onFocus: { slot in focusedSlot = (ch, slot) },
+                                   onFocus: { slot in
+                                       focusedSlot = (ch, slot)
+                                       if ch.id == landOn { onLanded() }
+                                   },
                                    onDeleteChannel: ch.id.hasPrefix("user-")
                                        ? onDeleteChannel.map { del in { del(ch) } }
                                        : nil,
+                                   land: ch.id == landOn,
                                    isFirst: ch.id == channels.first?.id,
                                    isLast: ch.id == channels.last?.id,
                                    onMove: onMove.map { mv in { step in mv(ch, step) } })
@@ -516,6 +525,7 @@ private struct ChannelRow: View {
     let onTune: (GuideChannel, ScheduledProgram) -> Void
     let onFocus: (ScheduledProgram?) -> Void
     var onDeleteChannel: (() -> Void)? = nil
+    var land = false
     var isFirst = false
     var isLast = false
     var onMove: ((Int) -> Void)? = nil
@@ -531,7 +541,7 @@ private struct ChannelRow: View {
             HStack(spacing: 4) {
                 if channel.slots.isEmpty, let onDeleteChannel {
                     // Select asks whether to delete it: there is nothing to play.
-                    EmptyChannelBlock(width: timelineW, height: rowH,
+                    EmptyChannelBlock(width: timelineW, height: rowH, land: land,
                                       onFocus: { onFocus(nil) }, action: onDeleteChannel)
                 }
                 ForEach(blocks) { block in
@@ -539,6 +549,7 @@ private struct ChannelRow: View {
                     ProgramBlock(slot: slot,
                                  isNow: slot.start <= now && slot.end > now,
                                  accent: channel.accent, width: block.width, height: rowH,
+                                 land: land && block.id == blocks.first?.id,
                                  onFocus: { onFocus(slot) }) {
                         onTune(channel, slot)
                     }
@@ -594,6 +605,7 @@ private struct ProgramBlock: View {
     let accent: Color
     let width: CGFloat
     let height: CGFloat
+    var land = false
     let onFocus: () -> Void
     let action: () -> Void
     // The BUTTON's focus; @Environment(\.isFocused) read here stayed false.
@@ -619,6 +631,11 @@ private struct ProgramBlock: View {
         .buttonStyle(.card)
         .focused($focused)
         .onChange(of: focused) { _, on in if on { onFocus() } }
+        .task(id: land) {
+            // After the cover has given the focus back to the button that opened it.
+            guard land, (try? await Task.sleep(for: .milliseconds(600))) != nil else { return }
+            focused = true
+        }
         .zIndex(focused ? 1 : 0)
     }
 }
@@ -626,6 +643,7 @@ private struct ProgramBlock: View {
 private struct EmptyChannelBlock: View {
     let width: CGFloat
     let height: CGFloat
+    var land = false
     let onFocus: () -> Void
     let action: () -> Void
     @FocusState private var focused: Bool
@@ -643,6 +661,11 @@ private struct EmptyChannelBlock: View {
         .buttonStyle(.card)
         .focused($focused)
         .onChange(of: focused) { _, on in if on { onFocus() } }
+        .task(id: land) {
+            // After the cover has given the focus back to the button that opened it.
+            guard land, (try? await Task.sleep(for: .milliseconds(600))) != nil else { return }
+            focused = true
+        }
     }
 }
 
@@ -667,6 +690,7 @@ private struct ChannelUnavailable: View {
 // MARK: - #1b user channels: create sheet
 
 private struct CreateChannelSheet: View {
+    let onCreate: (String) -> Void
     @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss
     @State private var name = ""
@@ -728,12 +752,14 @@ private struct CreateChannelSheet: View {
                     Button {
                         let n = name.trimmingCharacters(in: .whitespaces)
                         let fromList = playlistID != nil
-                        ctx.insert(UserChannel(name: n.isEmpty ? autoName : n,
+                        let channel = UserChannel(name: n.isEmpty ? autoName : n,
                                                genre: fromList ? nil : facets.genre,
                                                contentType: fromList ? nil : facets.contentType,
                                                decade: fromList ? nil : facets.decade,
-                                               playlistID: playlistID))
-                        try? ctx.save(); SyncNudge.nudge(ctx); dismiss()
+                                               playlistID: playlistID)
+                        ctx.insert(channel)
+                        try? ctx.save(); SyncNudge.nudge(ctx)
+                        onCreate("user-\(channel.id)"); dismiss()
                     } label: {
                         Label("Create Channel", systemImage: "plus.circle.fill")
                             .frame(maxWidth: .infinity)

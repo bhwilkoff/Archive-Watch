@@ -23,6 +23,9 @@ def outside(text):
 assert outside("#if os(tvOS)\nstruct A {}\n#endif\nstruct B {}\n") == 4
 assert outside("#if os(tvOS)\n#if DEBUG\nlet a = 1\n#endif\n#endif\n// a note\n") is None
 assert outside("import SwiftUI\n#if os(iOS)\n#endif\nstruct B {}\n") is None
-bad = [f"{p.relative_to(ROOT)}:{n}" for p in sorted(ROOT.rglob("*.swift")) if (n := outside(p.read_text()))]
+# Both halves are meant: the process list is the Mac's, the rule about which apps
+# may be captured is everyone's.
+DELIBERATE = {"Studio/StudioAudioProcesses.swift"}
+bad = [f"{p.relative_to(ROOT)}:{n}" for p in sorted(ROOT.rglob("*.swift")) if str(p.relative_to(ROOT)) not in DELIBERATE and (n := outside(p.read_text()))]
 print("\n".join("FAIL code outside the file's platform guard: " + b for b in bad) or "platform guards: PASS")
 sys.exit(bool(bad))

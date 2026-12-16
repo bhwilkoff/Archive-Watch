@@ -93,18 +93,28 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] B21 Android TV Home: the category row starts left of every other row, and the next heading touches its tiles. seen
 - [x] B22 Android: Public Domain Day opens only from a row far down Home; Apple has it in Surprise. seen
 - [x] B23 Android phone: the Home hero was black just after a launch. Not a defect: the log has the picture up 1.4 s after the app starts loading Home.
-- [ ] B26 Apple TV, iPhone, Mac: a channel made while the guide is arranged joins its end, off the page; go to it, as Android now does. code
+- [x] B26 Apple TV, iPhone, Mac: a channel made while the guide is arranged joins its end, off the page; go to it, as Android now does. code
 - [x] B24 All platforms: Continue Watching says "0m left" on a film with under a minute to go. seen on Google TV
 - [x] B29 **Public Domain Day is two different pages** (Apple's chips are the year a class was freed, Android's the year it was made) with no word on Android of what the day is. One page for every app, with Remind Me (A wording) on it. Next. seen
 - [x] B33 **Owner, 2026-12-16: "I like your plan of highlighting the row for public domain day during the new year time period"**: the Home row stands near the top from December 26 to January 8, on every app.
 - [x] B32 (owner, 2026-12-16: "Yes. You can tap remind me") Remind Me on an iPhone: press it, allow it, tap a reminder. Needs the owner's yes to the permission prompt on their phone.
 - [x] B30 Search, every app: a show stands behind its own episodes ("ozzie" gives no Ozzie and Harriet in the first row), and an Android phone's Search is blank until something is typed. seen
-- [ ] B31 "Cartoons", "Cartoon Mode" and "Cartoons!" are one place (C6). seen
-- [ ] B27 Apple TV Settings: the rows run wider than the page title's margin. seen
+- [x] B31 "Cartoons", "Cartoon Mode" and "Cartoons!" are one place (C6). seen
+- [x] B27 Apple TV Settings: the rows run wider than the page title's margin. seen
 - [x] B28 Cast who play themselves read twice ("Ozzie Nelson / Ozzie Nelson"). seen
 - [ ] B25 Android TV: Home took 16 to 30 s to appear on the Google TV and Channels as long (debug build; 6.3 s of it opening the catalog). Measure the release build before judging it. seen
 
 ### C. States and honesty
+- **D. Resilience (owner, 2026-12-16, ahead of the rest)**: *"add to this audit the resiliency of
+  the player (particularly on Apple TV) for initial playback, resuming playback, and choosing a
+  working version of a title if the default version fails to play. Additionally, I continue to see
+  issues with trying to open the app after a long time away from it (multiple hours to multiple
+  days) and having the app not refresh the database or load the content correctly so that I have to
+  force quit it on the apple tv and load it again."*
+- [ ] D1 Back after hours or days: the app reopens working, with the current catalog, with no force quit. All apps, Apple TV first. reported
+- [ ] D2 First play: every start reaches a picture or says why, within Decision 077's 30 seconds. reported
+- [ ] D3 Resume: at the saved place, after the app was away, and after the film's network went. reported
+- [ ] D4 A copy that fails: the next working copy plays by itself, at the same place, and is remembered. reported
 - [x] C1 iOS Clip Studio says "Saved" when saving failed; Android never shows its save error. code
 - [ ] C2 Missing loading, empty or retry states: Collections, Cartoon Mode, schedules, series errors, first search. code
 - [x] C3 iOS Cartoon and channel error covers have no close button. code
@@ -405,3 +415,11 @@ when a person could use every control on it.
   and 1,461 raw files were never checked. Next.
 - Verify playback and cover generation compiled ffmpeg for 80 minutes and failed from
   December 11; Decision 193. **Verified**: the jobs pass in 6 minutes.
+
+### Tick 20: a new channel, one name, Settings (1.50.5), and subtitles read before they are offered
+- B26 A channel just made is gone to: iPhone (both views, `test_54`) and Apple TV **pressed**; Mac **built**.
+- B27 Settings' rows line up under the title, focus ring whole. Apple TV **seen**, scrolled too.
+- B31 "Cartoon Mode" and "Play All" everywhere. Apple TV **seen**; the others **built**.
+- C7: 1,459 unread subtitle files were read: 1,148 published, 302 dropped (no lines, not English,
+  another film's), 9 to ask again. Weekly from now on.
+- 1.50.3 did not build for iPhone or Mac; fixed in 1.50.4 with `test_platform_guard`.

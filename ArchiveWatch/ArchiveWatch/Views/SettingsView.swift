@@ -34,6 +34,9 @@ struct SettingsView: View {
                 .padding(.horizontal, 80)
                 .padding(.top, 40)
                 .padding(.bottom, 12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.black.ignoresSafeArea())   // the rows pass under it
+                .zIndex(1)
 
             List {
                 accountSection
@@ -48,6 +51,10 @@ struct SettingsView: View {
                 donateSection   // last: its focusable row is the bottom scroll anchor
             }
             .listStyle(.grouped)
+            // A row's own inset is 20: its words start under the title's. Unclipped,
+            // or the focused row loses its sides.
+            .padding(.horizontal, 60)
+            .scrollClipDisabled()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .background(Color.black.ignoresSafeArea())

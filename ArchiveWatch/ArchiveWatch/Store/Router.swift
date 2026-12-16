@@ -26,7 +26,7 @@ final class Router {
             case .browse:      return "Movies"
             case .tvShows:     return "TV Shows"
             case .channels:    return "Channels"
-            case .cartoons:    return "Cartoons"
+            case .cartoons:    return "Cartoon Mode"
             case .party:       return "Party Play"
             case .screensaver: return "Screensaver"
             case .collections: return "Collections"
