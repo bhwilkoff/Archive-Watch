@@ -6469,6 +6469,66 @@
    "kind": "feature-film",
    "mediaId": null,
    "reviewer": "katpooh9"
+  },
+  {
+   "at": "2026-12-16T07:28:46.190443+00:00",
+   "id": "OutofThi1954",
+   "title": "Out of This World",
+   "slot": "now-showing",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4rgx5v57l2s",
+   "format": "video",
+   "kind": "ephemeral",
+   "mediaId": null,
+   "reviewer": "Mutch"
+  },
+  {
+   "at": "2026-12-16T07:28:46.190443+00:00",
+   "id": "OutofThi1954",
+   "title": "Out of This World",
+   "slot": "now-showing",
+   "platform": "mastodon",
+   "url": "https://mastodon.social/@archivewatch/117794808996905024",
+   "format": "video",
+   "kind": "ephemeral",
+   "mediaId": null,
+   "reviewer": "Mutch"
+  },
+  {
+   "at": "2026-12-16T07:28:46.190443+00:00",
+   "id": "OutofThi1954",
+   "title": "Out of This World",
+   "slot": "now-showing",
+   "platform": "threads",
+   "url": "https://www.threads.com/@archivewatchapp/post/DhAEZImm4HB",
+   "format": "card",
+   "kind": "ephemeral",
+   "mediaId": null,
+   "reviewer": "Mutch"
+  },
+  {
+   "at": "2026-12-16T07:28:46.190443+00:00",
+   "id": "OutofThi1954",
+   "title": "Out of This World",
+   "slot": "now-showing",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DhAEdzTmygi/",
+   "format": "card",
+   "kind": "ephemeral",
+   "mediaId": "117794808646997086",
+   "reviewer": "Mutch"
+  },
+  {
+   "at": "2026-12-16T07:28:46.190443+00:00",
+   "id": "OutofThi1954",
+   "title": "Out of This World",
+   "slot": "now-showing",
+   "platform": "youtube",
+   "url": "https://youtube.com/watch?v=rfhDCp0Rhz8",
+   "format": "video",
+   "kind": "ephemeral",
+   "mediaId": null,
+   "reviewer": "Mutch"
   }
  ]
 }

@@ -8837,6 +8837,37 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4c646cmct2u",
+   "platform": "bluesky",
+   "id": "ladies-of-leisure_1930",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-10T05:40:33.815474+00:00",
+   "sampled": "2026-12-16T07:29:57.939340+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117760409765375444",
+   "platform": "mastodon",
+   "id": "ladies-of-leisure_1930",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-10T05:40:33.815474+00:00",
+   "sampled": "2026-12-16T07:29:57.939340+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
   }
  ]
 }
