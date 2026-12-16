@@ -1,0 +1,126 @@
+# Design audit and overhaul, December 2026
+
+Owner, 2026-12-16: *"a full design audit of the surfaces on the Apple TV, iPhone/iPad,
+and Android app versions ... filtering doesn't work correctly, buttons are malformed,
+and overall there needs to be significant updates to our overall design language ... one
+last final major update for our apps before [Public Domain Day]."*
+
+This is the loop's working file: what was found, the rules proposed, the units of work
+and the tick log. Rules move into the binding design docs once the owner has answered.
+
+**How it was found**: every UI file on the three app families read in full (2026-12-16),
+the live catalog queried, and the Apple TV app captured on a 4K 3rd gen. "Seen" means on
+a real screen; "code" means certain from the source and still to be seen.
+
+## Why it drifted
+
+No design doc on any platform has a rule for chips, button hierarchy, corner radii, card
+sizes or opacity steps. Each screen therefore made its own:
+
+| | Apple TV | iPhone/iPad | Android phone | Android TV |
+|---|---|---|---|---|
+| Ways to draw the main button | 3 | 3 | 2 | 2 + copies |
+| Ways to pick a filter value | 4 | 4 | 4 | 7 copies of one chip |
+| Corner radii | 9 | 9 | 8 | 11 |
+| Text sizes | ~35 | 12 styles + 6 fixed | 10 + 7 fixed | 18 |
+
+## Shared rules (PROPOSED)
+
+1. **One primary button per page**, brand orange, same shape everywhere. Play is Play on
+   Detail, Playlist, Cartoons and Party. Category color never fills a button.
+2. **Three button levels**: primary (filled), secondary (neutral fill), icon (one fixed
+   diameter). Nothing else. A label never draws a background inside a styled button.
+3. **One filter control.** It names its value, shows when it is set, and opens a list.
+   Set, focused, and set-and-focused look different from each other.
+4. **Filters combine, always.** Every facet narrows every other. A list offers only
+   choices that give results, with the count. Clear appears when anything is set.
+5. **The same facets everywhere**: Type, Genre, Decade, Length, Theme, Studio, Sort.
+6. **Three radii** (art, card, capsule), one poster size per context, and a grid that
+   fills the width between the margins.
+7. **Category color marks meaning only**: tags and category tiles.
+8. **Type tokens only.** No literal sizes; the floor in each platform doc holds.
+
+## Defects to fix
+
+### A. Filters that lie
+- [ ] A1 tvOS Movies: Keyword or Studio silently drops Type, Decade, Length and Genre, which stay lit (`BrowseView.computeItems`). code
+- [ ] A2 All apps: Documentary + a genre drops Documentary (`genre ?? "Documentary"`, `docCategory`). code
+- [ ] A3 Pipeline: "Science Fiction" 229 / "Sci-Fi" 218 / "Science-Fiction" 28 are one genre in three; 136 genres include forms and spelling variants. measured
+- [ ] A4 tvOS: pressing a focused chip changes nothing visible (`ChipButtonStyle`). code
+- [ ] A5 tvOS TV Shows: era and genre filtering is written and has no control. code
+- [ ] A6 iOS: Keyword/Studio open a grid without the current filters; no Genre; no count; no empty state. code
+- [ ] A7 iOS: on keyword/studio/person grids, returning to Popular does nothing. code
+- [ ] A8 Android TV Search: every "By theme" chip opens the whole catalog under the theme's name. code
+- [ ] A9 Android TV Browse: no Genre, Theme or Studio; eras hardcoded; no Clear. code
+- [ ] A10 Search, all: filters act on the first 200 hits; Documentary matches type, not genre; Decade skips episodes; TV drops specials. code
+- [ ] A11 Android Search: a filter can be active with no chip to clear it; "Méliès" searches "li". code
+- [ ] A12 Create Channel, all: a combination with no films saves and never appears. code
+- [ ] A13 Settings categories, all: Documentary off hides almost nothing; collections ignore the toggles; Classic TV off leaves episodes. code
+- [ ] A14 Android: era tile counts include TV, the grid does not. code
+- [ ] A15 Android phone Public Domain Day: year chips vanish on every tap. code
+- [ ] A16 Android Person: the TMDb id filter never runs, so namesakes mix. code
+
+### B. Malformed controls
+- [ ] B1 tvOS: Sort is a capsule inside a capsule; Filters is a rounded rectangle beside it. seen
+- [ ] B2 tvOS Detail: Play's icon touches the edge; five icon circles of five sizes; no gap beside a focused Play. seen
+- [ ] B3 tvOS: Movies and TV Shows grids stop short of the right margin; three other grids overlap by 6pt. seen / code
+- [ ] B4 tvOS TV Shows: the header wraps the count under the title. seen
+- [ ] B5 tvOS: primary buttons blue on Playlist and sheets, category-colored on Detail. code
+- [ ] B6 tvOS Channels: unlabeled blocks; 14-19pt text. seen
+- [ ] B7 tvOS Continue Watching: cards of two heights. seen
+- [ ] B8 iOS: poster grid minimum 110 under a 120 tile (2 columns at 375pt, 4pt gaps at 390pt). code
+- [ ] B9 iOS: Detail shelves clipped at the margin; targets under 44pt; three icon buttons with no label. code
+- [ ] B10 Android phone: selected chips use Material's default purple-grey; facet menus are bare text; Play has no gap after its icon. code
+- [ ] B11 Android TV: secondary buttons have no outline; Play takes the category color (grey on newsreels); era tiles clip their focus ring. code
+- [ ] B12 Android TV Channels: phone controls, content 8dp from the edge, delete without asking. code
+
+### C. States and honesty
+- [ ] C1 iOS Clip Studio says "Saved" when saving failed; Android never shows its save error. code
+- [ ] C2 Missing loading, empty or retry states: Collections, Cartoon Mode, schedules, series errors, first search. code
+- [ ] C3 iOS Cartoon and channel error covers have no close button. code
+- [ ] C4 Android TV player: every subtitle track shows a check. code
+- [ ] C5 tvOS idle screensaver can start while someone is browsing (off by default). code
+- [ ] C6 One name per thing across entry, page and platform. code
+
+## Surfaces
+
+Each is re-captured on a real device after its family's component work, and ticked only
+when a person could use every control on it.
+
+- **Apple TV**: [ ] Home [ ] Movies [ ] TV Shows [ ] Channels [ ] Collections [ ] Search
+  [ ] Library [ ] Surprise [ ] Watch Together [ ] Settings [ ] Detail [ ] Series
+  [ ] Public Domain Day [ ] Cartoon Mode [ ] Party Play [ ] Screensaver [ ] Playlist
+  [ ] Shared list [ ] Add to Playlist [ ] Create Channel [ ] Versions [ ] Subtitles
+  [ ] Share code [ ] Full text [ ] Go Live [ ] Mixer [ ] Player
+- **iPhone and iPad** (both widths): [ ] Home [ ] Browse films [ ] Browse TV
+  [ ] Collections [ ] Filtered grid [ ] Channels [ ] Schedule [ ] Create Channel
+  [ ] Arrange [ ] Channel player [ ] Search [ ] Library and its places [ ] Playlist
+  [ ] Shared list [ ] Detail [ ] Series [ ] Surprise [ ] Public Domain Day
+  [ ] Cartoon Mode [ ] Download [ ] Cast [ ] Subtitles [ ] Clip Studio [ ] Go Live
+  [ ] Join Room [ ] Settings [ ] Player
+- **Android phone**: [ ] Home [ ] Browse [ ] Channels [ ] Search [ ] Library [ ] Detail
+  [ ] Series [ ] Filtered [ ] Surprise [ ] Playlist [ ] Collections [ ] Person
+  [ ] Cartoons [ ] Shared list [ ] Clip Studio [ ] Settings [ ] Player [ ] Go Live
+  [ ] Widgets
+- **Google TV and Fire TV**: [ ] Home [ ] Browse [ ] Channels [ ] Search [ ] Library
+  [ ] Collections [ ] Surprise [ ] Cartoons [ ] Party [ ] Detail [ ] Series
+  [ ] Playlist [ ] Shared list [ ] Join Room [ ] Settings [ ] Player
+
+## Order of work
+
+1. Filters (A), query layer first, one shared test table across Swift and Kotlin.
+2. The components (primary, secondary, icon, filter control, grid) on each platform.
+3. Every surface moved onto them, most-used first, then B and C.
+4. Full device pass, release builds, submission.
+
+## Release
+
+Apple has posted no 2026 holiday notice. Its 2024 notice warned of slower reviews
+December 20-26. **Submission date: OPEN, owner to choose.** No store build before that.
+
+## Tick log
+
+### Tick 0, 2026-12-16: audit
+- Inventories, live-catalog measurement and Apple TV captures done. Nothing fixed yet.
+- Not seen yet: Apple TV Library and Settings (the app was not in front when captured),
+  the opened filter rows, and every iPhone, iPad and Android screen.
