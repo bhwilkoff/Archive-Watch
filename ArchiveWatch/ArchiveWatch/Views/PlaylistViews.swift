@@ -311,7 +311,7 @@ struct HistorySection: View {
     private func historyLine(_ w: WatchProgress) -> String {
         let date = w.lastWatchedAt.formatted(date: .abbreviated, time: .omitted)
         if w.isWatched { return "Watched \(date)" }
-        if w.positionSeconds > 10, w.durationSeconds > 0 {
+        if w.positionSeconds > 10, w.durationSeconds > 0, w.fraction >= 0.01 {   // "0%" says nothing
             return "\(Int(w.fraction * 100))% · \(date)"
         }
         return date

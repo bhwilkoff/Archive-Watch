@@ -10,12 +10,37 @@ commit, so a show found next week is cleaned the day it arrives. Idempotent.
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
 import uploader_titles as U
 
 SERIES = Path(__file__).resolve().parent.parent / "series"
+REJECTS = SERIES.parent / "shared" / "editorial" / "image_rejects.json"
+
+# What an uploader adds to a SHOW's name: the season it is ("Thriller S01", "Way Out –
+# Season 1", "Baretta Season 3;") or where it stood in their list ("5. Microbes & Men").
+_SEASON = re.compile(r"\s*[-–—:,]?\s+(?:S\d{1,2}|Season\s+\d{1,2})\s*;?$", re.I)
+_PLACE = re.compile(r"^(?:\d{1,2}\.|Series \d{1,2} [-–—])\s+(?=[A-Z])")
+
+
+def show_title(t, alone=True):
+    """A show's name without those. With another show of the same name in the files the
+    season stays: two seasons filed as two shows still have to be told apart."""
+    c = _PLACE.sub("", t)
+    return ((_SEASON.sub("", c) if alone else c).strip()) or t
+
+
+def drop_rejected_stills(d, rejects):
+    """Clear the pictures a person has named as wrong for this show."""
+    bad = ((rejects.get(f"series:{d.get('seriesID')}") or {}).get("url") or "").rsplit("/", 1)[-1]
+    n = 0
+    for e in [e for s in d.get("seasons") or [] for e in s.get("episodes") or []] if bad else []:
+        if (e.get("stillURL") or "").endswith(bad):
+            e["stillURL"] = None
+            n += 1
+    return n
 
 
 def clean_spine(d):
@@ -35,10 +60,17 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     dry = ap.parse_args().dry_run
     total = files = 0
-    for f in sorted(SERIES.glob("*.json")):
-        raw = f.read_text(encoding="utf-8")
+    rejects = json.loads(REJECTS.read_text(encoding="utf-8"))
+    spines = {f: f.read_text(encoding="utf-8") for f in sorted(SERIES.glob("*.json"))}
+    names = {f: (json.loads(raw).get("title") or "") for f, raw in spines.items()}
+    bare = [show_title(t).casefold() for t in names.values()]
+    for f, raw in spines.items():
         d = json.loads(raw)
-        if n := clean_spine(d):
+        n = clean_spine(d) + drop_rejected_stills(d, rejects)
+        t = d.get("title") or ""
+        if (c := show_title(t, alone=bare.count(show_title(t).casefold()) == 1)) != t:
+            d["title"], n = c, n + 1
+        if n:
             total, files = total + n, files + 1
             if not dry:
                 indent = None if "\n" not in raw.strip() else 2 if raw.startswith('{\n  "') else 1

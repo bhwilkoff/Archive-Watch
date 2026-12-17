@@ -3,5 +3,9 @@
   "SelfCons1951": {
     "url": "https://image.tmdb.org/t/p/w1280/5KdJ6tzpPaZ0NppHaQzINIelKKb.jpg",
     "reason": "TMDb backdrop is a modern color photograph (a couple passing an 'ADULTS ONLY' sign), not a frame of this 1951 Coronet guidance film; it led Home's hero (iPad loop, 2026-09-28). The TMDb poster, the film's own title card, is right."
+  },
+  "series:flash-gordon-1954": {
+    "url": "https://image.tmdb.org/t/p/w500/9kKqbxsXSzW1H6Se46mOcZm7Rhy.jpg",
+    "reason": "The 2007 Flash Gordon series' poster, used as the still of 1954 episodes (seen on the Apple TV, 2026-12-16)."
   }
 }

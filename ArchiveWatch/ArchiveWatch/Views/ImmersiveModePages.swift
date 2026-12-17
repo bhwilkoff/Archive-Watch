@@ -21,8 +21,7 @@ struct PartyView: View {
         ScrollView(.vertical, showsIndicators: false) {
             VStack(alignment: .leading, spacing: 36) {
                 ModeHeader(
-                    title: "Party Play",
-                    accent: Color(hex: "#FF4D8D") ?? .pink)
+                    title: "Party Play")
 
                 Button { playing = ModeLineupBox(items: store.partyLineup()) } label: {
                     Label("Start Party Play", systemImage: "sparkles.tv.fill")
@@ -68,8 +67,7 @@ struct ScreensaverHomeView: View {
         ScrollView(.vertical, showsIndicators: false) {
             VStack(alignment: .leading, spacing: 36) {
                 ModeHeader(
-                    title: "Screensaver",
-                    accent: Color(hex: "#0047FF") ?? .blue)
+                    title: "Screensaver")
 
                 Button { showSaver = true } label: {
                     Label("Start Screensaver", systemImage: "photo.stack.fill")
@@ -110,7 +108,6 @@ struct ScreensaverHomeView: View {
 
 private struct ModeHeader: View {
     let title: String
-    let accent: Color
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title)
@@ -118,10 +115,6 @@ private struct ModeHeader: View {
                 .foregroundStyle(.white)
         }
         .padding(.horizontal, 80)
-        .overlay(alignment: .bottomLeading) {
-            Capsule().fill(accent).frame(width: 90, height: 5).padding(.leading, 80)
-                .offset(y: 12)
-        }
     }
 }
 

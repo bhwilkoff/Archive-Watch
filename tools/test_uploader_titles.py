@@ -69,4 +69,17 @@ bad += [f"changed {t!r} -> {U.clean(t, i)!r}" for t, i in KEEP if U.clean(t, i) 
 bad += [f"not idempotent {w!r}" for t, i, w in CASES if U.clean(w, i) != w]
 assert not bad, "\n".join(bad)
 assert U.is_untitled({"title": "Prelinger Archives 000714"}) and not U.is_untitled({"title": "1984"})
+
+import clean_series_titles as C  # noqa: E402
+SHOWS = [("Thriller S01", True, "Thriller"), ("Way Out – Season 1", True, "Way Out"), ("Baretta Season 3;", True, "Baretta"),
+         ("5. Microbes & Men", True, "Microbes & Men"), ("James at 15 S01", True, "James at 15"),
+         ("Series 10 - The Jackie Gleason Show Season 6", False, "The Jackie Gleason Show Season 6"),
+         ("The Jackie Gleason Show Season 8", False, "The Jackie Gleason Show Season 8"),
+         ("26 Men", True, "26 Men"), ("77 Sunset Strip", True, "77 Sunset Strip"), ("Studio One", True, "Studio One"),
+         ("Open Season", True, "Open Season")]
+bad = [f"show {t!r} -> {C.show_title(t, alone)!r}, want {w!r}" for t, alone, w in SHOWS if C.show_title(t, alone) != w]
+assert not bad, "\n".join(bad)
+_d = {"seriesID": "x", "seasons": [{"episodes": [{"stillURL": "https://a/w500/bad.jpg"}, {"stillURL": "https://a/w500/good.jpg"}]}]}
+assert C.drop_rejected_stills(_d, {"series:x": {"url": "https://b/original/bad.jpg"}}) == 1
+assert [e["stillURL"] for e in _d["seasons"][0]["episodes"]] == [None, "https://a/w500/good.jpg"]
 print(f"PASS: {len(CASES)} cleaned, {len(KEEP)} left alone")

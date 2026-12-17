@@ -106,9 +106,10 @@ struct CircleIconStyle: ButtonStyle {
             configuration.label
                 .labelStyle(.iconOnly)
                 .font(.system(size: TVType.heading, weight: .medium))
-                .foregroundStyle(isOn ? Brand.primary : isFocused ? .black : .white)
+                // On is the filled symbol on a lighter disc. Orange is Play's alone.
+                .foregroundStyle(isFocused ? .black : .white)
                 .frame(width: CircleIconStyle.diameter, height: CircleIconStyle.diameter)
-                .background(Color.white.opacity(isFocused ? 1 : 0.16), in: Circle())
+                .background(Color.white.opacity(isFocused ? 1 : isOn ? 0.36 : 0.16), in: Circle())
                 .scaleEffect(isFocused ? Motion.focusScaleButton : 1.0)
                 .animation(Motion.focus, value: isFocused)
         }

@@ -175,7 +175,7 @@ struct SeriesDetailView: View {
                     HStack(spacing: 7) {
                         Image(systemName: "star.fill")
                             .font(.system(size: 22))
-                            .foregroundStyle(Color(hex: "#F5C518") ?? .yellow)  // IMDb gold
+                            .foregroundStyle(.white.opacity(0.85))
                         Text(rating)
                             .fontWeight(.semibold)
                         if let votes = seriesCard.imdbVotesDisplay {

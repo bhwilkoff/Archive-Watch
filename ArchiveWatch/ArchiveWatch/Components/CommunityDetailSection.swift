@@ -29,20 +29,20 @@ struct CommunityDetailSection: View {
     private var statsRow: some View {
         HStack(spacing: 20) {
             if let r = item.avgRatingDisplay {
-                stat(symbol: "star.fill", value: r, caption: "rating", tint: .yellow)
+                stat(symbol: "star.fill", value: r, caption: "rating")
             }
             if let v = item.viewsDisplay {
                 stat(symbol: "eye.fill", value: v, caption: "views")
             }
             if let f = item.favoritesDisplay {
-                stat(symbol: "heart.fill", value: f, caption: "favorites", tint: .pink)
+                stat(symbol: "heart.fill", value: f, caption: "favorites")
             }
         }
     }
 
-    private func stat(symbol: String, value: String, caption: String, tint: Color = .secondary) -> some View {
+    private func stat(symbol: String, value: String, caption: String) -> some View {
         HStack(spacing: 6) {
-            Image(systemName: symbol).foregroundStyle(tint)
+            Image(systemName: symbol).foregroundStyle(.secondary)
             VStack(alignment: .leading, spacing: 0) {
                 Text(value).font(.headline)
                 Text(caption).font(.caption).foregroundStyle(.secondary)
@@ -94,7 +94,7 @@ private struct ReviewCard: View {
                     HStack(spacing: 1) {
                         ForEach(0..<5, id: \.self) { i in
                             Image(systemName: i < s ? "star.fill" : "star")
-                                .font(.caption2).foregroundStyle(.yellow)
+                                .font(.caption2).foregroundStyle(.secondary)
                         }
                     }
                 }
@@ -145,6 +145,7 @@ private struct ReviewCard: View {
             cardContent
         }
         .buttonStyle(ReadingCardStyle())
+        .padding(.horizontal, -16)   // its words stand under the heading; the focused card hangs outside
         .focusEffectDisabled()
         .fullScreenCover(isPresented: $reading) {
             FullTextReader(title: review.title ?? review.displayName, text: review.body ?? "")

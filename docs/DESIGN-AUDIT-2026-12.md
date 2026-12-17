@@ -103,6 +103,9 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] B27 Apple TV Settings: the rows run wider than the page title's margin. seen
 - [x] B28 Cast who play themselves read twice ("Ozzie Nelson / Ozzie Nelson"). seen
 - [x] B35 Android: Home is worked out from nothing at every launch, and a Google TV shows "Loading the archive…" for about four of its 8.5 seconds. Draw the last Home at once (saved to disk, Continue Watching read live), work out the next one behind it for the NEXT launch, and never swap it in front of the viewer. `rememberHomePayload`, HomeScreen.kt. measured
+- [ ] B36 One picture stands for every episode: 103 shows, 1,193 episodes (Lock-Up 73, Loretta
+  Young 57). An episode with a picture of its own file should show that; the show's own picture
+  repeated says nothing. An episode with none sits 18 px lower than its neighbors (Flash Gordon).
 - [x] B25 Android TV: Home took 16 to 30 s to appear on the Google TV and Channels as long (debug build; 6.3 s of it opening the catalog). Measure the release build before judging it. seen
 
 ### C. States and honesty
@@ -498,3 +501,14 @@ when a person could use every control on it.
   Pixel **seen** too, Continue Watching in its place from the first frame. **Verified**.
 - C7 live: 181 of the good subtitle tracks dropped on 2026-12-16 are back, 243 bad ones published
   long ago are gone, 3,444 in all; Moulin Rouge no longer offers another film's.
+
+### Tick 28: the Apple TV, looked at again (1.52.5)
+- Seventeen screens photographed with the current build. Changed, and **seen** on the Apple TV:
+  rating stars and the watched mark are white or gray, no longer gold, pink and orange (§3.4a1
+  amended); review text stands under its heading; Party Play lost its pink rule; History no longer
+  says "0%". **Built, not photographed**: the series page's star, and the iPhone and Mac, which
+  share the review section.
+- Shows: an uploader's season or list number leaves a show's name ("Thriller S01", "5. Microbes &
+  Men") in tv-canonical, kept where two seasons are two shows. Seven Flash Gordon (1954) episodes
+  wore the 2007 series' poster; the picture is refused by name. **Fixed only** until the next publish.
+- Twelve titles my earlier playback tests left in the Apple TV's history were removed by id.
