@@ -369,6 +369,7 @@ sub focusContent()
         requestUserItems()
     end if
     m.rail.focusOn = false
+    m.rail.syncID = "home"
     refocus(m.home)
     m.home.setFocus(true)
     print "AWFOCUS content"

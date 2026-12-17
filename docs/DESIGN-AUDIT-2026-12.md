@@ -197,8 +197,8 @@ work is complete, please. After the Roku audit should come a full web app audit 
   - [x] R22b Leaving a film redraws all of Home behind the film's page, and the marquee keeps turning there:
     6 to 9 s on the 2 XD, where it sometimes ends the app (the build before R6 does it too). measured
   - [x] R25 Data, all apps: matches dated 1931 and later that do not explain their upload's name.
-  - [ ] R26 Data, all apps: 583 uploads under a third as long as the film they are matched to: pieces of it, or another film.
-  - [ ] R23 The Roku 2 XD still opens, browses and plays after all of it.
+  - [x] R26 Data, all apps: 583 uploads under a third as long as the film they are matched to: pieces of it, or another film.
+  - [x] R23 The Roku 2 XD still opens, browses and plays after all of it. seen
   - [ ] R24 Release: version, notes, package, the owner's word.
 - [ ] E2 Web: the same, after E1 is shipped. Its Keyword and Studio lists match text; the index now says
   exactly which titles carry each (columns 20 and 21), and its lists no longer name forms as themes.
@@ -838,3 +838,13 @@ when a person could use every control on it.
   network was down; Movies opened offline stayed empty after it. Fixed, **seen**.
 - Collections and Cartoon Mode say they are loading. Movies' line moved 21 px lower after its last look.
 - The 17 borrowed years are gone from the live database.
+
+### Tick 57, 2026-12-17: the old Roku in one long session, and what the short uploads were (R23, R26)
+- **The 2 XD**, one session: Home, a film played, back, Movies past 300 titles, TV, a show, Channels, Public Domain
+  Day, a collection, Library, Home. No crash. Three faults, fixed and **seen** on both: no channel looked selected
+  (it draws no ring), Back to Home left Channels lit in the menu, and OK on a channel did nothing in the two minutes
+  between films. That last one now starts the next film; the press was seen outside a break, not in one.
+- **R26**: of the 583, 322 are in the live database and 250 already stood as pieces. Looked at all 322: 54 were modern
+  clips (two of them Nazi propaganda), hidden; 29 were another film, cleared; the rest are pieces of their film.
+- **Reviews**: thirty from archive.org were Holocaust denial or antisemitic conspiracy, on film pages in every app.
+  `comment_fit._HATE` refuses them at harvest and at every publish, with kind mentions as controls.

@@ -168,6 +168,7 @@ sub paintGrid()
         num.translation = [g.railW - 84, g.rowH - 36]
         num.text = "CH " + fmt(r + 1)
         entry.rail = rail
+        entry.plate = plate
 
         if c.userType <> invalid
             ' A user channel is a QUERY, not a schedule: one block for the
@@ -280,8 +281,11 @@ sub paintFocus()
         for each b in e.blocks
             b.plate.color = blockColor(b)
         end for
+        if AWIsLegacy() then e.plate.color = Left(e.accent, 8) + "2E"
     end for
     e = m.grid[m.row]
+    ' No ring is drawn on the old tier, so the cell itself lights.
+    if AWIsLegacy() and m.col < 0 then e.plate.color = Left(e.accent, 8) + "99"
     c = m.channels[m.row]
     if c.userType <> invalid then m.top.focusedUserChannel = fmt(c.id) else m.top.focusedUserChannel = ""
     n = focusedNode()
@@ -414,7 +418,11 @@ sub tuneIn(idx as Integer)
     nowS = nowUtcSeconds()
     for i = 0 to e.slots.Count() - 1
         s = e.slots[i]
-        if s.startS <= nowS and nowS < s.endS
+        ' In the break between two films, the next one from its start
+        ' (ChannelScheduler.swift): OK did nothing for those two minutes.
+        if nowS < s.endS
+            startAt = nowS - s.startS
+            if startAt < 0 then startAt = 0
             queue = []
             for j = i + 1 to e.slots.Count() - 1
                 queue.Push({ url: fmt(e.slots[j].prog[3]), title: fmt(e.slots[j].prog[1]) })
@@ -423,7 +431,7 @@ sub tuneIn(idx as Integer)
             m.top.tune = { url: fmt(s.prog[3]), title: fmt(s.prog[1]),
                            meta: fmt(c.title) + "  ·  live",
                            channel: fmt(c.title),
-                           startAt: nowS - s.startS, queue: queue }
+                           startAt: startAt, queue: queue }
             return
         end if
     end for
