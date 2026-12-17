@@ -32,3 +32,9 @@ import build_sqlite as B  # noqa: E402
 assert B._is_adult({"title": "Makoshake Cowgirl Fuck Pov"}) and not any(B._is_adult({"title": t}) for t in (
     "The Pornographers", "The Naked Island", "Addams Cum Laude", "Sex Hygiene", "Ride 'em, Cowgirl"))
 print("PASS: a match that does not explain the upload is listed")
+
+W.REM._omdb_cache = lambda: {"tt1": {"runtime_min": 80}}
+cut = {"archiveID": "SailingAlong", "title": "Sailing Along", "year": 1938, "imdbID": "tt1", "runtimeSeconds": 660}
+assert W.far_shorter([cut, {**cut, "runtimeSeconds": 4700}, {**cut, "archiveID": "serial_chapter_1"},
+                      {**cut, "imdbID": "tt2"}], set()) == [cut]
+print("PASS: a file far shorter than its film is listed, a chapter is not")

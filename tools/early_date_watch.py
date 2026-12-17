@@ -7,8 +7,12 @@ And uploads MATCHED to an old film whose name does not explain theirs. A match g
 a date, and an old date is what makes a film public domain, so a Garfield DVD stood
 as "The Sanitarium" (1910) and a foot-care clip as "Crazy Feet" (1929): 46 of them.
 
+And uploads under a third as long as the film they were matched to, under its own
+title: a two-minute NASA video wore "Heart to Heart" (1949). 33 of the first 70 were
+another film (2026-12-17); the rest were chapters, reels and cuts.
+
 Look at each one's picture and record. Modern: shared/editorial/false_dates.json,
-with the reason. Either way its id goes in shared/editorial/early_dates_seen.json.
+with the reason. Another film of the same name: match_rejects.json. Either way its id goes in shared/editorial/early_dates_seen.json.
 
   tools/early_date_watch.py [--summary FILE]
 """
@@ -18,6 +22,8 @@ import re
 import unicodedata
 from pathlib import Path
 from urllib.parse import unquote
+
+import remediate_catalog as REM
 
 R = Path(__file__).resolve().parent.parent
 SEEN = R / "shared" / "editorial" / "early_dates_seen.json"
@@ -71,6 +77,19 @@ def misnamed(items, seen):
             and i["archiveID"] not in seen and unexplained(i)]
 
 
+def far_shorter(items, seen):
+    """Not a chapter, a part or a reel, and under a third of its film's length."""
+    out = []
+    for i in items:
+        if i.get("excluded") or i["archiveID"] in seen or "@" in i["archiveID"] or str(i.get("contentType") or "").startswith("tv-"):
+            continue
+        own, film = REM._own_runtime(i) or i.get("runtimeSeconds"), REM._matched_runtime(i)
+        name = re.sub(r"[_.-]", " ", f"{i.get('title') or ''} {i['archiveID']}")
+        if own and film and film >= 1200 and own < film * .34 and not REM._PIECE.search(name):
+            out.append(i)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--summary")
@@ -83,6 +102,9 @@ def main():
     odd = misnamed(items, seen)
     lines += ["", f"{len(odd)} upload(s) matched to a film before 1931 that does not explain their name"]
     lines += [f"- {i['year']} {i.get('title')} (`{i['archiveID']}`)" for i in odd[:40]]
+    cut = far_shorter(items, seen)
+    lines += ["", f"{len(cut)} upload(s) under a third as long as the film they are matched to"]
+    lines += [f"- {i['year']} {i.get('title')} (`{i['archiveID']}`)" for i in cut[:40]]
     print("\n".join(lines))
     if a.summary:
         with open(a.summary, "a", encoding="utf-8") as f:

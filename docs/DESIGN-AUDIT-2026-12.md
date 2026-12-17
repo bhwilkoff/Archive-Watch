@@ -190,13 +190,14 @@ work is complete, please. After the Roku audit should come a full web app audit 
   - [x] R16 Surprise: categories and features share one card, and the lines under them are written copy. seen
   - [x] R17 Detail: one orange button, button names, cast who play themselves, stills. to look at
   - [x] R18 Series: Play remembers the episode, season 0, episode pictures, the season list. to look at
-  - [ ] R19 Search: a show stands before its own episodes (B30); what the filters count. to look at
-  - [ ] R20 Panels: More, versions, playlist, settings, share and report codes, join a room. to look at
+  - [x] R19 Search: a show stands before its own episodes (B30); one Filters pill counting the search's own matches. seen
+  - [x] R20 Panels: More, versions, playlist, settings, share and report codes, join a room. seen
   - [ ] R21 Cartoon Mode, Cover Art Wall, Party Play, the player's own lines. to look at
   - [ ] R22 Empty, loading and unreachable states on every page. to look at
   - [x] R22b Leaving a film redraws all of Home behind the film's page, and the marquee keeps turning there:
     6 to 9 s on the 2 XD, where it sometimes ends the app (the build before R6 does it too). measured
-  - [ ] R25 Data, all apps: matches dated 1931 and later that do not explain their upload's name.
+  - [x] R25 Data, all apps: matches dated 1931 and later that do not explain their upload's name.
+  - [ ] R26 Data, all apps: 583 uploads under a third as long as the film they are matched to: pieces of it, or another film.
   - [ ] R23 The Roku 2 XD still opens, browses and plays after all of it.
   - [ ] R24 Release: version, notes, package, the owner's word.
 - [ ] E2 Web: the same, after E1 is shipped. Its Keyword and Studio lists match text; the index now says

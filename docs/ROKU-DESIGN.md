@@ -263,8 +263,10 @@ numbers and other alphabets after Z both ways (iOS-DESIGN §4.2d, every platform
 **6.4 Search** is the platform keyboard on the left, results on the right,
 updating incrementally. **Below an empty query it shows browse doors** —
 Categories, Decades, Collections, Surprise — because a viewer who never touches
-the keyboard must still be able to leave with a film. Type and decade chips
-filter the results, and only facets PRESENT in the results are offered.
+the keyboard must still be able to leave with a film. **One Filters pill stands over
+the results** and opens the panel Movies and TV have (`Filters.brs`, 2026-12-17); its
+lists count this search's own matches. The order is every platform's (tvOS-DESIGN
+§3.3b): a show stands before the loose clips named after it.
 
 **6.5 Detail** is art, title, "Also known as" when the canonical title differs
 (Decision 100), a meta line, a capped synopsis, then a horizontal button row with
@@ -327,8 +329,10 @@ collection, updating as focus moves. OK enters it as a grid.
 is **capacity-bounded**, see §7.2. It has no Clips tab; creation tools are never
 on a TV.
 
-**6.10 Settings and About** is a flat dialog behind `*`: mature-content filter on
-by default (Decision 012), autoplay, category visibility, the **verbatim TMDb
+**6.10 Settings and About** is the right-hand panel behind `*`, on the same rows as
+every other list (§14.13) with each setting's value at the right: hide watched, autoplay,
+commercial breaks, clear Continue Watching. No mature-content switch, because the index
+this platform reads carries no mature titles (Decision 105). Then the **verbatim TMDb
 notice** (Decision 007), source credits, **Donate to the Internet Archive**
 (Decision 010) as a QR, and the version.
 
