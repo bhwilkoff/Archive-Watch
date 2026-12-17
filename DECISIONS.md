@@ -297,6 +297,7 @@ into every session and the index alone carries every title.)
 - 192 — A title is cleaned by rule at every publish, television's files included, and the built catalog is read for what the rules missed
 - 193 — A Mac job on Intel installs nothing from Homebrew; unclear playback verdicts are settled on Linux
 - 194 — A copy that fails is answered with another copy of the same film, and a copy is the same film only if it is as long
+- 195 — An uploader's date is not evidence of age; an early date on an open upload is looked at by a person
 
 ---
 
@@ -522,3 +523,24 @@ to The Saint's Girl Friday, under its own captions (seen on the Apple TV).
 item: it may be the other reel. In a Watch Together room the host's copy stands
 (Decision 143) and nothing switches. `AW_FAIL_COPIES=n` (Android `aw_fail_copy`) makes
 the first copies fail.
+
+## 195 — An uploader's date is not evidence of age; an early date on an open upload is looked at by a person
+*Date: 2026-12-16*
+
+An upload a person has found modern is hidden whatever year it carries
+(`shared/editorial/false_dates.json`, one reason each; bucket `false_date_modern`).
+`early_date_watch.py` lists, in every publish's summary, the open uploads dated
+before 1965 with no IMDb, TMDb or Wikidata identity that nobody has looked at;
+`early_dates_seen.json` holds those that were.
+
+**Why**: age is what makes a film public domain in the audit, and the age of an
+open upload is whatever its uploader typed. 1,483 such titles were looked at, by
+the picture and then the item's own record. 51 were modern: six Disney television
+pilots dated 1900, the 2019 film *1917* as "One British Tommy", Nickelback "1900",
+*The World at War*, a Scooby-Doo set "1928". The first one was found by
+seeing a man in a hooded sweatshirt among the films of the 1920s.
+
+**How to apply**: look at the picture before the words; a frame showed most of
+these at once, and a black-and-white frame hid two. A modern work that is truly
+free (a 2010 government film dated 1918) gets its year in `year_corrections.json`
+instead. Public Domain Day is when a false date does the most harm.

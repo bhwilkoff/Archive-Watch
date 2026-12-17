@@ -208,6 +208,11 @@ jobs:
       # Films are cleaned by remediate_catalog above, whatever job wrote them.
       # This counts what still reads like an uploader's, so a new habit in next
       # month's uploads is seen here first. Report-only.
+      # An open upload with an early date and nothing else to vouch for it is public
+      # domain on its uploader's word. Report-only: a person looks, then it is listed.
+      - name: Early dates nobody has looked at
+        run: python3 tools/early_date_watch.py --summary "$GITHUB_STEP_SUMMARY" || true
+
       - name: Served title check
         run: python3 tools/audit_served_titles.py catalog.sqlite --summary "$GITHUB_STEP_SUMMARY" || true
 

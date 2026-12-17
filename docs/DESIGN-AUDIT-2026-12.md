@@ -115,7 +115,7 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] B39 Google TV's and the phone's Collections were text cards; the Apple TV's show their films.
 - [x] B41 A to Z began with 613 titles in quotation marks, and filed 5,500 under The, A and An.
 - [x] B43 Google TV, Fire TV: with more than one row of seasons, only the last row's could be opened.
-- [ ] B42 A modern home video dated 1929 is offered among the 1920s ("Abandoned", billspraguefilm):
+- [x] B42 A modern home video dated 1929 is offered among the 1920s ("Abandoned", billspraguefilm):
   the date is its uploader's. Look for others whose own footage contradicts an early date.
 - [x] B40 Android: a viewer who left during a catalog download kept the old catalog for another day,
   every day. The Google TV held one 25 days old.
@@ -587,3 +587,9 @@ when a person could use every control on it.
   could not be reached by remote on Google TV. Past six seasons a press chooses, and focus arrives on
   the open one. Walked with the remote: Season 1's episodes, Season 8's, and Lock-Up's two. **Verified**;
   Fire TV shares the code, **built**. The Apple TV's one scrolling row was right already, **seen**.
+
+### Tick 35: modern videos wearing early dates (B42, 1.52.13; Decision 195)
+- 1,483 open uploads dated before 1965 with no outside identity looked at, by picture and record: 51 are
+  modern and come down (Disney pilots "1900", the film *1917*, Nickelback, The World at War, Scooby-Doo
+  "1928", Dark Passage under another name); two free ones take their true year. Each has its reason.
+- New ones are listed in every publish summary. **Fixed only** until that publish is live.

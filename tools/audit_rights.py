@@ -453,6 +453,10 @@ def bucket(it):
     `confirm` = a modern PD-labelled item we have NOT yet checked against the
     Archive licenseurl; --apply will not hide it until --confirm has run.
     """
+    # An uploader's date is what makes a thing public domain BY AGE. Disney pilots
+    # dated 1900 and a 2019 film dated 1917 were kept on it (2026-12-16).
+    if it.get("archiveID") in false_dates():
+        return "false_date_modern", "hide"
     rs = (it.get("rightsStatus") or "").lower()
     y = it.get("year")
     yi = y if isinstance(y, int) else None
@@ -653,7 +657,7 @@ HIDE_BUCKETS = {"modern_copyright_confirmed", "modern_noyear_risk", "uploader_li
                 "renewed_copyright_classic", "renewal_zone_commercial",
                 "copyrighted_trailer", "wrongmatch_idyear", "wrongmatch_title",
                 "no_evidence", "uploader_cannot_dedicate", "uploader_copyright_claim",
-                "copyright_claim_evidence", "likely_modern_unidentified"}
+                "copyright_claim_evidence", "likely_modern_unidentified", "false_date_modern"}
 
 # A COPYRIGHT CLAIM BELONGS TO THE FILM, NOT TO ONE UPLOAD OF IT. The renewal
 # match (corroborate_copyright) and the commercial-footprint tiers judge each
@@ -782,6 +786,17 @@ def likely_modern():
         except (OSError, ValueError):
             likely_modern.ids = set()
     return likely_modern.ids
+
+
+_FALSE_DATES = _LIKELY_MODERN.with_name("false_dates.json")
+
+
+def false_dates():
+    """{archiveID: why}: uploads a person found modern, whatever year they carry."""
+    if not hasattr(false_dates, "ids"):
+        d = json.loads(_FALSE_DATES.read_text(encoding="utf-8"))
+        false_dates.ids = {k: v for k, v in d.items() if not k.startswith("_")}
+    return false_dates.ids
 
 
 def evidence_for(it, b):
