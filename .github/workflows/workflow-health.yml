@@ -1,18 +1,7 @@
 name: Workflow health
 
-# Catch the ways a workflow can be broken while reporting success — which is
-# every way this repo's CI has actually broken. word-index was green for months
-# with 0 films; stock-index was green four times a day with 0 shots;
-# omdb-backfill was green with an empty secret; faststart-derivatives fixed
-# items and then skipped every publish step at GitHub's 360-minute cap.
-#
-# A red X gets noticed. None of those produced one. So this reads what each
-# workflow's last completed run actually PRODUCED and says when the answer is
-# "nothing" — and it runs on a schedule so nobody has to remember to look.
-#
-# It is deliberately a REPO artifact rather than a habit: the session that wrote
-# it will end, and the checking should not end with it.
-
+# The audit lives in the template: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-workflow-health.yml
+# (docs/maintaining/REUSABLE-WORKFLOWS.md in the template).
 on:
   schedule:
     - cron: '13 7 * * *'      # daily, off the hour so it does not pile onto :00
@@ -23,67 +12,14 @@ on:
         required: false
         default: '36'
 
-# Reads only. Never touches the catalog, so it takes no lock.
 permissions:
   actions: read
   contents: read
-  # The auditor reports through an issue rather than through a red X.
   issues: write
-
-# Every `run:` is `bash -eo pipefail` (GitHub's explicit `shell: bash`;
-# the implicit default has no pipefail, so `tool | tee log` hid a crash).
-defaults:
-  run:
-    shell: bash
 
 jobs:
   audit:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.11'
-      # check_workflow_gates parses the workflow YAML; a runner has no pyyaml.
-      - run: pip install --quiet pyyaml
+    uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-workflow-health.yml@main
+    with:
+      lookback_hours: ${{ github.event.inputs.lookback_hours || '36' }}
 
-      - name: Judge what every workflow last produced
-        id: audit
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          LOOKBACK_HOURS: ${{ github.event.inputs.lookback_hours || '36' }}
-        run: |
-          set +e
-          python3 tools/audit_workflow_health.py | tee health.log
-          echo "rc=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
-          {
-            echo '## Workflow health'
-            echo '```'
-            cat health.log
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Check every split workflow is fully gated
-        run: python3 tools/check_workflow_gates.py
-
-      # Fail LOUDLY on the findings that need action, so this workflow's own red
-      # X is the signal — the whole point being that green ticks stopped meaning
-      # anything.
-      # An AUDITOR never fails. Its job is to look and report, and it did
-      # that; a workflow going red is a statement that IT could not do its
-      # job. Failing here to signal somebody else's problem is a category
-      # error, and it is the one the owner has now corrected twice:
-      #
-      #   "I shouldn't receive a failure alert for a non-failure status."
-      #
-      # Urgent findings still need a channel that is not email-by-red-X, so
-      # they go to a single GitHub ISSUE — opened when something is wrong,
-      # UPDATED (not duplicated) while it stays wrong, and CLOSED the moment
-      # the fleet is clean. That is persistent, de-duplicated, and readable
-      # without opening a run log.
-      - name: Raise or clear the health issue
-        if: always()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 tools/report_workflow_health.py --summary "$GITHUB_STEP_SUMMARY"
