@@ -89,5 +89,25 @@ check("a 104-second silent film gets a 104-second slot", S.slot_seconds(104, "si
 check("control: an unknown length still takes the type default", S.slot_seconds(None, "silent-film") == 90 * 60)
 check("a runtime under 30 s is treated as unknown", S.slot_seconds(5, "feature-film") == 90 * 60)
 
+# One film, two channels: Man With Two Lives was on Thriller and Horror at once.
+both = [[f"f{i}", f"F{i}", 4000 + i, "u", "feature-film"] for i in range(40)]
+two = S.build({"channels": [{"id": c, "title": c, "tagline": "", "accent": "", "programs": both} for c in ("one", "two")]}, {}, TODAY)
+
+
+def airings(sched):
+    at = {}
+    for c in sched["channels"]:
+        for b in c["days"].values():
+            t = b["start"]
+            for pid, secs in b["slots"]:
+                at.setdefault(pid, []).append((c["id"], t, t + secs))
+                t += secs + sched["gap"]
+    return [(x, y) for v in at.values() for i, x in enumerate(v) for y in v[i + 1:]
+            if x[0] != y[0] and x[1] < y[2] + S.APART and y[1] < x[2] + S.APART]
+
+
+check("a film on one channel is hours away from itself on another", not airings(two))
+check("a channel with nothing else to show still airs", S.fill_day("x", TODAY, S.day_start(TODAY), both[:1], None, {"f0": [(0, 9e12)]})["slots"])
+
 print(f"\n{fails} failure(s)")
 sys.exit(1 if fails else 0)

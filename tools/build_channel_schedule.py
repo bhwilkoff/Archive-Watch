@@ -77,23 +77,33 @@ def block_end(block: dict) -> int:
     return t
 
 
-def fill_day(channel_id: str, day: dt.date, start: int, pool: list, avoid: str | None) -> dict:
+# A film on one channel is not on another for this long either side: Man With Two
+# Lives stood under Man With Two Lives in the guide (2026-12-16).
+APART = 3 * 3600
+
+
+def fill_day(channel_id: str, day: dt.date, start: int, pool: list, avoid: str | None,
+             airing: dict | None = None) -> dict:
     """Programs from `start` until the next UTC midnight, in an order seeded by
     the channel and the date, cycling the pool so nothing repeats within a day
-    while the pool lasts."""
+    while the pool lasts. `airing` is {id: [(start, end)]} on the channels done
+    before this one: a film near one of its airings waits for a later slot."""
+    airing = airing or {}
     seed = int(hashlib.sha1(f"{channel_id}:{day.isoformat()}".encode()).hexdigest(), 16)
     order = list(pool)
     random.Random(seed).shuffle(order)
     if avoid and len(order) > 1 and order[0][0] == avoid:
         order.append(order.pop(0))
     end = day_start(day + dt.timedelta(days=1))
-    slots, t, i = [], start, 0
+    slots, t, queue = [], start, []
     while t < end and len(slots) < 2000:
-        p = order[i % len(order)]
+        queue = queue or list(order)
+        k = next((k for k, p in enumerate(queue) if not any(
+            t < b + APART and a < t + slot_seconds(p[2], p[4]) + APART for a, b in airing.get(p[0], ()))), 0)
+        p = queue.pop(k)
         secs = slot_seconds(p[2], p[4])
         slots.append([p[0], secs])
         t += secs + GAP
-        i += 1
     return {"start": start, "slots": slots}
 
 
@@ -114,7 +124,7 @@ def build(pools: dict, previous: dict, today: dt.date) -> dict:
     prev_channels = {c["id"]: c.get("days") or {} for c in previous.get("channels") or []}
     prev_programs = previous.get("programs") or {}
     days = [today + dt.timedelta(days=k) for k in range(-DAYS_BACK, DAYS_AHEAD + 1)]
-    programs, channels = {}, []
+    programs, channels, airing = {}, [], {}
     for ch in pools["channels"]:
         pool = [p for p in ch["programs"] if p[3]]
         if not pool:
@@ -142,12 +152,15 @@ def build(pools: dict, previous: dict, today: dt.date) -> dict:
                         print(f"  {ch['id']} {key}: {n} program(s) no longer eligible, replaced in place")
             else:
                 start = cursor if cursor is not None else day_start(day)
-                block = fill_day(ch["id"], day, start, pool, last)
+                block = fill_day(ch["id"], day, start, pool, last, airing)
             out[key] = block
             cursor = block_end(block)
             last = block["slots"][-1][0]
         for block in out.values():
-            for pid, _ in block["slots"]:
+            t = block["start"]
+            for pid, secs in block["slots"]:
+                airing.setdefault(pid, []).append((t, t + secs))
+                t += secs + GAP
                 if pid not in programs:
                     p = eligible.get(pid) or next(
                         (q for c in pools["channels"] for q in c["programs"] if q[0] == pid), None)
