@@ -3,6 +3,8 @@ package app.archivewatch.android.ui.tv
 import app.archivewatch.android.ui.uniqueBy
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -264,34 +266,39 @@ fun TvSeriesScreen(container: AppContainer, nav: Nav, slug: String) {
 
         if (seasons.size > 1) {
             item(key = "seasons") {
-                // A plain scrollable Row, not a LazyRow: nested inside the
-                // LazyColumn, a LazyRow swallowed the FIRST Right after focus
-                // landed on a chip (measured 573 -> 576 -> 780 px, unchanged by
-                // a 3 s settle or a focusGroup), while the search's non-lazy
-                // chip row walks on the first press. Eight chips need no laziness.
-                // NOT a scrollable container. A LazyRow and a horizontalScroll Row
-                // both swallowed the FIRST Right after focus landed on a chip
-                // (573 -> 576 -> 780 px), while the non-scrolling action Row in the
-                // same LazyColumn walks on the first press: the scrollable's
-                // bring-into-view is eating the key. Nine chips wrap to two lines.
+                // NOT a scrollable container: a LazyRow and a horizontalScroll Row both
+                // swallowed the FIRST Right after focus landed on a chip (the
+                // scrollable's bring-into-view eats the key). Many seasons wrap.
+                //
+                // The season follows focus only while the chips are ONE row. Over two
+                // or three, every way down to the episodes passes the last row, so
+                // Ozzie and Harriet's Season 1 could never be reached: there, a press.
+                val followsFocus = seasons.size <= 6
+                val chosen = remember { FocusRequester() }
                 FlowRow(
-                    Modifier.padding(start = TvDims.OverscanH, end = TvDims.OverscanH, bottom = 16.dp),
+                    Modifier
+                        .padding(start = TvDims.OverscanH, end = TvDims.OverscanH, bottom = 16.dp)
+                        // Arriving from above or below lands on the season that is open,
+                        // not on whichever chip is nearest.
+                        .focusProperties { onEnter = { chosen.requestFocus() } }
+                        .focusGroup(),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     seasons.forEachIndexed { idx, s ->
                         val on = idx == seasonIndex
-                        // The season changes as focus moves across the chips — no
-                        // extra Select press (the Apple TV app's behaviour).
-                        TvRefineChip(seasonLabel(s.seasonNumber, onlySeason), on,
-                            onFocused = { seasonIndex = idx }) { seasonIndex = idx }
+                        TvRefineChip(
+                            seasonLabel(s.seasonNumber, onlySeason), on,
+                            focusRequester = if (on) chosen else null,
+                            onFocused = { if (followsFocus) seasonIndex = idx },
+                        ) { seasonIndex = idx }
                     }
                 }
             }
         }
 
         items(season?.episodes.orEmpty().uniqueBy { it.archiveID ?: "${it.seasonNumber}x${it.episodeNumber}-${it.title}" }, key = { it.archiveID ?: "${it.seasonNumber}x${it.episodeNumber}-${it.title}" }) { ep ->
-            TvEpisodeRow(container, ep, current.title, TvSeriesAccent) {
+            TvEpisodeRow(container, ep, current.title) {
                 val aid = ep.archiveID
                 if (aid != null) {
                     nav.openItem(aid, current.seriesID, "tv-episode")
@@ -343,7 +350,6 @@ private fun TvEpisodeRow(
     container: AppContainer,
     ep: SeriesEpisode,
     seriesTitle: String,
-    accent: Color,
     onOpen: () -> Unit,
 ) {
     val name = episodeName(ep, seriesTitle) ?: ep.title ?: "Episode"
@@ -434,7 +440,7 @@ private fun TvEpisodeRow(
             }
             progress?.let { frac ->
                 Box(Modifier.padding(top = 10.dp).fillMaxWidth(0.6f).height(3.dp).background(Color(0xFF333338))) {
-                    Box(Modifier.fillMaxWidth(frac).height(3.dp).background(accent))
+                    Box(Modifier.fillMaxWidth(frac).height(3.dp).background(TvAccent))
                 }
             }
         }

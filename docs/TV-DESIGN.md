@@ -216,7 +216,9 @@ the §4.8 eyebrow ("Classic TV"), a meta line of year range · episode
 count ("32 of 431 episodes" when the canonical run is known) · seasons ·
 "Aired on <network>", favorite + share for the whole series (favorited under
 its `series:<slug>` id so it agrees with tvOS), the full overview (focusable,
-never cut), season chips that **select on focus** with no extra press, and
+never cut), season chips that **select on focus** with no extra press while they fit one row (a press past six:
+over wrapped rows, the way down to the episodes crossed the last one and chose it), entered at the
+open season, and
 episode rows: a 16:9 still or a monogram plate (never the title repeated), the
 `S1 · E3` number label, the episode name derived from the archive id when the
 title is only the series name, a two-line blurb, and a resume bar. The shared

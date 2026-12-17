@@ -114,6 +114,7 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] B38 Google TV, Fire TV and Android phone: a show's page had no Play button.
 - [x] B39 Google TV's and the phone's Collections were text cards; the Apple TV's show their films.
 - [x] B41 A to Z began with 613 titles in quotation marks, and filed 5,500 under The, A and An.
+- [x] B43 Google TV, Fire TV: with more than one row of seasons, only the last row's could be opened.
 - [ ] B42 A modern home video dated 1929 is offered among the 1920s ("Abandoned", billspraguefilm):
   the date is its uploader's. Look for others whose own footage contradicts an early date.
 - [x] B40 Android: a viewer who left during a catalog download kept the old catalog for another day,
@@ -580,3 +581,9 @@ when a person could use every control on it.
   finishing step fills a picture from the scan's own list. 1,979 episodes gained one (36 sampled, all
   right); 149 of 9,850 have none.
 - 40 doubled episodes folded, 24 borrowed numbers taken off; every old id still opens.
+
+### Tick 34, continued: every season within reach (B43, 1.52.12; TV-DESIGN §4.9)
+- Ozzie and Harriet has three rows of seasons that opened as focus crossed them, so Seasons 1 to 13
+  could not be reached by remote on Google TV. Past six seasons a press chooses, and focus arrives on
+  the open one. Walked with the remote: Season 1's episodes, Season 8's, and Lock-Up's two. **Verified**;
+  Fire TV shares the code, **built**. The Apple TV's one scrolling row was right already, **seen**.
