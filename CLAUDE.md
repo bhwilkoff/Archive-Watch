@@ -18,8 +18,8 @@ operationalizes this paragraph.
 
 ## How we build
 
-This project follows a methodology that lives in **global skills**
-(`~/.claude/skills/`). Don't re-derive these patterns; invoke the
+This project follows a methodology that lives in **skills from plugins**
+(`.claude/settings.json` enables them; named `plugin:skill`). Don't re-derive these patterns; invoke the
 skill when its trigger matches.
 
 | When | Skill |
@@ -41,7 +41,7 @@ iOS framework depth lives under `all-ios-skills:<name>` — most still
 apply to tvOS (`swiftui-patterns`, `swiftui-navigation`, `swiftdata`,
 `ios-networking`, `swiftui-liquid-glass`, `app-intents`,
 `app-store-review`, `codable-patterns`, etc.). Design skills live
-under `KUI:<name>`. The global skills list is the source of truth —
+under `KUI:<name>`. The enabled plugins' skills list is the source of truth —
 don't enumerate skills in this file beyond the triggers above.
 
 ### Archive Watch-specific guardrails (tvOS)
@@ -216,7 +216,7 @@ focused card is the chrome; surrounding cards should be quiet.
 ## Standing instructions
 
 - **Read the relevant skill before re-deriving a pattern.** The
-  global skills exist because the patterns came from real iteration.
+  plugin skills exist because the patterns came from real iteration.
 - **Commit messages quote the user's request verbatim** when
   applicable. See `feature-shipping-discipline`.
 - **DECISIONS.md leads with WHY, not WHAT** for entries 016+;

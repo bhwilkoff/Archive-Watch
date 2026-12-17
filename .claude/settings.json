@@ -10,5 +10,29 @@
         ]
       }
     ]
+  },
+  "extraKnownMarketplaces": {
+    "universal-app-skills": {
+      "source": {
+        "source": "github",
+        "repo": "bhwilkoff/universal-app-skills"
+      }
+    },
+    "swift-ios-skills": {
+      "source": {
+        "source": "github",
+        "repo": "dpearson2699/swift-ios-skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "app-method@universal-app-skills": true,
+    "app-platforms@universal-app-skills": true,
+    "app-tv@universal-app-skills": true,
+    "app-data@universal-app-skills": true,
+    "app-shipping@universal-app-skills": true,
+    "app-learning@universal-app-skills": true,
+    "app-social@universal-app-skills": true,
+    "all-ios-skills@swift-ios-skills": true
   }
 }
