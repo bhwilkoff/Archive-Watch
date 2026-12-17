@@ -196,6 +196,7 @@ work is complete, please. After the Roku audit should come a full web app audit 
   - [ ] R22 Empty, loading and unreachable states on every page. to look at
   - [x] R22b Leaving a film redraws all of Home behind the film's page, and the marquee keeps turning there:
     6 to 9 s on the 2 XD, where it sometimes ends the app (the build before R6 does it too). measured
+  - [ ] R25 Data, all apps: matches dated 1931 and later that do not explain their upload's name.
   - [ ] R23 The Roku 2 XD still opens, browses and plays after all of it.
   - [ ] R24 Release: version, notes, package, the owner's word.
 - [ ] E2 Web: the same, after E1 is shipped. Its Keyword and Studio lists match text; the index now says
@@ -794,3 +795,13 @@ when a person could use every control on it.
 - A slip: before the script muted every launch, an episode of The Addams Family was heard for a few seconds in
   the bedroom. It now mutes by itself and refuses a link that would play at launch.
 - Found in the shared data: His Girl Friday's cast is eight extras, without Cary Grant. Next.
+
+### Tick 53, 2026-12-17: the shared data behind a film page
+- **The stars**: 350 of 9,649 films lacked one of TMDb's top two names (His Girl Friday had eight extras, no Cary
+  Grant; three John Wayne westerns no John Wayne). `tools/cast_billing.py` in the weekly cast job takes TMDb's
+  billing when three names, or half, prove the film; what it holds back is listed in the summary.
+- **False matches**: 85 modern uploads had taken an old film's name and, with its date, its public domain: a
+  Garfield DVD as "The Sanitarium" (1910), a Happy Days episode as a 1926 film, one pornographic clip as a
+  1913 film, visible in every app. Hidden through `false_dates.json`; explicit words in a title now count as
+  mature; `early_date_watch.py` lists any match before 1931 that does not explain its upload's name.
+- Still open: the same question for matches dated 1931 and later (`R25`).
