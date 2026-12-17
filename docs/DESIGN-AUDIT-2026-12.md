@@ -680,3 +680,11 @@ when a person could use every control on it.
   the film saved to it, and the test takes it off again. **Verified**.
 - Every surface in A to D has been looked at on a device. What is left is the owner's word to submit; then
   E1 (Roku) and E2 (web).
+
+### Tick 45, 2026-12-17: submitted (1.52.23)
+- Owner: "Yes, submit all apps that are ready and delete the test playlist." **Shipped to review**: App Store
+  (iPhone/iPad, Apple TV, Mac) build 2250, Google Play production versionCode 75, Amazon versionCode 75.
+- The built-in catalog was rebuilt from live first; it had held titles since removed.
+- A Play build installed by hand on the Google TV is closed by Play's protection. Not tried there as 75; that TV
+  has Play's own copy again and updates from Play.
+- E1 (Roku) is open.
