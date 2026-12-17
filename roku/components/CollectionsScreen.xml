@@ -6,6 +6,7 @@
     <field id="chosen" type="string" alwaysNotify="true" />
     <field id="exitLeft" type="boolean" alwaysNotify="true" />
     <function name="showResults" />
+    <function name="waiting" />
     <field id="playAll" type="boolean" alwaysNotify="true" />
   </interface>
   <script type="text/brightscript" uri="pkg:/components/Capability.brs" />

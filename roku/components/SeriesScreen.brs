@@ -158,7 +158,7 @@ sub showSeries(d as Object)
         ' read as an afterthought in the corner. Put it where the title goes.
         m.empty.translation = [378, 141]
         m.empty.visible = true
-        m.empty.text = "This series' episode list could not be loaded. Check the network and try again."
+        m.empty.text = "This series' episode list could not be loaded. Check the network, then open it again."
         return
     end if
     m.empty.visible = false

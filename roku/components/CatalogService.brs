@@ -155,6 +155,9 @@ function fetchIndex() as Object
     x.AddHeader("User-Agent", "ArchiveWatch-Roku/0.4 (+https://archivewatch.org)")
     x.EnableEncodings(true)
     body = x.GetToString()
+    if m.global.HasField("awOffline")
+        if m.global.awOffline then body = ""      ' selftest:offline
+    end if
     if body = ""
         print "AWSVC index fetch failed"
         return invalid

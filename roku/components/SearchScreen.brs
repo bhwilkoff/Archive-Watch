@@ -144,6 +144,7 @@ sub ask()
                                 qStudio: m.sel.studio }))
     svc.queryId = svc.queryId + 1
     m.status.text = "Searching for “" + m.kb.text + "”…"
+    if fmt(svc.loadError) <> "" then showUnavailable()
 end sub
 
 function filterQuery() as Object
@@ -214,7 +215,7 @@ end sub
 sub showUnavailable()
     if Len(m.kb.text) < 2 then return
     m.grid.visible = false
-    m.status.text = "The catalog could not be reached. Check the network; it will keep trying."
+    m.status.text = AWUnreachable()
 end sub
 
 sub paintChips()

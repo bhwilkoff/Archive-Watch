@@ -36,6 +36,7 @@ sub run()
         m.top.status = "error"
         return
     end if
+    m.top.unreachable = false
     m.top.status = "loading"
 
     url = "https://archivewatch.org/details/" + shardOf(aid) + ".json"
@@ -46,8 +47,12 @@ sub run()
     x.AddHeader("User-Agent", "ArchiveWatch-Roku/0.3 (+https://archivewatch.org)")
     x.EnableEncodings(true)
     body = x.GetToString()
+    if m.global.HasField("awOffline")
+        if m.global.awOffline then body = ""      ' selftest:offline
+    end if
     if body = ""
         print "AWROKU detail: empty shard "; url
+        m.top.unreachable = true
         m.top.status = "error"
         return
     end if

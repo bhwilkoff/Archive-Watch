@@ -292,6 +292,10 @@ sub retryHome()
     startHomeTask()
 end sub
 
+sub onHomeRetry()
+    if homeFailed() then startHomeTask()
+end sub
+
 function homeFailed() as Boolean
     if m.task = invalid then return false
     return (m.task.status = "error")
@@ -339,7 +343,15 @@ sub onStatus()
         m.refreshing = false
         m.loadedAt = now() - 6 * 3600 + 900
     else if s = "error"
-        m.loading.text = "Could not reach the archive. Check the network and try again."
+        m.loading.text = AWUnreachable()
+        ' The service starts after Home, so the pages waiting on it hear of this here.
+        m.svc.loadError = "index"
+        if m.homeRetry = invalid
+            m.homeRetry = m.top.CreateChild("Timer")
+            m.homeRetry.duration = 15
+            m.homeRetry.ObserveField("fire", "onHomeRetry")
+        end if
+        m.homeRetry.control = "start"
     end if
 end sub
 
@@ -497,7 +509,12 @@ function libraryPayload() as Object
     if awStorageUsed() > 29000 then budget = "Library nearly full"
     ' The rows repaint again as user items resolve; a failure must outlast that.
     if m.libNotice <> invalid and m.libNotice <> "" then budget = m.libNotice
-    return { rows: root, meta: meta, budget: budget }
+    ' An empty page is only an empty library once the catalog could name its films.
+    held = ""
+    if m.svc.ready <> true and (cw.Count() > 0 or favs.Count() > 0 or watched.Count() > 0 or awPlaylists().Count() > 0)
+        if fmt(m.svc.loadError) = "" then held = "loading" else held = "down"
+    end if
+    return { rows: root, meta: meta, budget: budget, held: held }
 end function
 
 sub addLibRow(root as Object, meta as Object, title as String, ids as Object, plID as String)
@@ -2447,6 +2464,7 @@ sub openCartoonMode()
     m.rail.focusOn = false
     m.route = "collections"
     print "AWFOCUS cartoons"
+    m.collections.callFunc("waiting", fmt(m.svc.loadError) <> "")
     ask("shelves", { qCartoons: true })
     refocus(m.collections)
 end sub
@@ -2476,6 +2494,8 @@ sub openCollections()
     if m.cardsBuilt = true
         refocus(m.colCards)
     else
+        m.colCards.callFunc("waiting", fmt(m.svc.loadError) <> "")
+        refocus(m.colCards)
         ask("cards", { qCollectionCards: true })
     end if
 end sub
@@ -2941,7 +2961,9 @@ sub onDetailTaskStatus()
         refocus(m.series)
     else if m.detail <> invalid and m.route = "detail"
         ' "Try another copy from More" only where More has a film to act on.
-        if m.detail.item = invalid
+        if m.detail.item = invalid and m.dtask.unreachable
+            m.detail.callFunc("showMissing", true)
+        else if m.detail.item = invalid
             m.detail.toast = "This title could not be loaded."
         else
             m.detail.toast = "This title could not be loaded. Try another version from More."
@@ -3080,6 +3102,13 @@ sub onDeepLink()
         print "AWPLAY forgot "; Mid(id, 17)
         return
     end if
+    ' As if the channel had been opened with no network, until selftest:online.
+    if id = "selftest:offline" or id = "selftest:online"
+        if not m.global.HasField("awOffline") then m.global.AddField("awOffline", "boolean", false)
+        m.global.awOffline = (id = "selftest:offline")
+        if m.launchSignalled <> true then startHomeTask()
+        return
+    end if
     if id = "selftest:report"
         print awReport(m.top, m.route)
         return
@@ -3112,6 +3141,15 @@ sub onSvcError()
     end if
     if m.search <> invalid
         if m.search.visible then m.search.callFunc("showUnavailable")
+    end if
+    if m.library <> invalid
+        if m.library.visible then m.library.callFunc("showRows", libraryPayload())
+    end if
+    if m.colCards <> invalid
+        if m.colCards.visible and m.cardsBuilt <> true then m.colCards.callFunc("waiting", true)
+    end if
+    if m.collections <> invalid
+        if m.collections.visible then m.collections.callFunc("waiting", true)
     end if
 end sub
 
@@ -3185,7 +3223,7 @@ sub onAliasAnswered()
         return
     end if
     if target = invalid or target = "" or target = id
-        if m.detail.item = invalid and m.dtask.status = "error" then m.detail.callFunc("showMissing")
+        if m.detail.item = invalid and m.dtask.status = "error" then m.detail.callFunc("showMissing", m.dtask.unreachable)
         tryAutoPlay()
         return
     end if

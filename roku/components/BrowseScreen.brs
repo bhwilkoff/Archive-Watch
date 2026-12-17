@@ -14,7 +14,7 @@ sub init()
     m.count.translation = [42, 132]
 
     m.empty.font = m.t.uBody : m.empty.color = m.t.textSec
-    m.empty.translation = [42, 400] : m.empty.width = 1200 : m.empty.wrap = true
+    m.empty.translation = [42, 285] : m.empty.width = 1200 : m.empty.wrap = true
 
     m.grid.translation = [42, 282]
     m.grid.itemComponentName = "GridTile"
@@ -366,6 +366,12 @@ sub submit()
 end sub
 
 sub onSlow()
+    if m.top.service <> invalid
+        if fmt(m.top.service.loadError) <> ""
+            showUnavailable()
+            return
+        end if
+    end if
     m.grid.opacity = 0.3
     m.empty.visible = false
     m.count.text = "Looking…"
@@ -408,6 +414,7 @@ sub showResults(root as Object, total as Integer)
     ' (Decision 171) and the vote-floor fallback both rate every index this
     ' channel can read, so "ratings are not in this catalog yet" was false.
     if m.slow <> invalid then m.slow.control = "stop"
+    m.down = false
     m.grid.opacity = 1
     m.grid.content = root
     m.total = total : m.qid = root.awQid : m.askedFrom = 0
@@ -441,7 +448,8 @@ sub showUnavailable()
     m.grid.content = invalid
     m.grid.visible = false
     m.empty.visible = true
-    m.empty.text = "The catalog could not be reached. Check the network; it will keep trying."
+    m.empty.text = AWUnreachable()
+    m.down = true
     m.count.text = ""
 end sub
 
@@ -470,6 +478,8 @@ sub onSelected()
 end sub
 
 sub onFocusOn()
+    ' Opened while the catalog was out of reach and kept: ask again.
+    if m.top.focusOn and m.down = true and fmt(m.top.service.loadError) = "" then submit()
     if m.top.focusOn then focusHere()
 end sub
 

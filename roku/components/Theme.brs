@@ -49,6 +49,12 @@ function Theme() as Object
     return m.global.awTheme
 end function
 
+' What every page says while the catalog cannot be fetched. Home and the service both
+' keep asking, and a page that is waiting fills itself.
+function AWUnreachable() as String
+    return "The catalog could not be reached. Check the network; it will keep trying."
+end function
+
 function AWThemeBuild() as Object
     return {
         canvas:    "0x0B0B0CFF"

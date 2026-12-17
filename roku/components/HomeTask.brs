@@ -21,7 +21,11 @@ function getBody(url as String) as String
     x.InitClientCertificates()
     x.AddHeader("User-Agent", "ArchiveWatch-Roku/0.2 (+https://archivewatch.org)")
     x.EnableEncodings(true)
-    return x.GetToString()
+    body = x.GetToString()
+    if m.global.HasField("awOffline")
+        if m.global.awOffline then body = ""      ' selftest:offline
+    end if
+    return body
 end function
 
 sub run()

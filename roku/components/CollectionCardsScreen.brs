@@ -9,8 +9,8 @@ sub init()
     m.heading.text = "Collections"
 
     m.empty.font = m.t.uBody : m.empty.color = m.t.textSec
-    m.empty.translation = [42, 400] : m.empty.width = 1200 : m.empty.wrap = true
-    m.empty.text = "Collections could not be loaded. Check the network and try again."
+    m.empty.translation = [42, 165] : m.empty.width = 1200 : m.empty.wrap = true
+    m.grid.visible = false
 
     ' Two cards across the 1740 px content column, 36 between; two rows and
     ' the top of the next.
@@ -29,10 +29,17 @@ sub init()
     m.grid.ObserveField("itemSelected", "onSelected")
 end sub
 
+sub waiting(down as Boolean)
+    m.grid.visible = false
+    m.empty.visible = true
+    if down then m.empty.text = AWUnreachable() else m.empty.text = "Loading collections…"
+end sub
+
 sub showCards(root as Object, total as Integer)
     m.grid.content = root
     m.grid.visible = (total > 0)
     m.empty.visible = (total = 0)
+    m.empty.text = "Collections could not be loaded. Try again later."
 end sub
 
 sub onSelected()

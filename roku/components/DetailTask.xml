@@ -7,6 +7,7 @@
     <field id="archiveID" type="string" />
     <field id="detail" type="assocarray" alwaysNotify="true" />
     <field id="status" type="string" alwaysNotify="true" />
+    <field id="unreachable" type="boolean" />
   </interface>
   <script type="text/brightscript" uri="pkg:/components/Capability.brs" />
   <script type="text/brightscript" uri="pkg:/components/Theme.brs" />

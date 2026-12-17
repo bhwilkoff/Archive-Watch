@@ -14,7 +14,7 @@ sub init()
 
     m.empty.font = m.t.uBody : m.empty.color = m.t.textSec
     ' §4.3 — prose the viewer READS starts at the title-safe inset.
-    m.empty.translation = [150, 396] : m.empty.width = 1200 : m.empty.wrap = true
+    m.empty.translation = [42, 165] : m.empty.width = 1200 : m.empty.wrap = true
 
     m.rows.translation = [42, 168]
     m.rows.itemComponentName = "PosterTile"
@@ -62,6 +62,8 @@ sub showRows(payload as Object)
     m.empty.visible = (n = 0)
     if n = 0
         m.empty.text = "Nothing here yet. Your favorites, playlists and what you watch will be here."
+        if payload.held = "loading" then m.empty.text = "Loading your library…"
+        if payload.held = "down" then m.empty.text = AWUnreachable()
     end if
     ' A repaint that turns an EMPTY Library into rows must hand focus to them:
     ' onFocusOn had parked focus on the Group (the only thing there was), and

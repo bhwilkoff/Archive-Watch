@@ -526,9 +526,14 @@ sub onItem()
 end sub
 
 ' A link to something the catalog does not hold.
-sub showMissing()
-    m.title.text = "This title could not be found"
-    m.meta.text = "It may have been removed from archive.org."
+sub showMissing(unreachable as Boolean)
+    if unreachable
+        m.title.text = "This title could not be loaded"
+        m.meta.text = "Check the network, then open it again."
+    else
+        m.title.text = "This title could not be found"
+        m.meta.text = "It may have been removed from archive.org."
+    end if
     m.btns.visible = false
 end sub
 

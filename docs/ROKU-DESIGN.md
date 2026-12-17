@@ -340,6 +340,12 @@ notice** (Decision 007), source credits, **Donate to the Internet Archive**
 path** — loading, empty, error, offline (`universal-feature-states`). On Roku the
 first-run loading state is a DESIGNED screen, not a spinner, because there is no
 bundled catalog to paint from (§7.1).
+**While the catalog cannot be fetched every page says one line, `AWUnreachable()`
+(2026-12-17)**, under its own heading; Home asks again by itself and a waiting page fills
+when it answers. Library says it too, never "Nothing here yet" while the viewer has saved
+films it cannot name. A film or a show that could not be fetched says so; "may have been
+removed" is only for one the catalog does not hold. A line says "try again" only where
+something does. `selftest:offline` / `selftest:online` is the harness's network switch.
 
 ---
 

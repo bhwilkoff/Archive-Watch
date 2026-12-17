@@ -20,7 +20,7 @@ sub init()
     m.zone = 0       ' 0 = Play All, 1 = the rows
 
     m.empty.font = m.t.uBody : m.empty.color = m.t.textSec
-    m.empty.translation = [150, 400] : m.empty.width = 1200 : m.empty.wrap = true
+    m.empty.translation = [42, 165] : m.empty.width = 1200 : m.empty.wrap = true
 
     m.rows.translation = [42, 240]
     m.rows.itemComponentName = "PosterTile"
@@ -43,12 +43,22 @@ sub init()
     m.rows.ObserveField("rowItemSelected", "onSelected")
 end sub
 
+sub waiting(down as Boolean)
+    if m.rows.visible and m.rows.content <> invalid
+        if m.rows.content.GetChildCount() > 0 then return
+    end if
+    m.rows.visible = false
+    m.play.visible = false
+    m.empty.visible = true
+    if down then m.empty.text = AWUnreachable() else m.empty.text = "Loading cartoons…"
+end sub
+
 sub showResults(root as Object, total as Integer)
     m.rows.content = root
     m.rows.visible = (total > 0)
     m.play.visible = (total > 0)
     m.empty.visible = (total = 0)
-    if total = 0 then m.empty.text = "Cartoons could not be loaded. Check the network and try again."
+    if total = 0 then m.empty.text = "Cartoons could not be loaded. Try again later."
     paintPlay()
 end sub
 

@@ -193,7 +193,7 @@ work is complete, please. After the Roku audit should come a full web app audit 
   - [x] R19 Search: a show stands before its own episodes (B30); one Filters pill counting the search's own matches. seen
   - [x] R20 Panels: More, versions, playlist, settings, share and report codes, join a room. seen
   - [x] R21 Cartoon Mode, Cover Art Wall, Party Play, the player's own lines. seen
-  - [ ] R22 Empty, loading and unreachable states on every page. to look at
+  - [x] R22 Empty, loading and unreachable states on every page. seen
   - [x] R22b Leaving a film redraws all of Home behind the film's page, and the marquee keeps turning there:
     6 to 9 s on the 2 XD, where it sometimes ends the app (the build before R6 does it too). measured
   - [x] R25 Data, all apps: matches dated 1931 and later that do not explain their upload's name.
@@ -828,3 +828,13 @@ when a person could use every control on it.
   two runs after it.
 - Still slow: Cartoon Mode takes 9.7 s to fill on the 2 XD (0.5 s on the Stick); most of it is making ~300 tiles' records.
 - **Data**: the 33 wrong matches are cleared in the live database; 17 still wore that film's year (fixed, not published).
+
+### Tick 56, 2026-12-17: what every Roku page says when there is nothing to show (R22)
+- **Stores**: Apple approved 1.52.23 on iPhone, iPad and Apple TV (live); the Mac is waiting for review.
+- **No network**: Home failed once and stopped; the other pages were never told and stood on "Looking…". Home asks
+  again by itself, every page says the same line, and each fills when the catalog answers. **Seen** on both Rokus
+  with `selftest:offline`, then `online`. A show's page was changed and not opened offline.
+- Library said "Nothing here yet" to a viewer with a playlist; a film said it "may have been removed" when only the
+  network was down; Movies opened offline stayed empty after it. Fixed, **seen**.
+- Collections and Cartoon Mode say they are loading. Movies' line moved 21 px lower after its last look.
+- The 17 borrowed years are gone from the live database.

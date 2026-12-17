@@ -41,7 +41,7 @@ sub init()
     m.frame = AWFrameBuild(m.ringG)
 
     m.empty.font = m.t.uBody : m.empty.color = m.t.textSec
-    m.empty.translation = [42, 420] : m.empty.width = 1200 : m.empty.wrap = true
+    m.empty.translation = [42, 165] : m.empty.width = 1200 : m.empty.wrap = true
 
     m.channels = invalid
     m.grid = []          ' per channel: { rail: node, blocks: [ {node, slot, x, w, isNow} ] }
@@ -63,7 +63,7 @@ sub showChannels(payload as Object)
         m.row = 0 : m.col = -1
         hideRing()
         m.empty.visible = true
-        m.empty.text = "The channel guide could not be loaded. Check the network and try again."
+        m.empty.text = "The channel guide could not be loaded. Check the network, then press OK to try again."
         return
     end if
     m.empty.visible = false
