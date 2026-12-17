@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- ROKU-DESIGN §6.3 — an 8-column grid with scope chips above it on one
-     focusable row. A chip opens a dialog, never a pushed screen, so depth
+<!-- ROKU-DESIGN §6.3 — a grid under two pills, Filters and Sort, on one
+     focusable row. Each opens the panel, never a pushed screen, so depth
      stays at 2 (§2.5). -->
 <component name="BrowseScreen" extends="Group">
   <interface>
@@ -9,12 +9,13 @@
     <field id="focusOn" type="boolean" onChange="onFocusOn" />
     <field id="chosen" type="string" alwaysNotify="true" />
     <field id="exitLeft" type="boolean" alwaysNotify="true" />
-    <!-- F9 — a chip asks the Scene to open a picker; the Scene answers
-         through applyChip. -->
+    <!-- A panel for the Scene to open: { title, options, selected }. It answers
+         through picked and panelClosed. -->
     <field id="pickChip" type="assocarray" alwaysNotify="true" />
     <function name="showResults" />
     <function name="applyFilter" />
-    <function name="applyChip" />
+    <function name="picked" />
+    <function name="panelClosed" />
     <function name="applyCollection" />
     <function name="openScope" />
     <function name="showUnavailable" />

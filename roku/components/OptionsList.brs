@@ -33,13 +33,26 @@ end sub
 
 sub open(payload as Object)
     m.head.text = payload.title
+    ' Filters change the films behind the panel, so those stay in view.
+    if payload.beside = true then m.dim.color = "0x00000055" else m.dim.color = "0x000000BB"
     m.ids = []
     root = CreateObject("roSGNode", "ContentNode")
     for each o in payload.options
         n = root.CreateChild("ContentNode")
         n.title = o.label
+        extra = { awValue: "", awOn: false, awMarks: (payload.marks = true) }
+        if o.value <> invalid then extra.awValue = o.value
+        if o.on <> invalid then extra.awOn = o.on
+        n.AddFields(extra)
         m.ids.Push(o.id)
     end for
+    ' A list of values is long: closer rows, and one more than fits whole, so
+    ' the cut edge says there is more.
+    if payload.marks = true
+        m.list.itemSpacing = [0, 9] : m.list.numRows = 13
+    else
+        m.list.itemSpacing = [0, 24] : m.list.numRows = 8
+    end if
     m.list.content = root
     m.top.visible = true
     ' A picker opens ON the value already chosen (F9): the viewer sees where

@@ -235,7 +235,7 @@ platform row counter. Shelf subtitles from `featured.json` render at Meta.
 
 **6.1b** **An Hour or Less** (`hour-or-less`, 2026-09-26, from the Orphaned Films research, adapted): feature films (not documentaries, which have their own shelf) whose upload runs 40–60 minutes — the B-westerns, second features and programmers this catalog is rich in (about 1,200 titles). A plain rule over `runtimeSeconds` and `contentType`, computed ONCE in the pipeline (`build_sqlite._shelf_ids_for`, Decision 050), gated like every shelf; no model picks it and no copy is written for it (CLAUDE.md). "Under 90 minutes" was measured and refused: 8,093 of 11,006 features already run under 90, so it would describe the catalog rather than help someone choose. It sits after `wikidata-pd` in the canonical order. Roku orders featured shelves by `featured.json` FILE order; the entry follows `wikidata-pd` there.
 
-**6.1c** **Browse filters by length** (2026-09-26): a fifth chip, LAST so `submit()`'s positional reads of chips 0-3 do not shift — *Any length · Under 60 minutes · 60 to 90 minutes · Over 90 minutes* — over index column 17, cleared once read (`qLength`) so it cannot leak into Search. 318 px step: the row ends inside the grid and the safe area.
+**6.1c** **Browse filters by length** (2026-09-26; a filter of §6.3's panel since 2026-12-17): *Any length · Under 60 minutes · 60 to 90 minutes · Over 90 minutes* — over index column 17.
 
 **6.1d** **"Something wrong with this film?"** in Detail's More panel (2026-09-26): the share card shows the pre-filled GitHub issue form as a QR code (`scanOnly`: the address is for the camera, never printed cut off). Only the film id and where it was seen; nothing is sent until the viewer submits it on their phone.
 
@@ -245,8 +245,14 @@ platform row counter. Shelf subtitles from `featured.json` render at Meta.
 cannot field six professional posters hides rather than padding itself with
 frame grabs. This does NOT apply to the viewer's own Favorites.
 
-**6.3 Browse** is an 8-column grid with scope chips above it on one focusable
-row: Type, Decade, Sort. A chip opens a dialog, never a pushed screen. TV Shows
+**6.3 Browse** is a grid under two pills on one focusable row, **Filters** and
+**Sort** (2026-12-17; TV-DESIGN §4.6g, the panel every television app has). Filters
+opens the right-hand panel beside the films, which stay in view: Type, Genre,
+Decade, Length, Theme and Studio with their values. Select opens one's list in
+place, Back returns, Back again closes. Every filter combines with every other; a
+list offers only values that give titles, with the count; the films change at
+once; Clear all appears once anything is set. The line under the heading names
+what is set, and says "Looking…" when an answer is slow. TV Shows
 browses series cards, never loose episodes (Decision 036). Top Rated sorts on
 the index's `ratingRank100` (column 19, Decision 171), with unrated titles at
 the tail as in the apps; an older index keeps the 1,000-vote floor.

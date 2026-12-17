@@ -17,6 +17,7 @@ sub run()
     ' for the same reason lookupId does: merged into the query bag they were
     ' answered as whatever search or Browse submit landed beside them.
     m.top.ObserveField("resolveIds", port)
+    m.top.ObserveField("facetAsk", port)
 
     ' ONE download per launch. HomeTask has already fetched these exact bytes
     ' for the first paint and left them in tmp:/ (HomeTask.saveIndex); reading
@@ -47,6 +48,8 @@ sub run()
     m.top.loadError = ""
     m.items = idx.items
     m.collections = idx.collections
+    m.facets = idx.facets
+    if m.facets = invalid then m.facets = {}
     ' The curated titles and blurbs ride in the package (see tools/roku.py),
     ' the MEMBERSHIP rides in the index. Neither is fetched twice.
     m.colMeta = []
@@ -94,6 +97,7 @@ sub run()
                     lookupOne(msg.GetData())
                 end if
             end if
+            if f = "facetAsk" then countFacet(msg.GetData())
             if f = "resolveIds"
                 ids = msg.GetData()
                 if ids <> invalid
@@ -791,83 +795,23 @@ sub runQuery()
         end if
     end if
 
-    hits = []
-    for each r in m.items
-        ' F25 — the owner: "you shouldn't be able to filter for movies on the
-        ' tv tab and vice versa". The Type chip narrows within a tab; it can
-        ' never cross out of it. Without this an unset Type ("All") ignored
-        ' the tab completely, so Movies listed television and TV listed films.
-        ' Every guard below was `if <cond> then continue for`, which does not
-        ' compile under Roku OS 11 and took this whole component with it on a
-        ' 9.1 player. Each condition is kept VERBATIM behind a skip flag, in
-        ' the same order, so the filter cannot change meaning in the rewrite.
-        awSkip = false
-        if wantScope <> ""
-            t0 = LCase(fmt(r[3]))
-            isTV = (t0 = "tv-series" or t0 = "tv-special" or t0 = "tv-episode")
-            if wantScope = "tv" and not isTV then awSkip = true
-            if not awSkip and wantScope = "movies" and isTV then awSkip = true
-        end if
-        if not awSkip and wantType <> "" and wantType <> "all"
-            t = LCase(fmt(r[3]))
-            ' TV browse shows SERIES SPINES ONLY — the tvOS `seriesCards()`
-            ' contract (Decision 036). Folding `tv-special` in here meant the
-            ' 2,038 standalone TV uploads outnumbered the 290 spines seven to
-            ' one and, being more popular, filled the whole grid: Browse -> TV
-            ' looked exactly like a shelf of films, which is what the owner
-            ' reported. Specials stay reachable under their own chip value.
-            if wantType = "documentary"
-                ' Documentary is a GENRE flag (index column 9), the same rule
-                ' as the apps and the web: ~8 items are TYPED documentary
-                ' against ~1,100 that are one, so the type test found almost
-                ' nothing. A cartoon carrying the tag is not one.
-                isDoc = false
-                if r.Count() > 9
-                    if r[9] = 1 and t <> "animation" then isDoc = true
-                end if
-                awSkip = not (isDoc or t = "documentary")
-            else
-                awSkip = (t <> wantType)
-            end if
-        end if
-        ' Genres arrived at schema 10 as a pipe-joined string. 17,726 of 26,960
-        ' items carry one, so the facet is worth having and the two thirds
-        ' without genres are simply not in a genre-filtered result — which is
-        ' the honest answer, not a bug.
-        if not awSkip and wantGenre <> ""
-            awSkip = (r.Count() <= 13)
+    hits = matching({ scope: wantScope, type: wantType, genre: wantGenre, length: wantLength, decade: fmt(decade),
+                      theme: fmt(q.qTheme), studio: fmt(q.qStudio) })
+    if text <> ""
+        ' Title, the search text and the director, folded: the web's rule.
+        found = []
+        for each r in hits
+            awSkip = (r[3] = "commercial" and not ads)
             if not awSkip
-                g = r[13]
-                awSkip = (g = invalid)
-            end if
-            if not awSkip then awSkip = (Instr(1, "|" + fmt(g) + "|", "|" + wantGenre + "|") = 0)
-        end if
-        ' The same bands as every platform (RuntimeBand): an unknown runtime,
-        ' or an index older than schema 14, never matches a length.
-        if not awSkip and wantLength <> ""
-            mins = 0
-            if r.Count() > 17 and r[17] <> invalid then mins = r[17]
-            if wantLength = "under" then awSkip = not (mins > 0 and mins < 60)
-            if wantLength = "hour" then awSkip = not (mins >= 60 and mins <= 90)
-            if wantLength = "over" then awSkip = not (mins > 90)
-        end if
-        if not awSkip and decade > 0
-            y = r[2]
-            awSkip = (y = invalid)
-            if not awSkip then awSkip = (y < decade or y > decade + 9)
-        end if
-        if not awSkip and text <> ""
-            if r[3] = "commercial" and not ads then awSkip = true
-            if not awSkip
-                ' Title, the search blob and the director, folded: the web's rule.
                 hay = AWFold(LCase(fmt(r[1]))) + " " + AWFold(LCase(fmt(r[6]))) + " " + AWFold(LCase(fmt(r[12])))
                 for each t in terms
                     if Instr(1, hay, t) = 0 then awSkip = true
                 end for
             end if
-        end if
-        if not awSkip then hits.Push(r)
-    end for
+            if not awSkip then found.Push(r)
+        end for
+        hits = found
+    end if
 
     ' Whether this index carries the rank (schema 16). Decided before the
     ' chain: an empty result has no first row to ask.
@@ -942,6 +886,10 @@ sub runQuery()
     else if sort = "shuffle"
         ' Fisher-Yates over the HITS, not the catalog: shuffling 26,965 rows to
         ' show 300 of them would be most of a second on the wrong thread.
+        ' On a copy: `matching` keeps these rows.
+        mixed = []
+        mixed.Append(hits)
+        hits = mixed
         for i = hits.Count() - 1 to 1 step -1
             j = Rnd(i + 1) - 1
             tmp = hits[i] : hits[i] = hits[j] : hits[j] = tmp
@@ -974,6 +922,196 @@ sub runQuery()
     end for
     print "AWSVC query type="; wantType; " decade="; decade; " genre='"; wantGenre; "' sort="; sort; " text='"; text; "' hits="; total; " in "; span.TotalMilliseconds(); "ms"
     publish(root, total)
+end sub
+
+' The rows a set of filters leaves: the one rule for a grid and for every count in
+' a filter's list, so a count is always what choosing it shows (CatalogFacets.where).
+' The last answer is kept: a list asks about the films already on screen.
+function matching(f as Object) as Object
+    key = FormatJson([f.scope, f.type, f.genre, f.length, f.decade, f.theme, f.studio])
+    if m.keptKey = key then return m.kept
+    scope = f.scope
+    wantType = f.type
+    if wantType = "all" then wantType = ""
+    decade = Int(Val(f.decade))
+    genre = ""
+    if f.genre <> "" then genre = "|" + f.genre + "|"
+    theme = facetMark("keywords", f.theme)
+    studio = facetMark("studios", f.studio)
+    length = f.length
+    docs = (wantType = "documentary")
+    hits = []
+    for each r in m.items
+        t = r[3]
+        ' Every test is written out, cheapest first: 43,000 rows, and a call to a
+        ' function costs more than most of them. (`continue for` does not
+        ' compile under Roku OS 11, hence the flag.)
+        keep = true
+        if scope <> ""
+            isTV = (t = "tv-series" or t = "tv-special" or t = "tv-episode")
+            ' F25 — a type narrows within its tab and never crosses out of it.
+            if scope = "tv"
+                keep = isTV
+            else
+                ' A commercial is a film only to someone who asked for commercials.
+                keep = not isTV and (t <> "commercial" or wantType = "commercial")
+            end if
+        end if
+        if keep and wantType <> ""
+            if docs
+                ' Documentary is a subject, so it is the index's flag (column 9): a
+                ' dozen titles are typed as one and over a thousand are. A cartoon
+                ' is never one.
+                keep = (t = "documentary" or (r[9] = 1 and t <> "animation"))
+            else
+                keep = (t = wantType)
+            end if
+        end if
+        if keep and decade > 0
+            y = r[2]
+            if y = invalid then keep = false else keep = (y >= decade and y <= decade + 9)
+        end if
+        if keep and genre <> ""
+            g = r[13]
+            if g = invalid then keep = false else keep = (Instr(1, "|" + g + "|", genre) > 0)
+        end if
+        if keep and length <> ""
+            ' RuntimeBand: an unknown running time matches no length.
+            mins = r[17]
+            if mins = invalid then mins = 0
+            if length = "under"
+                keep = (mins > 0 and mins < 60)
+            else if length = "hour"
+                keep = (mins >= 60 and mins <= 90)
+            else
+                keep = (mins > 90)
+            end if
+        end if
+        if keep and theme <> ""
+            g = r[20]
+            if g = invalid then keep = false else keep = (Instr(1, g, theme) > 0)
+        end if
+        if keep and studio <> ""
+            g = r[21]
+            if g = invalid then keep = false else keep = (Instr(1, g, studio) > 0)
+        end if
+        if keep then hits.Push(r)
+    end for
+    m.keptKey = key
+    m.kept = hits
+    return hits
+end function
+
+' A theme or a studio as its rows carry it: its place in the published list.
+function facetMark(list as String, name as String) as String
+    if name = "" then return ""
+    names = m.facets[list]
+    if names <> invalid
+        for i = 0 to names.Count() - 1
+            if names[i] = name then return "|" + fmt(i) + "|"
+        end for
+    end if
+    return "|none|"
+end function
+
+' What one filter could be, under all the others, with how many titles each gives.
+sub countFacet(ask as Object)
+    if ask = invalid or ask.given = invalid then return
+    span = CreateObject("roTimespan")
+    f = ask.facet
+    given = ask.given
+    kept = m.kept
+    keptKey = m.keptKey
+    rows = matching(given)
+    ' The grid's own rows stay the kept ones.
+    if kept <> invalid
+        m.kept = kept
+        m.keptKey = keptKey
+    end if
+    n = {}
+    n.SetModeCaseSensitive()
+    ids = []
+    if f = "type"
+        docs = 0
+        for each r in rows
+            t = r[3]
+            if n[t] = invalid then n[t] = 1 else n[t] = n[t] + 1
+            if t = "documentary" or (r[9] = 1 and t <> "animation") then docs = docs + 1
+        end for
+        n["documentary"] = docs
+        ids = ["feature-film", "tv-series", "tv-special", "silent-film", "short-film", "animation", "documentary", "newsreel", "ephemeral"]
+        if given.scope = "tv" then ids = ["tv-series", "tv-special"]
+    else if f = "length"
+        n = { under: 0, hour: 0, over: 0 }
+        for each r in rows
+            mins = r[17]
+            if mins <> invalid
+                if mins > 90
+                    n.over = n.over + 1
+                else if mins >= 60
+                    n.hour = n.hour + 1
+                else if mins > 0
+                    n.under = n.under + 1
+                end if
+            end if
+        end for
+        ids = ["under", "hour", "over"]
+    else if f = "decade"
+        for each r in rows
+            y = r[2]
+            if y <> invalid
+                if y >= 1890 and y <= 2029
+                    d = (Int(y / 10) * 10).ToStr()
+                    if n[d] = invalid then n[d] = 1 else n[d] = n[d] + 1
+                end if
+            end if
+        end for
+        for d = 1890 to 2020 step 10
+            ids.Push(d.ToStr())
+        end for
+    else
+        col = 13
+        names = invalid
+        if f = "theme"
+            col = 20 : names = m.facets.keywords
+        else if f = "studio"
+            col = 21 : names = m.facets.studios
+        end if
+        ' Titles repeat a few thousand combinations, so those are counted first and
+        ' taken apart once each.
+        sets = {}
+        sets.SetModeCaseSensitive()
+        for each r in rows
+            g = r[col]
+            if g <> invalid
+                if sets[g] = invalid then sets[g] = 1 else sets[g] = sets[g] + 1
+            end if
+        end for
+        for each g in sets
+            for each part in g.Split("|")
+                if part <> ""
+                    if names <> invalid then part = names[Int(Val(part))]
+                    if n[part] = invalid then n[part] = sets[g] else n[part] = n[part] + sets[g]
+                end if
+            end for
+        end for
+        most = []
+        for each g in n
+            most.Push({ c: n[g], g: g })
+        end for
+        most.SortBy("c", "r")
+        for each w in most
+            if ids.Count() < 40 then ids.Push(w.g)
+        end for
+    end if
+    out = []
+    for each id in ids
+        if n[id] <> invalid
+            if n[id] > 0 then out.Push({ id: id, count: n[id] })
+        end if
+    end for
+    print "AWSVC facet "; f; " of "; rows.Count(); " titles, "; out.Count(); " choices in "; span.TotalMilliseconds(); "ms"
+    m.top.facetAnswer = { token: ask.token, facet: f, options: out }
 end sub
 
 ' A to Z files a title at its first word: past quotation marks and past The, A or

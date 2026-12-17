@@ -18,6 +18,20 @@ sub init()
     m.label.font = m.t.uItem
     m.label.color = m.t.textPri
     m.label.maxLines = 1 : m.label.ellipsizeOnBoundary = true
+    ' A filter's value, or how many titles a choice gives, at the right.
+    m.value = m.top.FindNode("value")
+    m.value.translation = [402, 0]
+    m.value.width = 390 : m.value.height = 60
+    m.value.horizAlign = "right" : m.value.vertAlign = "center"
+    m.value.font = m.t.uMeta
+    m.value.color = m.t.textSec
+    m.value.maxLines = 1 : m.value.ellipsizeOnBoundary = true
+    m.quiet = m.t.textSec
+    m.check = m.top.FindNode("check")
+    m.check.uri = "pkg:/images/check.png"
+    m.check.width = 27 : m.check.height = 27
+    m.check.translation = [27, 16]
+    m.check.visible = false
     if m.top.itemContent <> invalid then onContent()
     onFocus()
 end sub
@@ -27,6 +41,17 @@ sub onContent()
     if c = invalid then return
     if m.label = invalid then return
     m.label.text = c.title
+    marks = false
+    if c.HasField("awMarks")
+        marks = c.awMarks
+        m.value.text = c.awValue
+        m.check.visible = c.awOn
+        ' A filter that is set reads brighter than one that is not.
+        if marks or c.awValue = "Any" then m.quiet = m.t.textSec else m.quiet = m.t.textPri
+    end if
+    if marks then m.label.translation = [69, 0] else m.label.translation = [30, 0]
+    if m.value.text <> "" then m.label.width = 456 else m.label.width = 723
+    onFocus()
 end sub
 
 sub onFocus()
@@ -35,8 +60,12 @@ sub onFocus()
     if lit
         m.pill.opacity = 1
         m.label.color = m.t.canvas
+        m.value.color = m.t.canvas
+        m.check.blendColor = m.t.canvas
     else
         m.pill.opacity = 0
         m.label.color = m.t.textPri
+        m.value.color = m.quiet
+        m.check.blendColor = m.t.textPri
     end if
 end sub

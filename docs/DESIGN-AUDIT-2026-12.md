@@ -166,14 +166,16 @@ work is complete, please. After the Roku audit should come a full web app audit 
   screen, "code" = certain from the source. The shared data (names, pictures, hidden titles, the one-clock
   guide) already arrives there.
   - [x] R1 A to Z opens TV on titles in quotation marks and files 5,600 under The, A and An. seen
-  - [ ] R2 Genre is a typed list of 15 with no Science Fiction; Documentary and Animation repeat Type. Offer
+  - [x] R2 Genre is a typed list of 15 with no Science Fiction; Documentary and Animation repeat Type. Offer
     the genres the results hold, with counts (shared rule 4). seen
-  - [ ] R3 No Theme and no Studio, which the index publishes (60 and 40). code
-  - [ ] R4 A set filter looks like an unset one, and nothing clears them all (shared rule 3). seen
-  - [ ] R4b While a list is worked out (2.4 s on the Stick for A to Z, 37 s on the 2 XD) the chip names the
+  - [x] R3 No Theme and no Studio, which the index publishes (60 and 40). code
+  - [x] R4 A set filter looks like an unset one, and nothing clears them all (shared rule 3). seen
+  - [x] R4b While a list is worked out (2.4 s on the Stick for A to Z, 37 s on the 2 XD) the chip names the
     new choice over the old films, and nothing says it is working. seen
-  - [ ] R5 Decade stops at the 1970s and offers decades with nothing in them. code
+  - [x] R5 Decade stops at the 1970s and offers decades with nothing in them. code
   - [x] R6 A film that will not play says so and stops; another copy is never tried (Decision 194). code
+  - [ ] R5b A grid ends at 300 films under a count of 39,716. code
+  - [ ] R5c TV holds 145 loose episodes beside its 428 shows, and A to Z opens on blank cards. seen
   - [ ] R7 After hours away Roku resumes the channel as it was: is the catalog asked for again? (D1) code
   - [ ] R8 Names (docs/NAMES.md): "Choose a different copy", "Cartoons", "Keep the current copy", "Watched",
     "Create a channel", "Join a Watch Together room"; put Roku under `test_names.py`. code
@@ -196,7 +198,8 @@ work is complete, please. After the Roku audit should come a full web app audit 
     6 to 9 s on the 2 XD, where it sometimes ends the app (the build before R6 does it too). measured
   - [ ] R23 The Roku 2 XD still opens, browses and plays after all of it.
   - [ ] R24 Release: version, notes, package, the owner's word.
-- [ ] E2 Web: the same, after E1 is shipped.
+- [ ] E2 Web: the same, after E1 is shipped. Its Keyword and Studio lists match text; the index now says
+  exactly which titles carry each (columns 20 and 21), and its lists no longer name forms as themes.
 
 ## Surfaces
 
@@ -741,3 +744,14 @@ when a person could use every control on it.
   for an episode of a one-item series used an object the drawing thread does not have.
 - Test doors: `selftest:mute` (every Roku test is silent from here on), `failcopies=N`, `freeze=N`,
   `forget=ID`, `copyplan`; an id with media type `season` opens its page without playing it.
+
+### Tick 48, 2026-12-17: one Filters panel on Movies and TV (R2 to R5)
+- TV-DESIGN 4.6g on Roku. Five pills became two, Filters and Sort; the panel stands beside the films and
+  holds Type, Genre, Decade, Length, Theme and Studio, each list offering only what gives titles, with the
+  count. Clear all appears once one is set, and the page says what is set beside its count.
+- One rule now decides the films and every count (`matching`, `countFacet`). Commercials leave Movies unless
+  asked for, as in the other apps: 40,368 is 39,716.
+- The public index first (schema 17): Science Fiction had been three genres there, "silent film" a theme, and
+  "love" found Bessie Love. Live, and for the web too (E2).
+- **Verified** on the Stick (a filter 0.4 to 0.6 s, a list 0.2 to 0.4 s; five counts equal to ones worked out
+  apart from the app) and the 2 XD (8 s, was 15; "Looking…" while it works). **Not shipped.**

@@ -1521,7 +1521,20 @@ end sub
 ' F9 — a filter chip opens the options panel ON its current value
 ' (ROKU-DESIGN §6.3: "a chip opens a dialog, never a pushed screen").
 sub onBrowsePickChip()
-    openChipPicker(m.browse.pickChip, m.browse)
+    spec = m.browse.pickChip
+    if spec = invalid or spec.options = invalid then return
+    moreNode()
+    m.chipTarget = m.browse
+    m.moreMode = "filters"
+    m.more.callFunc("open", spec)
+end sub
+
+' The right-hand panel, made once.
+sub moreNode()
+    if m.more <> invalid then return
+    m.more = m.top.FindNode("options").CreateChild("OptionsList")
+    m.more.ObserveField("chosen", "onMorePicked")
+    m.more.ObserveField("closed", "onMoreClosed")
 end sub
 
 sub onSearchPickChip()
@@ -1625,7 +1638,10 @@ sub onMoreClosed()
         if m.player <> invalid then m.player.setFocus(true)
         return
     end if
-    if m.moreMode = "chip"
+    if m.moreMode = "filters"
+        m.chipTarget.callFunc("panelClosed")
+        if not m.more.visible then refocus(m.chipTarget)
+    else if m.moreMode = "chip"
         refocus(m.chipTarget)
     else if m.moreMode = "cartoons"
         refocus(m.collections)
@@ -1676,6 +1692,11 @@ end sub
 
 sub onMorePicked()
     pick = m.more.chosen
+    if m.moreMode = "filters"
+        m.chipTarget.callFunc("picked", pick)
+        if not m.more.visible then refocus(m.chipTarget)
+        return
+    end if
     if m.moreMode = "chip"
         onChipPicked(pick)
         return

@@ -24,6 +24,13 @@
     <!-- "under" | "hour" | "over" | "" — Browse's length chip, over index
          column 17 (minutes). Cleared once read, like qScope. -->
     <field id="qLength" type="string" />
+    <field id="qTheme" type="string" />
+    <field id="qStudio" type="string" />
+    <!-- What one filter could be under the others: { token, facet, given } in,
+         { token, facet, options: [{ id, count }] } out. Its own field, so it is
+         never merged into a query. -->
+    <field id="facetAsk" type="assocarray" alwaysNotify="true" />
+    <field id="facetAnswer" type="assocarray" alwaysNotify="true" />
     <field id="qCartoons" type="boolean" value="false" />
     <field id="qParty" type="boolean" value="false" />
     <field id="qWall" type="boolean" value="false" />
