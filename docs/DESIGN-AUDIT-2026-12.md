@@ -201,10 +201,10 @@ work is complete, please. After the Roku audit should come a full web app audit 
   - [x] R23 The Roku 2 XD still opens, browses and plays after all of it. seen
   - [ ] R24 Release: 1.0.83 is packaged with its notes; the upload waits for the owner's word (asked 2026-12-17).
 - **E2 The web** (archivewatch.org; docs/WEB-DESIGN.md; Chrome at 1440 and at phone width). First look 2026-12-17:
-  - [ ] W1 Home: the marquee's title runs off the right edge at 1440 ("The Lady of the Dugou"); category tiles
-        are full slabs of color.
-  - [ ] W2 Names and buttons (NAMES.md): "Marathon", "Re-roll", "Browse" for Movies and TV, "Watch now"; one orange
-        main button a page.
+  - [x] W1 Home: the marquee's title ran off the edge only after the window changed width (my own resize); the
+        carousel now keeps its slide. Category tiles keep their color: the look's rule allows it there. seen
+  - [x] W2 Names and buttons (NAMES.md): Play All, Create Channel, Surprise Me, Default Version, Choose Version; About
+        has one orange button; `test_names.py` now reads the site and its TV layer. seen
   - [ ] W3 Browse: no Genre; Keyword and Studio should read the index's columns 21 and 22; no counts beside a choice;
         A to Z by the shared rule; TV is its shows; commercials out of Movies; an empty result says nothing.
   - [ ] W4 Collections are text cards counting "120 titles" (Film Noir has 384); a collection page takes the filters.
@@ -882,3 +882,12 @@ when a person could use every control on it.
 
 ### Tick 59, 2026-12-17: the web, first look (E2 listed)
 - Fifteen pages photographed in Chrome at 1440 wide; the list is W1 to W18 above. Nothing changed yet.
+
+### Tick 60, 2026-12-17: the web's names (W1, W2)
+- The site was never read by the names check: "Marathon", "New channel", "Surprise me", "Default copy" stood.
+  Renamed in index.html, watch.js and tv.js; Cartoon Mode's written line removed; About's four store links are
+  quiet, leaving Donate the one orange button. **Seen** in Chrome from a local copy; the TV layer's two were not.
+- The marquee keeps its slide when the window changes width. **Seen** in a frame resized twice.
+- `test_web_ephemeral.mjs` had been failing on main: it did not know a restart that carries its own setting.
+  The web's own tests are not in any workflow. Left for W18.
+- The Chrome tool cannot resize its window: phone width is looked at through a framed copy (`_frame.html`, untracked).

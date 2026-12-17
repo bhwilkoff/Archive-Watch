@@ -18,5 +18,12 @@ assert found('Button("Retry") {}') == [(1, "Retry")] and not found('// "Retry"\n
 bad = [f"{p.relative_to(ROOT)}:{n} {w}" for d, g in (("ArchiveWatch/ArchiveWatch", "*.swift"), ("android/app/src/main/java", "*.kt"),
                                                 ("roku/components", "*.brs"))
        for p in (ROOT / d).rglob(g) for n, w in found(p.read_text(errors="replace"))]
+# The website and its TV layer: a name stands in quotes of any kind, or as an element's text.
+WEB = re.compile("(?:['\"`>]|[▶＋] ?)(" + "|".join(map(re.escape, RETIRED + ["New channel", "Default copy", "Choose copy"])) + ")(?:['\"`<…])")
+assert WEB.search("<button>▶ Marathon</button>") and WEB.search("link('Surprise me', x)") and not WEB.search("the marathon's queue")
+for f in ("index.html", "watch.js", "tv.js"):
+    for n, l in enumerate((ROOT / f).read_text(errors="replace").splitlines(), 1):
+        if not l.strip().startswith(("//", "*", "/*")):
+            bad += [f"{f}:{n} {m.group(1)}" for m in WEB.finditer(l)]
 print("\n".join("FAIL " + b for b in bad) or "names: PASS")
 sys.exit(bool(bad))

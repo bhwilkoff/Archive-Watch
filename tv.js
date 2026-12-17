@@ -508,7 +508,7 @@
       onCreate(type, decade, playlistID || null);
     };
     const filters = function () {
-      chooseFrom('New channel', CHANNEL_KINDS, owner, function (type) {
+      chooseFrom('Create a Channel', CHANNEL_KINDS, owner, function (type) {
         const eras = [];
         if (type) eras.push([0, 'Any era']);
         for (let d = 1900; d <= 1990; d += 10) eras.push([d, d + 's']);
@@ -1247,7 +1247,7 @@
     // COPIES — two or more; never in a room (the host's copy is the rule,
     // Decision 143) or a channel (the program keeps the clock).
     if (P && !ctx.room && !ctx.channel && !ctx.lineup && video.dataset.awCopies === ctx.id) {
-      add('Choose copy', function () { chooseCopy(); return 'keep'; });
+      add('Choose Version', function () { chooseCopy(); return 'keep'; });
     }
     if (P && !ctx.lineup && !ctx.channel && !ctx.room && !ctx.queue) {
       add('Autoplay next: ' + (P.autoplay ? 'On' : 'Off'), function () { P.autoplay = !P.autoplay; });
@@ -1310,7 +1310,7 @@
     if (!P || !ctx) return;
     P.versions(ctx.id).then(function (list) {
       var chosen = P.chosenCopy(ctx.id);
-      var items = [{ label: (chosen ? '' : '✓ ') + 'Default copy', v: null }]
+      var items = [{ label: (chosen ? '' : '✓ ') + 'Default Version', v: null }]
         .concat(list.map(function (v) {
           var on = chosen && chosen.item === v.item && chosen.name === v.name;
           return { label: (on ? '✓ ' : '') + P.copyLabel(v), v: v };

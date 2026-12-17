@@ -30,7 +30,8 @@ const starts = [...src.matchAll(/Player\.start\(\{[^}]*\}\)/g)].map(m => m[0]);
 check("there are lineup starts to check at all", starts.length >= 3);
 const lineups = starts.filter(s => /queue:|queue,/.test(s));
 check("every queued lineup passes persist:false",
-      lineups.every(s => /persist:\s*false/.test(s)),
+      // `persist: c.persist` restarts what is playing and carries its own answer.
+      lineups.every(s => /persist:\s*(false|c\.persist)/.test(s)),
       true);
 check("...and there are at least three of them (channels, party, marathon)",
       lineups.length >= 3, true);

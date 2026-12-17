@@ -1633,6 +1633,15 @@
         [...dots.children].forEach((d, i) => d.setAttribute('aria-selected', String(i === c)));
       };
       rail.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+      // A resized window keeps the slide it was on: the offset is in pixels, so a wider
+      // window showed the end of one slide and a title cut off at the edge.
+      let shown = 0, railW = rail.clientWidth;
+      rail.addEventListener('scroll', () => { if (rail.clientWidth === railW) shown = current(); }, { passive: true });
+      if (window.ResizeObserver) new ResizeObserver(() => {
+        if (rail.clientWidth === railW) return;
+        railW = rail.clientWidth;
+        rail.scrollLeft = shown * railW;
+      }).observe(rail);
 
       // Auto-advance: the one ambient motion moment. Hover/touch pauses it;
       // reduced-motion users never see it (the snap rail stays manual).
@@ -1967,7 +1976,7 @@
       const decades = [...new Set(Data.rows.map(r => r[2] && Math.floor(r[2] / 10) * 10)
         .filter(d => d && d >= 1900 && d <= 1990))].sort();
       for (const d of decades) row.append(link(`${d}s`, `#/browse?decade=${d}`));
-      row.append(link('Surprise me', '#/surprise'));
+      row.append(link('Surprise Me', '#/surprise'));
       box.append(h, row);
       return box;
     },
@@ -2833,7 +2842,7 @@
         const cartoon = pools?.channels?.find(c => c.id === 'cartoon');
         if (!cartoon) return;
         const queue = shuffle(cartoon.programs).map(p =>
-          ({ id: p[0], title: `${p[1]} · Cartoon Marathon`, url: p[3] }));
+          ({ id: p[0], title: `${p[1]} · Cartoon Mode`, url: p[3] }));
         if (queue.length) Player.start({ ...queue[0], queue, queueIndex: 0, persist: false,
                                         lineup: 'marathon' });
       };
@@ -3868,7 +3877,7 @@
           return b;
         };
         $('versionmenu-list').replaceChildren(
-          row('Default copy', !c, () => Versions.choose(id, null)),
+          row('Default Version', !c, () => Versions.choose(id, null)),
           ...list.map(v => row(Versions.label(v),
             !!c && c.item === v.item && c.name === v.name,
             () => Versions.choose(id, v))));
