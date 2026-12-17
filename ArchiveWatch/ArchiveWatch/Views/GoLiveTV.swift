@@ -212,7 +212,7 @@ struct GoLiveTV: View {
         .padding(.horizontal, 80)
         .padding(.vertical, 50)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(Color.black.opacity(0.94).ignoresSafeArea())
+        .background(Color.black.ignoresSafeArea())
         .onAppear { signedIn = StudioPlatformAuth.isSignedIn(platform) }
         .onChange(of: platform) { _, new in
             signedIn = StudioPlatformAuth.isSignedIn(new)
@@ -324,8 +324,8 @@ struct GoLiveTV: View {
         // view: every line is held at its full height, and the eyebrow that
         // repeated the heading is gone to make the room.
         VStack(alignment: .leading, spacing: 10) {
-            Text("Go live with the world")
-                .font(.system(size: 48, weight: .bold))
+            Text("Go Live")
+                .scaledFont(TVType.title, weight: .heavy, design: .serif)
                 .fixedSize(horizontal: false, vertical: true)
             Text(film.title)
                 .font(.title2).fontWeight(.medium)
@@ -539,8 +539,6 @@ struct GoLiveTV: View {
                     HStack(spacing: 12) {
                         Image(systemName: layout == option
                               ? "largecircle.fill.circle" : "circle")
-                            .foregroundStyle(layout == option
-                                             ? StudioSignInRow.signedInAccent : .secondary)
                         Text(option.label)
                         Spacer(minLength: 0)
                     }

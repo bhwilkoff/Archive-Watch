@@ -122,8 +122,8 @@ struct StudioMixerTV: View {
         // screen must fit as it stands. Every sentence holds its full height;
         // the eyebrow that repeated the title made the room.
         VStack(alignment: .leading, spacing: 26) {
-            Text("Live mixer")
-                .font(.system(size: 58, weight: .bold))
+            Text("Live Mixer")
+                .scaledFont(TVType.title, weight: .heavy, design: .serif)
 
             channelRow(.film, name: "Film", gain: filmGain, rms: health.audio.filmLevel)
             channelRow(.microphone, name: "Microphone", gain: micGain,
@@ -163,7 +163,7 @@ struct StudioMixerTV: View {
         .padding(.horizontal, 72)
         .padding(.vertical, 56)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(.black.opacity(0.92))
+        .background(.black)   // the readout behind it read through the title
         .onAppear { dial.start() }
         .onDisappear { dial.stop() }
         .onChange(of: dial.delta) { _, _ in

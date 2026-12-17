@@ -130,7 +130,7 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] B50 Android phone: rows stood in a black box inside a gray sheet, Back shrank a sheet instead of
   closing it, and two menu items without icons stood out of line.
 - [ ] B51 Still to look at: the iPhone 12 (its Screen Time limit for the app was still up on the morning
-  of 2026-12-17), and Go Live and the mixer (they ask for the microphone: with the owner's say).
+  of 2026-12-17). Go Live and the mixer are done (Tick 43).
 - [x] B52 Mac: Play was blue on a film and on Home, orange on a show.
 
 ### C. States and honesty
@@ -667,3 +667,10 @@ when a person could use every control on it.
   morning), and last night's passing run was not looked at. Favorites is verified by eye on the iPad,
   which runs the same code, and not on an iPhone. Tests fail under that limit now, and `test_58` checks
   each press.
+
+### Tick 43, 2026-12-17: Go Live and the mixer on the Apple TV, with the owner's say (1.52.22)
+- The whole Go Live screen walked with the remote, and the live mixer opened on an encode with no
+  destination. Nothing was broadcast and no permission prompt appeared. Go Live stays off until the host
+  has signed in. **Verified**. Not exercised: a signed-in host, a paired iPhone.
+- Titles match the app's pages; the chosen layout's dot is white like the others; the readout no longer
+  shows through the mixer's title.
