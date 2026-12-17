@@ -199,7 +199,31 @@ work is complete, please. After the Roku audit should come a full web app audit 
   - [x] R25 Data, all apps: matches dated 1931 and later that do not explain their upload's name.
   - [x] R26 Data, all apps: 583 uploads under a third as long as the film they are matched to: pieces of it, or another film.
   - [x] R23 The Roku 2 XD still opens, browses and plays after all of it. seen
-  - [ ] R24 Release: version, notes, package, the owner's word.
+  - [ ] R24 Release: 1.0.83 is packaged with its notes; the upload waits for the owner's word (asked 2026-12-17).
+- **E2 The web** (archivewatch.org; docs/WEB-DESIGN.md; Chrome at 1440 and at phone width). First look 2026-12-17:
+  - [ ] W1 Home: the marquee's title runs off the right edge at 1440 ("The Lady of the Dugou"); category tiles
+        are full slabs of color.
+  - [ ] W2 Names and buttons (NAMES.md): "Marathon", "Re-roll", "Browse" for Movies and TV, "Watch now"; one orange
+        main button a page.
+  - [ ] W3 Browse: no Genre; Keyword and Studio should read the index's columns 21 and 22; no counts beside a choice;
+        A to Z by the shared rule; TV is its shows; commercials out of Movies; an empty result says nothing.
+  - [ ] W4 Collections are text cards counting "120 titles" (Film Noir has 384); a collection page takes the filters.
+  - [ ] W5 A show's page: no Play; "Season 0" leads and is selected; episode pictures.
+  - [ ] W6 Search: "ozzie" lists loose episodes first, the show nowhere above them (B30).
+  - [ ] W7 A film's page: Buster Keaton twice in the cast row (B28); version names; another copy when one fails
+        (Decision 194); resume.
+  - [ ] W8 Cartoon Mode: half its tiles have no picture; a written line under the heading; the shared lists and
+        children's rule; Play All.
+  - [ ] W9 Surprise is twelve picks and a Re-roll: no Public Domain Day, Party Play, Cartoon Mode or wall from it.
+  - [ ] W10 Public Domain Day: a row on Home; the page by year.
+  - [ ] W11 Channels, the guide, Arrange, New channel.
+  - [ ] W12 Library, sync, playlists, a shared list, a room.
+  - [ ] W13 States: an unknown collection shows its raw id and nothing else; loading, empty, unreachable, not found.
+  - [ ] W14 Phone width, every page.
+  - [ ] W15 The static pages: a film's own page (/item/), About, Feeds, privacy, support, report.
+  - [ ] W16 A link to an episode that lives only inside its show (found on Roku).
+  - [ ] W17 The TV layer (webOS, Tizen) still stands after each change.
+  - [ ] W18 Release: the service worker's version, and what is live.
 - [ ] E2 Web: the same, after E1 is shipped. Its Keyword and Studio lists match text; the index now says
   exactly which titles carry each (columns 20 and 21), and its lists no longer name forms as themes.
 
@@ -855,3 +879,6 @@ when a person could use every control on it.
   pages without playing. Nothing uploaded. Release notes are written there.
 - An episode that lives only inside its show has no record on the web, so a link to one opens nothing on Roku.
   145 episodes are listed and open; the store's test link is a film. Left as it is, noted for E2.
+
+### Tick 59, 2026-12-17: the web, first look (E2 listed)
+- Fifteen pages photographed in Chrome at 1440 wide; the list is W1 to W18 above. Nothing changed yet.
