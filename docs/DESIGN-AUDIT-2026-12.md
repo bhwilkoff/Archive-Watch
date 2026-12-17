@@ -162,8 +162,38 @@ sizes or opacity steps. Each screen therefore made its own:
 let's make sure all of these design, interface, and database updates are making an impact on the
 Roku app as well (doing a full design audit there as well). But, only after the current scope of
 work is complete, please. After the Roku audit should come a full web app audit as well."*
-- [ ] E1 Roku: the same full audit (surfaces, filters, buttons, player rescue, names, data). Not
-  before A to D are done and the Apple and Android versions are shipped.
+- [ ] E1 Roku. Read and photographed 2026-12-17 on the Streaming Stick 4K (Roku OS 16). "seen" = on the
+  screen, "code" = certain from the source. The shared data (names, pictures, hidden titles, the one-clock
+  guide) already arrives there.
+  - [x] R1 A to Z opens TV on titles in quotation marks and files 5,600 under The, A and An. seen
+  - [ ] R2 Genre is a typed list of 15 with no Science Fiction; Documentary and Animation repeat Type. Offer
+    the genres the results hold, with counts (shared rule 4). seen
+  - [ ] R3 No Theme and no Studio, which the index publishes (60 and 40). code
+  - [ ] R4 A set filter looks like an unset one, and nothing clears them all (shared rule 3). seen
+  - [ ] R4b While a list is worked out (2.4 s on the Stick for A to Z, 37 s on the 2 XD) the chip names the
+    new choice over the old films, and nothing says it is working. seen
+  - [ ] R5 Decade stops at the 1970s and offers decades with nothing in them. code
+  - [ ] R6 A film that will not play says so and stops; another copy is never tried (Decision 194). code
+  - [ ] R7 After hours away Roku resumes the channel as it was: is the catalog asked for again? (D1) code
+  - [ ] R8 Names (docs/NAMES.md): "Choose a different copy", "Cartoons", "Keep the current copy", "Watched",
+    "Create a channel", "Join a Watch Together room"; put Roku under `test_names.py`. code
+  - [ ] R9 Counts typed by hand: Search says 26,965 titles and Surprise 26,000 beside Movies' 40,368. seen
+  - [ ] R10 Public Domain Day: no page and no door in Surprise; the Home row from December 26 to January 8. code
+  - [ ] R11 Collections: "120+ titles", and 120 on the page, where Film Noir has 384; the blurb is cut
+    mid-sentence on a wide card; the page leaves an empty band where the filters would be. seen
+  - [ ] R12 Guide: short programs are blank blocks, on-now ones too, and some read "The ...". seen
+  - [ ] R13 Library says "5 in progress" over two tiles. seen
+  - [ ] R14 Captions: a focused still drops its own title below its row's, and the year line wraps to two. seen
+  - [ ] R15 Movies, TV and collection grids stop short of the right margin. seen
+  - [ ] R16 Surprise: categories and features share one card, and the lines under them are written copy. seen
+  - [ ] R17 Detail: one orange button, button names, cast who play themselves, stills. to look at
+  - [ ] R18 Series: Play remembers the episode, season 0, episode pictures, the season list. to look at
+  - [ ] R19 Search: a show stands before its own episodes (B30); what the filters count. to look at
+  - [ ] R20 Panels: More, versions, playlist, settings, share and report codes, join a room. to look at
+  - [ ] R21 Cartoon Mode, Cover Art Wall, Party Play, the player's own lines. to look at
+  - [ ] R22 Empty, loading and unreachable states on every page. to look at
+  - [ ] R23 The Roku 2 XD still opens, browses and plays after all of it.
+  - [ ] R24 Release: version, notes, package, the owner's word.
 - [ ] E2 Web: the same, after E1 is shipped.
 
 ## Surfaces
@@ -688,3 +718,12 @@ when a person could use every control on it.
 - A Play build installed by hand on the Google TV is closed by Play's protection. Not tried there as 75; that TV
   has Play's own copy again and updates from Play.
 - E1 (Roku) is open.
+
+### Tick 46, 2026-12-17: the Roku read and listed; A to Z (R1)
+- Every Roku component, ROKU-DESIGN and the live index read; twelve pages photographed on the Stick. R1 to
+  R24 are the list.
+- R1, iOS-DESIGN §4.2d on Roku: a title is filed at its first word. Both directions match an order worked
+  out apart from the app, on TV and Movies. **Verified** on the Stick (2.4 s for 40,368 films) and the 2 XD
+  (37 s, against 31 before; it takes no store updates). **Not shipped.**
+- A slip: a direct link to a film PLAYS it on Roku, so His Girl Friday was heard for a few seconds in the
+  bedroom. Open a film from a grid. Roku OS 16 also wants the link encoded and given a media type.

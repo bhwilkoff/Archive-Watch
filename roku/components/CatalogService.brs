@@ -936,27 +936,9 @@ sub runQuery()
     else if sort = "alpha"
         ' A-Z was in the chip list and in NO branch of this chain, so it fell
         ' through and returned popularity order under an alphabetical label.
-        ' Sorted case-insensitively, because "the Cabinet" and "The Cabinet"
-        ' landing in different halves of the alphabet is not an alphabet.
-        wrapped = []
-        for each r in hits
-            wrapped.Push({ t: LCase(fmt(r[1])), r: r })
-        end for
-        wrapped.SortBy("t")
-        hits = []
-        for each w in wrapped
-            hits.Push(w.r)
-        end for
+        hits = sortByTitle(hits, false)
     else if sort = "alpha_desc"
-        wrapped = []
-        for each r in hits
-            wrapped.Push({ t: LCase(fmt(r[1])), r: r })
-        end for
-        wrapped.SortBy("t", "r")
-        hits = []
-        for each w in wrapped
-            hits.Push(w.r)
-        end for
+        hits = sortByTitle(hits, true)
     else if sort = "shuffle"
         ' Fisher-Yates over the HITS, not the catalog: shuffling 26,965 rows to
         ' show 300 of them would be most of a second on the wrong thread.
@@ -993,6 +975,66 @@ sub runQuery()
     print "AWSVC query type="; wantType; " decade="; decade; " genre='"; wantGenre; "' sort="; sort; " text='"; text; "' hits="; total; " in "; span.TotalMilliseconds(); "ms"
     publish(root, total)
 end sub
+
+' A to Z files a title at its first word: past quotation marks and past The, A or
+' An, with numbers and other alphabets after Z both ways (iOS-DESIGN §4.2d, the
+' rule of CatalogDB.titleOrder). Written out in the loop: a call per row costs
+' more than the test, and nearly every title takes the first branch.
+function sortByTitle(rows as Object, descending as Boolean) as Object
+    letters = []
+    tail = []
+    for each r in rows
+        k = r[1]
+        if k = invalid then k = ""
+        k = LCase(k)
+        c = Asc(k)
+        if c < 97 or c > 122
+            k = pastMarks(k)
+            c = Asc(k)
+        end if
+        if c = 116 or c = 97
+            rest = ""
+            if Left(k, 4) = "the "
+                rest = pastMarks(Mid(k, 5))
+            else if Left(k, 3) = "an "
+                rest = pastMarks(Mid(k, 4))
+            else if Left(k, 2) = "a "
+                rest = pastMarks(Mid(k, 3))
+            end if
+            if rest <> ""
+                k = rest
+                c = Asc(k)
+            end if
+        end if
+        if c >= 97 and c <= 122
+            letters.Push({ t: k, r: r })
+        else
+            tail.Push({ t: k, r: r })
+        end if
+    end for
+    flags = ""
+    if descending then flags = "r"
+    letters.SortBy("t", flags)
+    tail.SortBy("t", flags)
+    out = []
+    for each w in letters
+        out.Push(w.r)
+    end for
+    for each w in tail
+        out.Push(w.r)
+    end for
+    return out
+end function
+
+function pastMarks(k as String) as String
+    marks = " '" + Chr(34) + Chr(8220) + Chr(8221) + Chr(8216) + Chr(8217) + Chr(171) + Chr(187) + "([" + Chr(161) + Chr(191) + "." + Chr(8230) + ",#!*-"
+    i = 1
+    while i <= Len(k)
+        if Instr(1, marks, Mid(k, i, 1)) = 0 then exit while
+        i = i + 1
+    end while
+    return Mid(k, i)
+end function
 
 ' ---- Search text (ROKU-DESIGN §6.4a). Measured on the Roku 2 XD: a call into
 ' the firmware costs ~30 us whatever it does, so LCase and Instr on each of 41,795
