@@ -45,6 +45,14 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python tools/catalog_release.py fetch
 
+      # His Girl Friday listed eight extras and no Cary Grant (2026-12-17).
+      - name: The stars first, as TMDb bills them
+        env:
+          TMDB_BEARER_TOKEN: ${{ secrets.TMDB_BEARER_TOKEN }}
+        run: |
+          python tools/cast_billing.py --apply | tee billing.log
+          { echo "## Billing"; grep '^\[billing\]' billing.log; echo '```'; grep 'held back:' billing.log || true; echo '```'; } >> $GITHUB_STEP_SUMMARY
+
       - name: Fill movie cast images (TMDb /search/person)
         env:
           TMDB_BEARER_TOKEN: ${{ secrets.TMDB_BEARER_TOKEN }}
