@@ -768,9 +768,9 @@ private fun TvPlaylistOverlay(
                 .background(Color(0xFF141414))
                 .padding(horizontal = 36.dp, vertical = TvDims.OverscanV),
         ) {
-            Text("Add to playlist", fontSize = TvType.Heading, fontWeight = FontWeight.Medium, color = Color.White,
+            Text("Add to Playlist", fontSize = TvType.Heading, fontWeight = FontWeight.Medium, color = Color.White,
                 modifier = Modifier.padding(bottom = 20.dp))
-            LazyColumn(Modifier.weight(1f)) {
+            LazyColumn(Modifier.weight(1f, fill = false)) {
                 itemsIndexed(playlists, key = { _, pl -> pl.id }) { index, pl ->
                     val contains = app.archivewatch.android.ui.storedInPlaylist(pl, aliases).isNotEmpty()
                     Row(
@@ -796,7 +796,7 @@ private fun TvPlaylistOverlay(
                         Icon(
                             if (contains) Icons.Default.Check else Icons.AutoMirrored.Filled.PlaylistAdd,
                             null,
-                            tint = if (contains) accent else Color(0xFF777777),
+                            tint = if (contains) Color.White else Color(0xFF777777),
                             modifier = Modifier.size(18.dp),
                         )
                     }
@@ -883,12 +883,11 @@ private fun TvVersionOverlay(
                 .background(Color(0xFF141414))
                 .padding(horizontal = 36.dp, vertical = TvDims.OverscanV),
         ) {
-            Text("Choose version", fontSize = TvType.Heading, fontWeight = FontWeight.Medium, color = Color.White)
-            Text(
-                if (inRoom) "In a Watch Together room, the host chooses the copy."
-                else "The Archive often holds several transfers of the same film.",
-                fontSize = TvType.Label, color = Color(0xFF9A9A9A),
-                modifier = Modifier.padding(top = 4.dp, bottom = 16.dp),
+            Text("Choose Version", fontSize = TvType.Heading, fontWeight = FontWeight.Medium, color = Color.White,
+                modifier = Modifier.padding(bottom = 16.dp))
+            if (inRoom) Text(
+                "In a Watch Together room, the host chooses the copy.",
+                fontSize = TvType.Label, color = Color(0xFF9A9A9A), modifier = Modifier.padding(bottom = 16.dp),
             )
             when (val v = versions) {
                 null -> Text("Loading versions…", fontSize = TvType.Label, color = Color(0xFF9A9A9A))
@@ -955,7 +954,7 @@ private fun TvVersionRow(
     ) {
         Text(label, fontSize = TvType.Label, color = Color.White, modifier = Modifier.weight(1f))
         if (selected) {
-            Icon(Icons.Default.Check, null, tint = accent, modifier = Modifier.size(20.dp))
+            Icon(Icons.Default.Check, null, tint = Color.White, modifier = Modifier.size(20.dp))
         }
     }
 }

@@ -142,8 +142,10 @@ fun TvJoinRoomScreen(container: AppContainer, nav: Nav) {
         }
         Column {
             rows.forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    modifier = Modifier.padding(bottom = 10.dp)) {
+                // Eight keys and their gaps inside what the rail leaves: at 50 and 10
+                // the last column was squeezed to two thirds of the others.
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.padding(bottom = 8.dp)) {
                     row.forEach { ch -> KeyCell(ch.toString()) { append(ch) } }
                 }
             }
@@ -157,7 +159,7 @@ private fun KeyCell(label: String, wide: Boolean = false, onPress: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
     Box(
         Modifier
-            .size(width = if (wide) 140.dp else 50.dp, height = 48.dp)
+            .size(width = if (wide) 140.dp else 48.dp, height = 48.dp)
             .clip(RoundedCornerShape(8.dp))
             .background(if (focused) Color.White else Color.White.copy(alpha = 0.10f))
             // The focus ring is the affordance on a ten-foot screen; without a

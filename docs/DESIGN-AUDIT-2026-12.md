@@ -125,6 +125,8 @@ sizes or opacity steps. Each screen therefore made its own:
   their films (TV-DESIGN §4.9a).
 - [x] B47 Google TV, Fire TV: the player had no time and no bar; a viewer paused and skipped blind.
 - [x] B48 Two channels aired one film at the same time (10 times in five days).
+- [x] B49 Panels: Google TV's room keypad had a squeezed last column; the Apple TV's version rows a square
+  focus inside a round row, and its share link in large orange typewriter text.
 
 ### C. States and honesty
 - **D. Resilience (owner, 2026-12-16, ahead of the rest)**: *"add to this audit the resiliency of
@@ -627,3 +629,11 @@ when a person could use every control on it.
 - Apple TV episodes whose first copy fails play the next one (Lock-Up, Leave It to Beaver). **Verified**.
 - Fire TV: eight pages looked at with this build: Play, seasons, collections, A to Z. **Verified**.
 - Channels keep one film three hours from itself; phases in with the next days published. **Fixed only**.
+
+### Tick 39: the panels (B49, 1.52.17; tvOS-DESIGN §3.4a3)
+- Eight panels opened on each television. Fixed and **verified**: Join a Room's keys are one size; the
+  Apple TV's rows in Choose Version and Add to Playlist have one rounded shape (`PanelRowStyle`); its
+  share link is plain white; Google TV's empty Add to Playlist starts at the top; orange values and
+  checks in Player Options and the pickers are white; a sentence explaining versions is gone.
+- Looked at and right: filters, sort menu, Player Options, Create a Channel, search keys, Settings.
+- Not opened yet: subtitles on Apple TV, Go Live and the mixer, the phone's sheets.

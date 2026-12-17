@@ -3315,8 +3315,8 @@ struct ShareSheet: View {   // reused by SeriesDetailView (series + episodes)
                 // A playlist link carries its whole list and cannot be typed;
                 // only a link someone could type is printed under the code.
                 if !reporting, webURL.count <= 64 { Text(webURL)
-                    .font(.system(.title3, design: .monospaced).weight(.semibold))
-                    .foregroundStyle(Color(hex: "#FF5C35") ?? .orange)
+                    .scaledFont(TVType.body, weight: .medium)
+                    .foregroundStyle(.white)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true) }
             }

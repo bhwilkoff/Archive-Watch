@@ -85,7 +85,7 @@ struct AddToPlaylistSheet: View {
     }
 }
 
-/// A large, focusable playlist row (native .card treatment) — replaces the tiny
+/// A large, focusable playlist row (PanelRowStyle) — replaces the tiny
 /// borderless rows the picker used to show.
 private struct PlaylistPickRow: View {
     let name: String
@@ -98,7 +98,7 @@ private struct PlaylistPickRow: View {
             HStack(spacing: 20) {
                 Image(systemName: isOn ? "checkmark.circle.fill" : "circle")
                     .font(.system(size: 30))
-                    .foregroundStyle(isOn ? (Color(hex: "#FF5C35") ?? .orange) : .white.opacity(0.5))
+                    .foregroundStyle(.white.opacity(isOn ? 1 : 0.5))
                 Text(name).scaledFont(TVType.meta, weight: .semibold)
                     .foregroundStyle(.white)
                     .fixedSize(horizontal: false, vertical: true)
@@ -109,7 +109,7 @@ private struct PlaylistPickRow: View {
             .padding(.horizontal, 28).padding(.vertical, 20)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .buttonStyle(.card)
+        .buttonStyle(PanelRowStyle())
     }
 }
 

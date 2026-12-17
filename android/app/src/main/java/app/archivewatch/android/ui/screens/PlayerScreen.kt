@@ -1759,7 +1759,7 @@ private fun TvMenuRow(
         Text(label, style = MaterialTheme.typography.bodyMedium, color = Color.White,
             modifier = Modifier.weight(1f))
         trailing?.let {
-            Text(it, style = MaterialTheme.typography.bodyMedium, color = Color(0xFFFF5C35),
+            Text(it, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.75f),
                 modifier = Modifier.padding(start = 10.dp))
         }
     }

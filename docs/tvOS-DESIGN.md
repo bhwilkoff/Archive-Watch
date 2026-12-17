@@ -147,6 +147,10 @@ Every UI maps to exactly one. A new shape needs a new rule here first.
 auto-focused (playbook §9.4). People pages are a detail variant.
 3.4a1 **A rating names its crowd** (2026-10-27, Decision 171): a series page's facts carry IMDb's rating of the show with the film Detail's star (white, not gold, since 2026-12-16: color is for the one main button and for category tags) and vote count, or "TVmaze 8.9" where IMDb has none; archive.org's reviewers keep the community row. Top Rated orders by `ratingRank`, never by a raw rating.
 
+3.4a3 **A row in a panel** (Choose Version, Add to Playlist; 2026-12-16): `PanelRowStyle`, one rounded
+shape that lightens and takes a white outline under focus, its check white. The system `.card` drew a
+square highlight inside the rounded row.
+
 3.4a2 **An episode wears its own picture** (2026-12-16, every platform; done in the pipeline). A still
 from TVmaze or TMDb when it is that episode's alone; otherwise a frame of the episode's own file
 from archive.org. One picture is never repeated down a season. Cards in a row share a top edge,

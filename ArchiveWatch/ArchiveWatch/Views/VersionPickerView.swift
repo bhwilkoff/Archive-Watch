@@ -25,7 +25,7 @@ struct VersionPickerView: View {
         VStack(alignment: .leading, spacing: 28) {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Choose Version")
-                    .scaledFont(TVType.title, weight: .bold)
+                    .scaledFont(TVType.title, weight: .heavy, design: .serif)
                 // Only a fact the viewer cannot see from the list. The old
                 // paragraph explained the control, claimed "more than one
                 // transfer" over a single copy, and was cut to one line.
@@ -61,7 +61,7 @@ struct VersionPickerView: View {
                             } label: {
                                 row(for: version)
                             }
-                            .buttonStyle(.card)
+                            .buttonStyle(PanelRowStyle())
                         }
                     }
                     .padding(.vertical, 4)

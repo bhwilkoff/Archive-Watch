@@ -774,10 +774,9 @@ private fun VersionSheet(archiveID: String, ownURL: String?, onDone: () -> Unit)
     }
     androidx.compose.material3.ModalBottomSheet(onDismissRequest = onDone) {
         Column(Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) {
-            Text("Choose version", style = MaterialTheme.typography.titleMedium)
-            Text(
-                if (inRoom) "In a Watch Together room, the host chooses the copy."
-                else "The Archive often holds several transfers of the same film.",
+            Text("Choose Version", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(bottom = 8.dp))
+            if (inRoom) Text(
+                "In a Watch Together room, the host chooses the copy.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 2.dp, bottom = 8.dp),

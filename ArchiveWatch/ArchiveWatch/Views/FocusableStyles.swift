@@ -147,6 +147,22 @@ struct AvatarButtonStyle: ButtonStyle {
 //
 // Focus is shown by a ring and a lift in contrast, both of which are free.
 // Expanding is a deliberate Select, never a side effect of scrolling.
+struct PanelRowStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View { StyleBody(configuration: configuration) }
+
+    struct StyleBody: View {
+        @Environment(\.isFocused) private var isFocused
+        let configuration: ButtonStyleConfiguration
+
+        var body: some View {
+            configuration.label
+                .background(.white.opacity(isFocused ? 0.28 : 0.11), in: .rect(cornerRadius: 16))
+                .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(.white, lineWidth: isFocused ? 4 : 0))
+                .animation(Motion.focus, value: isFocused)
+        }
+    }
+}
+
 struct ReadingCardStyle: ButtonStyle {
     var padded: Bool = true
 
