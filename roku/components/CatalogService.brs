@@ -128,6 +128,7 @@ sub reloadIndex()
     m.facets = idx.facets
     if m.facets = invalid then m.facets = {}
     m.facets.collections = idx.collectionIds
+    m.toons = invalid
     m.kept = invalid : m.keptKey = "" : m.textKey = "" : m.shown = invalid : m.rowByID = invalid
     m.sx = invalid
     sxStart()
@@ -187,24 +188,93 @@ end sub
 ' One pass over 26,965 rows collecting only the ~3,100 ids the 26 curated
 ' collections name — the same shape HomeTask uses, and for the same reason:
 ' scanning once per collection would be 26 passes on the wrong thread.
-' Cartoon Mode's character shelves. The characters are matched against the
-' title and the index's own search blob, which already carries keywords and
-' alternate titles — so "Popeye the Sailor Meets Sindbad" and a Fleischer
-' short whose title never says Popeye both land in the same row.
-function cartoonCharacters() as Object
+' Cartoon Mode's rows: the characters and themes every app has (KidsContent.swift,
+' CartoonMode.kt). A character is matched anywhere in the title and search text, a
+' theme's words only whole: "car" is in "Oscar".
+function cartoonGroups() as Object
     return [
-        { name: "Betty Boop",      needle: "betty boop" },
-        { name: "Popeye",          needle: "popeye" },
-        { name: "Superman",        needle: "superman" },
-        { name: "Felix the Cat",   needle: "felix" },
-        { name: "Woody Woodpecker",needle: "woody woodpecker" },
-        { name: "Mighty Mouse",    needle: "mighty mouse" },
-        { name: "Casper",          needle: "casper" },
-        { name: "Gerald McBoing",  needle: "mcboing" },
-        { name: "Bugs Bunny",      needle: "bugs bunny" },
-        { name: "Tom and Jerry",   needle: "tom and jerry" }
+        { name: "Popeye", any: ["popeye"] },
+        { name: "Betty Boop", any: ["betty boop"] },
+        { name: "Porky Pig", any: ["porky"] },
+        { name: "Mr. Magoo", any: ["magoo"] },
+        { name: "Looney Tunes", any: ["looney"] },
+        { name: "Felix the Cat", any: ["felix"] },
+        { name: "Daffy Duck", any: ["daffy"] },
+        { name: "Bosko", any: ["bosko"] },
+        { name: "Mighty Mouse", any: ["mighty mouse"] },
+        { name: "Casper", any: ["casper"] },
+        { name: "Mickey Mouse", any: ["mickey mouse"] },
+        { name: "Superman", any: ["superman"] },
+        { name: "Little Lulu", any: ["little lulu"] },
+        { name: "Gulliver", any: ["gulliver"] },
+        { name: "Gerald McBoing-Boing", any: ["mcboing"] },
+        { name: "Bimbo", any: ["bimbo"] },
+        { name: "Funny Animals", words: ["mouse", "cat", "dog", "rabbit", "bear", "duck", "pig", "fox", "squirrel"] },
+        { name: "Sing-Along", words: ["song", "music", "sing", "musical", "jazz", "band", "melody"] },
+        { name: "Fairy Tales", words: ["fairy", "tale", "prince", "princess", "king", "queen", "castle", "giant", "witch"] },
+        { name: "Under the Sea", words: ["sea", "ocean", "fish", "underwater", "mermaid", "whale", "pirate", "sailor"] },
+        { name: "Space & Robots", words: ["space", "rocket", "planet", "moon", "robot", "mars", "martian", "future"] },
+        { name: "Spooky Fun", words: ["ghost", "spooky", "haunted", "skeleton", "goblin"] },
+        { name: "Holidays", words: ["christmas", "santa", "holiday", "new year", "easter", "halloween"] },
+        { name: "Things That Go", words: ["car", "auto", "airplane", "plane", "train", "truck", "race"] },
+        { name: "Big Adventures", words: ["adventure", "jungle", "island", "treasure", "explorer", "safari"] },
+        { name: "1930s Toons", decade: 1930 },
+        { name: "1940s Toons", decade: 1940 },
+        { name: "1950s Toons", decade: 1950 }
     ]
 end function
+
+' Cartoons fit for a children's page (KidsRules): professional art, may be recommended,
+' nothing frightening, none of archive.org's health and sex-education films, which are
+' typed as animation too. The words of all of them stand in one string, a mark between
+' films, so a word is looked for once and not once a film.
+function cartoonPool() as Object
+    if m.toons <> invalid then return m.toons
+    ' Film by film: the same expression over one long string took 80 s on the XD.
+    letters = CreateObject("roRegex", "[^a-z]+", "")
+    p = { rows: [], starts: [], text: "" }
+    part = ""
+    at = 1
+    for each r in m.items
+        if r[3] = "animation" and r[5] = 1 and not noRec(r)
+            t = " " + letters.ReplaceAll(LCase(fmt(r[1]) + " " + fmt(r[6]) + " " + fmt(r[13])), " ") + " |"
+            p.rows.Push(r)
+            p.starts.Push(at)
+            at = at + Len(t)
+            part = part + t
+            if Len(part) > 4000
+                p.text = p.text + part
+                part = ""
+            end if
+        end if
+    end for
+    p.text = p.text + part
+    never = []
+    for each w in [" horror ", " war ", " wars ", " nightmare", " death", " ghost story", " macabre", " sex ", " contracept", " birth control", " reproduction", " venereal", " puberty", " menstruat"]
+        toonsHolding(p, w, never)
+    end for
+    p.never = {}
+    for each n in never
+        p.never[n.ToStr()] = true
+    end for
+    m.toons = p
+    return p
+end function
+
+' The place of each film whose words hold `w`, added to `out`.
+sub toonsHolding(p as Object, w as String, out as Object)
+    at = Instr(1, p.text, w)
+    while at > 0
+        lo = 0 : hi = p.starts.Count() - 1
+        while lo < hi
+            half = Int((lo + hi + 1) / 2)
+            if p.starts[half] <= at then lo = half else hi = half - 1
+        end while
+        out.Push(lo)
+        if lo + 1 >= p.starts.Count() then return
+        at = Instr(p.starts[lo + 1], p.text, w)
+    end while
+end sub
 
 ' Party Play: a shuffled lineup that LEANS colour. Decision 084 measured the
 ' colour reading as a coin flip near its threshold, so black and white is
@@ -261,8 +331,10 @@ end sub
 sub buildWall()
     pool = []
     for each r in m.items
-        if r[5] = 1 and r[4] <> invalid and r[4] <> "" and Left(fmt(r[0]), 7) <> "series:" and not noRec(r)
-            pool.Push(r)
+        if r[5] = 1 and r[4] <> invalid and Left(fmt(r[0]), 7) <> "series:" and not noRec(r)
+            ' Film posters only, as on Apple TV: the other sources hold stills too.
+            u = r[4]
+            if Instr(1, u, "image.tmdb.org") > 0 or Instr(1, u, "m.media-amazon.com") > 0 or Instr(1, u, "fanart.tv") > 0 then pool.Push(r)
         end if
     end for
     root = CreateObject("roSGNode", "ContentNode")
@@ -284,124 +356,73 @@ end sub
 
 sub buildCartoons()
     span = CreateObject("roTimespan")
-    span.Mark()
-    chars = cartoonCharacters()
-    buckets = {}
-    for each c in chars
-        buckets[c.name] = []
-    end for
-    everything = []
-
-    for each r in m.items
-        awSkip = (LCase(fmt(r[3])) <> "animation") or noRec(r)
-        if not awSkip then awSkip = (r[5] <> 1)
-        if not awSkip
-            hay = LCase(fmt(r[1])) + " " + LCase(fmt(r[6]))
-            placed = false
-            for each c in chars
-                if Instr(1, hay, c.needle) > 0
-                    if buckets[c.name].Count() < 20
-                        buckets[c.name].Push(r)
-                        placed = true
-                        exit for
-                    end if
-                end if
-            end for
-            if not placed and everything.Count() < 40 then everything.Push(r)
-        end if
-    end for
-
+    pool = cartoonPool()
     root = CreateObject("roSGNode", "ContentNode")
     shown = 0
-    for each c in chars
-        b = buckets[c.name]
-        ' Four is the floor for a character row. Fewer than that is one or two
-        ' cartoons that happen to share a name, not a character worth a shelf.
-        if b.Count() >= 4
+    for each g in cartoonGroups()
+        hits = []
+        if g.any <> invalid
+            for each w in g.any
+                toonsHolding(pool, w, hits)
+            end for
+        else if g.words <> invalid
+            for each w in g.words
+                toonsHolding(pool, " " + w + " ", hits)
+                toonsHolding(pool, " " + w + "s ", hits)
+            end for
+        else
+            for i = 0 to pool.rows.Count() - 1
+                y = pool.rows[i][2]
+                if y <> invalid
+                    if y >= g.decade and y < g.decade + 10 then hits.Push(i)
+                end if
+            end for
+        end if
+        hits.Sort()
+        found = []
+        last = -1
+        for each i in hits
+            if i <> last and found.Count() < 20 and pool.never[i.ToStr()] = invalid then found.Push(pool.rows[i])
+            last = i
+        end for
+        least = 6
+        if g.any <> invalid then least = 3
+        if found.Count() >= least
             row = root.CreateChild("ContentNode")
-            row.title = c.name
-            row.AddField("awBlurb", "string", false)
-            row.AddField("awAccent", "string", false)
-            row.awBlurb = fmt(b.Count()) + " cartoons"
-            row.awAccent = AccentFor("animation")
-            for each r in b
+            row.title = g.name
+            for each r in found
                 appendRow(row, r)
             end for
             shown = shown + 1
         end if
     end for
-    if everything.Count() >= 6
-        row = root.CreateChild("ContentNode")
-        row.title = "More cartoons"
-        row.AddField("awBlurb", "string", false)
-        row.AddField("awAccent", "string", false)
-        row.awBlurb = "Everything else, shuffled"
-        row.awAccent = AccentFor("animation")
-        for each r in everything
-            appendRow(row, r)
-        end for
-        shown = shown + 1
-    end if
-    print "AWSVC cartoons rows="; shown; " in "; span.TotalMilliseconds(); "ms"
+    print "AWSVC cartoons rows="; shown; " of "; pool.rows.Count(); " in "; span.TotalMilliseconds(); "ms"
     publish(root, shown)
 end sub
 
-sub buildCollections()
-    span = CreateObject("roTimespan")
-    span.Mark()
-    if m.collections = invalid or m.colMeta.Count() = 0
-        publish(CreateObject("roSGNode", "ContentNode"), 0)
-        return
-    end if
-
-    want = {}
-    for each c in m.colMeta
-        ids = m.collections[c.id]
-        if ids <> invalid
-            for each aid in ids
-                want[aid] = true
-            end for
+' Play All: shuffled, mostly color, as on every app (KidsContent.colorEmphasized).
+sub buildCartoonLineup()
+    color = []
+    rest = []
+    pool = cartoonPool()
+    for i = 0 to pool.rows.Count() - 1
+        r = pool.rows[i]
+        old = false
+        if r[2] <> invalid then old = (r[2] < 1930)
+        if pool.never[i.ToStr()] = invalid
+            if fmt(r[14]) = "c" or (fmt(r[14]) <> "b" and not old) then color.Push(r) else rest.Push(r)
         end if
     end for
-
-    found = {}
-    for each r in m.items
-        aid = fmt(r[0])
-        if want[aid] <> invalid then found[aid] = r
-    end for
-
     root = CreateObject("roSGNode", "ContentNode")
-    shown = 0
-    for each c in m.colMeta
-        ids = m.collections[c.id]
-        ' `continue for` needs newer firmware than this channel's floor.
-        if ids <> invalid
-            row = root.CreateChild("ContentNode")
-            row.title = c.title
-            row.AddField("awBlurb", "string", false)
-            row.AddField("awAccent", "string", false)
-            if c.blurb <> invalid then row.awBlurb = c.blurb
-            if c.accent <> invalid then row.awAccent = BroadcastSafe(c.accent)
-            n = 0
-            for each aid in ids
-                r = found[aid]
-                if r <> invalid
-                    appendRow(row, r)
-                    n = n + 1
-                    if n >= 60 then exit for
-                end if
-            end for
-            ' A collection thinner than a screenful is a gap in the data, not a
-            ' shelf — the same minimum Home applies.
-            if n < 6
-                root.RemoveChild(row)
-            else
-                shown = shown + 1
-            end if
-        end if
+    for n = 1 to 60
+        from = color
+        if rest.Count() > 0 and (color.Count() = 0 or Rnd(100) <= 13) then from = rest
+        if from.Count() = 0 then exit for
+        i = Rnd(from.Count()) - 1
+        appendRow(root, from[i])
+        from.Delete(i)
     end for
-    print "AWSVC collections rows="; shown; " of "; m.colMeta.Count(); " in "; span.TotalMilliseconds(); "ms"
-    publish(root, shown)
+    publish(root, root.GetChildCount())
 end sub
 
 
@@ -713,12 +734,7 @@ sub runQuery()
     m.served = q.queryId
     span = CreateObject("roTimespan")
     span.Mark()
-    print "AWSVC query #"; m.served; " coll="; q.qCollections; " party="; q.qParty; " wall="; q.qWall; " cartoons="; q.qCartoons; " random="; q.qRandomType; " cards="; q.qCollectionCards
-
-    if q.qCollections = true
-        buildCollections()
-        return
-    end if
+    print "AWSVC query #"; m.served; " party="; q.qParty; " wall="; q.qWall; " cartoons="; q.qCartoons; " random="; q.qRandomType; " cards="; q.qCollectionCards
 
     if q.qParty = true
         buildParty()
@@ -731,7 +747,7 @@ sub runQuery()
     end if
 
     if q.qCartoons = true
-        buildCartoons()
+        if fmt(q.qRandomType) <> "" then buildCartoonLineup() else buildCartoons()
         return
     end if
 

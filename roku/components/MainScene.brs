@@ -29,8 +29,6 @@ sub init()
     m.queuedDeepLink = ""
     m.pendingEpisode = invalid
     m.episodeQueue = invalid
-    m.pendingMarathon = false
-    m.lineup = invalid
     m.chQueue = invalid
     m.userItems = invalid
     m.idLineup = invalid
@@ -450,8 +448,7 @@ sub closeBrowse()
         m.browse.visible = false
         m.browse.focusOn = false
     end if
-    m.content.visible = true
-    if m.home <> invalid then m.home.onScreen = true
+    homeBehind()
 end sub
 
 ' Hide-watched is applied HERE rather than in the task: the task's rows are the
@@ -934,32 +931,6 @@ sub reloadChannels()
     end if
 end sub
 
-' The Cartoon Marathon left the Surprise doors (twelve fit the screen); it
-' lives on Cartoon Mode's own options, where the cartoons are.
-sub openCartoonOptions()
-    if m.more = invalid
-        m.more = m.top.FindNode("options").CreateChild("OptionsList")
-        m.more.ObserveField("chosen", "onMorePicked")
-        m.more.ObserveField("closed", "onMoreClosed")
-    end if
-    opts = [{ id: "marathon", label: "Shuffle Cartoons" }]
-    opts.Push({ id: "settings", label: "Settings…" })
-    opts.Push({ id: "cancel", label: "Done" })
-    m.moreMode = "cartoons"
-    m.more.callFunc("open", { title: "Cartoon Mode", options: opts })
-end sub
-
-sub onCartoonOptionPicked(pick as String)
-    if pick = "marathon"
-        startCartoonMarathon()
-        return
-    else if pick = "settings"
-        openOptions()
-        return
-    end if
-    refocus(m.collections)
-end sub
-
 sub openSeriesOptions()
     if m.more = invalid
         m.more = m.top.FindNode("options").CreateChild("OptionsList")
@@ -1310,7 +1281,8 @@ sub playIDLineup()
     label = "Playlist"
     if l.kind = "party" then label = "Party Play"
     if l.kind = "channel" then label = "Channel"
-    ephemeral = (l.kind = "party" or l.kind = "channel")
+    if l.kind = "cartoons" then label = "Cartoon Mode"
+    ephemeral = (l.kind <> "playlist")
     t = ""
     if l.titles <> invalid
         if l.index < l.titles.Count() then t = fmt(l.titles[l.index])
@@ -1429,12 +1401,12 @@ sub openPlayerOptions()
     end if
     opts = []
     if m.player.muted
-        opts.Push({ id: "sound", label: "Play with sound" })
+        opts.Push({ id: "sound", label: "Play with Sound" })
     else
         opts.Push({ id: "sound", label: "Mute" })
     end if
-    opts.Push({ id: "open", label: "Open this film's page" })
-    opts.Push({ id: "remember", label: "Remember this film" })
+    opts.Push({ id: "open", label: "Open Title" })
+    opts.Push({ id: "remember", label: "Remember This Film" })
     opts.Push({ id: "cancel", label: "Back to the film" })
     ' The film's NAME is the heading — the answer to "what is this?" is the
     ' whole reason the panel exists, and a row would ellipsize it.
@@ -1679,8 +1651,6 @@ sub onMoreClosed()
     if m.moreMode = "filters"
         m.chipTarget.callFunc("panelClosed")
         if not m.more.visible then refocus(m.chipTarget)
-    else if m.moreMode = "cartoons"
-        refocus(m.collections)
     else if m.moreMode = "library"
         refocus(m.library)
     else if m.moreMode = "series"
@@ -1735,10 +1705,6 @@ sub onMorePicked()
     end if
     if m.moreMode = "player"
         onPlayerOptionPicked(pick)
-        return
-    end if
-    if m.moreMode = "cartoons"
-        onCartoonOptionPicked(pick)
         return
     end if
     if m.moreMode = "playlist"
@@ -1938,7 +1904,16 @@ end sub
 ' composited under a new one — and then used in only one of the eight. The
 ' result was Collections drawing straight over a still-visible Channels, both
 ' headings and both lists on screen at once. Every open* goes through here now.
+' Home, under a page that is closing. Not while hideAllSurfaces closes them all: Home
+' came on and went off again once for each.
+sub homeBehind()
+    if m.hiding = true then return
+    m.content.visible = true
+    if m.home <> invalid then m.home.onScreen = true
+end sub
+
 sub hideAllSurfaces()
+    m.hiding = true
     if m.player <> invalid then m.player.visible = false
     if m.surprise <> invalid then m.surprise.visible = false
     ' focusOn too: a hidden wall kept swapping posters (and decoding them).
@@ -1958,6 +1933,7 @@ sub hideAllSurfaces()
     if m.home <> invalid then m.home.onScreen = false
     m.loading.visible = false
     if m.detail <> invalid then m.detail.visible = false
+    m.hiding = false
 end sub
 
 sub openBrowseFiltered(wantType as String, decade as Integer)
@@ -2031,91 +2007,6 @@ sub returnTo(dest as String)
     m.route = "home"
 end sub
 
-' A marathon is a QUEUE, not a channel: it starts at the beginning of the first
-' cartoon rather than joining one in progress, and it never writes resume
-' progress — the same rule Channels follows, for the same reason.
-sub startCartoonMarathon()
-    if m.chtask = invalid
-        m.chtask = CreateObject("roSGNode", "ChannelsTask")
-        m.chtask.ObserveField("status", "onChannelsLoaded")
-        m.pendingMarathon = true
-        m.chtask.control = "RUN"
-        return
-    end if
-    buildMarathon()
-end sub
-
-sub buildMarathon()
-    data = m.chtask.channels
-    if data = invalid or data.list = invalid then return
-    pool = invalid
-    for each c in data.list
-        if LCase(fmt(c.id)) = "cartoon" then pool = c.programs
-    end for
-    if pool = invalid or pool.Count() = 0
-        print "AWSURP no cartoon pool"
-        return
-    end if
-    urls = [] : titles = []
-    ' Shuffled so a marathon is different every time it is started.
-    idx = []
-    for i = 0 to pool.Count() - 1
-        idx.Push(i)
-    end for
-    for i = idx.Count() - 1 to 1 step -1
-        j = Rnd(i + 1) - 1
-        t = idx[i] : idx[i] = idx[j] : idx[j] = t
-    end for
-    n = 0
-    for each i in idx
-        p = pool[i]
-        if p[3] <> invalid and p[3] <> ""
-            urls.Push(fmt(p[3]))
-            titles.Push(fmt(p[1]))
-            n = n + 1
-            if n >= 40 then exit for
-        end if
-    end for
-    if urls.Count() = 0 then return
-    m.lineup = { urls: urls, titles: titles, index: 0 }
-    m.surpriseLineup = true
-    playLineup()
-end sub
-
-sub playLineup()
-    l = m.lineup
-    if l = invalid or l.index >= l.urls.Count()
-        m.lineup = invalid
-        closePlayer()
-        return
-    end if
-    if m.player = invalid
-        m.player = m.overlay.CreateChild("PlayerScreen")
-        m.player.translation = [0, 0]
-        m.player.ObserveField("ended", "onPlaybackEnded")
-        m.player.ObserveField("failed", "onPlaybackFailed")
-        m.player.ObserveField("menuRequested", "openPlayerOptions")
-    end if
-    hideAllSurfaces()
-    m.player.visible = true
-    m.player.archiveID = ""
-    m.player.ephemeral = false : m.player.currentID = ""   ' urls only, no id to open
-    m.player.progressOwner = "" : m.player.progressTitle = ""
-    m.player.muted = false : m.player.roomCode = ""
-    m.player.bifUrl = ""
-    m.player.startAt = 0
-    m.player.playTitle = l.titles[l.index]
-    m.player.playMeta = "Cartoon Mode  ·  " + fmt(l.index + 1) + " of " + fmt(l.urls.Count())
-    m.player.captionUrl = ""
-    setChromeVisible(false)
-    m.player.playUrl = l.urls[l.index]
-    showPendingNotice()
-    m.player.setFocus(true)
-    m.cameFrom = "surprise"
-    m.route = "player"
-    print "AWSURP marathon "; l.index + 1; "/"; l.urls.Count()
-end sub
-
 sub openSurprise()
     if m.surprise = invalid
         m.surprise = m.overlay.CreateChild("SurpriseScreen")
@@ -2136,8 +2027,7 @@ sub closeSurprise()
         m.surprise.visible = false
         m.surprise.focusOn = false
     end if
-    m.content.visible = true
-    if m.home <> invalid then m.home.onScreen = true
+    homeBehind()
 end sub
 
 sub onSurpriseAction()
@@ -2155,8 +2045,6 @@ sub onSurpriseAction()
         ' 1980s, which no chip offers.
         d = 1900 + (Rnd(8) - 1) * 10
         openBrowseFiltered("", d)
-    else if a = "cartoons"
-        startCartoonMarathon()
     else if a = "cartoonmode"
         openCartoonMode()
     else if a = "party"
@@ -2221,8 +2109,7 @@ sub closeSeries()
         m.series.visible = false
         m.series.focusOn = false
     end if
-    m.content.visible = true
-    if m.home <> invalid then m.home.onScreen = true
+    homeBehind()
 end sub
 
 ' An episode's playable url lives in its own detail shard, exactly like a film's
@@ -2451,9 +2338,7 @@ sub openChannels()
     if m.chtask = invalid or m.chtask.status = "error"
         retryChannels()
     else if m.chtask.status = "ready"
-        ' Painted on EVERY visit: the guide is a clock, and a task that had
-        ' only ever fed a Cartoon Marathon had never painted it at all, so
-        ' Channels opened empty for the rest of the session.
+        ' Painted on every visit: the guide is a clock.
         m.channels.callFunc("showChannels", m.chtask.channels)
         refocus(m.channels)
     else
@@ -2471,13 +2356,6 @@ end sub
 
 sub onChannelsLoaded()
     if m.chtask.status = "loading" or m.chtask.status = "" then return
-    if m.pendingMarathon = true
-        m.pendingMarathon = false
-        if m.chtask.status = "ready" then buildMarathon()
-        ' The guide was never painted from this task; Channels paints it on
-        ' its next visit (openChannels).
-        return
-    end if
     if m.channels = invalid then return
     if m.chtask.status = "ready"
         m.channels.callFunc("showChannels", m.chtask.channels)
@@ -2492,8 +2370,7 @@ sub closeChannels()
         m.channels.visible = false
         m.channels.focusOn = false
     end if
-    m.content.visible = true
-    if m.home <> invalid then m.home.onScreen = true
+    homeBehind()
 end sub
 
 sub onChannelItemChosen()
@@ -2531,7 +2408,6 @@ sub onTune()
     playChannelItem()
 end sub
 
-' Cartoon Mode reuses the Collections surface — same shape, different rows.
 sub openWall()
     if m.wall = invalid
         m.wall = m.overlay.CreateChild("WallScreen")
@@ -2553,43 +2429,30 @@ sub closeWall()
         m.wall.focusOn = false
     end if
     setChromeVisible(true)
-    m.content.visible = true
-    if m.home <> invalid then m.home.onScreen = true
     openSurprise()
 end sub
 
 sub openCartoonMode()
-    ' A Surprise door, so the rail says Surprise — it was left marking
-    ' whatever surface came before (Channels, on the glass).
+    ' A Surprise door, so the rail says Surprise.
     if m.rail <> invalid then m.rail.syncID = "surprise"
-    openShelfSurface()
-    m.collections.callFunc("setHeading", { title: "Cartoon Mode",
-        empty: "No cartoon characters have enough films for a shelf yet." })
-    m.lastShelf = "cartoons"
-    ask("shelves", { qCartoons: true })
-end sub
-
-' Shows the shelf surface WITHOUT deciding what goes in it. Collections and
-' Cartoon Mode both use it; each then runs its own query. Sharing the whole
-' function meant Cartoon Mode fired a collections query first, and that
-' result cleared the cartoon flag before its own query ever ran — two
-' requests in flight, one set of pending flags.
-sub openShelfSurface()
     if m.collections = invalid
         m.collections = m.overlay.CreateChild("CollectionsScreen")
         m.collections.translation = [m.t.railW, 0]
         m.collections.ObserveField("chosen", "onCollectionChosen")
+        m.collections.ObserveField("playAll", "onCartoonsPlayAll")
         m.collections.ObserveField("exitLeft", "focusRail")
     end if
     hideAllSurfaces()
     m.collections.visible = true
     m.rail.focusOn = false
     m.route = "collections"
-    print "AWFOCUS collections"
-    ' The caller asks for the rows (Cartoon Mode is the only one now). This
-    ' used to fire a collections query of its own, which the cartoon query
-    ' then had to outrun on the same shared record.
+    print "AWFOCUS cartoons"
+    ask("shelves", { qCartoons: true })
     refocus(m.collections)
+end sub
+
+sub onCartoonsPlayAll()
+    ask("cartoons", { qCartoons: true, qRandomType: "lineup" })
 end sub
 
 ' F16 — Collections is a grid of curated CARDS (ROKU-DESIGN §6.8, amended
@@ -2668,8 +2531,7 @@ sub closeCollections()
         m.colCards.visible = false
         m.colCards.focusOn = false
     end if
-    m.content.visible = true
-    if m.home <> invalid then m.home.onScreen = true
+    homeBehind()
 end sub
 
 sub onCollectionChosen()
@@ -2703,8 +2565,7 @@ sub closeLibrary()
         m.library.visible = false
         m.library.focusOn = false
     end if
-    m.content.visible = true
-    if m.home <> invalid then m.home.onScreen = true
+    homeBehind()
 end sub
 
 sub onLibraryChosen()
@@ -2755,8 +2616,7 @@ sub closeSearch()
         m.search.visible = false
         m.search.focusOn = false
     end if
-    m.content.visible = true
-    if m.home <> invalid then m.home.onScreen = true
+    homeBehind()
 end sub
 
 sub onSearchChosen()
@@ -2833,7 +2693,7 @@ sub onQueryResults()
         refocus(m.wall)
         return
     end if
-    if kind = "party"
+    if kind = "party" or kind = "cartoons"
         ids = []
         names = []
         if res <> invalid
@@ -2842,7 +2702,9 @@ sub onQueryResults()
                 names.Push(res.GetChild(i).title)
             end for
         end if
-        if ids.Count() > 0
+        if ids.Count() > 0 and kind = "cartoons"
+            startIDLineup(ids, "collections", "cartoons", names)
+        else if ids.Count() > 0
             m.surpriseLineup = true
             m.cameFrom = "surprise"
             startIDLineup(ids, "surprise", "party", names)
@@ -3449,14 +3311,6 @@ sub onPlaybackFailed()
     ' Inside a lineup a copy that will not play SKIPS, the rule a dead id
     ' already follows; the next film carries a line saying why it began.
     skipped = "The last film would not play — archive.org would not serve it."
-    if m.lineup <> invalid
-        if m.lineup.index + 1 < m.lineup.urls.Count()
-            m.lineup.index = m.lineup.index + 1
-            m.pendingNotice = skipped
-            playLineup()
-            return
-        end if
-    end if
     if m.chQueue <> invalid
         if m.chQueue.index + 1 < m.chQueue.items.Count()
             m.chQueue.index = m.chQueue.index + 1
@@ -3473,7 +3327,7 @@ sub onPlaybackFailed()
         m.pendingNotice = ""
     end if
     q = m.episodeQueue
-    if q <> invalid and m.idLineup = invalid and m.lineup = invalid and m.chQueue = invalid
+    if q <> invalid and m.idLineup = invalid and m.chQueue = invalid
         if q.queue <> invalid and q.index <> invalid
             if q.index + 1 < q.queue.Count()
                 m.pendingNotice = skipped
@@ -3514,11 +3368,6 @@ end sub
 
 sub onPlaybackEnded()
     if m.player = invalid or not m.player.ended then return
-    if m.lineup <> invalid
-        m.lineup.index = m.lineup.index + 1
-        playLineup()
-        return
-    end if
     if m.chQueue <> invalid
         m.chQueue.index = m.chQueue.index + 1
         playChannelItem()
@@ -3545,7 +3394,6 @@ end sub
 sub closePlayer()
     if m.player = invalid then return
     m.episodeQueue = invalid
-    m.lineup = invalid
     m.idLineup = invalid
     m.chQueue = invalid
     m.player.callFunc("stopPlayback")
@@ -3585,6 +3433,12 @@ sub closePlayer()
         refocus(m.series)
         m.route = "series"
         print "AWFOCUS series (from player)"
+        return
+    end if
+    if m.cameFrom = "collections" and m.collections <> invalid
+        m.collections.visible = true
+        refocus(m.collections)
+        m.route = "collections"
         return
     end if
     if m.cameFrom = "channels" and m.channels <> invalid
@@ -3728,10 +3582,6 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         openSeriesOptions()
         return true
     end if
-    if key = "options" and m.route = "collections" and m.lastShelf = "cartoons" and m.collections <> invalid
-        openCartoonOptions()
-        return true
-    end if
     if key = "options" and m.route <> "player"
         openOptions()
         return true
@@ -3815,13 +3665,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
             return true
         else if m.route = "collections"
             ' Cartoon Mode is a Surprise door.
-            closeCollections()
-            if m.lastShelf = "cartoons" and m.surprise <> invalid
-                openSurprise()
-            else
-                focusContent()
-                m.route = "home"
-            end if
+            openSurprise()
             return true
         else if m.route = "colcards"
             closeCollections()

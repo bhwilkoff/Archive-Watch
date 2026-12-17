@@ -42,6 +42,14 @@ function AWGroup(n as Integer) as String
 end function
 
 function Theme() as Object
+    ' Made once and shared. Each call made nine Font nodes, and every poster tile calls
+    ' it: on a Roku 2 XD a page coming back on screen built its tiles for over ten
+    ' seconds and the channel was killed for it (2026-12-17).
+    if not m.global.HasField("awTheme") then m.global.AddFields({ awTheme: AWThemeBuild() })
+    return m.global.awTheme
+end function
+
+function AWThemeBuild() as Object
     return {
         canvas:    "0x0B0B0CFF"
         surface:   "0x16161AFF"
@@ -537,7 +545,7 @@ function AWQuerySpec(over as Object) as Object
     q = {
         qType: "", qScope: "", qDecade: 0, qSort: "popular", qText: "",
         qGenre: "", qLength: "", qTheme: "", qStudio: "", qYear: 0, qCartoons: false, qParty: false, qWall: false,
-        qCollections: false, qRandomType: "", qCollectionCards: false,
+        qRandomType: "", qCollectionCards: false,
         qCollection: "", qLike: {}
     }
     if over <> invalid

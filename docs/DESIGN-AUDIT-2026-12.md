@@ -192,7 +192,7 @@ work is complete, please. After the Roku audit should come a full web app audit 
   - [x] R18 Series: Play remembers the episode, season 0, episode pictures, the season list. to look at
   - [x] R19 Search: a show stands before its own episodes (B30); one Filters pill counting the search's own matches. seen
   - [x] R20 Panels: More, versions, playlist, settings, share and report codes, join a room. seen
-  - [ ] R21 Cartoon Mode, Cover Art Wall, Party Play, the player's own lines. to look at
+  - [x] R21 Cartoon Mode, Cover Art Wall, Party Play, the player's own lines. seen
   - [ ] R22 Empty, loading and unreachable states on every page. to look at
   - [x] R22b Leaving a film redraws all of Home behind the film's page, and the marquee keeps turning there:
     6 to 9 s on the 2 XD, where it sometimes ends the app (the build before R6 does it too). measured
@@ -818,3 +818,13 @@ when a person could use every control on it.
 - **Startup**: the catalog service answered a question nobody had asked at every launch: 10 s on the 2 XD.
 - **R25**: from 1931 on, names fit; lengths did not. 33 uploads cleared of a namesake film's poster, cast and plot,
   3 modern clips hidden (fixed; live at the next publish). R26 is the other 583.
+
+### Tick 55, 2026-12-17: Cartoon Mode, the Wall, and a crash on the old Roku (R21)
+- **Cartoon Mode**: every app's characters and themes, one orange Play All (a lineup like Party Play, with sound),
+  and the shared children's rule, which the Roku did not have: a menstruation film qualified for the page. **Seen** on both.
+- **The Wall**: centered, film posters only, a cell takes only a loaded poster, any press leaves. **Seen** on both.
+- **Crash on the 2 XD**: Back from a cartoon ended the channel (Execution timeout). Every tile made nine Font nodes;
+  `Theme()` is now made once and shared, and Home is not switched on and off as each page closes. Back worked in
+  two runs after it.
+- Still slow: Cartoon Mode takes 9.7 s to fill on the 2 XD (0.5 s on the Stick); most of it is making ~300 tiles' records.
+- **Data**: the 33 wrong matches are cleared in the live database; 17 still wore that film's year (fixed, not published).

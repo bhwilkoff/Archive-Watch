@@ -16,8 +16,6 @@
   <children>
     <Rectangle id="ground" />
     <Group id="tiles" />
-    <Rectangle id="hintPlate" />
-    <Label id="hint" />
     <Timer id="swap" duration="4" repeat="true" />
   </children>
 </component>

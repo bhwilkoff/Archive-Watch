@@ -313,7 +313,7 @@ they look at channels. This should only be to sync all titles to the same
 time."* So every second in `Sched.brs` is UTC epoch seconds, and local time is
 applied only where a clock is printed (`clockLabel`). The 6 AM local broadcast
 day and the on-device FNV-1a/SplitMix shuffle are retired; `channel-pools.json`
-is read only for commercials and the Cartoon Marathon. With no schedule there is
+is read only for commercials. With no schedule there is
 no guide: the screen says it could not load, and OK or the next visit asks again — never a local
 stand-in, which would put this Roku on a different program from every other
 screen. The viewer's own channels are queries, not schedules, and are
@@ -650,13 +650,13 @@ channel the player consumed no key at all but Instant Replay — a Party could
 not be given sound, could not name what it was showing, and could not keep it.
 **Up** in the player of an ephemeral lineup opens the same `OptionsList` every
 `*` panel uses, headed by the FILM'S NAME (the answer to "what is this?" is
-the panel's whole reason; a row would ellipsize it), with **Play with sound /
-Mute**, **Open this film's page**, **Remember this film**, **Back to the
+the panel's whole reason; a row would ellipsize it), with **Play with Sound /
+Mute**, **Open Title**, **Remember This Film**, **Back to the
 film**. Up, not `*`: Roku reserves `*` during playback for the device's own
 captions setting (§6.6b), and Up is the key Google TV uses for its player
 options. Only an ephemeral lineup takes Up — a chosen film has Detail behind
-Back and needs none of this — and the Cartoon Marathon and Channels paths,
-which carry urls rather than ids, do not offer it.
+Back and needs none of this — and the Channels path, which carries urls
+rather than ids, does not offer it.
 
 *Remember* writes the film as WATCHED (`awSetProgress(id, dur, dur)`): Roku's
 Library has no history row, and its record of what was seen is the Watched
@@ -846,8 +846,13 @@ a stop on the description.
 of 852×324 cards: a three-poster montage under the §13.3 gradient, an
 accent rule, the count (index column 20, every member), the title in the display face, the blurb. A card opens the
 collection as the Browse grid under its own name, with the same Filters and Sort
-(2026-12-17). The shelf-per-collection surface duplicated Home and now serves
-Cartoon Mode only.
+(2026-12-17).
+
+**14.3a (2026-12-17) Cartoon Mode is every app's** (tvOS-DESIGN §9.2): one orange Play
+All, then a row for each character and theme from the shared lists, with the shared
+children's rule: nothing frightening and no health or sex-education film, which
+archive.org types as animation too. Play All is a lineup of films like Party Play, with
+sound: it writes no bookmark, Up opens its options, and Back returns to the page.
 
 **14.4a (2026-12-17, amends §14.4) Surprise is places and picks.** The places
 (Public Domain Day, Party Play, Cartoon Mode, Cover Art Wall) are pills, as on
@@ -863,8 +868,7 @@ December 26 to January 8. No Remind Me: a television has no notifications.
 **14.4 (amends §6.12) Twelve doors, all on screen.** Four rows of three;
 a door below the fold is not a door. Random Film is a FEATURE; Random TV
 Series opens a show, never a loose episode. Party Play is an ephemeral,
-muted lineup: it writes no bookmark and Back returns to the doors. The
-Cartoon Marathon lives on `*` in Cartoon Mode.
+muted lineup: it writes no bookmark and Back returns to the doors.
 
 **14.5 (amends §2.6) Back returns to the PLACE, not the top.** Every
 surface keeps its focus while hidden; Back into Home restores the row and

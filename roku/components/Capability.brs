@@ -29,6 +29,12 @@
 
 function AWTier() as String
     if m.awTier = invalid
+        if m.global <> invalid
+            if m.global.HasField("awTier")
+                m.awTier = m.global.awTier
+                return m.awTier
+            end if
+        end if
         ui = CreateObject("roDeviceInfo").GetUIResolution()
         name = ""
         if ui <> invalid then name = LCase(fmt(ui.name))
@@ -44,6 +50,7 @@ function AWTier() as String
             m.awTier = "modern"
         end if
         print "AWTIER "; m.awTier; " (ui="; name; ")"
+        if m.global <> invalid then m.global.AddFields({ awTier: m.awTier })
     end if
     return m.awTier
 end function

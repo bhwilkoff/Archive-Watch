@@ -17,7 +17,7 @@ end function
 ' The guide is the published schedule (ROKU-DESIGN 6.7). Without it there is
 ' no guide at all — never a local stand-in, which would put this Roku on a
 ' different programme from every other screen. The pools file is still read
-' for the commercials between programmes and the Cartoon Marathon's queue.
+' for the commercials between programmes.
 sub run()
     t0 = CreateObject("roTimespan")
     sched = fetchJson("https://archivewatch.org/channel-schedule.json")
