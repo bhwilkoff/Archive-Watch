@@ -24,9 +24,10 @@ and studios — so the client-side search box finds a film by a TMDb keyword,
 a foreign re-title, its writer, or its studio without shipping the full catalog.
 It is null on the ~65% of films with no TMDb/OMDb match (those cost nothing).
 A top-level `facets` object ({keywords:[…], studios:[…]} — the most common
-names) lets Browse offer keyword + studio filter chips; the filter itself runs
-client-side against the `search` column (no per-row id map → the committed index
-stays lean). Schema 6 is additive: older readers ignore column 6 + `facets`.
+names) lets Browse offer keyword + studio filters. Columns 20 and 21 (schema 17)
+say which of those names a row carries, as "|3|17|", and are left off a row that
+carries none; before them the filter matched the `search` text. Additive: older
+readers ignore the columns and `facets`.
 
 Reads ./catalog.json (fetch it first via catalog_release.py). Writes
 ./catalog-index.json at the repo root (served by Pages).
@@ -42,6 +43,7 @@ from build_sqlite import _is_adult  # noqa: E402  (Decision 105: one adult predi
 from build_sqlite import _rights_bucket  # noqa: E402  (the audit's own verdict)
 from build_sqlite import bundle_sources, series_cards  # noqa: E402  (Decision 166)
 import best_rating  # noqa: E402  (Decision 171: the apps' rank, computed once)
+import genre_names  # noqa: E402
 
 # THE MARQUEE'S BAR, the same rule as Catalog.Item.isHeroRightsSafe (Swift)
 # and CatalogDatabase.heroAnd (Kotlin); tools/test_hero_rule_parity.py holds
@@ -193,6 +195,7 @@ def main():
     # Browse filter chips; the filter runs client-side against the search column.
     keyword_freq: dict[str, int] = {}
     studio_freq: dict[str, int] = {}
+    of_row: dict[str, tuple] = {}
     bundled = bundle_sources(series_cards(items))
     # A bundle's series card keeps the bundle's place on the TV rows, as in the
     # apps' build (never a film row: Decision 036).
@@ -283,11 +286,15 @@ def main():
         except (TypeError, ValueError):
             votes = None
         director = it.get("director") or None
-        genres = it.get("genres") or None
+        # Under one name each, the forms left to Type, as in the apps' database.
+        genres = [g for g in genre_names.canon_list(it.get("genres")) if not genre_names.is_form(g)]
         if genres:
             # Joined, not a nested array: three short strings per row as one
             # string is materially smaller than three JSON arrays.
-            genres = "|".join(g for g in genres if g)[:80] or None
+            # Whole names only: a cut at 80 characters left half a genre.
+            while len("|".join(genres)) > 80:
+                genres.pop()
+        genres = "|".join(genres) or None
         # Column 14 (schema 11): colour, one character. "c" colour, "b" black
         # and white, null unknown. Decision 025 classifies this from the video
         # itself and Decision 084 records how often the reading is a coin flip,
@@ -314,9 +321,11 @@ def main():
                      it.get("contentType") or "", poster, pro, search, backdrop,
                      playable, docs, rating, votes, director, genres, cm,
                      1 if aid in bifs else 0, hero, minutes, no_rec, rank100])
-        for k in keywords:
+        themes = {k for k in keywords if str(k).strip().lower() not in genre_names.NOT_THEMES}
+        of_row[aid] = (themes, set(studios))
+        for k in themes:
             keyword_freq[k] = keyword_freq.get(k, 0) + 1
-        for s in studios:
+        for s in set(studios):
             studio_freq[s] = studio_freq.get(s, 0) + 1
         # Editorial shelf membership (the item_shelves analog) — so the web
         # viewer composes Home from the SAME curated assignments as the apps
@@ -398,13 +407,22 @@ def main():
                                          key=lambda kv: kv[1], reverse=True)[:40]],
     }
 
+    # Columns 20-21 (schema 17): which of those lists' names a title carries, as
+    # "|3|17|". The search text runs names together, so matching a theme there
+    # found "love" in Bessie Love. Left off the rows that carry none.
+    at = [{name: i for i, name in enumerate(facets[k])} for k in ("keywords", "studios")]
+    for r in rows:
+        ids = [sorted(at[n][name] for name in of_row[r[0]][n] if name in at[n]) for n in (0, 1)]
+        if ids[0] or ids[1]:
+            r.extend("|" + "|".join(map(str, i)) + "|" if i else None for i in ids)
+
     tonight = tonight_schedule(rows, _previous_tonight())
     # The apps read the catalog DB, which is uploaded BEFORE this runs, so they
     # fetch the same schedule as its own small file (like topshelf.json).
     TONIGHT_OUT.write_text(json.dumps({"tonight": tonight}, separators=(",", ":")) + "\n",
                            encoding="utf-8")
     out = {
-        "schema": 16,
+        "schema": 17,
         "updatedAt": catalog.get("updatedAt") or "",
         "count": len(rows),
         # Must list EVERY column. Rows carry 10 entries at schema 9 and this
@@ -414,7 +432,7 @@ def main():
         "fields": ["id", "title", "year", "contentType", "poster", "pro", "search",
                    "backdrop", "playable", "documentary", "rating10", "votes",
                    "director", "genres", "color", "bif", "heroSafe", "minutes",
-                   "noRecommend", "ratingRank100"],
+                   "noRecommend", "ratingRank100", "themes", "studios"],
         "facets": facets,
         "directorRank": _director_rank(),
         "shelves": shelves,

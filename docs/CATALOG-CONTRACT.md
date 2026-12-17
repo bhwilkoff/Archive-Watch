@@ -416,12 +416,15 @@ by popularity.
 Each item is `[archiveID, title, year|null, contentType]` — derive thumbnails
 in the browser as `https://archive.org/services/img/{archiveID}`.
 
-The example above is schema 1. The live index is **schema 16**, and its
+The example above is schema 1. The live index is **schema 17**, and its
 `fields` array names every column (`tools/build_catalog_index.py`): column 10
 `rating10` is IMDb's rating x10 and nothing else (a series' too, when IMDb
 rates it), 11 `votes`, and 19 `ratingRank100`, the Top Rated sort key x100 or
-null (Decision 171). Columns are only ever appended; a reader guards each read
-by the row's length.
+null (Decision 171). 20 `themes` and 21 `studios` name entries of
+`facets.keywords` and `facets.studios` by position ("|3|17|") and are left off a
+row that carries none. `genres` holds one name per genre and no forms
+(`genre_names.py`), as the apps' database does. Columns are only ever appended; a
+reader guards each read by the row's length.
 
 ---
 

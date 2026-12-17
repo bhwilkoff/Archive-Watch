@@ -114,7 +114,7 @@ with tempfile.TemporaryDirectory() as td:
     check("the DB ranks Harakiri above Der Vierte", got["harakiri"] > got["vierte"], True)
     check("an unrated film's rank is NULL", got["plain"], None)
 src = (R / "tools" / "build_catalog_index.py").read_text()
-check("the index declares ratingRank100 last", '"noRecommend", "ratingRank100"],' in src, True)
+check("the index declares ratingRank100 after noRecommend", '"noRecommend", "ratingRank100", "themes"' in src, True)
 check("the index row ends with it", "hero, minutes, no_rec, rank100])" in src, True)
 
 print("PASS" if ok else "FAIL")
