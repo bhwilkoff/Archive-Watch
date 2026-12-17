@@ -310,7 +310,9 @@ def _shelf_ids_for(it):
 
 # `porno?\b` matches "porn"/"porno" as a word (or suffix like "Altersporno") but
 # NOT "Pornographers" (Imamura's 1966 classic) — that's why it's not "pornograph".
-_ADULT_TITLE_RE = re.compile(r"(porno?\b|\bxxx\b|hentai)", re.I)
+# The second line: a 2020s clip stood in every app as a 1913 film (2026-12-17).
+_ADULT_TITLE_RE = re.compile(r"(porno?\b|\bxxx\b|hentai"
+                             r"|\bfuck|\bblow ?jobs?\b|\bcreampie|\bcum ?shots?\b|\bmilfs?\b|onlyfans)", re.I)
 
 
 def _is_adult(it):

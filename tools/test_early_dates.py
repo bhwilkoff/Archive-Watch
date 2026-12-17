@@ -17,3 +17,18 @@ new = {**pilot, "archiveID": "new-upload"}
 assert W.unseen([new, pilot, {**new, "imdbID": "tt1"}, {**new, "year": 1999}, {**new, "collections": ["prelinger"]},
                  {**new, "excluded": True}], seen | {pilot["archiveID"]}) == [new]
 print(f"PASS: {len(listed)} false dates, {len(seen)} looked at")
+
+# A match is an identity only if it explains the upload's own name.
+import early_date_watch as W  # noqa: E402
+up = lambda aid, title, year, **k: {"archiveID": aid, "title": title, "year": year, "tmdbID": 1, "downloadURL": f"https://x/{aid}/a.mp4", **k}  # noqa: E731
+wrong = [up("garfield-the-movie-sampler-dvd-from-skippy-sanitarium", "The Sanitarium", 1910),
+         up("6ReasonsYourFeetArePeelingLikeCrazy", "Crazy Feet", 1929), up("bear-in-the-big-blue-house-dance-fever", "Big Pal", 1925)]
+right = [up("TheGeneral_201505", "The General", 1926), up("SilentHeroes1913--Dir.ByThomasInce", "Silent Heroes", 1913),
+         up("THESPOILERSWilliamFarnumTomSantschi", "The Spoilers", 1914, cast=[{"name": "William Farnum"}, {"name": "Tom Santschi"}]),
+         up("MyMovie_20190211", "The Man Without Desire", 1923)]
+assert W.misnamed(wrong + right, set()) == wrong, [i["archiveID"] for i in W.misnamed(wrong + right, set())]
+assert W.misnamed(wrong, {i["archiveID"] for i in wrong}) == []
+import build_sqlite as B  # noqa: E402
+assert B._is_adult({"title": "Makoshake Cowgirl Fuck Pov"}) and not any(B._is_adult({"title": t}) for t in (
+    "The Pornographers", "The Naked Island", "Addams Cum Laude", "Sex Hygiene", "Ride 'em, Cowgirl"))
+print("PASS: a match that does not explain the upload is listed")
