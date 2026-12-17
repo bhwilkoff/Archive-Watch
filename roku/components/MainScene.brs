@@ -1570,13 +1570,20 @@ sub onNamerButton()
     end if
 end sub
 
-' F9 — a filter chip opens the options panel ON its current value
-' (ROKU-DESIGN §6.3: "a chip opens a dialog, never a pushed screen").
+' Movies, TV, a collection and Search fill the same panel (Filters.brs).
 sub onBrowsePickChip()
-    spec = m.browse.pickChip
+    openFilterPanel(m.browse)
+end sub
+
+sub onSearchPickChip()
+    openFilterPanel(m.search)
+end sub
+
+sub openFilterPanel(target as Object)
+    spec = target.pickChip
     if spec = invalid or spec.options = invalid then return
     moreNode()
-    m.chipTarget = m.browse
+    m.chipTarget = target
     m.moreMode = "filters"
     m.more.callFunc("open", spec)
 end sub
@@ -1587,35 +1594,6 @@ sub moreNode()
     m.more = m.top.FindNode("options").CreateChild("OptionsList")
     m.more.ObserveField("chosen", "onMorePicked")
     m.more.ObserveField("closed", "onMoreClosed")
-end sub
-
-sub onSearchPickChip()
-    openChipPicker(m.search.pickChip, m.search)
-end sub
-
-sub openChipPicker(spec as Object, target as Object)
-    if spec = invalid or spec.values = invalid then return
-    if m.more = invalid
-        m.more = m.top.FindNode("options").CreateChild("OptionsList")
-        m.more.ObserveField("chosen", "onMorePicked")
-        m.more.ObserveField("closed", "onMoreClosed")
-    end if
-    opts = []
-    for i = 0 to spec.values.Count() - 1
-        opts.Push({ id: "cv:" + fmt(i), label: spec.values[i] })
-    end for
-    m.chipTarget = target
-    m.chipSpecIndex = spec.index
-    m.moreMode = "chip"
-    print "AWPANEL open chip "; spec.title; " n="; opts.Count(); " current="; spec.current
-    m.more.callFunc("open", { title: spec.title, options: opts, selected: spec.current })
-end sub
-
-sub onChipPicked(pick as String)
-    if Left(pick, 3) = "cv:" and m.chipTarget <> invalid
-        m.chipTarget.callFunc("applyChip", { index: m.chipSpecIndex, value: Int(Val(Mid(pick, 4))) })
-    end if
-    refocus(m.chipTarget)
 end sub
 
 sub onWantLike()
@@ -1693,8 +1671,6 @@ sub onMoreClosed()
     if m.moreMode = "filters"
         m.chipTarget.callFunc("panelClosed")
         if not m.more.visible then refocus(m.chipTarget)
-    else if m.moreMode = "chip"
-        refocus(m.chipTarget)
     else if m.moreMode = "cartoons"
         refocus(m.collections)
     else if m.moreMode = "library"
@@ -1747,10 +1723,6 @@ sub onMorePicked()
     if m.moreMode = "filters"
         m.chipTarget.callFunc("picked", pick)
         if not m.more.visible then refocus(m.chipTarget)
-        return
-    end if
-    if m.moreMode = "chip"
-        onChipPicked(pick)
         return
     end if
     if m.moreMode = "player"

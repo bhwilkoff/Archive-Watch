@@ -127,7 +127,7 @@ sub reloadIndex()
     m.facets = idx.facets
     if m.facets = invalid then m.facets = {}
     m.facets.collections = idx.collectionIds
-    m.kept = invalid : m.keptKey = "" : m.shown = invalid : m.rowByID = invalid
+    m.kept = invalid : m.keptKey = "" : m.textKey = "" : m.shown = invalid : m.rowByID = invalid
     m.sx = invalid
     sxStart()
     print "AWSVC reloaded items="; m.items.Count()
@@ -777,8 +777,8 @@ sub runQuery()
         end for
         ' Search asks for exactly this. The filtered and commercial cases are rare
         ' and take the row-by-row rule below, which is the same rule, slowly.
-        if not ads and wantScope = "" and (wantType = "" or wantType = "all") and decade = 0 and wantGenre = "" and wantLength = "" and sort = "popular"
-            found = sxSearch(terms, text)
+        if not ads and wantScope = "" and (wantType = "" or wantType = "all") and decade = 0 and wantGenre = "" and wantLength = "" and fmt(q.qTheme) = "" and fmt(q.qStudio) = "" and sort = "popular"
+            found = sxSearch(terms, text, AWSearchLimit())
             ' The viewer has typed on: drawing this one only delays that one.
             if m.top.queryId > m.served then return
             root = CreateObject("roSGNode", "ContentNode")
@@ -792,7 +792,14 @@ sub runQuery()
     end if
 
     hits = matching({ scope: wantScope, type: wantType, genre: wantGenre, length: wantLength, decade: fmt(decade),
-                      theme: fmt(q.qTheme), studio: fmt(q.qStudio), year: q.qYear, collection: fmt(q.qCollection) })
+                      theme: fmt(q.qTheme), studio: fmt(q.qStudio), year: q.qYear, collection: fmt(q.qCollection), text: iif(ads, "", text) })
+    if text <> "" and not ads
+        ' Already in the search's own order.
+        m.shown = { qid: m.served, rows: hits }
+        print "AWSVC query text='"; text; "' filtered hits="; hits.Count(); " in "; span.TotalMilliseconds(); "ms"
+        publish(rowsFrom(hits, 0), hits.Count())
+        return
+    end if
     if text <> ""
         ' Title, the search text and the director, folded: the web's rule.
         found = []
@@ -945,7 +952,7 @@ end sub
 ' a filter's list, so a count is always what choosing it shows (CatalogFacets.where).
 ' The last answer is kept: a list asks about the films already on screen.
 function matching(f as Object) as Object
-    key = FormatJson([f.scope, f.type, f.genre, f.length, f.decade, f.theme, f.studio, f.year, f.collection])
+    key = FormatJson([f.scope, f.type, f.genre, f.length, f.decade, f.theme, f.studio, f.year, f.collection, f.text])
     if m.keptKey = key then return m.kept
     scope = f.scope
     wantType = f.type
@@ -961,8 +968,10 @@ function matching(f as Object) as Object
     docs = (wantType = "documentary")
     year = 0
     if f.year <> invalid then year = f.year
+    rows = m.items
+    if f.text <> invalid and f.text <> "" then rows = textRows(f.text)
     hits = []
-    for each r in m.items
+    for each r in rows
         t = r[3]
         ' Every test is written out, cheapest first: 43,000 rows, and a call to a
         ' function costs more than most of them. (`continue for` does not
@@ -979,7 +988,10 @@ function matching(f as Object) as Object
                 keep = not isTV and (t <> "commercial" or wantType = "commercial")
             end if
         end if
-        if keep and wantType <> ""
+        if scope = "" and wantType = "tv-series"
+            ' Outside the TV tab (Search, a collection) television is all of it.
+            keep = (t = "tv-series" or t = "tv-special" or t = "tv-episode")
+        else if keep and wantType <> ""
             if docs
                 ' Documentary is a subject, so it is the index's flag (column 9): a
                 ' dozen titles are typed as one and over a thousand are. A cartoon
@@ -1037,6 +1049,20 @@ function matching(f as Object) as Object
     return hits
 end function
 
+' Every title a search finds, best first, kept for the lists that count them.
+function textRows(text as String) as Object
+    terms = sxTerms(AWFold(LCase(text)))
+    fq = sxJoin(terms)
+    if m.textKey = fq and m.textKept <> invalid then return m.textKept
+    out = []
+    for each i in sxSearch(terms, fq, 1000000).rows
+        out.Push(m.items[i])
+    end for
+    m.textKey = fq
+    m.textKept = out
+    return out
+end function
+
 ' A theme or a studio as its rows carry it: its place in the published list.
 function facetMark(list as String, name as String) as String
     if name = "" then return ""
@@ -1082,6 +1108,14 @@ sub countFacet(ask as Object)
             if t = "documentary" or (r[9] = 1 and t <> "animation") then docs = docs + 1
         end for
         n["documentary"] = docs
+        if given.scope = ""
+            tv = 0
+            for each k in ["tv-series", "tv-special", "tv-episode"]
+                if n[k] <> invalid then tv = tv + n[k]
+            end for
+            n["tv-series"] = tv
+            n["tv-special"] = invalid
+        end if
         ' "Any" on TV is its shows, so the list adds only what is not one.
         ids = ["feature-film", "tv-series", "tv-special", "silent-film", "short-film", "animation", "documentary", "newsreel", "ephemeral"]
         if given.scope = "tv" then ids = ["tv-special"]
@@ -1336,13 +1370,13 @@ end function
 
 ' Every term must be in the record, as on the web; the rank judges the whole
 ' query, `fq`, and a title holding the phrase holds each term.
-function sxSearch(terms as Object, fq as String) as Object
+function sxSearch(terms as Object, fq as String, limit as Integer) as Object
     span = CreateObject("roTimespan")
     while m.sx.next < m.items.Count()
         sxBuild(1024)
     end while
     s = m.sx
-    out = { rows: [], seen: {}, total: 0, ms: 0, limit: AWSearchLimit() }
+    out = { rows: [], seen: {}, total: 0, ms: 0, limit: limit }
     if terms.Count() = 0 then return out
     ' Exact and prefix hits are title hits: only strings holding the query count.
     tp = sxHolding(s.tp, fq)
