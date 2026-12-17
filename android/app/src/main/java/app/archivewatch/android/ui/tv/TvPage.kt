@@ -38,7 +38,7 @@ import app.archivewatch.android.ui.theme.BrandSecondary
 import app.archivewatch.android.ui.theme.BrandSelected
 import app.archivewatch.android.ui.theme.BrandSurfaceHigh
 
-/** The brand orange, used for a page's eyebrow and its primary action. */
+/** The brand orange, for a page's primary action. */
 val TvAccent = Color(0xFFFF5C35)
 
 /** Six across at 1920 is what TvDims.PosterWidth and the overscan inset allow. */
@@ -58,8 +58,8 @@ const val TV_PAGE_COLUMNS = 6
  * get one scaffold rather than three near-copies. What it guarantees:
  *
  *  - the overscan inset, on every edge, once
- *  - a title at TV size with an eyebrow above it, because a viewer arriving
- *    from the rail needs to know what surface they are on from the sofa
+ *  - a title at TV size, and nothing above it: an orange "SURPRISE" over
+ *    "Surprise Me" said it twice
  *  - actions as REAL focusable pills, never unlabelled icon buttons: a remote
  *    lands on a whole element and cannot aim at part of one
  *  - a fixed six-column grid, so tiles are TvDims.PosterWidth rather than
@@ -74,7 +74,6 @@ const val TV_PAGE_COLUMNS = 6
  */
 @Composable
 fun TvPageHeader(
-    eyebrow: String,
     title: String,
     meta: String?,
     modifier: Modifier = Modifier,
@@ -94,12 +93,6 @@ fun TvPageHeader(
         ) {
             Column(Modifier.weight(1f)) {
                 Text(
-                    eyebrow,
-                    fontSize = TvType.Label,
-                    fontWeight = FontWeight.Bold,
-                    color = TvAccent,
-                )
-                Text(
                     title,
                     fontSize = TvType.Title,
                     fontWeight = FontWeight.Bold,
@@ -115,18 +108,11 @@ fun TvPageHeader(
     }
     Column(modifier) {
         Text(
-            eyebrow,
-            fontSize = TvType.Label,
-            fontWeight = FontWeight.Bold,
-            color = TvAccent,
-            modifier = Modifier.padding(start = TvDims.OverscanH, top = TvDims.OverscanV),
-        )
-        Text(
             title,
             fontSize = TvType.Title,
             fontWeight = FontWeight.Bold,
             color = Color.White,
-            modifier = Modifier.padding(start = TvDims.OverscanH, top = 4.dp),
+            modifier = Modifier.padding(start = TvDims.OverscanH, top = TvDims.OverscanV),
         )
         if (meta != null) {
             Text(

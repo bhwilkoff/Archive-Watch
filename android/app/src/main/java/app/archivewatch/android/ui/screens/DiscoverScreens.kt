@@ -269,7 +269,6 @@ fun FilteredGridScreen(container: AppContainer, nav: Nav, route: Route.Filtered)
         ClaimInitialFocus(firstChip)
         Column(Modifier.fillMaxSize()) {
             TvPageHeader(
-                eyebrow = if (route.pdExplorer) "SURPRISE" else "BROWSE",
                 title = route.title,
                 meta = when {
                     items == null -> "Loading…"
@@ -527,7 +526,6 @@ fun PlaylistScreen(container: AppContainer, nav: Nav, playlistID: String) {
         Box(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize()) {
                 TvPageHeader(
-                    eyebrow = "PLAYLIST",
                     title = state?.first?.name ?: "Playlist",
                     meta = when {
                         state == null -> "Loading…"

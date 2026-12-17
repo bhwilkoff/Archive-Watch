@@ -210,7 +210,9 @@ Roku §13.7, so the four screens read as one product.
 Android TV renders `TvSeriesScreen`, the tvOS `SeriesDetailView` in this
 platform's Detail idiom: the §4.7 hero (a sharp 16:9 backdrop, or the poster
 blurred into an ambient wash with the poster fitted whole at the trailing
-edge), the §4.8 eyebrow ("Classic TV"), a meta line of year range · episode
+edge), one orange Play that names its episode and holds the focus ("Play S1, E1",
+"Resume S2, E4", "Next S2, E5"; tvOS-DESIGN §3.4b; the phone has it too, 2026-12-16),
+the §4.8 eyebrow ("Classic TV"), a meta line of year range · episode
 count ("32 of 431 episodes" when the canonical run is known) · seasons ·
 "Aired on <network>", favorite + share for the whole series (favorited under
 its `series:<slug>` id so it agrees with tvOS), the full overview (focusable,
@@ -531,7 +533,8 @@ band on both axes.
 
 The fix is NOT eight bespoke screens. Three of the four rail ones (Collections,
 Cartoons, Surprise) are the same shape — a titled page over a grid — so a
-shared TV page scaffold carrying the overscan inset, the eyebrow/title block
+shared TV page scaffold carrying the overscan inset, the title block (no eyebrow
+since 2026-12-16: "SURPRISE" over "Surprise Me" said it twice)
 and the action row is the economical answer, and `TvSharedListScreen` is the
 worked example of what that page should look like.
 

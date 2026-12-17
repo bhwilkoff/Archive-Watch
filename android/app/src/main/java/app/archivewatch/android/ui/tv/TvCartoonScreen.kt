@@ -54,11 +54,10 @@ fun TvCartoonScreen(container: AppContainer, nav: Nav) {
 
     Column(Modifier.fillMaxSize()) {
         TvPageHeader(
-            eyebrow = "CARTOONS",
             title = "Cartoon Mode",
             compact = true,   // a shelf page: the shelves must start high
             meta = when {
-                state == null -> "Rounding up the cartoons…"
+                state == null -> "Loading…"
                 shelves.isEmpty() -> "No cartoon shelves are available right now."
                 else -> "${shelves.size} characters · ${pool.size} cartoons"
             },

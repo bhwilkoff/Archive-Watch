@@ -109,6 +109,12 @@ sizes or opacity steps. Each screen therefore made its own:
 - [ ] B37 One episode filed twice in a season: 60 numbers used twice ("Failure" and "The Failure",
   "Angry Men" and "The Angry Men" in Lock-Up; Annie Oakley E2 to E4; The Cisco Kid).
 - [x] B25 Android TV: Home took 16 to 30 s to appear on the Google TV and Channels as long (debug build; 6.3 s of it opening the catalog). Measure the release build before judging it. seen
+  The rule is in (tools/fold_episodes.py: 39 rows fold on evidence, 24 lose a number that is another
+  episode's, every old id still opens). Apply it to the files once tv-canonical 49953983397 lands.
+- [x] B38 Google TV, Fire TV and Android phone: a show's page had no Play button.
+- [ ] B39 Google TV's Collections are text cards; the Apple TV's show their films.
+- [ ] B40 The bench Google TV browses an old catalog (titles the live one has cleaned). Short
+  launches may never finish an update: measure, and decide from that.
 
 ### C. States and honesty
 - **D. Resilience (owner, 2026-12-16, ahead of the rest)**: *"add to this audit the resiliency of
@@ -533,3 +539,11 @@ when a person could use every control on it.
 - An iPhone command with no test named ran the first five tests of the suite. The favorite it
   pressed was put back, seen; each settings switch is pressed twice, so ends where it began, but the
   test does not check that. The script now refuses to run without a name.
+
+### Tick 30: Play on every show, and the Google TV looked at again (1.52.8; TV-DESIGN §4.9)
+- A show leads with one orange Play that names its episode on Google TV, Fire TV and the Android
+  phone, as on Apple TV and iPhone. Pressed on the Google TV (the episode opened and its progress was
+  kept) and on the Pixel (picture seen); each then said "Resume S1, E1". **Verified**; Fire TV **built**.
+- Google TV: orange headers that repeated the title, orange section names, gold review stars and
+  "12 doors" are gone; Collections cards share one height. **Verified**.
+- B37's rule is tested and in the rebuild; not yet applied to the files.

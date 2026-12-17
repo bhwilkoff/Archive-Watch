@@ -159,8 +159,7 @@ fun CollectionGridScreen(container: AppContainer, nav: Nav, route: Route.Collect
         endReached = page.size < COLLECTION_PAGE
         items = page
     }
-    GridScaffold(title = route.title, subtitle = route.blurb, nav = nav, items = items,
-                 eyebrow = "COLLECTION", onNearEnd = {
+    GridScaffold(title = route.title, subtitle = route.blurb, nav = nav, items = items, onNearEnd = {
         val have = items
         if (have != null && !endReached && !paging) {
             paging = true
@@ -184,8 +183,7 @@ fun PersonScreen(container: AppContainer, nav: Nav, name: String, tmdbPersonID: 
     val items by produceState<List<CatalogItem>?>(null, dbVersion, tmdbPersonID) {
         value = container.catalog.awaitDb().byPerson(name, tmdbPersonID)
     }
-    GridScaffold(title = name, subtitle = null, nav = nav, items = items,
-                 eyebrow = "FILMOGRAPHY")
+    GridScaffold(title = name, subtitle = null, nav = nav, items = items)
 }
 
 /** Cartoon Mode: marathon + character shelves (the apps' kid-leaning surface). */
@@ -257,7 +255,7 @@ fun CartoonScreen(container: AppContainer, nav: Nav) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun GridScaffold(title: String, subtitle: String?, nav: Nav,
-                         items: List<CatalogItem>?, eyebrow: String = "BROWSE",
+                         items: List<CatalogItem>?,
                          onNearEnd: (() -> Unit)? = null) {
     // ONE branch fixes TWO screens: Collection and Person are the same page,
     // which is why they already shared this scaffold. The phone version puts
@@ -268,7 +266,6 @@ private fun GridScaffold(title: String, subtitle: String?, nav: Nav,
         val rows = items.orEmpty().uniqueBy { it.archiveID }
         Column(Modifier.fillMaxSize()) {
             TvPageHeader(
-                eyebrow = eyebrow,
                 title = title,
                 meta = when {
                     items == null -> "Loading…"

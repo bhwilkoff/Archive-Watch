@@ -314,7 +314,6 @@ fun ChannelsScreen(container: AppContainer, nav: Nav) {
         Column(Modifier.fillMaxSize().padding(padding)) {
             if (tvChrome) {
                 TvPageHeader(
-                    eyebrow = "LIVE",
                     title = "Channels",
                     meta = null,
                     compact = true,
@@ -961,7 +960,7 @@ private fun TvCreateChannel(container: AppContainer, onDone: (String?) -> Unit) 
     androidx.activity.compose.BackHandler { onDone(null) }
 
     Column(Modifier.fillMaxSize().verticalScroll(androidx.compose.foundation.rememberScrollState())) {
-        TvPageHeader(eyebrow = "CHANNELS", title = "Create a Channel", meta = null, compact = true)
+        TvPageHeader(title = "Create a Channel", meta = null, compact = true)
         if (playlists.isNotEmpty()) {
             TvChipRow("Playlist", playlists.map { it.id to it.name }, playlistID, rail) { playlistID = it }
         }

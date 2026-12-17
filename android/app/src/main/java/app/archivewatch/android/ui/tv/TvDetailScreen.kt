@@ -381,7 +381,7 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                     icon = {
                         Icon(
                             Icons.Default.Visibility, null,
-                            tint = if (watched) TvAccent else Color.White,
+                            tint = Color.White,
                             modifier = Modifier.size(18.dp),
                         )
                     },
@@ -568,7 +568,7 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                                         .padding(16.dp),
                                 ) {
                                     r.stars?.takeIf { it > 0 }?.let { s ->
-                                        Text("★".repeat(s), fontSize = TvType.Label, color = Color(0xFFE8A317))
+                                        Text("★".repeat(s), fontSize = TvType.Label, color = Color(0xFFB9B9B9))
                                     }
                                     r.title?.takeIf { it.isNotBlank() }?.let {
                                         Text(it, fontSize = TvType.Label, fontWeight = FontWeight.Medium, color = Color.White,

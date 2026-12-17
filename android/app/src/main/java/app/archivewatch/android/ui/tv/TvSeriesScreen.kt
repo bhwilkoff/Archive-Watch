@@ -57,6 +57,8 @@ import app.archivewatch.android.ui.KindEyebrow
 import app.archivewatch.android.ui.Nav
 import app.archivewatch.android.ui.Route
 import app.archivewatch.android.ui.screens.episodeName
+import app.archivewatch.android.ui.screens.playUpNext
+import app.archivewatch.android.ui.screens.rememberUpNext
 import app.archivewatch.android.ui.screens.seasonLabel
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.launch
@@ -113,11 +115,13 @@ fun TvSeriesScreen(container: AppContainer, nav: Nav, slug: String) {
     val onlySeason = seasons.size == 1
     val season = seasons.getOrNull(seasonIndex)
 
-    ClaimInitialFocus(firstFocus, key = current.seriesID)
+    val upNext = rememberUpNext(container, current)
+    ClaimInitialFocus(firstFocus, key = current.seriesID to (upNext != null))
     val listState = rememberLazyListState()
     // The TV Detail's guard: whatever bring-into-view did while focus was
     // claimed, the viewer ARRIVES at the top of the scene.
-    LaunchedEffect(current.seriesID) {
+    // Again when Play arrives and takes the focus, or the page rests with its poster cut.
+    LaunchedEffect(current.seriesID, upNext != null) {
         // 300 ms: AFTER the focus claim's own bring-into-view (the Detail's timing).
         kotlinx.coroutines.delay(300)
         runCatching { listState.scrollToItem(0) }
@@ -212,15 +216,23 @@ fun TvSeriesScreen(container: AppContainer, nav: Nav, slug: String) {
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                upNext?.let { next ->
+                    TvActionPill(
+                        label = next.label,
+                        icon = { Icon(Icons.Default.PlayArrow, null, tint = Color.Black, modifier = Modifier.size(20.dp)) },
+                        focusRequester = firstFocus,
+                        primary = true,
+                    ) { scope.launch { playUpNext(container, nav, current, next.episode) } }
+                }
                 TvActionPill(
                     label = if (favorite) "Favorited" else "Favorite",
                     icon = {
                         Icon(
                             if (favorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder, null,
-                            tint = if (favorite) TvSeriesAccent else Color.White, modifier = Modifier.size(18.dp),
+                            tint = Color.White, modifier = Modifier.size(18.dp),
                         )
                     },
-                    focusRequester = firstFocus,
+                    focusRequester = if (upNext == null) firstFocus else null,
                 ) { scope.launch { favorite = container.userState.toggleFavorite(seriesFavID) } }
                 TvActionPill(
                     label = "Share",

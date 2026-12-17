@@ -83,7 +83,7 @@ class EditorialRepository(
         val entries = season.episodes.filter { it.downloadURL != null }.map { e ->
             val label = listOfNotNull(
                 e.seasonNumber?.let { sn ->
-                    e.episodeNumber?.let { en -> "S%02dE%02d".format(sn, en) }
+                    e.episodeNumber?.let { en -> episodeNumberLabel(sn, en) }
                 },
                 e.title,
             ).joinToString(" · ").ifBlank { s.title }

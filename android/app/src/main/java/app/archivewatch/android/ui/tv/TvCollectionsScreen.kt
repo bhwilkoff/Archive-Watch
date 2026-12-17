@@ -67,12 +67,11 @@ fun TvCollectionsScreen(container: AppContainer, nav: Nav) {
 
     Column(Modifier.fillMaxSize()) {
         TvPageHeader(
-            eyebrow = "BROWSE",
             title = "Collections",
             meta = when {
-                collections == null -> "Reading the shelves…"
+                collections == null -> "Loading…"
                 rows.isEmpty() -> "No collections are available right now."
-                else -> "${rows.size} curated collections"
+                else -> null
             },
         )
 
@@ -93,6 +92,7 @@ fun TvCollectionsScreen(container: AppContainer, nav: Nav) {
                 Box(
                     Modifier
                         .fillMaxWidth()
+                        .height(180.dp)   // a two-line name and a two-line blurb: one row, one height
                         .tvFocusable(
                             onClick = { nav.push(Route.Collection(meta.id, meta.title, meta.blurb)) },
                             focusRequester = if (index == 0) firstCard else null,
@@ -124,9 +124,9 @@ fun TvCollectionsScreen(container: AppContainer, nav: Nav) {
                             modifier = Modifier.padding(top = 14.dp),
                         )
                         Text(
-                            "%,d films".format(count),
+                            "%,d titles".format(count),
                             fontSize = TvType.Label,
-                            color = TvAccent,
+                            color = Color(0xFFB9B9B9),
                             modifier = Modifier.padding(top = 4.dp),
                         )
                         meta.blurb?.let {

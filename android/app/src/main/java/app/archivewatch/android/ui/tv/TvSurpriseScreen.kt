@@ -50,12 +50,11 @@ fun TvSurpriseScreen(container: AppContainer, nav: Nav) {
 
     Column(Modifier.fillMaxSize()) {
         TvPageHeader(
-            eyebrow = "SURPRISE",
             title = "Surprise Me",
             meta = when {
-                items == null -> "Opening twelve doors…"
+                items == null -> "Loading…"
                 rows.isEmpty() -> "Nothing to offer right now."
-                else -> "${rows.size} doors — a different ${rows.size} every roll"
+                else -> null
             },
         ) {
             TvActionPill(

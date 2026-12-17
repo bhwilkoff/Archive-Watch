@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Button
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -36,6 +37,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.launch
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -56,6 +58,7 @@ import app.archivewatch.android.data.PlaySpec
 import app.archivewatch.android.data.QueueEntry
 import app.archivewatch.android.data.SeriesDetail
 import app.archivewatch.android.data.SeriesEpisode
+import app.archivewatch.android.data.SeriesUpNext
 import app.archivewatch.android.data.isBundleFile
 import app.archivewatch.android.ui.BackdropImage
 import app.archivewatch.android.ui.EmptyState
@@ -214,6 +217,12 @@ fun SeriesDetailScreen(container: AppContainer, nav: Nav, slug: String) {
                         modifier = Modifier.padding(top = 8.dp).clickable { expanded = !expanded },
                     )
                 }
+                rememberUpNext(container, current)?.let { next ->
+                    Button(
+                        onClick = { scope.launch { playUpNext(container, nav, current, next.episode) } },
+                        modifier = Modifier.padding(top = 12.dp),
+                    ) { app.archivewatch.android.ui.IconLabel(Icons.Default.PlayArrow, next.label) }
+                }
                 if (seasons.size > 1) {
                     SeasonMenu(seasons.map { it.seasonNumber }, seasonIndex) { seasonIndex = it }
                 }
@@ -245,6 +254,37 @@ fun SeriesDetailScreen(container: AppContainer, nav: Nav, slug: String) {
     }
 }
 
+/** The episode the page's Play button names, again after each watch (tvOS-DESIGN §3.4b). */
+@Composable
+internal fun rememberUpNext(container: AppContainer, series: SeriesDetail): SeriesUpNext? {
+    val changes by container.userState.changes.collectAsState()
+    return produceState<SeriesUpNext?>(null, series.seriesID, changes) {
+        value = SeriesUpNext.of(series, container.userState.history(Int.MAX_VALUE).associateBy { it.archiveID })
+    }.value
+}
+
+/** Straight into the player, with the season behind it, as Detail's Play does. */
+internal suspend fun playUpNext(container: AppContainer, nav: Nav, series: SeriesDetail, episode: SeriesEpisode) {
+    val url = episode.downloadURL ?: return
+    val id = episode.archiveID ?: url
+    val binge = container.editorial.episodeBingeQueue(series.seriesID, id)
+    nav.push(
+        Route.Player(
+            PlaySpec(
+                id = id,
+                title = series.title,
+                subtitle = episodeLabel(episode, series.title),
+                description = episode.overview,
+                url = url,
+                captions = container.catalog.db?.item(id)?.captions ?: emptyList(),
+                runtimeSeconds = episode.runtimeSeconds,
+                queue = binge?.first ?: emptyList(),
+                queueIndex = binge?.second ?: 0,
+            ),
+        ),
+    )
+}
+
 @Composable
 private fun SeasonMenu(seasonNumbers: List<Int?>, selected: Int, onSelect: (Int) -> Unit) {
     ChoiceChip(seasonLabel(seasonNumbers.getOrNull(selected)), seasonNumbers.indices.toList(), selected,
@@ -259,7 +299,7 @@ internal fun seasonLabel(number: Int?, only: Boolean = false): String =
 
 internal fun episodeLabel(episode: SeriesEpisode, seriesTitle: String?): String {
     val sxe = if (episode.seasonNumber != null && episode.episodeNumber != null) {
-        "S%02dE%02d".format(episode.seasonNumber, episode.episodeNumber)
+        app.archivewatch.android.data.episodeNumberLabel(episode.seasonNumber, episode.episodeNumber)
     } else null
     return listOfNotNull(sxe, episodeName(episode, seriesTitle)).joinToString(" · ")
 }
