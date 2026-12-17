@@ -32,6 +32,13 @@ final class AuditUITests: XCTestCase {
         // it has (Decision 053).
         _ = app.staticTexts.firstMatch.waitForExistence(timeout: 30)
         sleep(4)
+        // Screen Time's limit covers the app, whose own elements still answer queries:
+        // two tests passed behind it without a page being seen (2026-12-17).
+        let shield = XCUIApplication(bundleIdentifier: "com.apple.springboard").staticTexts["Time Limit"]
+        if shield.exists || app.staticTexts["Time Limit"].exists {
+            continueAfterFailure = false
+            XCTFail("Screen Time covers the app: nothing here was tested")
+        }
     }
 
     private func snap(_ name: String) {
@@ -707,12 +714,14 @@ final class AuditUITests: XCTestCase {
             let b = app.buttons.matching(heart).firstMatch
             XCTAssertTrue(b.waitForExistence(timeout: 12), "no favorite button")
             if b.label.lowercased().contains(want) { b.tap(); sleep(2) }
+            XCTAssertFalse(app.buttons.matching(heart).firstMatch.label.lowercased().contains(want), "the press did nothing")
         }
         press("add to")
         launch(["AW_START_TAB": "library"])
         let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Favorites'")).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 12), "no Favorites row")
         row.tap(); sleep(3); snap("favorites-page")
+        XCTAssertTrue(app.navigationBars["Favorites"].exists, "Favorites did not open")
         let film = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'His Girl Friday'")).firstMatch
         XCTAssertTrue(film.waitForExistence(timeout: 8), "Favorites is blank with a film saved")
         press("remove from")

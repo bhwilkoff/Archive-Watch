@@ -680,7 +680,7 @@ private struct WatchTogetherLanding: View {
                         Label("Open the Studio", systemImage: "slider.horizontal.3")
                             .padding(.horizontal, 6)
                     }
-                    .controlSize(.large).buttonStyle(.borderedProminent).fixedSize()
+                    .controlSize(.large).buttonStyle(.borderedProminent).tint(Brand.primary).fixedSize()
 
                     // "Go Live…" USED TO PRESENT THE SHEET HERE and was
                     // disabled with nothing playing. §D9 folded the form into
@@ -836,7 +836,7 @@ private struct JoinRoomSheet: View {
                 Button("Cancel") { dismiss() }.keyboardShortcut(.cancelAction)
                 Button("Join") { attempt() }
                     .keyboardShortcut(.defaultAction)
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.borderedProminent).tint(Brand.primary)
                     .disabled(!canJoin)
             }
         }
@@ -918,7 +918,7 @@ private struct CreationStudioLanding: View {
                 }
                 // File ▸ New Project owns ⌘N and File ▸ Open… ⌘O (§B14); a
                 // second binding here was the same key twice.
-                .controlSize(.large).buttonStyle(.borderedProminent).fixedSize()
+                .controlSize(.large).buttonStyle(.borderedProminent).tint(Brand.primary).fixedSize()
                 Button { openProject() } label: {
                     Label("Open Project…", systemImage: "folder").padding(.horizontal, 6)
                 }

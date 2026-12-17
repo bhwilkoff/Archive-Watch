@@ -447,7 +447,7 @@ struct DetailView: View {
                 Button { playItem() } label: {
                     Label("Play", systemImage: "play.fill")
                 }
-                .buttonStyle(.borderedProminent).controlSize(.large).fixedSize()
+                .buttonStyle(.borderedProminent).tint(Brand.primary).controlSize(.large).fixedSize()
             }
             Button { toggleFavorite() } label: {
                 Label(isFav ? "Favorited" : "Favorite",

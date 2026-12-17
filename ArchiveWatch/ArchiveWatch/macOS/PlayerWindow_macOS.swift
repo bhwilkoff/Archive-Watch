@@ -407,7 +407,7 @@ struct PlayerSurface: View {
 
     private func setup() {
         guard player == nil else { return }
-        let playerItem: AVPlayerItem
+        var playerItem: AVPlayerItem
         // DEBUG door: play a given file instead of resolving the catalog item.
         //
         // The A/V sync stimulus — a black clip with a white flash and a 1 kHz
@@ -504,6 +504,13 @@ struct PlayerSurface: View {
         // asset renders BLANK video — so we DON'T. Speed/PiP/AirPlay/full-screen are AVPlayerView's
         // native HUD controls.
 
+        #if DEBUG
+        // Harness door, as on Apple TV and iPhone: the first copy is not there.
+        if ProcessInfo.processInfo.environment["AW_FAIL_COPIES"] != nil,
+           let nowhere = URL(string: "https://archive.org/download/aw-no-such-item/none.mp4") {
+            playerItem = AVPlayerItem(url: nowhere)
+        }
+        #endif
         let p = AVPlayer(playerItem: playerItem)
         #if DEBUG
         // Harness door: a silent player for runs on the owner's Mac.
@@ -788,7 +795,14 @@ struct PlayerSurface: View {
             : savedProgress().flatMap { $0 > 5 ? CMTime(seconds: $0, preferredTimescale: 600) : nil } ?? now
         let (asset, l) = ResilientStreamLoader.makeAsset(for: url)
         loader = l
-        let rebuilt = AVPlayerItem(asset: asset)
+        var rebuilt = AVPlayerItem(asset: asset)
+        #if DEBUG
+        // AW_FAIL_COPIES=2 and up: its retries fail too, until another copy is chosen.
+        if otherCopy == nil, (ProcessInfo.processInfo.environment["AW_FAIL_COPIES"].flatMap(Int.init) ?? 0) > 1,
+           let nowhere = URL(string: "https://archive.org/download/aw-no-such-item/none.mp4") {
+            rebuilt = AVPlayerItem(url: nowhere)
+        }
+        #endif
         swap(to: rebuilt, resumingAt: pos, on: p)
         // Watch the REBUILT item too, or a second interruption has nothing
         // listening for it; and forgive the budget once playback has held, so

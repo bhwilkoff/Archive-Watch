@@ -298,7 +298,7 @@ private struct LibraryDownloadsSection: View {
                         Button("Resume") { DownloadManager.shared.resume(d.archiveID) }
                     } else if let item = store.item(d.archiveID) {
                         Button("Play") { router.play(item) }
-                            .buttonStyle(.borderedProminent)
+                            .buttonStyle(.bordered)   // a row of a list, not the page's one button
                     }
                     if d.state == .completed, let file = DownloadedFilmFile(d) {
                         Button("Save a Copy…") { file.saveCopy() }

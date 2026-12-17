@@ -238,7 +238,7 @@ struct HeroBanner: View {
                     if item.videoURLParsed != nil {
                         Button { router.play(item) } label: {
                             Label("Play", systemImage: "play.fill")
-                        }.buttonStyle(.borderedProminent)
+                        }.buttonStyle(.borderedProminent).tint(Brand.primary)
                     }
                     Button("Details") { router.openDetail(item) }.buttonStyle(.bordered)
                 }

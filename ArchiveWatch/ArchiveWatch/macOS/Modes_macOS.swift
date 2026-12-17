@@ -80,9 +80,9 @@ struct PartyPlayView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Party Play").font(.largeTitle.bold())
                     Button { start() } label: {
-                        Label("Start", systemImage: "play.fill")
+                        Label("Start Party Play", systemImage: "play.fill")
                     }
-                    .buttonStyle(.borderedProminent).controlSize(.large).padding(.top, 4)
+                    .buttonStyle(.borderedProminent).tint(Brand.primary).controlSize(.large).padding(.top, 4)
                 }
                 if !preview.isEmpty {
                     Text("What's in the mix").font(.title3).fontWeight(.semibold).accessibilityAddTraits(.isHeader)

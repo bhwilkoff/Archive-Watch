@@ -132,7 +132,7 @@ struct ChannelsView: View {
                 .help("Later")
             if !isLive {
                 Button("Now") { withAnimation(.easeOut(duration: 0.15)) { windowStart = nil } }
-                    .buttonStyle(.borderedProminent).tint(accent).controlSize(.small)
+                    .buttonStyle(.bordered).controlSize(.small)
             }
             Spacer()
         }

@@ -129,8 +129,9 @@ sizes or opacity steps. Each screen therefore made its own:
   focus inside a round row, and its share link in large orange typewriter text.
 - [x] B50 Android phone: rows stood in a black box inside a gray sheet, Back shrank a sheet instead of
   closing it, and two menu items without icons stood out of line.
-- [ ] B51 Still to look at: iPhone (after its Screen Time limit), the Mac (after LuLu), Go Live and the
-  mixer (they ask for the microphone: with the owner's say).
+- [ ] B51 Still to look at: the iPhone 12 (its Screen Time limit for the app was still up on the morning
+  of 2026-12-17), and Go Live and the mixer (they ask for the microphone: with the owner's say).
+- [x] B52 Mac: Play was blue on a film and on Home, orange on a show.
 
 ### C. States and honesty
 - **D. Resilience (owner, 2026-12-16, ahead of the rest)**: *"add to this audit the resiliency of
@@ -656,3 +657,13 @@ when a person could use every control on it.
 - `docs/store/RELEASE-NOTES-next.md` written; PARITY.md has five new rows, with what Roku and web owe.
 - Before the builds: Android `versionCode` 75; iPhone and Mac looks (B51); the owner's word on submitting.
 - A brand-new install on the Fire TV: Home by 9 s, the full catalog by about 10 s. **Verified**.
+
+### Tick 42, 2026-12-17: the Mac, allowed through LuLu by the owner (B52, 1.52.21)
+- Home, Library, Channels, Collections, a film and a show looked at with the network. The page's main
+  button is orange everywhere; Play on a Downloads row and the guide's Now are quiet. **Verified**.
+- A film whose file is missing was retried and played; with the retry failing too, another upload was
+  found and played (`AW_FAIL_COPIES=1` and `=2`). Nine minutes idle: intact. **Verified**.
+- **Correction to Tick 36**: `test_58` can pass with Screen Time's limit over the app (it did, this
+  morning), and last night's passing run was not looked at. Favorites is verified by eye on the iPad,
+  which runs the same code, and not on an iPhone. Tests fail under that limit now, and `test_58` checks
+  each press.
