@@ -15,10 +15,12 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import fold_episodes
 import uploader_titles as U
 
 SERIES = Path(__file__).resolve().parent.parent / "series"
 REJECTS = SERIES.parent / "shared" / "editorial" / "image_rejects.json"
+ALIASES = SERIES.parent / "shared" / "editorial" / "episode_aliases.json"
 
 # What an uploader adds to a SHOW's name: the season it is ("Thriller S01", "Way Out –
 # Season 1", "Baretta Season 3;") or where it stood in their list ("5. Microbes & Men").
@@ -76,12 +78,13 @@ def main():
     dry = ap.parse_args().dry_run
     total = files = 0
     rejects = json.loads(REJECTS.read_text(encoding="utf-8"))
+    aliases = json.loads(ALIASES.read_text(encoding="utf-8")) if ALIASES.exists() else {}
     spines = {f: f.read_text(encoding="utf-8") for f in sorted(SERIES.glob("*.json"))}
     names = {f: (json.loads(raw).get("title") or "") for f, raw in spines.items()}
     bare = [show_title(t).casefold() for t in names.values()]
     for f, raw in spines.items():
         d = json.loads(raw)
-        n = clean_spine(d) + drop_rejected_stills(d, rejects) + own_pictures(d)
+        n = clean_spine(d) + sum(fold_episodes.fold(d, aliases)) + drop_rejected_stills(d, rejects) + own_pictures(d)
         t = d.get("title") or ""
         if (c := show_title(t, alone=bare.count(show_title(t).casefold()) == 1)) != t:
             d["title"], n = c, n + 1
@@ -91,7 +94,9 @@ def main():
                 indent = None if "\n" not in raw.strip() else 2 if raw.startswith('{\n  "') else 1
                 f.write_text(json.dumps(d, ensure_ascii=False, indent=indent) + ("\n" if raw.endswith("\n") else ""),
                              encoding="utf-8")
-    print(f"[series-titles] {'would clean' if dry else 'cleaned'} {total} title(s) and picture(s) in {files} file(s)")
+    if not dry:
+        ALIASES.write_text(json.dumps(aliases, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"[series-titles] {'would clean' if dry else 'cleaned'} {total} title(s), picture(s) and doubled episode(s) in {files} file(s)")
 
 
 if __name__ == "__main__":

@@ -1756,8 +1756,13 @@ def build_db_obj(cat, out_db, rotate_seed="0", materialize_episodes=True,
         # A saved bundle id (a favorite, a playlist entry) opens its series.
         for src, slug in bundle_sources(cards).items():
             aliases.setdefault(src, f"series:{slug}")
+        # A second copy of an episode opens the one that stands for both (fold_episodes.py).
+        folded = REPO / "shared" / "editorial" / "episode_aliases.json"
+        for old, new in (json.loads(folded.read_text(encoding="utf-8")) if folded.exists() else {}).items():
+            if old not in spine_aids:
+                aliases.setdefault(old, new)
     _chase_aliases(aliases)
-    live = {it["archiveID"] for it in deduped}
+    live = {it["archiveID"] for it in deduped} | set(spine_aids)
     rows = [(o, n) for o, n in aliases.items() if n in live]
     _insert_many(db, "item_aliases", rows)
     if rows:
