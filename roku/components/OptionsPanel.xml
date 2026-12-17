@@ -18,7 +18,7 @@
     <Rectangle id="dim" />
     <Rectangle id="plate" />
     <Label id="title" />
-    <LabelList id="rows" />
+    <MarkupList id="rows" />
     <Label id="note" />
   </children>
 </component>

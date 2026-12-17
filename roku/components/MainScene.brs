@@ -844,7 +844,7 @@ sub openChannelOptions()
     if m.channels.focusedUserChannel <> ""
         opts.Push({ id: "chdel", label: "Delete this channel" })
     end if
-    opts.Push({ id: "settings", label: "App settings…" })
+    opts.Push({ id: "settings", label: "Settings…" })
     opts.Push({ id: "cancel", label: "Done" })
     m.moreMode = "channel"
     m.more.callFunc("open", { title: "Channels", options: opts })
@@ -943,7 +943,7 @@ sub openCartoonOptions()
         m.more.ObserveField("closed", "onMoreClosed")
     end if
     opts = [{ id: "marathon", label: "Shuffle Cartoons" }]
-    opts.Push({ id: "settings", label: "App settings…" })
+    opts.Push({ id: "settings", label: "Settings…" })
     opts.Push({ id: "cancel", label: "Done" })
     m.moreMode = "cartoons"
     m.more.callFunc("open", { title: "Cartoon Mode", options: opts })
@@ -977,7 +977,7 @@ sub openSeriesOptions()
     ' Library already resolves into a series card. Nothing about the store had
     ' to change; the verb was simply never offered here.
     opts.Push({ id: "splaylist", label: "Add this series to a playlist" })
-    opts.Push({ id: "settings", label: "App settings…" })
+    opts.Push({ id: "settings", label: "Settings…" })
     opts.Push({ id: "cancel", label: "Done" })
     m.moreMode = "series"
     print "AWPANEL open series n="; opts.Count()
@@ -1026,7 +1026,7 @@ sub openLibraryOptions()
     ' Watch Together: JOIN a friend's room (SHAREPLAY §11.9, ROKU-DESIGN §8a).
     ' A Roku cannot host — rooms serve a live stream, and hosting is the Mac.
     opts.Push({ id: "joinroom", label: "Join a Room…" })
-    opts.Push({ id: "settings", label: "App settings…" })
+    opts.Push({ id: "settings", label: "Settings…" })
     opts.Push({ id: "cancel", label: "Done" })
     m.moreMode = "library"
     print "AWPANEL open library n="; opts.Count()
@@ -1372,16 +1372,24 @@ sub onVersionsLoaded()
         return
     end if
     m.versionList = m.vtask.versions
+    ' The copy Play would use: the one chosen here, or the catalog's.
+    playing = ""
+    if m.detail.detail <> invalid
+        if m.detail.detail.url <> invalid then playing = fmt(m.detail.detail.url)
+    end if
+    playing = playing.DecodeUriComponent()
     opts = []
     n = 0
     for each v in m.versionList
-        opts.Push({ id: "ver:" + fmt(n), label: v.label })
+        u = AWArchiveUrl(v.item, v.name)
+        on = (playing <> "" and u.DecodeUriComponent() = playing)
+        opts.Push({ id: "ver:" + fmt(n), label: v.label, value: v.sizeText, on: on })
         n = n + 1
-        if n >= 8 then exit for
+        if n >= 12 then exit for
     end for
     opts.Push({ id: "cancel", label: "Done" })
     m.moreMode = "versions"
-    m.more.callFunc("open", { title: "Choose Version", options: opts })
+    m.more.callFunc("open", { title: "Choose Version", options: opts, marks: true })
 end sub
 
 sub onVersionPicked(pick as String)
@@ -1464,7 +1472,7 @@ sub openAddToPlaylist()
     end if
     opts = []
     for each p in awPlaylists()
-        opts.Push({ id: "pl:" + p.id, label: p.name + "   (" + fmt(p.ids.Count()) + ")" })
+        opts.Push({ id: "pl:" + p.id, label: p.name, value: AWPlural(p.ids.Count(), "title") })
     end for
     opts.Push({ id: "pl:new", label: "New playlist…" })
     opts.Push({ id: "cancel", label: "Done" })

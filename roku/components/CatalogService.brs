@@ -3,7 +3,8 @@ sub init()
 end sub
 
 sub run()
-    m.served = -1
+    ' The field starts at 0, and 0 is nobody's question.
+    m.served = 0
     port = CreateObject("roMessagePort")
     ' queryId is the ONLY trigger. Observing every query field separately would
     ' recompute once per field on a multi-field change; the caller sets the
@@ -1278,7 +1279,7 @@ end function
 ' strings are short. Commercials are left out: search skips them unless asked.
 sub sxStart()
     if m.sx <> invalid then return
-    m.sx = { next: 0, cp: [], cn: [], tp: [], tn: [], acp: "", acn: "", atp: "", atn: "", np: 0, nn: 0, ms: 0,
+    m.sx = { next: 0, cp: [], cn: [], tp: [], tn: [], acp: "", acn: "", atp: "", atn: "", np: 0, nn: 0, ms: 0, shows: [],
              c1: Chr(1), c2: Chr(2), c3: Chr(3), c4: Chr(4), enc: [], dec: {} }
     for a = 0 to 17
         for b = 0 to 17
@@ -1308,6 +1309,9 @@ sub sxBuild(rows as Integer)
             blob = r[6]
             if blob = invalid then blob = ""
             tail = c4 + enc[Int(i / 324)] + enc[i mod 324]
+            if r[3] = "tv-series" and r[2] <> invalid
+                if r[2] >= 1946 then s.shows.Push(i)
+            end if
             if r[5] = 1
                 ' Short strings first: every + copies all that is to its left.
                 rec = head + c3 + blob + tail
@@ -1381,6 +1385,14 @@ function sxSearch(terms as Object, fq as String, limit as Integer) as Object
     ' Exact and prefix hits are title hits: only strings holding the query count.
     tp = sxHolding(s.tp, fq)
     tn = sxHolding(s.tn, fq)
+    ' A show stands before the loose clips named after it (CatalogDB.search): a word of
+    ' its title starts with the query, and it is television, not a serial.
+    if Len(fq) >= 4
+        for each i in s.shows
+            r = m.items[i]
+            if Instr(1, " " + AWFold(LCase(r[1])), " " + fq) > 0 then sxAdd(i, out)
+        end for
+    end if
     exact = s.c1 + fq + s.c2
     sxWalk(tp, exact, "", out)
     sxWalk(tn, exact, "", out)

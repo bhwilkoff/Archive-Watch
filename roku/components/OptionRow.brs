@@ -50,7 +50,10 @@ sub onContent()
         if marks or c.awValue = "Any" then m.quiet = m.t.textSec else m.quiet = m.t.textPri
     end if
     if marks then m.label.translation = [69, 0] else m.label.translation = [30, 0]
-    if m.value.text <> "" then m.label.width = 456 else m.label.width = 723
+    x = m.label.translation[0]
+    room = 792 - x
+    if m.value.text <> "" then room = room - AWTextWidth(m.top, m.t.uMeta, m.value.text) - 24
+    m.label.width = room
     onFocus()
 end sub
 

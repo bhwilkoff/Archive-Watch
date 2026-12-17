@@ -44,10 +44,11 @@ function copiesOn(aid as String, other as Boolean) as Dynamic
             if h <> "" and h <> "invalid" then bits.Push(h + "p")
             fm = fmt(f.format)
             if fm <> "" and fm <> "invalid" then bits.Push(fm)
-            if size > 0 then bits.Push(human(size))
             src = LCase(fmt(f.source))
-            tail = "Archive derivative"
-            if src = "original" then tail = "uploader original"
+            tail = ""
+            sz = ""
+            if size > 0 then sz = human(size)
+            if src = "original" then tail = " — original"
 
             label = ""
             for i = 0 to bits.Count() - 1
@@ -55,12 +56,14 @@ function copiesOn(aid as String, other as Boolean) as Dynamic
                 label = label + bits[i]
             end for
             if label = "" then label = fmt(f.name)
-            if other then label = label + " · another upload"
-            label = label + " — " + tail
+            label = label + tail
+            ' In the value's column: at the end of the label it was cut off on every row.
+            if other and sz <> "" then sz = "another upload · " + sz
+            if other and sz = "" then sz = "another upload"
 
             root = fmt(f.original)
             if src <> "derivative" or root = "" or root = "invalid" then root = fmt(f.name)
-            out.Push({ name: fmt(f.name), label: label, size: size, source: src, item: aid, original: fmt(f.original),
+            out.Push({ name: fmt(f.name), label: label, sizeText: sz, size: size, source: src, item: aid, original: fmt(f.original),
                        root: root, other: other, seconds: awCopySeconds(f.length) })
         end if
     end for

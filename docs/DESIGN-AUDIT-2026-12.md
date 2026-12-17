@@ -806,3 +806,15 @@ when a person could use every control on it.
   1913 film, visible in every app. Hidden through `false_dates.json`; explicit words in a title now count as
   mature; `early_date_watch.py` lists any match before 1931 that does not explain its upload's name.
 - Still open: the same question for matches dated 1931 and later (`R25`).
+
+### Tick 54, 2026-12-17: Search, the panels, and wrong matches after 1931 (R19, R20, R25)
+- **Live**: the 85 hidden uploads are gone from the web list and the apps' database; His Girl Friday's cast starts
+  with Cary Grant and Rosalind Russell. 4,069 casts rewritten, 823 of them had lacked a top-two star; 198 held back.
+- **Search**: one Filters pill on the panel Movies has (`Filters.brs`), counting the search's own matches; "ozzie"
+  leads with The Adventures of Ozzie and Harriet. **Seen** on the Stick and the 2 XD (5.0 s to 3.4 s there).
+- **Panels**: Settings on the same rows as the rest; Choose Version marks the copy Play uses and nothing is cut off;
+  playlists show their size. **Seen** on both, the playlist panel on the Stick only. The codes and Join a Room were
+  looked at and left alone.
+- **Startup**: the catalog service answered a question nobody had asked at every launch: 10 s on the 2 XD.
+- **R25**: from 1931 on, names fit; lengths did not. 33 uploads cleared of a namesake film's poster, cast and plot,
+  3 modern clips hidden (fixed; live at the next publish). R26 is the other 583.

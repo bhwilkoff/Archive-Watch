@@ -8,7 +8,8 @@ sub init()
 
     m.dim.width = 1920 : m.dim.height = 1080 : m.dim.color = "0x000000BB"
 
-    pw = 726
+    ' The same panel and rows as every other list (OptionsList).
+    pw = 906
     px = 1920 - pw
     m.plate.translation = [px, 0]
     m.plate.width = pw : m.plate.height = 1080
@@ -16,39 +17,26 @@ sub init()
 
     m.title.font = m.t.uScreen : m.title.color = m.t.textPri
     m.title.translation = [px + 42, 78]
-    m.title.text = "Options"
+    m.title.text = "Settings"
 
-    ' LabelList is Roku's OWN menu control — left-aligned rows, platform focus
-    ' behaviour, no per-row wiring. The first build of this panel used Button
-    ' nodes, which centre their text against a decorative bullet and read
-    ' nothing like a Roku overlay.
     m.rowsG.translation = [px + 42, 186]
-    m.rowsG.itemSize = [642, 78]
-    m.rowsG.itemSpacing = [0, 18]
-    m.rowsG.numRows = 4
-    m.rowsG.font = m.t.uBody
-    m.rowsG.color = m.t.textPri
-    m.rowsG.focusedColor = m.t.canvas
-    m.rowsG.focusBitmapUri = "pkg:/images/pill_focus.9.png"
-    m.rowsG.focusFootprintBitmapUri = "pkg:/images/pill_rest.9.png"
-    if AWIsLegacy()
-        m.rowsG.focusBitmapUri = "pkg:/images/pill_focus_642x78.png"
-        m.rowsG.focusFootprintBitmapUri = "pkg:/images/pill_rest_642x78.png"
-        m.rowsG.textHorizAlign = "center"
-    end if
-    m.rowsG.drawFocusFeedbackOnTop = false
+    m.rowsG.itemComponentName = "OptionRow"
+    m.rowsG.itemSize = [822, 60]
+    m.rowsG.itemSpacing = [0, 24]
+    m.rowsG.numRows = 5
+    m.rowsG.drawFocusFeedback = false
     m.rowsG.vertFocusAnimationStyle = "floatingFocus"
     m.rowsG.ObserveField("itemSelected", "onRow")
 
     m.note.font = m.t.uMeta : m.note.color = m.t.textSec
-    m.note.translation = [px + 42, 654]
-    m.note.width = pw - 84 : m.note.wrap = true
+    m.note.translation = [px + 72, 636]
+    m.note.width = pw - 144 : m.note.wrap = true
     m.note.text = "This product uses the TMDB API but is not endorsed or certified by TMDB." + Chr(10) + Chr(10) + "Metadata: TMDb, OMDb, TheTVDB, Wikidata, Wikimedia Commons, Library of Congress. Films: archive.org." + Chr(10) + Chr(10) + "Type: Fraunces and Inter, SIL Open Font License 1.1." + Chr(10) + Chr(10) + "Archive Watch is free. The Internet Archive is not — support it at archive.org/donate."
 
     m.defs = [
-        { id: "hidewatched", label: "Hide watched titles" },
-        { id: "autoplay", label: "Autoplay next episode" },
-        { id: "breaks",   label: "Commercial breaks on Channels" },
+        { id: "hidewatched", label: "Hide watched titles", dflt: false },
+        { id: "autoplay", label: "Autoplay next episode", dflt: true },
+        { id: "breaks",   label: "Commercial breaks on Channels", dflt: true },
         { id: "clearcw",  label: "Clear Continue Watching" },
         { id: "close",    label: "Done" }
     ]
@@ -65,38 +53,21 @@ sub open()
 end sub
 
 sub paint()
+    ' No mature-content switch: the list this reads is built without mature titles
+    ' (Decision 105), so it would turn on nothing.
     root = CreateObject("roSGNode", "ContentNode")
-    for i = 0 to m.defs.Count() - 1
-        d = m.defs[i]
-        t = d.label
-        if d.id = "hidewatched"
-            ' NOTE: there is deliberately no mature-content toggle here. The
-            ' web catalog index this platform reads drops adult items upstream
-            ' (Decision 012 is enforced in the pipeline), so a toggle would be
-            ' a control that changes nothing — the dead affordance the "Offer
-            ' automatic captions" switch was removed for.
-            if awGetSetting("hidewatched", false)
-                t = t + "   On"
-            else
-                t = t + "   Off"
-            end if
-        else if d.id = "breaks"
-            if awGetSetting("breaks", true)
-                t = t + "   On"
-            else
-                t = t + "   Off"
-            end if
-        else if d.id = "autoplay"
-            if awGetSetting("autoplay", true)
-                t = t + "   On"
-            else
-                t = t + "   Off"
-            end if
-        end if
+    for each d in m.defs
         n = root.CreateChild("ContentNode")
-        n.title = t
+        n.title = d.label
+        v = ""
+        if d.dflt <> invalid
+            if awGetSetting(d.id, d.dflt) then v = "On" else v = "Off"
+        end if
+        n.AddFields({ awValue: v, awOn: false, awMarks: false })
     end for
+    at = m.idx
     m.rowsG.content = root
+    m.rowsG.jumpToItem = at
 end sub
 
 sub onRow()
@@ -109,13 +80,7 @@ sub onRow()
         m.rowsG.content.GetChild(m.idx).title = "Continue Watching cleared"
         m.top.changed = "progress"
     else
-        if d.id = "hidewatched"
-            awSetSetting("hidewatched", not awGetSetting("hidewatched", false))
-        else if d.id = "breaks"
-            awSetSetting("breaks", not awGetSetting("breaks", true))
-        else
-            awSetSetting("autoplay", not awGetSetting("autoplay", true))
-        end if
+        awSetSetting(d.id, not awGetSetting(d.id, d.dflt))
         paint()
         m.top.changed = d.id
     end if
