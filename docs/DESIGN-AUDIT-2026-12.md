@@ -648,3 +648,11 @@ when a person could use every control on it.
 - The film menu says Choose Version, Subtitles and Mark as Watched, as Apple does, every item with an icon.
 - iPad, Release configuration: four launches, no crash, Favorites filled. **Verified** (closes B45).
 - Apple TV's Subtitles panel opened and right.
+
+### Tick 41: ready for a release (1.52.20; no store touched)
+- The film list inside the Apple apps rebuilt from tonight's live catalog: 2,651 titles, every one live.
+- Live now, read from the stores: App Store 1.49.1 on all three platforms, nothing pending; Play 1.49.0
+  in production; Amazon versionCode 74. So the store's iPhone app still has the blank Favorites page.
+- `docs/store/RELEASE-NOTES-next.md` written; PARITY.md has five new rows, with what Roku and web owe.
+- Before the builds: Android `versionCode` 75; iPhone and Mac looks (B51); the owner's word on submitting.
+- A brand-new install on the Fire TV: Home by 9 s, the full catalog by about 10 s. **Verified**.
