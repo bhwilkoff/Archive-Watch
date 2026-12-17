@@ -286,6 +286,12 @@ and run our own position-stagnation watchdog that re-issues play at the last
 known position. Every recovery is a visible cold re-buffer, and the viewer will
 see it. This regression is recorded in PARITY rather than hidden.
 
+**6.6c A film that will not play** (tvOS-DESIGN §8.0, Decision 194; 2026-12-17). The
+player asks for another copy of the same film at the same place, up to four, with
+nothing said; only when none plays does the page it returns to say so, where Play is
+the way to try again. It lives in `PlayerScreen`, the one place every playback passes
+through. In a Watch Together room the host's copy stands (Decision 143).
+
 **6.7 Channels** uses the platform EPG: channel rows, programmes sized by
 duration, a now-line, join-in-progress, commercial breaks woven. **The content
 source is the published schedule, `channel-schedule.json`** (amended

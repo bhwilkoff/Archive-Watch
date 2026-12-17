@@ -173,7 +173,7 @@ work is complete, please. After the Roku audit should come a full web app audit 
   - [ ] R4b While a list is worked out (2.4 s on the Stick for A to Z, 37 s on the 2 XD) the chip names the
     new choice over the old films, and nothing says it is working. seen
   - [ ] R5 Decade stops at the 1970s and offers decades with nothing in them. code
-  - [ ] R6 A film that will not play says so and stops; another copy is never tried (Decision 194). code
+  - [x] R6 A film that will not play says so and stops; another copy is never tried (Decision 194). code
   - [ ] R7 After hours away Roku resumes the channel as it was: is the catalog asked for again? (D1) code
   - [ ] R8 Names (docs/NAMES.md): "Choose a different copy", "Cartoons", "Keep the current copy", "Watched",
     "Create a channel", "Join a Watch Together room"; put Roku under `test_names.py`. code
@@ -192,6 +192,8 @@ work is complete, please. After the Roku audit should come a full web app audit 
   - [ ] R20 Panels: More, versions, playlist, settings, share and report codes, join a room. to look at
   - [ ] R21 Cartoon Mode, Cover Art Wall, Party Play, the player's own lines. to look at
   - [ ] R22 Empty, loading and unreachable states on every page. to look at
+  - [ ] R22b Leaving a film redraws all of Home behind the film's page, and the marquee keeps turning there:
+    6 to 9 s on the 2 XD, where it sometimes ends the app (the build before R6 does it too). measured
   - [ ] R23 The Roku 2 XD still opens, browses and plays after all of it.
   - [ ] R24 Release: version, notes, package, the owner's word.
 - [ ] E2 Web: the same, after E1 is shipped.
@@ -727,3 +729,15 @@ when a person could use every control on it.
   (37 s, against 31 before; it takes no store updates). **Not shipped.**
 - A slip: a direct link to a film PLAYS it on Roku, so His Girl Friday was heard for a few seconds in the
   bedroom. Open a film from a grid. Roku OS 16 also wants the link encoded and given a media type.
+
+### Tick 47, 2026-12-17: another copy when one will not play (R6)
+- Decision 194 on Roku, in the one player every path uses (`CopyPlan.brs`, the shared cases; `rescue` in
+  PlayerScreen). An error, 25 s without a picture, or a second stall goes to the next copy at the same place,
+  four at most; a film that stops gets its own file back once first; what played is remembered two weeks.
+- **Verified** on the Stick, muted: one copy failing (picture again in about 4 s), three failing, all failing (the
+  message seen), a freeze partway, and the remembered copy first the next time. On the 2 XD: the cases, and
+  one copy failing. Not run: an episode, a channel, a room. **Not shipped.**
+- Also fixed: choosing a version whose file name has an accent asked for the wrong address, and choosing one
+  for an episode of a one-item series used an object the drawing thread does not have.
+- Test doors: `selftest:mute` (every Roku test is silent from here on), `failcopies=N`, `freeze=N`,
+  `forget=ID`, `copyplan`; an id with media type `season` opens its page without playing it.

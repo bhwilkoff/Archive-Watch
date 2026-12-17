@@ -51,6 +51,7 @@
   <script type="text/brightscript" uri="pkg:/components/Capability.brs" />
   <script type="text/brightscript" uri="pkg:/components/Theme.brs" />
     <script type="text/brightscript" uri="pkg:/components/UserStore.brs" />
+  <script type="text/brightscript" uri="pkg:/components/CopyPlan.brs" />
   <script type="text/brightscript" uri="pkg:/components/PlayerScreen.brs" />
   <children>
     <Video id="video" />
@@ -58,6 +59,7 @@
     <Label id="hudTitle" />
     <Label id="hudMeta" />
     <Label id="diag" />
+    <Timer id="again" repeat="false" duration="0.5" />
     <Timer id="watchdog" repeat="true" duration="5" />
     <Timer id="roomTick" repeat="true" duration="1" />
   </children>

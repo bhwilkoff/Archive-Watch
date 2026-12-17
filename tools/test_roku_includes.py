@@ -16,7 +16,7 @@ import os, re, sys
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "roku", "components")
 
 # library file -> functions it defines
-LIBS = ["Theme.brs", "UserStore.brs", "Sched.brs", "LayoutAudit.brs"]
+LIBS = ["Theme.brs", "UserStore.brs", "CopyPlan.brs", "Sched.brs", "LayoutAudit.brs"]
 
 
 def defined_in(path):

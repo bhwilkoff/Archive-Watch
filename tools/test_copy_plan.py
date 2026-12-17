@@ -39,6 +39,11 @@ check("lengths", ["5534.12", "1:32:14", "", "x"].map { ArchiveVersions.duration(
       ["5534.12", "5534.0", "nil", "nil"])
 exit(bad == 0 ? 0 : 1)
 '''
+# Roku's copy of the rule runs only on a Roku (contentId selftest:copyplan): its cases must be these.
+brs = (ROOT.parents[2] / "roku/components/CopyPlan.brs").read_text()
+for want in re.findall(r'check\("([^"]+)", .*?\[((?:"[^"]*"(?:, )?)*)\]\)\n', main[main.index("var bad"):], re.S)[:-1]:
+    line = " ".join(w.split(":")[-1] for w in re.findall(r'"([^"]*)"', want[1]))
+    assert f'w: "{line}"' in brs, f"Roku's CopyPlan has no case answering {line!r}"
 with tempfile.TemporaryDirectory() as d:
     f = pathlib.Path(d) / "main.swift"; f.write_text(main)
     r = subprocess.run(["xcrun", "swiftc", str(f), "-o", d + "/t"], capture_output=True, text=True)

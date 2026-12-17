@@ -58,7 +58,10 @@ function copiesOn(aid as String, other as Boolean) as Dynamic
             if other then label = label + " · another upload"
             label = label + " — " + tail
 
-            out.Push({ name: fmt(f.name), label: label, size: size, source: src, item: aid, original: fmt(f.original) })
+            root = fmt(f.original)
+            if src <> "derivative" or root = "" or root = "invalid" then root = fmt(f.name)
+            out.Push({ name: fmt(f.name), label: label, size: size, source: src, item: aid, original: fmt(f.original),
+                       root: root, other: other, seconds: awCopySeconds(f.length) })
         end if
     end for
     return out

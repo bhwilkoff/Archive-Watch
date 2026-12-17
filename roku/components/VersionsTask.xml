@@ -14,5 +14,7 @@
   </interface>
   <script type="text/brightscript" uri="pkg:/components/Capability.brs" />
   <script type="text/brightscript" uri="pkg:/components/Theme.brs" />
+  <script type="text/brightscript" uri="pkg:/components/UserStore.brs" />
+  <script type="text/brightscript" uri="pkg:/components/CopyPlan.brs" />
   <script type="text/brightscript" uri="pkg:/components/VersionsTask.brs" />
 </component>

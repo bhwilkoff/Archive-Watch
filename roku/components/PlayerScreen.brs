@@ -40,10 +40,10 @@ sub init()
     hideHud()
     m.video.ObserveField("state", "onState")
     m.dog.ObserveField("fire", "onWatchdog")
+    m.again = m.top.FindNode("again")
+    m.again.ObserveField("fire", "playAgain")
     m.lastPosn = -1
     m.capReported = false
-    m.stalls = 0
-    m.recoveries = 0
     m.bookID = ""
     m.bookTicks = 0
 end sub
@@ -85,6 +85,30 @@ sub onUrl()
     ' Party Play — so it is the cheapest place to be certain. Idempotent: an
     ' already-encoded url contains no spaces to replace.
     url = AWEncodeSpaces(url)
+    ' tvOS-DESIGN §8.0 — the viewer asked for the film, not the file. `wanted` is
+    ' the copy the catalog names; `src` the one that is playing.
+    dropRescue()
+    m.wanted = url
+    m.tried = {}
+    m.from = m.top.startAt
+    m.quiet = false
+    playSource(awCopyFor(url))
+end sub
+
+' Start one copy of the film at m.from. Everything about the FILM (its id, its
+' bookmark, its subtitles) stays; only the file changes.
+sub playSource(url as String)
+    m.src = url
+    m.tried[url] = true
+    m.didFail = false
+    m.moved = false
+    m.ownAgain = false
+    m.good = m.from
+    m.movedAt = nowSeconds()
+    ' Harness: the first copies are not there ("selftest:failcopies=2").
+    if m.global.HasField("awFailCopies")
+        if m.tried.Count() <= m.global.awFailCopies then url = url + ".missing"
+    end if
 
     c = CreateObject("roSGNode", "ContentNode")
     c.title = m.top.playTitle
@@ -93,9 +117,9 @@ sub onUrl()
     c.url = url
     ' archive.org serves progressive MP4 behind a 302 to a storage node.
     c.streamFormat = "mp4"
-    if m.top.startAt > 0
-        c.playStart = m.top.startAt
-        print "AWPLAY resume at "; m.top.startAt
+    if m.from > 0
+        c.playStart = m.from
+        print "AWPLAY resume at "; m.from
     end if
 
     ' The coarse resilience that Roku DOES give us (§6.6b). Both are guarded:
@@ -139,12 +163,14 @@ sub onUrl()
         meta = m.top.lineupPlace
         if m.top.lineupHint then meta = meta + "  ·  Up and Down move through the list"
     end if
+    ' Said once, not again for each copy.
+    if m.quiet = true then meta = ""
     print "AWLIST hud '"; meta; "' title '"; c.title; "'"
     m.hudMeta.text = meta
     m.hasNotice = (meta <> "")
     m.capReported = false
     m.video.content = c
-    m.video.mute = m.top.muted
+    m.video.mute = (m.top.muted or m.global.HasField("awMute"))
     m.video.control = "play"
     m.video.setFocus(true)
     showHud()
@@ -200,39 +226,156 @@ sub onState()
         ' The CODE stays in the console. Roku answers -1 for every HTTP failure,
         ' so putting it on screen tells the viewer nothing and reads like a
         ' crash; what they can act on is that this copy is the problem.
-        m.top.failed = "This copy would not play — archive.org would not serve the file. It may have been moved, or restricted by its uploader."
+        rescue()
     end if
 end sub
 
-' The ONLY recovery available to a Roku channel: watch the position, and if it
-' stops advancing while we believe we are playing, re-issue play at the last
-' known position. Every recovery is a visible cold re-buffer — that is the
-' honest cost of having no control over the HTTP layer (§6.6b), and it is
-' recorded in PARITY rather than hidden.
+' This copy will not play: the next copy of the same film, at the same place,
+' four at most, with nothing said (Decision 194). One that had been playing gets
+' its own file back once first.
+sub rescue()
+    if m.src = "" or m.vtask <> invalid then return
+    m.dog.control = "stop"
+    ' A room plays the host's copy (Decision 143).
+    if m.top.roomCode <> ""
+        giveUp()
+        return
+    end if
+    if m.moved then m.from = m.good
+    if m.moved and not m.ownAgain
+        print "AWCOPY the same copy again at "; m.from
+        m.nextSrc = ""
+        m.again.control = "start"
+        return
+    end if
+    if m.tried.Count() >= awCopyMost()
+        giveUp()
+        return
+    end if
+    if m.copies <> invalid and m.copiesOf = m.wanted
+        nextCopy()
+        return
+    end if
+    parts = m.wanted.Split("/")
+    n = parts.Count()
+    if n < 3
+        giveUp()
+        return
+    end if
+    item = parts[n - 2]
+    id = m.top.currentID
+    ' A url with folders in it: the item is the part after /download/.
+    at = Instr(1, m.wanted, "/download/")
+    if at > 0 then item = Mid(m.wanted, at + 10).Split("/")[0]
+    if id = "" then id = item
+    last = parts[n - 1]
+    m.vtask = CreateObject("roSGNode", "VersionsTask")
+    m.vtask.ObserveField("status", "onCopies")
+    m.vtask.archiveID = id
+    m.vtask.fileName = last.DecodeUriComponent()
+    m.vtask.control = "RUN"
+    print "AWCOPY asking for the copies of "; id
+end sub
+
+sub onCopies()
+    if m.vtask = invalid or m.vtask.status = "loading" then return
+    list = m.vtask.versions
+    dropRescue()
+    m.copies = []
+    m.copiesOf = m.wanted
+    if list <> invalid
+        for each v in list
+            ' Under 5 MB is a stub or a sample.
+            if v.size > 5000000
+                u = AWArchiveUrl(v.item, v.name)
+                if sameFile(u, m.wanted) then u = m.wanted
+                m.copies.Push({ url: u, item: v.item, original: v.root, other: v.other,
+                                derived: (v.source = "derivative"), size: v.size, seconds: v.seconds })
+            end if
+        end for
+    end if
+    nextCopy()
+end sub
+
+sub nextCopy()
+    found = awCopyOrder(m.copies, m.wanted, m.tried)
+    if found.Count() = 0
+        giveUp()
+        return
+    end if
+    print "AWCOPY copy "; m.tried.Count() + 1; " at "; m.from; " "; found[0].url
+    m.nextSrc = found[0].url
+    m.again.control = "start"
+end sub
+
+' Two spellings of one address: ours is escaped, the catalog's as its builder left it.
+function sameFile(a as String, b as String) as Boolean
+    return a.DecodeUriComponent() = b.DecodeUriComponent()
+end function
+
+' Half a second on: the node's late `finished` for the copy that failed must
+' land first, or it reads as the end of the one that follows.
+sub playAgain()
+    if m.src = "" then return
+    m.quiet = true
+    if m.nextSrc <> ""
+        playSource(m.nextSrc)
+    else
+        playSource(m.src)
+        m.ownAgain = true
+    end if
+end sub
+
+sub giveUp()
+    print "AWCOPY nothing left after "; m.tried.Count()
+    m.src = ""
+    m.top.failed = "No copy of this film on archive.org would play. Try again later."
+end sub
+
+sub dropRescue()
+    m.again.control = "stop"
+    if m.vtask <> invalid then m.vtask.UnobserveField("status")
+    m.vtask = invalid
+end sub
+
+' Every five seconds: is the film moving? One that stops for ten is asked for
+' again where it stopped; one that has not started in 25, or stops again, is
+' answered with another copy. Every recovery is a visible cold re-buffer, the
+' honest cost of having no control over the HTTP layer (§6.6b).
 sub onWatchdog()
     st = m.video.state
     posn = m.video.position
+    now = nowSeconds()
     if st = "playing" or st = "buffering"
-        if posn = m.lastPosn and posn > 0
-            m.stalls = m.stalls + 1
-            print "AWPLAY stall n="; m.stalls; " at "; posn
-            ' Two consecutive samples, so a single slow read is not treated as
-            ' a stall. Ten seconds of no progress is a stall by any measure.
-            if m.stalls >= 2
-                m.recoveries = m.recoveries + 1
-                print "AWPLAY recover #"; m.recoveries; " from "; posn
-                c = m.video.content
-                if c <> invalid
-                    c.playStart = posn
-                    m.video.control = "stop"
-                    m.video.content = c
-                    m.video.control = "play"
+        frozen = false
+        if m.global.HasField("awFreeze") then frozen = (m.global.awFreeze > 0 and posn >= m.global.awFreeze)
+        if posn > 0 and posn <> m.lastPosn and st = "playing" and not frozen
+            if posn > m.from or m.from = 0 then m.moved = true
+            m.movedAt = now
+            m.good = Int(posn)
+            ' The picture has held: play this copy first next time, and a later
+            ' stop is a new one.
+            if posn - m.from >= 30
+                m.ownAgain = false
+                if m.src <> m.wanted and m.told <> m.src
+                    m.told = m.src
+                    awRememberCopy(m.wanted, m.src)
+                    print "AWCOPY held, remembered "; m.src
                 end if
-                m.stalls = 0
             end if
         else
-            m.stalls = 0
+            waited = now - m.movedAt
+            if waited >= 25 or (waited >= 10 and m.moved and not m.ownAgain)
+                print "AWPLAY no picture for "; waited; "s at "; posn
+                m.didFail = true
+                if m.moved and posn > 0 then m.good = Int(posn)
+                m.video.control = "stop"
+                rescue()
+                return
+            end if
         end if
+    else
+        m.movedAt = now
     end if
     m.lastPosn = posn
 
@@ -258,7 +401,7 @@ end sub
 ' The lineup's mute toggle, mid-film. `muted` was only read at launch before,
 ' so a Party Play could never be given sound without leaving it.
 sub onMuted()
-    if m.video <> invalid then m.video.mute = m.top.muted
+    if m.video <> invalid then m.video.mute = (m.top.muted or m.global.HasField("awMute"))
     print "AWPLAY muted="; m.top.muted
 end sub
 
@@ -296,6 +439,8 @@ sub stopPlayback()
     ' they most expect to be remembered.
     writeBookmark("-final")
     m.bookID = ""
+    m.src = ""
+    dropRescue()
     m.dog.control = "stop"
     stopRoom()
     m.video.control = "stop"

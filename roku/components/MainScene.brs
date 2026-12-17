@@ -1305,8 +1305,8 @@ function episodeFileName() as String
     end for
     if u = "" or Instr(1, it.id, "@") = 0 then return ""
     parts = u.Split("/")
-    x = CreateObject("roUrlTransfer")
-    return x.Unescape(parts[parts.Count() - 1])
+    last = parts[parts.Count() - 1]
+    return last.DecodeUriComponent()
 end function
 
 sub onVersionsLoaded()
@@ -1337,9 +1337,6 @@ sub onVersionPicked(pick as String)
         i = Int(Val(Mid(pick, 5)))
         if i >= 0 and i < m.versionList.Count()
             v = m.versionList[i]
-            ' archive.org's own download path, percent-encoded the way every
-            ' other url in this app is — a filename here can contain spaces,
-            ' commas and semicolons.
             ' A merged upload's file lives on ITS item, not the title's.
             if m.detail.item = invalid
                 refocus(m.detail)
@@ -1347,7 +1344,8 @@ sub onVersionPicked(pick as String)
             end if
             vItem = m.detail.item.id
             if v.item <> invalid and v.item <> "" then vItem = v.item
-            url = "https://archive.org/download/" + vItem + "/" + encodeName(v.name)
+            url = AWArchiveUrl(vItem, v.name)
+            awForgetCopy(url)
             m.chosenURL = url
             m.detail.toast = "Playing " + v.label
             m.detail.play = url
@@ -1356,22 +1354,6 @@ sub onVersionPicked(pick as String)
     end if
     refocus(m.detail)
 end sub
-
-function encodeName(n as String) as String
-    out = ""
-    safe = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_.~"
-    for i = 0 to Len(n) - 1
-        c = Mid(n, i + 1, 1)
-        if Instr(1, safe, c) > 0
-            out = out + c
-        else
-            b = Asc(c)
-            d = "0123456789ABCDEF"
-            out = out + "%" + Mid(d, Int(b / 16) + 1, 1) + Mid(d, (b mod 16) + 1, 1)
-        end if
-    end for
-    return out
-end function
 
 ' The three verbs an ephemeral lineup owes the viewer (ROKU-DESIGN §6.9): a
 ' film chosen by nobody raises "give it sound", "what IS this?" and "keep
@@ -1794,9 +1776,8 @@ end sub
 ' The URL every platform builds (FilmProblem): only the film and where it was
 ' seen. Well under QR.brs's 271-byte ceiling for any catalog id.
 function filmProblemURL(id as String) as String
-    ' encodeName, not roUrlTransfer: this runs on the render thread.
     where = "Roku " + CreateObject("roAppInfo").GetVersion()
-    return "https://archivewatch.org/report.html?film=" + encodeName(id) + "&where=" + encodeName(where)
+    return "https://archivewatch.org/report.html?film=" + id.EncodeUriComponent() + "&where=" + where.EncodeUriComponent()
 end function
 
 sub openShareCard(id as String, title as String)
@@ -3109,6 +3090,38 @@ sub onDeepLink()
     end if
     if Left(id, 3) = "go:"
         onRailSelectedID(Mid(id, 4))
+        return
+    end if
+    if id = "selftest:copyplan"
+        print awCopyPlanSelfTest()
+        return
+    end if
+    ' Every player this session is silent: a test may not be heard in the house.
+    if id = "selftest:mute"
+        if not m.global.HasField("awMute") then m.global.AddField("awMute", "boolean", false)
+        m.global.awMute = true
+        print "AWPLAY muted for this session"
+        return
+    end if
+    ' The first N copies of every film played are not there, until set to 0.
+    if Left(id, 20) = "selftest:failcopies="
+        if not m.global.HasField("awFailCopies") then m.global.AddField("awFailCopies", "integer", false)
+        m.global.awFailCopies = Int(Val(Mid(id, 21)))
+        if m.global.awFailCopies = 0 then awWriteKey("copies", "")
+        print "AWCOPY first copies to fail: "; m.global.awFailCopies
+        return
+    end if
+    ' Every copy stops moving N seconds in.
+    if Left(id, 16) = "selftest:freeze="
+        if not m.global.HasField("awFreeze") then m.global.AddField("awFreeze", "integer", false)
+        m.global.awFreeze = Int(Val(Mid(id, 17)))
+        print "AWCOPY freeze at "; m.global.awFreeze
+        return
+    end if
+    ' A test's own bookmark, taken back.
+    if Left(id, 16) = "selftest:forget="
+        awClearProgressFor(Mid(id, 17))
+        print "AWPLAY forgot "; Mid(id, 17)
         return
     end if
     if id = "selftest:report"
