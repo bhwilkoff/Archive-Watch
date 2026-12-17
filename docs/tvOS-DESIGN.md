@@ -147,6 +147,11 @@ Every UI maps to exactly one. A new shape needs a new rule here first.
 auto-focused (playbook §9.4). People pages are a detail variant.
 3.4a1 **A rating names its crowd** (2026-10-27, Decision 171): a series page's facts carry IMDb's rating of the show with the film Detail's star (white, not gold, since 2026-12-16: color is for the one main button and for category tags) and vote count, or "TVmaze 8.9" where IMDb has none; archive.org's reviewers keep the community row. Top Rated orders by `ratingRank`, never by a raw rating.
 
+3.4a2 **An episode wears its own picture** (2026-12-16, every platform; done in the pipeline). A still
+from TVmaze or TMDb when it is that episode's alone; otherwise a frame of the episode's own file
+from archive.org. One picture is never repeated down a season. Cards in a row share a top edge,
+whatever the length of their titles.
+
 3.4b **A series page leads with one play action** (2026-09-28): a Play button, auto-focused, that names the episode it plays — "Resume S2, E4" when the most recently watched episode was left partway, "Next S2, E5" when it was finished, otherwise "Play S1, E1" (the first playable episode). It plays in the episode player; the episode cards still open each episode's own Detail.
 3.4c **Prose shares an edge with what is above it** (2026-09-28, owner: *"Is there a reason why the summary/description text … doesn't take up the same space as every other interface element?"* — answered "align to a column"; IPAD-DESIGN §3.1a). On Detail the tagline, synopsis, its provenance and the facts are exactly as wide as the action row (Play and its circles, measured), so their right edge is the row's. On a series page the row is three controls (~620 pt), too narrow to read, so the overview takes the width of the hero text above it (title, facts, actions), held between 900 and 1100 pt.
 3.5 **Sheet / overlay** — transient, dismissible, focus-restoring (player info,

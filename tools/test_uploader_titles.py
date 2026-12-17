@@ -82,4 +82,9 @@ assert not bad, "\n".join(bad)
 _d = {"seriesID": "x", "seasons": [{"episodes": [{"stillURL": "https://a/w500/bad.jpg"}, {"stillURL": "https://a/w500/good.jpg"}]}]}
 assert C.drop_rejected_stills(_d, {"series:x": {"url": "https://b/original/bad.jpg"}}) == 1
 assert [e["stillURL"] for e in _d["seasons"][0]["episodes"]] == [None, "https://a/w500/good.jpg"]
+_d = {"seasons": [{"episodes": [{"archiveID": a, "stillURL": u} for a, u in
+      (("one", "S"), ("two", "S"), ("three", None), ("four", "mine"), ("box@e1", None), ("twice", None), ("twice", None))]}]}
+assert C.own_pictures(_d) == 3 and C.own_pictures(_d) == 0
+assert [e["stillURL"] for e in _d["seasons"][0]["episodes"]] == [
+    *(f"https://archive.org/services/img/{a}" for a in ("one", "two", "three")), "mine", None, None, None]
 print(f"PASS: {len(CASES)} cleaned, {len(KEEP)} left alone")

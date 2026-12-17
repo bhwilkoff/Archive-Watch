@@ -200,5 +200,13 @@ rows, _ = B.parse_bundle(files([f"Oswald Episode {i:02d} - {t}.mp4" for i, t in 
 check("a bracket every file shares stays with each title",
       [r["title"] for r in rows] == ["The Mechanical Cow (Disney, 1927)", "Africa (1930)", "Great Guns (Disney, 1927)", "Snow Use (Lantz, 1929)"])
 
+# Ozzie and Harriet: 354 files in season folders, 872 frames, and no picture on any of them.
+_F = [{"name": n} for n in ("o.thumbs/Season 14/S14E26 - G (x)_000001.jpg", "o.thumbs/Season 14/S14E26 - G (x)_000700.jpg",
+                            "o.thumbs/Season 14/S14E26 - G (x) 2_000700.jpg", "o.thumbs/only_000001.jpg")]
+check("a frame is found in its folder, and is not second 1",
+      B._still_name(_F, "o", "Season 14/S14E26 - G (x).mp4") == "o.thumbs/Season 14/S14E26 - G (x)_000700.jpg")
+check("one frame is better than none", B._still_name(_F, "o", "only.ia.mp4") == "o.thumbs/only_000001.jpg")
+check("control: another file's frame is not taken", B._still_name(_F, "o", "Season 13/S14E26 - G (x).mp4") is None)
+
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

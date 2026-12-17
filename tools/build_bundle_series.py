@@ -70,7 +70,8 @@ SIZE_RATIO = 3.0         # item size / default file size that makes a candidate
 # reason was about numbering is asked again once (2: a name with no shared
 # prefix, "01 Murder on the Santa Fe Trail", and one bonus file among numbered
 # ones, both read as unnumbered).
-PARSE_RULE = 2
+# 3: frames are found in folders too, so a cached bundle kept without any is asked again.
+PARSE_RULE = 3
 _NUMBERING_REASON = re.compile(r"\d+ numbered of|only \d+ of|numbers do not|two works share")
 MIN_FILES = 45           # a three-episode item already lists ~60 (each video has thumbs)
 
@@ -333,13 +334,15 @@ def _still(files: list[dict], item: str, root: str) -> str | None:
 
 
 def _still_name(files: list[dict], item: str, root: str) -> str | None:
-    st = _stem(root)
-    frames = sorted(f["name"] for f in files
-                    if (f.get("name") or "").startswith(f"{item}.thumbs/{st}_")
-                    and f["name"].lower().endswith(".jpg"))
+    # The frames keep the folders the file is in ("X.thumbs/Season 14/S14E26 - ..."), and
+    # an item renamed since they were made keeps them under its old name.
+    stem = re.compile(r"[^/]+\.thumbs/" + re.escape(re.sub(r"(\.ia)?\.[A-Za-z0-9]{2,4}$", "", root))
+                      + r"_\d+\.jpg$", re.I)
+    frames = sorted(f["name"] for f in files if stem.match(f.get("name") or ""))
     if not frames:
         return None
-    return frames[min(len(frames) - 1, len(frames) // 3)]
+    # A third of the way in, and never the first of several: that one is second 1, black.
+    return frames[max(min(1, len(frames) - 1), len(frames) // 3)]
 
 
 def keep_for_spine(files: list[dict], item: str, rows: list[dict]) -> list[dict]:
@@ -566,8 +569,11 @@ def scan(items, cache, session, throttle=0.2, limit=None, save=None):
             continue
         fresh = prev.get("isize") == isize and prev.get("checkedAt") and \
             (now - datetime.fromisoformat(prev["checkedAt"]).replace(tzinfo=timezone.utc)).days < RECHECK_DAYS
-        if fresh and prev.get("verdict") == "single" and prev.get("rule", 1) < PARSE_RULE \
+        if fresh and prev.get("verdict") == "single" and prev.get("rule", 1) < 2 \
                 and _NUMBERING_REASON.match(prev.get("reason") or ""):
+            fresh = False
+        if fresh and prev.get("verdict") == "bundle" and prev.get("rule", 1) < 3 \
+                and not any(".thumbs/" in f["name"] for f in prev.get("files") or []):
             fresh = False
         if fresh:
             continue

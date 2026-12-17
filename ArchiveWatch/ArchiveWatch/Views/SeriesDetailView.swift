@@ -399,7 +399,7 @@ struct SeriesDetailView: View {
     }
 
     private let episodeCols = Array(
-        repeating: GridItem(.fixed(380), spacing: 32), count: 3,
+        repeating: GridItem(.fixed(380), spacing: 32, alignment: .top), count: 3,
     )
 
     @ViewBuilder

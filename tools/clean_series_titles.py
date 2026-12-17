@@ -12,6 +12,7 @@ import argparse
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 import uploader_titles as U
@@ -55,6 +56,20 @@ def clean_spine(d):
     return n
 
 
+def own_pictures(d):
+    """An episode that is an archive.org item of its own shows a frame of itself when it has
+    no picture or wears the one its neighbors wear. Lock-Up had one picture on 73 episodes."""
+    eps = [e for s in d.get("seasons") or [] for e in s.get("episodes") or [] if e.get("archiveID")]
+    worn, items = Counter(e.get("stillURL") for e in eps), Counter(e["archiveID"] for e in eps)
+    n = 0
+    for e in eps:
+        a, u = e["archiveID"], e.get("stillURL")
+        if "@" not in a and items[a] == 1 and (not u or worn[u] > 1):
+            e["stillURL"] = f"https://archive.org/services/img/{a}"
+            n += 1
+    return n
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -66,7 +81,7 @@ def main():
     bare = [show_title(t).casefold() for t in names.values()]
     for f, raw in spines.items():
         d = json.loads(raw)
-        n = clean_spine(d) + drop_rejected_stills(d, rejects)
+        n = clean_spine(d) + drop_rejected_stills(d, rejects) + own_pictures(d)
         t = d.get("title") or ""
         if (c := show_title(t, alone=bare.count(show_title(t).casefold()) == 1)) != t:
             d["title"], n = c, n + 1
@@ -76,7 +91,7 @@ def main():
                 indent = None if "\n" not in raw.strip() else 2 if raw.startswith('{\n  "') else 1
                 f.write_text(json.dumps(d, ensure_ascii=False, indent=indent) + ("\n" if raw.endswith("\n") else ""),
                              encoding="utf-8")
-    print(f"[series-titles] {'would clean' if dry else 'cleaned'} {total} title(s) in {files} file(s)")
+    print(f"[series-titles] {'would clean' if dry else 'cleaned'} {total} title(s) and picture(s) in {files} file(s)")
 
 
 if __name__ == "__main__":
