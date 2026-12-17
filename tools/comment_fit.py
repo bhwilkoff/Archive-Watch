@@ -33,6 +33,17 @@ import re
 _INAPPROPRIATE = re.compile(
     r"\b(n[i1]gg|f[a4]gg|ret[a4]rd|k[i1]ke|sp[i1]c\b|ch[i1]nk|tr[a4]nny|"
     r"c[u\*]nt|raped?\b|molest|pedo|kill yourself|kys\b)", re.I)
+# Hatred with no slur in it: Holocaust denial and antisemitic conspiracy stood on thirty film
+# pages, the Army's own concentration-camp footage among them (read one by one,
+# 2026-12-17). Phrases, never a people's name: most reviews that say "Jewish" are kind.
+_HATE = re.compile(
+    r"jews? always\b|jew(?:ish)? bank(?:st)?ers?\b|jew banks|jewish (?:bosses|masters)|jewish rats|jew flu|old jew perv"
+    r"|created by the jews|propaganda by jews|kaifeng jew|commies are jews|make room for jews|wars jews|fake jews controlled"
+    r"|no holocaust|holocaust (?:hoax|myth|lie)|holohoax|dead german soldiers staged|jews would no longer run"
+    r"|zionist propaganda|zionists are bred|ashkenazi propaganda|jewish .?writing.?,|jew, ?is world citizen|exclusive pseudo-religious group"
+    r"|jewish lightning|['\"‘“]chosen['\"’”] people|white[_ ]power\b(?! structure)"
+    r"|white genocide|great replacement|muslims? invaders"
+    r"|germans were the good guys|hitler didn.?t want|hitler had no plans|hitler was (?:right|unjustly)", re.I)
 # Spam: links + promo CTAs.
 _SPAM = re.compile(
     r"(https?://|www\.|\.com\b|\.net\b|\.ru\b|click here|buy now|"
@@ -130,7 +141,7 @@ def score_review(review: dict) -> tuple[float, str]:
     body = (review.get("reviewbody") or "")
     text = (title + " . " + body).lower()
 
-    if _INAPPROPRIATE.search(text):
+    if _INAPPROPRIATE.search(text) or _HATE.search(text):
         return (-99.0, "inappropriate")
     if _SPAM.search(text):
         return (-99.0, "spam")

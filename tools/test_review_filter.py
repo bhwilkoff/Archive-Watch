@@ -72,6 +72,26 @@ for b in KEEP:
     ok = not reject(b)
     if not ok: fails += 1
     print(f"  {'ok  ' if ok else 'FAIL'}  keep  : {b[:66]}")
-total = len(REJECT) + len(KEEP)
+# Hatred without a slur (comment_fit._HATE, read from the live catalog 2026-12-17), and
+# reviews that speak of the same people and the same history, which stay.
+import comment_fit
+HATE = ["Jews A-Bomb Japan to kick of the Fake Cold War. All Wars are Jewish Banksters Wars",
+        "Hitler didn't want War and there was no Holocaust of Jews",
+        "Buchenwald Were Dead German Soldiers Staged for Propaganda by Jews in US Military",
+        "Karlotti with a Kosher K. Jews always overreach. Especially in humor!",
+        "Germany, take down Merkel! Please, act against white genocide!",
+        "Ernst Lubitsch, member of the 'chosen' people, who produced films"]
+KIND = ["Genocide of Jews was unique to Nazism, while this film is a more general attack on German militarism.",
+        "Horrible, ghastly images of Holocaust victims from the Nazi master race.",
+        "My father was lucky to get out in time to save his life, since he was JEWISH.",
+        "Some of the characters include a Jewish Bolshevist and his family, a Norwegian couple and an Irish couple.",
+        "Norma has a Jewish bracelet and shows visible support of solidarity with Jews.",
+        "Too bad they lied to so many at that time and abused the white power structure..."]
+for b, want in [(b, True) for b in HATE] + [(b, False) for b in KIND]:
+    ok = bool(comment_fit._HATE.search(b)) == want
+    if want and not comment_fit.not_a_review({"reviewtitle": "", "reviewbody": b}): ok = False
+    if not ok: fails += 1
+    print(f"  {'ok  ' if ok else 'FAIL'}  {'hate  ' if want else 'kind  '}: {b[:66]}")
+total = len(REJECT) + len(KEEP) + len(HATE) + len(KIND)
 print(f"\n{total - fails}/{total} passed")
 sys.exit(0 if fails == 0 else 1)
