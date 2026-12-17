@@ -1,4 +1,3 @@
-#if os(iOS) || os(macOS)
 import Foundation
 import Network
 
@@ -61,5 +60,19 @@ final class NetworkMonitor {
         }
         monitor.start(queue: DispatchQueue(label: "aw.network.monitor"))
     }
+
+    /// For a film that has just FAILED: without a network that says nothing about its
+    /// copy. A television is asked to play in the seconds before its Wi-Fi is back, and
+    /// trying other copies then spent them all and remembered a worse one (tvOS-DESIGN §8.0).
+    var isUp: Bool { isOnline && !NetDoor.isClosed }
+
+    /// True once there is a network, at once when there is one; false if none comes.
+    func comes(within seconds: Double = 60) async -> Bool {
+        let until = Date().addingTimeInterval(seconds)
+        while !isUp {
+            guard Date() < until, !Task.isCancelled else { return false }
+            try? await Task.sleep(for: .milliseconds(500))
+        }
+        return true
+    }
 }
-#endif

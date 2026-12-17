@@ -28,6 +28,7 @@ struct ContentView: View {
         // ended SharePlay). Resolving the FILM still waits for the catalog;
         // openDeepLinkedItem already retries across the seed→full swap.
         .task { WatchTogether.shared.listen() }
+        .task { NetworkMonitor.shared.start() }
         .preferredColorScheme(.dark)
         // Deep links (archivewatch://item/{id}, /surprise, …) from Top
         // Shelf taps and App Intents. Drop into the same inbox the App

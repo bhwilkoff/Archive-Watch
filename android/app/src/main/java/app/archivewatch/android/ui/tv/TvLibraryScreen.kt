@@ -85,25 +85,25 @@ fun TvLibraryScreen(container: AppContainer, nav: Nav) {
     var focusAfter by remember { mutableStateOf<String?>(null) }
 
     // Only the section on screen is read, and as grid rows (I3).
-    val favoritesList by produceState(ResolvedList(emptyList(), 0), dbVersion, userChanges, section) {
+    val favoritesList by produceState<ResolvedList?>(null, dbVersion, userChanges, section) {
         if (section != LibSection.Favorites) return@produceState
         val ids = container.userState.favoriteIDs()
         value = resolveListRows(ids, container.catalog.awaitDb().itemsByIDsKeyed(ids, lite = true))
     }
-    val favorites = favoritesList.rows
+    val favorites = favoritesList?.rows
     // With each card's progress, as on Home (time left and a bar).
-    val continueState by produceState<Pair<List<CatalogItem>, Map<String, app.archivewatch.android.data.WatchProgress>>>(
-        emptyList<CatalogItem>() to emptyMap(), dbVersion, userChanges, section,
+    val continueState by produceState<Pair<List<CatalogItem>, Map<String, app.archivewatch.android.data.WatchProgress>>?>(
+        null, dbVersion, userChanges, section,
     ) { if (section == LibSection.Continue) value = continueWithProgress(container) }
-    val continueWatching = continueState.first
-    val continueProgress = continueState.second
+    val continueWatching = continueState?.first
+    val continueProgress = continueState?.second.orEmpty()
     // D078 — the durable ever-watched record, not just resumable progress.
-    val historyList by produceState(ResolvedList(emptyList(), 0), dbVersion, userChanges, section) {
+    val historyList by produceState<ResolvedList?>(null, dbVersion, userChanges, section) {
         if (section != LibSection.History) return@produceState
         val ids = container.userState.history().map { it.archiveID }
         value = resolveListRows(ids, container.catalog.awaitDb().itemsByIDsKeyed(ids, lite = true))
     }
-    val history = historyList.rows
+    val history = historyList?.rows
     val playlists by produceState<List<UserPlaylist>>(emptyList(), userChanges) {
         value = container.userState.playlists()
     }
@@ -111,13 +111,15 @@ fun TvLibraryScreen(container: AppContainer, nav: Nav) {
     val firstTab = remember { FocusRequester() }
     ClaimInitialFocus(firstTab)
 
-    val items = when (section) {
+    // null until it has been read: "No favorites yet" had stood there meanwhile.
+    val read = when (section) {
         LibSection.Favorites -> favorites
         LibSection.Continue -> continueWatching
         LibSection.History -> history
         LibSection.Playlists -> emptyList()
         LibSection.WatchTogether -> emptyList()
     }
+    val items = read.orEmpty()
 
     Box(Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize()) {
@@ -188,6 +190,7 @@ fun TvLibraryScreen(container: AppContainer, nav: Nav) {
         // Watch Together and Playlists drew their own page above; falling
         // through, an empty grid printed Continue's message under the keypad.
         if (section == LibSection.WatchTogether || section == LibSection.Playlists) return@Column
+        if (read == null) return@Column
         if (items.isEmpty()) {
             TvEmpty(
                 when (section) {
@@ -231,7 +234,7 @@ fun TvLibraryScreen(container: AppContainer, nav: Nav) {
     }
     LaunchedEffect(focusAfter, history) {
         val id = focusAfter ?: return@LaunchedEffect
-        if (history.none { it.archiveID == id }) return@LaunchedEffect
+        if (history.orEmpty().none { it.archiveID == id }) return@LaunchedEffect
         repeat(12) {
             if (runCatching { tileFocus[id]?.requestFocus() }.getOrNull() != null) { focusAfter = null; return@LaunchedEffect }
             kotlinx.coroutines.delay(50)
@@ -244,13 +247,13 @@ fun TvLibraryScreen(container: AppContainer, nav: Nav) {
             detail = item.title,
             confirmLabel = "Remove",
             onConfirm = {
-                val ids = history.map { it.archiveID }
+                val ids = history.orEmpty().map { it.archiveID }
                 val i = ids.indexOf(item.archiveID)
                 focusAfter = ids.getOrNull(i + 1) ?: ids.getOrNull(i - 1)
                 removeFromHistory = null
                 scope.launch {
                     // By the STORED id: a merged-away id shows as its survivor.
-                    val stored = historyList.storedIDs(item)
+                    val stored = historyList?.storedIDs(item).orEmpty()
                     stored.forEach { container.userState.removeFromHistory(it) }
                     // And from the launcher's Continue row, which it would outlive.
                     kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {

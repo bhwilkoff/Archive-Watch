@@ -551,6 +551,7 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
         var lastRecoveryAt = 0L
         val maxRecoveries = 5
         var began = false                  // this title has shown a picture
+        var switching = false
         var watch: kotlinx.coroutines.Job? = null
         val rescue = app.archivewatch.android.data.CopyRescue(context, scope)
 
@@ -572,10 +573,25 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
 
         /** Another copy of this film, where the viewer was; [none] when there is no other. */
         fun switchCopy(none: () -> Unit) {
+            if (switching) return          // the error and the 25 s watch can both ask
+            switching = true
             val index = player.currentMediaItemIndex
-            val item = player.currentMediaItem ?: return none()
+            val item = player.currentMediaItem ?: run { switching = false; return none() }
             val pos = player.currentPosition
             scope.launch {
+                try {
+                // No network is nobody's bad copy: wait for it, then play this one.
+                if (!app.archivewatch.android.data.NetworkUp.now(context)) {
+                    if (!app.archivewatch.android.data.NetworkUp.comes(context)) return@launch none()
+                    if (player.currentMediaItem?.mediaId != item.mediaId) return@launch
+                    android.util.Log.i("AWPLAY", "network back, same copy at $pos")
+                    recoveries = 0
+                    player.seekTo(index, pos)
+                    player.prepare()
+                    player.play()
+                    armStart(player, scope, { watch }, { watch = it }, { began }) { switchCopy(::giveUp) }
+                    return@launch
+                }
                 val other = rescue.next()
                 if (player.currentMediaItem?.mediaId != item.mediaId) return@launch
                 if (other == null) return@launch none()
@@ -587,6 +603,7 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
                 player.prepare()
                 player.play()
                 armStart(player, scope, { watch }, { watch = it }, { began }) { switchCopy(::giveUp) }
+                } finally { switching = false }
             }
         }
 
@@ -602,7 +619,8 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
                 if (now - lastRecoveryAt > 90_000L) recoveries = 0
                 // A film that never started, or a file this device cannot read, is
                 // answered with another copy; one that stopped gets its own back.
-                if (!began || !recoverable || recoveries >= maxRecoveries) {
+                if (!began || !recoverable || recoveries >= maxRecoveries ||
+                    !app.archivewatch.android.data.NetworkUp.now(context)) {
                     switchCopy(::giveUp)
                     return
                 }

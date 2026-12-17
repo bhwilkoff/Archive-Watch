@@ -31,6 +31,7 @@ struct SeriesDetailView: View {
     @State private var series: Series?
     @State private var isLoading = true
     @State private var loadError = false
+    @State private var attempt = 0
     @State private var selectedSeasonIndex: Int = 0
     // Presentation is driven by the episode itself via fullScreenCover(item:)
     // — NOT a separate isPresented Bool. Holding the episode in one @State and
@@ -65,7 +66,7 @@ struct SeriesDetailView: View {
         }
         .sheet(item: $shareTarget) { ShareSheet(title: $0.title, archiveID: $0.id) }
         .sheet(item: $playlistTarget) { AddToPlaylistSheet(archiveID: $0.id) }
-        .task(id: seriesCard.archiveID) {
+        .task(id: "\(seriesCard.archiveID)-\(attempt)") {
             // Series cards use "series:<slug>" as archiveID to avoid
             // collisions with Archive identifiers. The actual per-series
             // JSON lives at /series/<slug>.json — pull the raw slug
@@ -81,7 +82,11 @@ struct SeriesDetailView: View {
             }
             isLoading = true
             loadError = false
-            let loaded = await SeriesStore.shared.load(seriesID: slug)
+            var loaded = await SeriesStore.shared.load(seriesID: slug)
+            #if DEBUG
+            // Harness door: the first answer does not come.
+            if ProcessInfo.processInfo.environment["AW_FAIL_SERIES"] != nil, attempt == 0 { loaded = nil }
+            #endif
             if let loaded {
                 series = loaded
                 selectedSeasonIndex = 0
@@ -347,6 +352,9 @@ struct SeriesDetailView: View {
                 Text("Couldn't load episodes for this series.")
                     .font(.title3)
                     .foregroundStyle(.white.opacity(0.6))
+                Button { attempt += 1 } label: { Label("Try Again", systemImage: "arrow.clockwise") }
+                    .secondaryButton()
+                    .padding(.top, 16)
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 120)

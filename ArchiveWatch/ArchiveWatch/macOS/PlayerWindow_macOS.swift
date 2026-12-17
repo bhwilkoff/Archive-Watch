@@ -782,7 +782,10 @@ struct PlayerSurface: View {
                reason, recoveryAttempts, p.currentTime().seconds)
         captionStall.detach()
         statusObs = nil
-        let pos = p.currentTime()
+        // A film that failed before its first frame stands at zero; its place is the saved one.
+        let now = p.currentTime()
+        let pos = now.isValid && now.seconds > 5 ? now
+            : savedProgress().flatMap { $0 > 5 ? CMTime(seconds: $0, preferredTimescale: 600) : nil } ?? now
         let (asset, l) = ResilientStreamLoader.makeAsset(for: url)
         loader = l
         let rebuilt = AVPlayerItem(asset: asset)
@@ -820,6 +823,13 @@ struct PlayerSurface: View {
 
     private func switchCopy(at played: Double) {
         Task { @MainActor in
+            // No network is nobody's bad copy: wait for it, then play this one.
+            if !NetworkMonitor.shared.isUp {
+                guard await NetworkMonitor.shared.comes() else { return reportUnplayable() }
+                recoveryAttempts = 0
+                fallbackToResilientMP4(reason: "network back")
+                return
+            }
             guard let other = await rescue.next() else {
                 return recoveryAttempts < Self.maxRecovery ? retrySameCopy() : reportUnplayable()
             }

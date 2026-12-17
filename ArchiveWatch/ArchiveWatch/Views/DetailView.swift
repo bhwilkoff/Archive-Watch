@@ -2562,6 +2562,25 @@ struct PlayerScreen: View {
         // met the same AV1 again and a third one streamed audio over a black
         // screen. A film that stopped in the middle gets its own copy once more
         // before that, so the resume is seamless.
+        // No network is nobody's bad copy: wait for it, then play this one.
+        if retryable, !NetworkMonitor.shared.isUp {
+            let id = activeArchiveID
+            let at = played.isFinite && played > 5 ? played : pendingSeekSeconds
+            teardownPlayer(persist: midFilm)
+            playback = .loading
+            Task { @MainActor in
+                let up = await NetworkMonitor.shared.comes()
+                guard activeArchiveID == id, player == nil, playback == .loading else { return }
+                guard up else {
+                    playback = .failed("This Apple TV isn't connected to the internet.")
+                    return
+                }
+                awdiag("AWLIFE screen=%@ network back, same copy at=%.0f", screenID, at ?? 0)
+                switchResumeSeconds = at
+                setupPlayer()
+            }
+            return
+        }
         if retryable, !midFilm, TVAssetChooser.giveUpOnRemux(of: playingFile) {
             teardownPlayer(persist: false)
             playback = .loading

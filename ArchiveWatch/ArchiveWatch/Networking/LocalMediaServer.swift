@@ -1024,6 +1024,7 @@ final class StreamPump: @unchecked Sendable {
             let stream = PumpChunk()
             setTask(nil)
             do {
+                if NetDoor.isClosed { throw URLError(.notConnectedToInternet) }
                 try await stream.run(Self.session, req,
                                      onTask: { [weak self] t in self?.setTask(t) },
                                      onData: { [weak self] data in
@@ -1093,7 +1094,8 @@ final class StreamPump: @unchecked Sendable {
             var req = URLRequest(url: target)
             req.setValue("bytes=\(lo)-\(hi)", forHTTPHeaderField: "Range")
             req.timeoutInterval = 30
-            if let (d, resp) = try? await session.data(for: req), let http = resp as? HTTPURLResponse {
+            if !NetDoor.isClosed,
+               let (d, resp) = try? await session.data(for: req), let http = resp as? HTTPURLResponse {
                 if RangeResponse.isUsable(http, requestedStart: Int64(lo)) {
                     if let final = http.url, final != origin { pins.pin(final, for: origin) }
                     return .data(d)
@@ -1346,4 +1348,19 @@ final class SystemCaptionProbe {
             }
         }
     }
+}
+
+/// Harness door: AW_NET_DOWN=<from>,<to>, seconds after launch with no network
+/// (a real box reached over Wi-Fi cannot have its Wi-Fi switched off and answer).
+enum NetDoor {
+    #if DEBUG
+    private static let down: ClosedRange<Double>? = {
+        let p = (ProcessInfo.processInfo.environment["AW_NET_DOWN"] ?? "").split(separator: ",").compactMap { Double($0) }
+        return p.count == 2 && p[0] < p[1] ? p[0]...p[1] : nil
+    }()
+    private static let launched = Date()
+    static var isClosed: Bool { down?.contains(Date().timeIntervalSince(launched)) ?? false }
+    #else
+    static var isClosed: Bool { false }
+    #endif
 }

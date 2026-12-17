@@ -113,10 +113,11 @@ sizes or opacity steps. Each screen therefore made its own:
   force quit it on the apple tv and load it again."*
 - [x] D1 Back after hours or days: the app reopens working, with the current catalog, with no force quit. All apps, Apple TV first. reported
 - [x] D2 First play: every start reaches a picture or says why, within Decision 077's 30 seconds. reported
+- [ ] B34 Apple TV series page: the synopsis starts a little right of the title's margin. seen
 - [ ] D3 Resume: at the saved place, after the app was away, and after the film's network went. reported
 - [x] D4 (code read: one other copy is tried, none for a picture the box cannot decode, never another upload, nothing remembered) A copy that fails: the next working copy plays by itself, at the same place, and is remembered. reported
 - [x] C1 iOS Clip Studio says "Saved" when saving failed; Android never shows its save error. code
-- [ ] C2 Missing loading, empty or retry states: Collections, Cartoon Mode, schedules, series errors, first search. code
+- [x] C2 Missing loading, empty or retry states: Collections, Cartoon Mode, schedules, series errors, first search. code
 - [x] C3 iOS Cartoon and channel error covers have no close button. code
 - [x] C4 Android TV player: every subtitle track shows a check. code
 - [x] C5 tvOS idle screensaver can start while someone is browsing (off by default). code
@@ -460,3 +461,14 @@ when a person could use every control on it.
 - C7 again: times written without hours read as no subtitles at all, so some of the 302 dropped
   earlier today were good; they are asked for again. Files an older builder published are
   judged too: 267 of 3,506 are bad ("you" every 30 s for silent films, unreadable text).
+
+### Tick 24: resuming without a network (D3, 1.52.2), and C2
+- A film that fails with no network now waits for it and plays the SAME copy at the same
+  place; it used to spend every other copy and remember a worse one. **Verified** with the
+  network withheld at the start: Apple TV, Google TV, iPhone (`test_57`); Mac **built**.
+- iPhone and Mac lost the place when a film failed before its first frame, and started over.
+  Fixed; iPhone **verified**. The iPhone shows a spinner while it looks, not the struck-out play symbol.
+- C2: Apple TV's series page has Try Again when its episodes do not load (**pressed**); Android
+  TV's Library no longer says "No favorites yet" before it has looked (Google TV **seen**). The
+  other pages read the catalog on the device or already say what they are doing.
+- D3 stays open for the iPhone's eight minutes away (`test_56`, running).

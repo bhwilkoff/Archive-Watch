@@ -261,6 +261,8 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
             }
         }
         if (BuildConfig.DEBUG && intent?.getBooleanExtra("aw_fail_copy", false) == true) DeepLinks.failCopies = 1
+        if (BuildConfig.DEBUG) intent?.getStringExtra("aw_net_down")?.split(",")?.mapNotNull { it.toDoubleOrNull() }
+            ?.takeIf { it.size == 2 }?.let { app.archivewatch.android.data.NetworkUp.door = it[0]..it[1] }
         if (BuildConfig.DEBUG && intent?.getBooleanExtra("aw_pd_season", false) == true) {
             app.archivewatch.android.data.PublicDomainDay.forceSeason = true
         }

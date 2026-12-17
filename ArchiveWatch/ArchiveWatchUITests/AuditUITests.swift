@@ -1273,6 +1273,58 @@ final class AuditUITests: XCTestCase {
         app.terminate()
     }
 
+    private func startFilm(_ env: [String: String]) -> Bool {
+        launch(env.merging(["AW_START_ITEM": "his_girl_friday"]) { a, _ in a })
+        let play = app.buttons.matching(NSPredicate(format: "label BEGINSWITH[c] 'Play' OR label BEGINSWITH[c] 'Resume'")).firstMatch
+        guard play.waitForExistence(timeout: 12) else { XCTFail("MISSING Play button"); return false }
+        play.tap()
+        return true
+    }
+
+    /// Eight minutes away with a film paused, then Play (tvOS-DESIGN §16): the film
+    /// goes on. The system takes the local server's socket meanwhile. Nothing is
+    /// photographed until the app is back in front.
+    func test_56_backAfterEightMinutes() {
+        baseEnv = ["AW_NO_SYNC": "1", "AW_MUTE": "1"]
+        guard startFilm([:]) else { return }
+        sleep(15)
+        app.tap(); sleep(1)
+        let pause = app.buttons["Pause"].firstMatch
+        if pause.waitForExistence(timeout: 4) { pause.tap() }
+        XCUIDevice.shared.press(.home)
+        sleep(480)
+        app.activate()
+        guard app.wait(for: .runningForeground, timeout: 15) else { return XCTFail("did not come back") }
+        sleep(3)
+        if !app.buttons["Play"].firstMatch.exists { app.tap(); sleep(1) }
+        let again = app.buttons["Play"].firstMatch
+        if again.exists { again.tap() }
+        sleep(12)
+        guard app.state == .runningForeground else { return XCTFail("closed on return") }
+        snap("back-playing")
+        sleep(6); snap("back-playing-on")
+        app.terminate()
+    }
+
+    /// Play pressed with no network: the film waits for it, at its place, and no
+    /// other copy is blamed (tvOS-DESIGN §8.0).
+    func test_57_playBeforeTheNetwork() {
+        baseEnv = ["AW_NO_SYNC": "1", "AW_MUTE": "1"]
+        guard startFilm([:]) else { return }      // a place to come back to
+        sleep(8)
+        app.tap(); sleep(1)
+        let ahead = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'forward'")).firstMatch
+        if ahead.waitForExistence(timeout: 4) { for _ in 0..<12 { ahead.tap() } }
+        sleep(14)
+        app.terminate()
+        guard startFilm(["AW_NET_DOWN": "0,55"]) else { return }
+        sleep(38)
+        snap("no-network-yet")
+        sleep(40)
+        snap("network-came-back")
+        app.terminate()
+    }
+
     // MARK: - T3 playback depth (resume, captions, PiP) on A14
 
     /// Resume: play, leave, come back. Continue Watching is the shelf that

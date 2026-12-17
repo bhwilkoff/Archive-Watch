@@ -29,6 +29,12 @@ class AppContainer(private val application: Application) {
     // back to title cards — the Android analog of the iOS -1004 storm. Shared by
     // Coil (images), catalog refresh, and editorial fetches.
     val okHttp: OkHttpClient = OkHttpClient.Builder()
+        .apply {
+            if (BuildConfig.DEBUG) addInterceptor { chain ->
+                if (app.archivewatch.android.data.NetworkUp.doorIsClosed) throw java.net.UnknownHostException("aw_net_down")
+                chain.proceed(chain.request())
+            }
+        }
         .connectTimeout(20, TimeUnit.SECONDS)
         .readTimeout(60, TimeUnit.SECONDS)
         // OkHttp's default is 5 in-flight calls PER HOST. A shelf shows 6-8

@@ -162,6 +162,15 @@ struct EpisodePlayerScreen: View {
         teardownPlayer(finalPersist: midEpisode)
         playback = .loading
         Task { @MainActor in
+            // No network is nobody's bad copy: wait for it, then play this one.
+            if !NetworkMonitor.shared.isUp {
+                let up = await NetworkMonitor.shared.comes()
+                guard currentEpisode == episode, player == nil, playback == .loading else { return }
+                guard up else { playback = .failed("This Apple TV isn't connected to the internet."); return }
+                audioSyncResume = at
+                setupPlayer(for: episode)
+                return
+            }
             let other = midEpisode && !retried ? nil : await rescue.next()
             guard currentEpisode == episode, player == nil, playback == .loading else { return }
             if let other { otherCopy = other }

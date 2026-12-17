@@ -932,6 +932,7 @@ struct PlayerView: UIViewControllerRepresentable {
         private func reportUnplayable(_ detail: String?) {
             guard !didReportUnplayable else { return }
             didReportUnplayable = true
+            hideBusy()
             loadWatchdog?.cancel(); loadWatchdog = nil
             player?.pause()
             // Say what is true — and a film that PLAYED for minutes and then
@@ -1129,13 +1130,13 @@ struct PlayerView: UIViewControllerRepresentable {
         /// as a matter of course — that is the entire reason Decision 021
         /// exists — so one retry was never a policy. It was an accident of the
         /// captioned path being the one this code was written for.
-        private func recoverThroughLoader() {
+        private func recoverThroughLoader(at place: CMTime? = nil) {
             guard !recoveryExhausted, let url = fallbackVideoURL, let player else { return }
             recoveryAttempts += 1
             fallbackWork?.cancel(); fallbackWork = nil
             statusObs = nil
             captionStall.detach()
-            let pos = player.currentTime()
+            let pos = place ?? whereTheyAre
             let (asset, ldr) = ResilientStreamLoader.makeAsset(for: url)
             loader = ldr
             let rebuilt = AVPlayerItem(asset: asset)
@@ -1159,6 +1160,7 @@ struct PlayerView: UIViewControllerRepresentable {
         private func armRecovery(on item: AVPlayerItem) {
             statusObs = item.observe(\.status, options: [.new]) { [weak self] it, _ in
                 MainActor.assumeIsolated {
+                    if it.status == .readyToPlay { self?.hideBusy() }
                     if it.status == .failed { self?.scheduleRecovery() }
                 }
             }
@@ -1188,15 +1190,52 @@ struct PlayerView: UIViewControllerRepresentable {
             }
         }
 
+        /// Where the film is, or where it was about to start: a film that failed before
+        /// its first frame stands at zero, and recovering there lost the saved place.
+        private var whereTheyAre: CMTime {
+            let now = player?.currentTime() ?? .zero
+            if now.isValid, now.seconds > 5 { return now }
+            return savedProgress().flatMap { $0 > 10 ? CMTime(seconds: $0, preferredTimescale: 600) : nil } ?? .zero
+        }
+
+        private weak var busy: UIActivityIndicatorView?
+
+        /// A spinner in place of the system's struck-out play symbol, which says the
+        /// film is broken while we are still looking for a copy or a network.
+        private func showBusy() {
+            guard busy == nil, let vc = playerVC, let over = vc.contentOverlayView else { return }
+            player?.replaceCurrentItem(with: nil)
+            let spin = UIActivityIndicatorView(style: .large)
+            spin.color = .white
+            spin.translatesAutoresizingMaskIntoConstraints = false
+            over.addSubview(spin)
+            NSLayoutConstraint.activate([spin.centerXAnchor.constraint(equalTo: over.centerXAnchor),
+                                         spin.centerYAnchor.constraint(equalTo: over.centerYAnchor)])
+            spin.startAnimating()
+            busy = spin
+        }
+
+        private func hideBusy() { busy?.removeFromSuperview(); busy = nil }
+
         /// Play another copy of this film, where the viewer was; `none` when there is no other.
         private func switchCopy(none: @escaping @MainActor () -> Void) {
             guard !switching else { return }
             switching = true
             let id = archiveID
-            let at = player?.currentTime() ?? .zero
+            let at = whereTheyAre
+            showBusy()
             Task { @MainActor [weak self] in
+                // No network is nobody's bad copy: wait for it, then play this one.
+                let wasDown = !NetworkMonitor.shared.isUp
+                if wasDown, await NetworkMonitor.shared.comes() {
+                    guard let self else { return }
+                    self.switching = false
+                    self.recoveryAttempts = 0
+                    if self.archiveID == id { self.recoverThroughLoader(at: at) }
+                    return
+                }
                 guard let self else { return }
-                let other = await self.rescue.next()
+                let other = wasDown ? nil : await self.rescue.next()
                 self.switching = false
                 guard self.archiveID == id, let player = self.player else { return }
                 guard let other else { return none() }
@@ -1207,9 +1246,7 @@ struct PlayerView: UIViewControllerRepresentable {
                 let (asset, ldr) = ResilientStreamLoader.makeAsset(for: other)
                 self.loader = ldr
                 let item = AVPlayerItem(asset: asset)
-                let resume = at.seconds > 5 ? at
-                    : self.savedProgress().flatMap { $0 > 10 ? CMTime(seconds: $0, preferredTimescale: 600) : nil }
-                self.swap(to: item, resumingAt: resume ?? .zero, on: player)
+                self.swap(to: item, resumingAt: at, on: player)
                 self.armRecovery(on: item)
                 self.watchForUnplayable(item)
                 DispatchQueue.main.asyncAfter(deadline: .now() + 40) { [weak self] in

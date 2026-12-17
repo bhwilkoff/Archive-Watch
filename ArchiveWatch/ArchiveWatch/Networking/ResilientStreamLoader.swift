@@ -621,6 +621,7 @@ final class ResilientStreamLoader: NSObject, AVAssetResourceLoaderDelegate, @unc
             // (loadTracks) failed before any byte-range request could fail over.
             let target = queue.sync { currentTarget() }
             do {
+                if NetDoor.isClosed { throw URLError(.notConnectedToInternet) }
                 let response: URLResponse
                 if Self.hedgeProbe {
                     let candidates = queue.sync { probeCandidates() }
@@ -889,6 +890,7 @@ final class ResilientStreamLoader: NSObject, AVAssetResourceLoaderDelegate, @unc
             // is better finished than re-begun. Decision 034's rule stands:
             // rotate on hard errors only.
             do {
+                if NetDoor.isClosed { throw URLError(.notConnectedToInternet) }
                 try await stream.run(session, req)
                 offset += Int64(stream.delivered)
                 if stream.delivered > 0 {
