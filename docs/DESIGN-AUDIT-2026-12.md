@@ -113,7 +113,9 @@ sizes or opacity steps. Each screen therefore made its own:
   episode's, every old id still opens). Apply it to the files once tv-canonical 49953983397 lands.
 - [x] B38 Google TV, Fire TV and Android phone: a show's page had no Play button.
 - [x] B39 Google TV's and the phone's Collections were text cards; the Apple TV's show their films.
-- [ ] B41 A to Z starts with every title in quotation marks (613 of them).
+- [x] B41 A to Z began with 613 titles in quotation marks, and filed 5,500 under The, A and An.
+- [ ] B42 A modern home video dated 1929 is offered among the 1920s ("Abandoned", billspraguefilm):
+  the date is its uploader's. Look for others whose own footage contradicts an early date.
 - [x] B40 Android: a viewer who left during a catalog download kept the old catalog for another day,
   every day. The Google TV held one 25 days old.
 
@@ -563,3 +565,11 @@ when a person could use every control on it.
 - Every poster grid on Google TV cut the top off a focused first row. **Verified** on three pages.
 - Four members' lists were private labels ("new", "nasa", "space1", "10mnts docs"). The harvest's
   name rule refuses them now; gone from the apps at the next publish. **Fixed only**.
+
+### Tick 33: A to Z is an index (B41, 1.52.11; iOS-DESIGN §4.2d)
+- A title is filed at its first word, past quotation marks and past The, A and An; numbers and other
+  alphabets follow Z, both ways. The same SQL in Swift and Kotlin, and the same list in memory for shows,
+  search and playlists; `test_title_order` runs all of it. **Verified** on the Apple TV (Movies and
+  TV Shows) and the Google TV (A to Z, Z to A); phones, iPad, Mac and Fire TV **built**.
+- For E1 and E2: Roku and the web still sort by the plain string.
+- Eight titles began with what a cut left ("/ 67th Annual ..."); cleaned at the next publish.

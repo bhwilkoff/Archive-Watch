@@ -54,9 +54,9 @@ struct PlaylistDetailView: View {
         switch sort {
         case .myOrder: films
         case .alphabetical:
-            films.sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
+            TitleOrder.sorted(films, title: \.title)
         case .reverseAlphabetical:
-            films.sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedDescending }
+            TitleOrder.sorted(films, descending: true, title: \.title)
         case .newest: films.sorted { ($0.year ?? Int.min) > ($1.year ?? Int.min) }
         case .oldest: films.sorted { ($0.year ?? Int.max) < ($1.year ?? Int.max) }
         }

@@ -127,6 +127,7 @@ def _director_tail(t, director):
 def clean(title, it):
     """-> the title without what its uploader added."""
     t = re.sub(r"\s+", " ", title or "").strip()
+    t = re.sub(r"^[&/)\],;:]+\s*(?=\w)", "", t)   # what a cut left in front: "/ 67th Annual ..."
     n = _NUMBER_ONLY.fullmatch(t)
     if n:
         if any((c or "").lower().startswith("prelinger") for c in it.get("collections") or []):

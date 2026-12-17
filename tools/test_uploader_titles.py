@@ -32,6 +32,8 @@ CASES = [
     ("PRIVATE SNAFU WWII CARTOON \" A FEW QUICK FACTS ABOUT FEAR \" 95904a", P, "Private Snafu WWII Cartoon \"A Few Quick Facts About Fear\""),
     ("Fundamentals of Radioactivity “ the Radioisotope Part 1 ” 88744", P, "Fundamentals of Radioactivity “The Radioisotope Part 1”"),
     ("Home Movies: Croft Collection: : In Church", {}, "Home Movies: Croft Collection: In Church"),
+    ("/ 67th Annual Tournament of Roses Parade Home Movie", {}, "67th Annual Tournament of Roses Parade Home Movie"),
+    (") Comercial oficial do Icegurt", {}, "Comercial oficial do Icegurt"),
     ("THE REMARKABLE MRS HAWK", {}, "The Remarkable Mrs Hawk"),
     ("US EVA 47-1 of 5 610345", {"collections": ["nasa"], "archiveID": "US_EVA_47-1_of_5_610345.mxf"}, "US EVA 47-1 of 5"),
     ("ISS-Downlink-Video Tingle-working-on-LMM-Test-Target DL-5 2018 017 1018 608281",

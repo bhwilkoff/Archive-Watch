@@ -46,9 +46,9 @@ struct TVShowsView: View {
                 Catalog.Item.ratedBefore(a, b) ?? ((a.episodesCount ?? 0) > (b.episodesCount ?? 0))
             }
         case .alphabetical:
-            return pool.sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
+            return TitleOrder.sorted(pool, title: \.title)
         case .reverseAlphabetical:
-            return pool.sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedDescending }
+            return TitleOrder.sorted(pool, descending: true, title: \.title)
         case .newest:
             return pool.sorted { ($0.year ?? 0) > ($1.year ?? 0) }
         case .oldest:

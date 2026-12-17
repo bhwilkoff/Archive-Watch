@@ -76,6 +76,13 @@ final class CatalogDB {
     private let handle: OpaquePointer
     private let decoder = JSONDecoder()
 
+    /// Where a title stands in A to Z: at its first word, past a quotation mark or a bracket,
+    /// and past The, A or An, as a library files it. 613 titles stood ahead of A for a quotation
+    /// mark and 5,500 under T and A for an article. The same text in Swift and Kotlin
+    /// (tools/test_title_order.py). Numbers and other alphabets follow, both ways:
+    /// A to Z opens on A, not on 400 reel numbers.
+    static let titleOrder = #"(CASE WHEN LTRIM(i.title, ' "''“”‘’«»([¡¿.…,#!*-') LIKE 'the %' THEN LTRIM(SUBSTR(LTRIM(i.title, ' "''“”‘’«»([¡¿.…,#!*-'), 5), ' "''“”‘’(') WHEN LTRIM(i.title, ' "''“”‘’«»([¡¿.…,#!*-') LIKE 'an %' THEN LTRIM(SUBSTR(LTRIM(i.title, ' "''“”‘’«»([¡¿.…,#!*-'), 4), ' "''“”‘’(') WHEN LTRIM(i.title, ' "''“”‘’«»([¡¿.…,#!*-') LIKE 'a %' THEN LTRIM(SUBSTR(LTRIM(i.title, ' "''“”‘’«»([¡¿.…,#!*-'), 3), ' "''“”‘’(') ELSE LTRIM(i.title, ' "''“”‘’«»([¡¿.…,#!*-') END)"#
+
     /// `reverseAlphabetical` (Z–A) because a 400-row grid is a long swipe from
     /// the bottom (a viewer, 2026-10-25). Raw values are the persisted choice
     /// (`SortMemory`), so they never change once shipped.
@@ -95,13 +102,9 @@ final class CatalogDB {
         case .popular:
             return list                     // already in the query's own order
         case .alphabetical:
-            return list.sorted {
-                $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending
-            }
+            return TitleOrder.sorted(list, title: \.title)
         case .reverseAlphabetical:
-            return list.sorted {
-                $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedDescending
-            }
+            return TitleOrder.sorted(list, descending: true, title: \.title)
         case .newest:
             return list.sorted { ($0.year ?? Int.min) > ($1.year ?? Int.min) }
         case .oldest:
@@ -844,8 +847,8 @@ final class CatalogDB {
                 """
         // Ties end at the id: a page boundary inside a tied year may otherwise
         // repeat one film and skip another.
-        case .alphabetical:        order = "i.title COLLATE NOCASE ASC, i.year ASC, i.archiveID"
-        case .reverseAlphabetical: order = "i.title COLLATE NOCASE DESC, i.year ASC, i.archiveID"
+        case .alphabetical:        order = "\(Self.titleOrder) NOT GLOB '[A-Za-z]*', \(Self.titleOrder) COLLATE NOCASE ASC, i.title COLLATE NOCASE ASC, i.year ASC, i.archiveID"
+        case .reverseAlphabetical: order = "\(Self.titleOrder) NOT GLOB '[A-Za-z]*', \(Self.titleOrder) COLLATE NOCASE DESC, i.title COLLATE NOCASE DESC, i.year ASC, i.archiveID"
         case .newest:       order = "i.year DESC, COALESCE(i.popularityScore, 0) DESC, i.archiveID"
         // SQLite orders NULL FIRST on ASC, so "Oldest" led with year-less
         // rows — page one was modern items with no year rather than the oldest

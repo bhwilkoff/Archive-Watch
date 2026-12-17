@@ -77,9 +77,9 @@ object PlaylistOrder {
      *  film with no year goes last either way. */
     fun <T> sortedFilms(films: List<T>, sort: PlaylistSort, item: (T) -> CatalogItem): List<T> = when (sort) {
         PlaylistSort.MY_ORDER -> films
-        PlaylistSort.ALPHABETICAL -> films.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { item(it).title })
+        PlaylistSort.ALPHABETICAL -> TitleOrder.sorted(films) { item(it).title }
         PlaylistSort.REVERSE_ALPHABETICAL ->
-            films.sortedWith(compareByDescending(String.CASE_INSENSITIVE_ORDER) { item(it).title })
+            TitleOrder.sorted(films, descending = true) { item(it).title }
         PlaylistSort.NEWEST -> films.sortedByDescending { item(it).year ?: Int.MIN_VALUE }
         PlaylistSort.OLDEST -> films.sortedBy { item(it).year ?: Int.MAX_VALUE }
     }

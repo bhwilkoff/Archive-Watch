@@ -28,6 +28,13 @@ class CatalogDatabase private constructor(
     private val mutex = Mutex()
 
     companion object {
+        /** Where a title stands in A to Z: at its first word, past a quotation mark or a bracket,
+         *  and past The, A or An, as a library files it. 613 titles stood ahead of A for a quotation
+         *  mark and 5,500 under T and A for an article. The same text in Swift and Kotlin
+         *  (tools/test_title_order.py). Numbers and other alphabets follow, both ways:
+         *  A to Z opens on A, not on 400 reel numbers. */
+        internal const val TITLE_ORDER = """(CASE WHEN LTRIM(i.title, ' "''“”‘’«»([¡¿.…,#!*-') LIKE 'the %' THEN LTRIM(SUBSTR(LTRIM(i.title, ' "''“”‘’«»([¡¿.…,#!*-'), 5), ' "''“”‘’(') WHEN LTRIM(i.title, ' "''“”‘’«»([¡¿.…,#!*-') LIKE 'an %' THEN LTRIM(SUBSTR(LTRIM(i.title, ' "''“”‘’«»([¡¿.…,#!*-'), 4), ' "''“”‘’(') WHEN LTRIM(i.title, ' "''“”‘’«»([¡¿.…,#!*-') LIKE 'a %' THEN LTRIM(SUBSTR(LTRIM(i.title, ' "''“”‘’«»([¡¿.…,#!*-'), 3), ' "''“”‘’(') ELSE LTRIM(i.title, ' "''“”‘’«»([¡¿.…,#!*-') END)"""
+
         /** The identifier in an archive.org / archivewatch.org details,
          *  download or embed link, or null (the web's ArchiveAddress). */
         fun archiveIdFromLink(text: String): String? =
@@ -83,8 +90,8 @@ class CatalogDatabase private constructor(
                     demote + "$r IS NULL, $r DESC, COALESCE(i.imdbVotes, 0) DESC, " +
                         "COALESCE(i.episodesCount, 0) DESC, i.title COLLATE NOCASE ASC"
                 }
-                BrowseSort.ALPHABETICAL -> "i.title COLLATE NOCASE ASC, i.year ASC, i.archiveID"
-                BrowseSort.REVERSE_ALPHABETICAL -> "i.title COLLATE NOCASE DESC, i.year ASC, i.archiveID"
+                BrowseSort.ALPHABETICAL -> "$TITLE_ORDER NOT GLOB '[A-Za-z]*', $TITLE_ORDER COLLATE NOCASE ASC, i.title COLLATE NOCASE ASC, i.year ASC, i.archiveID"
+                BrowseSort.REVERSE_ALPHABETICAL -> "$TITLE_ORDER NOT GLOB '[A-Za-z]*', $TITLE_ORDER COLLATE NOCASE DESC, i.title COLLATE NOCASE DESC, i.year ASC, i.archiveID"
                 // Ties end at the id, or a page boundary can repeat one film and skip another.
                 BrowseSort.NEWEST -> "i.year DESC, COALESCE(i.popularityScore, 0) DESC, i.archiveID"
                 // `i.year IS NULL` first: SQLite sorts NULL FIRST on ASC, so plain

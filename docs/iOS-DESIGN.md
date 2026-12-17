@@ -441,6 +441,10 @@ the film Detail and the series page show "IMDb 7.8" in their meta line, or
 "TVmaze 8.9" for a series IMDb does not rate; archive.org's reviewers keep the
 community row.
 
+4.2d **A to Z is an index, not a string sort** (2026-12-16, Apple and Android; one rule, `titleOrder`). A
+title is filed at its first word, past a quotation mark and past The, A or An; numbers follow Z, in
+both directions.
+
 4.3b **A playlist plays.** Owner, 2026-11-04: *"I'd like for it to be easy to set up
 playlists as 'Series' that you want to play through. I'd also like to add the
 ability to 'shuffle' the playlist to allow it to play in any order."* The same rule
