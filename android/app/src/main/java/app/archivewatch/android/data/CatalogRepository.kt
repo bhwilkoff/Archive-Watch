@@ -43,6 +43,10 @@ class CatalogRepository(
     }
 
     private val dbFile: File get() = File(context.filesDir, "catalog.sqlite")
+    /** Changes with the catalog on disk. */
+    val stamp: Long get() = dbFile.lastModified()
+    /** The whole catalog, not the starter the app carries. */
+    val isWhole: Boolean get() = etagFile.exists()
     private val etagFile: File get() = File(context.filesDir, "catalog.etag")
     private val lastCheckFile: File get() = File(context.filesDir, "catalog.lastcheck")
 

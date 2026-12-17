@@ -159,8 +159,14 @@ or tvOS rule, that inversion is deliberate — do not "harmonize" them.
   removing chrome). Poster fallback chain per contract §8: `posterURL` →
   `https://archive.org/services/img/{id}`. Stable `key`s on every
   LazyGrid/LazyRow.
-
 **A pasted archive.org link opens what it points at** (2026-09-26): an archive.org or archivewatch.org `details`/`download`/`embed` link typed or pasted into Search returns the film we keep, or the film a merged upload became (`item_aliases`), and otherwise nothing — never a guess. One rule in the shared search query (`CatalogDB.search` / `CatalogDatabase.search`, parser `ArchiveLink` / `archiveIdFromLink`), the same table as the web (WEB-DESIGN §4.3b).
+
+**§4.1d Home is there when the app opens (phone and TV; owner's audit, 2026-12-16).** The Home
+chosen at the last launch is drawn at once, from a file, and stays for the visit: the next one is
+worked out behind it, for the next launch, and is never swapped in front of the viewer. Read live
+over it: Continue Watching, Tonight for today's date, and whether each title is still in the
+catalog. It is not used when a setting that chooses films has changed, or when the public-domain
+year has turned. Measured on a Google TV with a release build: 8.6 s to Home before, 5.8 s after.
 
 **"Something wrong with this film?"** (2026-09-26, from the Orphaned Films research): a quiet way to report a wrong match, synopsis, a film that will not play, or a rights question. It opens a pre-filled GitHub issue form (`.github/ISSUE_TEMPLATE/film-problem.yml`) carrying only the film id and where it was seen — nothing is sent until the viewer submits it, and it needs no server. Phones, tablets, Mac and web open the form; a television shows it as a QR code for the phone. Never a primary control: a menu item or a closing link.
 

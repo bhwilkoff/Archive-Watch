@@ -102,7 +102,7 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] B31 "Cartoons", "Cartoon Mode" and "Cartoons!" are one place (C6). seen
 - [x] B27 Apple TV Settings: the rows run wider than the page title's margin. seen
 - [x] B28 Cast who play themselves read twice ("Ozzie Nelson / Ozzie Nelson"). seen
-- [ ] B35 Android: Home is worked out from nothing at every launch, and a Google TV shows "Loading the archive…" for about four of its 8.5 seconds. Draw the last Home at once (saved to disk, Continue Watching read live), work out the next one behind it for the NEXT launch, and never swap it in front of the viewer. `rememberHomePayload`, HomeScreen.kt. measured
+- [x] B35 Android: Home is worked out from nothing at every launch, and a Google TV shows "Loading the archive…" for about four of its 8.5 seconds. Draw the last Home at once (saved to disk, Continue Watching read live), work out the next one behind it for the NEXT launch, and never swap it in front of the viewer. `rememberHomePayload`, HomeScreen.kt. measured
 - [x] B25 Android TV: Home took 16 to 30 s to appear on the Google TV and Channels as long (debug build; 6.3 s of it opening the catalog). Measure the release build before judging it. seen
 
 ### C. States and honesty
@@ -491,3 +491,10 @@ when a person could use every control on it.
 - `./gradlew assembleGoogleTiming` builds what a viewer installs beside the real app, signed
   with the debug key, for this and for an R8 smoke test. Never uploaded.
 - B35 is the fix for what is left. Not started.
+
+### Tick 27: Home is there when Android opens (B35, 1.52.4; ANDROID-DESIGN §4.1d)
+- The last Home is drawn at once and the next is prepared behind it. Google TV, release build:
+  Home by 5.4 to 6.3 s, from 8.1 to 9.3, no "Loading the archive…", and the same page 12 s later.
+  Pixel **seen** too, Continue Watching in its place from the first frame. **Verified**.
+- C7 live: 181 of the good subtitle tracks dropped on 2026-12-16 are back, 243 bad ones published
+  long ago are gone, 3,444 in all; Moulin Rouge no longer offers another film's.
