@@ -6,14 +6,12 @@
   "title": "Young Eagles",
   "yearStart": 1934,
   "yearEnd": null,
-  "overview": "Lt. Robert Banks (Charles Rogers) shoots down and captures a German ace and is betrayed by the woman he loves.",
-  "posterURL": "https://image.tmdb.org/t/p/w780/c3hLJ0AjSGfaytAREd804Po4WGr.jpg",
-  "backdropURL": "https://image.tmdb.org/t/p/w1280/24RT0pbwaeasbEs94jb1LENvI37.jpg",
-  "genres": [
-    "Drama"
-  ],
+  "overview": null,
+  "posterURL": "https://archive.org/services/img/chapter-01-the-crash",
+  "backdropURL": null,
+  "genres": [],
   "networks": [],
-  "creator": "William A. Wellman",
+  "creator": null,
   "seasons": [
     {
       "seasonNumber": 1,
@@ -252,25 +250,6 @@
   "episodesCount": 12,
   "canonicalEpisodesCount": null,
   "tvdbID": null,
-  "artworkSource": "tmdb",
-  "cast": [
-    {
-      "name": "Charles 'Buddy' Rogers",
-      "character": null,
-      "order": 0,
-      "profilePath": "/gE4DZo9Z4FXxsC4bt1ixXztBkUj.jpg"
-    },
-    {
-      "name": "Jean Arthur",
-      "character": null,
-      "order": 1,
-      "profilePath": "/h46KhIQOOMPUMIdGNSN3A4zwcGQ.jpg"
-    },
-    {
-      "name": "Paul Lukas",
-      "character": null,
-      "order": 2,
-      "profilePath": "/uPN8hpMtacoFylb0Ez9j800bilZ.jpg"
-    }
-  ]
+  "artworkSource": "archive",
+  "cast": []
 }

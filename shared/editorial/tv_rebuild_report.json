@@ -229,12 +229,12 @@
    "matched": true,
    "canonEps": 156,
    "ourItems": 125,
-   "mappedEps": 119,
-   "extras": 6,
+   "mappedEps": 120,
+   "extras": 5,
    "repicked": 0,
    "deadItems": 0,
    "repickSkipped": 0,
-   "bundles": 3,
+   "bundles": 2,
    "availableEps": 125,
    "kinds": [
     "series"
@@ -4797,6 +4797,43 @@
    ]
   },
   {
+   "slug": "down-to-earth-with-zac-efron-2020",
+   "tvmazeID": 48866,
+   "title": "Down to Earth with Zac Efron",
+   "matched": true,
+   "canonEps": 16,
+   "ourItems": 4,
+   "mappedEps": 0,
+   "extras": 4,
+   "repicked": 0,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 0,
+   "availableEps": 4,
+   "kinds": [
+    "orphan-episode"
+   ],
+   "mergedFrom": 1,
+   "consumedRefs": [
+    {
+     "kind": "orphan-episode",
+     "ref": "jsc2022m000164_Down_to_Earth_S2_E5_A_New_Chapter"
+    },
+    {
+     "kind": "orphan-episode",
+     "ref": "jsc2022m000159_Down_to_Earth_S2_E4_Adapt"
+    },
+    {
+     "kind": "orphan-episode",
+     "ref": "jsc2022m000235_Down_to_Earth_S2_E6_Leaving_Home"
+    },
+    {
+     "kind": "orphan-episode",
+     "ref": "jsc2023m000088_Down_to_Earth_S2_E8_Homecoming"
+    }
+   ]
+  },
+  {
    "slug": "beat-the-clock-1950",
    "tvmazeID": 77798,
    "title": "Beat the Clock",
@@ -5422,6 +5459,31 @@
     {
      "kind": "series",
      "ref": "the-islanders-1960"
+    }
+   ]
+  },
+  {
+   "slug": "the-judy-garland-show-1963",
+   "tvmazeID": 14905,
+   "title": "The Judy Garland Show",
+   "matched": true,
+   "canonEps": 26,
+   "ourItems": 2,
+   "mappedEps": 1,
+   "extras": 1,
+   "repicked": 0,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 0,
+   "availableEps": 2,
+   "kinds": [
+    "series"
+   ],
+   "mergedFrom": 1,
+   "consumedRefs": [
+    {
+     "kind": "series",
+     "ref": "the-judy-garland-show-1963"
     }
    ]
   },
@@ -6138,31 +6200,6 @@
    ]
   },
   {
-   "slug": "the-judy-garland-show-1963",
-   "tvmazeID": 14905,
-   "title": "The Judy Garland Show",
-   "matched": true,
-   "canonEps": 26,
-   "ourItems": 1,
-   "mappedEps": 1,
-   "extras": 0,
-   "repicked": 0,
-   "deadItems": 0,
-   "repickSkipped": 0,
-   "bundles": 0,
-   "availableEps": 1,
-   "kinds": [
-    "series"
-   ],
-   "mergedFrom": 1,
-   "consumedRefs": [
-    {
-     "kind": "series",
-     "ref": "the-judy-garland-show-1963"
-    }
-   ]
-  },
-  {
    "slug": "the-second-hundred-years-1967",
    "tvmazeID": 17413,
    "title": "The Second Hundred Years",
@@ -6574,11 +6611,11 @@
    ]
   },
   {
-   "slug": "inside-the-big-east-2005",
-   "tvmazeID": 11255,
-   "title": "Inside the Big East",
+   "slug": "the-big-case-2026",
+   "tvmazeID": 96361,
+   "title": "The Big Case",
    "matched": true,
-   "canonEps": 7,
+   "canonEps": 24,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -9289,11 +9326,11 @@
    ]
   },
   {
-   "slug": "franklin-2025",
-   "tvmazeID": 84366,
+   "slug": "franklin-2024",
+   "tvmazeID": 74480,
    "title": "Franklin",
    "matched": true,
-   "canonEps": 6,
+   "canonEps": 8,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -9361,11 +9398,11 @@
    ]
   },
   {
-   "slug": "life-on-mars-2006",
-   "tvmazeID": 850,
+   "slug": "life-on-mars-2008",
+   "tvmazeID": 945,
    "title": "Life on Mars",
    "matched": true,
-   "canonEps": 16,
+   "canonEps": 17,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -9529,11 +9566,11 @@
    ]
   },
   {
-   "slug": "tvf-pitchers-2015",
-   "tvmazeID": 7329,
-   "title": "TVF Pitchers",
+   "slug": "tv-systrar-2021",
+   "tvmazeID": 50970,
+   "title": "Två systrar",
    "matched": true,
-   "canonEps": 10,
+   "canonEps": 8,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -9649,11 +9686,11 @@
    ]
   },
   {
-   "slug": "ghostwriter-2019",
-   "tvmazeID": 43788,
+   "slug": "ghostwriter-1992",
+   "tvmazeID": 15727,
    "title": "Ghostwriter",
    "matched": true,
-   "canonEps": 39,
+   "canonEps": 74,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -10465,11 +10502,11 @@
    ]
   },
   {
-   "slug": "misery-loves-company-1995",
-   "tvmazeID": 37170,
-   "title": "Misery Loves Company",
+   "slug": "the-misery-index-2019",
+   "tvmazeID": 43103,
+   "title": "The Misery Index",
    "matched": true,
-   "canonEps": 8,
+   "canonEps": 49,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -11305,11 +11342,11 @@
    ]
   },
   {
-   "slug": "a-league-of-their-own-2022",
-   "tvmazeID": 46094,
+   "slug": "a-league-of-their-own-2010",
+   "tvmazeID": 3983,
    "title": "A League of Their Own",
    "matched": true,
-   "canonEps": 8,
+   "canonEps": 192,
    "ourItems": 0,
    "mappedEps": 0,
    "extras": 0,
@@ -12143,6 +12180,30 @@
      "ref": "les-enquetes-du-commissaire-maigret"
     }
    ]
+  },
+  {
+   "slug": "defenders-of-the-earth-1986",
+   "tvmazeID": 4474,
+   "title": "Defenders of the Earth",
+   "matched": true,
+   "canonEps": 65,
+   "ourItems": 1,
+   "mappedEps": 0,
+   "extras": 1,
+   "repicked": 0,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 0,
+   "kinds": [
+    "single"
+   ],
+   "mergedFrom": 1,
+   "consumedRefs": [
+    {
+     "kind": "single",
+     "ref": "defenders-of-the-earth-s-01-e-01-escape-from-mongo"
+    }
+   ]
   }
  ],
  "reclassifyArchiveIDs": [
@@ -12403,7 +12464,8 @@
   "muddling-through-complete-series",
   "les-cinq-dernieres-minutes",
   "101-dalmatians-the-series_202608",
-  "les-enquetes-du-commissaire-maigret"
+  "les-enquetes-du-commissaire-maigret",
+  "defenders-of-the-earth-s-01-e-01-escape-from-mongo"
  ],
  "orphanSeriesSlugs": [],
  "unmatched": [
@@ -12478,7 +12540,7 @@
    "ref": "court-of-last-resort-1960"
   },
   {
-   "title": "CRUSADE IN THE PACIFIC",
+   "title": "Crusade in the Pacific",
    "year": null,
    "items": 4,
    "kind": "series",
@@ -12513,7 +12575,7 @@
    "ref": "fifties-television-1960"
   },
   {
-   "title": "Follow that Man (Man against Crime",
+   "title": "Follow that Man (Man against Crime)",
    "year": 1953,
    "items": 3,
    "kind": "series",
@@ -14242,27 +14304,6 @@
    "ref": "399027main_Einsteins_Cosmic_Speed_Limit_320x240"
   },
   {
-   "title": "jsc2022m000164 Down to Earth",
-   "year": 2022,
-   "items": 1,
-   "kind": "orphan-episode",
-   "ref": "jsc2022m000164_Down_to_Earth_S2_E5_A_New_Chapter"
-  },
-  {
-   "title": "jsc2022m000159 Down to Earth",
-   "year": 2022,
-   "items": 1,
-   "kind": "orphan-episode",
-   "ref": "jsc2022m000159_Down_to_Earth_S2_E4_Adapt"
-  },
-  {
-   "title": "jsc2022m000235 Down to Earth",
-   "year": 2022,
-   "items": 1,
-   "kind": "orphan-episode",
-   "ref": "jsc2022m000235_Down_to_Earth_S2_E6_Leaving_Home"
-  },
-  {
    "title": "06 xx Die Deutsche Wochenschau OKW Monatsbildbericht",
    "year": 1940,
    "items": 1,
@@ -14289,13 +14330,6 @@
    "items": 1,
    "kind": "orphan-episode",
    "ref": "RSS_307963main_IBEXGlobalImager320x240Podcast"
-  },
-  {
-   "title": "jsc2023m000088 Down to Earth",
-   "year": 2023,
-   "items": 1,
-   "kind": "orphan-episode",
-   "ref": "jsc2023m000088_Down_to_Earth_S2_E8_Homecoming"
   },
   {
    "title": "Lucy meets John Wayne",
@@ -23662,6 +23696,34 @@
    "items": 1,
    "kind": "single",
    "ref": "so-haunt-me-1992-christmas-special"
+  },
+  {
+   "title": "Ultraman: The Ultimate Hero",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "ultraman-powered-episode-3-a-quartet-of-creatures"
+  },
+  {
+   "title": "Chips 1x 17 ( Hitch Hicking Hitch)",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "chips-1x-17-hitch-hicking-hitch"
+  },
+  {
+   "title": "Richie Rich & Scooby Doo Show",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "the-richie-rich-scooby-doo-show-ep-1"
+  },
+  {
+   "title": "Unbeatable Banzuke 2008 S01",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "unbeatable-banzuke-s-01-e-01"
   }
  ]
 }

@@ -5623,7 +5623,31 @@
       "schema": 4,
       "omdb_type": "series",
       "title": "Your Hit Parade"
+    },
+    "tt12585152": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BODg1YzdmYTUtNThmOC00YmI1LTkxYjktNTJlZjIwNThhY2FmXkEyXkFqcGc@._V1_QL75_UY562_CR35,0,380,562_.jpg",
+      "imdb_rating": 8.0,
+      "imdb_votes": 8494,
+      "content_rating": "TV-PG",
+      "plot": "In this travel show, actor Zac Efron journeys around the world with wellness expert Darin Olien in search of healthy, sustainable ways to live.",
+      "runtime_min": null,
+      "director": null,
+      "actors": [
+        "Zac Efron",
+        "Darin Olien",
+        "Steve Hoffmann"
+      ],
+      "genres": [
+        "Documentary",
+        "History",
+        "Reality-TV"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-17T02:56:50Z",
+      "schema": 4,
+      "omdb_type": "series",
+      "title": "Down to Earth with Zac Efron"
     }
   },
-  "updated_at": "2026-11-29T15:50:21Z"
+  "updated_at": "2026-12-17T02:56:50Z"
 }

@@ -410,12 +410,6 @@
     "date": "2026-11-13",
     "case": "renewal RE0000929073"
   },
-  "walterlantzoswald@e27": {
-    "date": "2026-12-13",
-    "case": "renewal R227669",
-    "until": 2027,
-    "rule": "file"
-  },
   "walterlantzoswald@e28": {
     "date": "2026-12-13",
     "case": "renewal R227670",
@@ -690,6 +684,12 @@
     "date": "2026-12-16",
     "case": "renewal R681338",
     "until": 2047,
+    "rule": "file"
+  },
+  "walterlantzoswald@e35": {
+    "date": "2026-12-17",
+    "case": "renewal R228875",
+    "until": 2027,
     "rule": "file"
   }
 }
