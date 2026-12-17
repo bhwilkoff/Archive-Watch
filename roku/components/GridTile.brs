@@ -47,7 +47,8 @@ sub setSize(w as Integer, h as Integer)
     ' PosterTile for the measurement this came from.
     m.art.loadWidth = 210
     m.art.loadHeight = 315
-    m.caption.translation = [0, h + 6]
+    ' Under the FOCUSED height always, so a row's titles stand on one line.
+    m.caption.translation = [0, 321]
     m.tileRule.translation = [18, 30]
     m.tileRule.width = 60 : m.tileRule.height = 6
     m.tileLabel.translation = [18, 54]

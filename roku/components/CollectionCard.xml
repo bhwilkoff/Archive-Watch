@@ -17,6 +17,7 @@
     <Poster id="p1" />
     <Poster id="p2" />
     <Poster id="fade" />
+    <Poster id="fade2" />
     <Rectangle id="rule" />
     <Label id="count" />
     <Label id="title" />

@@ -7,7 +7,7 @@ sub init()
     m.rows = m.top.FindNode("rows")
 
     m.heading.font = m.t.uScreen : m.heading.color = m.t.textPri
-    m.heading.translation = [42, 132]
+    m.heading.translation = [42, 66]
     m.heading.text = "Collections"
 
     ' A short rule in the collection's own accent, the same device Detail uses
@@ -17,13 +17,13 @@ sub init()
     ' display italic, and the row title below says which collection.
     m.accent.visible = false
     m.blurb.font = m.t.uTagline : m.blurb.color = m.t.textSec
-    m.blurb.translation = [42, 186]
+    m.blurb.translation = [42, 126]
     m.blurb.width = 1400 : m.blurb.maxLines = 1
 
     m.empty.font = m.t.uBody : m.empty.color = m.t.textSec
     m.empty.translation = [150, 400] : m.empty.width = 1200 : m.empty.wrap = true
 
-    m.rows.translation = [42, 258]
+    m.rows.translation = [42, 198]
     m.rows.itemComponentName = "PosterTile"
     m.rows.numRows = 2
     m.rows.rowFocusAnimationStyle = "floatingFocus"

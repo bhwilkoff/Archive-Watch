@@ -52,6 +52,7 @@ sub run()
     m.collections = idx.collections
     m.facets = idx.facets
     if m.facets = invalid then m.facets = {}
+    m.facets.collections = idx.collectionIds
     ' The curated titles and blurbs ride in the package (see tools/roku.py),
     ' the MEMBERSHIP rides in the index. Neither is fetched twice.
     m.colMeta = []
@@ -125,6 +126,7 @@ sub reloadIndex()
     m.collections = idx.collections
     m.facets = idx.facets
     if m.facets = invalid then m.facets = {}
+    m.facets.collections = idx.collectionIds
     m.kept = invalid : m.keptKey = "" : m.shown = invalid : m.rowByID = invalid
     m.sx = invalid
     sxStart()
@@ -425,10 +427,27 @@ sub buildCollectionCards()
         end if
     end for
     found = {}
+    sets = {}
     for each r in m.items
         aid = fmt(r[0])
         if want[aid] <> invalid then found[aid] = r
+        g = r[20]
+        if g <> invalid
+            if sets[g] = invalid then sets[g] = 1 else sets[g] = sets[g] + 1
+        end if
     end for
+    ' How many films each collection holds: the lists above stop at 120.
+    counts = {}
+    if m.facets.collections <> invalid
+        for each g in sets
+            for each part in g.Split("|")
+                if part <> ""
+                    name = m.facets.collections[Int(Val(part))]
+                    if counts[name] = invalid then counts[name] = sets[g] else counts[name] = counts[name] + sets[g]
+                end if
+            end for
+        end for
+    end if
     shown = 0
     for each c in m.colMeta
         ids = m.collections[c.id]
@@ -460,7 +479,7 @@ sub buildCollectionCards()
                 card.AddField("awPosters", "array", false)
                 if c.blurb <> invalid then card.awBlurb = c.blurb
                 if c.accent <> invalid then card.awAccent = BroadcastSafe(c.accent)
-                card.awCount = n
+                if counts[c.id] <> invalid then card.awCount = counts[c.id] else card.awCount = n
                 card.awPosters = pro
                 shown = shown + 1
             end if
@@ -468,48 +487,6 @@ sub buildCollectionCards()
     end for
     print "AWSVC collection cards="; shown; " of "; m.colMeta.Count(); " in "; span.TotalMilliseconds(); "ms"
     publish(root, shown)
-end sub
-
-' A collection's members as a Browse result, in the index's own order (which
-' is popularity), professional posters first (§6.2).
-sub browseCollection(cid as String)
-    root = CreateObject("roSGNode", "ContentNode")
-    order = invalid
-    if m.collections <> invalid then order = m.collections[cid]
-    if order = invalid
-        print "AWSVC collection '"; cid; "' unknown"
-        publish(root, 0)
-        return
-    end if
-    want = {}
-    for each aid in order
-        want[fmt(aid)] = true
-    end for
-    found = {}
-    for each r in m.items
-        aid = fmt(r[0])
-        if want[aid] <> invalid then found[aid] = r
-    end for
-    pro = []
-    rest = []
-    for each aid in order
-        r = found[fmt(aid)]
-        if r <> invalid
-            if r[5] = 1
-                pro.Push(r)
-            else
-                rest.Push(r)
-            end if
-        end if
-    end for
-    for each r in pro
-        appendRow(root, r)
-    end for
-    for each r in rest
-        appendRow(root, r)
-    end for
-    print "AWSVC collection '"; cid; "' members="; root.GetChildCount()
-    publish(root, root.GetChildCount())
 end sub
 
 ' Reservoir sampling: one pass, one row kept, no second array of 26,965
@@ -777,10 +754,6 @@ sub runQuery()
         buildCollectionCards()
         return
     end if
-    if fmt(q.qCollection) <> ""
-        browseCollection(fmt(q.qCollection))
-        return
-    end if
 
     wantType = LCase(fmt(q.qType))
     ' This one function serves Browse, Search, Collections and the Surprise
@@ -819,7 +792,7 @@ sub runQuery()
     end if
 
     hits = matching({ scope: wantScope, type: wantType, genre: wantGenre, length: wantLength, decade: fmt(decade),
-                      theme: fmt(q.qTheme), studio: fmt(q.qStudio), year: q.qYear })
+                      theme: fmt(q.qTheme), studio: fmt(q.qStudio), year: q.qYear, collection: fmt(q.qCollection) })
     if text <> ""
         ' Title, the search text and the director, folded: the web's rule.
         found = []
@@ -972,7 +945,7 @@ end sub
 ' a filter's list, so a count is always what choosing it shows (CatalogFacets.where).
 ' The last answer is kept: a list asks about the films already on screen.
 function matching(f as Object) as Object
-    key = FormatJson([f.scope, f.type, f.genre, f.length, f.decade, f.theme, f.studio, f.year])
+    key = FormatJson([f.scope, f.type, f.genre, f.length, f.decade, f.theme, f.studio, f.year, f.collection])
     if m.keptKey = key then return m.kept
     scope = f.scope
     wantType = f.type
@@ -982,6 +955,8 @@ function matching(f as Object) as Object
     if f.genre <> "" then genre = "|" + f.genre + "|"
     theme = facetMark("keywords", f.theme)
     studio = facetMark("studios", f.studio)
+    collection = ""
+    if f.collection <> invalid then collection = facetMark("collections", f.collection)
     length = f.length
     docs = (wantType = "documentary")
     year = 0
@@ -1043,12 +1018,16 @@ function matching(f as Object) as Object
                 keep = (mins > 90)
             end if
         end if
-        if keep and theme <> ""
+        if keep and collection <> ""
             g = r[20]
+            if g = invalid then keep = false else keep = (Instr(1, g, collection) > 0)
+        end if
+        if keep and theme <> ""
+            g = r[21]
             if g = invalid then keep = false else keep = (Instr(1, g, theme) > 0)
         end if
         if keep and studio <> ""
-            g = r[21]
+            g = r[22]
             if g = invalid then keep = false else keep = (Instr(1, g, studio) > 0)
         end if
         if keep then hits.Push(r)
@@ -1146,9 +1125,9 @@ sub countFacet(ask as Object)
         col = 13
         names = invalid
         if f = "theme"
-            col = 20 : names = m.facets.keywords
+            col = 21 : names = m.facets.keywords
         else if f = "studio"
-            col = 21 : names = m.facets.studios
+            col = 22 : names = m.facets.studios
         end if
         ' Titles repeat a few thousand combinations, so those are counted first and
         ' taken apart once each.

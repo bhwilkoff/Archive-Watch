@@ -363,6 +363,12 @@ full" state with a Remove affordance. Silent truncation is forbidden.
 **7.3 There is no durable storage for media, so Downloads is `n/a`** — the same
 reasoning as tvOS in Decision 099, for the same reason.
 
+**7.3a A channel left open refreshes itself.** Closing the channel always starts it
+afresh, but one left open behind a television that is off keeps the Home and guide it
+had. After six hours everything is fetched again, the moment someone is back: Roku's
+screen saver stops the channel's clock, so a late tick is the sign they were away
+(`onAge`). Never over a playing film; Home keeps the row the viewer was in.
+
 **7.4 A screensaver is prohibited** in a streaming app. Our cover-art idle mode
 cannot ship inside this channel.
 
@@ -828,10 +834,9 @@ a stop on the description.
 
 **14.3 (amends §6.8) Collections is a grid of curated CARDS.** Two columns
 of 852×324 cards: a three-poster montage under the §13.3 gradient, an
-accent rule, the count ("120+" at the index's cap — a floor, never a false
-total), the title in the display face, the blurb. A card opens the
-collection as the Browse grid with the collection as its heading and no
-chips. The shelf-per-collection surface duplicated Home and now serves
+accent rule, the count (index column 20, every member), the title in the display face, the blurb. A card opens the
+collection as the Browse grid under its own name, with the same Filters and Sort
+(2026-12-17). The shelf-per-collection surface duplicated Home and now serves
 Cartoon Mode only.
 
 **14.4a (2026-12-17, amends §14.4) Surprise is places and picks.** The places
@@ -867,16 +872,16 @@ Browse and Search may show a frame cover, never a blank plate.
 height**, never under the three-line reserve — pinned to the reserve it
 floated 100 px below a one-line title.
 
-**14.8 (amends §6.7) Channels is a proportional guide grid.** A ruler across
-a three-hour window (NOW in marquee, then half-hour ticks), one row per
-channel with its name cell on its accent, programme blocks whose width is
-their minutes, a now-line, join-in-progress. The focused block fills with
-the channel accent and grows to a readable width over its neighbours; the
-info line above the ruler spells out the focused programme and its times,
-because an eleven-minute block cannot. Up/Down land on what is on the air at
-the same time in the next row; Right past the last block pages the window
-ninety minutes. The rail cell or the ON NOW block tunes in; a later block
-opens its Detail. The old channel-list-beside-one-schedule is retired.
+**14.8 (amends §6.7) Channels is a proportional guide grid** (tvOS-DESIGN §9.1b since
+2026-12-17). A ruler across a three-hour window (NOW in marquee, then half-hour ticks),
+one row per channel with its name cell on its accent, blocks whose width is their
+minutes, a now-line, join-in-progress. What is focused is named above the ruler: the
+title, then its channel, times and year. No block changes size or takes a color: the
+program on now is the lighter fill with a thin bar of its channel's accent. A block
+carries its title in two lines, one where a word would break, none in a sliver.
+Up/Down land on what is on the air at the same time in the next row; Right past the
+last block pages the window ninety minutes. The rail cell or the block on now tunes
+in; a later block opens its page.
 
 **14.9 (amends §6.5) The Detail page carries archive.org's viewers.** Below
 More Like This: the stats line (rating, views, favorites) and the reviews

@@ -29,6 +29,7 @@
   <children>
     <Label id="heading" />
     <Label id="info" />
+    <Label id="facts" />
     <Group id="ruler" />
     <!-- Rows scroll vertically inside this clip so the ruler stays put. -->
     <Group id="clip" clippingRect="[0, 0, 1800, 830]">

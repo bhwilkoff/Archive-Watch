@@ -17,7 +17,6 @@
   <script type="text/brightscript" uri="pkg:/components/CollectionCardsScreen.brs" />
   <children>
     <Label id="heading" />
-    <Label id="tagline" />
     <Label id="empty" visible="false" />
     <MarkupGrid id="grid" />
   </children>

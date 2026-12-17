@@ -1,6 +1,6 @@
 ' Geometry, all divisible by 3 where it shows (§4.2).
 function gm() as Object
-    return { railW: 384, gap: 12, rowH: 84, rowGap: 9, top: 258, rulerY: 210,
+    return { railW: 384, gap: 12, rowH: 84, rowGap: 9, top: 225, rulerY: 177,
              windowMin: 180, timelineW: 1344, visibleRows: 8 }
 end function
 
@@ -19,14 +19,18 @@ sub init()
     m.scrollInterp = m.top.FindNode("scrollInterp")
 
     m.heading.font = m.t.uScreen : m.heading.color = m.t.textPri
-    m.heading.translation = [42, 108]
+    m.heading.translation = [42, 66]
     m.heading.text = "Channels"
 
-    ' The focused programme, spelled out: a block sized to eleven minutes
-    ' cannot carry a title, so the line above the ruler does.
-    m.info.font = m.t.uBody : m.info.color = m.t.textSec
-    m.info.translation = [42, 165] : m.info.width = 1740 : m.info.maxLines = 1
+    ' What is focused, named in full (tvOS-DESIGN §9.1b): a block sized to eleven
+    ' minutes cannot carry a title, and no block changes size to fit one.
+    m.info.font = m.t.uRow : m.info.color = m.t.textPri
+    m.info.translation = [444, 72] : m.info.width = 1290 : m.info.maxLines = 1
     m.info.ellipsizeOnBoundary = true
+    m.facts = m.top.FindNode("facts")
+    m.facts.font = m.t.uMeta : m.facts.color = m.t.textSec
+    m.facts.translation = [444, 120] : m.facts.width = 1290 : m.facts.maxLines = 1
+    m.facts.ellipsizeOnBoundary = true
 
     m.ruler.translation = [42, m.g.rulerY]
     m.clip.translation = [42, m.g.top]
@@ -83,6 +87,7 @@ end sub
 ' A channel that matches nothing must SAY so.
 sub sayNoMatch(msg as String)
     m.info.text = msg
+    m.facts.text = ""
 end sub
 
 ' ---------------------------------------------------------------- drawing --
@@ -167,7 +172,7 @@ sub paintGrid()
         if c.userType <> invalid
             ' A user channel is a QUERY, not a schedule: one block for the
             ' whole window saying what it plays.
-            rec = makeBlock(y, x0, g.timelineW, "Plays " + describeFacets(c.userType, c.userDecade) + ", shuffled", "", false, acc)
+            rec = makeBlock(y, x0, g.timelineW, "Plays " + describeFacets(c.userType, c.userDecade) + ", shuffled", false, acc)
             rec.slot = invalid : rec.x = x0 : rec.w = g.timelineW : rec.isNow = true : rec.userChannel = true
             entry.blocks.Push(rec)
         else
@@ -189,9 +194,7 @@ sub paintGrid()
                     bw = Int((ve - vs) / 60 * ppm) - 3
                     if bw < 27 then bw = 27
                     isNow = (s.startS <= nowS and nowS < s.endS)
-                    yr = ""
-                    if s.prog.Count() > 5 and s.prog[5] <> invalid and fmt(s.prog[5]) <> "" then yr = fmt(s.prog[5])
-                    rec = makeBlock(y, bx, bw, StripHTML(fmt(s.prog[1])), yr, isNow, acc)
+                    rec = makeBlock(y, bx, bw, StripHTML(fmt(s.prog[1])), isNow, acc)
                     rec.slot = s : rec.x = bx : rec.w = bw : rec.isNow = isNow : rec.userChannel = false
                     entry.blocks.Push(rec)
                 end if
@@ -214,48 +217,49 @@ sub roundPlate(parent as Object, plate as Object)
     AWFramePlace(f, plate, false)
 end sub
 
-' Returns { node, plate, title, eyebrow, year }. Direct references, never
-' FindNode: ids repeat across blocks, and on the device FindNode answered the
-' wrong block — neighbours stayed lit and the focused fill landed elsewhere.
-function makeBlock(y as Integer, x as Integer, w as Integer, title as String, yr as String, isNow as Boolean, acc as String) as Object
+' Returns { node, plate, title, bar }. Direct references, never FindNode: ids repeat
+' across blocks, and on the device FindNode answered the wrong block.
+' A block is neutral and carries its title and nothing else: two lines, none in a
+' sliver. The program on now is the lighter one, with a thin bar of its channel's color.
+function makeBlock(y as Integer, x as Integer, w as Integer, title as String, isNow as Boolean, acc as String) as Object
     g = m.g
     blk = m.rows.CreateChild("Group")
     blk.translation = [x, y]
     plate = blk.CreateChild("Rectangle")
     plate.width = w : plate.height = g.rowH
-    plate.color = "0x1F1F24FF"
-    roundPlate(blk, plate)
-    rec = { node: blk, plate: plate, title: invalid, eyebrow: invalid, year: invalid }
-    ty = 12
+    rec = { node: blk, plate: plate, title: invalid, isNow: isNow }
+    plate.color = blockColor(rec)
     if isNow
-        eyebrow = blk.CreateChild("Label")
-        eyebrow.font = m.t.uEyebrow : eyebrow.color = acc
-        eyebrow.translation = [15, 9] : eyebrow.width = w - 30
-        eyebrow.maxLines = 1 : eyebrow.ellipsizeOnBoundary = false
-        eyebrow.text = AWTracked("ON NOW")
-        ' The eyebrow is 90 px of tracked caps; a block cut short by the
-        ' window's edge cannot hold it, and clipped caps read as debris.
-        eyebrow.visible = (w >= 150)
-        rec.eyebrow = eyebrow
-        ty = 33
+        bar = blk.CreateChild("Rectangle")
+        bar.translation = [0, g.rowH - 6] : bar.width = w : bar.height = 6
+        bar.color = acc
     end if
-    lab = blk.CreateChild("Label")
-    lab.font = m.t.uItem : lab.color = m.t.textPri
-    lab.translation = [15, ty] : lab.width = w - 30
-    lab.maxLines = 1 : lab.ellipsizeOnBoundary = true
-    lab.text = title
-    ' A block narrower than its own padding shows nothing; the ruler still
-    ' shows WHERE the programme is, and the info line names it on focus.
-    lab.visible = (w >= 120)
-    rec.title = lab
-    if yr <> "" and w > 150 and not isNow
-        yl = blk.CreateChild("Label")
-        yl.font = m.t.uMeta : yl.color = m.t.textSec
-        yl.translation = [15, g.rowH - 36]
-        yl.text = yr
-        rec.year = yl
+    roundPlate(blk, plate)
+    ' Narrower than a short word and its padding, a title is only debris.
+    if w >= 96
+        lab = blk.CreateChild("Label")
+        lab.font = m.t.uMeta : lab.color = m.t.textPri
+        lab.translation = [15, 9] : lab.width = w - 24
+        ' Two lines, or one where a word would be broken across them.
+        longest = 0
+        for each word in title.Split(" ")
+            if Len(word) > longest then longest = Len(word)
+        end for
+        if longest * 13 > w - 24
+            lab.maxLines = 1
+        else
+            lab.wrap = true : lab.maxLines = 2 : lab.lineSpacing = -3
+        end if
+        lab.ellipsizeOnBoundary = false
+        lab.text = title
+        rec.title = lab
     end if
     return rec
+end function
+
+function blockColor(b as Object) as String
+    if b.isNow then return "0x2E2E36FF"
+    return "0x1C1C21FF"
 end function
 
 ' ------------------------------------------------------------------ focus --
@@ -272,21 +276,9 @@ end function
 ' previously focused block goes back to its resting plate.
 sub paintFocus()
     if m.grid.Count() = 0 then return
-    ' Un-light everything (cheap: one plate per visible block).
     for each e in m.grid
         for each b in e.blocks
-            b.plate.color = "0x1F1F24FF"
-            b.plate.width = b.w
-            if b.title <> invalid
-                b.title.width = b.w - 30
-                b.title.visible = (b.w >= 120)
-                b.title.color = m.t.textPri
-            end if
-            if b.eyebrow <> invalid
-                b.eyebrow.color = e.accent
-                b.eyebrow.width = b.w - 30
-                b.eyebrow.visible = (b.w >= 150)
-            end if
+            b.plate.color = blockColor(b)
         end for
     end for
     e = m.grid[m.row]
@@ -296,34 +288,21 @@ sub paintFocus()
     if n = invalid then return
     if m.col >= 0
         b = e.blocks[m.col]
-        ' A focused block fills with the channel's accent and, if it is
-        ' narrower than a readable width, grows to one — drawn LAST so it
-        ' sits over its neighbours (the tvOS ProgramBlock expansion).
-        w = b.w
-        if w < 360 then w = 360
-        b.plate.color = e.accent
-        b.plate.width = w
-        if b.title <> invalid
-            b.title.width = w - 30
-            b.title.visible = true
-        end if
-        if b.eyebrow <> invalid
-            b.eyebrow.color = m.t.textPri
-            b.eyebrow.width = w - 30
-            b.eyebrow.visible = true
-        end if
-        m.rows.RemoveChild(n)
-        m.rows.AppendChild(n)
-        ' The info line: title · start – end.
+        b.plate.color = "0x44444EFF"
         if b.userChannel = true
-            m.info.text = fmt(c.title) + "  ·  plays " + describeFacets(c.userType, c.userDecade) + ", shuffled"
+            m.info.text = fmt(c.title)
+            m.facts.text = "Plays " + describeFacets(c.userType, c.userDecade) + ", shuffled"
         else
             s = b.slot
-            m.info.text = StripHTML(fmt(s.prog[1])) + "  ·  " + clockLabel(s.startS) + " – " + clockLabel(s.endS)
+            m.info.text = StripHTML(fmt(s.prog[1]))
+            line = fmt(c.title) + "  ·  " + clockLabel(s.startS) + " – " + clockLabel(s.endS)
+            if s.prog.Count() > 5 and s.prog[5] <> invalid and fmt(s.prog[5]) <> "" then line = line + "  ·  " + fmt(s.prog[5])
+            m.facts.text = line
         end if
     else
         m.info.text = fmt(c.title)
-        if c.tagline <> invalid and c.tagline <> "" then m.info.text = m.info.text + "  ·  " + fmt(c.tagline)
+        m.facts.text = ""
+        if c.tagline <> invalid then m.facts.text = fmt(c.tagline)
     end if
     placeRing(n)
 end sub

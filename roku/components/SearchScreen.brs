@@ -8,20 +8,20 @@ sub init()
     m.status = m.top.FindNode("status")
 
     m.heading.font = m.t.uScreen : m.heading.color = m.t.textPri
-    m.heading.translation = [42, 132]
+    m.heading.translation = [42, 66]
     m.heading.text = "Search"
 
-    m.kb.translation = [42, 216]
+    m.kb.translation = [42, 150]
     m.kb.ObserveField("text", "onText")
 
     m.status.font = m.t.uMeta : m.status.color = m.t.textSec
-    ' Below the keyboard, which runs 216..890. At y=690 it printed straight
+    ' Below the keyboard, which runs 150..824. At y=624 it printed straight
     ' through the keys.
-    m.status.translation = [42, 918] : m.status.width = 570 : m.status.wrap = true
+    m.status.translation = [42, 852] : m.status.width = 570 : m.status.wrap = true
     m.status.text = ""
 
     m.doorsLabel.font = m.t.uRow : m.doorsLabel.color = m.t.textPri
-    m.doorsLabel.translation = [660, 216]
+    m.doorsLabel.translation = [660, 150]
     m.doorsLabel.text = "Or start here"
 
     ' §6.4 — the doors. Real Button nodes, because a Group is not focusable
@@ -67,14 +67,14 @@ sub init()
         m.fitTimer.ObserveField("fire", "onFitPills")
     end if
     m.fitTimer.control = "start"
-    m.doorGroup.translation = [660, 288]
+    m.doorGroup.translation = [660, 222]
     m.doorIndex = 0
 
     ' §6.4 — filters over RESULTS, offered only for facets the results actually
     ' contain. A "Silent Era" chip on a search that returned no silent films is
     ' a control that can only disappoint.
     m.chipGroup = m.top.FindNode("chips")
-    m.chipGroup.translation = [660, 288]
+    m.chipGroup.translation = [660, 222]
     m.chipDefs = [
         { id: "type",   label: "Type",   values: ["All"] },
         { id: "decade", label: "Decade", values: ["All"] }
@@ -109,10 +109,9 @@ sub init()
     m.chipGroup.visible = false
     m.chipFocus = 0
 
-    m.grid.translation = [660, 360]
+    m.grid.translation = [660, 294]
     m.grid.itemComponentName = "GridTile"
     m.grid.numColumns = 4
-    m.grid.numRows = 2
     m.grid.numRows = 2
     ' F10 — the cell reserves two caption lines under the focused 315 px art.
     m.grid.itemSize = [210, 434]

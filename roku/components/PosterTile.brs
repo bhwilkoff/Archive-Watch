@@ -164,7 +164,10 @@ sub onContent()
     if c.HDPOSTERURL <> invalid and c.HDPOSTERURL <> "" then m.art.uri = c.HDPOSTERURL
     m.caption.text = c.title
     m.caption.visible = true
-    m.meta.text = c.SHORTDESCRIPTIONLINE1
+    ' Year and one genre: a second wrapped the line to two.
+    parts = fmt(c.SHORTDESCRIPTIONLINE1).Split("  ·  ")
+    m.meta.text = parts[0]
+    if parts.Count() > 1 then m.meta.text = parts[0] + "  ·  " + parts[1]
 end sub
 
 ' The selection ring is drawn around the ART, not around the CELL. A cell is

@@ -25,23 +25,30 @@ sub init()
     m.fade.uri = "pkg:/images/hero_scrim_v.png"
     m.fade.width = m.w : m.fade.height = m.h
     m.fade.loadDisplayMode = "scaleToFill"
+    ' Twice: the copy is four lines now, and its first sat on bright posters.
+    m.fade2 = m.top.FindNode("fade2")
+    m.fade2.uri = m.fade.uri
+    m.fade2.translation = [0, 60]
+    m.fade2.width = m.w : m.fade2.height = m.h - 60
+    m.fade2.loadDisplayMode = "scaleToFill"
 
     m.rule = m.top.FindNode("rule")
-    m.rule.translation = [30, 207] : m.rule.width = 48 : m.rule.height = 6
+    m.rule.translation = [30, 174] : m.rule.width = 48 : m.rule.height = 6
 
     m.count = m.top.FindNode("count")
-    m.count.font = m.t.uMeta : m.count.color = m.t.textSec
-    m.count.translation = [90, 198]
+    m.count.font = m.t.uMeta : m.count.color = m.t.textPri
+    m.count.translation = [90, 165]
 
     m.title = m.top.FindNode("title")
     m.title.font = m.t.uScreen : m.title.color = m.t.textPri
-    m.title.translation = [30, 225] : m.title.width = m.w - 60
+    m.title.translation = [30, 192] : m.title.width = m.w - 60
     m.title.maxLines = 1 : m.title.ellipsizeOnBoundary = true
 
     m.blurb = m.top.FindNode("blurb")
     m.blurb.font = m.t.uBody : m.blurb.color = m.t.textSec
-    m.blurb.translation = [30, 282] : m.blurb.width = m.w - 60
-    m.blurb.maxLines = 1 : m.blurb.ellipsizeOnBoundary = true
+    m.blurb.translation = [30, 249] : m.blurb.width = m.w - 60
+    m.blurb.wrap = true : m.blurb.maxLines = 2 : m.blurb.lineSpacing = 0
+    m.blurb.ellipsizeOnBoundary = true
 
     ' §13.3 / §13.4 — rounded, and the ring lights on focus.
     m.frame = AWFrameBuild(m.top.FindNode("frame"))
@@ -66,13 +73,7 @@ sub onContent()
     if c.awBlurb <> invalid then m.blurb.text = c.awBlurb else m.blurb.text = ""
     n = 0
     if c.awCount <> invalid then n = c.awCount
-    ' The published index holds at most 120 members per collection, so the
-    ' cap is stated as a floor rather than as a false total.
-    if n >= 120
-        m.count.text = "120+ titles"
-    else
-        m.count.text = AWPlural(n, "title")
-    end if
+    m.count.text = AWPlural(n, "title")
     arts = c.awPosters
     for i = 0 to 2
         p = m.posters[i]

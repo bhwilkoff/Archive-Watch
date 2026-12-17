@@ -176,17 +176,17 @@ work is complete, please. After the Roku audit should come a full web app audit 
   - [x] R6 A film that will not play says so and stops; another copy is never tried (Decision 194). code
   - [x] R5b A grid ends at 300 films under a count of 39,716. code
   - [x] R5c TV holds 145 loose episodes beside its 428 shows, and A to Z opens on blank cards. seen
-  - [ ] R7 After hours away Roku resumes the channel as it was: is the catalog asked for again? (D1) code
+  - [x] R7 After hours away Roku resumes the channel as it was: is the catalog asked for again? (D1) code
   - [x] R8 Names (docs/NAMES.md): "Choose a different copy", "Cartoons", "Keep the current copy", "Watched",
     "Create a channel", "Join a Watch Together room"; put Roku under `test_names.py`. code
   - [x] R9 Counts typed by hand: Search says 26,965 titles and Surprise 26,000 beside Movies' 40,368. seen
   - [x] R10 Public Domain Day: no page and no door in Surprise; the Home row from December 26 to January 8. code
-  - [ ] R11 Collections: "120+ titles", and 120 on the page, where Film Noir has 384; the blurb is cut
+  - [x] R11 Collections: "120+ titles", and 120 on the page, where Film Noir has 384; the blurb is cut
     mid-sentence on a wide card; the page leaves an empty band where the filters would be. seen
-  - [ ] R12 Guide: short programs are blank blocks, on-now ones too, and some read "The ...". seen
-  - [ ] R13 Library says "5 in progress" over two tiles. seen
-  - [ ] R14 Captions: a focused still drops its own title below its row's, and the year line wraps to two. seen
-  - [ ] R15 Movies, TV and collection grids stop short of the right margin. seen
+  - [x] R12 Guide: short programs are blank blocks, on-now ones too, and some read "The ...". seen
+  - [x] R13 Library says "5 in progress" over two tiles. seen
+  - [x] R14 Captions: a focused still drops its own title below its row's, and the year line wraps to two. seen
+  - [x] R15 Movies, TV and collection grids stop short of the right margin. seen
   - [x] R16 Surprise: categories and features share one card, and the lines under them are written copy. seen
   - [ ] R17 Detail: one orange button, button names, cast who play themselves, stills. to look at
   - [ ] R18 Series: Play remembers the episode, season 0, episode pictures, the season list. to look at
@@ -769,3 +769,14 @@ when a person could use every control on it.
   year now turns at the viewer's midnight, not Greenwich's.
 - Surprise: the four places are buttons, the nine random picks cards in their category's color, and the
   written line under each is gone. **Verified** on the Stick (the season forced) and the 2 XD. **Not shipped.**
+
+### Tick 51, 2026-12-17: collections, the guide, captions and margins (R11 to R15)
+- The public index says every collection a title is in (schema 18, column 20). A card shows the true count
+  (Film Noir 384, not "120+") and its description whole; its page holds all of them, with Filters and Sort.
+- The guide follows tvOS-DESIGN 9.1b: the focused program is named above the grid with its channel, times and
+  year; blocks are neutral, keep their size, and the one on now is lighter with a bar of its channel's color.
+- Every page starts at the safe line, 54 px higher, so a second row shows its titles; seven posters fill the
+  width; a row's titles stand on one line; the year line keeps to one genre; Library lost its count line.
+- R7: reopening the channel always starts it afresh (measured). One left open over six hours refreshes as
+  someone returns: 17 idle minutes, then a key, and Home, the catalog and the guide were new.
+- **Verified** on the Stick and the 2 XD (R7 on the Stick only; the 2 XD has no room for it). **Not shipped.**

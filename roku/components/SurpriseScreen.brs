@@ -34,7 +34,7 @@ sub init()
     m.grid = m.top.FindNode("grid")
 
     m.heading.font = m.t.uScreen : m.heading.color = m.t.textPri
-    m.heading.translation = [42, 120]
+    m.heading.translation = [42, 66]
     m.heading.text = "Surprise"
 
     m.chips = []
@@ -58,7 +58,7 @@ sub init()
         m.restPills.Push(rest)
         m.placeIds.Push(p.id)
     end for
-    m.places.translation = [42, 219]
+    m.places.translation = [42, 165]
     if AWIsLegacy()
         AWChipsUseSlices(m.chips)
         m.places.ObserveField("focusedChild", "onChipFocus")
@@ -77,7 +77,7 @@ sub init()
     m.fitTimer.ObserveField("fire", "onFit")
     m.fitTimer.control = "start"
 
-    m.grid.translation = [42, 336]
+    m.grid.translation = [42, 282]
     m.grid.itemComponentName = "ActionTile"
     m.grid.numColumns = 3
     m.grid.numRows = 3

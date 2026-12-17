@@ -246,13 +246,13 @@ end sub
 ' A Roku left open behind a television that is off shows yesterday's Home and guide
 ' for as long as it is left. Reopening the channel always starts it afresh; this
 ' is for the one that was never closed. After six hours it fetches everything again,
-' but only while nobody is using it: no key for ten minutes, or just back from
-' sleep (a tick this late means the box was not running). Not on the legacy tier,
-' where two catalogs do not fit in memory at once.
+' when nobody has pressed a key for ten minutes, or the moment someone is back:
+' Roku's screen saver stops this clock (measured: ten minutes in, then one tick with
+' the key that ended it), so a late tick means the viewer was away. Not on the legacy
+' tier, where two catalogs do not fit in memory at once.
 sub onAge()
     t = now()
-    slept = (t - m.lastTick > 900)
-    print "AWAGE tick gap="; t - m.lastTick; " idle="; CreateObject("roDeviceInfo").TimeSinceLastKeypress(); " age="; t - m.loadedAt
+    slept = (t - m.lastTick > 360)
     m.lastTick = t
     if t - m.loadedAt < 6 * 3600 or m.route = "player" or AWIsLegacy() then return
     if not slept and CreateObject("roDeviceInfo").TimeSinceLastKeypress() < 600 then return
@@ -491,8 +491,8 @@ function libraryPayload() as Object
     ' budget (§7.2) and it matters — but as a FULL state with a Remove
     ' affordance, not as a byte counter under the title. The line says what
     ' the viewer has.
-    budget = AWPlural(favs.Count(), "favorite") + "  ·  " + fmt(cw.Count()) + " in progress  ·  " + AWPlural(awPlaylists().Count(), "playlist")
-    if awStorageUsed() > 29000 then budget = budget + "  ·  Library nearly full"
+    budget = ""
+    if awStorageUsed() > 29000 then budget = "Library nearly full"
     ' The rows repaint again as user items resolve; a failure must outlast that.
     if m.libNotice <> invalid and m.libNotice <> "" then budget = m.libNotice
     return { rows: root, meta: meta, budget: budget }

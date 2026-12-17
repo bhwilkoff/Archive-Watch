@@ -6,25 +6,26 @@ sub init()
     m.empty = m.top.FindNode("empty")
 
     m.heading.font = m.t.uScreen : m.heading.color = m.t.textPri
-    m.heading.translation = [42, 120]
+    m.heading.translation = [42, 66]
     ' The count sits under the heading at Meta — a number in the display
     ' face at heading size competed with the screen's own name.
     m.count = m.top.FindNode("count")
     m.count.font = m.t.uMeta : m.count.color = m.t.textSec
-    m.count.translation = [42, 186]
+    m.count.translation = [42, 132]
 
     m.empty.font = m.t.uBody : m.empty.color = m.t.textSec
     m.empty.translation = [42, 400] : m.empty.width = 1200 : m.empty.wrap = true
 
-    m.grid.translation = [42, 336]
+    m.grid.translation = [42, 282]
     m.grid.itemComponentName = "GridTile"
     m.grid.numColumns = 7
-    m.grid.numRows = 2
+    m.grid.numRows = 3
     ' §13.10 — the cell reserve is the focused poster plus a two-line
     ' caption and nothing more; 393 left 126 px of black between rows.
     ' F10 — the cell reserves two caption lines under the focused 315 px art.
     m.grid.itemSize = [210, 434]
-    m.grid.itemSpacing = [24, 12]
+    ' Seven posters fill the width between the margins.
+    m.grid.itemSpacing = [36, 12]
     ' The TILE rings its own art (ROKU-DESIGN §5.4a). An explicitly transparent
     ' 9-patch is required: with no bitmap the list draws its own grey box.
     m.grid.focusBitmapUri = "pkg:/images/focus_none.9.png"
@@ -75,7 +76,7 @@ sub init()
         m.chips.Push(b)
         m.restPills.Push(rest)
     end for
-    m.chipGroup.translation = [42, 240]
+    m.chipGroup.translation = [42, 186]
     if AWIsLegacy()
         AWChipsUseSlices(m.chips)
         m.chipGroup.ObserveField("focusedChild", "onChipFocus")
@@ -287,6 +288,8 @@ function valueLabel(f as String, v as String) as String
         if v = "under" then return "Under 60 minutes"
         if v = "hour" then return "60 to 90 minutes"
         return "Over 90 minutes"
+    else if f = "genre"
+        return UCase(Left(v, 1)) + Mid(v, 2)
     else if f = "theme"
         if Left(v, 10) = "world war " then return "World War " + UCase(Mid(v, 11))
         return UCase(Left(v, 1)) + Mid(v, 2)
@@ -294,17 +297,21 @@ function valueLabel(f as String, v as String) as String
     return v
 end function
 
-' F16 — a collection browsed as a grid: the heading is the collection, the
-' chips leave (its membership IS the filter), and the service answers from
-' the collection's own member list.
+' F16 — a collection browsed as a grid, under its own name.
 sub applyCollection(spec as Object)
     if spec = invalid or spec.id = invalid then return
     m.pd = 0
     m.collectionID = spec.id
-    m.heading.text = fmt(spec.title)
+    m.heading0 = fmt(spec.title)
+    m.heading.text = m.heading0
     m.sel = noFilters()
-    m.chipGroup.visible = false
+    ' Films and shows alike, on the same panel as Movies and TV.
+    m.scopeNow = ""
+    m.sort = "Popular"
+    m.chipGroup.visible = true
     m.focusRow = 1
+    m.focusChip = 0
+    paintChips()
     submit()
 end sub
 
@@ -422,7 +429,7 @@ end sub
 
 ' The filters as the service reads them.
 function filterQuery() as Object
-    q = { scope: m.scopeNow }
+    q = { scope: m.scopeNow, collection: m.collectionID }
     for each f in m.sel
         q[f] = m.sel[f]
     end for
@@ -443,8 +450,7 @@ sub submit()
     ' request left set (a Wall flag, a Like spec) rides along with this one.
     q = {}
     q.qCollection = m.collectionID
-    ' A collection spans both kinds, so it is browsed unscoped.
-    if m.collectionID <> "" then q.qScope = "" else q.qScope = m.scopeNow
+    q.qScope = m.scopeNow
     q.qType = m.sel.type
     q.qDecade = Int(Val(m.sel.decade))
     q.qGenre = m.sel.genre
@@ -526,11 +532,9 @@ sub showResults(root as Object, total as Integer)
     noun = "title"
     if m.scopeNow = "tv" and m.sel.type = "" and m.collectionID = "" then noun = "show"
     line = AWPlural(total, noun)
-    if m.collectionID = ""
-        for each f in filterNames()
-            if m.sel[f] <> "" then line = line + "  ·  " + valueLabel(f, m.sel[f])
-        end for
-    end if
+    for each f in filterNames()
+        if m.sel[f] <> "" then line = line + "  ·  " + valueLabel(f, m.sel[f])
+    end for
     ' PublicDomainDay.sentence, the words every app has.
     if m.pd > 0 then line = "The Class of " + fmt(m.pd) + " — works that entered the U.S. public domain on January 1, " + fmt(m.pd + 96) + ".  ·  " + line
     m.count.text = line
