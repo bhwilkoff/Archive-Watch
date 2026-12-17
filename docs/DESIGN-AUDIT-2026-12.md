@@ -123,6 +123,8 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] B45 iPad: Debug builds closed as they opened; the sidebar's fifteen screens overran the stack.
 - [x] B46 iPhone's, iPad's and the Mac's Collections are text rows; the televisions' and Android's show
   their films (TV-DESIGN §4.9a).
+- [x] B47 Google TV, Fire TV: the player had no time and no bar; a viewer paused and skipped blind.
+- [x] B48 Two channels aired one film at the same time (10 times in five days).
 
 ### C. States and honesty
 - **D. Resilience (owner, 2026-12-16, ahead of the rest)**: *"add to this audit the resiliency of
@@ -616,3 +618,12 @@ when a person could use every control on it.
 - `test_16` passed while looking at the limit screen. A UI test that does not find its page must fail.
 - Waiting on the owner: LuLu on the Mac (every Mac check needs the network), and the playlist "Phone
   Glass Test" in their account, which may be a leftover of ours.
+
+### Tick 38: coming back, and knowing where you are (B47, B48; 1.52.16; TV-DESIGN §5.1a)
+- Google TV left for twenty minutes mid-film: held at 566 s, played on from there at one press.
+  **Verified** by the app's own record. It now shows the overlay on return.
+- Its player and the Fire TV's had no time readout at all. Paused or playing, time, bar, length; films,
+  episodes and channels. Captions rise over it and keep out of the cut edge. **Verified** on both.
+- Apple TV episodes whose first copy fails play the next one (Lock-Up, Leave It to Beaver). **Verified**.
+- Fire TV: eight pages looked at with this build: Play, seasons, collections, A to Z. **Verified**.
+- Channels keep one film three hours from itself; phases in with the next days published. **Fixed only**.

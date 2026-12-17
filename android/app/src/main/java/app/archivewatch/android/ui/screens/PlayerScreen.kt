@@ -794,6 +794,14 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
             while (!player.isPlaying) delay(500)
             controlsVisible = false
         }
+        // Coming back to a film paused by leaving: its title, its place and its pause show
+        // (they stay while it is paused), or the screen is a still with no explanation.
+        val owner = LocalLifecycleOwner.current
+        DisposableEffect(owner) {
+            val back = LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_START) tvInteraction += 1 }
+            owner.lifecycle.addObserver(back)
+            onDispose { owner.lifecycle.removeObserver(back) }
+        }
         // A new title in a list says what it is and where the list has reached.
         LaunchedEffect(nowID) { if (spec.playlist) tvInteraction += 1 }
         // The ten-foot Back contract (tvOS parity): overlay visible -> Back
@@ -1092,6 +1100,14 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
                 // into the engine's texture instead of this view (§6.2j).
                 StudioController.filmSurface?.let { player.setVideoSurface(it) }
                 val wantController = !isTv && !inPip
+                // Captions keep out of the edge a television cuts, and stand over the time
+                // readout while it shows. Padding, not setBottomPaddingFraction: a WebVTT
+                // cue names its own line and ignores the fraction.
+                if (isTv) view.subtitleView?.run {
+                    setBottomPaddingFraction(0f)
+                    val floor = ((if (overlayVisible) 78 else 27) * resources.displayMetrics.density).toInt()
+                    if (paddingBottom != floor) setPadding(0, 0, 0, floor)
+                }
                 if (view.useController != wantController) {
                     view.useController = wantController
                     if (!wantController) view.hideController()
@@ -1213,7 +1229,7 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
                     .fillMaxWidth()
                     .background(
                         Brush.verticalGradient(
-                            listOf(Color.Black.copy(alpha = 0.55f), Color.Transparent),
+                            listOf(Color.Black.copy(alpha = 0.9f), Color.Black.copy(alpha = 0.7f), Color.Transparent),
                         ),
                     )
                     .windowInsetsPadding(WindowInsets.systemBars)
@@ -1259,6 +1275,13 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
                 }
             }
         }
+
+        AnimatedVisibility(
+            visible = isTv && overlayVisible,
+            enter = fadeIn(),
+            exit = fadeOut(),
+            modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth(),
+        ) { app.archivewatch.android.ui.tv.TvTransportReadout(player, spec.runtimeSeconds) }
 
         // The Cast affordance is Google's own MediaRouteButton (device picker,
         // connection states and accessibility for free), placed in the phone

@@ -265,6 +265,12 @@ Decision 037's hard-won lesson: never build a custom scrubber over a platform
 player. Android TV uses the Media3 `PlayerView` TV controls; web-TV uses the
 platform `<video>` element's controls plus our key handler.
 
+**5.1a Where the film is, always** (2026-12-16). Media3's controller cannot run on Android TV (it takes
+the focus, 2026-09), and nothing had replaced it: a viewer paused and skipped with no time and no bar.
+While the overlay shows, the foot of the picture says paused or playing, the time so far, a bar and the
+length (`TvTransportReadout`), as web-TV's transport does. A readout, never a scrubber. Captions rise
+over it. Returning to a film that leaving had paused shows the overlay.
+
 **5.2 Key contract (both builds).** D-pad **center** toggles play/pause; **left/
 right** seek (rewind/fast-forward); dedicated media keys (`KEYCODE_MEDIA_PLAY_PAUSE`
 on Android; the registered Tizen/webOS media keys) toggle during playback. Back
