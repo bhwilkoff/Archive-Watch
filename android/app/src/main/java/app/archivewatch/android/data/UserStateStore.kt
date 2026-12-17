@@ -25,6 +25,10 @@ data class WatchProgress(
     val isResumable: Boolean
         get() = positionMs > 2_000 && durationMs > 0 && positionMs < durationMs * 95 / 100
 
+    /** What Play says for a film left part way, in the words of the Apple apps. */
+    val resumeLabel: String?
+        get() = if (!isResumable) null else "Resume · ${maxOf(1, (durationMs - positionMs) / 60_000)} min"
+
     val isComplete: Boolean
         get() = durationMs > 0 && positionMs >= durationMs * 95 / 100
 

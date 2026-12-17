@@ -331,8 +331,11 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 val playable = current.downloadURL != null
+                val userChanges by container.userState.changes.collectAsState()
+                val started by androidx.compose.runtime.produceState<app.archivewatch.android.data.WatchProgress?>(
+                    null, current.archiveID, userChanges) { value = container.userState.progressFor(current.archiveID) }
                 TvActionPill(
-                    label = if (playable) "Play" else "Not playable",
+                    label = if (playable) started?.resumeLabel ?: "Play" else "Not playable",
                     icon = { Icon(Icons.Default.PlayArrow, null, tint = Color.Black, modifier = Modifier.size(20.dp)) },
                     focusRequester = playFocus,
                     primary = true,
@@ -765,7 +768,7 @@ private fun TvPlaylistOverlay(
                 .background(Color(0xFF141414))
                 .padding(horizontal = 36.dp, vertical = TvDims.OverscanV),
         ) {
-            Text("Add to Playlist", fontSize = TvType.Heading, fontWeight = FontWeight.Medium, color = Color.White,
+            Text("Add to playlist", fontSize = TvType.Heading, fontWeight = FontWeight.Medium, color = Color.White,
                 modifier = Modifier.padding(bottom = 20.dp))
             LazyColumn(Modifier.weight(1f)) {
                 itemsIndexed(playlists, key = { _, pl -> pl.id }) { index, pl ->
@@ -880,7 +883,7 @@ private fun TvVersionOverlay(
                 .background(Color(0xFF141414))
                 .padding(horizontal = 36.dp, vertical = TvDims.OverscanV),
         ) {
-            Text("Choose a Copy", fontSize = TvType.Heading, fontWeight = FontWeight.Medium, color = Color.White)
+            Text("Choose version", fontSize = TvType.Heading, fontWeight = FontWeight.Medium, color = Color.White)
             Text(
                 if (inRoom) "In a Watch Together room, the host chooses the copy."
                 else "The Archive often holds several transfers of the same film.",
@@ -888,11 +891,11 @@ private fun TvVersionOverlay(
                 modifier = Modifier.padding(top = 4.dp, bottom = 16.dp),
             )
             when (val v = versions) {
-                null -> Text("Loading copies…", fontSize = TvType.Label, color = Color(0xFF9A9A9A))
+                null -> Text("Loading versions…", fontSize = TvType.Label, color = Color(0xFF9A9A9A))
                 else -> LazyColumn(Modifier.weight(1f)) {
                     item(key = "default") {
                         TvVersionRow(
-                            label = "Standard copy",
+                            label = "Default version",
                             selected = chosen == null,
                             accent = accent,
                             focusRequester = firstFocus,

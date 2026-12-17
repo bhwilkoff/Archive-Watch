@@ -138,7 +138,7 @@ struct HomeView: View {
             if !router.showsSidebarPlaces {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { router.push(SurpriseRoute()) } label: {
-                        Label("Surprise me", systemImage: "shuffle")
+                        Label("Surprise Me", systemImage: "shuffle")
                     }
                 }
             }

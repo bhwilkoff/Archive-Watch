@@ -113,15 +113,15 @@ sizes or opacity steps. Each screen therefore made its own:
   force quit it on the apple tv and load it again."*
 - [x] D1 Back after hours or days: the app reopens working, with the current catalog, with no force quit. All apps, Apple TV first. reported
 - [x] D2 First play: every start reaches a picture or says why, within Decision 077's 30 seconds. reported
-- [ ] B34 Apple TV series page: the synopsis starts a little right of the title's margin. seen
-- [ ] D3 Resume: at the saved place, after the app was away, and after the film's network went. reported
+- [x] B34 Apple TV series page: the synopsis starts a little right of the title's margin. seen
+- [x] D3 Resume: at the saved place, after the app was away, and after the film's network went. reported
 - [x] D4 (code read: one other copy is tried, none for a picture the box cannot decode, never another upload, nothing remembered) A copy that fails: the next working copy plays by itself, at the same place, and is remembered. reported
 - [x] C1 iOS Clip Studio says "Saved" when saving failed; Android never shows its save error. code
 - [x] C2 Missing loading, empty or retry states: Collections, Cartoon Mode, schedules, series errors, first search. code
 - [x] C3 iOS Cartoon and channel error covers have no close button. code
 - [x] C4 Android TV player: every subtitle track shows a check. code
 - [x] C5 tvOS idle screensaver can start while someone is browsing (off by default). code
-- [ ] C6 One name per thing across entry, page and platform. code
+- [x] C6 One name per thing across entry, page and platform. code
 - [x] C7 Subtitle files that are not what they say: in the 58 tracks of films with two or more, 16 marked English do not read as English and 28 are not UTF-8 (Moulin Rouge's "English" is Russian and its "Spanish" is another film's). 2,441 English tracks come from archive.org and have not been read this way. Some of the 16 are near-empty or silent-film files, so each needs its words looked at. Fix in the pipeline. measured
 
 ### D. Before any release build
@@ -472,3 +472,14 @@ when a person could use every control on it.
   TV's Library no longer says "No favorites yet" before it has looked (Google TV **seen**). The
   other pages read the catalog on the device or already say what they are doing.
 - D3 stays open for the iPhone's eight minutes away (`test_56`, running).
+
+### Tick 25: one name for each thing (C6, 1.52.3), and D3 closed
+- D3: eight minutes away on the iPhone with the film paused, then Play: it goes on. **Verified**
+  (`test_56`). Every D unit is closed; a long absence is not yet run on Android or the Mac.
+- `docs/NAMES.md` gives one name to each thing, on every platform, and `test_names.py` refuses the
+  retired ones. A "copy" is a **version**, "Recently Watched" and "Watch History" are **History**,
+  "Retry" is **Try Again**. Google TV and Pixel **seen**; Apple **built**.
+- Android's Play says "Resume · 58 min" for a film left part way, as Apple's does; it always
+  resumed and never said so. Google TV and Pixel **seen**.
+- B34: on Apple TV a synopsis stands under its title (**seen**). Android's community counts use
+  drawn icons, not a red emoji.

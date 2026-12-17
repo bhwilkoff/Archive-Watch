@@ -143,7 +143,7 @@ fun LibraryScreen(container: AppContainer, nav: Nav) {
                 // 132 gates HOSTING, and a joiner hosts nothing.
                 actions = {
                     IconButton(onClick = { joining = true }) {
-                        Icon(Icons.Filled.Groups, contentDescription = "Join a Watch Together room")
+                        Icon(Icons.Filled.Groups, contentDescription = "Join a Room")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(

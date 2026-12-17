@@ -704,7 +704,7 @@ private struct WatchTogetherLanding: View {
                     Button {
                         joining = true
                     } label: {
-                        Label("Join a room…", systemImage: "person.badge.plus")
+                        Label("Join a Room…", systemImage: "person.badge.plus")
                             .padding(.horizontal, 6)
                     }
                     .controlSize(.large)
@@ -808,7 +808,7 @@ private struct JoinRoomSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Join a room").font(.title2).bold()
+            Text("Join a Room").font(.title2).bold()
             // The landing behind this sheet already says the film plays in step.
             Text("Enter the code your host reads out.")
                 .font(.callout).foregroundStyle(.secondary)

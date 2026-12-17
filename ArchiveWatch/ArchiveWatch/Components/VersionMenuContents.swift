@@ -14,7 +14,7 @@ struct VersionMenuContents: View {
         if StudioRoomCopy.isActive(for: archiveID) {
             Text("In a Watch Together room, the host chooses the copy.")
         } else if versions.isEmpty {
-            Text(loading ? "Loading…" : "No other copies")
+            Text(loading ? "Loading…" : "No other versions")
         } else {
             ForEach(versions) { v in
                 Button {
@@ -30,7 +30,7 @@ struct VersionMenuContents: View {
             Button {
                 ArchiveVersions.choose(nil, for: archiveID)
                 chosenName = nil
-            } label: { Label("Use the Default Copy", systemImage: "arrow.uturn.backward") }
+            } label: { Label("Use the Default Version", systemImage: "arrow.uturn.backward") }
         }
     }
 }

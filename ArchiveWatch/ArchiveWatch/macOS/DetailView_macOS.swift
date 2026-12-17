@@ -361,7 +361,7 @@ struct DetailView: View {
         } else if versions.isEmpty {
             // The file list could not be read; the catalog's own pick still works.
             Button { downloadError = DownloadManager.shared.start(item: item, version: nil) } label: {
-                Label(loadingVersions ? "Loading copies…" : "Download the standard copy",
+                Label(loadingVersions ? "Loading versions…" : "Download the Default Version",
                       systemImage: "arrow.down.circle")
             }
         } else {
@@ -518,7 +518,7 @@ struct DetailView: View {
                 Label("Choose Version", systemImage: "rectangle.stack")
             }
             .controlSize(.large).fixedSize()
-            .help("Choose which copy of this film to play")
+            .help("Choose which version of this film to play")
         case .download:
             // Keep it on this Mac (Decision 099). A menu rather than iOS's
             // sheet: the copies are already loaded for the Version control

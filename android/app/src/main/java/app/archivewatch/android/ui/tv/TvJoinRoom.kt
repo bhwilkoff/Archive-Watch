@@ -114,7 +114,7 @@ fun TvJoinRoomScreen(container: AppContainer, nav: Nav) {
         horizontalArrangement = Arrangement.spacedBy(28.dp),
     ) {
         Column(Modifier.width(264.dp)) {
-            Text("Join a room", fontSize = TvType.Title, fontWeight = FontWeight.Bold, color = Color.White)
+            Text("Join a Room", fontSize = TvType.Title, fontWeight = FontWeight.Bold, color = Color.White)
             Spacer(Modifier.size(8.dp))
             Text("Enter the code your host reads out.", fontSize = TvType.Body, color = Color(0xFF8A8F98))
             Spacer(Modifier.size(20.dp))

@@ -186,7 +186,7 @@ fun SettingsScreen(container: AppContainer, nav: Nav) {
 
             SectionLabel("Watching")
             ToggleRow(
-                title = "Hide watched titles on Home",
+                title = "Hide watched on Home",
                 subtitle = null,
                 checked = hideWatched,
                 onCheckedChange = { scope.launch { container.settings.setHideWatchedOnHome(it) } },

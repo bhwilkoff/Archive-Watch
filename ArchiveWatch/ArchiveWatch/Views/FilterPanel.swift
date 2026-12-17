@@ -64,7 +64,7 @@ struct FilterPanel: View {
                 selection = CatalogFacets()
                 focus = facets.first.map(Row.facet)
             } label: {
-                Text("Clear all").scaledFont(TVType.body)
+                Text("Clear All").scaledFont(TVType.body)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .buttonStyle(FilterRowStyle())

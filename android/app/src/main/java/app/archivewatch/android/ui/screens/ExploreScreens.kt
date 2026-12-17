@@ -213,20 +213,20 @@ fun CartoonScreen(container: AppContainer, nav: Nav) {
                             val pool = state?.first?.shuffled().orEmpty()
                             val queue = pool.mapNotNull { item ->
                                 item.downloadURL?.let {
-                                    QueueEntry(item.archiveID, item.title, "Cartoon Marathon", it)
+                                    QueueEntry(item.archiveID, item.title, "Cartoon Mode", it)
                                 }
                             }
                             if (queue.isNotEmpty()) {
                                 nav.push(Route.Player(PlaySpec(
                                     id = queue.first().id, title = queue.first().title,
-                                    subtitle = "Cartoon Marathon", url = queue.first().url,
+                                    subtitle = "Cartoon Mode", url = queue.first().url,
                                     queue = queue, queueIndex = 0, persistProgress = false,
                                 )))
                             }
                         },
                         modifier = Modifier.padding(end = 12.dp),
                     ) {
-                        app.archivewatch.android.ui.IconLabel(Icons.Default.PlayArrow, "Marathon")
+                        app.archivewatch.android.ui.IconLabel(Icons.Default.PlayArrow, "Play All")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(

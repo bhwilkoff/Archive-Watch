@@ -131,7 +131,7 @@ class ContinueWatchingWidget : GlanceAppWidget() {
                         }
                         Text(item.title, style = TITLE, maxLines = 1,
                              modifier = GlanceModifier.padding(top = 8.dp))
-                        Text("Continue watching", style = CAPTION)
+                        Text("Continue Watching", style = CAPTION)
                     }
                 }
             }
@@ -221,7 +221,7 @@ class SurpriseWidget : GlanceAppWidget() {
                 contentAlignment = Alignment.Center,
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("Surprise me",
+                    Text("Surprise Me",
                          style = TextStyle(color = ColorProvider(Color.Black),
                                            fontSize = 16.sp, fontWeight = FontWeight.Medium))
                     Text("a random film from the archive",

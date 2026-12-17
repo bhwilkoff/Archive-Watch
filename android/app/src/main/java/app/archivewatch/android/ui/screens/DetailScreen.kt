@@ -50,6 +50,7 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -339,7 +340,7 @@ fun DetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                     }
                 })
                 // tvOS Detail parity: every playable copy, viewer-choosable.
-                add(DetailAction("Choose a copy", Icons.Default.Tune) { showVersions = true })
+                add(DetailAction("Choose version", Icons.Default.Tune) { showVersions = true })
                 // iOS parity: per-film OpenSubtitles search (BYO account) for
                 // films that ship no subtitle track. IMDb-id matched, never
                 // title (Decision 026's failure class).
@@ -352,7 +353,10 @@ fun DetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
             }
             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
                 // Play's width is its words; each icon is 48 dp and a 4 dp gap.
-                val playWidth = if (current.downloadURL != null) 120.dp else 174.dp
+                val changed by container.userState.changes.collectAsState()
+                val started by produceState<app.archivewatch.android.data.WatchProgress?>(
+                    null, current.archiveID, changed) { value = container.userState.progressFor(current.archiveID) }
+                val playWidth = if (current.downloadURL == null) 174.dp else if (started?.resumeLabel != null) 196.dp else 120.dp
                 val room = ((maxWidth - playWidth - 52.dp) / 52.dp).toInt().coerceAtLeast(0)
                 val inRow = actions.take(room)
                 val inMenu = actions.drop(room)
@@ -389,7 +393,7 @@ fun DetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                     enabled = current.downloadURL != null,
                 ) {
                     app.archivewatch.android.ui.IconLabel(Icons.Default.PlayArrow,
-                        if (current.downloadURL != null) "Play" else "Not playable")
+                        if (current.downloadURL != null) started?.resumeLabel ?: "Play" else "Not playable")
                 }
                 inRow.forEach { a ->
                     IconButton(onClick = a.onClick) {
@@ -636,9 +640,9 @@ private fun CommunityDetailSection(item: CatalogItem) {
             horizontalArrangement = Arrangement.spacedBy(24.dp),
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
         ) {
-            item.avgRatingDisplay?.let { CommunityStat("★", it, "rating") }
-            item.viewsDisplay?.let { CommunityStat("▶", it, "views") }
-            item.favoritesDisplay?.let { CommunityStat("♥", it, "favorites") }
+            item.avgRatingDisplay?.let { CommunityStat(Icons.Default.Star, it, "rating") }
+            item.viewsDisplay?.let { CommunityStat(Icons.Default.PlayArrow, it, "views") }
+            item.favoritesDisplay?.let { CommunityStat(Icons.Default.Favorite, it, "favorites") }
         }
     }
     if (reviews.isNotEmpty()) {
@@ -653,9 +657,10 @@ private fun CommunityDetailSection(item: CatalogItem) {
 }
 
 @Composable
-private fun CommunityStat(symbol: String, value: String, caption: String) {
+private fun CommunityStat(icon: androidx.compose.ui.graphics.vector.ImageVector, value: String, caption: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text("$symbol ", style = MaterialTheme.typography.titleMedium)
+        // Drawn, not typed: "♥" comes out as a red emoji.
+        Icon(icon, contentDescription = null, tint = Color.Gray, modifier = Modifier.padding(end = 8.dp).size(18.dp))
         Column {
             Text(value, style = MaterialTheme.typography.titleSmall)
             Text(caption, style = MaterialTheme.typography.labelSmall, color = Color.Gray)
@@ -769,7 +774,7 @@ private fun VersionSheet(archiveID: String, ownURL: String?, onDone: () -> Unit)
     }
     androidx.compose.material3.ModalBottomSheet(onDismissRequest = onDone) {
         Column(Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) {
-            Text("Choose a copy", style = MaterialTheme.typography.titleMedium)
+            Text("Choose version", style = MaterialTheme.typography.titleMedium)
             Text(
                 if (inRoom) "In a Watch Together room, the host chooses the copy."
                 else "The Archive often holds several transfers of the same film.",
@@ -779,13 +784,13 @@ private fun VersionSheet(archiveID: String, ownURL: String?, onDone: () -> Unit)
             )
             when (val v = versions) {
                 null -> Text(
-                    "Loading copies…",
+                    "Loading versions…",
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.padding(vertical = 16.dp),
                 )
                 else -> {
                     androidx.compose.material3.ListItem(
-                        headlineContent = { Text("Standard copy") },
+                        headlineContent = { Text("Default version") },
                         trailingContent = {
                             if (chosen == null) Icon(Icons.Default.Check, null)
                         },

@@ -55,7 +55,7 @@ fun JoinRoomDialog(onDismiss: () -> Unit, onJoined: (code: String, filmID: Strin
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Join a room") },
+        title = { Text("Join a Room") },
         text = {
             Column {
                 Text(

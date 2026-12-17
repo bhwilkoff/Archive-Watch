@@ -159,7 +159,7 @@ struct ChannelGuideUnavailable: View {
             Image(systemName: "tv.slash").font(.largeTitle).foregroundStyle(.secondary)
             Text("The channel guide could not be loaded.").font(.headline)
             Text("Check your connection and try again.").font(.subheadline).foregroundStyle(.secondary)
-            Button("Retry", action: retry)
+            Button("Try Again", action: retry)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }

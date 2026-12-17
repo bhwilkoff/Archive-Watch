@@ -74,7 +74,7 @@ final class DuoAuditUITests: XCTestCase {
         // The strip holds the phone's five tabs; Browse's scope control and
         // Library's rows reach the places, as on the phone.
         if title == "Surprise" {
-            let b = app.buttons["Surprise me"]
+            let b = app.buttons["Surprise Me"]
             if b.exists { b.tap(); return true }
         }
         let host = ["Films": "Browse", "TV": "Browse", "Collections": "Browse",

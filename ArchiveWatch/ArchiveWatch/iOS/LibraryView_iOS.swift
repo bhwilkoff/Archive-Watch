@@ -247,7 +247,7 @@ struct LibraryView: View {
                     }
                     .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
                 } header: {
-                    Text("Recently Watched")
+                    Text("History")
                         .font(.title3.weight(.semibold))
                         .foregroundStyle(.primary)
                         .textCase(nil)

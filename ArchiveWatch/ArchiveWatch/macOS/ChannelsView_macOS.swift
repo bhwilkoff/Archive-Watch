@@ -83,8 +83,8 @@ struct ChannelsView: View {
                     .disabled(guide.isEmpty)
             }
             ToolbarItem {
-                Button { showCreate = true } label: { Label("New Channel", systemImage: "plus") }
-                    .help("New Channel")
+                Button { showCreate = true } label: { Label("Create Channel", systemImage: "plus") }
+                    .help("Create Channel")
             }
         }
         .task(id: store.dbVersion) { await load() }
@@ -553,7 +553,7 @@ private struct CreateChannelSheet: View {
     var body: some View {
         VStack(spacing: 0) {
             // The sheet opened on "Filters" with nothing saying what it made.
-            Text("New Channel").font(.headline)
+            Text("Create a Channel").font(.headline)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding([.horizontal, .top], 20)
             Form {

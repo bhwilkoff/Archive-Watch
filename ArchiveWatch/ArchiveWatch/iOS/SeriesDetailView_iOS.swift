@@ -127,7 +127,7 @@ struct SeriesDetailView: View {
                         ContentUnavailableView {
                             Label("Couldn't load episodes", systemImage: "wifi.exclamationmark")
                         } actions: {
-                            Button("Retry") { Task { await load() } }
+                            Button("Try Again") { Task { await load() } }
                                 .secondaryButton()
                         }
                         .frame(maxWidth: .infinity).padding(.vertical, 16)

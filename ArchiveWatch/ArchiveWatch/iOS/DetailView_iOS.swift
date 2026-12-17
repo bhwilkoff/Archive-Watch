@@ -207,7 +207,7 @@ struct DetailView: View {
         case .completed?: "Downloaded"
         case .queued?, .downloading?: "Downloading"
         case .paused?: "Paused"
-        case .failed?: "Retry"
+        case .failed?: "Try Again"
         case nil: "Download"
         }
     }

@@ -16,7 +16,7 @@ struct JoinRoomButton_iOS: View {
     @State private var showing = false
     var body: some View {
         Button { showing = true } label: {
-            Label("Join a Watch Together room", systemImage: "person.2.wave.2")
+            Label("Join a Room", systemImage: "person.2.wave.2")
         }
         .sheet(isPresented: $showing) { JoinRoomSheet_iOS() }
     }
@@ -72,7 +72,7 @@ struct JoinRoomSheet_iOS: View {
                 Spacer()
             }
             .padding(.top, 24)
-            .navigationTitle("Join a room")
+            .navigationTitle("Join a Room")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

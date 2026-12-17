@@ -316,7 +316,7 @@ fun HomeScreen(container: AppContainer, nav: Nav) {
                 title = { Text("Archive Watch", fontWeight = FontWeight.Bold) },
                 actions = {
                     IconButton(onClick = { nav.push(Route.Surprise) }) {
-                        Icon(Icons.Default.Shuffle, contentDescription = "Surprise me")
+                        Icon(Icons.Default.Shuffle, contentDescription = "Surprise Me")
                     }
                     IconButton(onClick = { nav.push(Route.Settings) }) {
                         Icon(Icons.Default.Settings, contentDescription = "Settings")

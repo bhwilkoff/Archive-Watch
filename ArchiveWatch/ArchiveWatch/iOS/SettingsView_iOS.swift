@@ -19,7 +19,7 @@ struct SettingsView: View {
             SubtitleAccountSection()
             AutoCaptionsSettingsSection()
             Section("Content") {
-                Toggle("Show mature collections", isOn: Binding(
+                Toggle("Show Mature Collections", isOn: Binding(
                     get: { !store.hideAdultContent },
                     set: { store.hideAdultContent = !$0 }))
                 Text("Off by default — the Internet Archive includes adult-leaning collections.")
@@ -27,7 +27,7 @@ struct SettingsView: View {
             }
 
             Section {
-                Toggle("Hide watched titles on Home", isOn: $store.hideWatchedOnHome)
+                Toggle("Hide Watched on Home", isOn: $store.hideWatchedOnHome)
                 ForEach(store.featured?.categories ?? []) { cat in
                     Toggle(cat.displayName, isOn: categoryBinding(cat.id))
                 }
@@ -36,7 +36,7 @@ struct SettingsView: View {
             }
 
             Section("Playback") {
-                Picker("Autoplay next", selection: $store.autoplayMode) {
+                Picker("Autoplay Next", selection: $store.autoplayMode) {
                     ForEach(AutoplayMode.allCases) { Text($0.label).tag($0) }
                 }
                 // The one fact the picker cannot show (owner's essential-

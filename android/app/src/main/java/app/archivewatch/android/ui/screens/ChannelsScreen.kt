@@ -407,7 +407,7 @@ fun ChannelsScreen(container: AppContainer, nav: Nav) {
                                 modifier = Modifier.weight(1f),
                             )
                             androidx.compose.material3.TextButton(onClick = { retry += 1 }) {
-                                Text("Retry")
+                                Text("Try again")
                             }
                         }
                     }

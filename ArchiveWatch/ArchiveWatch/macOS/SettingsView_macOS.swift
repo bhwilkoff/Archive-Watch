@@ -65,10 +65,10 @@ struct SettingsView: View {
                 }
                 Section("Content") {
                     Toggle("Hide mature collections", isOn: $store.hideAdultContent)
-                    Toggle("Hide watched on Home", isOn: $store.hideWatchedOnHome)
+                    Toggle("Hide Watched on Home", isOn: $store.hideWatchedOnHome)
                 }
                 Section {
-                    Picker("Autoplay next", selection: $store.autoplayMode) {
+                    Picker("Autoplay Next", selection: $store.autoplayMode) {
                         ForEach(AutoplayMode.allCases) { Text($0.label).tag($0) }
                     }
                 } header: {

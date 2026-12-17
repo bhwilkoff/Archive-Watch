@@ -415,7 +415,7 @@ final class AuditUITests: XCTestCase {
         app.navigationBars["Arrange Channels"].swipeDown(velocity: .fast)
         app.swipeDown(velocity: .fast)
         XCTAssertTrue(app.navigationBars["Arrange Channels"].waitForNonExistence(timeout: 6))
-        tapAndExpect(app.navigationBars.buttons["Create channel"], "create sheet",
+        tapAndExpect(app.navigationBars.buttons["Create Channel"], "create sheet",
                      appears: app.navigationBars["Create a Channel"])
         let plays = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Plays'")).firstMatch
         if plays.waitForExistence(timeout: 4) {
@@ -436,7 +436,7 @@ final class AuditUITests: XCTestCase {
         baseEnv = ["AW_NO_SYNC": "1"]
         launch(["AW_START_TAB": "channels", "AW_CHANNELS_MODE": "onNow",
                 "AW_TEST_LIST": "Play audit channel|\(ids)"])
-        tapAndExpect(app.navigationBars.buttons["Create channel"], "create sheet with a playlist",
+        tapAndExpect(app.navigationBars.buttons["Create Channel"], "create sheet with a playlist",
                      appears: app.navigationBars["Create a Channel"])
         let plays = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Plays'")).firstMatch
         tapAndExpect(plays, "plays picker", appears: app.buttons["Play audit channel"])
@@ -456,7 +456,7 @@ final class AuditUITests: XCTestCase {
 
         app.terminate()
         launch(["AW_START_TAB": "channels", "AW_TEST_SWEEP": ids])
-        app.navigationBars.buttons["Create channel"].tap()
+        app.navigationBars.buttons["Create Channel"].tap()
         XCTAssertTrue(app.navigationBars["Create a Channel"].waitForExistence(timeout: 8))
         XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Plays'")).firstMatch
                         .waitForExistence(timeout: 3), "the sweep removed the test playlist")
@@ -470,7 +470,7 @@ final class AuditUITests: XCTestCase {
         baseEnv = ["AW_NO_SYNC": "1", "AW_ARRANGED": "1"]
         for mode in ["onNow", "guide"] {
             launch(["AW_START_TAB": "channels", "AW_CHANNELS_MODE": mode, "AW_TEST_LIST": "Play audit channel|\(ids)"])
-            let create = app.navigationBars.buttons["Create channel"]
+            let create = app.navigationBars.buttons["Create Channel"]
             XCTAssertTrue(create.waitForExistence(timeout: 12)); create.tap()
             app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Plays'")).firstMatch.tap()
             app.buttons["Play audit channel"].tap(); sleep(1)
@@ -925,7 +925,7 @@ final class AuditUITests: XCTestCase {
         let target = gear.exists ? gear : app.images["gearshape"].firstMatch
         _ = tapAndExpect(target, "strategy-settings", appears: app.navigationBars["Settings"])
 
-        let name = "Show mature collections"
+        let name = "Show Mature Collections"
         let sw = app.switches[name].firstMatch
         // A Form renders lazily: the row does not EXIST in the tree until it
         // is scrolled near, so waiting for it without scrolling never resolves.
@@ -1012,7 +1012,7 @@ final class AuditUITests: XCTestCase {
         (gear.exists ? gear : app.images["gearshape"].firstMatch).tap()
         _ = app.navigationBars["Settings"].waitForExistence(timeout: 10)
 
-        let name = "Show mature collections"
+        let name = "Show Mature Collections"
         let sw = app.switches[name].firstMatch
         for _ in 0..<12 where !sw.exists { app.swipeUp(); usleep(700_000) }
         guard sw.exists, scrollIntoView(sw) else { XCTFail("unreachable"); return }
@@ -1491,7 +1491,7 @@ final class AuditUITests: XCTestCase {
     func test_51_publicDomainDay() {
         launch(["AW_NO_SYNC": "1"])
         goTab("Home")
-        app.buttons["Surprise me"].firstMatch.tap(); sleep(2)
+        app.buttons["Surprise Me"].firstMatch.tap(); sleep(2)
         let tile = app.buttons["Public Domain Day"].firstMatch
         XCTAssertTrue(tile.waitForExistence(timeout: 10)); tile.tap(); sleep(3)
         snap("pdday-1")

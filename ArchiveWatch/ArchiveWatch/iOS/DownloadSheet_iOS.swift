@@ -164,7 +164,7 @@ struct DownloadSheet: View {
             if loading {
                 HStack(spacing: 10) {
                     ProgressView()
-                    Text("Looking for copies…").foregroundStyle(.secondary)
+                    Text("Loading versions…").foregroundStyle(.secondary)
                 }
             } else if versions.isEmpty {
                 // The item's file list could not be read — offline already, or
@@ -172,7 +172,7 @@ struct DownloadSheet: View {
                 // offering it beats an empty sheet that explains nothing.
                 if item.videoURLParsed != nil {
                     Button { start(nil) } label: {
-                        Label("Download the standard copy", systemImage: "arrow.down.circle")
+                        Label("Download the Default Version", systemImage: "arrow.down.circle")
                     }
                     Text("The list of other copies could not be loaded.")
                         .font(.caption).foregroundStyle(.secondary)
@@ -201,7 +201,7 @@ struct DownloadSheet: View {
                 }
             }
         } header: {
-            Text("Choose a copy")
+            Text("Choose Version")
         } footer: {
             Text("Downloads use Wi-Fi only unless you turn on cellular downloads in Settings.")
         }

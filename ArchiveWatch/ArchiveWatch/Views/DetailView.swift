@@ -312,7 +312,7 @@ struct DetailView: View {
         case .share: "Share"
         case .playlist: "Add to Playlist"
         case .versions: "Choose Version"
-        case .subtitles: "Find Subtitles"
+        case .subtitles: "Get Subtitles"
         default: nil
         }
     }
@@ -367,7 +367,7 @@ struct DetailView: View {
         }
         .iconButton(isOn: chosenVersionName != nil)
         .focused($focusTarget, equals: .versions)
-        .accessibilityLabel("Choose version")
+        .accessibilityLabel("Choose Version")
         // One sheet per BUTTON, which is the pattern every other action here
         // follows for a reason: SwiftUI honours a single .sheet per view, so a
         // second one stacked on the same view silently never presents.
@@ -413,7 +413,7 @@ struct DetailView: View {
         }
         .iconButton()
         .focused($focusTarget, equals: .subtitles)
-        .accessibilityLabel("Find Subtitles")
+        .accessibilityLabel("Get Subtitles")
         .sheet(isPresented: $showGetSubtitles) { GetSubtitlesView(item: item) }
     }
 
@@ -3397,6 +3397,9 @@ struct ReadableTextBlock: View {
             }
         }
         .buttonStyle(ReadingCardStyle())
+        // The focused card hangs outside the margin by its own padding, so the words
+        // stand under the title and not 16 points in from it.
+        .padding(.horizontal, -16)
         // This file's own header rule: a custom ButtonStyle still gets tvOS's
         // default halo on top of it unless the call site disables it.
         .focusEffectDisabled()

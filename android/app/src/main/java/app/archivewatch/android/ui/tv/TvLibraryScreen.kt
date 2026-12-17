@@ -61,7 +61,7 @@ private const val TV_GRID_COLUMNS = 6
 private enum class LibSection(val label: String) {
     Favorites("Favorites"),
     Continue("Continue Watching"),
-    History("Watch History"),
+    History("History"),
     Playlists("Playlists"),
     // JOIN A ROOM (§11.9). A Library section rather than a sixth top-level
     // tab, because the TV shares the phone's `Tab` enum and a sixth entry

@@ -1451,7 +1451,7 @@ private fun PhonePlayerOptionsSheet(
 
             versions?.takeIf { it.isNotEmpty() }?.let { v ->
                 Text(
-                    "Copies",
+                    "Versions",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 4.dp),
@@ -1659,7 +1659,7 @@ private fun TvPlayerOptionsPanel(
                 }
                 versions?.takeIf { it.isNotEmpty() }?.let { v ->
                     item(key = "ver-head") {
-                        Text("Copies", style = MaterialTheme.typography.labelLarge,
+                        Text("Versions", style = MaterialTheme.typography.labelLarge,
                             color = Color(0xFF9A9A9A), modifier = Modifier.padding(top = 10.dp))
                     }
                     val copies = v.uniqueBy { it.choiceKey }

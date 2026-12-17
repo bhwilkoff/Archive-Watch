@@ -90,7 +90,7 @@ public enum WatchTogetherHere {
         }
         if canJoinARoom {
             out.append(Mode(
-                id: "join", title: "Join someone's room",
+                id: "join", title: "Join a Room",
                 detail: "Enter a host's code and the film plays here in step with their broadcast.",
                 systemImage: "person.badge.plus"))
         }

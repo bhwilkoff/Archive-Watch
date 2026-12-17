@@ -71,7 +71,7 @@ fun TvCartoonScreen(container: AppContainer, nav: Nav) {
                 onClick = {
                     val queue = pool.shuffled().mapNotNull { item ->
                         item.downloadURL?.let {
-                            QueueEntry(item.archiveID, item.title, "Cartoon Marathon", it)
+                            QueueEntry(item.archiveID, item.title, "Cartoon Mode", it)
                         }
                     }
                     if (queue.isNotEmpty()) {
@@ -80,7 +80,7 @@ fun TvCartoonScreen(container: AppContainer, nav: Nav) {
                                 PlaySpec(
                                     id = queue.first().id,
                                     title = queue.first().title,
-                                    subtitle = "Cartoon Marathon",
+                                    subtitle = "Cartoon Mode",
                                     url = queue.first().url,
                                     queue = queue,
                                     queueIndex = 0,

@@ -107,7 +107,7 @@ struct ChannelsView: View {
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Button { showCreate = true } label: {
-                    Label("Create channel", systemImage: "plus")
+                    Label("Create Channel", systemImage: "plus")
                 }
             }
         }

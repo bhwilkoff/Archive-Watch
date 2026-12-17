@@ -348,7 +348,7 @@ fun EmptyState(message: String, modifier: Modifier = Modifier, onRetry: (() -> U
                 androidx.compose.material3.TextButton(
                     onClick = onRetry,
                     modifier = Modifier.padding(top = 8.dp),
-                ) { Text("Retry") }
+                ) { Text("Try again") }
             }
         }
     }
