@@ -209,6 +209,26 @@ extra += 1
 check("every platform in the plan has a cadence", named <= set(sp.CADENCE),
       str(named - set(sp.CADENCE)))
 
+# ------------------------------------------------------------ paused (D196)
+# The owner stopped three networks on 2026-12-17. The list is the whole
+# switch, so it is checked from both sides: the three are off in an
+# unattended run, the two that stay are on, and a hand-typed --only still
+# reaches a paused one (the negative control: a switch that also blocked
+# the operator could not be turned back on for a test).
+extra += 1
+check("D196 pauses exactly instagram, threads and youtube",
+      sp.PAUSED_PLATFORMS == {"instagram", "threads", "youtube"},
+      str(sorted(sp.PAUSED_PLATFORMS)))
+extra += 1
+check("bluesky and mastodon stay active in an unattended run",
+      sp.is_active("bluesky", None) and sp.is_active("mastodon", None))
+extra += 1
+check("a paused platform is off in an unattended run",
+      not any(sp.is_active(n, None) for n in ("instagram", "threads", "youtube")))
+extra += 1
+check("--only still reaches a paused platform",
+      sp.is_active("youtube", {"youtube"}) and not sp.is_active("bluesky", {"youtube"}))
+
 total = 5*3 + 4 + shape + extra
 print(f"\n{total - fails}/{total} passed")
 sys.exit(0 if fails == 0 else 1)

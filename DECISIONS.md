@@ -544,3 +544,33 @@ seeing a man in a hooded sweatshirt among the films of the 1920s.
 these at once, and a black-and-white frame hid two. A modern work that is truly
 free (a 2010 government film dated 1918) gets its year in `year_corrections.json`
 instead. Public Domain Day is when a false date does the most harm.
+
+## 196 — The automated social program posts to Bluesky and Mastodon only; Instagram, Threads, and YouTube are paused by one list
+*Date: 2026-12-17*
+
+`PAUSED_PLATFORMS` in `tools/social_post.py` names `instagram`, `threads`, and
+`youtube`, and an unattended run skips them. Their adapters, credentials,
+ledger entries, and metrics reader are untouched, so resuming one is deleting
+its name from the list. `--only` still posts to a named platform, so the
+switch never blocks a person at the keyboard. With none of Threads, Instagram,
+or Facebook active, a run no longer uploads the cards and teaser to a public
+host and waits up to ten minutes for them to serve. Facebook was not part of
+the decision and is unchanged.
+
+**Why**: the owner, 2026-12-17: "keep Bluesky and Mastodon; stop the automated
+Instagram, Threads, and YouTube posting." The record behind it: 187 automated
+Bluesky posts in a week drew 13 likes and no replies, while one owner-written
+community post (r/classicfilms, September 10) lifted Play listing clicks to 158
+against 25 to 50 on an ordinary day, and search through the `/item/` share
+pages brought 10,677 clicks in 28 days. The automated posts reached almost no
+one, and the owner's attention is better spent on the kinds of post that
+worked. Bluesky and Mastodon stay because they are free, can be deleted from
+(`social_delete.py`).
+
+**How to apply**: do not add a network to the program, or restore a paused
+one, without the owner saying so; the edit is the list, plus the
+`docs/SOCIAL-PROGRAM.md` section 0 sentence. Pulse and `social_metrics.py` keep
+reading the old posts, so the Instagram, Threads, and YouTube rows go quiet
+rather than disappearing. The token refresh step in `social-post.yml` still
+keeps the Meta tokens alive on purpose, so a resumed network works the day it
+is resumed.
