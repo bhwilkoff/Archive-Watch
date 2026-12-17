@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-16T15:09:25Z",
+  "updated_at": "2026-12-17T10:45:18Z",
   "description": "Public-domain film candidates discovered via Wikidata (P724 Internet Archive ID + P6216 public-domain flag), not yet in our catalogs. Drained by tools/ingest_candidates.py.",
   "stats": {
-    "total": 76899,
-    "new_this_run": 4,
-    "awaiting_ingest": 1015,
-    "with_archive_id": 68577
+    "total": 76901,
+    "new_this_run": 2,
+    "awaiting_ingest": 1013,
+    "with_archive_id": 68579
   },
   "candidates": [
     {
@@ -228896,6 +228896,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-12T19:12:18Z",
       "ingested_at": "2026-12-12T19:18:35Z"
+    },
+    {
+      "iaid": "a-hero-never-dies-chn",
+      "title": "A Hero Never Dies (1998)",
+      "year": 1998,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-17T10:39:52Z",
+      "ingested_at": "2026-12-17T10:45:18Z"
     },
     {
       "iaid": "cbs-storybreak-17",
@@ -949499,6 +949513,19 @@
       "status": "ingested",
       "discovered_at": "2026-12-16T15:01:21Z",
       "ingested_at": "2026-12-16T15:09:25Z"
+    },
+    {
+      "iaid": "AnneLevy-14-Nov-2006-KatrinasJewishVoices",
+      "title": "Anne Levy - 14-Nov-2006 - Katrina's Jewish Voices",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "culturalandacademicfilms",
+      "status": "held_modern_license",
+      "discovered_at": "2026-12-17T10:39:52Z"
     },
     {
       "iaid": null,
