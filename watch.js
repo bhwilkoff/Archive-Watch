@@ -1665,7 +1665,7 @@
    * Browse — filters live in the URL (#/browse?type=…&decade=…)       *
    * ---------------------------------------------------------------- */
   const TYPES = [
-    ['', 'All'], ['feature-film', 'Films'], ['tv-series', 'TV'],
+    ['', 'All'], ['feature-film', 'Films'], ['tv-series', 'TV Shows'],
     ['tv-special', 'TV Specials'],
     ['silent-film', 'Silent'], ['animation', 'Animation'],
     ['short-film', 'Shorts'], ['newsreel', 'Newsreels'],
@@ -1695,15 +1695,27 @@
     defaultSort(surface) { return surface === 'tv' ? 'az' : 'pop'; },
     BROWSE: ['pop', 'rate', 'az', 'za', 'new', 'old'],
     key(surface) { return 'browseSort.' + surface; },
+    /** Where a title is filed (iOS-DESIGN §4.2d, every app): past any opening mark,
+     *  past The, A and An, at its first word. */
+    fileAt(title) {
+      const past = s => s.replace(/^[^\p{L}\p{N}]+/u, '');
+      const k = past(String(title || '').toLowerCase());
+      const rest = past(k.replace(/^(?:the|an|a) /, ''));
+      return rest || k;
+    },
+    /** Letters first, then titles that begin with a number or anything else. */
     byTitle(a, b) {
-      return String(a || '').localeCompare(String(b || ''), undefined, { sensitivity: 'base' });
+      const x = SortRules.fileAt(a), y = SortRules.fileAt(b);
+      const lx = /^\p{L}/u.test(x), ly = /^\p{L}/u.test(y);
+      if (lx !== ly) return lx ? -1 : 1;
+      return x.localeCompare(y, undefined, { sensitivity: 'base' });
     },
     /** Index rows: [id, title, year, type, …, rating10 (10), votes (11)]. */
     sortRows(rows, sort) {
       const t = SortRules.byTitle;
       const yr = r => r[2] || 0;
       if (sort === 'az') return [...rows].sort((a, b) => t(a[1], b[1]) || yr(a) - yr(b));
-      if (sort === 'za') return [...rows].sort((a, b) => t(b[1], a[1]) || yr(a) - yr(b));
+      if (sort === 'za') return [...rows].sort((a, b) => -t(a[1], b[1]) || yr(a) - yr(b));
       if (sort === 'new') return [...rows].sort((a, b) => (b[2] || 0) - (a[2] || 0));
       if (sort === 'old') return [...rows].sort((a, b) => (a[2] || 9999) - (b[2] || 9999));
       if (sort === 'rate') {
@@ -1833,21 +1845,18 @@
       const asked = q.get('sort');
       const sort = SortRules.BROWSE.indexOf(asked) >= 0 ? asked
         : Remembered.get(SortRules.key(surface), SortRules.BROWSE, SortRules.defaultSort(surface));
-      // Keyword/studio filters (Decision 046) run client-side against the index's
-      // search column (r[6]) — no per-row id map, so the committed index stays lean.
-      const kw = (q.get('kw') || '').toLowerCase();
-      const studio = (q.get('studio') || '').toLowerCase();
-      this.controls(type, decade, sort, kw, studio, len);
+      // A theme or a studio is the index's own column (21, 22: places in the facet
+      // lists), so a choice finds what was tagged with it and not text that mentions it.
+      const f = { type, decade, len, genre: q.get('genre') || '',
+                  kw: (q.get('kw') || '').toLowerCase(), studio: (q.get('studio') || '').toLowerCase() };
+      this.filtered = SortRules.sortRows(Data.rows.filter(r => this.passes(r, f, '')), sort);
+      this.controls(f, sort);
 
-      this.filtered = Data.rows.filter(r =>
-        Data.matchesCategory(r, type) &&
-        (!decade || (r[2] && Math.floor(r[2] / 10) * 10 === Number(decade))) &&
-        (!lenTest || lenTest(r[17] || 0)) &&
-        (!kw || (r[6] && r[6].includes(kw))) &&
-        (!studio || (r[6] && r[6].includes(studio))));
-      this.filtered = SortRules.sortRows(this.filtered, sort);
-
-      $('browse-count').textContent = `${this.filtered.length.toLocaleString()} titles`;
+      const n = this.filtered.length;
+      const noun = type === 'tv-series' ? 'show' : 'title';
+      $('browse-count').textContent = `${n.toLocaleString()} ${noun}${n === 1 ? '' : 's'}`;
+      $('browse-empty').hidden = n > 0;
+      $('browse-clear').href = type ? `#/browse?type=${encodeURIComponent(type)}` : '#/browse';
       this.shown = 0;
       $('browse-grid').replaceChildren();
       this.more();
@@ -1856,6 +1865,39 @@
         if (es.some(e => e.isIntersecting)) this.more();
       });
       browseObserver.observe($('browse-sentinel'));
+    },
+
+    /** The places of a named theme or studio in a row's column, or its text in an
+     *  index from before the columns. */
+    tagged(r, col, list, name) {
+      if (!name) return true;
+      const at = (list || []).findIndex(x => x.toLowerCase() === name);
+      if (r.length > col && at >= 0) return String(r[col] || '').includes(`|${at}|`);
+      return !!r[6] && r[6].includes(name);
+    },
+    /** Does a row pass every filter but `skip`? A list counts its choices that way. */
+    passes(r, f, skip) {
+      const lenTest = (LENGTHS.find(l => l[0] === f.len) || [])[2];
+      return Data.matchesCategory(r, f.type) &&
+        (skip === 'decade' || !f.decade || (r[2] && Math.floor(r[2] / 10) * 10 === Number(f.decade))) &&
+        (skip === 'len' || !lenTest || lenTest(r[17] || 0)) &&
+        (skip === 'genre' || !f.genre || String(r[13] || '').split('|').includes(f.genre)) &&
+        (skip === 'kw' || this.tagged(r, 21, Data.facets.keywords, f.kw)) &&
+        (skip === 'studio' || this.tagged(r, 22, Data.facets.studios, f.studio));
+    },
+    /** One list: its "any" row, then each choice that finds something, with how many. */
+    fill(sel, any, f, key, choices, param) {
+      const rows = Data.rows.filter(r => this.passes(r, f, key));
+      const opts = choices(rows).filter(o => o.n > 0 || o.value === f[key]);
+      // What is chosen is always listed, so it can be seen and undone.
+      if (f[key] && !opts.some(o => o.value === f[key])) {
+        opts.unshift({ value: f[key], label: key === 'decade' ? `${f[key]}s` : f[key], n: 0 });
+      }
+      sel.replaceChildren(new Option(any, ''),
+        ...opts.map(o => new Option(`${o.label} (${o.n.toLocaleString()})`, o.value)));
+      sel.value = f[key];
+      sel.hidden = opts.length === 0;
+      sel.onchange = () => this.setParam(param || key, sel.value);
     },
 
     more() {
@@ -1870,7 +1912,8 @@
       location.hash = `#/browse?${q.toString()}`;
     },
 
-    controls(type, decade, sort, kw, studio, len) {
+    controls(f, sort) {
+      const type = f.type;
       const chips = $('browse-type-chips');
       chips.replaceChildren(...TYPES.map(([val, label]) => {
         const b = document.createElement('button');
@@ -1886,37 +1929,28 @@
         return b;
       }));
 
-      const decades = [...new Set(Data.rows.map(r => r[2] && Math.floor(r[2] / 10) * 10)
-        .filter(d => d && d >= 1890 && d <= 2020))].sort();
-      const sel = $('browse-decade');
-      sel.replaceChildren(new Option('All decades', ''),
-        ...decades.map(d => new Option(`${d}s`, String(d))));
-      sel.value = decade;
-      sel.onchange = () => this.setParam('decade', sel.value);
-
-      // Shown only once the published index carries minutes (schema 14):
-      // before that every length would match nothing.
-      const lenSel = $('browse-length');
-      lenSel.hidden = !Data.rows.some(r => r.length > 17 && r[17] > 0);
-      lenSel.replaceChildren(new Option('Any length', ''),
-        ...LENGTHS.map(([v, label]) => new Option(label, v)));
-      lenSel.value = len;
-      lenSel.onchange = () => this.setParam('len', lenSel.value);
-
-      // Keyword + studio facet dropdowns (Decision 046) — most-common names from
-      // the index; the long tail is still reachable via the free-text search box.
-      // <option> value is lowercased to match the lowercased search column.
-      const kwSel = $('browse-keyword');
-      kwSel.replaceChildren(new Option('All keywords', ''),
-        ...(Data.facets.keywords || []).map(k => new Option(k, k.toLowerCase())));
-      kwSel.value = kw;
-      kwSel.onchange = () => this.setParam('kw', kwSel.value);
-
-      const stSel = $('browse-studio');
-      stSel.replaceChildren(new Option('All studios', ''),
-        ...(Data.facets.studios || []).map(s => new Option(s, s.toLowerCase())));
-      stSel.value = studio;
-      stSel.onchange = () => this.setParam('studio', stSel.value);
+      const tally = (rows, each) => {
+        const n = new Map();
+        for (const r of rows) for (const k of each(r)) n.set(k, (n.get(k) || 0) + 1);
+        return n;
+      };
+      const byCount = (a, b) => b.n - a.n || a.label.localeCompare(b.label);
+      this.fill($('browse-genre'), 'All genres', f, 'genre', rows => {
+        const n = tally(rows, r => (r[13] ? String(r[13]).split('|') : []));
+        return [...n].map(([g, c]) => ({ value: g, label: g, n: c })).sort(byCount);
+      });
+      this.fill($('browse-decade'), 'All decades', f, 'decade', rows => {
+        const n = tally(rows, r => (r[2] >= 1890 && r[2] <= 2029 ? [Math.floor(r[2] / 10) * 10] : []));
+        return [...n].sort((a, b) => a[0] - b[0]).map(([d, c]) => ({ value: String(d), label: `${d}s`, n: c }));
+      });
+      // Minutes are index column 17; an unknown length matches no band.
+      this.fill($('browse-length'), 'Any length', f, 'len', rows =>
+        LENGTHS.map(([v, label, test]) => ({ value: v, label, n: rows.filter(r => test(r[17] || 0)).length })));
+      const named = (list, col) => rows =>
+        (list || []).map(name => ({ value: name.toLowerCase(), label: name,
+          n: rows.filter(r => this.tagged(r, col, list, name.toLowerCase())).length })).sort(byCount);
+      this.fill($('browse-keyword'), 'All themes', f, 'kw', named(Data.facets.keywords, 21));
+      this.fill($('browse-studio'), 'All studios', f, 'studio', named(Data.facets.studios, 22));
 
       $('browse-sort').value = sort;
       $('browse-sort').onchange = () => {

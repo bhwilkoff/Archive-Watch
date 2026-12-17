@@ -193,6 +193,7 @@ separate tool with its own conventions (CLAUDE.md) — these rules govern the
   is always shown. Keyword + studio filters (Decision 046) are `kw`/`studio`
   hash params matched against the index `search` column (§2.6); their dropdowns
   come from the index `facets`.
+- **§4.2b** (2026-12-17, the apps' Filters) Browse filters by **genre, decade, length, theme and studio**; each list shows only choices that find something among the films the OTHER filters leave, with how many, and what is chosen is always listed. A theme or a studio is the index's own column (21, 22), never text that mentions it. Nothing found says so and offers Clear Filters. TV Shows is its shows, counted as shows. **A to Z files a title at its first word** (iOS-DESIGN §4.2d, `SortRules.fileAt`): past an opening mark, past The, A and An; numbers after the letters.
 - **§4.2a** **Length** (2026-09-26, from the Orphaned Films research): Browse filters by how long the upload runs — *Any length · Under 60 minutes · 60 to 90 minutes · Over 90 minutes* — the same bands on every platform (Apple/Android `RuntimeBand`, web `LENGTHS`, index column 17 `minutes`). Bands were chosen from the catalog (~12% / ~60% / ~28% of features); an unknown runtime never matches. Words, never abbreviations.
 - **§4.3 Search** is client-side over the index (all terms must match the
   title OR the `search` column — keywords/AKA/writer/studio per Decision 046,

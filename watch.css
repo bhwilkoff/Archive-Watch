@@ -413,6 +413,8 @@ a { color: var(--color-accent); }
 .chips button[aria-pressed="true"] {
   background: var(--color-primary); border-color: var(--color-primary); color: #fff;
 }
+.browse-empty { padding: 24px var(--pad); }
+.browse-controls select { max-width: 100%; }
 .browse-controls {
   display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 8px var(--pad);
 }

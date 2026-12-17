@@ -205,8 +205,8 @@ work is complete, please. After the Roku audit should come a full web app audit 
         carousel now keeps its slide. Category tiles keep their color: the look's rule allows it there. seen
   - [x] W2 Names and buttons (NAMES.md): Play All, Create Channel, Surprise Me, Default Version, Choose Version; About
         has one orange button; `test_names.py` now reads the site and its TV layer. seen
-  - [ ] W3 Browse: no Genre; Keyword and Studio should read the index's columns 21 and 22; no counts beside a choice;
-        A to Z by the shared rule; TV is its shows; commercials out of Movies; an empty result says nothing.
+  - [x] W3 Browse: Genre, counts beside every choice, themes and studios from the index's columns, TV Shows as shows,
+        the shared A to Z, and a line with Clear Filters when nothing matches (WEB-DESIGN §4.2b). seen
   - [ ] W4 Collections are text cards counting "120 titles" (Film Noir has 384); a collection page takes the filters.
   - [ ] W5 A show's page: no Play; "Season 0" leads and is selected; episode pictures.
   - [ ] W6 Search: "ozzie" lists loose episodes first, the show nowhere above them (B30).
@@ -891,3 +891,11 @@ when a person could use every control on it.
 - `test_web_ephemeral.mjs` had been failing on main: it did not know a restart that carries its own setting.
   The web's own tests are not in any workflow. Left for W18.
 - The Chrome tool cannot resize its window: phone width is looked at through a framed copy (`_frame.html`, untracked).
+
+### Tick 61, 2026-12-17: the web's Browse (W3), and Roku's upload stopped at sign-in
+- Owner, 4:45 PM: "Yes. Please submit the new build for Roku via chrome." Both connected Chrome profiles were
+  signed out of Roku ("For security reasons, you have been signed out"). The sign-in page is open in Browser 1;
+  the upload goes on when the owner has signed in. Publish date: on approval, unless they say January 1.
+- Browse: see W3. **Seen** in Chrome from a local copy: 71 pre-code comedies of the 1930s, A to Z from "Ambassador
+  Bill"; 428 shows; an empty result. A chosen filter that finds nothing stays listed (fixed after the look).
+- The site's script is held by its service worker across reloads: a new local port is the clean way to look.
