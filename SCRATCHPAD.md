@@ -57,14 +57,14 @@ because the loop was stopped mid-stride for a Claude update.
 
 ### Open owner items (nothing else is blocked)
 
-0-NEW-2026-10-08. **1.46.0 IS IN REVIEW (iOS, macOS, tvOS)** with the new header,
+0-NEW-2026-10-08. **1.46.0 has shipped (checked 2026-12-17: iOS, macOS and Apple TV are live at 1.49.1, Pulse); the Duo screenshots are what remain.** It was in review with the new header,
    search asset and screenshots. Still open, nothing blocked: the closed-Duo
    screenshots wait in the Asset Library for the first store build made with
    Xcode 27.1 (GitHub's `xcode-27` image lacks it; runner-images#14850); the
    open and partly-folded Duo poses need the owner's Duo (Device Hub's pose
    buttons did not respond). Duo screenshots required from April 2027.
 
-0-NEW-2026-10-28. **SAMSUNG TV v1.47.7 IS SUBMITTED** (TV Seller Office, app
+0-NEW-2026-10-28. **SAMSUNG TV, checked 2026-12-17: v1.47.7 was replaced by v1.49.2 on 2026-12-10; Samsung's certification and one pass with the PHYSICAL remote remain.** Original entry: **SAMSUNG TV v1.47.7 IS SUBMITTED** (TV Seller Office, app
    3202610049114, Public Seller, US), 46 model groups 2022-2026 incl. four
    `_LIC` and the new 26TV_BASIC2; optional update, minor defects = Yes.
    v1.45.10 (submitted 10-03) stalled 25 days: 16 groups never left Submitted,
@@ -86,7 +86,7 @@ because the loop was stopped mid-stride for a Claude update.
    end), all of v1.47.7 dropped, v1.49.2 SUBMITTED for 30 groups (2024-2026 +
    the two 2023 _LIC). Pre-test passed. Older groups follow once it is live.
 
-0-NEW-2026-09-29. **FROM THE ANDROID LOOP.** (a) **No new Android version until
+0-NEW-2026-09-29. **FROM THE ANDROID LOOP.** (Checked 2026-12-17: (a) is over, Play production is 1.52.23 and COMPLETED in Pulse; (b) waits for the owner's choice of Google Cloud project, and its plan doc has not changed since 2026-09-29.) (a) **No new Android version until
    the one in Play review is approved** (owner) — Android fixes since v1.42.932
    are committed and wait. (b) **YouTube sign-in on Android**: the plan is
    `docs/ANDROID-YOUTUBE-SIGNIN.md`, to start after the quota review closes
@@ -95,24 +95,8 @@ because the loop was stopped mid-stride for a Claude update.
    (Drive sync) while YouTube's scope is verified in Archive Watch. Until then
    Android hosts use their own stream key.
 
-0-NEW-2026-09-28. **FIVE OWNER CALLS FROM THE tvOS LOOP** (nothing blocked):
-   ~~(a) the sidebar's 13 entries~~ ANSWERED: Cartoons, Party Play and the
-   screensaver open from Surprise as on other platforms (v1.42.862, §2.2a); ~~(b) an Apple TV HD~~ ANSWERED: "Kitchen" (Apple TV HD, tvOS 26.6) is on the
-   network; pairing needs the owner at the TV; ~~(c) propaganda~~ ANSWERED: "All true propaganda should be hidden from
-   recommendations, but available via search" -> Decision 149, `noRecommend`
-   (60 visible films on sourced evidence; takes effect at the next publish); ~~(d) borrowed years~~ ANSWERED: "All inaccurate information should be scrubbed
-   ... Unless it is somehow verified" -> Decision 150, `scrub_cleared_match`
-   (60 visible items; next publish); ~~copyright claims~~ ANSWERED: "If we
-   have verifiable copyright claims ... remove those items" -> Decision 151,
-   947 items (765 films: The Killing, Night of the Hunter, Yojimbo...) carry a
-   Copyright Office renewal; hidden once rights-audit run 36467063171 lands and
-   publish-db follows. A wrong match goes in copyright_evidence_overrides.json;
-   (e) SNL 1975-77 and other 1964-77 network TV
-   stay under the 1964-77 keep band (the 1978+ episodes leave on the next
-   audit that archive.org answers).
-
-0-NEW-2026-09-27. **The iPhone 12 is free again** (the Screen Time wall
-   lifted; Tonight and the new Channels are seen on it). **Open**: tap the
+0-NEW-2026-09-27. **The iPhone 12 is free again** (done; the Screen Time wall
+   lifted; Tonight and the new Channels are seen on it). **Open, not rechecked 2026-12-17**: tap the
    restore button of a picture-in-picture window once (§4.4a — the one path
    not automatable); the Film Noir collection holds The Grapes of Wrath and
    Sabrina because archive.org's does (keep or override: yours); the Roku
@@ -219,26 +203,18 @@ because the loop was stopped mid-stride for a Claude update.
    app on Home with the room lost (checked 2026-09-29). Order: teach the Mac's
    router room links, ship that, then declare the path (memory share_link_shape).
 
-1. **Roku 1.0.65** was scheduled to go live 2026-09-14 5:00 PM PT. Pulse
-   detects it (App Health crash logs carry an `App Version`); confirm and
-   update `ops/stores-manual.json`.
 2. **Roku Search feed** is registered and validates 100%, but publishing to
    end users — and clearing 53 phantom per-asset errors — is a Partner
    Success request (Decision 117).
 3. **Content decisions reserved for the owner** (Decision 027 reserves
-   hides of this kind): the television rights audit (below); the
+   hides of this kind): ~~the television rights audit (below)~~ (resolved 2026-09-25, `RESOLVED` section below); the
    1,000–5,000-vote band of 1964–77 films (Hammer, Carry On, Gamera, gialli
    — Decision 114); the 313 visible `safe_pd_age` items whose archive id
    contradicts their pre-1930 year (Decision 113, fifth amendment).
 4. **`editors-picks` never appears on Home** — 5 eligible items against
    `minPerShelf = 9`; needs more picks in `featured.json` (editorial, not
-   code).
-5. LG and Samsung store submissions (accounts + a device to test on).
-6. **Roku 1.0.75 (deep-link fix + options panel, Decision 126)**: uploaded to
-   the beta (published) and the store (App Behavior Analysis running; then
-   **Schedule publishing** is the agent's press, its certifications the owner's). Ticket 110523 needs a reply
-   asking for the Search Beta re-test — the Dashboard's Submit for review is
-   disabled while the feed is FEED VALIDATED (= in certification).
+   code). Verified: 2026-12-17, `featured.json` lists 7 editors-picks items (file unchanged since 2026-09-27) against `minPerShelf = 9`.
+5. LG store submission (a Seller Lounge account + a device to test on); Samsung is submitted (see 0-NEW-2026-10-28). Verified: 2026-12-17, Pulse and `ops/stores-manual.json` read LG webOS NOT SUBMITTED, and `docs/webos-submission.md` has no commit since 2026-08-05.
 7-NEW. **WATCH TOGETHER HAS BROADCAST TO YOUTUBE** (2026-09-18 ~14:40). The
    first YouTube go-live went out from an Apple TV to the channel **Learning is
    Change** (UCI9L3u8Hf_zeotF9-Ec349w) — confirmed from YouTube's own side,
@@ -489,31 +465,6 @@ because the loop was stopped mid-stride for a Claude update.
    `NSLocalNetworkUsageDescription` was deliberately NOT added to the shipping
    Info.plist — the product does no local networking.
 
-8. **CLOSED 2026-09-20 — the Pixel 8a is paired and the phone has RUN.** The
-   owner supplied the pairing code; `adb pair` over the mDNS
-   `_adb-tls-pairing._tcp` advertisement, then connect over `_adb-tls-connect`.
-   The first phone-class Android Studio measurement ever taken:
-   **fps 20-22** against the Google TV dongle's 13 (per-frame draw 5.6-7.3 ms,
-   drain 2.3-2.9, audio 4.2-5.3; draw split tex 0.9-1.3 / gl 1.2-1.4 /
-   swapEnc 1.2-1.5 / swapDisp 1.0-1.4), publishing H264 + AAC to a real server,
-   75 MB in the first run. Still short of 30 fps and that is now a phone
-   number rather than a dongle number.
-   **AND THE PAIRING WAS NEVER THE ONLY BLOCKER.** The studio bench door
-   (`aw_studio_item`) was collected in `TvAppRoot` ONLY — television-only — so
-   the pairing would have arrived and the door still would not have opened.
-   Wired into `AppRoot` as the identical collector.
-   **Two real defects the run found, both invisible on a television**: the
-   program was stretched into the phone's portrait surface (§9.2b), and
-   `filmAspect` was declared with a 16:9 default and **assigned by nothing**,
-   so every non-16:9 film went out stretched — which is most of this
-   catalog, since a silent film is 4:3. Both fixed and verified from the
-   server's own recording (Caligari pillarboxed to exactly 1.333) and from the
-   phone's screen.
-   **CAMERA RUN 2026-09-29** (v1.42.993): the front camera's tile is in the
-   bench server's recording; the mic stream opens. A 5.1 film had sent 6-channel
-   AAC and garbled the voice mix — now folded to stereo. The voice itself on
-   the wire is still unmeasured (needs a sound in the room: an audible test).
-
 9a. **An Apple TV that is ASLEEP is not woken.** The tvOS encoder read
    (§9.vv) was attempted at 03:30 and `devicectl` refused: *"System is asleep -
    foreground app launch forbidden"*. Waking it would switch on a television in
@@ -527,17 +478,6 @@ because the loop was stopped mid-stride for a Claude update.
    reason it could not be read before is the same one that hid the publisher's
    counters: `StudioSession.diag` wrote to stderr, which reaches nothing on a
    phone, and the iOS loop printed no health line of its own.
-
-10. **CLOSED 2026-09-20 by the owner's rule, same day it was raised.** Both
-   television boxes had been offering a film-only "Watch Together": Google TV
-   presented the dialog with no camera check, and Fire TV compiled the whole
-   Studio because only the PERMISSIONS are flavour-scoped. I offered the owner
-   two options (gate it, or keep it and describe it honestly) and they gave a
-   better rule than either — *"a broadcast with no camera and no microphone is
-   not watching together ... everyone might as well just watch the movie on
-   their own"*. The entry is now gated on `canHostWatchTogether()` (camera AND
-   microphone), so **Android Watch Together means the phone and nothing else**.
-   Decision 132; 4 unit tests; both flavours compile.
 
 11-NEW. **"WITH FRIENDS AND THE WORLD" IS FEASIBLE AND UNBUILT** (macOS only).
    The owner's own proposal — people use the calling service they already have
@@ -715,6 +655,78 @@ because the loop was stopped mid-stride for a Claude update.
    on `rightsEvidence: "source_unverified"`, including **Taxi Season 1** (1980)
    and Die Harald Schmidt Show (1995). That is the same class as the television
    audit below and is a Decision 027 content call.
+
+
+### Closed owner items, checked 2026-12-17
+
+Moved here word for word from the list above; what showed each was done or no longer a wait:
+
+- The tvOS calls (0-NEW-2026-09-28): the tvOS calls were all answered (every lettered call is struck and ANSWERED in the text).
+- 1. Roku 1.0.65: Pulse and ops/stores-manual.json read Roku LIVE at 1.0.65 since 2026-09-15.
+- 6. Roku 1.0.75: superseded: 1.0.81 (2026-11-05) and 1.0.82 (uploaded 2026-12-10) were uploaded to Roku's Developer Dashboard since; the 1.0.75 wait no longer applies.
+- 8. CLOSED 2026-09-20: already marked CLOSED 2026-09-20 in its own text.
+- 10. CLOSED 2026-09-20: already marked CLOSED 2026-09-20 in its own text.
+- 9. Fireplace TV: a testing rule, not an owner action (no window is agreed; ask before touching Fireplace).
+
+0-NEW-2026-09-28. **FIVE OWNER CALLS FROM THE tvOS LOOP** (nothing blocked):
+   ~~(a) the sidebar's 13 entries~~ ANSWERED: Cartoons, Party Play and the
+   screensaver open from Surprise as on other platforms (v1.42.862, §2.2a); ~~(b) an Apple TV HD~~ ANSWERED: "Kitchen" (Apple TV HD, tvOS 26.6) is on the
+   network; pairing needs the owner at the TV; ~~(c) propaganda~~ ANSWERED: "All true propaganda should be hidden from
+   recommendations, but available via search" -> Decision 149, `noRecommend`
+   (60 visible films on sourced evidence; takes effect at the next publish); ~~(d) borrowed years~~ ANSWERED: "All inaccurate information should be scrubbed
+   ... Unless it is somehow verified" -> Decision 150, `scrub_cleared_match`
+   (60 visible items; next publish); ~~copyright claims~~ ANSWERED: "If we
+   have verifiable copyright claims ... remove those items" -> Decision 151,
+   947 items (765 films: The Killing, Night of the Hunter, Yojimbo...) carry a
+   Copyright Office renewal; hidden once rights-audit run 36467063171 lands and
+   publish-db follows. A wrong match goes in copyright_evidence_overrides.json;
+   (e) SNL 1975-77 and other 1964-77 network TV
+   stay under the 1964-77 keep band (the 1978+ episodes leave on the next
+   audit that archive.org answers).
+
+1. **Roku 1.0.65** was scheduled to go live 2026-09-14 5:00 PM PT. Pulse
+   detects it (App Health crash logs carry an `App Version`); confirm and
+   update `ops/stores-manual.json`.
+6. **Roku 1.0.75 (deep-link fix + options panel, Decision 126)**: uploaded to
+   the beta (published) and the store (App Behavior Analysis running; then
+   **Schedule publishing** is the agent's press, its certifications the owner's). Ticket 110523 needs a reply
+   asking for the Search Beta re-test — the Dashboard's Submit for review is
+   disabled while the feed is FEED VALIDATED (= in certification).
+8. **CLOSED 2026-09-20 — the Pixel 8a is paired and the phone has RUN.** The
+   owner supplied the pairing code; `adb pair` over the mDNS
+   `_adb-tls-pairing._tcp` advertisement, then connect over `_adb-tls-connect`.
+   The first phone-class Android Studio measurement ever taken:
+   **fps 20-22** against the Google TV dongle's 13 (per-frame draw 5.6-7.3 ms,
+   drain 2.3-2.9, audio 4.2-5.3; draw split tex 0.9-1.3 / gl 1.2-1.4 /
+   swapEnc 1.2-1.5 / swapDisp 1.0-1.4), publishing H264 + AAC to a real server,
+   75 MB in the first run. Still short of 30 fps and that is now a phone
+   number rather than a dongle number.
+   **AND THE PAIRING WAS NEVER THE ONLY BLOCKER.** The studio bench door
+   (`aw_studio_item`) was collected in `TvAppRoot` ONLY — television-only — so
+   the pairing would have arrived and the door still would not have opened.
+   Wired into `AppRoot` as the identical collector.
+   **Two real defects the run found, both invisible on a television**: the
+   program was stretched into the phone's portrait surface (§9.2b), and
+   `filmAspect` was declared with a 16:9 default and **assigned by nothing**,
+   so every non-16:9 film went out stretched — which is most of this
+   catalog, since a silent film is 4:3. Both fixed and verified from the
+   server's own recording (Caligari pillarboxed to exactly 1.333) and from the
+   phone's screen.
+   **CAMERA RUN 2026-09-29** (v1.42.993): the front camera's tile is in the
+   bench server's recording; the mic stream opens. A 5.1 film had sent 6-channel
+   AAC and garbled the voice mix — now folded to stereo. The voice itself on
+   the wire is still unmeasured (needs a sound in the room: an audible test).
+
+10. **CLOSED 2026-09-20 by the owner's rule, same day it was raised.** Both
+   television boxes had been offering a film-only "Watch Together": Google TV
+   presented the dialog with no camera check, and Fire TV compiled the whole
+   Studio because only the PERMISSIONS are flavour-scoped. I offered the owner
+   two options (gate it, or keep it and describe it honestly) and they gave a
+   better rule than either — *"a broadcast with no camera and no microphone is
+   not watching together ... everyone might as well just watch the movie on
+   their own"*. The entry is now gated on `canHostWatchTogether()` (camera AND
+   microphone), so **Android Watch Together means the phone and nothing else**.
+   Decision 132; 4 unit tests; both flavours compile.
 
 9. **Fireplace TV is off limits for testing** (owner 2026-09-17, mid-run: "I'm
    actively watching on it now"). Bedroom and Movie Room are fine — but both
