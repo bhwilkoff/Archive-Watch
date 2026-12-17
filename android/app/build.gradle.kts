@@ -176,6 +176,15 @@ android {
             // (auto-provisioned via cmdline-tools).
             ndk { debugSymbolLevel = "SYMBOL_TABLE" }
         }
+        // What a viewer installs, beside the real app: for timing and for an R8 smoke
+        // test on a device. Never uploaded (signed with the debug key).
+        create("timing") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".timing"
+            versionNameSuffix = "-timing"
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += "release"
+        }
     }
 
     compileOptions {
