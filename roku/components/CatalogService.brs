@@ -18,6 +18,7 @@ sub run()
     ' answered as whatever search or Browse submit landed beside them.
     m.top.ObserveField("resolveIds", port)
     m.top.ObserveField("facetAsk", port)
+    m.top.ObserveField("moreAsk", port)
 
     ' ONE download per launch. HomeTask has already fetched these exact bytes
     ' for the first paint and left them in tmp:/ (HomeTask.saveIndex); reading
@@ -98,6 +99,7 @@ sub run()
                 end if
             end if
             if f = "facetAsk" then countFacet(msg.GetData())
+            if f = "moreAsk" then moreRows(msg.GetData())
             if f = "resolveIds"
                 ids = msg.GetData()
                 if ids <> invalid
@@ -914,14 +916,35 @@ sub runQuery()
     end if
 
     total = hits.Count()
-    root = CreateObject("roSGNode", "ContentNode")
-    n = total
-    if n > 300 then n = 300          ' one screenful plus deep scroll
-    for i = 0 to n - 1
-        appendRow(root, hits[i])
-    end for
+    ' The first films now, the rest as the viewer nears them.
+    m.shown = { qid: m.served, rows: hits }
+    root = rowsFrom(hits, 0)
     print "AWSVC query type="; wantType; " decade="; decade; " genre='"; wantGenre; "' sort="; sort; " text='"; text; "' hits="; total; " in "; span.TotalMilliseconds(); "ms"
     publish(root, total)
+end sub
+
+' A grid's films come 280 at a time (forty rows of seven): a node per title for
+' 39,716 of them is more than any Roku holds.
+function rowsFrom(rows as Object, start as Integer) as Object
+    root = CreateObject("roSGNode", "ContentNode")
+    last = start + 279
+    if last > rows.Count() - 1 then last = rows.Count() - 1
+    for i = start to last
+        appendRow(root, rows[i])
+    end for
+    return root
+end function
+
+sub moreRows(ask as Object)
+    if ask = invalid or m.shown = invalid then return
+    if ask.qid <> m.shown.qid then return
+    root = rowsFrom(m.shown.rows, ask.start)
+    root.AddField("awQid", "integer", false)
+    root.AddField("awStart", "integer", false)
+    root.awQid = ask.qid
+    root.awStart = ask.start
+    print "AWSVC more from "; ask.start; " n="; root.GetChildCount()
+    m.top.moreResult = root
 end sub
 
 ' The rows a set of filters leaves: the one rule for a grid and for every count in
@@ -951,7 +974,8 @@ function matching(f as Object) as Object
             isTV = (t = "tv-series" or t = "tv-special" or t = "tv-episode")
             ' F25 — a type narrows within its tab and never crosses out of it.
             if scope = "tv"
-                keep = isTV
+                ' Shows, unless something else was asked for (Decision 036).
+                keep = (isTV and (wantType <> "" or t = "tv-series"))
             else
                 ' A commercial is a film only to someone who asked for commercials.
                 keep = not isTV and (t <> "commercial" or wantType = "commercial")
@@ -1032,6 +1056,14 @@ sub countFacet(ask as Object)
     n.SetModeCaseSensitive()
     ids = []
     if f = "type"
+        if given.scope = "tv"
+            given.type = "tv-special"
+            rows = matching(given)
+            if kept <> invalid
+                m.kept = kept
+                m.keptKey = keptKey
+            end if
+        end if
         docs = 0
         for each r in rows
             t = r[3]
@@ -1039,8 +1071,9 @@ sub countFacet(ask as Object)
             if t = "documentary" or (r[9] = 1 and t <> "animation") then docs = docs + 1
         end for
         n["documentary"] = docs
+        ' "Any" on TV is its shows, so the list adds only what is not one.
         ids = ["feature-film", "tv-series", "tv-special", "silent-film", "short-film", "animation", "documentary", "newsreel", "ephemeral"]
-        if given.scope = "tv" then ids = ["tv-series", "tv-special"]
+        if given.scope = "tv" then ids = ["tv-special"]
     else if f = "length"
         n = { under: 0, hour: 0, over: 0 }
         for each r in rows

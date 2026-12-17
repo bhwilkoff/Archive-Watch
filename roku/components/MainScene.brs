@@ -438,13 +438,13 @@ function libraryPayload() as Object
     end for
     ' Watched last: a record, not a recommendation, and it must not bury the
     ' playlists the viewer made.
-    addLibRow(root, meta, "Watched", watched, "")
+    addLibRow(root, meta, "History", watched, "")
 
     ' "121 bytes of 32 KB used" was on this screen. That is the registry
     ' budget (§7.2) and it matters — but as a FULL state with a Remove
     ' affordance, not as a byte counter under the title. The line says what
     ' the viewer has.
-    budget = AWPlural(favs.Count(), "saved item") + "  ·  " + fmt(cw.Count()) + " in progress  ·  " + AWPlural(awPlaylists().Count(), "playlist")
+    budget = AWPlural(favs.Count(), "favorite") + "  ·  " + fmt(cw.Count()) + " in progress  ·  " + AWPlural(awPlaylists().Count(), "playlist")
     if awStorageUsed() > 29000 then budget = budget + "  ·  Library nearly full"
     ' The rows repaint again as user items resolve; a failure must outlast that.
     if m.libNotice <> invalid and m.libNotice <> "" then budget = m.libNotice
@@ -788,7 +788,7 @@ sub openChannelOptions()
         m.more.ObserveField("chosen", "onMorePicked")
         m.more.ObserveField("closed", "onMoreClosed")
     end if
-    opts = [{ id: "chnew", label: "Create a channel…" }]
+    opts = [{ id: "chnew", label: "Create Channel…" }]
     if m.channels.focusedUserChannel <> ""
         opts.Push({ id: "chdel", label: "Delete this channel" })
     end if
@@ -890,11 +890,11 @@ sub openCartoonOptions()
         m.more.ObserveField("chosen", "onMorePicked")
         m.more.ObserveField("closed", "onMoreClosed")
     end if
-    opts = [{ id: "marathon", label: "Start a cartoon marathon" }]
+    opts = [{ id: "marathon", label: "Shuffle Cartoons" }]
     opts.Push({ id: "settings", label: "App settings…" })
     opts.Push({ id: "cancel", label: "Done" })
     m.moreMode = "cartoons"
-    m.more.callFunc("open", { title: "Cartoons", options: opts })
+    m.more.callFunc("open", { title: "Cartoon Mode", options: opts })
 end sub
 
 sub onCartoonOptionPicked(pick as String)
@@ -917,9 +917,9 @@ sub openSeriesOptions()
     sid = m.series.seriesID
     opts = []
     if awIsFavorite(sid)
-        opts.Push({ id: "sunsave", label: "Remove this series from Library" })
+        opts.Push({ id: "sunsave", label: "Remove from Favorites" })
     else
-        opts.Push({ id: "ssave", label: "Save this series to Library" })
+        opts.Push({ id: "ssave", label: "Add to Favorites" })
     end if
     ' A playlist stores ids, and a series id is an id — the same `series:` slug
     ' Library already resolves into a series card. Nothing about the store had
@@ -973,7 +973,7 @@ sub openLibraryOptions()
     end if
     ' Watch Together: JOIN a friend's room (SHAREPLAY §11.9, ROKU-DESIGN §8a).
     ' A Roku cannot host — rooms serve a live stream, and hosting is the Mac.
-    opts.Push({ id: "joinroom", label: "Join a Watch Together room…" })
+    opts.Push({ id: "joinroom", label: "Join a Room…" })
     opts.Push({ id: "settings", label: "App settings…" })
     opts.Push({ id: "cancel", label: "Done" })
     m.moreMode = "library"
@@ -1287,7 +1287,7 @@ sub openVersions()
     if m.vtask <> invalid then m.vtask.UnobserveField("status")
     m.vtask = CreateObject("roSGNode", "VersionsTask")
     m.vtask.ObserveField("status", "onVersionsLoaded")
-    m.detail.toast = "Looking up the copies on archive.org…"
+    m.detail.toast = "Looking for versions on archive.org…"
     m.vtask.archiveID = m.detail.item.id
     m.vtask.fileName = episodeFileName()
     m.vtask.control = "RUN"
@@ -1316,7 +1316,7 @@ sub onVersionsLoaded()
         if m.vtask.versions <> invalid then n = m.vtask.versions.Count()
     end if
     if n = 0
-        m.detail.toast = "Could not read the file list for this item."
+        m.detail.toast = "No versions could be read from archive.org. Try again later."
         return
     end if
     m.versionList = m.vtask.versions
@@ -1327,9 +1327,9 @@ sub onVersionsLoaded()
         n = n + 1
         if n >= 8 then exit for
     end for
-    opts.Push({ id: "cancel", label: "Keep the current copy" })
+    opts.Push({ id: "cancel", label: "Done" })
     m.moreMode = "versions"
-    m.more.callFunc("open", { title: "Choose a copy", options: opts })
+    m.more.callFunc("open", { title: "Choose Version", options: opts })
 end sub
 
 sub onVersionPicked(pick as String)
@@ -1619,12 +1619,12 @@ sub onDetailMore()
         opts.Push({ id: "restart", label: "Start from the beginning" })
     end if
     if awIsFavorite(id)
-        opts.Push({ id: "unsave", label: "Remove from Library" })
+        opts.Push({ id: "unsave", label: "Remove from Favorites" })
     else
-        opts.Push({ id: "save", label: "Save to Library" })
+        opts.Push({ id: "save", label: "Add to Favorites" })
     end if
     opts.Push({ id: "playlist", label: "Add to playlist" })
-    opts.Push({ id: "versions", label: "Choose a different copy…" })
+    opts.Push({ id: "versions", label: "Choose Version…" })
     opts.Push({ id: "share", label: "Watch this on another device" })
     opts.Push({ id: "report", label: "Something wrong with this film?" })
     opts.Push({ id: "cancel", label: "Done" })
@@ -1785,9 +1785,9 @@ sub onMorePicked()
         if r = invalid
             m.detail.toast = "Your library is full. Remove something in Library first."
         else if r
-            m.detail.toast = "Saved to your library."
+            m.detail.toast = "Added to Favorites."
         else
-            m.detail.toast = "Removed from your library."
+            m.detail.toast = "Removed from Favorites."
         end if
     end if
     m.detail.callFunc("refresh")
@@ -2073,7 +2073,7 @@ sub playLineup()
     m.player.bifUrl = ""
     m.player.startAt = 0
     m.player.playTitle = l.titles[l.index]
-    m.player.playMeta = "Cartoon Marathon  ·  " + fmt(l.index + 1) + " of " + fmt(l.urls.Count())
+    m.player.playMeta = "Cartoon Mode  ·  " + fmt(l.index + 1) + " of " + fmt(l.urls.Count())
     m.player.captionUrl = ""
     setChromeVisible(false)
     m.player.playUrl = l.urls[l.index]
@@ -2527,7 +2527,7 @@ sub openCartoonMode()
     ' whatever surface came before (Channels, on the glass).
     if m.rail <> invalid then m.rail.syncID = "surprise"
     openShelfSurface()
-    m.collections.callFunc("setHeading", { title: "Cartoons",
+    m.collections.callFunc("setHeading", { title: "Cartoon Mode",
         empty: "No cartoon characters have enough films for a shelf yet." })
     m.lastShelf = "cartoons"
     ask("shelves", { qCartoons: true })
@@ -3027,7 +3027,7 @@ sub onDetailTaskStatus()
         if m.detail.item = invalid
             m.detail.toast = "This title could not be loaded."
         else
-            m.detail.toast = "This title could not be loaded. Try another copy from More."
+            m.detail.toast = "This title could not be loaded. Try another version from More."
         end if
     end if
 end sub

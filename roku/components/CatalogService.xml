@@ -29,6 +29,10 @@
     <!-- What one filter could be under the others: { token, facet, given } in,
          { token, facet, options: [{ id, count }] } out. Its own field, so it is
          never merged into a query. -->
+    <!-- The next films of the grid on screen: { qid, start } in, a node carrying
+         awQid and awStart out. -->
+    <field id="moreAsk" type="assocarray" alwaysNotify="true" />
+    <field id="moreResult" type="node" alwaysNotify="true" />
     <field id="facetAsk" type="assocarray" alwaysNotify="true" />
     <field id="facetAnswer" type="assocarray" alwaysNotify="true" />
     <field id="qCartoons" type="boolean" value="false" />

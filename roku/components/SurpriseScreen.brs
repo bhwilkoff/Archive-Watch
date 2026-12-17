@@ -36,7 +36,7 @@ sub init()
 
     m.hint.font = m.t.uMeta : m.hint.color = m.t.textSec
     m.hint.translation = [42, 204]
-    m.hint.text = "Twelve doors into 26,000 films. Every one of them re-rolls."
+    m.hint.text = ""
 
     m.grid.translation = [42, 276]
     m.grid.itemComponentName = "ActionTile"

@@ -426,7 +426,7 @@ sub rememberFilm()
     if d <= 0 then d = 1
     awSetProgress(id, d, d, m.top.progressOwner, m.top.progressTitle)
     print "AWPLAY remembered "; id; " as watched "; d; "/"; d
-    showNotice("Added to Watched in your Library")
+    showNotice("Added to History")
 end sub
 
 sub hideHud()

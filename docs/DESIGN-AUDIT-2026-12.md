@@ -174,12 +174,12 @@ work is complete, please. After the Roku audit should come a full web app audit 
     new choice over the old films, and nothing says it is working. seen
   - [x] R5 Decade stops at the 1970s and offers decades with nothing in them. code
   - [x] R6 A film that will not play says so and stops; another copy is never tried (Decision 194). code
-  - [ ] R5b A grid ends at 300 films under a count of 39,716. code
-  - [ ] R5c TV holds 145 loose episodes beside its 428 shows, and A to Z opens on blank cards. seen
+  - [x] R5b A grid ends at 300 films under a count of 39,716. code
+  - [x] R5c TV holds 145 loose episodes beside its 428 shows, and A to Z opens on blank cards. seen
   - [ ] R7 After hours away Roku resumes the channel as it was: is the catalog asked for again? (D1) code
-  - [ ] R8 Names (docs/NAMES.md): "Choose a different copy", "Cartoons", "Keep the current copy", "Watched",
+  - [x] R8 Names (docs/NAMES.md): "Choose a different copy", "Cartoons", "Keep the current copy", "Watched",
     "Create a channel", "Join a Watch Together room"; put Roku under `test_names.py`. code
-  - [ ] R9 Counts typed by hand: Search says 26,965 titles and Surprise 26,000 beside Movies' 40,368. seen
+  - [x] R9 Counts typed by hand: Search says 26,965 titles and Surprise 26,000 beside Movies' 40,368. seen
   - [ ] R10 Public Domain Day: no page and no door in Surprise; the Home row from December 26 to January 8. code
   - [ ] R11 Collections: "120+ titles", and 120 on the page, where Film Noir has 384; the blurb is cut
     mid-sentence on a wide card; the page leaves an empty band where the filters would be. seen
@@ -755,3 +755,10 @@ when a person could use every control on it.
   "love" found Bessie Love. Live, and for the web too (E2).
 - **Verified** on the Stick (a filter 0.4 to 0.6 s, a list 0.2 to 0.4 s; five counts equal to ones worked out
   apart from the app) and the 2 XD (8 s, was 15; "Looking…" while it works). **Not shipped.**
+
+### Tick 49, 2026-12-17: the whole grid, TV's shows, names (R5b, R5c, R8, R9)
+- A grid loads its next 280 films as the viewer nears them; it had stopped at 300 of 39,716. **Verified** on
+  the Stick past 280, a film opened there and Back to it. The 2 XD scrolled 150 in; its next load not reached.
+- TV opens on its 428 shows (Decision 036). Specials are a Type; the 145 loose episodes are found by Search.
+- docs/NAMES.md holds on Roku, and `test_names.py` reads its components. Save is Favorite, as on every app.
+- The two totals typed in by hand are gone. **Not shipped.**

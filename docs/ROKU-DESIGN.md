@@ -253,7 +253,8 @@ place, Back returns, Back again closes. Every filter combines with every other; 
 list offers only values that give titles, with the count; the films change at
 once; Clear all appears once anything is set. The line under the heading names
 what is set, and says "Looking…" when an answer is slow. TV Shows
-browses series cards, never loose episodes (Decision 036). Top Rated sorts on
+browses series cards, never loose episodes (Decision 036). Its Type list adds Specials.
+A grid holds 280 films and asks for the next as focus nears the end. Top Rated sorts on
 the index's `ratingRank100` (column 19, Decision 171), with unrated titles at
 the tail as in the apps; an older index keeps the 1,000-vote floor.
 A to Z files a title at its first word, past quotation marks and The, A or An, with

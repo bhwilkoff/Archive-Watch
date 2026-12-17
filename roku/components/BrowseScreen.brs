@@ -32,6 +32,8 @@ sub init()
     m.grid.drawFocusFeedbackOnTop = true
     m.grid.vertFocusAnimationStyle = "floatingFocus"
     m.grid.ObserveField("itemSelected", "onSelected")
+    m.grid.ObserveField("itemFocused", "onNear")
+    m.total = 0 : m.qid = -1 : m.askedFrom = 0
 
     ' §6.3 — two pills above the grid: Filters, and Sort. Each opens the panel.
     '
@@ -114,12 +116,18 @@ end function
 
 function filterNames() as Object
     ' A series card has no length, theme or studio of its own.
-    if m.sel.type = "tv-series" then return ["type", "genre", "decade"]
+    if m.sel.type = "tv-series" or (m.scopeNow = "tv" and m.sel.type = "") then return ["type", "genre", "decade"]
     return ["type", "genre", "decade", "length", "theme", "studio"]
 end function
 
 function filterLabel(f as String) as String
     return { type: "Type", genre: "Genre", decade: "Decade", length: "Length", theme: "Theme", studio: "Studio" }[f]
+end function
+
+' On TV, no type chosen is the shows (Decision 036), and the list says so.
+function anyLabel(f as String) as String
+    if f = "type" and m.scopeNow = "tv" then return "TV Shows"
+    return "Any"
 end function
 
 sub openFilters(at as String)
@@ -128,7 +136,7 @@ sub openFilters(at as String)
     focus = 0
     for each f in filterNames()
         if f = at then focus = rows.Count()
-        v = "Any"
+        v = anyLabel(f)
         if m.sel[f] <> "" then v = valueLabel(f, m.sel[f])
         rows.Push({ id: f, label: filterLabel(f), value: v })
     end for
@@ -149,7 +157,7 @@ end sub
 
 sub showValues(found as Object)
     f = m.page
-    rows = [{ id: "v:", label: "Any", on: (m.sel[f] = "") }]
+    rows = [{ id: "v:", label: anyLabel(f), on: (m.sel[f] = "") }]
     focus = 0
     for each o in found
         if o.id = m.sel[f] then focus = rows.Count()
@@ -183,7 +191,7 @@ sub picked(id as String)
         f = m.page
         if m.sel[f] <> Mid(id, 3)
             m.sel[f] = Mid(id, 3)
-            if m.sel.type = "tv-series"
+            if m.sel.type = "tv-series" or (m.scopeNow = "tv" and m.sel.type = "")
                 m.sel.length = "" : m.sel.theme = "" : m.sel.studio = ""
             end if
             changed()
@@ -291,7 +299,7 @@ sub applyFilter(spec as Object)
     m.sel = noFilters()
     head = m.heading0
     if spec.type <> invalid and spec.type <> ""
-        m.sel.type = spec.type
+        if not (m.scopeNow = "tv" and spec.type = "tv-series") then m.sel.type = spec.type
         head = KindHeading(spec.type)
     end if
     if spec.decade <> invalid and spec.decade > 0
@@ -368,6 +376,8 @@ sub submit()
     end if
     svc.UnobserveField("facetAnswer")
     svc.ObserveField("facetAnswer", "onFacets")
+    svc.UnobserveField("moreResult")
+    svc.ObserveField("moreResult", "onMore")
     ' The WHOLE query record in one write (AWQuerySpec), so nothing another
     ' request left set (a Wall flag, a Like spec) rides along with this one.
     q = {}
@@ -443,6 +453,7 @@ sub showResults(root as Object, total as Integer)
     if m.slow <> invalid then m.slow.control = "stop"
     m.grid.opacity = 1
     m.grid.content = root
+    m.total = total : m.qid = root.awQid : m.askedFrom = 0
     ' The grid hides when empty. Left visible after a filter emptied it, it
     ' kept focus on nothing and the empty line drew under the last results.
     m.grid.visible = (total > 0)
@@ -450,7 +461,9 @@ sub showResults(root as Object, total as Integer)
     if total = 0
         m.empty.text = "No titles match these filters."
     end if
-    line = AWPlural(total, "title")
+    noun = "title"
+    if m.scopeNow = "tv" and m.sel.type = "" and m.collectionID = "" then noun = "show"
+    line = AWPlural(total, noun)
     if m.collectionID = ""
         for each f in filterNames()
             if m.sel[f] <> "" then line = line + "  ·  " + valueLabel(f, m.sel[f])
@@ -473,6 +486,23 @@ sub showUnavailable()
     m.empty.visible = true
     m.empty.text = "The catalog could not be reached. Check the network; it will keep trying."
     m.count.text = ""
+end sub
+
+' The next films, asked for ten rows before the last one held.
+sub onNear()
+    if m.grid.content = invalid or m.top.service = invalid then return
+    n = m.grid.content.GetChildCount()
+    if n >= m.total or m.askedFrom = n then return
+    if m.grid.itemFocused < n - 70 then return
+    m.askedFrom = n
+    m.top.service.moreAsk = { qid: m.qid, start: n }
+end sub
+
+sub onMore()
+    root = m.top.service.moreResult
+    if root = invalid or m.grid.content = invalid then return
+    if root.awQid <> m.qid or root.awStart <> m.grid.content.GetChildCount() then return
+    m.grid.content.appendChildren(root.getChildren(-1, 0))
 end sub
 
 sub onSelected()

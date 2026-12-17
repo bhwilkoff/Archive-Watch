@@ -744,10 +744,10 @@ end sub
 sub paintSave()
     if m.archiveID = invalid then return
     if awIsFavorite(m.archiveID)
-        m.buttons[1].label.text = "Saved"
+        m.buttons[1].label.text = "Favorited"
         layoutButtons()
     else
-        m.buttons[1].label.text = "Save"
+        m.buttons[1].label.text = "Favorite"
         layoutButtons()
     end if
     layoutButtons()
@@ -1034,7 +1034,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
                 m.top.toast = "Your library is full. Remove something in Library first."
             else
                 paintSave()
-                if r then m.top.toast = "Saved to your library." else m.top.toast = "Removed from your library."
+                if r then m.top.toast = "Added to Favorites." else m.top.toast = "Removed from Favorites."
             end if
         else if b.id = "more"
             m.top.showMore = true

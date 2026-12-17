@@ -18,7 +18,7 @@ sub init()
     ' Below the keyboard, which runs 216..890. At y=690 it printed straight
     ' through the keys.
     m.status.translation = [42, 918] : m.status.width = 570 : m.status.wrap = true
-    m.status.text = "Type to search 26,965 titles — or pick a door."
+    m.status.text = ""
 
     m.doorsLabel.font = m.t.uRow : m.doorsLabel.color = m.t.textPri
     m.doorsLabel.translation = [660, 216]
@@ -457,7 +457,7 @@ sub resetSearch()
     m.grid.visible = false
     m.doorGroup.visible = true
     m.doorsLabel.visible = true
-    m.status.text = "Type to search 26,965 titles — or pick a door."
+    m.status.text = ""
     focusHere()
 end sub
 
