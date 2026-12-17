@@ -3,13 +3,9 @@
   {
    "store": "App Store",
    "platform": "Apple TV",
-   "state": "READY_FOR_REVIEW",
+   "state": "READY_FOR_SALE",
    "version": "1.52.23",
-   "live": "1.49.1",
-   "inFlight": {
-    "version": "1.52.23",
-    "state": "READY_FOR_REVIEW"
-   },
+   "live": "1.52.23",
    "repoVersion": "1.52.23",
    "repoBuild": "2250",
    "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution"
@@ -18,8 +14,8 @@
    "store": "App Store",
    "platform": "iPhone & iPad",
    "state": "READY_FOR_SALE",
-   "version": "1.49.1",
-   "live": "1.49.1",
+   "version": "1.52.23",
+   "live": "1.52.23",
    "repoVersion": "1.52.23",
    "repoBuild": "2250",
    "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution"
@@ -27,9 +23,13 @@
   {
    "store": "App Store",
    "platform": "Mac",
-   "state": "READY_FOR_SALE",
-   "version": "1.49.1",
+   "state": "WAITING_FOR_REVIEW",
+   "version": "1.52.23",
    "live": "1.49.1",
+   "inFlight": {
+    "version": "1.52.23",
+    "state": "WAITING_FOR_REVIEW"
+   },
    "repoVersion": "1.52.23",
    "repoBuild": "2250",
    "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution"
@@ -83,13 +83,15 @@
    "store": "Roku Channel Store",
    "platform": "Roku",
    "state": "LIVE",
-   "version": "1.0.65",
-   "since": "2026-09-15",
+   "version": "1.0.82",
+   "since": "2026-12-12",
    "note": "Channel 881015. 1.0.65 published 2026-09-15 (Dashboard: Last publish Sep 15, 2026) — the first build the legacy tier can run. Roku has no API to read this from; the app's own analytics arrive daily by scheduled delivery. NOTE: sunset players on Roku OS 9.1 (Roku 2 XD etc.) are NOT offered new channels by the Streaming Store regardless of the package's v8.0.0 floor — see ROKU-SUBMISSION.md §Legacy players.",
    "url": "https://channelstore.roku.com/details/12a571a872732e40fe8d1d6c59f3849f:5ec8f46dcec2324229c8d096ea23c089/archive-watch",
    "api": null,
    "route": "no API — its Looker dashboards deliver to us daily",
-   "manual": true
+   "manual": true,
+   "live": "1.0.82",
+   "read": "seen in Roku's own delivery"
   },
   {
    "store": "LG Content Store",
@@ -119,8 +121,8 @@
    "store": "Web (PWA)",
    "platform": "archivewatch.org",
    "state": "LIVE",
-   "version": "7698cdd",
-   "since": "2026-12-17T15:47:34Z",
+   "version": "64f50b4",
+   "since": "2026-12-17T23:38:16Z",
    "note": "Ships on every Pages deploy; the version is the deploy's commit, read from GitHub.",
    "url": "https://archivewatch.org",
    "api": null,
@@ -142,7 +144,7 @@
    "store": "Google Play",
    "average": 4.11,
    "count": null,
-   "via": "Play's daily export to 2026-12-13",
+   "via": "Play's daily export to 2026-12-14",
    "url": "https://play.google.com/store/apps/details?id=com.archivewatch.app"
   }
  ],
@@ -464,6 +466,66 @@
  "social": {
   "posts": [
    {
+    "at": "2026-12-17T19:43:49.039734+00:00",
+    "platform": "mastodon",
+    "title": "Silvery Moon",
+    "id": "silvery-moon",
+    "slot": "now-showing",
+    "format": "video",
+    "url": "https://mastodon.social/@archivewatch/117803361374468818",
+    "likes": null,
+    "reposts": null,
+    "replies": null,
+    "views": null,
+    "window": null,
+    "live": true
+   },
+   {
+    "at": "2026-12-17T19:43:49.039734+00:00",
+    "platform": "threads",
+    "title": "Silvery Moon",
+    "id": "silvery-moon",
+    "slot": "now-showing",
+    "format": "card",
+    "url": "https://www.threads.com/@archivewatchapp/post/DhD9TEUD2gl",
+    "likes": null,
+    "reposts": null,
+    "replies": null,
+    "views": null,
+    "window": null,
+    "live": null
+   },
+   {
+    "at": "2026-12-17T19:43:49.039734+00:00",
+    "platform": "instagram",
+    "title": "Silvery Moon",
+    "id": "silvery-moon",
+    "slot": "now-showing",
+    "format": "card",
+    "url": "https://www.instagram.com/p/DhD9XwajzBj/",
+    "likes": null,
+    "reposts": null,
+    "replies": null,
+    "views": null,
+    "window": null,
+    "live": null
+   },
+   {
+    "at": "2026-12-17T19:43:49.039734+00:00",
+    "platform": "youtube",
+    "title": "Silvery Moon",
+    "id": "silvery-moon",
+    "slot": "now-showing",
+    "format": "video",
+    "url": "https://youtube.com/watch?v=AnpxG62WzG8",
+    "likes": null,
+    "reposts": null,
+    "replies": null,
+    "views": null,
+    "window": null,
+    "live": null
+   },
+   {
     "at": "2026-12-17T03:15:50.666915+00:00",
     "platform": "bluesky",
     "title": "The Tantalizing Fly",
@@ -486,11 +548,11 @@
     "slot": "now-showing",
     "format": "video",
     "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4t23x6g5a2z",
-    "likes": null,
-    "reposts": null,
-    "replies": null,
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
     "views": null,
-    "window": null,
+    "window": "24h",
     "live": true
    },
    {
@@ -501,11 +563,11 @@
     "slot": "now-showing",
     "format": "video",
     "url": "https://mastodon.social/@archivewatch/117798408340699275",
-    "likes": null,
-    "reposts": null,
-    "replies": null,
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
     "views": null,
-    "window": null,
+    "window": "24h",
     "live": true
    },
    {
@@ -561,11 +623,11 @@
     "slot": "double-bill",
     "format": "video",
     "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4rqhuecmj2a",
-    "likes": null,
-    "reposts": null,
-    "replies": null,
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
     "views": null,
-    "window": null,
+    "window": "24h",
     "live": true
    },
    {
@@ -576,11 +638,11 @@
     "slot": "now-showing",
     "format": "video",
     "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4rgx5v57l2s",
-    "likes": null,
-    "reposts": null,
-    "replies": null,
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
     "views": null,
-    "window": null,
+    "window": "24h",
     "live": true
    },
    {
@@ -591,11 +653,11 @@
     "slot": "now-showing",
     "format": "video",
     "url": "https://mastodon.social/@archivewatch/117794808996905024",
-    "likes": null,
-    "reposts": null,
-    "replies": null,
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
     "views": null,
-    "window": null,
+    "window": "24h",
     "live": true
    },
    {
@@ -970,7 +1032,7 @@
     "reposts": 0,
     "replies": 0,
     "views": null,
-    "window": "24h",
+    "window": "7d",
     "live": true
    },
    {
@@ -985,7 +1047,7 @@
     "reposts": 0,
     "replies": 0,
     "views": null,
-    "window": "24h",
+    "window": "7d",
     "live": true
    },
    {
@@ -1000,7 +1062,7 @@
     "reposts": 0,
     "replies": 0,
     "views": null,
-    "window": "24h",
+    "window": "7d",
     "live": true
    },
    {
@@ -2202,87 +2264,19 @@
     "views": null,
     "window": null,
     "live": null
-   },
-   {
-    "at": "2026-11-25T23:30:40.963224+00:00",
-    "platform": "instagram",
-    "title": "The Pony Express",
-    "id": "silent-the-pony-express",
-    "slot": "double-bill",
-    "format": "card",
-    "url": "https://www.instagram.com/p/DgLt07SHIuw/",
-    "likes": null,
-    "reposts": null,
-    "replies": null,
-    "views": null,
-    "window": null,
-    "live": null
-   },
-   {
-    "at": "2026-11-25T05:28:06.217511+00:00",
-    "platform": "bluesky",
-    "title": "Trip to Mars",
-    "id": "silent-trip-to-mars",
-    "slot": "double-bill",
-    "format": "video",
-    "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n34gg2pbyt2l",
-    "likes": 0,
-    "reposts": 0,
-    "replies": 0,
-    "views": null,
-    "window": "7d",
-    "live": true
-   },
-   {
-    "at": "2026-11-24T23:57:02.874756+00:00",
-    "platform": "bluesky",
-    "title": "The Terrible Truth",
-    "id": "Terrible1951",
-    "slot": "viewer-said",
-    "format": "video",
-    "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n33tw35hkw24",
-    "likes": 0,
-    "reposts": 0,
-    "replies": 0,
-    "views": null,
-    "window": "7d",
-    "live": true
-   },
-   {
-    "at": "2026-11-24T23:57:02.874756+00:00",
-    "platform": "mastodon",
-    "title": "The Terrible Truth",
-    "id": "Terrible1951",
-    "slot": "viewer-said",
-    "format": "video",
-    "url": "https://mastodon.social/@archivewatch/117674125018408491",
-    "likes": 0,
-    "reposts": 0,
-    "replies": 0,
-    "views": null,
-    "window": "7d",
-    "live": true
    }
   ],
   "byPlatform": {
-   "bluesky": {
-    "posts": 45,
-    "likes": 3,
-    "replies": 0,
-    "reposts": 1,
-    "views": 0,
-    "measured": 41
-   },
    "mastodon": {
     "posts": 21,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
     "views": 0,
-    "measured": 19
+    "measured": 20
    },
    "threads": {
-    "posts": 14,
+    "posts": 15,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -2298,35 +2292,43 @@
     "measured": 0
    },
    "youtube": {
-    "posts": 20,
+    "posts": 21,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
     "views": 0,
     "measured": 0
+   },
+   "bluesky": {
+    "posts": 43,
+    "likes": 3,
+    "replies": 0,
+    "reposts": 1,
+    "views": 0,
+    "measured": 42
    }
   },
   "totalPosts": 120,
-  "measured": 293,
+  "measured": 298,
   "reach": {
    "bluesky": {
-    "followers": 57,
+    "followers": 58,
     "posts": 200
    },
    "mastodon": {
     "followers": 0,
-    "posts": 99
+    "posts": 100
    },
    "instagram": {
     "followers": 1,
-    "posts": 132
+    "posts": 134
    },
    "youtube": {
     "error": "the poster's token is youtube.upload only, by design — stats need youtube.readonly"
    }
   },
   "deleted": 0,
-  "unverified": 54
+  "unverified": 56
  },
  "health": {
   "applePerf": {
@@ -2625,94 +2627,128 @@
       "Apple TV": 5,
       "iPad": 3
      }
+    },
+    {
+     "date": "2026-12-16",
+     "units": 38,
+     "byDevice": {
+      "iPhone": 28,
+      "iPad": 2,
+      "Desktop": 3,
+      "Apple TV": 5
+     }
     }
    ],
-   "total14d": 858,
-   "total28d": 1369,
+   "total14d": 857,
+   "total28d": 1386,
    "byDevice": {
-    "iPhone": 981,
-    "iPad": 206,
-    "Apple TV": 201,
-    "Desktop": 47
+    "iPhone": 1009,
+    "iPad": 208,
+    "Apple TV": 206,
+    "Desktop": 50
    },
    "byCountry": {
-    "US": 612,
-    "ES": 74,
-    "GB": 72,
+    "US": 622,
+    "ES": 78,
+    "GB": 76,
     "CA": 58,
-    "MX": 40,
+    "MX": 41,
+    "AU": 34,
     "SA": 31,
-    "AU": 30,
+    "IN": 28,
+    "FR": 27,
     "NG": 27,
-    "IN": 27,
-    "FR": 26,
+    "CM": 21,
+    "TR": 21,
     "GH": 20,
-    "DE": 20,
-    "CM": 20,
-    "TR": 19
+    "DE": 20
    },
    "byVersion": {
     "1.48.2": 732,
-    "1.49.1": 530,
+    "1.49.1": 568,
     "1.47.45": 139,
     "1.47.42": 34
    },
    "perDevice": {
     "iPhone": {
      "byCountry": {
-      "US": 358,
+      "US": 365,
       "ES": 60,
-      "GB": 37,
+      "GB": 40,
       "CA": 36,
-      "MX": 33,
+      "MX": 34,
       "NG": 27,
-      "AU": 22,
+      "AU": 26,
       "SA": 22,
+      "CM": 21,
+      "TR": 20,
       "GH": 20,
-      "CM": 20,
-      "TR": 18,
+      "IN": 18,
       "FR": 18,
-      "IN": 17,
-      "PK": 17
+      "BR": 17
      },
      "byVersion": {
       "1.48.2": 457,
-      "1.49.1": 405,
+      "1.49.1": 433,
       "1.47.45": 119
      },
-     "units": 981
+     "units": 1009
+    },
+    "iPad": {
+     "byCountry": {
+      "US": 96,
+      "GB": 17,
+      "ES": 9,
+      "CA": 9,
+      "SA": 8,
+      "IN": 7,
+      "DE": 6,
+      "MX": 6,
+      "FR": 5,
+      "AE": 5,
+      "SE": 3,
+      "EG": 3,
+      "JP": 2,
+      "CH": 2
+     },
+     "byVersion": {
+      "1.48.2": 116,
+      "1.49.1": 72,
+      "1.47.45": 20
+     },
+     "units": 208
     },
     "Desktop": {
      "byCountry": {
       "US": 20,
-      "GB": 6,
-      "FR": 2,
+      "GB": 7,
+      "FR": 3,
       "IT": 2,
       "DE": 2,
       "AU": 2,
       "ES": 2,
       "IN": 2,
+      "AZ": 1,
       "CO": 1,
       "CA": 1,
       "LT": 1,
       "MX": 1,
-      "CH": 1,
-      "BY": 1
+      "CH": 1
      },
      "byVersion": {
       "1.48.2": 24,
-      "1.47.42": 12,
-      "1.49.1": 11
+      "1.49.1": 14,
+      "1.47.42": 12
      },
-     "units": 47
+     "units": 50
     },
     "Apple TV": {
      "byCountry": {
-      "US": 138,
+      "US": 141,
       "GB": 12,
       "CA": 12,
+      "ES": 7,
       "AU": 5,
-      "ES": 5,
       "DK": 5,
       "DE": 3,
       "RU": 2,
@@ -2725,46 +2761,22 @@
      },
      "byVersion": {
       "1.48.2": 135,
-      "1.49.1": 44,
+      "1.49.1": 49,
       "1.47.42": 22
-     },
-     "units": 201
-    },
-    "iPad": {
-     "byCountry": {
-      "US": 96,
-      "GB": 17,
-      "CA": 9,
-      "SA": 8,
-      "IN": 7,
-      "ES": 7,
-      "DE": 6,
-      "MX": 6,
-      "FR": 5,
-      "AE": 5,
-      "SE": 3,
-      "EG": 3,
-      "JP": 2,
-      "CH": 2
-     },
-     "byVersion": {
-      "1.48.2": 116,
-      "1.49.1": 70,
-      "1.47.45": 20
      },
      "units": 206
     }
    },
    "skippedProductTypes": {
-    "F7": 6402,
-    "F3": 329
+    "F7": 6436,
+    "F3": 342
    }
   },
   "playVitals": {
-   "crashRate": 0.00129,
-   "crashRateDays": 23,
-   "anrRate": 0.01647,
-   "anrRateDays": 23
+   "crashRate": 0.00123,
+   "crashRateDays": 24,
+   "anrRate": 0.01673,
+   "anrRateDays": 24
   },
   "playCrashes": [
    {
@@ -3162,6 +3174,10 @@
     {
      "date": "2026-12-15",
      "users": 100.0
+    },
+    {
+     "date": "2026-12-16",
+     "users": 90.0
     }
    ],
    "byDimension": {
@@ -3169,21 +3185,21 @@
      "samsung": 140.0
     },
     "versionCode": {
-     "73": 1690.0
+     "73": 1780.0
     },
     "apiLevel": {
      "36": 70.0,
      "37": 60.0
     },
     "deviceType": {
-     "PHONE": 620.0
+     "PHONE": 690.0
     },
     "deviceRamBucket": {
      "8192": 80.0,
      "4096": 60.0
     }
    },
-   "window": "2026-11-19..2026-12-16"
+   "window": "2026-11-20..2026-12-17"
   },
   "playInstalls": {
    "asOf": "2026-12-13",
@@ -3496,11 +3512,6 @@
   "playDaily": {
    "ratings": [
     {
-     "date": "2026-10-15",
-     "daily": 0.0,
-     "total": 3.8333
-    },
-    {
      "date": "2026-10-16",
      "daily": 0.0,
      "total": 3.8333
@@ -3794,6 +3805,11 @@
      "date": "2026-12-13",
      "daily": 5.0,
      "total": 4.1111
+    },
+    {
+     "date": "2026-12-14",
+     "daily": 0.0,
+     "total": 4.1111
     }
    ],
    "crashes": [
@@ -4041,9 +4057,14 @@
      "date": "2026-12-15",
      "crashes": 0,
      "anrs": 3
+    },
+    {
+     "date": "2026-12-16",
+     "crashes": 0,
+     "anrs": 1
     }
    ],
-   "asOf": "2026-12-15"
+   "asOf": "2026-12-16"
   },
   "playAcquisition": {
    "daily": [
@@ -4506,28 +4527,28 @@
      "name": "crashMetricSet",
      "description": "App crash metrics",
      "metrics": [
-      "distinctDevices",
-      "crashCount",
-      "userPerceivedCrashRate28dUserWeighted",
-      "userPerceivedCrashRate7dUserWeighted",
-      "crashRate28dUserWeighted",
       "userPerceivedCrashRate",
-      "crashRate",
-      "crashRate7dUserWeighted"
+      "crashRate28dUserWeighted",
+      "userPerceivedCrashRate7dUserWeighted",
+      "userPerceivedCrashRate28dUserWeighted",
+      "crashCount",
+      "distinctDevices",
+      "crashRate7dUserWeighted",
+      "crashRate"
      ],
      "dimensions": [
-      "deviceType",
-      "countryCode",
-      "deviceModel",
-      "deviceOS",
-      "deviceName",
       "versionCode",
+      "deviceName",
+      "deviceOS",
+      "deviceModel",
+      "countryCode",
+      "deviceType",
       "osVersion"
      ],
      "freshnessInfo": [
       {
        "aggregationPeriod": "HOURLY",
-       "latestDataTimestamp": "2026-12-17T12"
+       "latestDataTimestamp": "2026-12-17T21"
       },
       {
        "aggregationPeriod": "DAILY",
@@ -4539,28 +4560,28 @@
      "name": "anrMetricSet",
      "description": "App ANR (Application Not Responding) metrics",
      "metrics": [
-      "distinctDevices",
       "userPerceivedAnrRate28dUserWeighted",
       "anrRate28dUserWeighted",
       "anrCount",
       "userPerceivedAnrRate7dUserWeighted",
       "userPerceivedAnrRate",
       "anrRate",
-      "anrRate7dUserWeighted"
+      "anrRate7dUserWeighted",
+      "distinctDevices"
      ],
      "dimensions": [
-      "deviceType",
-      "countryCode",
       "deviceModel",
       "deviceOS",
       "deviceName",
       "versionCode",
-      "osVersion"
+      "osVersion",
+      "deviceType",
+      "countryCode"
      ],
      "freshnessInfo": [
       {
        "aggregationPeriod": "HOURLY",
-       "latestDataTimestamp": "2026-12-17T12"
+       "latestDataTimestamp": "2026-12-17T21"
       },
       {
        "aggregationPeriod": "DAILY",
@@ -4572,28 +4593,28 @@
      "name": "lmkMetricSet",
      "description": "Low Memory Killer metrics",
      "metrics": [
-      "distinctDevices",
       "userPerceivedLmkRate7dUserWeighted",
       "userPerceivedLmkRate",
       "lmkRate",
       "lmkRate7dUserWeighted",
       "userPerceivedLmkRate28dUserWeighted",
       "lmkRate28dUserWeighted",
-      "lmkCount"
+      "lmkCount",
+      "distinctDevices"
      ],
      "dimensions": [
+      "deviceName",
+      "versionCode",
+      "osVersion",
       "deviceType",
       "countryCode",
       "deviceModel",
-      "deviceOS",
-      "deviceName",
-      "versionCode",
-      "osVersion"
+      "deviceOS"
      ],
      "freshnessInfo": [
       {
        "aggregationPeriod": "HOURLY",
-       "latestDataTimestamp": "2026-12-17T12"
+       "latestDataTimestamp": "2026-12-17T21"
       },
       {
        "aggregationPeriod": "DAILY",
@@ -4751,19 +4772,23 @@
     {
      "date": "2026-12-16",
      "installs": 4
+    },
+    {
+     "date": "2026-12-17",
+     "installs": 1
     }
    ],
    "byCountry": [
     {
      "key": "US",
-     "value": 49
-    },
-    {
-     "key": "ES",
-     "value": 6
+     "value": 50
     },
     {
      "key": "GB",
+     "value": 6
+    },
+    {
+     "key": "ES",
      "value": 6
     },
     {
@@ -4803,14 +4828,14 @@
      "value": 1
     }
    ],
-   "total": 82,
+   "total": 83,
    "periods": [
     "2026-12",
     "2026-11"
    ],
    "noReport": [],
    "transactionTypes": {
-    "Charge": 82
+    "Charge": 83
    },
    "readVia": "Appstore Sales Reporting API (free installs are $0.00 Charge rows)",
    "console": "https://developer.amazon.com/apps-and-games/console/reports/download-center.html"
@@ -4828,14 +4853,602 @@
    "console": "https://developer.amazon.com/apps-and-games/console/apps/list.html"
   },
   "rokuEngagement": {
-   "daily": [],
-   "headline": {},
-   "tiles": [],
-   "dropsRead": 0,
+   "daily": [
+    {
+     "date": "2026-12-09",
+     "Total Minutes Streamed": 11496.0,
+     "Average Minutes per Streaming Account": 43.21804511278196,
+     "Streaming Accounts / Cumulative Installs": 1.417,
+     "Channel Installs": 170.0,
+     "Channel Uninstalls": 17.0,
+     "Net Installs": 153.0,
+     "Visitors": 424.0,
+     "Viewers": 266.0,
+     "Bounce Rate": 37.264
+    },
+    {
+     "date": "2026-12-10",
+     "Total Minutes Streamed": 11863.0,
+     "Average Minutes per Streaming Account": 45.106463878327,
+     "Streaming Accounts / Cumulative Installs": 1.39,
+     "Channel Installs": 137.0,
+     "Channel Uninstalls": 20.0,
+     "Net Installs": 117.0,
+     "Visitors": 389.0,
+     "Viewers": 263.0,
+     "Bounce Rate": 32.391
+    },
+    {
+     "date": "2026-12-11",
+     "Error Count": 2.0,
+     "Total Count of Crashes": 2.0,
+     "Total Count of Devices with Crashes": 2.0,
+     "Total Minutes Streamed": 12674.0,
+     "Average Minutes per Streaming Account": 44.31468531468531,
+     "Streaming Accounts / Cumulative Installs": 1.499,
+     "Channel Installs": 166.0,
+     "Channel Uninstalls": 28.0,
+     "Net Installs": 138.0,
+     "Visitors": 430.0,
+     "Viewers": 286.0,
+     "Bounce Rate": 33.488
+    },
+    {
+     "date": "2026-12-12",
+     "Error Count": 4.0,
+     "Total Count of Crashes": 2.0,
+     "Total Count of Devices with Crashes": 1.0,
+     "Total Minutes Streamed": 14367.0,
+     "Average Minutes per Streaming Account": 45.754777070063696,
+     "Streaming Accounts / Cumulative Installs": 1.629,
+     "Channel Installs": 189.0,
+     "Channel Uninstalls": 26.0,
+     "Net Installs": 163.0,
+     "Visitors": 505.0,
+     "Viewers": 314.0,
+     "Bounce Rate": 37.822
+    },
+    {
+     "date": "2026-12-13",
+     "Error Count": 2.0,
+     "Total Count of Crashes": 2.0,
+     "Total Count of Devices with Crashes": 2.0,
+     "Total Minutes Streamed": 12851.0,
+     "Average Minutes per Streaming Account": 45.73309608540925,
+     "Streaming Accounts / Cumulative Installs": 1.446,
+     "Channel Installs": 169.0,
+     "Channel Uninstalls": 28.0,
+     "Net Installs": 141.0,
+     "Visitors": 446.0,
+     "Viewers": 281.0,
+     "Bounce Rate": 36.996
+    },
+    {
+     "date": "2026-12-14",
+     "Total Minutes Streamed": 10742.0,
+     "Average Minutes per Streaming Account": 42.62698412698413,
+     "Streaming Accounts / Cumulative Installs": 1.286,
+     "Channel Installs": 151.0,
+     "Channel Uninstalls": 18.0,
+     "Net Installs": 133.0,
+     "Visitors": 384.0,
+     "Viewers": 252.0,
+     "Bounce Rate": 34.375
+    },
+    {
+     "date": "2026-12-15",
+     "Total Minutes Streamed": 12171.0,
+     "Average Minutes per Streaming Account": 51.791489361702126,
+     "Streaming Accounts / Cumulative Installs": 1.191,
+     "Channel Installs": 143.0,
+     "Channel Uninstalls": 23.0,
+     "Net Installs": 120.0,
+     "Visitors": 391.0,
+     "Viewers": 235.0,
+     "Bounce Rate": 39.898
+    },
+    {
+     "date": "2026-12-16",
+     "Error Count": 1.0,
+     "Total Count of Crashes": 1.0,
+     "Total Count of Devices with Crashes": 1.0
+    },
+    {
+     "date": "2026-12-17",
+     "Error Count": 1.0,
+     "Total Count of Crashes": 1.0,
+     "Total Count of Devices with Crashes": 1.0
+    }
+   ],
+   "headline": {
+    "Channel Crashes as % of Total Devices Streaming": 0.5,
+    "Channel Crashes per Streaming Hour": 0.0068,
+    "Rebuffers per Hours Streamed": 0.31,
+    "Rebuffers Sum": 627.0,
+    "Average Video Start Time (Seconds)": 9.416,
+    "Average Bitrate (Megabits)": 0.127908538764,
+    "Buffering as % of Total Streaming Time": 0.79,
+    "Account Channel Installs": 1125.0,
+    "Avg Daily Viewers": 271.0,
+    "Hours Streamed": 1436.0,
+    "Average Minutes Streamed per Viewer": 45.42,
+    "Account Channel Uninstalls": 160.0
+   },
+   "tiles": [
+    "ave_minutes___visitor",
+    "average_daily_visitors",
+    "brightscript_crash_logs",
+    "brightscript_crash_logs_with_stacktraces",
+    "channel_crashes_by_product",
+    "channel_visitors_and_streaming_viewers",
+    "cumulative_net_installs",
+    "data_transfer_speeds",
+    "devices_with_channel_crashes",
+    "devices_with_channel_crashes_by_product",
+    "install_base_growth",
+    "minutes_streamed",
+    "new_installs",
+    "rebuffers-tile",
+    "total_hours_streamed",
+    "uninstalls"
+   ],
+   "dropsRead": 2,
    "unreadable": [],
-   "byReport": {},
-   "versionsSeen": [],
-   "reportsSeen": [],
+   "byReport": {
+    "App Health": {
+     "daily": [
+      {
+       "date": "2026-12-11",
+       "Error Count": 2.0,
+       "Total Count of Crashes": 2.0,
+       "Total Count of Devices with Crashes": 2.0
+      },
+      {
+       "date": "2026-12-12",
+       "Error Count": 4.0,
+       "Total Count of Crashes": 2.0,
+       "Total Count of Devices with Crashes": 1.0
+      },
+      {
+       "date": "2026-12-13",
+       "Error Count": 2.0,
+       "Total Count of Crashes": 2.0,
+       "Total Count of Devices with Crashes": 2.0
+      },
+      {
+       "date": "2026-12-16",
+       "Error Count": 1.0,
+       "Total Count of Crashes": 1.0,
+       "Total Count of Devices with Crashes": 1.0
+      },
+      {
+       "date": "2026-12-17",
+       "Error Count": 1.0,
+       "Total Count of Crashes": 1.0,
+       "Total Count of Devices with Crashes": 1.0
+      }
+     ],
+     "headline": {
+      "Channel Crashes as % of Total Devices Streaming": 0.5,
+      "Channel Crashes per Streaming Hour": 0.0068,
+      "Rebuffers per Hours Streamed": 0.31,
+      "Rebuffers Sum": 627.0,
+      "Average Video Start Time (Seconds)": 9.416,
+      "Average Bitrate (Megabits)": 0.127908538764,
+      "Buffering as % of Total Streaming Time": 0.79
+     },
+     "tiles": [
+      "brightscript_crash_logs",
+      "brightscript_crash_logs_with_stacktraces",
+      "channel_crashes_by_product",
+      "data_transfer_speeds",
+      "devices_with_channel_crashes",
+      "devices_with_channel_crashes_by_product",
+      "rebuffers-tile"
+     ],
+     "tables": {
+      "brightscript_crash_logs_with_stacktraces": [
+       {
+        "Error Key Date": "2026-12-17",
+        "Error Count": "2",
+        "Platform": "View report",
+        "App": "View report",
+        "Backtrace": "View report",
+        "Error Text": "Function awtogglefavorite(id As String) As Dynamic; pkg:/components/UserStore.brs(65)"
+       },
+       {
+        "Error Key Date": "2026-12-17",
+        "Error Count": "1",
+        "Platform": "View report",
+        "App": "View report",
+        "Backtrace": "View report",
+        "Error Text": "Function setsize(w As Integer, h As Integer) As Void; pkg:/components/GridTile.brs(52)"
+       },
+       {
+        "Error Key Date": "2026-12-16",
+        "Error Count": "1",
+        "Platform": "View report",
+        "App": "View report",
+        "Backtrace": "View report",
+        "Error Text": "Function awtogglefavorite(id As String) As Dynamic; pkg:/components/UserStore.brs(65)"
+       },
+       {
+        "Error Key Date": "2026-12-13",
+        "Error Count": "2",
+        "Platform": "View report",
+        "App": "View report",
+        "Backtrace": "View report",
+        "Error Text": "Function awtogglefavorite(id As String) As Dynamic; pkg:/components/UserStore.brs(65)"
+       },
+       {
+        "Error Key Date": "2026-12-12",
+        "Error Count": "4",
+        "Platform": "View report",
+        "App": "View report",
+        "Backtrace": "View report",
+        "Error Text": "Function awtogglefavorite(id As String) As Dynamic; pkg:/components/UserStore.brs(65)"
+       },
+       {
+        "Error Key Date": "2026-12-11",
+        "Error Count": "2",
+        "Platform": "View report",
+        "App": "View report",
+        "Backtrace": "View report",
+        "Error Text": "Function awtogglefavorite(id As String) As Dynamic; pkg:/components/UserStore.brs(65)"
+       }
+      ],
+      "brightscript_crash_logs": [
+       {
+        "Date": "2026-12-13",
+        "Roku OS Release": "H0",
+        "App Version": "1.0.82",
+        "Error Text": "Function awtogglefavorite(id As String) As Dynamic; pkg:/components/UserStore.brs(65)",
+        "Total Count of Crashes": "2",
+        "Total Count of Devices with Crashes": "2"
+       },
+       {
+        "Date": "2026-12-12",
+        "Roku OS Release": "H0",
+        "App Version": "1.0.82",
+        "Error Text": "Function awtogglefavorite(id As String) As Dynamic; pkg:/components/UserStore.brs(65)",
+        "Total Count of Crashes": "2",
+        "Total Count of Devices with Crashes": "2"
+       },
+       {
+        "Date": "2026-12-11",
+        "Roku OS Release": "H0",
+        "App Version": "1.0.81",
+        "Error Text": "Function awtogglefavorite(id As String) As Dynamic; pkg:/components/UserStore.brs(65)",
+        "Total Count of Crashes": "2",
+        "Total Count of Devices with Crashes": "2"
+       },
+       {
+        "Date": "2026-12-17",
+        "Roku OS Release": "H0",
+        "App Version": "1.0.82",
+        "Error Text": "Function awtogglefavorite(id As String) As Dynamic; pkg:/components/UserStore.brs(65)",
+        "Total Count of Crashes": "2",
+        "Total Count of Devices with Crashes": "1"
+       },
+       {
+        "Date": "2026-12-17",
+        "Roku OS Release": "H0",
+        "App Version": "1.0.82",
+        "Error Text": "Function setsize(w As Integer, h As Integer) As Void; pkg:/components/GridTile.brs(52)",
+        "Total Count of Crashes": "1",
+        "Total Count of Devices with Crashes": "1"
+       },
+       {
+        "Date": "2026-12-16",
+        "Roku OS Release": "H0",
+        "App Version": "1.0.82",
+        "Error Text": "Function awtogglefavorite(id As String) As Dynamic; pkg:/components/UserStore.brs(65)",
+        "Total Count of Crashes": "1",
+        "Total Count of Devices with Crashes": "1"
+       },
+       {
+        "Date": "2026-12-12",
+        "Roku OS Release": "H0",
+        "App Version": "1.0.81",
+        "Error Text": "Function awtogglefavorite(id As String) As Dynamic; pkg:/components/UserStore.brs(65)",
+        "Total Count of Crashes": "2",
+        "Total Count of Devices with Crashes": "1"
+       }
+      ]
+     },
+     "emptyTiles": [
+      "channel_crashes_by_product",
+      "devices_with_channel_crashes_by_product"
+     ]
+    },
+    "App Engagement": {
+     "daily": [
+      {
+       "date": "2026-12-09",
+       "Total Minutes Streamed": 11496.0,
+       "Average Minutes per Streaming Account": 43.21804511278196,
+       "Streaming Accounts / Cumulative Installs": 1.417,
+       "Channel Installs": 170.0,
+       "Channel Uninstalls": 17.0,
+       "Net Installs": 153.0,
+       "Visitors": 424.0,
+       "Viewers": 266.0,
+       "Bounce Rate": 37.264
+      },
+      {
+       "date": "2026-12-10",
+       "Total Minutes Streamed": 11863.0,
+       "Average Minutes per Streaming Account": 45.106463878327,
+       "Streaming Accounts / Cumulative Installs": 1.39,
+       "Channel Installs": 137.0,
+       "Channel Uninstalls": 20.0,
+       "Net Installs": 117.0,
+       "Visitors": 389.0,
+       "Viewers": 263.0,
+       "Bounce Rate": 32.391
+      },
+      {
+       "date": "2026-12-11",
+       "Total Minutes Streamed": 12674.0,
+       "Average Minutes per Streaming Account": 44.31468531468531,
+       "Streaming Accounts / Cumulative Installs": 1.499,
+       "Channel Installs": 166.0,
+       "Channel Uninstalls": 28.0,
+       "Net Installs": 138.0,
+       "Visitors": 430.0,
+       "Viewers": 286.0,
+       "Bounce Rate": 33.488
+      },
+      {
+       "date": "2026-12-12",
+       "Total Minutes Streamed": 14367.0,
+       "Average Minutes per Streaming Account": 45.754777070063696,
+       "Streaming Accounts / Cumulative Installs": 1.629,
+       "Channel Installs": 189.0,
+       "Channel Uninstalls": 26.0,
+       "Net Installs": 163.0,
+       "Visitors": 505.0,
+       "Viewers": 314.0,
+       "Bounce Rate": 37.822
+      },
+      {
+       "date": "2026-12-13",
+       "Total Minutes Streamed": 12851.0,
+       "Average Minutes per Streaming Account": 45.73309608540925,
+       "Streaming Accounts / Cumulative Installs": 1.446,
+       "Channel Installs": 169.0,
+       "Channel Uninstalls": 28.0,
+       "Net Installs": 141.0,
+       "Visitors": 446.0,
+       "Viewers": 281.0,
+       "Bounce Rate": 36.996
+      },
+      {
+       "date": "2026-12-14",
+       "Total Minutes Streamed": 10742.0,
+       "Average Minutes per Streaming Account": 42.62698412698413,
+       "Streaming Accounts / Cumulative Installs": 1.286,
+       "Channel Installs": 151.0,
+       "Channel Uninstalls": 18.0,
+       "Net Installs": 133.0,
+       "Visitors": 384.0,
+       "Viewers": 252.0,
+       "Bounce Rate": 34.375
+      },
+      {
+       "date": "2026-12-15",
+       "Total Minutes Streamed": 12171.0,
+       "Average Minutes per Streaming Account": 51.791489361702126,
+       "Streaming Accounts / Cumulative Installs": 1.191,
+       "Channel Installs": 143.0,
+       "Channel Uninstalls": 23.0,
+       "Net Installs": 120.0,
+       "Visitors": 391.0,
+       "Viewers": 235.0,
+       "Bounce Rate": 39.898
+      }
+     ],
+     "headline": {
+      "Account Channel Installs": 1125.0,
+      "Avg Daily Viewers": 271.0,
+      "Hours Streamed": 1436.0,
+      "Average Minutes Streamed per Viewer": 45.42,
+      "Account Channel Uninstalls": 160.0
+     },
+     "tiles": [
+      "ave_minutes___visitor",
+      "average_daily_visitors",
+      "channel_visitors_and_streaming_viewers",
+      "cumulative_net_installs",
+      "install_base_growth",
+      "minutes_streamed",
+      "new_installs",
+      "total_hours_streamed",
+      "uninstalls"
+     ],
+     "tables": {
+      "cumulative_net_installs": [
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-15",
+        "Agg Channel Metrics Time Grain Account Installs Todate Sum": "19,736"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-14",
+        "Agg Channel Metrics Time Grain Account Installs Todate Sum": "19,590"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-13",
+        "Agg Channel Metrics Time Grain Account Installs Todate Sum": "19,439"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-12",
+        "Agg Channel Metrics Time Grain Account Installs Todate Sum": "19,270"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-11",
+        "Agg Channel Metrics Time Grain Account Installs Todate Sum": "19,081"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-10",
+        "Agg Channel Metrics Time Grain Account Installs Todate Sum": "18,915"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-09",
+        "Agg Channel Metrics Time Grain Account Installs Todate Sum": "18,778"
+       }
+      ],
+      "minutes_streamed": [
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-15",
+        "Total Minutes Streamed": "12,171",
+        "Average Minutes per Streaming Account": "51.791489361702126",
+        "Streaming Accounts / Cumulative Installs": "1.191%"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-14",
+        "Total Minutes Streamed": "10,742",
+        "Average Minutes per Streaming Account": "42.62698412698413",
+        "Streaming Accounts / Cumulative Installs": "1.286%"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-13",
+        "Total Minutes Streamed": "12,851",
+        "Average Minutes per Streaming Account": "45.73309608540925",
+        "Streaming Accounts / Cumulative Installs": "1.446%"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-12",
+        "Total Minutes Streamed": "14,367",
+        "Average Minutes per Streaming Account": "45.754777070063696",
+        "Streaming Accounts / Cumulative Installs": "1.629%"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-11",
+        "Total Minutes Streamed": "12,674",
+        "Average Minutes per Streaming Account": "44.31468531468531",
+        "Streaming Accounts / Cumulative Installs": "1.499%"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-10",
+        "Total Minutes Streamed": "11,863",
+        "Average Minutes per Streaming Account": "45.106463878327",
+        "Streaming Accounts / Cumulative Installs": "1.390%"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-09",
+        "Total Minutes Streamed": "11,496",
+        "Average Minutes per Streaming Account": "43.21804511278196",
+        "Streaming Accounts / Cumulative Installs": "1.417%"
+       }
+      ],
+      "install_base_growth": [
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-09",
+        "Channel Installs": "170",
+        "Channel Uninstalls": "17",
+        "Net Installs": "153"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-10",
+        "Channel Installs": "137",
+        "Channel Uninstalls": "20",
+        "Net Installs": "117"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-11",
+        "Channel Installs": "166",
+        "Channel Uninstalls": "28",
+        "Net Installs": "138"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-12",
+        "Channel Installs": "189",
+        "Channel Uninstalls": "26",
+        "Net Installs": "163"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-13",
+        "Channel Installs": "169",
+        "Channel Uninstalls": "28",
+        "Net Installs": "141"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-14",
+        "Channel Installs": "151",
+        "Channel Uninstalls": "18",
+        "Net Installs": "133"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-15",
+        "Channel Installs": "143",
+        "Channel Uninstalls": "23",
+        "Net Installs": "120"
+       }
+      ],
+      "channel_visitors_and_streaming_viewers": [
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-15",
+        "Visitors": "391",
+        "Viewers": "235",
+        "Bounce Rate": "39.898%"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-14",
+        "Visitors": "384",
+        "Viewers": "252",
+        "Bounce Rate": "34.375%"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-13",
+        "Visitors": "446",
+        "Viewers": "281",
+        "Bounce Rate": "36.996%"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-12",
+        "Visitors": "505",
+        "Viewers": "314",
+        "Bounce Rate": "37.822%"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-11",
+        "Visitors": "430",
+        "Viewers": "286",
+        "Bounce Rate": "33.488%"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-10",
+        "Visitors": "389",
+        "Viewers": "263",
+        "Bounce Rate": "32.391%"
+       },
+       {
+        "Agg Channel Metrics Time Grain Date Key Date": "2026-12-09",
+        "Visitors": "424",
+        "Viewers": "266",
+        "Bounce Rate": "37.264%"
+       }
+      ]
+     },
+     "emptyTiles": []
+    }
+   },
+   "versionsSeen": [
+    {
+     "version": "1.0.81",
+     "firstSeen": "2026-12-11",
+     "lastSeen": "2026-12-12"
+    },
+    {
+     "version": "1.0.82",
+     "firstSeen": "2026-12-12",
+     "lastSeen": "2026-12-17"
+    }
+   ],
+   "reportsSeen": [
+    "App Engagement",
+    "App Health"
+   ],
    "readVia": "Looker scheduled delivery -> Worker /ingest/roku (no Roku API exists)",
    "console": "https://developer.roku.com/apps/analytics/engagement/881015"
   },
@@ -4875,15 +5488,15 @@
   "workflows": [
    {
     "severity": "FAILED",
-    "workflow": "Verify playback (strict / AVFoundation conclusion=failure — but a manual run on 2026-12-16 SUCCEEDED, so this may already be fixed and awaiting its next schedu…"
+    "workflow": "Social post conclusion=failure"
    }
   ],
   "catalog": {
-   "schema": 16,
-   "items": 42930,
-   "playable": 42502,
-   "professionalArt": 11695,
-   "withBif": 10550,
+   "schema": 18,
+   "items": 42786,
+   "playable": 42358,
+   "professionalArt": 11530,
+   "withBif": 10506,
    "builtAt": null
   },
   "webUsage": {
@@ -5340,27 +5953,27 @@
     },
     {
      "date": "2026-12-17",
-     "views": 3146,
-     "visits": 711
+     "views": 5235,
+     "visits": 1228
     }
    ],
-   "views28d": 132025,
-   "views7d": 63997,
-   "visits28d": 35082,
-   "visits7d": 16965,
+   "views28d": 134114,
+   "views7d": 66086,
+   "visits28d": 35599,
+   "visits7d": 17482,
    "byPath": {
-    "/item": 145199,
-    "/": 79679,
-    "/browse": 76420,
-    "/search": 29476,
-    "/series": 15231,
-    "/other": 12950,
-    "/channels": 5386,
-    "/library": 3856,
-    "/surprise": 3012,
-    "/collections": 1811,
-    "/collection": 1530,
-    "/about": 484
+    "/item": 145919,
+    "/": 80206,
+    "/browse": 76907,
+    "/search": 29635,
+    "/series": 15289,
+    "/other": 12961,
+    "/channels": 5421,
+    "/library": 3882,
+    "/surprise": 3030,
+    "/collections": 1830,
+    "/collection": 1546,
+    "/about": 492
    },
    "since": "2026-09-18",
    "splitFrom": "2026-09-10"
@@ -5370,27 +5983,27 @@
    "topPlayed": [
     {
      "id": "the-twilight-zone-1959-s-01-e-00-original-pilot@s1e01",
-     "count": 649
+     "count": 652
     },
     {
      "id": "the-twilight-zone-1959-s-01-e-00-original-pilot@s1e00",
-     "count": 305
+     "count": 311
     },
     {
      "id": "charlie_chaplin_film_fest",
-     "count": 189
+     "count": 191
+    },
+    {
+     "id": "a-propos-de-nice_1930",
+     "count": 168
     },
     {
      "id": "the-twilight-zone-1959-s-01-e-00-original-pilot@s1e02",
      "count": 168
     },
     {
-     "id": "a-propos-de-nice_1930",
-     "count": 166
-    },
-    {
      "id": "suddenly",
-     "count": 152
+     "count": 154
     },
     {
      "id": "his_girl_friday",
@@ -5418,7 +6031,7 @@
     },
     {
      "id": "the-twilight-zone-1959-s-01-e-00-original-pilot@s1e03",
-     "count": 109
+     "count": 110
     },
     {
      "id": "morocco-30-1538596735589",
@@ -5454,7 +6067,7 @@
     },
     {
      "id": "ChildBride",
-     "count": 81
+     "count": 82
     },
     {
      "id": "Phantom_From_Space",
@@ -5465,8 +6078,8 @@
      "count": 78
     },
     {
-     "id": "reefer_madness1938",
-     "count": 76
+     "id": "rain1932",
+     "count": 77
     }
    ],
    "topOpened": [
@@ -5496,7 +6109,7 @@
     },
     {
      "id": "series:the-twilight-zone-1959",
-     "count": 1937
+     "count": 1952
     },
     {
      "id": "AlanWatts-ThingsAndThinks-Kqed-1959",
@@ -5520,11 +6133,11 @@
     },
     {
      "id": "series:the-addams-family-1964",
-     "count": 519
+     "count": 520
     },
     {
      "id": "series:alfred-hitchcock-presents-1955",
-     "count": 492
+     "count": 494
     },
     {
      "id": "series:adam-12-1968",
@@ -5536,39 +6149,39 @@
     },
     {
      "id": "charlie_chaplin_film_fest",
-     "count": 272
+     "count": 277
+    },
+    {
+     "id": "his_girl_friday",
+     "count": 241
     },
     {
      "id": "the-twilight-zone-1959-s-01-e-00-original-pilot@s1e01",
      "count": 235
     },
     {
-     "id": "his_girl_friday",
-     "count": 234
+     "id": "a-propos-de-nice_1930",
+     "count": 224
     },
     {
      "id": "series:all-in-the-family-1971",
-     "count": 223
-    },
-    {
-     "id": "a-propos-de-nice_1930",
-     "count": 222
+     "count": 224
     },
     {
      "id": "suddenly",
-     "count": 214
+     "count": 218
     },
     {
      "id": "Sita1080pFLAC",
      "count": 198
     },
     {
-     "id": "tarzans_revenge",
+     "id": "dishonored_lady",
      "count": 180
     },
     {
-     "id": "dishonored_lady",
-     "count": 179
+     "id": "tarzans_revenge",
+     "count": 180
     }
    ],
    "topAmbient": [],
@@ -6025,15 +6638,15 @@
     },
     {
      "date": "2026-12-17",
-     "open": 821,
-     "play": 542
+     "open": 1330,
+     "play": 776
     }
    ],
-   "distinctPlayed": 12181,
-   "distinctOpened": 16004,
+   "distinctPlayed": 12223,
+   "distinctOpened": 16060,
    "totals": {
-    "open": 110112,
-    "play": 45200
+    "open": 110621,
+    "play": 45434
    },
    "scope": "the WEBSITE only — the apps collect nothing, and they are most of the audience, so this is a sample rather than the platform"
   },
@@ -9074,27 +9687,18 @@
    "url": "https://search.google.com/search-console?resource_id=https%3A%2F%2Farchivewatch.org%2F"
   },
   "searchIndex": {
-   "published": 42930,
+   "published": 42786,
    "sampled": 150,
-   "indexedShare": 0.933,
+   "indexedShare": 0.947,
    "byState": {
-    "Submitted and indexed": 140,
-    "URL is unknown to Google": 4,
+    "Submitted and indexed": 142,
     "Discovered - currently not indexed": 4,
-    "Crawled - currently not indexed": 2
+    "Crawled - currently not indexed": 4
    },
    "faults": [],
    "examples": [
     {
-     "url": "https://archivewatch.org/item/git-that-guitar-1965/",
-     "state": "URL is unknown to Google",
-     "verdict": "NEUTRAL",
-     "lastCrawl": null,
-     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-     "googleCanonical": null
-    },
-    {
-     "url": "https://archivewatch.org/item/001184/",
+     "url": "https://archivewatch.org/item/Exp59_Crew_Farewell_Departure_Feb26_2019/",
      "state": "Discovered - currently not indexed",
      "verdict": "NEUTRAL",
      "lastCrawl": null,
@@ -9102,20 +9706,28 @@
      "googleCanonical": null
     },
     {
-     "url": "https://archivewatch.org/item/000429_202005/",
+     "url": "https://archivewatch.org/item/JoopGeesinksKoolCigarettesCommercial1963/",
      "state": "Crawled - currently not indexed",
      "verdict": "NEUTRAL",
-     "lastCrawl": "2026-12-03T09:42:36Z",
+     "lastCrawl": "2026-12-03T08:19:19Z",
      "fetch": "SUCCESSFUL",
      "googleCanonical": null
     },
     {
-     "url": "https://archivewatch.org/item/UWMCEMC122005OperationCrossroads/",
-     "state": "URL is unknown to Google",
+     "url": "https://archivewatch.org/item/Evocacio/",
+     "state": "Discovered - currently not indexed",
      "verdict": "NEUTRAL",
      "lastCrawl": null,
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "googleCanonical": null
+    },
+    {
+     "url": "https://archivewatch.org/item/202965_Persia_Faces_Today/",
+     "state": "Crawled - currently not indexed",
+     "verdict": "NEUTRAL",
+     "lastCrawl": "2026-11-08T02:11:08Z",
+     "fetch": "SUCCESSFUL",
+     "googleCanonical": "https://archivewatch.org/item/202965_Persia_Faces_Today/"
     },
     {
      "url": "https://archivewatch.org/item/1939-meine-tante-deine-tante-ralph-arthur-roberts-johannes-heesters/",
@@ -9126,40 +9738,24 @@
      "googleCanonical": "https://archivewatch.org/item/1939-meine-tante-deine-tante-ralph-arthur-roberts-johannes-heesters/"
     },
     {
-     "url": "https://archivewatch.org/item/HM_Unidentified/",
-     "state": "Discovered - currently not indexed",
+     "url": "https://archivewatch.org/item/570113TheJackBennyProgramS07e09JackAndMaryInRome/",
+     "state": "Crawled - currently not indexed",
      "verdict": "NEUTRAL",
-     "lastCrawl": null,
-     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-     "googleCanonical": null
-    },
-    {
-     "url": "https://archivewatch.org/item/098380_201908/",
-     "state": "Discovered - currently not indexed",
-     "verdict": "NEUTRAL",
-     "lastCrawl": null,
-     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-     "googleCanonical": null
-    },
-    {
-     "url": "https://archivewatch.org/item/SpaceX_DM-2_Launch/",
-     "state": "Discovered - currently not indexed",
-     "verdict": "NEUTRAL",
-     "lastCrawl": null,
-     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-     "googleCanonical": null
+     "lastCrawl": "2026-10-06T11:41:37Z",
+     "fetch": "SUCCESSFUL",
+     "googleCanonical": "https://archivewatch.org/item/570113TheJackBennyProgramS07e09JackAndMaryInRome/"
     },
     {
      "url": "https://archivewatch.org/item/theworldatwar8thedesertnorthafrica19401943/",
-     "state": "URL is unknown to Google",
+     "state": "Discovered - currently not indexed",
      "verdict": "NEUTRAL",
      "lastCrawl": null,
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "googleCanonical": null
     },
     {
-     "url": "https://archivewatch.org/item/Aunon-Chancellor_JEM-SSOD-MPEP_HD-DL-2_2018_274_0916_708580.mxf/",
-     "state": "URL is unknown to Google",
+     "url": "https://archivewatch.org/item/creatingwithclay/",
+     "state": "Discovered - currently not indexed",
      "verdict": "NEUTRAL",
      "lastCrawl": null,
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
@@ -9595,73 +10191,87 @@
    "youtubeDaily": [
     {
      "date": "2026-09-19",
-     "calls": 372,
-     "errors": 43,
-     "units": 1597,
-     "lives": 7
+     "calls": 296,
+     "errors": 0,
+     "units": 2354,
+     "lives": 14
     },
     {
      "date": "2026-09-20",
-     "calls": 167,
+     "calls": 97,
      "errors": 0,
-     "units": 1931,
-     "lives": 12
-    },
-    {
-     "date": "2026-09-21",
-     "calls": 118,
-     "errors": 1,
-     "units": 1441,
+     "units": 1420,
      "lives": 9
     },
     {
+     "date": "2026-09-21",
+     "calls": 40,
+     "errors": 2,
+     "units": 187,
+     "lives": 1
+    },
+    {
      "date": "2026-09-22",
-     "calls": 42,
-     "errors": 1,
-     "units": 42,
-     "lives": 0
+     "calls": 187,
+     "errors": 2,
+     "units": 383,
+     "lives": 1
     },
     {
      "date": "2026-09-23",
-     "calls": 151,
+     "calls": 1693,
      "errors": 2,
-     "units": 347,
-     "lives": 1
+     "units": 9826,
+     "lives": 12
     },
     {
      "date": "2026-09-24",
-     "calls": 1914,
-     "errors": 3,
-     "units": 10243,
-     "lives": 13
+     "calls": 302,
+     "errors": 1,
+     "units": 1262,
+     "lives": 3
     },
     {
      "date": "2026-09-25",
-     "calls": 81,
+     "calls": 23,
      "errors": 0,
-     "units": 845,
-     "lives": 2
+     "units": 23,
+     "lives": 0
     },
     {
      "date": "2026-09-26",
-     "calls": 262,
+     "calls": 239,
      "errors": 0,
-     "units": 2174,
+     "units": 2151,
      "lives": 5
     },
     {
-     "date": "2026-10-01",
-     "calls": 90,
+     "date": "2026-09-30",
+     "calls": 55,
      "errors": 0,
-     "units": 733,
+     "units": 698,
      "lives": 2
     },
     {
-     "date": "2026-10-03",
-     "calls": 794,
+     "date": "2026-10-01",
+     "calls": 35,
      "errors": 0,
-     "units": 3418,
+     "units": 35,
+     "lives": 0
+    },
+    {
+     "date": "2026-10-02",
+     "calls": 460,
+     "errors": 0,
+     "units": 2287,
      "lives": 1
+    },
+    {
+     "date": "2026-10-03",
+     "calls": 334,
+     "errors": 0,
+     "units": 1131,
+     "lives": 0
     }
    ],
    "youtubeByMethod": {
@@ -9670,20 +10280,20 @@
      "errors": 1,
      "units": 10490
     },
-    "LiveStream.Insert": {
-     "calls": 56,
-     "errors": 4,
-     "units": 2800
-    },
     "LiveBroadcast.Bind": {
-     "calls": 52,
+     "calls": 48,
      "errors": 1,
-     "units": 2600
+     "units": 2400
     },
     "LiveBroadcast.Insert": {
-     "calls": 52,
+     "calls": 48,
      "errors": 0,
-     "units": 2600
+     "units": 2400
+    },
+    "LiveStream.Insert": {
+     "calls": 48,
+     "errors": 0,
+     "units": 2400
     },
     "LiveBroadcast.Transition": {
      "calls": 23,
@@ -9691,9 +10301,9 @@
      "units": 1150
     },
     "Channel.List": {
-     "calls": 895,
-     "errors": 2,
-     "units": 895
+     "calls": 767,
+     "errors": 0,
+     "units": 767
     },
     "Thumbnail.Set": {
      "calls": 14,
@@ -9701,9 +10311,9 @@
      "units": 700
     },
     "LiveBroadcast.List": {
-     "calls": 580,
-     "errors": 38,
-     "units": 580
+     "calls": 497,
+     "errors": 3,
+     "units": 497
     },
     "LiveChatMessage.Insert": {
      "calls": 9,
@@ -9726,9 +10336,9 @@
      "units": 150
     },
     "LiveStream.List": {
-     "calls": 4,
-     "errors": 2,
-     "units": 4
+     "calls": 1,
+     "errors": 0,
+     "units": 1
     }
    },
    "quotaPerDay": 10000,
@@ -9736,47 +10346,47 @@
    "daily": [
     {
      "date": "2026-09-19",
-     "lives": 7,
-     "units": 1597
+     "lives": 14,
+     "units": 2354
     },
     {
      "date": "2026-09-20",
-     "lives": 12,
-     "units": 1931
+     "lives": 9,
+     "units": 1420
     },
     {
      "date": "2026-09-21",
-     "lives": 9,
-     "units": 1441
+     "lives": 1,
+     "units": 187
     },
     {
      "date": "2026-09-22",
-     "lives": 0,
-     "units": 42
+     "lives": 1,
+     "units": 383
     },
     {
      "date": "2026-09-23",
-     "lives": 1,
-     "units": 347
+     "lives": 12,
+     "units": 9826
     },
     {
      "date": "2026-09-24",
-     "lives": 13,
-     "units": 10243
+     "lives": 3,
+     "units": 1262
     },
     {
      "date": "2026-09-25",
      "rooms": 1,
      "guests": 1,
-     "lives": 2,
-     "units": 845
+     "lives": 0,
+     "units": 23
     },
     {
      "date": "2026-09-26",
      "rooms": 12,
      "guests": 10,
      "lives": 5,
-     "units": 2174
+     "units": 2151
     },
     {
      "date": "2026-09-27",
@@ -9796,26 +10406,30 @@
     {
      "date": "2026-09-30",
      "rooms": 0,
-     "guests": 0
+     "guests": 0,
+     "lives": 2,
+     "units": 698
     },
     {
      "date": "2026-10-01",
      "rooms": 0,
      "guests": 0,
-     "lives": 2,
-     "units": 733
+     "lives": 0,
+     "units": 35
     },
     {
      "date": "2026-10-02",
      "rooms": 3,
-     "guests": 6
+     "guests": 6,
+     "lives": 1,
+     "units": 2287
     },
     {
      "date": "2026-10-03",
      "rooms": 3,
      "guests": 3,
-     "lives": 1,
-     "units": 3418
+     "lives": 0,
+     "units": 1131
     },
     {
      "date": "2026-10-04",
@@ -10754,18 +11368,18 @@
     },
     {
      "date": "2026-12-17",
-     "signin": 31,
-     "play": 12,
-     "channel": 157,
-     "mcp": 0
+     "signin": 66,
+     "play": 49,
+     "channel": 199,
+     "mcp": 10
     }
    ],
    "since": "2026-09-27",
    "last28": {
-    "signin": 3952,
-    "play": 5898,
-    "channel": 33275,
-    "mcp": 196
+    "signin": 3987,
+    "play": 5935,
+    "channel": 33317,
+    "mcp": 206
    },
    "prev28": {
     "signin": 1133,
@@ -10856,222 +11470,222 @@
   "apple_stores": {
    "ok": true,
    "note": "3 Apple platform(s)",
-   "at": "2026-12-17T16:00:24+00:00"
+   "at": "2026-12-17T23:37:37+00:00"
   },
   "apple_reviews": {
    "ok": true,
    "note": "8 review(s)",
-   "at": "2026-12-17T15:09:09+00:00"
+   "at": "2026-12-17T23:37:38+00:00"
   },
   "apple_rating": {
    "ok": true,
    "note": "4.36364 from 11",
-   "at": "2026-12-17T15:09:09+00:00"
+   "at": "2026-12-17T23:37:38+00:00"
   },
   "apple_performance": {
    "ok": true,
    "note": "Apple has not aggregated enough device data yet",
-   "at": "2026-12-17T15:09:11+00:00"
+   "at": "2026-12-17T23:37:38+00:00"
   },
   "apple_downloads": {
    "ok": true,
-   "note": "1435 first-time download(s) over 30 day(s), 4 device type(s), 105 country/countries; skipped 6731 unit(s) across 2 other product type(s)",
-   "at": "2026-12-17T15:10:04+00:00"
+   "note": "1473 first-time download(s) over 31 day(s), 4 device type(s), 106 country/countries; skipped 6778 unit(s) across 2 other product type(s)",
+   "at": "2026-12-17T23:38:11+00:00"
   },
   "play_stores": {
    "ok": true,
    "note": "3 track(s)",
-   "at": "2026-12-17T16:00:26+00:00"
+   "at": "2026-12-17T23:38:12+00:00"
   },
   "play_reviews": {
    "ok": true,
    "note": "0 review(s) in Play's 7-day window",
-   "at": "2026-12-17T15:10:07+00:00"
+   "at": "2026-12-17T23:38:12+00:00"
   },
   "play_vitals": {
    "ok": true,
-   "note": "crashRate=0.00129, anrRate=0.01647",
-   "at": "2026-12-17T15:10:08+00:00"
+   "note": "crashRate=0.00123, anrRate=0.01673",
+   "at": "2026-12-17T23:38:13+00:00"
   },
   "play_crashes": {
    "ok": true,
    "note": "20 cluster(s), 0 still on build 75",
-   "at": "2026-12-17T16:01:04+00:00"
+   "at": "2026-12-17T23:38:38+00:00"
   },
   "play_users": {
    "ok": true,
-   "note": "23 day(s) of users, 5 dimension(s)",
-   "at": "2026-12-17T15:10:37+00:00"
+   "note": "24 day(s) of users, 5 dimension(s)",
+   "at": "2026-12-17T23:38:41+00:00"
   },
   "play_reports": {
    "ok": true,
    "note": "2370 install(s) over 28 day(s) to 2026-12-13 (4d behind — Play's normal reporting lag), 7 report(s)",
-   "at": "2026-12-17T15:10:44+00:00"
+   "at": "2026-12-17T23:38:48+00:00"
   },
   "play_daily_exports": {
    "ok": true,
-   "note": "ratings: 74 day(s) to 2026-12-13, crashes: 49 day(s) to 2026-12-15",
-   "at": "2026-12-17T15:10:45+00:00"
+   "note": "ratings: 75 day(s) to 2026-12-14, crashes: 50 day(s) to 2026-12-16",
+   "at": "2026-12-17T23:38:49+00:00"
   },
   "play_rating": {
    "ok": true,
-   "note": "4.11 from an uncounted number of rating(s), via Play's daily export to 2026-12-13",
-   "at": "2026-12-17T15:10:46+00:00"
+   "note": "4.11 from an uncounted number of rating(s), via Play's daily export to 2026-12-14",
+   "at": "2026-12-17T23:38:49+00:00"
   },
   "play_acquisition": {
    "ok": true,
    "note": "1702 acquisition(s) from 3399 visitor(s) to 2026-12-11, 50% conversion",
-   "at": "2026-12-17T15:10:47+00:00"
+   "at": "2026-12-17T23:38:51+00:00"
   },
   "play_listing_manual": {
    "ok": true,
    "note": "1180 install click(s) to 2026-10-03, read by hand on 2026-10-07",
-   "at": "2026-12-17T15:10:47+00:00"
+   "at": "2026-12-17T23:38:51+00:00"
   },
   "amazon_vitals": {
    "ok": true,
    "note": "3 metric set(s) with data, 0 empty",
-   "at": "2026-12-17T15:10:48+00:00"
+   "at": "2026-12-17T23:38:53+00:00"
   },
   "amazon_installs": {
    "ok": true,
-   "note": "82 install(s) across 2 month(s), 12 countries",
-   "at": "2026-12-17T15:10:49+00:00"
+   "note": "83 install(s) across 2 month(s), 12 countries",
+   "at": "2026-12-17T23:38:54+00:00"
   },
   "amazon_live": {
    "ok": true,
    "note": "versionCode 75 in the OPEN edit — a submission is in flight, so this is what is staged rather than what is live",
-   "at": "2026-12-17T16:01:09+00:00"
+   "at": "2026-12-17T23:38:58+00:00"
   },
   "roku_engagement": {
    "ok": true,
-   "note": "no delivery waiting — the schedule fires daily at 06:00, so this is normal between runs",
-   "at": "2026-12-17T16:01:09+00:00"
+   "note": "2 drop(s), 9 day(s), 16 tile(s) from 2 report(s) [App Engagement, App Health]",
+   "at": "2026-12-17T23:38:59+00:00"
   },
   "manual_stores": {
    "ok": true,
    "note": "5 declared store(s), 2 version(s) read rather than declared",
-   "at": "2026-12-17T16:01:10+00:00"
+   "at": "2026-12-17T23:38:59+00:00"
   },
   "social_program": {
    "ok": true,
-   "note": "552 post(s) across 5 platform(s), 293 measured",
-   "at": "2026-12-17T15:10:59+00:00"
+   "note": "556 post(s) across 5 platform(s), 298 measured",
+   "at": "2026-12-17T23:38:59+00:00"
   },
   "social_reach": {
    "ok": true,
-   "note": "bluesky=57, mastodon=0, instagram=1",
-   "at": "2026-12-17T15:11:00+00:00"
+   "note": "bluesky=58, mastodon=0, instagram=1",
+   "at": "2026-12-17T23:39:00+00:00"
   },
   "social_replies": {
    "ok": true,
    "note": "2 reply/mention notification(s)",
-   "at": "2026-12-17T15:11:01+00:00"
+   "at": "2026-12-17T23:39:02+00:00"
   },
   "social_liveness": {
    "ok": true,
-   "note": "66 live, 0 deleted, 54 could not be checked",
-   "at": "2026-12-17T15:11:20+00:00"
+   "note": "64 live, 0 deleted, 56 could not be checked",
+   "at": "2026-12-17T23:39:11+00:00"
   },
   "youtube_channel": {
    "ok": true,
    "note": "stats need youtube.readonly (the token is upload-only, by design), 0 comment(s)",
-   "at": "2026-12-17T15:11:22+00:00"
+   "at": "2026-12-17T23:39:12+00:00"
   },
   "mentions_reddit": {
    "ok": false,
    "note": "HTTP Error 404: Not Found",
-   "at": "2026-12-17T15:11:22+00:00"
+   "at": "2026-12-17T23:39:12+00:00"
   },
   "mentions_hn": {
    "ok": true,
    "note": "0 kept of 0",
-   "at": "2026-12-17T15:11:22+00:00"
+   "at": "2026-12-17T23:39:13+00:00"
   },
   "mentions_lemmy": {
    "ok": true,
    "note": "0 kept",
-   "at": "2026-12-17T15:11:24+00:00"
+   "at": "2026-12-17T23:39:15+00:00"
   },
   "mentions_news": {
    "ok": true,
    "note": "0 kept",
-   "at": "2026-12-17T15:11:24+00:00"
+   "at": "2026-12-17T23:39:15+00:00"
   },
   "mentions_bluesky": {
    "ok": true,
    "note": "4 kept",
-   "at": "2026-12-17T15:11:25+00:00"
+   "at": "2026-12-17T23:39:16+00:00"
   },
   "mentions_mastodon": {
    "ok": true,
    "note": "1 kept",
-   "at": "2026-12-17T15:11:39+00:00"
+   "at": "2026-12-17T23:39:19+00:00"
   },
   "github": {
    "ok": true,
    "note": "2 star(s), 3 open issue(s), 2 from outside",
-   "at": "2026-12-17T15:11:43+00:00"
+   "at": "2026-12-17T23:39:21+00:00"
   },
   "workflows": {
    "ok": true,
    "note": "1 finding(s), 0 urgent",
-   "at": "2026-12-17T15:12:51+00:00"
+   "at": "2026-12-17T23:40:37+00:00"
   },
   "catalog": {
    "ok": true,
-   "note": "42930 items, schema 16",
-   "at": "2026-12-17T15:12:52+00:00"
+   "note": "42786 items, schema 18",
+   "at": "2026-12-17T23:40:38+00:00"
   },
   "web_usage": {
    "ok": true,
-   "note": "375400 route view(s) and 115612 visit(s) over 91 day(s), 14 surface(s)",
-   "at": "2026-12-17T15:12:52+00:00"
+   "note": "377489 route view(s) and 116129 visit(s) over 91 day(s), 14 surface(s)",
+   "at": "2026-12-17T23:40:38+00:00"
   },
   "web_titles": {
    "ok": true,
-   "note": "12181 film(s) played, 16004 opened, over 91 day(s)",
-   "at": "2026-12-17T15:13:12+00:00"
+   "note": "12223 film(s) played, 16060 opened, over 91 day(s)",
+   "at": "2026-12-17T23:40:53+00:00"
   },
   "search_console": {
    "ok": true,
    "note": "10677 clicks / 339759 impressions in 28 days to 2026-12-15 (prior 28: 7253 / 237660)",
-   "at": "2026-12-17T15:13:18+00:00"
+   "at": "2026-12-17T23:40:58+00:00"
   },
   "search_index": {
    "ok": true,
-   "note": "140/150 sampled film pages indexed of 42,930 published; 0 technical fault(s)",
-   "at": "2026-12-17T15:15:20+00:00"
+   "note": "142/150 sampled film pages indexed of 42,786 published; 0 technical fault(s)",
+   "at": "2026-12-17T23:42:56+00:00"
   },
   "together_rooms": {
    "ok": true,
    "note": "32 room(s), 35 guest join(s) since the tally began",
-   "at": "2026-12-17T15:15:21+00:00"
+   "at": "2026-12-17T23:42:56+00:00"
   },
   "youtube_usage": {
    "ok": true,
-   "note": "52 YouTube broadcast(s) in 90 days; peak quota day 10,243/10,000 units",
-   "at": "2026-12-17T15:15:22+00:00"
+   "note": "48 YouTube broadcast(s) in 90 days; peak quota day 9,826/10,000 units",
+   "at": "2026-12-17T23:42:57+00:00"
   },
   "together_summary": {
    "ok": true,
    "note": "28 days: {'rooms': 0, 'guests': 0, 'lives': 0}",
-   "at": "2026-12-17T15:15:22+00:00"
+   "at": "2026-12-17T23:42:57+00:00"
   },
   "feeds_usage": {
    "ok": true,
-   "note": "28 days: 3952 player sign-in(s), 5898 play(s), 33275 channel tune(s), 196 assistant call(s)",
-   "at": "2026-12-17T15:15:22+00:00"
+   "note": "28 days: 3987 player sign-in(s), 5935 play(s), 33317 channel tune(s), 206 assistant call(s)",
+   "at": "2026-12-17T23:42:57+00:00"
   },
   "distribution": {
    "ok": true,
    "note": "App Store: 8 rated",
-   "at": "2026-12-17T15:15:22+00:00"
+   "at": "2026-12-17T23:42:57+00:00"
   },
   "asks": {
    "ok": true,
    "note": "0 request(s), 8 bit(s) of praise",
-   "at": "2026-12-17T15:15:22+00:00"
+   "at": "2026-12-17T23:42:57+00:00"
   }
  },
  "_apply": true,
@@ -12838,16 +13452,16 @@
    "mentions": 16,
    "posts": 120,
    "likes": 3,
-   "followers": 58,
+   "followers": 59,
    "stars": 2,
    "views14d": null,
-   "catalogItems": 42930,
-   "filmPagesIndexed": 0.933,
+   "catalogItems": 42786,
+   "filmPagesIndexed": 0.947,
    "searchClicks28d": 10677,
    "urgent": 0
   }
  ],
- "generatedAt": "2026-12-17T16:01:10+00:00",
+ "generatedAt": "2026-12-17T23:42:57+00:00",
  "repoVersion": "1.52.23",
  "repoBuild": "2250",
  "_": "Written by tools/pulse_collect.py. `history` is the series and is append-only per day; everything else is the latest reading. A source that could not answer says so in `sources` — never assume a zero."
