@@ -6601,6 +6601,18 @@
    "kind": "feature-film",
    "mediaId": null,
    "reviewer": "Moongleam"
+  },
+  {
+   "at": "2026-12-17T03:15:50.666915+00:00",
+   "id": "silent-the-tantalizing-fly",
+   "title": "The Tantalizing Fly",
+   "slot": "now-showing",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4tjbsyry326",
+   "format": "video",
+   "kind": "animation",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }
