@@ -848,3 +848,10 @@ when a person could use every control on it.
   clips (two of them Nazi propaganda), hidden; 29 were another film, cleared; the rest are pieces of their film.
 - **Reviews**: thirty from archive.org were Holocaust denial or antisemitic conspiracy, on film pages in every app.
   `comment_fit._HATE` refuses them at harvest and at every publish, with kind mentions as controls.
+
+### Tick 58, 2026-12-17: the Roku package (R24, waiting on the owner)
+- 1.0.83 signed on the Stick with the existing key: `build/roku/P7b565b8021c91d19901a56f6bdd8e3a4.pkg`, 1,793 KB.
+  Certification walk on the Stick, silent: times in docs/roku-store-listing.md; series and season links open their
+  pages without playing. Nothing uploaded. Release notes are written there.
+- An episode that lives only inside its show has no record on the web, so a link to one opens nothing on Roku.
+  145 episodes are listed and open; the store's test link is a film. Left as it is, noted for E2.

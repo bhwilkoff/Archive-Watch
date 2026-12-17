@@ -120,3 +120,20 @@ python3 tools/roku.py shot store_1_home        # after arrowing into the shelves
 # The 540x405 poster, composed from the photographic master
 # (memory: app_icon_photographic_only — that still IS the icon)
 ```
+
+## Release notes (1.0.83, packaged 2026-12-17, not uploaded)
+
+What changed, for Roku's reviewers and the store's "What's new":
+
+- Filters and sorting on Movies, TV, every collection and Search: type, genre, decade, length, theme and studio, each with a count.
+- Movies and TV hold every title, not the first 300; TV opens on its shows, A to Z.
+- A show's page leads with Play, at the episode you were on.
+- A film that will not play is answered with another copy of the same film.
+- Cartoon Mode has every character and a Play All button; the Cover Art Wall fills completely.
+- A Public Domain Day page, by year.
+- With no network, each page says so and fills in by itself when it returns.
+- Faster to leave a film and to start on older Roku players; a fix for a crash when leaving a cartoon.
+
+Test parameters are unchanged: `contentId=TheGeneral720p1926`, `mediaType=movie`. Measured on the Streaming Stick 4K
+with this package's source: Home usable in 3.8 to 4.3 s, a film link to picture in 6.8 to 7.0 s cold and 1.6 s warm,
+an episode link in 2.3 s, Back stops playback in 0.4 s.
