@@ -22,7 +22,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.RadioButton
 import androidx.compose.foundation.clickable
@@ -103,7 +102,7 @@ fun StudioReadout(health: StudioHealth, onOpenPanel: () -> Unit, onEnd: () -> Un
 @UnstableApi
 @Composable
 fun StudioPanel(health: StudioHealth, onDismiss: () -> Unit, onEnd: () -> Unit) {
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    AppSheet(onDismissRequest = onDismiss) {
         Column(Modifier.fillMaxWidth().padding(20.dp)) {
             Text("Studio", fontWeight = FontWeight.Bold, fontSize = 20.sp)
             Spacer(Modifier.size(12.dp))

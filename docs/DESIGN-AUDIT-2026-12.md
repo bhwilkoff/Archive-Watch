@@ -127,6 +127,10 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] B48 Two channels aired one film at the same time (10 times in five days).
 - [x] B49 Panels: Google TV's room keypad had a squeezed last column; the Apple TV's version rows a square
   focus inside a round row, and its share link in large orange typewriter text.
+- [x] B50 Android phone: rows stood in a black box inside a gray sheet, Back shrank a sheet instead of
+  closing it, and two menu items without icons stood out of line.
+- [ ] B51 Still to look at: iPhone (after its Screen Time limit), the Mac (after LuLu), Go Live and the
+  mixer (they ask for the microphone: with the owner's say).
 
 ### C. States and honesty
 - **D. Resilience (owner, 2026-12-16, ahead of the rest)**: *"add to this audit the resiliency of
@@ -637,3 +641,10 @@ when a person could use every control on it.
   checks in Player Options and the pickers are white; a sentence explaining versions is gone.
 - Looked at and right: filters, sort menu, Player Options, Create a Channel, search keys, Settings.
 - Not opened yet: subtitles on Apple TV, Go Live and the mixer, the phone's sheets.
+
+### Tick 40: the Android phone's sheets, and the iPad's Release build (B50, 1.52.18; ANDROID-DESIGN §6.2a)
+- One `AppSheet`: rows take the sheet's own color and Back closes it. **Verified** on the Pixel (Choose
+  Version, Subtitles); filters, player options and the Studio's sheet use it, **built**.
+- The film menu says Choose Version, Subtitles and Mark as Watched, as Apple does, every item with an icon.
+- iPad, Release configuration: four launches, no crash, Favorites filled. **Verified** (closes B45).
+- Apple TV's Subtitles panel opened and right.

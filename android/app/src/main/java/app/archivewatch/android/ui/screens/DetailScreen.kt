@@ -46,7 +46,9 @@ import androidx.compose.material3.TextButton
 import app.archivewatch.android.data.UserPlaylist
 import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.ClosedCaption
+import androidx.compose.material.icons.filled.Feedback
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Public
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material.icons.filled.Share
@@ -330,7 +332,7 @@ fun DetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                 })
                 // tvOS Detail parity: mark watched without playing.
                 add(DetailAction(
-                    if (watched) "Mark as not watched" else "Mark as watched",
+                    if (watched) "Mark as Not Watched" else "Mark as Watched",
                     Icons.Default.Visibility,
                     if (watched) MaterialTheme.colorScheme.primary else null,
                 ) {
@@ -340,7 +342,7 @@ fun DetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                     }
                 })
                 // tvOS Detail parity: every playable copy, viewer-choosable.
-                add(DetailAction("Choose version", Icons.Default.Tune) { showVersions = true })
+                add(DetailAction("Choose Version", Icons.Default.Tune) { showVersions = true })
                 // iOS parity: per-film OpenSubtitles search (BYO account) for
                 // films that ship no subtitle track. IMDb-id matched, never
                 // title (Decision 026's failure class).
@@ -348,7 +350,7 @@ fun DetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                     current.downloadURL != null &&
                     app.archivewatch.android.data.OpenSubtitlesClient.isAvailable
                 ) {
-                    add(DetailAction("Get subtitles", Icons.Default.ClosedCaption) { showGetSubs = true })
+                    add(DetailAction("Subtitles", Icons.Default.ClosedCaption) { showGetSubs = true })
                 }
             }
             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
@@ -442,6 +444,7 @@ fun DetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                         }
                         DropdownMenuItem(
                             text = { Text("View on archive.org") },
+                            leadingIcon = { Icon(Icons.Default.Public, contentDescription = null) },
                             onClick = {
                                 showOverflow = false
                                 context.startActivity(
@@ -454,7 +457,8 @@ fun DetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                         )
                         if (current.contentType != "tv-series") {
                             DropdownMenuItem(
-                                text = { Text("Something wrong with this film?") },
+                                text = { Text("Something Wrong with This Film?") },
+                                leadingIcon = { Icon(Icons.Default.Feedback, contentDescription = null) },
                                 onClick = {
                                     showOverflow = false
                                     context.startActivity(
@@ -772,7 +776,7 @@ private fun VersionSheet(archiveID: String, ownURL: String?, onDone: () -> Unit)
     LaunchedEffect(archiveID) {
         versions = if (inRoom) emptyList() else app.archivewatch.android.data.ArchiveVersions.list(archiveID, ownURL)
     }
-    androidx.compose.material3.ModalBottomSheet(onDismissRequest = onDone) {
+    app.archivewatch.android.ui.AppSheet(onDismissRequest = onDone) {
         Column(Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) {
             Text("Choose Version", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(bottom = 8.dp))
             if (inRoom) Text(
@@ -843,13 +847,11 @@ private fun GetSubtitlesSheet(
     var have by remember {
         mutableStateOf(app.archivewatch.android.data.OpenSubtitlesClient.cachedVTT(context, item.archiveID) != null)
     }
-    androidx.compose.material3.ModalBottomSheet(onDismissRequest = onDone) {
+    app.archivewatch.android.ui.AppSheet(onDismissRequest = onDone) {
         Column(Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) {
-            Text("Get subtitles", style = MaterialTheme.typography.titleMedium)
+            Text("Subtitles", style = MaterialTheme.typography.titleMedium)
             Text(
-                "This film has no subtitle track. Search OpenSubtitles with your " +
-                    "own account — the best English match downloads to this device " +
-                    "and appears as a subtitle option when you play.",
+                "This film has none. The best English match on OpenSubtitles downloads to this phone.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp, bottom = 12.dp),
@@ -888,7 +890,7 @@ private fun GetSubtitlesSheet(
                                 working = false
                             }
                         },
-                    ) { Text(if (working) "Searching…" else "Find subtitles") }
+                    ) { Text(if (working) "Searching…" else "Find Subtitles") }
                     status?.let {
                         Text(it, style = MaterialTheme.typography.bodySmall,
                              color = MaterialTheme.colorScheme.error,

@@ -50,7 +50,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -1374,7 +1373,7 @@ private fun PhonePlayerOptionsSheet(
         if (spec.queue.isEmpty()) versions = if (app.archivewatch.android.studio.StudioRoomCopy.isActive(spec.id)) null else app.archivewatch.android.data.ArchiveVersions.list(spec.id, spec.url)
     }
 
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
+    app.archivewatch.android.ui.AppSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             Modifier
                 .verticalScroll(rememberScrollState())
