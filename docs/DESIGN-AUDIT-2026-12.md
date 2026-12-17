@@ -188,13 +188,13 @@ work is complete, please. After the Roku audit should come a full web app audit 
   - [x] R14 Captions: a focused still drops its own title below its row's, and the year line wraps to two. seen
   - [x] R15 Movies, TV and collection grids stop short of the right margin. seen
   - [x] R16 Surprise: categories and features share one card, and the lines under them are written copy. seen
-  - [ ] R17 Detail: one orange button, button names, cast who play themselves, stills. to look at
-  - [ ] R18 Series: Play remembers the episode, season 0, episode pictures, the season list. to look at
+  - [x] R17 Detail: one orange button, button names, cast who play themselves, stills. to look at
+  - [x] R18 Series: Play remembers the episode, season 0, episode pictures, the season list. to look at
   - [ ] R19 Search: a show stands before its own episodes (B30); what the filters count. to look at
   - [ ] R20 Panels: More, versions, playlist, settings, share and report codes, join a room. to look at
   - [ ] R21 Cartoon Mode, Cover Art Wall, Party Play, the player's own lines. to look at
   - [ ] R22 Empty, loading and unreachable states on every page. to look at
-  - [ ] R22b Leaving a film redraws all of Home behind the film's page, and the marquee keeps turning there:
+  - [x] R22b Leaving a film redraws all of Home behind the film's page, and the marquee keeps turning there:
     6 to 9 s on the 2 XD, where it sometimes ends the app (the build before R6 does it too). measured
   - [ ] R23 The Roku 2 XD still opens, browses and plays after all of it.
   - [ ] R24 Release: version, notes, package, the owner's word.
@@ -780,3 +780,17 @@ when a person could use every control on it.
 - R7: reopening the channel always starts it afresh (measured). One left open over six hours refreshes as
   someone returns: 17 idle minutes, then a key, and Home, the catalog and the guide were new.
 - **Verified** on the Stick and the 2 XD (R7 on the Stick only; the 2 XD has no room for it). **Not shipped.**
+
+### Tick 52, 2026-12-17: the show page, the film page, and leaving a film (R17, R18, R22b)
+- A show leads with Play (tvOS-DESIGN 3.4b): the episode left part way, the one after the last finished, or
+  the first; Favorite and More beside it. The copy starts at the top, so four episodes show; seasons are
+  pills at their own size; a row draws its own ring; one season needs no list of seasons.
+- A film opened by a link had no synopsis, no length and nothing behind Play: its record arrived before its
+  title and was then cleared. A link to nothing says so, with no buttons.
+- Leaving a film no longer redraws Home behind the film's page; Home is drawn again when it is next shown.
+  The 2 XD is back on the page in under 3 s (6 to 9 before, and it could end the app).
+- On the legacy tier, which draws no focus rings, a focused episode lights and the other collection cards dim.
+- **Verified** on the Stick (an episode and a film played, muted) and the 2 XD. **Not shipped.**
+- A slip: before the script muted every launch, an episode of The Addams Family was heard for a few seconds in
+  the bedroom. It now mutes by itself and refuses a link that would play at launch.
+- Found in the shared data: His Girl Friday's cast is eight extras, without Cary Grant. Next.

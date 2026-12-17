@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- One season in a show's list: a pill at the row's own size. A LabelList drew its
+     focus bitmap wider and taller than the row, over the season beside it. -->
+<component name="SeasonRow" extends="Group">
+  <interface>
+    <field id="itemContent" type="node" onChange="onContent" />
+    <field id="focusPercent" type="float" onChange="onFocus" />
+    <field id="listHasFocus" type="boolean" value="true" onChange="onFocus" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/Capability.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Theme.brs" />
+  <script type="text/brightscript" uri="pkg:/components/SeasonRow.brs" />
+  <children>
+    <Group id="holder" />
+    <Label id="label" />
+  </children>
+</component>

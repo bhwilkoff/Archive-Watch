@@ -25,6 +25,7 @@
     <function name="readSynopsis" />
     <field id="toast" type="string" alwaysNotify="true" onChange="onToast" />
     <function name="refresh" />
+    <function name="showMissing" />
   </interface>
   <script type="text/brightscript" uri="pkg:/components/Capability.brs" />
   <script type="text/brightscript" uri="pkg:/components/Theme.brs" />

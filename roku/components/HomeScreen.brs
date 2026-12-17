@@ -213,7 +213,7 @@ sub onHero()
     m.heroIndex = 0
     buildDots(pool.GetChildCount())
     paintHero(pool.GetChild(0))
-    m.heroTimer.control = "start"
+    if m.top.onScreen then m.heroTimer.control = "start"
 end sub
 
 sub buildDots(n as Integer)

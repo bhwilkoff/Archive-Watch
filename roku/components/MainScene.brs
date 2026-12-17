@@ -353,6 +353,11 @@ sub focusRail()
 end sub
 
 sub focusContent()
+    if m.homeStale = true
+        m.homeStale = false
+        reapplyHomeFilter()
+        requestUserItems()
+    end if
     m.rail.focusOn = false
     refocus(m.home)
     m.home.setFocus(true)
@@ -2204,9 +2209,11 @@ sub openSeries(slug as String)
         m.series.translation = [m.t.railW, 0]
         m.series.ObserveField("playEpisode", "onPlayEpisode")
         m.series.ObserveField("exitLeft", "focusRail")
+        m.series.ObserveField("showMore", "openSeriesOptions")
     end if
     m.cameFromSeries = m.route
     hideAllSurfaces()
+    m.series.callFunc("blank")
     m.series.visible = true
     m.rail.focusOn = false
     m.route = "series"
@@ -3088,7 +3095,7 @@ sub onDetailTaskStatus()
         end if
     end if
     if m.route = "series" and m.series <> invalid
-        m.series.callFunc("showNotice", "This episode is not in the catalog yet — archive.org has it under an id the index does not carry.")
+        m.series.callFunc("showNotice", "This episode would not play. Try again later.")
         refocus(m.series)
     else if m.detail <> invalid and m.route = "detail"
         ' "Try another copy from More" only where More has a film to act on.
@@ -3336,6 +3343,7 @@ sub onAliasAnswered()
         return
     end if
     if target = invalid or target = "" or target = id
+        if m.detail.item = invalid and m.dtask.status = "error" then m.detail.callFunc("showMissing")
         tryAutoPlay()
         return
     end if
@@ -3574,16 +3582,17 @@ sub closePlayer()
     m.pendingEpisode = invalid
     m.pendingNotice = ""
     setChromeVisible(true)
-    ' Continue Watching is the first thing Home shows, and the bookmark was
-    ' just written: repaint it now, and resolve the film if no shelf names it.
-    reapplyHomeFilter()
-    requestUserItems()
+    ' Continue Watching has changed, but Home is drawn again when it is next
+    ' shown: done here, behind the film's own page, it took 6 to 9 s on a Roku 2
+    ' XD and at times ended the channel.
+    m.homeStale = true
 
     ' A channel has no Detail screen to go back to. Returning to one anyway
     ' left the viewer on a BLANK screen with the rail focused — nothing hidden
     ' was ever shown again. Where the player was entered from decides where
     ' Back lands, which is the same rule every other surface here follows.
     if m.cameFrom = "library" and m.library <> invalid
+        requestUserItems()
         m.library.visible = true
         m.library.callFunc("showRows", libraryPayload())
         refocus(m.library)

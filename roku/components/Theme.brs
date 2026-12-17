@@ -444,6 +444,12 @@ sub AWRing(art as Object, ring as Object, focused as Boolean)
     end for
 end sub
 
+' "8.0", as every app writes a rating; a whole number printed as "8".
+function AWRating(x as Dynamic) as String
+    n = Int(x * 10 + 0.5)
+    return fmt(Int(n / 10)) + "." + fmt(n mod 10)
+end function
+
 ' The audience star on a meta line. One glyph, from the font, never an image.
 function AWStar() as String
     return Chr(9733)

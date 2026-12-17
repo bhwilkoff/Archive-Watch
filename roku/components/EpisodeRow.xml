@@ -3,12 +3,14 @@
   <interface>
     <field id="itemContent" type="node" onChange="onContent" />
     <field id="focusPercent" type="float" onChange="onFocus" />
+    <field id="listHasFocus" type="boolean" value="true" onChange="onFocus" />
   </interface>
   <script type="text/brightscript" uri="pkg:/components/Capability.brs" />
   <script type="text/brightscript" uri="pkg:/components/Theme.brs" />
   <script type="text/brightscript" uri="pkg:/components/UserStore.brs" />
   <script type="text/brightscript" uri="pkg:/components/EpisodeRow.brs" />
   <children>
+    <Rectangle id="edge" visible="false" />
     <!-- The still, and behind it a typographic card for the majority of this
          catalog's spines, which publish no episode art at all. A blank left
          third reads as a broken row. -->
@@ -20,5 +22,6 @@
     <Label id="title" />
     <Label id="blurb" />
     <Rectangle id="bar" visible="false" />
+    <Group id="rowFrame" />
   </children>
 </component>

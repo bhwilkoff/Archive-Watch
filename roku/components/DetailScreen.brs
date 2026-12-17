@@ -210,7 +210,7 @@ sub init()
     m.btns.translation = [x, 606]
     m.buttons = []
     addButton("play", "Play")
-    addButton("save", "Save")
+    addButton("save", "Favorite")
     addButton("more", "More")
     layoutButtons()
     m.focusIndex = 0
@@ -425,7 +425,7 @@ sub onItem()
     ' real audience produced it (100+ votes; the item carries none otherwise).
     if it.HasField("awRating")
         if it.awRating > 0
-            m.meta.text = m.meta.text + "  ·  " + AWStar() + " " + Left(fmt(it.awRating / 10.0), 3)
+            m.meta.text = m.meta.text + "  ·  " + AWStar() + " " + AWRating(it.awRating / 10.0)
         end if
     end if
     exitReading()
@@ -514,8 +514,22 @@ sub onItem()
     m.inCommunity = false
     m.community.visible = false
     m.hasCommunity = false
+    m.btns.visible = true
     slidePage(0)
     paintSave()
+    ' A link's page: the record can arrive before the title's row does, and
+    ' everything above has just cleared it.
+    d = m.top.detail
+    if d <> invalid
+        if d.id <> invalid and d.id = m.archiveID then onDetail()
+    end if
+end sub
+
+' A link to something the catalog does not hold.
+sub showMissing()
+    m.title.text = "This title could not be found"
+    m.meta.text = "It may have been removed from archive.org."
+    m.btns.visible = false
 end sub
 
 ' F4 — archive.org's viewers: a stats line and up to six reviews as cards.
@@ -531,7 +545,7 @@ sub buildCommunity(cm as Object)
     if cm = invalid then return
     stats = ""
     if cm.r <> invalid and cm.r > 0
-        stats = AWStar() + " " + Left(fmt(cm.r), 3) + " on archive.org"
+        stats = AWStar() + " " + AWRating(cm.r) + " on archive.org"
     end if
     if cm.v <> invalid and cm.v > 0
         if stats <> "" then stats = stats + "  ·  "
@@ -1024,7 +1038,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
             if m.playUrl <> invalid and m.playUrl <> ""
                 m.top.play = m.playUrl
             else
-                print "AWROKU detail: no playable url"
+                m.top.toast = "This title cannot be played right now. Try again later."
             end if
         else if b.id = "save"
             r = awToggleFavorite(m.archiveID)

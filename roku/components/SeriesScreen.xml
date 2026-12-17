@@ -8,7 +8,9 @@
     <field id="playEpisode" type="assocarray" alwaysNotify="true" />
     <field id="exitLeft" type="boolean" alwaysNotify="true" />
     <field id="seriesID" type="string" />
+    <field id="showMore" type="boolean" alwaysNotify="true" />
     <function name="showSeries" />
+    <function name="blank" />
     <function name="refreshProgress" />
     <function name="showNotice" />
   </interface>
@@ -25,14 +27,15 @@
          backdrop. A poster zoomed across this band is a crop, not a scene. -->
     <Rectangle id="field" visible="false" />
     <Poster id="fade" />
+    <Poster id="side" />
     <Rectangle id="scrim" visible="false" />
     <Poster id="art" />
     <Group id="artFrame" />
-    <Label id="kind" />
     <Label id="title" />
     <Label id="meta" />
     <Label id="overview" />
-    <LabelList id="seasons" />
+    <Group id="btns" />
+    <MarkupList id="seasons" />
     <MarkupList id="episodes" />
     <Label id="empty" visible="false" />
   </children>

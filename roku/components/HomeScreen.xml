@@ -6,7 +6,7 @@
     <field id="rowsContent" type="node" onChange="onRows" />
     <field id="heroContent" type="node" onChange="onHero" />
     <field id="focusOn" type="boolean" onChange="onFocusOn" />
-    <field id="onScreen" type="boolean" onChange="onOnScreen" />
+    <field id="onScreen" type="boolean" value="true" onChange="onOnScreen" />
     <field id="exitLeft" type="boolean" alwaysNotify="true" />
     <field id="chosen" type="string" alwaysNotify="true" />
     <function name="resetTop" />

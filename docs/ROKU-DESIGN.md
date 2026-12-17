@@ -824,6 +824,12 @@ already said "a chip opens a dialog"; cycling in place was the wrong
 reading of it. Select on a chip opens the options panel ON the current
 value; the pill states the value chosen. Applies to Browse and Search.
 
+**14.1b (2026-12-17, amends §13.7) A show leads with Play**, the one action every app's
+show page has (tvOS-DESIGN §3.4b, `findNext`), then Favorite and More. Its copy stands at
+the top of the page, over the picture's darkened side, so the seasons and four episodes
+are on screen with it. Seasons and episodes draw their own focus at their own size; a
+show with one season has no season list.
+
 **14.2 (amends §6.5 / §13.7) More Like This is a shelf, and the page
 scrolls.** The Detail is one Group. Down from the pill row slides it up so
 the "More like this" row label sits at the heading line and the poster row

@@ -44,7 +44,11 @@ sub init()
     ' Clear of the blurb's descenders — at 132 it read as an underline of the
     ' text above it rather than as progress.
     m.bar.translation = [240, 126] : m.bar.height = 5 : m.bar.color = m.t.marquee
+    m.edge = m.top.FindNode("edge")
+    m.edge.width = 1020 : m.edge.height = 141
+    m.rowFrame = AWFrameBuild(m.top.FindNode("rowFrame"))
     if m.top.itemContent <> invalid then onContent()
+    onFocus()
 end sub
 
 sub onStillLoaded()
@@ -88,11 +92,18 @@ sub onContent()
     end if
 end sub
 
+' The row draws its own ring, at its own size (§13.3): the list's reached into the
+' row below.
 sub onFocus()
-    if m.title = invalid then return
-    if m.top.focusPercent > 0.5
-        m.title.color = m.t.textPri
-    else
-        m.title.color = m.t.textPri
+    if m.rowFrame = invalid then return
+    lit = (m.top.focusPercent > 0.5 and m.top.listHasFocus)
+    ' The legacy tier draws no rings (AWFrameBuild), so there the row lights.
+    if AWIsLegacy()
+        m.edge.color = "0x2A2A34FF"
+        m.edge.visible = lit
     end if
+    AWFramePlace(m.rowFrame, m.edge, lit)
+    for each c in m.rowFrame.corners
+        c.visible = false
+    end for
 end sub

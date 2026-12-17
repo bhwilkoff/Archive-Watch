@@ -90,5 +90,9 @@ end sub
 sub onFocus()
     if m.frame = invalid or m.plate = invalid then return
     lit = (m.top.focusPercent > 0.5)
+    ' No rings on the legacy tier (AWFrameBuild): the others stand back instead.
+    if AWIsLegacy()
+        if lit then m.top.opacity = 1.0 else m.top.opacity = 0.6
+    end if
     AWFramePlace(m.frame, m.plate, lit)
 end sub

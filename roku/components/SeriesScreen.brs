@@ -29,109 +29,81 @@ sub init()
     m.fade.width = 2070 : m.fade.height = 648
     m.fade.loadDisplayMode = "scaleToFill"
 
+    ' The copy stands at the top of the picture, so its side is darkened too.
+    m.side = m.top.FindNode("side")
+    m.side.uri = "pkg:/images/hero_scrim_h.png"
+    m.side.translation = [-150, 0]
+    m.side.width = 2070 : m.side.height = 648
+    m.side.loadDisplayMode = "scaleToFill"
+    m.scrim.translation = [-150, 0]
+    m.scrim.width = 2070 : m.scrim.height = 648
+    m.scrim.color = "0x0A0A0A66"
+
     ' Decision 097 — fitted at the art's OWN aspect, never cropped into a box.
     m.art = m.top.FindNode("art")
-    m.art.translation = [42, 318]
+    m.art.translation = [42, 66]
     m.art.width = 288 : m.art.height = 432
     m.art.loadDisplayMode = "scaleToFit"
     m.art.visible = false
     m.artFrame = AWFrameBuild(m.top.FindNode("artFrame"))
     m.art.ObserveField("loadStatus", "onArtLoaded")
-    m.kind = m.top.FindNode("kind")
-    m.kind.font = m.t.uEyebrow : m.kind.color = AccentFor("tv-series")
-    m.kind.translation = [378, 318]
-    m.kind.text = AWTracked("TELEVISION")
 
     m.title.font = m.t.uTitle : m.title.color = m.t.textPri
-    m.title.translation = [378, 348] : m.title.width = 1380
+    m.title.translation = [378, 57] : m.title.width = 1362
     m.title.maxLines = 1 : m.title.ellipsizeOnBoundary = true
 
     m.meta.font = m.t.uMeta : m.meta.color = m.t.textSec
-    m.meta.translation = [378, 432]
+    m.meta.translation = [378, 141]
 
     m.overview.font = m.t.uBody : m.overview.color = m.t.textPri
-    m.overview.translation = [378, 480] : m.overview.width = 1140
-    m.overview.wrap = true : m.overview.maxLines = 2
+    m.overview.translation = [378, 186] : m.overview.width = 1302
+    m.overview.wrap = true : m.overview.maxLines = 3
     m.overview.ellipsizeOnBoundary = true
 
-    ' Seasons and episodes below the seam, right of the poster column.
-    m.seasons.translation = [378, 606]
-    m.seasons.itemSize = [252, 66]
-    ' The focused pill draws ~28 px outside its own cell on each side (the
-    ' asset has no margin, so it is the list's focus animation). MEASURED on
-    ' the glass rather than assumed: at 14 px the pill reached 13 px into the
-    ' next season's row, which is the overlap the owner reported.
-    m.seasons.itemSpacing = [0, 40]
-    ' numRows is how many rows the list SHOWS, and therefore when it starts
-    ' scrolling -- not how many it holds. At 9 the list believed it was
-    ' displaying nine rows and never scrolled, while the arithmetic puts rows
-    ' 5-9 off the bottom of the screen:
-    '   top 606 + 9 x (itemSize 66 + spacing 40) = 1560, on a 1080 screen.
-    ' The owner found it on Doctor Who: "the season list ... cannot scroll
-    ' down beyond 5". Four rows is what actually fits in the same band the
-    ' episode list uses (606 + 4 x 106 = 1030, against the episodes' 1065),
-    ' so the list now scrolls and every season is reachable.
-    m.seasons.numRows = 4
-    m.seasons.font = m.t.uBody
-    m.seasons.color = m.t.textPri
-    m.seasons.focusedColor = m.t.canvas
-    ' F27 — the owner: "the selection rectangle... overlaps the season
-    ' rectangle". It was `ring_focus.9.png`, a 74x74 asset drawn for a
-    ' PosterTile FRAME, stretched across a 252x60 label row. MEASURED on the
-    ' glass: the ring rendered at x 443-735 for an item at x 378-630 — 65 px
-    ' to the right of its own row and 43 px taller than it, so it reached into
-    ' the row below. Every other list in this app uses the pill (OptionsList,
-    ' the Browse chips); the seasons list was the only one stretching a ring,
-    ' and it is now the same idiom as the rest.
-    m.seasons.focusBitmapUri = "pkg:/images/pill_focus.9.png"
-    m.seasons.focusFootprintBitmapUri = "pkg:/images/pill_rest.9.png"
-    ' OS 9.1 stretches a 9-patch into a lens: there the pill is drawn at the
-    ' row's own size, and the text centered because a LabelList cannot inset it.
-    if AWIsLegacy()
-        m.seasons.focusBitmapUri = "pkg:/images/pill_focus_252x66.png"
-        m.seasons.focusFootprintBitmapUri = "pkg:/images/pill_rest_252x66.png"
-        m.seasons.textHorizAlign = "center"
-    end if
-    m.seasons.drawFocusFeedbackOnTop = false
-    ' NOT fixedFocusWrap: a wrapping list draws its own contents again below a
-    ' divider, so a 7-season show showed "Season 18, 19, 23, Unsorted" and then
-    ' "Season 1, Season 2" again underneath. Seven items do not need wrapping.
+    ' Play leads (tvOS-DESIGN §3.4b): the episode left part way, the one after the
+    ' last finished, or the first. One orange button, as on a film.
+    m.btns = m.top.FindNode("btns")
+    m.btns.translation = [378, 342]
+    m.buttons = []
+    for each b in [["play", "Play"], ["fav", "Favorite"], ["more", "More"]]
+        g = m.btns.CreateChild("Group")
+        pill = AWPillBuild(g)
+        l = g.CreateChild("Label")
+        l.font = m.t.uRow
+        l.text = b[1]
+        m.buttons.Push({ id: b[0], group: g, pill: pill, label: l })
+    end for
+    m.btn = 0
+
+    m.seasons.translation = [378, 450]
+    m.seasons.itemComponentName = "SeasonRow"
+    m.seasons.itemSize = [282, 60]
+    m.seasons.itemSpacing = [0, 12]
+    ' Seven rows fit; an eighth, cut, says there are more.
+    m.seasons.numRows = 8
+    m.seasons.focusBitmapUri = "pkg:/images/focus_none.9.png"
+    m.seasons.focusFootprintBitmapUri = "pkg:/images/focus_none.9.png"
     m.seasons.vertFocusAnimationStyle = "floatingFocus"
     m.seasons.ObserveField("itemFocused", "onSeasonFocused")
 
-    ' The seasons column ends at x=630 and BOTH lists draw their focus ~28 px
-    ' outside their own cell, so at x=654 the episode ring reached x=626 while
-    ' the season pill reached x=658 — a 32 px collision, which is the overlap
-    ' the owner reported on the episode rows. The gutter now clears both
-    ' overhangs; the right edge is unchanged, so the copy column does not move.
-    m.episodes.translation = [700, 606]
+    m.episodes.translation = [708, 450]
     m.episodes.itemComponentName = "EpisodeRow"
-    ' Left of the poster, which starts at 1300.
-    ' The focused ring is NOT symmetric around its cell — MEASURED on the
-    ' glass, it sits ~13 px inside the left edge and ~43 px past the right —
-    ' so the width was tuned against a screenshot rather than derived. At the
-    ' original 1140 the ring reached x=1897, twenty-three pixels off the panel
-    ' edge; at 1020 it lands inside t.safeX (96) with room to spare.
     m.episodes.itemSize = [1020, 141]
     m.episodes.itemSpacing = [0, 12]
-    m.episodes.numRows = 3
-    m.episodes.focusBitmapUri = "pkg:/images/ring_focus.9.png"
-    ' No persistent footprint box: at 1140 px wide the footprint outline read
-    ' as a big empty container while the season column had focus. The active
-    ' ring (when the list IS focused) plus the lit season pill are enough to
-    ' say where the viewer is; a transparent 9-patch removes the box.
+    m.episodes.numRows = 4
+    m.episodes.focusBitmapUri = "pkg:/images/focus_none.9.png"
     m.episodes.focusFootprintBitmapUri = "pkg:/images/focus_none.9.png"
-    m.episodes.drawFocusFeedbackOnTop = true
     m.episodes.vertFocusAnimationStyle = "floatingFocus"
     m.episodes.ObserveField("itemSelected", "onEpisodeSelected")
 
     m.empty.font = m.t.uBody : m.empty.color = m.t.textSec
-    ' Below the episode list, clear of it, so a notice never covers the rows
-    ' the viewer is choosing from.
-    m.empty.translation = [654, 1002] : m.empty.width = 1200 : m.empty.wrap = true
-    m.empty.maxLines = 2 : m.empty.color = m.t.marquee
+    ' Between the buttons and the lists, so it never covers the rows.
+    m.empty.translation = [378, 396] : m.empty.width = 1200 : m.empty.wrap = true
+    m.empty.maxLines = 1
 
-    m.col = 0
+    ' Where focus is: 0 the buttons, 1 the seasons, 2 the episodes.
+    m.zone = 0
+    m.next = invalid
     m.series = invalid
 end sub
 
@@ -142,13 +114,32 @@ end sub
 sub showNotice(msg as String)
     ' Back to the inline position — showSeries moves it when the whole page
     ' is empty, and a notice must not inherit that.
-    m.empty.translation = [654, 1002]
+    m.empty.translation = [378, 396]
     m.empty.visible = (msg <> "")
     m.empty.text = msg
 end sub
 
 sub onArtLoaded()
     if m.art.loadStatus = "ready" then AWFramePlace(m.artFrame, m.art, false)
+end sub
+
+' Nothing of the last show, while the next one is fetched or when it cannot be.
+sub blank()
+    m.series = invalid
+    m.next = invalid
+    m.top.seriesID = ""
+    m.title.text = "" : m.meta.text = "" : m.overview.text = ""
+    m.art.uri = "" : m.art.visible = false
+    m.wash.uri = "" : m.field.visible = false
+    m.scrim.visible = false : m.side.visible = false
+    for each p in m.artFrame.corners
+        p.visible = false
+    end for
+    m.seasons.content = CreateObject("roSGNode", "ContentNode")
+    m.episodes.content = CreateObject("roSGNode", "ContentNode")
+    m.btns.visible = false
+    m.empty.visible = false
+    m.zone = 0
 end sub
 
 sub showSeries(d as Object)
@@ -159,28 +150,19 @@ sub showSeries(d as Object)
         ' matters more now that 203 spines were removed for rights: a stale
         ' index or a cached card can still ask for one, and what the viewer
         ' must see then is the message, not the last show they opened.
-        m.series = invalid
-        m.top.seriesID = ""
-        m.title.text = "" : m.meta.text = "" : m.overview.text = ""
-        m.kind.text = ""
-        m.art.uri = "" : m.art.visible = false
-        m.wash.uri = "" : m.field.visible = false
-        for each p in m.artFrame.corners
-            p.visible = false
-        end for
-        m.seasons.content = CreateObject("roSGNode", "ContentNode")
-        m.episodes.content = CreateObject("roSGNode", "ContentNode")
+        blank()
         ' This label does double duty: an inline NOTICE under the episode list
         ' (showNotice) and this full-screen failure. Its resting place is the
         ' bottom of the page, which is right for a notice sitting under
         ' content and wrong for a screen with nothing else on it — the message
         ' read as an afterthought in the corner. Put it where the title goes.
-        m.empty.translation = [378, 380]
+        m.empty.translation = [378, 141]
         m.empty.visible = true
         m.empty.text = "This series' episode list could not be loaded. Check the network and try again."
         return
     end if
     m.empty.visible = false
+    m.btns.visible = true
     m.series = d
     m.top.seriesID = "series:" + fmt(d.seriesID)
     m.title.text = fmt(d.title)
@@ -200,9 +182,9 @@ sub showSeries(d as Object)
     if d.networks <> invalid and d.networks.Count() > 0 then bits.Push(fmt(d.networks[0]))
     ' A rating names its crowd (Decision 171); IMDb's is the star, as on Detail.
     if d.imdbRating <> invalid and d.imdbRating > 0
-        bits.Push(AWStar() + " " + Left(fmt(d.imdbRating), 3))
+        bits.Push(AWStar() + " " + AWRating(d.imdbRating))
     else if d.tvmazeRating <> invalid and d.tvmazeRating > 0
-        bits.Push("TVmaze " + Left(fmt(d.tvmazeRating), 3))
+        bits.Push("TVmaze " + AWRating(d.tvmazeRating))
     end if
     ' The HONEST episode count: how many we can actually play, against how many
     ' the show has. A series page that claims 39 and holds 18 is a promise the
@@ -219,7 +201,7 @@ sub showSeries(d as Object)
         bits.Push(AWPlural(have, "episode"))
     end if
     m.meta.text = joinStr(bits, "   ·   ")
-    if d.overview <> invalid then m.overview.text = StripHTML(fmt(d.overview))
+    if d.overview <> invalid then m.overview.text = StripHTML(fmt(d.overview)) else m.overview.text = ""
     ' F27 — the owner: this page "looks extremely poorly designed". The
     ' background was the POSTER, zoomed by scaleToZoom across a 2070x648 band:
     ' a 2:3 image cropped to 3.2:1 and upscaled, which on One Step Beyond left
@@ -233,9 +215,13 @@ sub showSeries(d as Object)
         m.wash.uri = fmt(d.backdropURL)
         m.wash.opacity = 1.0
         m.field.visible = false
+        m.scrim.visible = true
+        m.side.visible = true
     else
         m.wash.uri = ""
         m.field.visible = true
+        m.scrim.visible = false
+        m.side.visible = false
     end if
 
     root = CreateObject("roSGNode", "ContentNode")
@@ -253,8 +239,19 @@ sub showSeries(d as Object)
         end if
     end for
     m.seasons.content = root
-    m.seasons.jumpToItem = 0
-    paintSeason(0)
+    ' One season needs no list of seasons.
+    m.seasons.visible = not only
+    if only then m.episodes.translation = [378, 450] else m.episodes.translation = [708, 450]
+    m.zone = 0
+    m.btn = 0
+    findNext()
+    at = 0
+    if m.next <> invalid then at = m.next.s
+    m.seasons.jumpToItem = at
+    paintSeason(at)
+    if m.next <> invalid then m.episodes.jumpToItem = m.next.e
+    paintButtons()
+    if m.top.focusOn then onFocusOn()
 end sub
 
 function joinStr(items as Object, sep as String) as String
@@ -375,63 +372,198 @@ sub paintSeason(idx as Integer)
     m.episodes.jumpToItem = 0
 end sub
 
-' Re-read the registry so a resume bar updates the moment the viewer comes back
-' from watching an episode.
+' SeriesUpNext, the rule every app has: the episode left part way, the one after the
+' last finished, or the first numbered one (season 0 holds the specials).
+sub findNext()
+    m.next = invalid
+    if m.series = invalid then return
+    all = []
+    at = {}
+    first = invalid
+    for i = 0 to m.series.seasons.Count() - 1
+        eps = m.series.seasons[i].episodes
+        if eps <> invalid
+            for j = 0 to eps.Count() - 1
+                e = eps[j]
+                if e.downloadURL <> invalid and fmt(e.downloadURL) <> ""
+                    at[fmt(e.archiveID)] = all.Count()
+                    all.Push({ s: i, e: j, ep: e })
+                    if first = invalid and fmt(e.seasonNumber) <> "0" then first = all.Count() - 1
+                end if
+            end for
+        end if
+    end for
+    if all.Count() = 0 then return
+    if first = invalid then first = 0
+    m.next = all[first]
+    m.verb = "Play"
+    ' Newest first, so the first of this show's is the last one watched.
+    for each row in awProgressRows()
+        i = at[row.id]
+        if i <> invalid
+            if awIsResumable(row.posn, row.dur)
+                m.next = all[i]
+                m.verb = "Resume"
+                return
+            else if awRowWatched(row)
+                if i + 1 < all.Count()
+                    m.next = all[i + 1]
+                    m.verb = "Next"
+                end if
+                return
+            end if
+            ' Opened for a moment: the one before it still counts.
+        end if
+    end for
+end sub
+
+sub paintButtons()
+    label = "Play"
+    if m.next <> invalid
+        label = m.verb
+        e = m.next.ep
+        if e.episodeNumber <> invalid
+            if e.seasonNumber <> invalid and Int(e.seasonNumber) > 0
+                label = label + " S" + fmt(e.seasonNumber) + ", E" + fmt(e.episodeNumber)
+            else
+                label = label + " Episode " + fmt(e.episodeNumber)
+            end if
+        end if
+    end if
+    m.buttons[0].label.text = label
+    if awIsFavorite(m.top.seriesID) then m.buttons[1].label.text = "Favorited" else m.buttons[1].label.text = "Favorite"
+    x = 0
+    for i = 0 to 2
+        b = m.buttons[i]
+        tw = b.label.boundingRect().width
+        if tw <= 0 then tw = 120
+        w = Int((Int(tw) + 72) / 3) * 3
+        if w < 150 then w = 150
+        AWPillLayout(b.pill, 0, 0, w)
+        b.group.translation = [x, 0]
+        b.label.translation = [Int((w - tw) / 2), 12]
+        x = x + w + 18
+        lit = (m.zone = 0 and m.btn = i and m.top.focusOn)
+        b.label.color = m.t.textPri
+        if b.id = "play"
+            if lit then AWPillStyle(b.pill, "marquee") else AWPillStyle(b.pill, "outline")
+        else if lit
+            AWPillStyle(b.pill, "focus")
+            b.label.color = m.t.canvas
+        else
+            AWPillStyle(b.pill, "rest")
+        end if
+    end for
+end sub
+
+' Back from an episode: its bar, and what Play does next.
 sub refreshProgress()
+    i = m.episodes.itemFocused
     paintSeason(m.seasons.itemFocused)
+    if i > 0 then m.episodes.jumpToItem = i
+    findNext()
+    paintButtons()
 end sub
 
 sub onEpisodeSelected()
-    i = m.episodes.itemSelected
-    if m.episodes.content = invalid then return
-    n = m.episodes.content.GetChild(i)
-    if n = invalid then return
-    ' The whole season travels with the request so the player can advance to
-    ' the next episode without coming back here for it.
+    playAt(m.seasons.itemFocused, m.episodes.itemSelected)
+end sub
+
+' The whole season travels with the request, so the player can go on to the next
+' episode without coming back here for it.
+sub playAt(sIdx as Integer, i as Integer)
+    if m.series = invalid then return
+    if sIdx < 0 then sIdx = 0
+    eps = m.series.seasons[sIdx].episodes
+    if eps = invalid or i < 0 or i >= eps.Count() then return
     ids = []
     titles = []
     urls = []
-    for j = 0 to m.episodes.content.GetChildCount() - 1
-        c = m.episodes.content.GetChild(j)
-        ids.Push(c.id)
-        titles.Push(c.title)
-        urls.Push(fmt(c.url))
+    for each e in eps
+        ids.Push(fmt(e.archiveID))
+        titles.Push(episodeTitle(e))
+        if e.downloadURL <> invalid then urls.Push(fmt(e.downloadURL)) else urls.Push("")
     end for
     ' The series slug rides in the request, so the player files the bookmark
     ' under THIS show whatever screen is behind it later.
     own = ""
     sid = fmt(m.top.seriesID)
     if Left(sid, 7) = "series:" then own = Mid(sid, 8)
-    m.top.playEpisode = { id: n.id, title: n.title, url: fmt(n.url),
-                          meta: fmt(m.series.title) + "  ·  " + n.SHORTDESCRIPTIONLINE1,
-                          owner: own,
+    e = eps[i]
+    num = ""
+    if e.seasonNumber <> invalid and e.episodeNumber <> invalid then num = "  ·  S" + fmt(e.seasonNumber) + " · E" + fmt(e.episodeNumber)
+    m.top.playEpisode = { id: ids[i], title: titles[i], url: urls[i],
+                          meta: fmt(m.series.title) + num, owner: own,
                           queue: ids, queueTitles: titles, queueUrls: urls, index: i }
 end sub
 
 sub onFocusOn()
     if m.top.focusOn
-        if m.col = 1 then m.episodes.setFocus(true) else m.seasons.setFocus(true)
+        if m.zone = 2
+            m.episodes.setFocus(true)
+        else if m.zone = 1
+            m.seasons.setFocus(true)
+        else
+            m.top.setFocus(true)
+        end if
     end if
+    paintButtons()
+end sub
+
+sub moveFocus(zone as Integer)
+    m.zone = zone
+    onFocusOn()
 end sub
 
 function onKeyEvent(key as String, press as Boolean) as Boolean
     if not press then return false
     if not m.top.focusOn then return false
-    if m.col = 0
-        if key = "right" or key = "OK"
-            if m.episodes.content <> invalid and m.episodes.content.GetChildCount() > 0
-                m.col = 1 : m.episodes.setFocus(true)
+    if m.zone = 0
+        if key = "right"
+            if m.btn < 2 then m.btn = m.btn + 1
+            paintButtons()
+            return true
+        else if key = "left"
+            if m.btn = 0
+                m.top.exitLeft = true
+            else
+                m.btn = m.btn - 1
+                paintButtons()
             end if
+            return true
+        else if key = "down"
+            if m.series = invalid then return true
+            if m.seasons.visible then moveFocus(1) else moveFocus(2)
+            return true
+        else if key = "OK"
+            b = m.buttons[m.btn]
+            if b.id = "play" and m.next <> invalid
+                playAt(m.next.s, m.next.e)
+            else if b.id = "fav"
+                if awToggleFavorite(m.top.seriesID) = invalid then showNotice("Your library is full. Remove something in Library first.")
+                paintButtons()
+            else if b.id = "more"
+                m.top.showMore = true
+            end if
+            return true
+        end if
+        return false
+    end if
+    if key = "up"
+        moveFocus(0)
+        return true
+    end if
+    if m.zone = 1
+        if key = "right" or key = "OK"
+            if m.episodes.content <> invalid and m.episodes.content.GetChildCount() > 0 then moveFocus(2)
             return true
         else if key = "left"
             m.top.exitLeft = true
             return true
         end if
-    else
-        if key = "left"
-            m.col = 0 : m.seasons.setFocus(true)
-            return true
-        end if
+    else if key = "left"
+        if m.seasons.visible then moveFocus(1) else m.top.exitLeft = true
+        return true
     end if
     return false
 end function
