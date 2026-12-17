@@ -890,7 +890,7 @@ private fun GetSubtitlesSheet(
                                 working = false
                             }
                         },
-                    ) { Text(if (working) "Searching…" else "Find Subtitles") }
+                    ) { Text(if (working) "Searching…" else "Search") }
                     status?.let {
                         Text(it, style = MaterialTheme.typography.bodySmall,
                              color = MaterialTheme.colorScheme.error,
