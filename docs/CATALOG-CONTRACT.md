@@ -553,3 +553,9 @@ screen (Decision 007) on every platform.
 - **Freshness**: `meta.generatedAt` / manifest `generatedAt` identify the
   build. The daily publish runs at 04:30 UTC; clients should refresh
   opportunistically (launch/background), not on a tight timer.
+
+
+**A check counts when it is finished** (2026-12-16, Apple and Android): the release answered
+"unchanged", or the whole file arrived and was unpacked. Never when the download starts, and never on
+a server's error: a viewer who leaves during the download is owed another try at the next opening,
+not a day later. A half file found at launch is deleted.

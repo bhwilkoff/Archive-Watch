@@ -195,10 +195,11 @@ actor CatalogRefreshService {
             let (tmp, response) = try await URLSession.shared.download(for: request)
             defer { try? FileManager.default.removeItem(at: tmp) }
             guard let http = response as? HTTPURLResponse else { return unchanged() }
-            // A completed round trip counts as a check even when unchanged, so
-            // the TTL throttles re-checks rather than re-downloads.
-            UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: Self.lastCheckedKey)
-            if http.statusCode == 304 { return unchanged() }
+            // A check counts when it is finished: unchanged, or the file here and
+            // unpacked. A server's error, or an app closed while unpacking, is tried
+            // again at the next opening instead of hours later.
+            func checked() { UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: Self.lastCheckedKey) }
+            if http.statusCode == 304 { checked(); return unchanged() }
             guard http.statusCode == 200 else { return unchanged() }
 
             // Inflate to a sibling temp file, validate, then publish it as a NEW
@@ -206,7 +207,9 @@ actor CatalogRefreshService {
             let destination = newGenerationURL()
             let staging = destination.appendingPathExtension("inflating")
             try? FileManager.default.removeItem(at: staging)
-            try Self.inflate(src: tmp, dst: staging)
+            let unpacked = Result { try Self.inflate(src: tmp, dst: staging) }
+            checked()   // a damaged release too: not 44 MB again at every opening
+            try unpacked.get()
 
             let attrs = try? FileManager.default.attributesOfItem(atPath: staging.path)
             let size = (attrs?[.size] as? Int) ?? 0

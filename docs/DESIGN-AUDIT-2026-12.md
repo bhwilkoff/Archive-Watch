@@ -113,8 +113,8 @@ sizes or opacity steps. Each screen therefore made its own:
   episode's, every old id still opens). Apply it to the files once tv-canonical 49953983397 lands.
 - [x] B38 Google TV, Fire TV and Android phone: a show's page had no Play button.
 - [ ] B39 Google TV's Collections are text cards; the Apple TV's show their films.
-- [ ] B40 The bench Google TV browses an old catalog (titles the live one has cleaned). Short
-  launches may never finish an update: measure, and decide from that.
+- [x] B40 Android: a viewer who left during a catalog download kept the old catalog for another day,
+  every day. The Google TV held one 25 days old.
 
 ### C. States and honesty
 - **D. Resilience (owner, 2026-12-16, ahead of the rest)**: *"add to this audit the resiliency of
@@ -547,3 +547,11 @@ when a person could use every control on it.
 - Google TV: orange headers that repeated the title, orange section names, gold review stars and
   "12 doors" are gone; Collections cards share one height. **Verified**.
 - B37's rule is tested and in the rebuild; not yet applied to the files.
+
+### Tick 31: the catalog a short visit never got (B40, 1.52.9; CATALOG-CONTRACT §9)
+- Android counted a check as done when the download STARTED, waited 45 s before starting it, and on a
+  television did not ask again for 24 hours. A visit under about a minute never updated. Now only a
+  finished check counts. Google TV: stopped at 53 s mid-download, opened again, new catalog 66 s
+  later, in place after leaving. **Verified**. Fire TV and phone share the code, **built**.
+- Apple counted before unpacking, and counted a server's error. Same rule; Apple TV launched, fetched
+  this evening's catalog and recorded it. **Verified**; iPhone, iPad and Mac **built**.

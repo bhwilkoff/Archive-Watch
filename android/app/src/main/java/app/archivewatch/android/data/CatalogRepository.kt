@@ -86,6 +86,7 @@ class CatalogRepository(
                 etagFile.delete()   // or the next request 304s and keeps it away
             }
         }
+        stagingFile.delete()   // 170 MB left by a process that died mid-download
         if (pendingFile.exists() && pendingFile.renameTo(dbFile)) {
             pendingEtagFile.takeIf { it.exists() }?.let { it.copyTo(etagFile, overwrite = true); it.delete() }
         }
@@ -154,6 +155,7 @@ class CatalogRepository(
      * finished download waits here until the app is off screen, or the next launch.
      */
     private val pendingFile: File get() = File(context.filesDir, "catalog.sqlite.next")
+    private val stagingFile: File get() = File(context.filesDir, "catalog.sqlite.staging")
     private val pendingEtagFile: File get() = File(context.filesDir, "catalog.next.etag")
 
     suspend fun applyPending() = withContext(Dispatchers.IO) {
@@ -244,10 +246,12 @@ class CatalogRepository(
             mark("http:call")
             okHttp.newCall(builder.build()).execute().use { response ->
                 mark("http:headers")
-                // A completed round trip counts as a check even when unchanged,
-                // so the TTL throttles re-checks rather than re-downloads.
-                lastCheckFile.writeText(System.currentTimeMillis().toString())
-                if (response.code == 304) return
+                // A check counts when it is FINISHED: unchanged, or the whole file here.
+                // It was counted when the headers came, so a viewer who left during
+                // the download had no other try for a day: a Google TV opened most
+                // days held a catalog 25 days old (2026-12-16).
+                fun checked() = lastCheckFile.writeText(System.currentTimeMillis().toString())
+                if (response.code == 304) { checked(); return }
                 if (!response.isSuccessful) return
                 val body = response.body
 
@@ -261,9 +265,10 @@ class CatalogRepository(
                 // the 149 MB inflated DB. Not landing the .zz removes 41 MB of
                 // writes AND overlaps the inflate with the download instead of
                 // running it afterwards.
-                val staging = File(context.filesDir, "catalog.sqlite.staging")
+                val staging = stagingFile
                 try {
                     inflateRawDeflate(body.byteStream(), staging)
+                    checked()
                     mark("inflate:done")
                     if (staging.length() < MIN_VALID_BYTES) return
 
