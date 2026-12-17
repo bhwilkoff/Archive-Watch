@@ -38,5 +38,6 @@
     <!-- Last child: the options overlay dims and covers EVERYTHING, rail
          included, or it reads as a panel the page is still competing with. -->
     <Group id="options" />
+    <Timer id="ageTick" repeat="true" duration="300" />
   </children>
 </component>

@@ -16,7 +16,7 @@
   <script type="text/brightscript" uri="pkg:/components/SurpriseScreen.brs" />
   <children>
     <Label id="heading" />
-    <Label id="hint" />
+    <Group id="places" />
     <MarkupGrid id="grid" />
   </children>
 </component>

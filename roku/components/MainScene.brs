@@ -59,6 +59,11 @@ sub init()
     m.svc.ObserveField("resolvedResult", "onUserItemsResolved")
     m.svc.ObserveField("ready", "onSvcReady")
     m.svc.ObserveField("loadError", "onSvcError")
+    m.loadedAt = now()
+    m.lastTick = m.loadedAt
+    m.ageTick = m.top.FindNode("ageTick")
+    m.ageTick.ObserveField("fire", "onAge")
+    m.ageTick.control = "start"
     ' NOT STARTED YET. CatalogService downloads and parses the SAME 7 MB index
     ' HomeTask is already fetching, and on a single-core 600 MHz player the two
     ' parses fight for the only CPU there is during the exact window the screen
@@ -238,6 +243,40 @@ sub onMemoryTick()
     end while
 end sub
 
+' A Roku left open behind a television that is off shows yesterday's Home and guide
+' for as long as it is left. Reopening the channel always starts it afresh; this
+' is for the one that was never closed. After six hours it fetches everything again,
+' but only while nobody is using it: no key for ten minutes, or just back from
+' sleep (a tick this late means the box was not running). Not on the legacy tier,
+' where two catalogs do not fit in memory at once.
+sub onAge()
+    t = now()
+    slept = (t - m.lastTick > 900)
+    print "AWAGE tick gap="; t - m.lastTick; " idle="; CreateObject("roDeviceInfo").TimeSinceLastKeypress(); " age="; t - m.loadedAt
+    m.lastTick = t
+    if t - m.loadedAt < 6 * 3600 or m.route = "player" or AWIsLegacy() then return
+    if not slept and CreateObject("roDeviceInfo").TimeSinceLastKeypress() < 600 then return
+    refreshAll()
+end sub
+
+sub refreshAll()
+    print "AWAGE refreshing after "; now() - m.loadedAt; "s"
+    m.loadedAt = now()
+    m.refreshing = true
+    startHomeTask()
+    ' The guide: at once if it is on screen, at its next visit if not.
+    if m.route = "channels"
+        retryChannels()
+    else
+        m.chtask = invalid
+    end if
+end sub
+
+function now() as Integer
+    d = CreateObject("roDateTime")
+    return d.AsSeconds()
+end function
+
 ' A finished Task cannot be run twice, so a retry is a new one.
 sub startHomeTask()
     if m.task <> invalid then m.task.UnobserveField("status")
@@ -287,12 +326,20 @@ sub onStatus()
         end if
         m.home.rowsContent = filteredRows(m.task.rows)
         m.home.heroContent = m.task.hero
+        if m.refreshing = true
+            m.refreshing = false
+            m.svc.reload = true
+        end if
         ' Only claim focus if the viewer is still ON Home. A cold-start deep
         ' link opens Detail and can reach the PLAYER before the catalog
         ' finishes parsing, and this used to yank focus out of the running film
         ' the moment Home was ready.
         if m.route = "home" then focusContent()
         requestUserItems()
+    else if s = "error" and m.refreshing = true
+        ' What is on screen still works; ask again at a later tick.
+        m.refreshing = false
+        m.loadedAt = now() - 6 * 3600 + 900
     else if s = "error"
         m.loading.text = "Could not reach the archive. Check the network and try again."
     end if
@@ -2131,6 +2178,8 @@ sub onSurpriseAction()
         ask("party", { qParty: true })
     else if a = "wall"
         openWall()
+    else if a = "publicdomain"
+        openPublicDomain()
     end if
 end sub
 
@@ -2590,6 +2639,25 @@ end sub
 ' A collection opens as the Browse grid with the collection as its heading
 ' and no chips — the membership is the filter. Back returns to the cards.
 sub openCollectionBrowse(id as String, title as String)
+    showBrowse()
+    m.browse.callFunc("applyCollection", { id: id, title: title })
+    refocus(m.browse)
+    m.browseFrom = "colcards"
+    print "AWFOCUS browse collection "; id
+end sub
+
+' The films of one Public Domain Day, from Surprise or Home's row.
+sub openPublicDomain()
+    from = m.route
+    showBrowse()
+    m.browse.callFunc("applyPublicDomain")
+    refocus(m.browse)
+    m.cameFrom = from
+    m.browseFrom = from
+    print "AWFOCUS browse public domain day"
+end sub
+
+sub showBrowse()
     if m.browse = invalid
         m.browse = m.overlay.CreateChild("BrowseScreen")
         m.browse.translation = [m.t.railW, 0]
@@ -2601,11 +2669,7 @@ sub openCollectionBrowse(id as String, title as String)
     hideAllSurfaces()
     m.browse.visible = true
     m.rail.focusOn = false
-    m.browse.callFunc("applyCollection", { id: id, title: title })
-    refocus(m.browse)
     m.route = "browse"
-    m.browseFrom = "colcards"
-    print "AWFOCUS browse collection "; id
 end sub
 
 sub closeCollections()
@@ -2875,6 +2939,10 @@ function routeTile(id as String) as Boolean
         openBrowseFiltered(Mid(id, 13), 0)
         return true
     end if
+    if id = "browse:publicdomain"
+        openPublicDomain()
+        return true
+    end if
     if Left(id, 14) = "browse:decade:"
         openBrowseFiltered("", Int(Val(Mid(id, 15))))
         return true
@@ -3111,6 +3179,24 @@ sub onDeepLink()
     end if
     if Left(id, 3) = "go:"
         onRailSelectedID(Mid(id, 4))
+        return
+    end if
+    ' Home as it is from December 26 to January 8.
+    if id = "selftest:season"
+        if not m.global.HasField("awSeason") then m.global.AddField("awSeason", "boolean", false)
+        refreshAll()
+        return
+    end if
+    ' As if the channel had been left open for a day: refreshed at once, as after
+    ' sleep, or by the clock once nobody has pressed a key for ten minutes.
+    if id = "selftest:old"
+        m.loadedAt = now() - 86400
+        return
+    end if
+    if id = "selftest:stale"
+        m.loadedAt = now() - 86400
+        m.lastTick = m.loadedAt
+        onAge()
         return
     end if
     if id = "selftest:copyplan"

@@ -834,6 +834,17 @@ collection as the Browse grid with the collection as its heading and no
 chips. The shelf-per-collection surface duplicated Home and now serves
 Cartoon Mode only.
 
+**14.4a (2026-12-17, amends §14.4) Surprise is places and picks.** The places
+(Public Domain Day, Party Play, Cartoon Mode, Cover Art Wall) are pills, as on
+Android TV; the nine random picks are cards, three rows of three, in their
+category's color, with no written line under them.
+
+**14.4b Public Domain Day** (iOS-DESIGN's page, every app) is Browse narrowed to one
+class: a pill with the year opens the list of years, newest to 1923, with counts,
+and the line under the heading is `PublicDomainDay.sentence`. Only titles that may be
+recommended. Home's row ends in See All and stands first under Continue Watching from
+December 26 to January 8. No Remind Me: a television has no notifications.
+
 **14.4 (amends §6.12) Twelve doors, all on screen.** Four rows of three;
 a door below the fold is not a door. Random Film is a FEATURE; Random TV
 Series opens a show, never a loose episode. Party Play is an ephemeral,

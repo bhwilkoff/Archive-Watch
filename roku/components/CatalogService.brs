@@ -19,6 +19,7 @@ sub run()
     m.top.ObserveField("resolveIds", port)
     m.top.ObserveField("facetAsk", port)
     m.top.ObserveField("moreAsk", port)
+    m.top.ObserveField("reload", port)
 
     ' ONE download per launch. HomeTask has already fetched these exact bytes
     ' for the first paint and left them in tmp:/ (HomeTask.saveIndex); reading
@@ -100,6 +101,7 @@ sub run()
             end if
             if f = "facetAsk" then countFacet(msg.GetData())
             if f = "moreAsk" then moreRows(msg.GetData())
+            if f = "reload" then reloadIndex()
             if f = "resolveIds"
                 ids = msg.GetData()
                 if ids <> invalid
@@ -108,6 +110,25 @@ sub run()
             end if
         end if
     end while
+end sub
+
+' The copy HomeTask just left in tmp:/. Nothing on screen is repainted: the next
+' question is answered from the new catalog.
+sub reloadIndex()
+    body = ReadAsciiFile("tmp:/catalog-index.json")
+    if body = "" then return
+    DeleteFile("tmp:/catalog-index.json")
+    idx = ParseJson(body)
+    body = ""
+    if not indexUsable(idx) then return
+    m.items = idx.items
+    m.collections = idx.collections
+    m.facets = idx.facets
+    if m.facets = invalid then m.facets = {}
+    m.kept = invalid : m.keptKey = "" : m.shown = invalid : m.rowByID = invalid
+    m.sx = invalid
+    sxStart()
+    print "AWSVC reloaded items="; m.items.Count()
 end sub
 
 function indexUsable(idx as Dynamic) as Boolean
@@ -798,7 +819,7 @@ sub runQuery()
     end if
 
     hits = matching({ scope: wantScope, type: wantType, genre: wantGenre, length: wantLength, decade: fmt(decade),
-                      theme: fmt(q.qTheme), studio: fmt(q.qStudio) })
+                      theme: fmt(q.qTheme), studio: fmt(q.qStudio), year: q.qYear })
     if text <> ""
         ' Title, the search text and the director, folded: the web's rule.
         found = []
@@ -951,7 +972,7 @@ end sub
 ' a filter's list, so a count is always what choosing it shows (CatalogFacets.where).
 ' The last answer is kept: a list asks about the films already on screen.
 function matching(f as Object) as Object
-    key = FormatJson([f.scope, f.type, f.genre, f.length, f.decade, f.theme, f.studio])
+    key = FormatJson([f.scope, f.type, f.genre, f.length, f.decade, f.theme, f.studio, f.year])
     if m.keptKey = key then return m.kept
     scope = f.scope
     wantType = f.type
@@ -963,6 +984,8 @@ function matching(f as Object) as Object
     studio = facetMark("studios", f.studio)
     length = f.length
     docs = (wantType = "documentary")
+    year = 0
+    if f.year <> invalid then year = f.year
     hits = []
     for each r in m.items
         t = r[3]
@@ -989,6 +1012,15 @@ function matching(f as Object) as Object
                 keep = (t = "documentary" or (r[9] = 1 and t <> "animation"))
             else
                 keep = (t = wantType)
+            end if
+        end if
+        ' A class of Public Domain Day recommends, so never a film marked not to be.
+        ' -1 is every class, for the count beside each.
+        if keep and year <> 0
+            if r[2] = invalid or r[18] = 1
+                keep = false
+            else if year > 0
+                keep = (r[2] = year)
             end if
         end if
         if keep and decade > 0
@@ -1074,6 +1106,14 @@ sub countFacet(ask as Object)
         ' "Any" on TV is its shows, so the list adds only what is not one.
         ids = ["feature-film", "tv-series", "tv-special", "silent-film", "short-film", "animation", "documentary", "newsreel", "ephemeral"]
         if given.scope = "tv" then ids = ["tv-special"]
+    else if f = "year"
+        for each r in rows
+            y = r[2].ToStr()
+            if n[y] = invalid then n[y] = 1 else n[y] = n[y] + 1
+        end for
+        for y = ask.last to 1923 step -1
+            ids.Push(y.ToStr())
+        end for
     else if f = "length"
         n = { under: 0, hour: 0, over: 0 }
         for each r in rows

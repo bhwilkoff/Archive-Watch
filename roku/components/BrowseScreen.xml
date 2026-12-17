@@ -17,6 +17,7 @@
     <function name="picked" />
     <function name="panelClosed" />
     <function name="applyCollection" />
+    <function name="applyPublicDomain" />
     <function name="openScope" />
     <function name="showUnavailable" />
   </interface>

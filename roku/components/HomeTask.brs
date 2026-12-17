@@ -143,12 +143,12 @@ sub run()
     ' the calendar, never a literal year). This was "minus 95", a year early:
     ' the shelf held films still under copyright. Derived from the index, so
     ' it is right on the 1st of January without anyone editing a file.
-    dt = CreateObject("roDateTime")
-    pdYear = dt.GetYear() - 96
     ' Tonight (ROKU-DESIGN §6.1e): the index's rule-picked film for this LOCAL
     ' date leads the hero, the same one every platform shows today.
     lt = CreateObject("roDateTime")
     lt.ToLocalTime()
+    ' The viewer's own January 1, not Greenwich's.
+    pdYear = lt.GetYear() - 96
     today = Stri(lt.GetYear()).Trim() + "-" + Right("0" + Stri(lt.GetMonth()).Trim(), 2) + "-" + Right("0" + Stri(lt.GetDayOfMonth()).Trim(), 2)
     tonightId = ""
     if index.tonight <> invalid and index.tonight[today] <> invalid then tonightId = fmt(index.tonight[today])
@@ -322,7 +322,20 @@ sub run()
     ' Top Rated and Public Domain Day, both from the same single pass.
     topRated.SortBy("s", "r")
     addRankedRow(root, "Top Rated", topRated, 20)
-    addPlainRow(root, "Public Domain Day " + fmt(pdYear + 96), pdDay)
+    addPlainRow(root, "Public Domain Day", pdDay)
+    if pdDay.Count() >= 6
+        pdRow = root.GetChild(root.GetChildCount() - 1)
+        more = pdRow.CreateChild("ContentNode")
+        more.id = "browse:publicdomain"
+        more.title = "See All"
+        more.AddField("awType", "string", false)
+        more.awType = "feature-film"
+        ' December 26 to January 8 it stands first (owner, 2026-12-16), under
+        ' Continue Watching; the rest of the year it keeps this place.
+        season = (lt.GetMonth() = 12 and lt.GetDayOfMonth() >= 26) or (lt.GetMonth() = 1 and lt.GetDayOfMonth() <= 8)
+        if m.global.HasField("awSeason") then season = true
+        if season then root.InsertChild(pdRow, 0)
+    end if
 
     ' Director shelves, from index column 12 (schema 10). Built in the SAME
     ' pass that already walked every row — a second walk to count directors

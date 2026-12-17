@@ -530,7 +530,7 @@ end function
 function AWQuerySpec(over as Object) as Object
     q = {
         qType: "", qScope: "", qDecade: 0, qSort: "popular", qText: "",
-        qGenre: "", qLength: "", qTheme: "", qStudio: "", qCartoons: false, qParty: false, qWall: false,
+        qGenre: "", qLength: "", qTheme: "", qStudio: "", qYear: 0, qCartoons: false, qParty: false, qWall: false,
         qCollections: false, qRandomType: "", qCollectionCards: false,
         qCollection: "", qLike: {}
     }

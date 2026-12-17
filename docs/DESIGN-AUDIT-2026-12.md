@@ -180,14 +180,14 @@ work is complete, please. After the Roku audit should come a full web app audit 
   - [x] R8 Names (docs/NAMES.md): "Choose a different copy", "Cartoons", "Keep the current copy", "Watched",
     "Create a channel", "Join a Watch Together room"; put Roku under `test_names.py`. code
   - [x] R9 Counts typed by hand: Search says 26,965 titles and Surprise 26,000 beside Movies' 40,368. seen
-  - [ ] R10 Public Domain Day: no page and no door in Surprise; the Home row from December 26 to January 8. code
+  - [x] R10 Public Domain Day: no page and no door in Surprise; the Home row from December 26 to January 8. code
   - [ ] R11 Collections: "120+ titles", and 120 on the page, where Film Noir has 384; the blurb is cut
     mid-sentence on a wide card; the page leaves an empty band where the filters would be. seen
   - [ ] R12 Guide: short programs are blank blocks, on-now ones too, and some read "The ...". seen
   - [ ] R13 Library says "5 in progress" over two tiles. seen
   - [ ] R14 Captions: a focused still drops its own title below its row's, and the year line wraps to two. seen
   - [ ] R15 Movies, TV and collection grids stop short of the right margin. seen
-  - [ ] R16 Surprise: categories and features share one card, and the lines under them are written copy. seen
+  - [x] R16 Surprise: categories and features share one card, and the lines under them are written copy. seen
   - [ ] R17 Detail: one orange button, button names, cast who play themselves, stills. to look at
   - [ ] R18 Series: Play remembers the episode, season 0, episode pictures, the season list. to look at
   - [ ] R19 Search: a show stands before its own episodes (B30); what the filters count. to look at
@@ -762,3 +762,10 @@ when a person could use every control on it.
 - TV opens on its 428 shows (Decision 036). Specials are a Type; the 145 loose episodes are found by Search.
 - docs/NAMES.md holds on Roku, and `test_names.py` reads its components. Save is Favorite, as on every app.
 - The two totals typed in by hand are gone. **Not shipped.**
+
+### Tick 50, 2026-12-17: Public Domain Day and Surprise (R10, R16)
+- The page every app has: one class at a time, by the year made, newest to 1923, with the counts. It opens from
+  Surprise and from See All at the end of Home's row, which stands first from December 26 to January 8. The
+  year now turns at the viewer's midnight, not Greenwich's.
+- Surprise: the four places are buttons, the nine random picks cards in their category's color, and the
+  written line under each is gone. **Verified** on the Stick (the season forced) and the 2 XD. **Not shipped.**

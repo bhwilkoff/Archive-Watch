@@ -49,6 +49,7 @@ sub init()
     m.sorts = ["Popular", "Top Rated", "A–Z", "Z–A", "Newest", "Oldest", "Shuffle"]
     m.page = ""
     m.asked = 0
+    m.pd = 0            ' the class of Public Domain Day on screen, or 0
     m.heading0 = "Movies"
     m.chips = []
     m.restPills = []
@@ -95,6 +96,12 @@ end function
 ' change at once. The Scene owns the panel; what is in it is decided here.
 
 sub onChipSelected()
+    if m.focusChip = 0 and m.pd > 0
+        openYears([])
+        m.asked = m.asked + 1
+        m.top.service.facetAsk = { token: m.asked, facet: "year", last: pdLast(), given: pdQuery(-1) }
+        return
+    end if
     if m.focusChip = 0
         openFilters("type")
         return
@@ -113,6 +120,46 @@ function sortAt() as Integer
     end for
     return 0
 end function
+
+' ---- Public Domain Day (iOS-DESIGN): one class at a time, by the year its films
+' were made, newest first to 1923. No class entered by age between 1998 and 2019.
+sub applyPublicDomain()
+    m.pd = pdLast()
+    m.sel = noFilters()
+    m.collectionID = ""
+    m.scopeNow = "movies"
+    m.sort = "Popular"
+    m.chipGroup.visible = true
+    m.focusRow = 0
+    m.focusChip = 0
+    m.heading.text = "Public Domain Day"
+    paintChips()
+    submit()
+end sub
+
+function pdLast() as Integer
+    d = CreateObject("roDateTime")
+    d.ToLocalTime()
+    return d.GetYear() - 96
+end function
+
+function pdQuery(y as Integer) as Object
+    q = filterQuery()
+    q.year = y
+    return q
+end function
+
+sub openYears(found as Object)
+    m.page = "year"
+    rows = []
+    focus = 0
+    for each o in found
+        if o.id = fmt(m.pd) then focus = rows.Count()
+        rows.Push({ id: "y:" + o.id, label: o.id, value: AWGroup(o.count), on: (o.id = fmt(m.pd)) })
+    end for
+    if rows.Count() = 0 then rows.Push({ id: "y:" + fmt(m.pd), label: fmt(m.pd), on: true })
+    m.top.pickChip = { beside: true, title: "Year made", options: rows, selected: focus, marks: true }
+end sub
 
 function filterNames() as Object
     ' A series card has no length, theme or studio of its own.
@@ -169,12 +216,17 @@ end sub
 sub onFacets()
     a = m.top.service.facetAnswer
     if a = invalid or a.token <> m.asked or a.facet <> m.page then return
-    showValues(a.options)
+    if m.page = "year" then openYears(a.options) else showValues(a.options)
 end sub
 
 ' The Scene hands back the row chosen. Choosing a value returns to the filters.
 sub picked(id as String)
-    if m.page = "sort"
+    if m.page = "year"
+        m.page = ""
+        m.pd = Int(Val(Mid(id, 3)))
+        paintChips()
+        submit()
+    else if m.page = "sort"
         m.page = ""
         m.sort = id
         paintChips()
@@ -204,7 +256,7 @@ end sub
 sub panelClosed()
     f = m.page
     m.page = ""
-    if f <> "" and f <> "filters" and f <> "sort" then openFilters(f)
+    if f <> "" and f <> "filters" and f <> "sort" and f <> "year" then openFilters(f)
 end sub
 
 sub changed()
@@ -247,6 +299,7 @@ end function
 ' the collection's own member list.
 sub applyCollection(spec as Object)
     if spec = invalid or spec.id = invalid then return
+    m.pd = 0
     m.collectionID = spec.id
     m.heading.text = fmt(spec.title)
     m.sel = noFilters()
@@ -257,7 +310,13 @@ end sub
 
 sub paintChips()
     n = setCount()
-    if n = 0 then m.chips[0].text = "Filters" else m.chips[0].text = "Filters (" + fmt(n) + ")"
+    if m.pd > 0
+        m.chips[0].text = fmt(m.pd)
+    else if n = 0
+        m.chips[0].text = "Filters"
+    else
+        m.chips[0].text = "Filters (" + fmt(n) + ")"
+    end if
     m.chips[1].text = "Sort: " + m.sort
     layoutChips()
 end sub
@@ -291,6 +350,7 @@ end sub
 ' Open Browse already scoped — used by the Surprise doors, where "a decade" is
 ' a place to wander rather than one film.
 sub applyFilter(spec as Object)
+    m.pd = 0
     m.collectionID = ""
     m.chipGroup.visible = true
     m.focusRow = 0
@@ -335,12 +395,13 @@ end sub
 sub openScope(s as String)
     if s <> m.top.scope
         m.top.scope = s
-    else if m.collectionID <> ""
+    else if m.collectionID <> "" or m.pd > 0
         applyScope(s)
     end if
 end sub
 
 sub applyScope(s as String)
+    m.pd = 0
     ' F14 — "the filters should reset when you go from films to tv".
     m.sel = noFilters()
     m.focusChip = 0
@@ -390,8 +451,9 @@ sub submit()
     q.qLength = m.sel.length
     q.qTheme = m.sel.theme
     q.qStudio = m.sel.studio
+    q.qYear = m.pd
     ' Shuffle is a request for this visit, not a preference.
-    if m.collectionID = "" and m.sort <> "Shuffle" then bsWriteSort(sortKey(), m.sort)
+    if m.collectionID = "" and m.pd = 0 and m.sort <> "Shuffle" then bsWriteSort(sortKey(), m.sort)
     q.qSort = { "Popular": "popular", "Top Rated": "rating", "A–Z": "alpha", "Z–A": "alpha_desc",
                 "Newest": "newest", "Oldest": "oldest", "Shuffle": "shuffle" }[m.sort]
     svc.setFields(AWQuerySpec(q))
@@ -469,6 +531,8 @@ sub showResults(root as Object, total as Integer)
             if m.sel[f] <> "" then line = line + "  ·  " + valueLabel(f, m.sel[f])
         end for
     end if
+    ' PublicDomainDay.sentence, the words every app has.
+    if m.pd > 0 then line = "The Class of " + fmt(m.pd) + " — works that entered the U.S. public domain on January 1, " + fmt(m.pd + 96) + ".  ·  " + line
     m.count.text = line
     if total = 0 and m.focusRow = 1 and m.top.focusOn
         if m.chipGroup.visible

@@ -77,7 +77,7 @@ macOS) since they share the Swift Core.
 | "New to Archive Watch" shelf | ✅ | ✅ | ✅ | ✅ | ✅ | owner 2026-09-25, all platforms. `new-arrivals` in featured.json (type `computed`); membership = `addedAt` within 45 days, computed in `build_sqlite._shelf_ids_for` for every platform (D050). Second featured shelf in the canonical order; Roku by featured.json file order |
 | Continue Watching | ✅ | ✅ | ✅ progress + widget + Home shelf | ✅ | ✅ | progress store (§6) |
 | Modes row | ✅ | ➖ removed (Channels tab; modes via Surprise grid) | ➖ (Cartoon via Modes; Channels/Surprise are sidebar) | ➖ removed, as on iOS/macOS — Channels is top-level nav and the modes live on Surprise (Cartoon Mode, Party Play) | ➖ as on the others — the modes open from Surprise (Cartoons on phone and TV, Party Play on TV), 2026-09-29 | links to §5 |
-| Public Domain Day section | 🚧 class of year − 96 (Decision 137; it showed year − 95, 1931 in 2026), recommendable titles only — fixed 2026-10-28, not yet seen on device | 🚧 same | 🚧 Home shelf + Surprise ▸ Public Domain Day explorer, same fix | 🚧 Home shelf, same fix | 🚧 Home row, same fix | seasonal, shared; Roku ✅ same fix (`HomeTask` pdYear), seen on the Roku 2 XD |
+| Public Domain Day section | 🚧 class of year − 96 (Decision 137; it showed year − 95, 1931 in 2026), recommendable titles only — fixed 2026-10-28, not yet seen on device | 🚧 same | 🚧 Home shelf + Surprise ▸ Public Domain Day explorer, same fix | 🚧 Home shelf, same fix | 🚧 Home row, same fix | seasonal, shared; Roku ✅ the row, and since 2026-12-17 the page, from Surprise and See All |
 
 ## 3. Discover — Movies / TV / Collections / Search
 

@@ -26,9 +26,13 @@
     <field id="qLength" type="string" />
     <field id="qTheme" type="string" />
     <field id="qStudio" type="string" />
+    <!-- One class of Public Domain Day: films made that year. -->
+    <field id="qYear" type="integer" value="0" />
     <!-- What one filter could be under the others: { token, facet, given } in,
          { token, facet, options: [{ id, count }] } out. Its own field, so it is
          never merged into a query. -->
+    <!-- HomeTask has fetched a newer index: take it up. -->
+    <field id="reload" type="boolean" alwaysNotify="true" />
     <!-- The next films of the grid on screen: { qid, start } in, a node carrying
          awQid and awStart out. -->
     <field id="moreAsk" type="assocarray" alwaysNotify="true" />
