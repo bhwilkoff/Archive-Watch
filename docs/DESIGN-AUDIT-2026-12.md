@@ -129,8 +129,7 @@ sizes or opacity steps. Each screen therefore made its own:
   focus inside a round row, and its share link in large orange typewriter text.
 - [x] B50 Android phone: rows stood in a black box inside a gray sheet, Back shrank a sheet instead of
   closing it, and two menu items without icons stood out of line.
-- [ ] B51 Still to look at: the iPhone 12 (its Screen Time limit for the app was still up on the morning
-  of 2026-12-17). Go Live and the mixer are done (Tick 43).
+- [x] B51 The iPhone 12, the Mac, and Go Live and the mixer (Ticks 42 to 44).
 - [x] B52 Mac: Play was blue on a film and on Home, orange on a show.
 
 ### C. States and honesty
@@ -674,3 +673,10 @@ when a person could use every control on it.
   has signed in. **Verified**. Not exercised: a signed-in host, a paired iPhone.
 - Titles match the app's pages; the chosen layout's dot is white like the others; the readout no longer
   shows through the mixer's title.
+
+### Tick 44, 2026-12-17: the iPhone, its limit lifted (no version)
+- Ten tests on the iPhone 12 and 36 pictures looked at: every tab, Home, a film and its menu, filters and
+  sort together, a show, Collections, Public Domain Day, and a film whose first copy fails. Favorites shows
+  the film saved to it, and the test takes it off again. **Verified**.
+- Every surface in A to D has been looked at on a device. What is left is the owner's word to submit; then
+  E1 (Roku) and E2 (web).
