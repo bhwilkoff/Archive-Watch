@@ -489,6 +489,10 @@ final class MediaResource: @unchecked Sendable {
     private var _movie: MP4Fragmenter.Movie?
     private var _plan: MP4Fragmenter.Plan?
     private var preparing = false
+    private var _refused = false
+    /// The Archive has said it will not serve this file (StreamPump.OriginRead).
+    var refused: Bool { lock.lock(); defer { lock.unlock() }; return _refused }
+    private func setRefused(_ v: Bool) { lock.lock(); _refused = v; lock.unlock() }
 
     var plan: MP4Fragmenter.Plan? { lock.lock(); defer { lock.unlock() }; return _plan }
     var movie: MP4Fragmenter.Movie? { lock.lock(); defer { lock.unlock() }; return _movie }
@@ -528,7 +532,15 @@ final class MediaResource: @unchecked Sendable {
     func prepareHLS() async -> Bool {
         if let early = claimPreparation() { return early }
         defer { releasePreparation() }
-        guard let head = await StreamPump.rangeData(origin, 0, 65_535) else { return false }
+        setRefused(false)
+        let first = await StreamPump.read(origin, 0, 65_535)
+        guard case .data(let head) = first else {
+            if case .refused = first {
+                setRefused(true)
+                awdiag("AWHLS refused: %@", origin.lastPathComponent)
+            }
+            return false
+        }
         // Header-only scan: a faststart moov is megabytes and this probe is
         // kilobytes, so a containment-checked box walk reports "no moov".
         let heads = MP4Fragmenter.scanHeaders(head)
@@ -697,7 +709,10 @@ private final class ConnectionHandler: @unchecked Sendable {
                           what: HLSWhat, offsetMs: Int, method: String) async {
         guard await resource.prepareHLS(), let plan = resource.plan(offsetMs: offsetMs),
               let movie = resource.movie else {
-            send(status: "503 Service Unavailable", headers: ["Content-Length": "0"], thenClose: true)
+            // 503 is "ask me again", and AVPlayer does, for 20 s. Said only of a
+            // connection that may yet work, never of a file that is not there.
+            send(status: resource.refused ? "404 Not Found" : "503 Service Unavailable",
+                 headers: ["Content-Length": "0"], thenClose: true)
             return
         }
         var body = Data()
@@ -1061,26 +1076,38 @@ final class StreamPump: @unchecked Sendable {
     /// A buffered ranged read for the HLS routes, going through the SAME
     /// session and node pins as the streaming pump so fragments inherit
     /// Decision 031's pinning and 034's failover instead of re-inventing them.
-    static func rangeData(_ origin: URL, _ lo: Int, _ hi: Int,
-                          attempt: Int = 0) async -> Data? {
-        let target = pins.target(for: origin)
-        var req = URLRequest(url: target)
-        req.setValue("bytes=\(lo)-\(hi)", forHTTPHeaderField: "Range")
-        req.timeoutInterval = 30
-        do {
-            let (d, resp) = try await session.data(for: req)
-            if let http = resp as? HTTPURLResponse,
-               RangeResponse.isUsable(http, requestedStart: Int64(lo)) {
-                if let final = http.url, final != origin { pins.pin(final, for: origin) }
-                return d
+    static func rangeData(_ origin: URL, _ lo: Int, _ hi: Int) async -> Data? {
+        if case .data(let d) = await read(origin, lo, hi) { return d }
+        return nil
+    }
+
+    /// `.refused` is the Archive SAYING no: two storage nodes without the file, or every
+    /// try answered with an error. A slow or broken connection is `.failed`, and is
+    /// worth asking again; a refusal is not, and another copy is waiting (Decision 194).
+    enum OriginRead { case data(Data), refused, failed }
+
+    static func read(_ origin: URL, _ lo: Int, _ hi: Int) async -> OriginRead {
+        var notFound = 0, answered = 0
+        for attempt in 0..<4 {
+            let target = pins.target(for: origin)
+            var req = URLRequest(url: target)
+            req.setValue("bytes=\(lo)-\(hi)", forHTTPHeaderField: "Range")
+            req.timeoutInterval = 30
+            if let (d, resp) = try? await session.data(for: req), let http = resp as? HTTPURLResponse {
+                if RangeResponse.isUsable(http, requestedStart: Int64(lo)) {
+                    if let final = http.url, final != origin { pins.pin(final, for: origin) }
+                    return .data(d)
+                }
+                answered += 1
+                if http.statusCode == 404 || http.statusCode == 410 { notFound += 1 }
+                pins.markFailed(host: http.url?.host ?? target.host ?? "", for: origin)
+            } else {
+                pins.markFailed(host: target.host ?? "", for: origin)
             }
-            throw URLError(.badServerResponse)
-        } catch {
-            guard attempt < 3 else { return nil }
-            pins.markFailed(host: target.host ?? "", for: origin)
-            try? await Task.sleep(nanoseconds: UInt64((attempt + 1) * 400_000_000))
-            return await rangeData(origin, lo, hi, attempt: attempt + 1)
+            if notFound >= 2 { return .refused }
+            if attempt < 3 { try? await Task.sleep(nanoseconds: UInt64((attempt + 1) * 400_000_000)) }
         }
+        return answered == 4 ? .refused : .failed
     }
 
     /// Total size via one ranged probe (Content-Range total).

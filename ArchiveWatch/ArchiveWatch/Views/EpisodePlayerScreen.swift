@@ -39,6 +39,7 @@ struct EpisodePlayerScreen: View {
     /// The search for a copy that plays (§8.0), and the one it found.
     @State private var rescue = CopyRescue()
     @State private var otherCopy: URL?
+    @State private var playingFile: URL?
     @State private var retried = false
     @State private var watched = 0
     @State private var showNextPrompt = false
@@ -151,6 +152,13 @@ struct EpisodePlayerScreen: View {
         let played = player?.currentTime().seconds ?? 0
         let at = played.isFinite && played > 5 ? played : pendingSeek
         let midEpisode = played.isFinite && played > 30
+        if !midEpisode, TVAssetChooser.giveUpOnRemux(of: playingFile) {
+            teardownPlayer(finalPersist: false)
+            playback = .loading
+            audioSyncResume = at
+            setupPlayer(for: episode)
+            return
+        }
         teardownPlayer(finalPersist: midEpisode)
         playback = .loading
         Task { @MainActor in
@@ -189,6 +197,7 @@ struct EpisodePlayerScreen: View {
         // ONE chooser for every tvOS surface -- see TVAssetChooser for why
         // tvOS 27 needs HLS and why the movie and episode players must not
         // decide this separately.
+        playingFile = url
         let (item, loader) = TVAssetChooser.makeItem(for: url, audioOffset: audioOffset)
         streamLoader = loader
         // Show the episode title in the transport, and suppress the MP4's bogus

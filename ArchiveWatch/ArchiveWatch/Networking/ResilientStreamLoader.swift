@@ -610,6 +610,7 @@ final class ResilientStreamLoader: NSObject, AVAssetResourceLoaderDelegate, @unc
         // common first-play failure; a manual retry succeeds because the node is
         // warm — so just do that retry automatically here).
         var attempt = 0
+        var notFound = 0      // two nodes without the file: it is not there
         while !request.isCancelled && !Task.isCancelled {
             // Use currentTarget(), NOT realURL — the same node-failover fulfillData does.
             // This was the bug behind "couldn't read the source video" (and main-app
@@ -642,8 +643,9 @@ final class ResilientStreamLoader: NSObject, AVAssetResourceLoaderDelegate, @unc
                 // this node + rotate to a healthy alternate on the next attempt (the
                 // backoff also gives loadAlternates time to populate the node list).
                 let st = http.statusCode
+                if st == 404 || st == 410 { notFound += 1 }
                 if (500...599).contains(st) || st == 403 || st == 404 {
-                    queue.sync { markNodeFailed(target) }
+                    queue.sync { markNodeFailed(response.url ?? target) }
                     if Self.diag { awdiag("AWSTREAM probe node %@ failed (status %d) -> rotating", target.host ?? "?", st) }
                     throw URLError(.badServerResponse)
                 }
@@ -677,7 +679,7 @@ final class ResilientStreamLoader: NSObject, AVAssetResourceLoaderDelegate, @unc
             } catch {
                 if request.isCancelled || Task.isCancelled { return }
                 attempt += 1
-                if attempt > maxRetries { request.finishLoading(with: error as NSError); return }
+                if attempt > maxRetries || notFound >= 2 { request.finishLoading(with: error as NSError); return }
                 let delay = min(2.5, 0.3 * Double(attempt))
                 try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
             }

@@ -39,6 +39,20 @@ enum TVAssetChooser {
             .init(majorVersion: 27, minorVersion: 0, patchVersion: 0))
     }
 
+    /// Files whose repackaging AVFoundation would not take, this launch.
+    nonisolated(unsafe) private static var plainOnly: Set<URL> = []
+
+    /// The Archive served this file and the player refused what we made of it: the
+    /// fault is ours, so the file is played as it is before another copy is tried.
+    /// True the first time for a file, when there is something left to try.
+    @MainActor static func giveUpOnRemux(of url: URL?) -> Bool {
+        guard let url, needsHLS, LocalMediaServer.shared.hasSound(for: url) != nil,
+              !plainOnly.contains(url) else { return false }
+        plainOnly.insert(url)
+        awdiag("AWHLS refused by the player, playing the file as it is: %@", url.lastPathComponent)
+        return true
+    }
+
     /// Returns the item to play, plus the resilient loader to RETAIN when one
     /// is used (`AVURLAsset` holds its resource-loader delegate weakly).
     ///
@@ -62,7 +76,7 @@ enum TVAssetChooser {
         if ProcessInfo.processInfo.environment["AW_PLAIN_ASSET"] == "1" {
             return (AVPlayerItem(asset: AVURLAsset(url: url)), nil)
         }
-        if needsHLS || audioOffset != 0,
+        if needsHLS || audioOffset != 0, !(audioOffset == 0 && plainOnly.contains(url)),
            let hls = LocalMediaServer.shared.hlsURL(for: url, audioOffset: audioOffset) {
             awdiag("AWHLS serving %@ as HLS audioOffset=%.1f", url.lastPathComponent, audioOffset)
             return (AVPlayerItem(url: hls), nil)

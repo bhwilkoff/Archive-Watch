@@ -57,7 +57,7 @@ FEATURED = REPO / "featured.json"
 # instead of scanning each item's collections at runtime.
 LEDGER_FIELDS = frozenset({"colorTried", "codecProbeTried", "coverTried",
                            "wpSynopsisTried", "wdPosterTried", "tmdbFillTried",
-                           "subtitleBuiltAt"})
+                           "subtitleBuiltAt", "captionRule"})
 
 
 def _slim_for_blob(it):

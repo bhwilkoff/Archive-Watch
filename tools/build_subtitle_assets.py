@@ -56,6 +56,19 @@ def _norm_ts(m):
     return f"{int(h):02d}:{mm}:{ss}.{frac}"
 
 
+_SHORT_TS = re.compile(r"(?<![\d:.,])(\d{1,3}):(\d{2})([.,]\d{1,3})(?!\d)")
+
+
+def full_stamps(text: str) -> str:
+    """Every cue time as HH:MM:SS. WebVTT may leave the hours off, archive.org's
+    transcripts do, and everything below reads hours: 1,617 published files counted as
+    having no cues at all, and some good ones were dropped for it (2026-12-16)."""
+    def fix(m):
+        mins = int(m[1])
+        return f"{mins // 60:02d}:{mins % 60:02d}:{m[2]}{m[3]}"
+    return "\n".join(_SHORT_TS.sub(fix, line) if "-->" in line else line for line in text.split("\n"))
+
+
 def srt_to_vtt(srt: str) -> str:
     """Convert SRT → WebVTT. Normalizes timestamps (comma→dot, fraction→3-digit
     ms) and prepends the WEBVTT + X-TIMESTAMP-MAP header AVPlayer HLS needs."""
@@ -313,7 +326,20 @@ def _english_stopword_rate(vtt: str):
     return (stop / total if total else 0), total
 
 
+def _one_line_over_and_over(vtt: str) -> bool:
+    """"you", every thirty seconds: what a recognizer writes for a silent film."""
+    lines = [ln.strip().lower() for ln in vtt.splitlines()
+             if ln.strip() and "-->" not in ln and not ln.strip().isdigit()
+             and not ln.startswith(("WEBVTT", "X-TIMESTAMP", "NOTE"))]
+    return len(lines) >= 5 and len(set(lines)) <= max(2, len(lines) * 0.2)
+
+
 def validate_vtt(vtt: str, runtime: int, lang: str | None = None):
+    vtt = full_stamps(vtt)
+    if vtt.count("\ufffd") > 20 or vtt.count("\x00") > 20:
+        return False, "unreadable characters"
+    if _one_line_over_and_over(vtt):
+        return False, "one line over and over"
     if lang == "en":
         rate, words = _english_stopword_rate(vtt)
         if words >= 200 and rate < 0.04:
@@ -328,11 +354,11 @@ def _validate_vtt_body(vtt: str, runtime: int):
     cues = _CUE.findall(vtt)
     if len(cues) < 5:
         return False, f"only {len(cues)} cues"
-    last = _TS.findall(vtt)
-    if not last:
+    stamps = sorted(int(h) * 3600 + int(m) * 60 + int(s) for h, m, s, _f in _TS.findall(vtt))
+    if not stamps:
         return False, "no timestamps"
-    h, m, s, _f = last[-1]
-    end = int(h) * 3600 + int(m) * 60 + int(s)
+    # Not the very last: one stray credit at 99:59:59 says nothing about the film.
+    end = stamps[int(0.97 * (len(stamps) - 1))]
     if runtime > 600:
         # A track that stops a third of the way in is for a different cut. Allow
         # a little past the runtime (credits, differing masters).
@@ -427,6 +453,7 @@ def _readable(raw, c, item):
     text, note = decode_subtitle(raw)         # BYTES, not r.text — see there
     if text is None:
         return None, f"unusable payload ({note})"
+    text = full_stamps(text.replace("\r\n", "\n").replace("\r", "\n"))
     vtt = text if c["url"].lower().endswith(".vtt") else srt_to_vtt(text)
     # A .vtt from upstream still gets normalized: several arrive with SRT
     # comma timestamps, which a WebVTT parser rejects.
@@ -440,6 +467,37 @@ def _readable(raw, c, item):
 def unchecked(item) -> bool:
     """Carries a caption nobody has read: a source file with no published copy."""
     return any(not c.get("vttURL") for c in item.get("captions") or [])
+
+
+def recheck(item) -> int:
+    """Judge what is already published by today's rules: an older builder wrote UTF-16
+    and Cyrillic straight into .vtt files, and nothing ever read them again. A file that
+    fails leaves; its source is then read afresh by `build_for`, which may save it."""
+    base = f"{PAGES_BASE}/{safe_dir(item.get('archiveID') or '')}/"
+    kept, gone = [], 0
+    for c in item.get("captions") or []:
+        url = c.get("vttURL") or ""
+        f = SUBS_DIR / url[len(PAGES_BASE) + 1:] if url.startswith(base) else None
+        if not f or not f.exists():
+            kept.append(c)
+            continue
+        ok, why = validate_vtt(f.read_bytes().decode("utf-8", "replace"), item.get("runtimeSeconds") or 0, lang=c["lang"])
+        if ok:
+            kept.append(c)
+            continue
+        gone += 1
+        print(f"  [subs] {item['archiveID'][:38]} {c['lang']}: published but {why}", flush=True)
+        f.write_text("WEBVTT\n", encoding="utf-8")      # emptied, not deleted: the set may not shrink
+        f.with_suffix(".bad").touch()
+        if "archive.org/download/" in (c.get("url") or ""):
+            kept.append({k: v for k, v in c.items() if k != "vttURL"})
+    if gone:
+        if kept:
+            item["captions"] = kept
+        else:
+            item.pop("captions", None)
+            item.pop("subtitleHLS", None)
+    return gone
 
 
 def build_for(item, session, fetch=_fetch) -> str:
@@ -461,13 +519,15 @@ def build_for(item, session, fetch=_fetch) -> str:
         existing = out / fname
         if any(k.get("vttURL") == f"{base}/{fname}" for k in caps):
             continue                          # that language is already published
-        if existing.exists():
+        if existing.exists() and not existing.with_suffix(".bad").exists():
             # Published before the catalog recorded where: judge that copy, and
             # never overwrite it with the uncorrected source.
             vtt = existing.read_text(encoding="utf-8", errors="replace")
             ok, why = validate_vtt(vtt, item.get("runtimeSeconds") or 0, lang=c["lang"])
             vtt = vtt if ok else None
+            raw_read = False
         else:
+            raw_read = True
             raw, gone = fetch(c["url"], session)
             if raw is None and not gone:
                 waiting = True                # an outage: ask again next time
@@ -477,9 +537,10 @@ def build_for(item, session, fetch=_fetch) -> str:
         if vtt is None:
             print(f"  [subs] {item['archiveID'][:38]} {c['lang']}: rejected ({why})", flush=True)
             continue
-        if not existing.exists():
+        if raw_read:
             out.mkdir(parents=True, exist_ok=True)
             existing.write_text(vtt, encoding="utf-8")
+            existing.with_suffix(".bad").unlink(missing_ok=True)
         c["vttURL"] = f"{base}/{fname}"       # every client reads this
         kept.append(c)
         new = True
@@ -527,6 +588,9 @@ def main() -> int:
         for c in it.get("captions") or []:
             print("  vttURL:", c.get("vttURL"))
         return 0
+
+    failed = sum(recheck(i) for i in items if i.get("captions") and not i.get("excluded"))
+    print(f"[subs-assets] published files that fail today's rules: {failed}", flush=True)
 
     targets = [i for i in items if (i.get("captions") and i.get("downloadURL")
                                     and not i.get("excluded")

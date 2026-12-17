@@ -798,6 +798,8 @@ struct PlayerScreen: View {
     /// The search for a copy that plays (§8.0).
     @State private var rescue = CopyRescue()
     @State private var usingFallbackURL: URL?
+    /// The Archive file the player on screen was given.
+    @State private var playingFile: URL?
     /// Copies of this film available on its archive.org item, for the transport
     /// menu. Loaded AFTER playback is under way — the list is a network call and
     /// must never sit between the viewer and the first frame.
@@ -2560,6 +2562,12 @@ struct PlayerScreen: View {
         // met the same AV1 again and a third one streamed audio over a black
         // screen. A film that stopped in the middle gets its own copy once more
         // before that, so the resume is seamless.
+        if retryable, !midFilm, TVAssetChooser.giveUpOnRemux(of: playingFile) {
+            teardownPlayer(persist: false)
+            playback = .loading
+            setupPlayer()
+            return
+        }
         let copyIsBad = !retryable || !midFilm || autoRetried
         guard copyIsBad, !couldNotConnect, studioFilm == nil else {
             return retryOrGiveUp(message, retryable: retryable, played: played)
@@ -2618,6 +2626,9 @@ struct PlayerScreen: View {
             // stream a 5.7 Mbps film from that).
             let honest = couldNotConnect
                 ? "This Apple TV couldn't connect to the Internet Archive's video servers. A VPN, a DNS setting or a network filter may be blocking them."
+                // Never the Archive's fault when the Archive sent the file.
+                : LocalMediaServer.shared.hasSound(for: playingFile) != nil
+                ? "None of this title's copies would play on this Apple TV."
                 : usingFallbackURL != nil || !rescue.hasNext
                 ? "The Internet Archive's servers are struggling with this title right now. It usually recovers within a few hours — please try again later."
                 : message
@@ -2774,6 +2785,7 @@ struct PlayerScreen: View {
             }
         }
         #endif
+        playingFile = playURL
         let (chosenItem, chosenLoader) = TVAssetChooser.makeItem(for: playURL,
                                                                  audioOffset: activeAudioSync)
         playerItem = chosenItem

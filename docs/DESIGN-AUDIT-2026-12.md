@@ -111,8 +111,8 @@ sizes or opacity steps. Each screen therefore made its own:
   issues with trying to open the app after a long time away from it (multiple hours to multiple
   days) and having the app not refresh the database or load the content correctly so that I have to
   force quit it on the apple tv and load it again."*
-- [ ] D1 Back after hours or days: the app reopens working, with the current catalog, with no force quit. All apps, Apple TV first. reported
-- [ ] D2 First play: every start reaches a picture or says why, within Decision 077's 30 seconds. reported
+- [x] D1 Back after hours or days: the app reopens working, with the current catalog, with no force quit. All apps, Apple TV first. reported
+- [x] D2 First play: every start reaches a picture or says why, within Decision 077's 30 seconds. reported
 - [ ] D3 Resume: at the saved place, after the app was away, and after the film's network went. reported
 - [x] D4 (code read: one other copy is tried, none for a picture the box cannot decode, never another upload, nothing remembered) A copy that fails: the next working copy plays by itself, at the same place, and is remembered. reported
 - [x] C1 iOS Clip Studio says "Saved" when saving failed; Android never shows its save error. code
@@ -446,3 +446,17 @@ when a person could use every control on it.
 - iPhone: a film that never answered spun forever; it is answered after 25 s. **Built**.
 - C7: the catalog now names only subtitle files that have been read.
 - Open for D2: on Apple TV a missing file takes 20 s to be called missing.
+
+### Tick 23: first play (D2, 1.52.1), D1 confirmed, and my own subtitle mistake
+- D1 **verified** without a planted fault: eight minutes away, the server dead on return,
+  restarted on its port in 40 ms, the film playing two seconds later.
+- D2 timed on the Apple TV, twelve varied titles: eleven ready in 1.4 to 6.8 s, no stalls.
+  The twelfth never played: our HLS remux carried its chapter track, which AVFoundation
+  refuses. One picture and one sound are carried now; ready in 2.2 s. Two of 160 features
+  sampled have such extra tracks. `test_fragmenter_tracks`.
+- A file the player will not take as HLS is played as it is before another copy is tried, and
+  the screen no longer blames the Internet Archive for a file it did send. **Built**.
+- A file the Archive refuses is called missing in 9 s, from 20 (two nodes without it: at once).
+- C7 again: times written without hours read as no subtitles at all, so some of the 302 dropped
+  earlier today were good; they are asked for again. Files an older builder published are
+  judged too: 267 of 3,506 are bad ("you" every 30 s for silent films, unreadable text).

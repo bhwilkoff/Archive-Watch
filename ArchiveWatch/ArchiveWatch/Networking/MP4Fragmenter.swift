@@ -119,6 +119,10 @@ struct MP4Fragmenter {
         var handler: String         // "vide" / "soun"
         var trakBox: Data           // the ORIGINAL trak, rewritten for init
         var samples: [Sample]
+
+        var isStillImage: Bool {
+            samples.count < 3 || ["jpeg", "mjpa", "mjpb", "mjpg", "png "].contains { trakBox.range(of: Data($0.utf8)) != nil }
+        }
     }
 
     struct Movie {
@@ -157,6 +161,13 @@ struct MP4Fragmenter {
         for trak in boxes(in: d, range: moovBox.payload) where trak.type == "trak" {
             if let t = try parseTrack(d, trak) { tracks.append(t) }
         }
+        // ONE picture and ONE sound. AVFoundation refuses the whole HLS stream
+        // (CoreMedia -12862) when its init segment also declares HandBrake's chapter
+        // list, a `text` track, so every film encoded that way failed at once on
+        // tvOS 27 (Romance Musical, 1947, found on the Apple TV 2026-12-16). A cover
+        // image is a `vide` track too, and never the film.
+        let picture = tracks.filter { $0.handler == "vide" && !$0.isStillImage }.max { $0.samples.count < $1.samples.count }
+        tracks = [picture, tracks.first { $0.handler == "soun" }].compactMap { $0 }
         guard !tracks.isEmpty else { throw Err.missing("trak") }
         return Movie(timescale: mvTimescale, duration: mvDuration,
                      tracks: tracks, ftyp: d.subdata(in: ftypBox.range))
@@ -338,6 +349,8 @@ extension MP4Fragmenter {
             var out = Data()
             for b in boxes(in: d, range: range) {
                 switch b.type {
+                case "tref":
+                    continue        // it names the chapter track, which is not carried
                 case "stss", "ctts":
                     // OMIT, do not empty. An stss with entry_count 0 does not
                     // mean "unknown", it declares that the track has NO sync

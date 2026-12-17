@@ -19,7 +19,7 @@ def check(name, cond):
 
 def srt(line, n=60, step=10):
     t = lambda s: f"{s//3600:02d}:{s//60%60:02d}:{s%60:02d}"
-    return "\n".join(f"{i+1}\n{t(i*step)},000 --> {t(i*step+4)},000\n{line}\n" for i in range(n))
+    return "\n".join(f"{i+1}\n{t(i*step)},000 --> {t(i*step+4)},000\n{line} {i}\n" for i in range(n))
 EN = srt("And what have you done with the money that you promised").encode()
 RU = srt("Я не знаю что с вами делать сегодня вечером").encode("cp1251")
 EARLY = srt("And what have you done with the money that you promised", n=20, step=2).encode()
@@ -51,6 +51,21 @@ check("a published, corrected file is adopted and never overwritten", B.build_fo
       and "NOTE corrected" in (B.SUBS_DIR / "timed" / "en.vtt").read_text())
 check("a film whose captions are all published is not asked again",
       not B.unchecked(film("x", cap(vttURL="https://archivewatch.org/subs/x/en.vtt"))) and B.unchecked(film("x", cap())))
+# The afternoon's own mistakes (2026-12-16).
+short = "WEBVTT\n\n" + "\n".join(f"{i//6:02d}:{i%6*10:02d}.000 --> {i//6:02d}:{i%6*10+4:02d}.500\nAnd what have you done with it {i}\n" for i in range(60))
+f = film("short", cap(url="https://archive.org/download/x/x.vtt"))
+check("a WebVTT that leaves the hours off is read, and published with them", B.build_for(f, None, serve(short.encode())) == "built"
+      and "00:09:50.000 --> 00:09:54.500" in (B.SUBS_DIR / "short" / "en.vtt").read_text())
+you = "WEBVTT\n\n" + "\n".join(f"{i//2:02d}:{i%2*30:02d}.000 --> {i//2:02d}:{i%2*30+3:02d}.000\nyou\n" for i in range(20))
+f = film("silent", cap(url="https://archive.org/download/x/x.vtt"))
+check("'you' every thirty seconds is a silent film, not subtitles", B.build_for(f, None, serve(you.encode())) == "empty")
+(B.SUBS_DIR / "old").mkdir(); (B.SUBS_DIR / "old" / "en.vtt").write_text("WEBVTT\n\n1\n00:00:04.000 --> 00:00:06.000\n" + "\ufffd" * 40)
+f = film("old", cap(vttURL=B.PAGES_BASE + "/old/en.vtt"))
+check("a bad file already published is found", B.recheck(f) == 1 and B.unchecked(f))
+check("  ...and its source, read properly, saves it", B.build_for(f, None, serve(EN)) == "built"
+      and "\ufffd" not in (B.SUBS_DIR / "old" / "en.vtt").read_text())
+f = film("timed", cap(vttURL=B.PAGES_BASE + "/timed/en.vtt"))
+check("CONTROL: a good published file is left alone", B.recheck(f) == 0 and "NOTE corrected" in (B.SUBS_DIR / "timed" / "en.vtt").read_text())
 import build_sqlite as Q  # noqa: E402
 raw = cap("es", url="https://archive.org/download/x/raw.srt")
 done = cap("en", vttURL="https://archivewatch.org/subs/x/en.vtt")

@@ -208,7 +208,14 @@ def _caption_sources(item) -> set:
     return {"archive"} if item.get("captionsChecked") else set()
 
 
+# Bump when a rule that DROPS captions changes, and every film left without any is
+# asked once more. 2: files with hours left off their times had been dropped as empty.
+CAPTION_RULE = 2
+
+
 def _mark_caption_source(item, source: str) -> None:
+    if source == "archive":
+        item["captionRule"] = CAPTION_RULE
     tried = _caption_sources(item)
     tried.add(source)
     item["captionsTried"] = sorted(tried)
@@ -238,6 +245,8 @@ def main() -> int:
             return False
         if it.get("contentType") in ("tv-series",):     # series cards aren't items
             return False
+        if not it.get("captions") and (it.get("captionRule") or 1) < CAPTION_RULE:
+            return True
         return args.refresh or "archive" not in _caption_sources(it)
 
     targets = [it for it in items if candidate(it)]
