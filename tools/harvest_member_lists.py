@@ -67,6 +67,8 @@ GENERIC = {"silent", "silents", "movie", "movies", "film", "films", "noir", "cla
            "cartoons", "old", "colorized", "public", "domain", "great", "all", "horror",
            "western", "westerns", "scifi", "sci", "fi", "cinema", "hollywood", "muets",
            "shorts", "short", "feature", "features", "vintage", "misc", "other", "and"}
+# "space1", "10mnts docs": a label for its maker's own shelf. "16mm", "3d" and "20th" are words.
+LABEL = re.compile(r"^(?!\d+(?:mm|d|st|nd|rd|th|s)$)(?=[a-z0-9]*\d)(?=[a-z0-9]*[a-z])[a-z0-9]+$")
 DECADE = re.compile(r"^(\d{2,4}s?|\d{2}'?s)$")
 UA = "ArchiveWatch/1.0 (+https://archivewatch.org; member lists)"
 
@@ -107,7 +109,9 @@ def name_ok(name: str, desc: str) -> bool:
         return False
     if all(w.strip("'") in GENERIC or DECADE.match(w.strip("'")) for w in words):
         return False
-    if len(words) == 1 and not desc:
+    if len(words) == 1 and (not desc or name.strip() == name.strip().lower()):
+        return False   # "nasa", "new": one word nobody capitalized is a note to self
+    if any(LABEL.match(w) for w in words):
         return False
     return True
 

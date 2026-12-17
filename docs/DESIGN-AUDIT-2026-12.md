@@ -112,7 +112,8 @@ sizes or opacity steps. Each screen therefore made its own:
   The rule is in (tools/fold_episodes.py: 39 rows fold on evidence, 24 lose a number that is another
   episode's, every old id still opens). Apply it to the files once tv-canonical 49953983397 lands.
 - [x] B38 Google TV, Fire TV and Android phone: a show's page had no Play button.
-- [ ] B39 Google TV's Collections are text cards; the Apple TV's show their films.
+- [x] B39 Google TV's and the phone's Collections were text cards; the Apple TV's show their films.
+- [ ] B41 A to Z starts with every title in quotation marks (613 of them).
 - [x] B40 Android: a viewer who left during a catalog download kept the old catalog for another day,
   every day. The Google TV held one 25 days old.
 
@@ -555,3 +556,10 @@ when a person could use every control on it.
   later, in place after leaving. **Verified**. Fire TV and phone share the code, **built**.
 - Apple counted before unpacking, and counted a server's error. Same rule; Apple TV launched, fetched
   this evening's catalog and recorded it. **Verified**; iPhone, iPad and Mac **built**.
+
+### Tick 32: collections show their films (B39, 1.52.10; TV-DESIGN §4.9a)
+- One card for Google TV, Fire TV and the Android phone, after the Apple TV's, with the same choice of
+  posters. Opened a collection on the Google TV and the Pixel. **Verified**; Fire TV **built**.
+- Every poster grid on Google TV cut the top off a focused first row. **Verified** on three pages.
+- Four members' lists were private labels ("new", "nasa", "space1", "10mnts docs"). The harvest's
+  name rule refuses them now; gone from the apps at the next publish. **Fixed only**.

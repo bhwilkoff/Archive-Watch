@@ -51,5 +51,8 @@ lists = [c for c in json.loads(meta)["collections"] if c["id"].startswith("list-
 if lists:
     first = lists[0]["members"][0]
     check("build_sqlite maps a member film to its list", lists[0]["id"] in B.LIST_MEMBERS.get(first, []))
+for n, d, want in (("nasa", "videos of nasa", False), ("space1", "space videos", False), ("10mnts docs", "x", False), ("new", "water", False),
+                   ("Solaris", "a list", True), ("16mm Educational Films", "", True), ("buster keaton", "", True), ("3D Cartoons", "", True)):
+    check(f"a name a stranger can read: {n}", H.name_ok(n, d) == want)
 print("PASS member lists" if not fails else f"FAILED ({fails})")
 sys.exit(1 if fails else 0)

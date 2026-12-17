@@ -198,6 +198,9 @@ fun TvPosterGrid(
         contentPadding = PaddingValues(
             start = TvDims.OverscanH,
             end = TvDims.OverscanH,
+            // Room for a focused poster of the first row, which grows past its place:
+            // without it the grid's edge cut the top off it, outline and all.
+            top = 14.dp,
             bottom = TvDims.OverscanV,
         ),
         horizontalArrangement = Arrangement.spacedBy(20.dp),

@@ -47,12 +47,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.archivewatch.android.data.CatalogItem
-import app.archivewatch.android.data.CollectionMeta
 import app.archivewatch.android.data.PlaySpec
 import app.archivewatch.android.data.QueueEntry
 import app.archivewatch.android.app.AppContainer
+import app.archivewatch.android.ui.CollectionCard
+import app.archivewatch.android.ui.CollectionShown
 import app.archivewatch.android.ui.EmptyState
+import app.archivewatch.android.ui.shownCollections
 import app.archivewatch.android.ui.uniqueBy
 import app.archivewatch.android.ui.LoadingBox
 import app.archivewatch.android.ui.Nav
@@ -73,13 +76,7 @@ import app.archivewatch.android.ui.theme.colorFromHex
 @Composable
 fun CollectionsScreen(container: AppContainer, nav: Nav) {
     val dbVersion by container.catalog.dbVersion.collectAsState()
-    val collections by produceState<List<Pair<CollectionMeta, Int>>?>(null, dbVersion) {
-        val db = container.catalog.awaitDb()
-        value = container.editorial.collections().mapNotNull { meta ->
-            val n = db.collectionCount(meta.id)
-            if (n >= 6) meta to n else null
-        }
-    }
+    val collections by produceState<List<CollectionShown>?>(null, dbVersion) { value = shownCollections(container) }
     Scaffold(
         topBar = {
             TopAppBar(
@@ -103,38 +100,12 @@ fun CollectionsScreen(container: AppContainer, nav: Nav) {
             verticalArrangement = Arrangement.spacedBy(10.dp),
             modifier = Modifier.fillMaxSize().padding(padding),
         ) {
-            listItems(list, key = { it.first.id }) { (meta, count) ->
-                val openCollection = {
-                    nav.push(Route.Collection(meta.id, meta.title, meta.blurb))
-                }
-                Card(
-                    modifier = if (LocalIsTelevision.current) {
-                        Modifier.tvFocusable(onClick = openCollection, focusTag = "collection:" + meta.title)
-                    } else {
-                        Modifier.clickable(onClick = openCollection)
-                    },
-                ) {
-                    Row(
-                        Modifier.fillMaxWidth().padding(14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Box(
-                            Modifier.size(16.dp)
-                                .clip(RoundedCornerShape(5.dp))
-                                .background(colorFromHex(meta.accent)
-                                    ?: MaterialTheme.colorScheme.primary),
-                        )
-                        Column(Modifier.weight(1f).padding(start = 12.dp)) {
-                            Text(meta.title, fontWeight = FontWeight.SemiBold)
-                            meta.blurb?.let {
-                                Text(it, style = MaterialTheme.typography.bodySmall,
-                                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
-                        }
-                        Text("%,d".format(count), style = MaterialTheme.typography.labelMedium,
-                             color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
+            listItems(list, key = { it.meta.id }) { c ->
+                CollectionCard(
+                    c, 20.sp, 13.sp,
+                    Modifier.clip(RoundedCornerShape(12.dp))
+                        .clickable { nav.push(Route.Collection(c.meta.id, c.meta.title, c.meta.blurb)) },
+                )
             }
         }
     }

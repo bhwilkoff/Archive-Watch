@@ -223,6 +223,11 @@ title is only the series name, a two-line blurb, and a resume bar. The shared
 phone `SeriesDetailScreen` (poster card under a back-arrow app bar) is a phone
 surface and does not ship on the ten-foot build.
 
+**4.9a A collection's card shows its films** (2026-12-16, Google TV, Fire TV and Android phone, from the
+Apple TV): three of its posters, darkened under the count, the name and two lines of words. Two
+columns on a television, one on a phone, one height; ten titles or no card. A grid leaves 14 dp above
+its first row, the room a focused poster grows into.
+
 **4.6 Rows over grids at the root.** Home is horizontal rows (the 10-foot idiom).
 Grids are for a *chosen* scope — a category, a decade, search results — where the
 user has already narrowed and wants density.

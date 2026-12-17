@@ -646,6 +646,20 @@ class CatalogDatabase private constructor(
         ) { it.getLong(0).toInt() }.firstOrNull() ?: 0
     }
 
+    /** The films that stand for a collection on its card: designed art first, then the
+        most watched (the Apple apps' `collectionPosters`). */
+    suspend fun collectionPosters(collection: String, limit: Int = 3): List<String> = dbCall {
+        queryRaw(
+            """SELECT i.posterURL FROM item_collections c
+               JOIN items i ON i.archiveID = c.archiveID
+               WHERE c.collection = ? AND COALESCE(i.posterURL, '') <> ''$adultAnd$typeAnd
+               ORDER BY COALESCE(i.hasRealArtwork, COALESCE(i.artworkSource, '') <> 'archive') DESC,
+                 i.popularityScore DESC
+               LIMIT $limit""",
+            listOf(collection),
+        ) { it.getText(0) }
+    }
+
     /** Metadata-expansion facet filters (Decision 046) — parallel to the genre
         filter, querying the value-indexed `item_keywords` / `item_studios` join
         tables exactly like `byCollection` queries `item_collections`. */
