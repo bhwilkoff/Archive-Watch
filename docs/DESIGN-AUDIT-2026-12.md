@@ -121,7 +121,7 @@ sizes or opacity steps. Each screen therefore made its own:
   every day. The Google TV held one 25 days old.
 - [x] B44 iPhone and iPad: Favorites was a blank page for anyone with favorites (1.47.2 to 1.52.13).
 - [x] B45 iPad: Debug builds closed as they opened; the sidebar's fifteen screens overran the stack.
-- [ ] B46 iPhone's, iPad's and the Mac's Collections are text rows; the televisions' and Android's show
+- [x] B46 iPhone's, iPad's and the Mac's Collections are text rows; the televisions' and Android's show
   their films (TV-DESIGN §4.9a).
 
 ### C. States and honesty
@@ -607,3 +607,12 @@ when a person could use every control on it.
   a Release build is to be run on the iPad before shipping.
 - My first captures there were of the owner's own home screen, because the app had closed; deleted. The
   script now asks whether the app is running before it captures.
+
+### Tick 37: collections show their films on iPhone, iPad and Mac (B46, 1.52.15; iOS-DESIGN §3.4a)
+- One card for the three, after the Apple TV's, with its ten-title minimum. **Verified** on the iPad,
+  a collection opened too. Mac: layout **seen**, pictures not: LuLu on the owner's Mac holds the test
+  copy's connections, and that is the owner's to allow. iPhone **built**: the iPhone 12 reached its Screen
+  Time limit for the app at 9 PM, which is not to be worked around; tests there wait for tomorrow.
+- `test_16` passed while looking at the limit screen. A UI test that does not find its page must fail.
+- Waiting on the owner: LuLu on the Mac (every Mac check needs the network), and the playlist "Phone
+  Glass Test" in their account, which may be a leftover of ours.

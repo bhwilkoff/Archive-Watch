@@ -307,8 +307,11 @@ title + optional subtitle header, `.scrollIndicators(.hidden)` (Home, Detail
 FilteredGridView at 60/page). The adaptive minimum is what makes one grid
 serve iPhone and iPad.
 3.4 **List** — native `List`/rows where the content is textual or row-shaped:
-Collections, Channels guide, episodes, playlists, schedule. Swipe actions for
+Channels guide, episodes, playlists, schedule. Swipe actions for
 destructive verbs (§4.3).
+3.4a **A collection's card shows its films** (2026-12-16; iPhone, iPad, Mac, from the Apple TV, as
+TV-DESIGN §4.9a): three of its posters, darkened under the count, the name and two lines of words.
+One column on a phone; cards of 320 points and up on an iPad and a Mac. Ten titles or no card.
 3.5 **Detail** — scroll view: hero artwork → title/meta → action row (Play
 prominent, Favorite, Add-to-playlist, Share) → synopsis → cast shelf → More
 Like This. Series detail is the variant with season Menu + episode list.

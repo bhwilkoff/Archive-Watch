@@ -101,13 +101,15 @@ struct FilteredGridView: View {
 
 struct CollectionsList: View {
     @Environment(AppRouter.self) private var router
+    @Environment(AppStore.self) private var store
+    @State private var shown: [(entry: CollectionMetadata.Entry, count: Int)] = []
 
     var body: some View {
         ScrollView {
-            LazyVStack(spacing: 6) {
-                ForEach(CollectionMetadata.all) { entry in
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 320), spacing: 16)], spacing: 16) {
+                ForEach(shown, id: \.entry.id) { entry, count in
                     Button { router.openCollection(entry.id, entry.title) } label: {
-                        CollectionRow(entry: entry)
+                        FilmCollectionCard(entry: entry, count: count)
                     }
                     .buttonStyle(.plain)
                 }
@@ -115,54 +117,7 @@ struct CollectionsList: View {
             .padding()
         }
         .navigationTitle("Collections")
-    }
-}
-
-private struct CollectionRow: View {
-    let entry: CollectionMetadata.Entry
-    @Environment(AppStore.self) private var store
-    @State private var hovering = false
-    @State private var posters: [Catalog.Item] = []
-
-    var body: some View {
-        HStack(spacing: 12) {
-            RoundedRectangle(cornerRadius: 3)
-                .fill(Color(hex: entry.accent) ?? .accentColor)
-                .frame(width: 5, height: 64)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(entry.title).font(.headline)
-                Text(entry.blurb).font(.caption).foregroundStyle(.secondary).lineLimit(2)
-            }
-            .frame(width: 260, alignment: .leading)
-            // Poster preview strip — a few real posters from the collection (lazy: only visible
-            // rows query, via the enclosing LazyVStack).
-            HStack(spacing: 6) {
-                ForEach(posters.prefix(5)) { item in
-                    RoundedRectangle(cornerRadius: 4).fill(.quaternary)
-                        .aspectRatio(2.0/3.0, contentMode: .fit)
-                        .frame(height: 64)
-                        .overlay {
-                            if let u = item.posterURLParsed {
-                                RemoteImage(url: u, contentMode: .fill)
-                            }
-                        }
-                        .clipShape(RoundedRectangle(cornerRadius: 4))
-                }
-            }
-            Spacer(minLength: 0)
-            Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
-        }
-        .padding(.vertical, 8).padding(.horizontal, 8)
-        .background(hovering ? Color.primary.opacity(0.06) : .clear,
-                    in: RoundedRectangle(cornerRadius: 8))
-        .contentShape(Rectangle())
-        .onHover { hovering = $0 }
-        .task(id: store.dbVersion) {
-            // A few rows, designed art first, rather than decoding up to
-            // 2,000 items per row to show five.
-            let few = store.db?.byCollection(entry.id, limit: 24) ?? []
-            posters = Array((few.filter(\.hasDesignedArtwork) + few.filter { !$0.hasDesignedArtwork }).prefix(5))
-        }
+        .task(id: store.dbVersion) { shown = FilmCollectionCard.shown(store.db) }
     }
 }
 

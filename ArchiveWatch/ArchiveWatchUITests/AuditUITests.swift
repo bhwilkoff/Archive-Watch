@@ -1089,11 +1089,10 @@ final class AuditUITests: XCTestCase {
             XCTFail("MISSING Collections chip"); return
         }
         chip.tap(); sleep(4); snap("collections-grid")
-        // Open the first collection and require a push.
-        let first = app.buttons.element(boundBy: 3)
-        if first.exists && first.isHittable {
-            first.tap(); sleep(4); snap("collection-opened")
-        }
+        let first = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Film Noir'")).firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout: 8), "MISSING collection cards")
+        first.tap(); sleep(4); snap("collection-opened")
+        XCTAssertTrue(app.staticTexts["Film Noir"].firstMatch.exists, "the collection did not open")
     }
 
     /// Cast bubble -> that person's other films, and More Like This. Both are

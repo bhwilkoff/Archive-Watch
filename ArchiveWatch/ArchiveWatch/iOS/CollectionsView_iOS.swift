@@ -1,7 +1,7 @@
 #if os(iOS)
 import SwiftUI
 
-// Curated Archive collections (CollectionMetadata.all). Shown as a list inside
+// Curated Archive collections (CollectionMetadata.all). Shown as cards inside
 // the Browse "Collections" scope; tapping pushes a grid of that collection's
 // items (db.byCollection).
 struct CollectionRef: Hashable {
@@ -12,48 +12,27 @@ struct CollectionRef: Hashable {
 
 struct CollectionsList: View {
     @Environment(Router.self) private var router
+    @Environment(AppStore.self) private var store
     @Environment(\.horizontalSizeClass) private var hSize
-    private var entries: [CollectionMetadata.Entry] { CollectionMetadata.all }
-    /// IPAD-DESIGN §2.1: at regular width the rows form columns rather than
-    /// one list whose chevrons sit a thousand points from their titles.
+    @State private var shown: [(entry: CollectionMetadata.Entry, count: Int)] = []
     private var cols: [GridItem] {
-        hSize == .regular ? [GridItem(.adaptive(minimum: 340), spacing: 28, alignment: .top)]
+        hSize == .regular ? [GridItem(.adaptive(minimum: 320), spacing: 16, alignment: .top)]
                           : [GridItem(.flexible())]
     }
 
     var body: some View {
-        LazyVGrid(columns: cols, spacing: 4) {
-            ForEach(entries) { e in
-                VStack(spacing: 0) {
-                    Button {
-                        router.push(CollectionRef(id: e.id, title: e.title, blurb: e.blurb))
-                    } label: { CollectionCard(entry: e) }
-                    .buttonStyle(.plain)
-                    .hoverEffect(.highlight)
-                    Divider().padding(.leading, 18)
-                }
+        LazyVGrid(columns: cols, spacing: hSize == .regular ? 16 : 12) {
+            ForEach(shown, id: \.entry.id) { e, n in
+                Button {
+                    router.push(CollectionRef(id: e.id, title: e.title, blurb: e.blurb))
+                } label: { FilmCollectionCard(entry: e, count: n) }
+                .buttonStyle(.plain)
+                .hoverEffect(.lift)
             }
         }
         .padding(.horizontal)
-    }
-}
-
-private struct CollectionCard: View {
-    let entry: CollectionMetadata.Entry
-    var body: some View {
-        HStack(spacing: 12) {
-            RoundedRectangle(cornerRadius: 3)
-                .fill(Color(hex: entry.accent) ?? .accentColor)
-                .frame(width: 5, height: 42)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(entry.title).font(.headline)
-                Text(entry.blurb).font(.caption).foregroundStyle(.secondary).lineLimit(2)
-            }
-            Spacer(minLength: 0)
-            Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
-        }
-        .padding(.vertical, 10)
-        .contentShape(.rect)
+        .padding(.bottom)
+        .task(id: store.dbVersion) { shown = FilmCollectionCard.shown(store.db) }
     }
 }
 
