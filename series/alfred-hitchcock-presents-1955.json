@@ -5008,30 +5008,11 @@
       "tier": 2
      },
      "downloadURL": "https://archive.org/download/AlfredHitchcockPresentsTheSorcerersApprentice/AHP_The_Sorcerers_Apprentice.mp4"
-    },
-    {
-     "archiveID": "alfred-hitchcock-presents-s-7e-1-colorized-sd@s7e39",
-     "sourceID": "alfred-hitchcock-presents-s-7e-1-colorized-sd",
-     "seasonNumber": 7,
-     "episodeNumber": 39,
-     "title": "pd",
-     "overview": null,
-     "stillURL": "https://archive.org/download/alfred-hitchcock-presents-s-7e-1-colorized-sd/alfred-hitchcock-presents-s-7e-1-colorized-sd.thumbs/alfred%20hitchcock%20presents-s7e39pd-colorized-sd_000762.jpg",
-     "airDate": null,
-     "year": null,
-     "runtimeSeconds": 1561,
-     "videoFile": {
-      "name": "alfred hitchcock presents-s7e39pd-colorized-sd.ia.mp4",
-      "format": "h.264 IA",
-      "sizeBytes": 439250814,
-      "tier": 1
-     },
-     "downloadURL": "https://archive.org/download/alfred-hitchcock-presents-s-7e-1-colorized-sd/alfred%20hitchcock%20presents-s7e39pd-colorized-sd.ia.mp4"
     }
    ]
   }
  ],
- "episodesCount": 262,
+ "episodesCount": 261,
  "canonicalEpisodesCount": 268,
  "tvmazeRating": 7.8,
  "tvdbID": "73614",

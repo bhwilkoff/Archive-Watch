@@ -57,24 +57,6 @@
      "downloadURL": "https://archive.org/download/AnnieOakley-AnnieTrustsAConvict/AnnieOakley-AnnieTrustsAConvict.mp4"
     },
     {
-     "archiveID": "annie-oakley-tv-1954-colorized-s01e02-annie-trusts-a-convict",
-     "seasonNumber": 1,
-     "episodeNumber": 2,
-     "title": "Annie Trusts a Convict",
-     "overview": null,
-     "stillURL": "https://archive.org/services/img/annie-oakley-tv-1954-colorized-s01e02-annie-trusts-a-convict",
-     "airDate": null,
-     "year": 1954,
-     "runtimeSeconds": 1800,
-     "videoFile": {
-      "name": "Annie Oakley TV 1954 colorized s01e02 Annie Trusts a Convict.mp4",
-      "format": "MPEG4",
-      "sizeBytes": 301232616,
-      "tier": 1
-     },
-     "downloadURL": "https://archive.org/download/annie-oakley-tv-1954-colorized-s01e02-annie-trusts-a-convict/Annie%20Oakley%20TV%201954%20colorized%20s01e02%20Annie%20Trusts%20a%20Convict.mp4"
-    },
-    {
      "archiveID": "AnnieOakley-Gunplay",
      "seasonNumber": 1,
      "episodeNumber": 3,
@@ -93,24 +75,6 @@
      "downloadURL": "https://archive.org/download/AnnieOakley-Gunplay/AnnieOakley-Gunplay.mp4"
     },
     {
-     "archiveID": "annie-oakley-tv-1954-colorized-s01-e03-gunplay",
-     "seasonNumber": 1,
-     "episodeNumber": 3,
-     "title": "Gunplay",
-     "overview": null,
-     "stillURL": "https://archive.org/services/img/annie-oakley-tv-1954-colorized-s01-e03-gunplay",
-     "airDate": null,
-     "year": 1954,
-     "runtimeSeconds": 1800,
-     "videoFile": {
-      "name": "Annie Oakley TV 1954 colorized S01E03 Gunplay.mp4",
-      "format": "MPEG4",
-      "sizeBytes": 309777531,
-      "tier": 1
-     },
-     "downloadURL": "https://archive.org/download/annie-oakley-tv-1954-colorized-s01-e03-gunplay/Annie%20Oakley%20TV%201954%20colorized%20S01E03%20Gunplay.mp4"
-    },
-    {
      "archiveID": "AnnieOakley-TheDudeStagecoach",
      "seasonNumber": 1,
      "episodeNumber": 4,
@@ -127,24 +91,6 @@
       "tier": 2
      },
      "downloadURL": "https://archive.org/download/AnnieOakley-TheDudeStagecoach/AnnieOakley-TheDudeStagecoach.mp4"
-    },
-    {
-     "archiveID": "annie-oakley-tv-1954-colorized-s01e04-the-dude-stagecoach",
-     "seasonNumber": 1,
-     "episodeNumber": 4,
-     "title": "The Dude Stagecoach",
-     "overview": null,
-     "stillURL": "https://archive.org/services/img/annie-oakley-tv-1954-colorized-s01e04-the-dude-stagecoach",
-     "airDate": null,
-     "year": 1954,
-     "runtimeSeconds": 1800,
-     "videoFile": {
-      "name": "Annie Oakley TV 1954 colorized S01E04 The Dude Stagecoach.mp4",
-      "format": "MPEG4",
-      "sizeBytes": 324406246,
-      "tier": 1
-     },
-     "downloadURL": "https://archive.org/download/annie-oakley-tv-1954-colorized-s01e04-the-dude-stagecoach/Annie%20Oakley%20TV%201954%20colorized%20S01E04%20The%20Dude%20Stagecoach.mp4"
     },
     {
      "archiveID": "annie-oakley-tv-1954-colorized-s01e05-ambush-canyon",
@@ -185,7 +131,7 @@
    ]
   }
  ],
- "episodesCount": 9,
+ "episodesCount": 6,
  "canonicalEpisodesCount": 81,
  "tvmazeRating": null,
  "tvdbID": "77365",

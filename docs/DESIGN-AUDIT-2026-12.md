@@ -106,11 +106,11 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] B36 One picture stands for every episode: 103 shows, 1,193 episodes (Lock-Up 73, Loretta
   Young 57). An episode with a picture of its own file should show that; the show's own picture
   repeated says nothing. An episode with none sits 18 px lower than its neighbors (Flash Gordon).
-- [ ] B37 One episode filed twice in a season: 60 numbers used twice ("Failure" and "The Failure",
+- [x] B37 One episode filed twice in a season: 60 numbers used twice ("Failure" and "The Failure",
   "Angry Men" and "The Angry Men" in Lock-Up; Annie Oakley E2 to E4; The Cisco Kid).
 - [x] B25 Android TV: Home took 16 to 30 s to appear on the Google TV and Channels as long (debug build; 6.3 s of it opening the catalog). Measure the release build before judging it. seen
   The rule is in (tools/fold_episodes.py: 39 rows fold on evidence, 24 lose a number that is another
-  episode's, every old id still opens). Apply it to the files once tv-canonical 49953983397 lands.
+  episode's, every old id still opens). Applied 2026-12-16: 40 rows folded, one number still used twice.
 - [x] B38 Google TV, Fire TV and Android phone: a show's page had no Play button.
 - [x] B39 Google TV's and the phone's Collections were text cards; the Apple TV's show their films.
 - [x] B41 A to Z began with 613 titles in quotation marks, and filed 5,500 under The, A and An.
@@ -573,3 +573,10 @@ when a person could use every control on it.
   TV Shows) and the Google TV (A to Z, Z to A); phones, iPad, Mac and Fire TV **built**.
 - For E1 and E2: Roku and the web still sort by the plain string.
 - Eight titles began with what a cut left ("/ 67th Annual ..."); cleaned at the next publish.
+
+### Tick 34: every episode, its own picture, once (B36 and B37 finished; pipeline, no version)
+- The rebuild did NOT bring the 2,102 pictures Tick 29 promised: its scan reads 1,500 items a run and
+  spent them on films due a 60-day look before it came to the shows. Shows come first now, and the
+  finishing step fills a picture from the scan's own list. 1,979 episodes gained one (36 sampled, all
+  right); 149 of 9,850 have none.
+- 40 doubled episodes folded, 24 borrowed numbers taken off; every old id still opens.

@@ -57,25 +57,6 @@
      "downloadURL": "https://archive.org/download/law-of-the-plainsman-tv-1959-s01e02-full-circle/Law%20of%20the%20Plainsman%20TV%201959%20colorized%20s01e02%20Full%20Circle.mp4"
     },
     {
-     "archiveID": "s-01-e-28-lotp-jebs-daughters@s1e02",
-     "sourceID": "s-01-e-28-lotp-jebs-daughters",
-     "seasonNumber": 1,
-     "episodeNumber": 2,
-     "title": "LOTP Full Circle",
-     "overview": null,
-     "stillURL": "https://archive.org/download/s-01-e-28-lotp-jebs-daughters/s-01-e-28-lotp-jebs-daughters.thumbs/S01E02%20LOTP%20Full%20Circle_000593.jpg",
-     "airDate": null,
-     "year": null,
-     "runtimeSeconds": 1517,
-     "videoFile": {
-      "name": "S01E02 LOTP Full Circle.ia.mp4",
-      "format": "h.264 IA",
-      "sizeBytes": 253497311,
-      "tier": 1
-     },
-     "downloadURL": "https://archive.org/download/s-01-e-28-lotp-jebs-daughters/S01E02%20LOTP%20Full%20Circle.ia.mp4"
-    },
-    {
      "archiveID": "s-01-e-28-lotp-jebs-daughters@s1e03",
      "sourceID": "s-01-e-28-lotp-jebs-daughters",
      "seasonNumber": 1,
@@ -610,7 +591,7 @@
    ]
   }
  ],
- "episodesCount": 31,
+ "episodesCount": 30,
  "canonicalEpisodesCount": 30,
  "tvmazeRating": null,
  "tvdbID": "78445",

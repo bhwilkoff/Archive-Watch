@@ -633,25 +633,6 @@
      "downloadURL": "https://archive.org/download/mister-ed-Lando18/Mister%20Ed%20-%20S02E06%20%28The%20Voter%29.mp4"
     },
     {
-     "archiveID": "mister-ed-Lando18@s2e07",
-     "sourceID": "mister-ed-Lando18",
-     "seasonNumber": 2,
-     "episodeNumber": 7,
-     "title": "(The Hunter)",
-     "overview": null,
-     "stillURL": "https://archive.org/download/mister-ed-Lando18/mister-ed-Lando18.thumbs/Mister%20Ed%20-%20S02E07%20%28The%20Hunter%29_000767.jpg",
-     "airDate": null,
-     "year": null,
-     "runtimeSeconds": 1534,
-     "videoFile": {
-      "name": "Mister Ed - S02E07 (The Hunter).mp4",
-      "format": "MPEG4",
-      "sizeBytes": 240686082,
-      "tier": 1
-     },
-     "downloadURL": "https://archive.org/download/mister-ed-Lando18/Mister%20Ed%20-%20S02E07%20%28The%20Hunter%29.mp4"
-    },
-    {
      "archiveID": "mister-ed-s-02-@s2e07",
      "sourceID": "mister-ed-s-02-",
      "seasonNumber": 2,
@@ -858,25 +839,6 @@
       "tier": 1
      },
      "downloadURL": "https://archive.org/download/mister-ed-Lando18/Mister%20Ed%20-%20S02E17%20%28Ed%2C%20the%20Horse%20Doctor%29.mp4"
-    },
-    {
-     "archiveID": "mister-ed-Lando18@s2e18",
-     "sourceID": "mister-ed-Lando18",
-     "seasonNumber": 2,
-     "episodeNumber": 18,
-     "title": "(George Burns Meets Mr Ed)",
-     "overview": null,
-     "stillURL": "https://archive.org/download/mister-ed-Lando18/mister-ed-Lando18.thumbs/Mister%20Ed%20-%20S02E18%20%28George%20Burns%20Meets%20Mr.%20Ed%29_000766.jpg",
-     "airDate": null,
-     "year": null,
-     "runtimeSeconds": 1533,
-     "videoFile": {
-      "name": "Mister Ed - S02E18 (George Burns Meets Mr. Ed).mp4",
-      "format": "MPEG4",
-      "sizeBytes": 149191061,
-      "tier": 1
-     },
-     "downloadURL": "https://archive.org/download/mister-ed-Lando18/Mister%20Ed%20-%20S02E18%20%28George%20Burns%20Meets%20Mr.%20Ed%29.mp4"
     },
     {
      "archiveID": "mister-ed-s-02-@s2e18",
@@ -2801,7 +2763,7 @@
    ]
   }
  ],
- "episodesCount": 145,
+ "episodesCount": 143,
  "canonicalEpisodesCount": 143,
  "tvmazeRating": 4.8,
  "tvdbID": "78045",

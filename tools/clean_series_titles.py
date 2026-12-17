@@ -58,6 +58,19 @@ def clean_spine(d):
     return n
 
 
+def bundle_pictures(d, scanned, still):
+    """An episode that is a file of a whole-series item shows a frame of that file,
+    from the list the scan keeps (`still` is build_bundle_series._still)."""
+    n = 0
+    for e in [e for s in d.get("seasons") or [] for e in s.get("episodes") or []]:
+        item, _, token = (e.get("archiveID") or "").partition("@")
+        name = (e.get("videoFile") or {}).get("name")
+        if token and name and not e.get("stillURL") and (u := still((scanned.get(item) or {}).get("files") or [], item, name)):
+            e["stillURL"] = u
+            n += 1
+    return n
+
+
 def own_pictures(d):
     """An episode that is an archive.org item of its own shows a frame of itself when it has
     no picture or wears the one its neighbors wear. Lock-Up had one picture on 73 episodes."""
@@ -77,6 +90,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     dry = ap.parse_args().dry_run
     total = files = 0
+    import build_bundle_series as BUNDLE  # needs `requests`, which the tests of this file do not
+    scanned = BUNDLE.load_cache()
     rejects = json.loads(REJECTS.read_text(encoding="utf-8"))
     aliases = json.loads(ALIASES.read_text(encoding="utf-8")) if ALIASES.exists() else {}
     spines = {f: f.read_text(encoding="utf-8") for f in sorted(SERIES.glob("*.json"))}
@@ -84,7 +99,7 @@ def main():
     bare = [show_title(t).casefold() for t in names.values()]
     for f, raw in spines.items():
         d = json.loads(raw)
-        n = clean_spine(d) + sum(fold_episodes.fold(d, aliases)) + drop_rejected_stills(d, rejects) + own_pictures(d)
+        n = clean_spine(d) + sum(fold_episodes.fold(d, aliases)) + drop_rejected_stills(d, rejects) + own_pictures(d) + bundle_pictures(d, scanned, BUNDLE._still)
         t = d.get("title") or ""
         if (c := show_title(t, alone=bare.count(show_title(t).casefold()) == 1)) != t:
             d["title"], n = c, n + 1

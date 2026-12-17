@@ -89,4 +89,8 @@ _d = {"seasons": [{"episodes": [{"archiveID": a, "stillURL": u} for a, u in
 assert C.own_pictures(_d) == 3 and C.own_pictures(_d) == 0
 assert [e["stillURL"] for e in _d["seasons"][0]["episodes"]] == [
     *(f"https://archive.org/services/img/{a}" for a in ("one", "two", "three")), "mine", None, None, None]
+_d = {"seasons": [{"episodes": [{"archiveID": "box@s1e1", "videoFile": {"name": "S 1/a.ia.mp4"}}, {"archiveID": "box@s1e2", "videoFile": {"name": "b.mp4"}},
+      {"archiveID": "alone", "videoFile": {"name": "c.mp4"}}, {"archiveID": "box@s1e3", "videoFile": {"name": "d.mp4"}, "stillURL": "mine"}]}]}
+assert C.bundle_pictures(_d, {"box": {"files": ["F"]}}, lambda f, i, n: f"{i}/{n}" if f and n != "b.mp4" else None) == 1
+assert [e.get("stillURL") for e in _d["seasons"][0]["episodes"]] == ["box/S 1/a.ia.mp4", None, None, "mine"]
 print(f"PASS: {len(CASES)} cleaned, {len(KEEP)} left alone")

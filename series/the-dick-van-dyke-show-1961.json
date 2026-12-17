@@ -1956,25 +1956,6 @@
      "downloadURL": "https://archive.org/download/the-dick-van-dyke-show-the-complete-series-1961-1966/The%20Dick%20Van%20Dyke%20Show%20%28The%20Complete%20Series%29%20%5B1961%20-%201966%5D/Season%204/S04E06%20-%20Romance%2C%20Roses%20and%20Rye%20Bread.mp4"
     },
     {
-     "archiveID": "the-dick-van-dyke-show-the-complete-series-1961-1966@s4e07",
-     "sourceID": "the-dick-van-dyke-show-the-complete-series-1961-1966",
-     "seasonNumber": 4,
-     "episodeNumber": 7,
-     "title": "4 and a Half",
-     "overview": null,
-     "stillURL": null,
-     "airDate": null,
-     "year": null,
-     "runtimeSeconds": 1519,
-     "videoFile": {
-      "name": "The Dick Van Dyke Show (The Complete Series) [1961 - 1966]/Season 4/S04E07 - 4 and a Half.mp4",
-      "format": "MPEG4",
-      "sizeBytes": 480970403,
-      "tier": 1
-     },
-     "downloadURL": "https://archive.org/download/the-dick-van-dyke-show-the-complete-series-1961-1966/The%20Dick%20Van%20Dyke%20Show%20%28The%20Complete%20Series%29%20%5B1961%20-%201966%5D/Season%204/S04E07%20-%204%20and%20a%20Half.mp4"
-    },
-    {
      "archiveID": "the-dick-van-dyke-show-season-4-of-5-mkv@s4e07",
      "sourceID": "the-dick-van-dyke-show-season-4-of-5-mkv",
      "seasonNumber": 4,
@@ -3125,7 +3106,7 @@
    ]
   }
  ],
- "episodesCount": 162,
+ "episodesCount": 161,
  "canonicalEpisodesCount": 158,
  "tvmazeRating": 8,
  "tvdbID": "77041",

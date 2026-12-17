@@ -41,25 +41,6 @@
      "downloadURL": "https://archive.org/download/gemini-man-complete-series-1976/Gemini%20Man%20S01E00%20-%20Pilot.mp4"
     },
     {
-     "archiveID": "geminiman_202203@s1e00",
-     "sourceID": "geminiman_202203",
-     "seasonNumber": 1,
-     "episodeNumber": 0,
-     "title": "The Gemini Man Pilot",
-     "overview": null,
-     "stillURL": "https://archive.org/download/geminiman_202203/geminiman_202203.thumbs/The%20Gemini%20Man%20S01E00%20Pilot_002002.jpg",
-     "airDate": null,
-     "year": null,
-     "runtimeSeconds": 5621,
-     "videoFile": {
-      "name": "The Gemini Man S01E00 Pilot.mp4",
-      "format": "MPEG4",
-      "sizeBytes": 212534381,
-      "tier": 1
-     },
-     "downloadURL": "https://archive.org/download/geminiman_202203/The%20Gemini%20Man%20S01E00%20Pilot.mp4"
-    },
-    {
      "archiveID": "gemini-man-complete-series-1976@s1e01",
      "sourceID": "gemini-man-complete-series-1976",
      "seasonNumber": 1,
@@ -271,7 +252,7 @@
    ]
   }
  ],
- "episodesCount": 13,
+ "episodesCount": 12,
  "canonicalEpisodesCount": 11,
  "tvmazeRating": null,
  "tvdbID": "77198",

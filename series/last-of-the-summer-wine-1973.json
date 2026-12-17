@@ -23,7 +23,7 @@
      "archiveID": "last-of-the-summer-wine-s-1-e-02-short-back-and-palais-glide@s1e01",
      "sourceID": "last-of-the-summer-wine-s-1-e-02-short-back-and-palais-glide",
      "seasonNumber": 1,
-     "episodeNumber": 1,
+     "episodeNumber": null,
      "title": "Of Funerals and Fish (Pilot)",
      "overview": null,
      "stillURL": "https://archive.org/download/last-of-the-summer-wine-s-1-e-02-short-back-and-palais-glide/last-of-the-summer-wine-s-1-e-02-short-back-and-palais-glide.thumbs/Last%20of%20the%20Summer%20Wine%20S1E01%20-%20Of%20Funerals%20and%20Fish%20%28Pilot%29_000654.jpg",
@@ -37,25 +37,6 @@
       "tier": 1
      },
      "downloadURL": "https://archive.org/download/last-of-the-summer-wine-s-1-e-02-short-back-and-palais-glide/Last%20of%20the%20Summer%20Wine%20S1E01%20-%20Of%20Funerals%20and%20Fish%20%28Pilot%29.mp4"
-    },
-    {
-     "archiveID": "last-of-the-summer-wine-series-01@e01",
-     "sourceID": "last-of-the-summer-wine-series-01",
-     "seasonNumber": 1,
-     "episodeNumber": 1,
-     "title": "Of Funerals and Fish S01",
-     "overview": null,
-     "stillURL": "https://archive.org/download/last-of-the-summer-wine-series-01/last-of-the-summer-wine-series-01.thumbs/Of%20Funerals%20and%20Fish%20S01Ep01_000594.jpg",
-     "airDate": null,
-     "year": null,
-     "runtimeSeconds": 1822,
-     "videoFile": {
-      "name": "Of Funerals and Fish S01Ep01.mp4",
-      "format": "h.264",
-      "sizeBytes": 175232895,
-      "tier": 1
-     },
-     "downloadURL": "https://archive.org/download/last-of-the-summer-wine-series-01/Of%20Funerals%20and%20Fish%20S01Ep01.mp4"
     },
     {
      "archiveID": "last-of-the-summer-wine-s-1-e-02-short-back-and-palais-glide@s1e02",
@@ -99,7 +80,7 @@
      "archiveID": "last-of-the-summer-wine-series-01@e02",
      "sourceID": "last-of-the-summer-wine-series-01",
      "seasonNumber": 1,
-     "episodeNumber": 2,
+     "episodeNumber": null,
      "title": "Short Back & Palais Guide S01",
      "overview": null,
      "stillURL": "https://archive.org/download/last-of-the-summer-wine-series-01/last-of-the-summer-wine-series-01.thumbs/Short%20Back%20%26%20Palais%20Guide%20S01Ep02_000594.jpg",
@@ -137,7 +118,7 @@
      "archiveID": "last-of-the-summer-wine-series-01@e04",
      "sourceID": "last-of-the-summer-wine-series-01",
      "seasonNumber": 1,
-     "episodeNumber": 4,
+     "episodeNumber": null,
      "title": "Pate & Chips S01",
      "overview": null,
      "stillURL": "https://archive.org/download/last-of-the-summer-wine-series-01/last-of-the-summer-wine-series-01.thumbs/Pate%20%26%20Chips%20S01Ep04_000534.jpg",
@@ -607,7 +588,7 @@
    ]
   }
  ],
- "episodesCount": 30,
+ "episodesCount": 29,
  "canonicalEpisodesCount": 293,
  "tvmazeRating": null,
  "tvdbID": "77945",

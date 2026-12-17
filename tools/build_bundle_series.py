@@ -552,6 +552,9 @@ def scan(items, cache, session, throttle=0.2, limit=None, save=None):
     pool, compilations = candidates(items)
     in_pool = {it["archiveID"] for it in pool}
     pool += [it for it in spine_items() if it["archiveID"] not in in_pool]
+    # What viewers see as a series first. The shows stood last, and a run's whole
+    # --limit went to film entries due their 60-day look (2026-12-16).
+    pool.sort(key=lambda it: (cache.get(it["archiveID"], {}).get("verdict") != "bundle", not it.get("spine")))
     sizes = scrape_sizes([it["archiveID"] for it in pool], session)
     now = datetime.now(timezone.utc)
     fetched = 0
