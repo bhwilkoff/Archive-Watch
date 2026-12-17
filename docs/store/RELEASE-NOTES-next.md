@@ -1,7 +1,7 @@
 # What's New, for the release after 1.49
 
 Written 2026-12-16 from the commits since 1.49.1. One text per store; Play allows 500 characters.
-Last sent: nothing yet.
+Last sent: 1.52.23, dispatched 2026-12-17 to the App Store, Google Play and Amazon.
 
 ## App Store: iPhone, iPad, Apple TV, Mac
 
