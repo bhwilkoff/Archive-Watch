@@ -119,6 +119,10 @@ sizes or opacity steps. Each screen therefore made its own:
   the date is its uploader's. Look for others whose own footage contradicts an early date.
 - [x] B40 Android: a viewer who left during a catalog download kept the old catalog for another day,
   every day. The Google TV held one 25 days old.
+- [x] B44 iPhone and iPad: Favorites was a blank page for anyone with favorites (1.47.2 to 1.52.13).
+- [x] B45 iPad: Debug builds closed as they opened; the sidebar's fifteen screens overran the stack.
+- [ ] B46 iPhone's, iPad's and the Mac's Collections are text rows; the televisions' and Android's show
+  their films (TV-DESIGN §4.9a).
 
 ### C. States and honesty
 - **D. Resilience (owner, 2026-12-16, ahead of the rest)**: *"add to this audit the resiliency of
@@ -593,3 +597,13 @@ when a person could use every control on it.
   modern and come down (Disney pilots "1900", the film *1917*, Nickelback, The World at War, Scooby-Doo
   "1928", Dark Passage under another name); two free ones take their true year. Each has its reason.
 - New ones are listed in every publish summary. **Fixed only** until that publish is live.
+
+### Tick 36: the iPad, looked at again (B44, B45; 1.52.14)
+- Twenty places photographed. Favorites was blank: the page drew nothing until its films were loaded,
+  and the load hangs on what the page draws. **Verified** on the iPad (12 films) and by `test_58` on the
+  iPhone, which saves a film, finds it on the page and takes it off again.
+- The app closed on opening (stack overflow in the sidebar; 1.49.7 as well). Each tab now makes its
+  screen when it is drawn. **Verified** on the iPad, twenty launches. Only Debug builds were seen to do it;
+  a Release build is to be run on the iPad before shipping.
+- My first captures there were of the owner's own home screen, because the app had closed; deleted. The
+  script now asks whether the app is running before it captures.

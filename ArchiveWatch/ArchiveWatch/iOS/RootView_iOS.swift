@@ -218,32 +218,42 @@ struct RootView: View {
     private var phoneTabs: some TabContent<Router.Tab> {
         @Bindable var router = router
         Tab(Router.Tab.home.title, systemImage: Router.Tab.home.systemImage, value: Router.Tab.home) {
-            NavigationStack(path: $router.homePath) { HomeView().withItemDestination() }
+            Deferred {
+                NavigationStack(path: $router.homePath) { HomeView().withItemDestination() }
                 .tracksStack(.home, router)
+            }
         }
         .customizationID("home")
         .customizationBehavior(.disabled, for: .sidebar, .tabBar)
         Tab(Router.Tab.browse.title, systemImage: Router.Tab.browse.systemImage, value: Router.Tab.browse) {
-            NavigationStack(path: $router.browsePath) { BrowseView().withItemDestination() }
+            Deferred {
+                NavigationStack(path: $router.browsePath) { BrowseView().withItemDestination() }
                 .tracksStack(.browse, router)
+            }
         }
         .customizationID("browse")
         .defaultVisibility(.hidden, for: .sidebar)
         Tab(Router.Tab.channels.title, systemImage: Router.Tab.channels.systemImage,
             value: Router.Tab.channels) {
-            NavigationStack(path: $router.channelsPath) { ChannelsView().withItemDestination() }
+            Deferred {
+                NavigationStack(path: $router.channelsPath) { ChannelsView().withItemDestination() }
                 .tracksStack(.channels, router)
+            }
         }
         .customizationID("channels")
         Tab(Router.Tab.search.title, systemImage: Router.Tab.search.systemImage,
             value: Router.Tab.search, role: .search) {
-            NavigationStack(path: $router.searchPath) { SearchView().withItemDestination() }
+            Deferred {
+                NavigationStack(path: $router.searchPath) { SearchView().withItemDestination() }
                 .tracksStack(.search, router)
+            }
         }
         .customizationID("search")
         Tab(Router.Tab.library.title, systemImage: Router.Tab.library.systemImage, value: Router.Tab.library) {
-            NavigationStack(path: $router.libraryPath) { LibraryView().withItemDestination() }
+            Deferred {
+                NavigationStack(path: $router.libraryPath) { LibraryView().withItemDestination() }
                 .tracksStack(.library, router)
+            }
         }
         .customizationID("library")
         .defaultVisibility(.hidden, for: .sidebar)
@@ -278,8 +288,10 @@ struct RootView: View {
     private func place<V: View>(_ tab: Router.Tab, @ViewBuilder _ content: @escaping () -> V)
         -> some TabContent<Router.Tab> {
         Tab(tab.title, systemImage: tab.systemImage, value: tab) {
-            NavigationStack(path: router.path(for: tab)) { content().withItemDestination() }
+            Deferred {
+                NavigationStack(path: router.path(for: tab)) { content().withItemDestination() }
                 .tracksStack(tab, router)
+            }
         }
         .customizationID(tab.rawValue)
         // Each place, not only its section: the open Duo's landscape strip is
@@ -628,6 +640,15 @@ private struct SidebarAvailabilityProbe: View {
             }
         }
     }
+}
+
+/// A screen made when its tab is drawn, not when the tab bar is. A tab's content is a
+/// VALUE inside the bar's, and an iPad's sidebar has fifteen: five of them the Library,
+/// whose queries make it large. Copied whole, they overran the main thread's stack and
+/// the app closed as it opened (iPad Pro, 2026-12-16; Debug builds).
+private struct Deferred<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+    var body: some View { content() }
 }
 
 /// What the Studio door presents: the film and the request TOGETHER, so the

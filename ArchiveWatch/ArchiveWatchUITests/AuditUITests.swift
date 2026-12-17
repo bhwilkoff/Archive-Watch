@@ -698,6 +698,28 @@ final class AuditUITests: XCTestCase {
         }
     }
 
+    /// Favorites was a blank page for anyone who HAD favorites, from 1.47.2 to 1.52.13:
+    /// test_09 opened it on a phone with none. Saves one, sees it, takes it off again.
+    func test_58_favoritesShowsWhatWasSaved() {
+        let heart = NSPredicate(format: "label CONTAINS[c] 'favorites'")
+        func press(_ want: String) {
+            launch(["AW_START_ITEM": "his_girl_friday"])
+            let b = app.buttons.matching(heart).firstMatch
+            XCTAssertTrue(b.waitForExistence(timeout: 12), "no favorite button")
+            if b.label.lowercased().contains(want) { b.tap(); sleep(2) }
+        }
+        press("add to")
+        launch(["AW_START_TAB": "library"])
+        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Favorites'")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 12), "no Favorites row")
+        row.tap(); sleep(3); snap("favorites-page")
+        let film = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'His Girl Friday'")).firstMatch
+        XCTAssertTrue(film.waitForExistence(timeout: 8), "Favorites is blank with a film saved")
+        press("remove from")
+        let after = app.buttons.matching(heart).firstMatch.label
+        XCTAssertTrue(after.lowercased().contains("add to"), "the film is still saved: \(after)")
+    }
+
     /// The owner, on the live 1.42.94: "I don't see any way to share
     /// playlists." There was one — a LEADING SWIPE on the Library row and
     /// nothing else. This test asserts the two visible routes that replaced

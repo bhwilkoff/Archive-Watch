@@ -148,6 +148,10 @@ struct LibraryView: View {
         case .favorites:
             if favoritesResolved || favorites.isEmpty {
                 grid(favoriteItems, empty: "No favorites yet", icon: "heart")
+            } else {
+                // Something, never nothing: the load is a .task on this view, and a view
+                // that draws nothing never starts one (blank from 1.47.2 to 1.52.13).
+                Color.clear
             }
         case .history: historyList
         case .playlists: playlistList
