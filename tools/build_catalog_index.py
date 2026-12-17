@@ -24,9 +24,10 @@ and studios — so the client-side search box finds a film by a TMDb keyword,
 a foreign re-title, its writer, or its studio without shipping the full catalog.
 It is null on the ~65% of films with no TMDb/OMDb match (those cost nothing).
 A top-level `facets` object ({keywords:[…], studios:[…]} — the most common
-names) lets Browse offer keyword + studio filters. Columns 20 and 21 (schema 17)
-say which of those names a row carries, as "|3|17|", and are left off a row that
-carries none; before them the filter matched the `search` text. Additive: older
+names) lets Browse offer keyword + studio filters. Columns 21 and 22 say
+which of those names a row carries, as "|3|17|", and column 20 the curated
+collections it is in (`collectionIds`); they are left off the end of a row that
+carries none. Before them the filter matched the `search` text. Additive: older
 readers ignore the columns and `facets`.
 
 Reads ./catalog.json (fetch it first via catalog_release.py). Writes
@@ -407,14 +408,23 @@ def main():
                                          key=lambda kv: kv[1], reverse=True)[:40]],
     }
 
-    # Columns 20-21 (schema 17): which of those lists' names a title carries, as
-    # "|3|17|". The search text runs names together, so matching a theme there
-    # found "love" in Bessie Love. Left off the rows that carry none.
+    # Columns 20-22 (schema 18): the curated collections a title is in, and which of
+    # those lists' names it carries, each as "|3|17|". `collections` stops at 120
+    # members, so a client showing it said 120 of Film Noir's 384; and the search
+    # text runs names together, so matching a theme there found "love" in Bessie
+    # Love. Left off the end of a row that carries none.
+    collection_ids = sorted(collection_members)
+    in_collections: dict[str, set] = {}
+    for n, cid in enumerate(collection_ids):
+        for _, _, aid in collection_members[cid]:
+            in_collections.setdefault(aid, set()).add(n)
     at = [{name: i for i, name in enumerate(facets[k])} for k in ("keywords", "studios")]
     for r in rows:
-        ids = [sorted(at[n][name] for name in of_row[r[0]][n] if name in at[n]) for n in (0, 1)]
-        if ids[0] or ids[1]:
-            r.extend("|" + "|".join(map(str, i)) + "|" if i else None for i in ids)
+        ids = [sorted(in_collections.get(r[0], ()))]
+        ids += [sorted(at[n][name] for name in of_row[r[0]][n] if name in at[n]) for n in (0, 1)]
+        while ids and not ids[-1]:
+            ids.pop()
+        r.extend("|" + "|".join(map(str, i)) + "|" if i else None for i in ids)
 
     tonight = tonight_schedule(rows, _previous_tonight())
     # The apps read the catalog DB, which is uploaded BEFORE this runs, so they
@@ -422,7 +432,7 @@ def main():
     TONIGHT_OUT.write_text(json.dumps({"tonight": tonight}, separators=(",", ":")) + "\n",
                            encoding="utf-8")
     out = {
-        "schema": 17,
+        "schema": 18,
         "updatedAt": catalog.get("updatedAt") or "",
         "count": len(rows),
         # Must list EVERY column. Rows carry 10 entries at schema 9 and this
@@ -432,11 +442,12 @@ def main():
         "fields": ["id", "title", "year", "contentType", "poster", "pro", "search",
                    "backdrop", "playable", "documentary", "rating10", "votes",
                    "director", "genres", "color", "bif", "heroSafe", "minutes",
-                   "noRecommend", "ratingRank100", "themes", "studios"],
+                   "noRecommend", "ratingRank100", "collections", "themes", "studios"],
         "facets": facets,
         "directorRank": _director_rank(),
         "shelves": shelves,
         "collections": collections,
+        "collectionIds": collection_ids,
         "tonight": tonight,
         "items": rows,
     }

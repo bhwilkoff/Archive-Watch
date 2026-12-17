@@ -16,7 +16,8 @@ def film(i, **k):
 long = ["Drama", "Romance", "Adventure", "Science Fiction", "Documentary", "Musical", "Mystery", "Thriller", "Western"]
 items = [film("a", genres=["Sci-Fi", "silent film", "Drama"], keywords=["love", "silent film", "train"], studios=["UFA"]),
          film("b", genres=["Science-Fiction"], keywords=["train"], writer="Bessie Love"),
-         film("c", genres=long), film("d")]
+         film("c", genres=long, collections=["film_noir"]), film("d")]
+items += [film(f"n{i}", collections=["film_noir"]) for i in range(130)]
 with tempfile.TemporaryDirectory() as d:
     d = Path(d)
     for name in ("CATALOG", "OUT", "TONIGHT_OUT", "TOPSHELF_OUT", "CATALOG_DB"):
@@ -44,4 +45,6 @@ assert "silent film" not in names and set(names) == {"love", "train"}, names
 assert carries("a", "themes", names) == ["love", "train"] and carries("a", "studios", studios) == ["UFA"]
 assert carries("b", "themes", names) == ["train"], "a writer's name is not a theme"
 assert len(row["d"]) == at["ratingRank100"] + 1, "a title with neither carries no extra columns"
+noir = [a for a in row if "film_noir" in {c.lower() for c in carries(a, "collections", idx["collectionIds"])}]
+assert len(noir) == 131, f"every member, past the list's 120: {len(noir)}"
 print("PASS: genres, themes and studios in the index")

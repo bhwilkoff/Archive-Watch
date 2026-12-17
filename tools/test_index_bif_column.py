@@ -61,8 +61,8 @@ for brs in (REPO / "roku").rglob("*.brs"):
 # The row the builder appends must actually be that long.
 row = re.search(r"rows\.append\(\[(.*?)\]\)", src, re.S).group(1)
 n = row.count(",") + 1
-# themes and studios are added only to the rows that carry any (test_index_facets.py).
-want = len([f for f in fields if f not in ("themes", "studios")])
+# collections, themes and studios are added only to the rows that carry any (test_index_facets.py).
+want = len([f for f in fields if f not in ("collections", "themes", "studios")])
 check(f"the appended row carries {want} values", n == want, f"{n} values")
 
 main = (REPO / "roku" / "components" / "MainScene.brs").read_text()
