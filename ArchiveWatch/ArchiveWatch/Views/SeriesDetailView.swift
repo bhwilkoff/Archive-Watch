@@ -510,20 +510,17 @@ struct EpisodeCard: View {
                     .font(.system(size: 48))
                     .foregroundStyle(.white.opacity(0.25))
             }
-            // Subtle play affordance on the corner.
-            VStack {
-                Spacer()
-                HStack {
-                    Spacer()
-                    Image(systemName: "play.circle.fill")
-                        .font(.system(size: 40))
-                        .foregroundStyle(.white.opacity(0.9))
-                        .padding(14)
-                        .shadow(radius: 4)
-                }
-            }
         }
         .frame(width: cardWidth, height: cardHeight)
+        // On the card, not in the stack: a 4:3 frame is taller than the card and carried
+        // the badge past its edge.
+        .overlay(alignment: .bottomTrailing) {
+            Image(systemName: "play.circle.fill")
+                .font(.system(size: 40))
+                .foregroundStyle(.white.opacity(0.9))
+                .shadow(radius: 4)
+                .padding(14)
+        }
         .clipShape(RoundedRectangle(cornerRadius: 10))
     }
 }

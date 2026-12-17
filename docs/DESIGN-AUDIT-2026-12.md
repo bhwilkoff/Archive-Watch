@@ -103,9 +103,11 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] B27 Apple TV Settings: the rows run wider than the page title's margin. seen
 - [x] B28 Cast who play themselves read twice ("Ozzie Nelson / Ozzie Nelson"). seen
 - [x] B35 Android: Home is worked out from nothing at every launch, and a Google TV shows "Loading the archive…" for about four of its 8.5 seconds. Draw the last Home at once (saved to disk, Continue Watching read live), work out the next one behind it for the NEXT launch, and never swap it in front of the viewer. `rememberHomePayload`, HomeScreen.kt. measured
-- [ ] B36 One picture stands for every episode: 103 shows, 1,193 episodes (Lock-Up 73, Loretta
+- [x] B36 One picture stands for every episode: 103 shows, 1,193 episodes (Lock-Up 73, Loretta
   Young 57). An episode with a picture of its own file should show that; the show's own picture
   repeated says nothing. An episode with none sits 18 px lower than its neighbors (Flash Gordon).
+- [ ] B37 One episode filed twice in a season: 60 numbers used twice ("Failure" and "The Failure",
+  "Angry Men" and "The Angry Men" in Lock-Up; Annie Oakley E2 to E4; The Cisco Kid).
 - [x] B25 Android TV: Home took 16 to 30 s to appear on the Google TV and Channels as long (debug build; 6.3 s of it opening the catalog). Measure the release build before judging it. seen
 
 ### C. States and honesty
@@ -132,6 +134,15 @@ sizes or opacity steps. Each screen therefore made its own:
 - [x] D1 (run `tools/seed_from_live.py` again just before the build) The catalog bundled in every app still holds titles removed on copyright claims
   (The Pink Panther, Yojimbo). A new install shows them until its first download. Rebuild
   `seed.sqlite` from the live catalog and check it against the live one's hidden titles. seen
+
+### E. After this release is in the stores (owner, 2026-12-16)
+*"After you have finished the improvement of the other platforms and shipped their new versions,
+let's make sure all of these design, interface, and database updates are making an impact on the
+Roku app as well (doing a full design audit there as well). But, only after the current scope of
+work is complete, please. After the Roku audit should come a full web app audit as well."*
+- [ ] E1 Roku: the same full audit (surfaces, filters, buttons, player rescue, names, data). Not
+  before A to D are done and the Apple and Android versions are shipped.
+- [ ] E2 Web: the same, after E1 is shipped.
 
 ## Surfaces
 
@@ -512,3 +523,13 @@ when a person could use every control on it.
   Men") in tv-canonical, kept where two seasons are two shows. Seven Flash Gordon (1954) episodes
   wore the 2007 series' poster; the picture is refused by name. **Fixed only** until the next publish.
 - Twelve titles my earlier playback tests left in the Apple TV's history were removed by id.
+
+### Tick 29: an episode wears its own picture (B36, 1.52.6 and 1.52.7; tvOS-DESIGN §3.4a2)
+- 1,447 episodes that shared a picture or had none now show a frame of themselves; live, and
+  **seen** on the Apple TV, Google TV, Pixel and iPhone (Lock-Up, Flash Gordon, Four Star Playhouse).
+- 2,102 more are files in season folders inside one archive.org item, where the search for frames
+  never looked. The rule is fixed and tested; tv-canonical run 49953983397 fills them. **Fixed only**.
+- Apple TV: the play badge was cut off by 4:3 pictures, and cards stood at different heights. **Verified**.
+- An iPhone command with no test named ran the first five tests of the suite. The favorite it
+  pressed was put back, seen; each settings switch is pressed twice, so ends where it began, but the
+  test does not check that. The script now refuses to run without a name.
