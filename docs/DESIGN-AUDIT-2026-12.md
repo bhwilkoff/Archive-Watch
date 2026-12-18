@@ -199,7 +199,8 @@ work is complete, please. After the Roku audit should come a full web app audit 
   - [x] R25 Data, all apps: matches dated 1931 and later that do not explain their upload's name.
   - [x] R26 Data, all apps: 583 uploads under a third as long as the film they are matched to: pieces of it, or another film.
   - [x] R23 The Roku 2 XD still opens, browses and plays after all of it. seen
-  - [ ] R24 Release: 1.0.83 is packaged with its notes; the upload waits for the owner's word (asked 2026-12-17).
+  - [x] R24 Release: 1.0.83 uploaded 2026-12-17; analyses pass; the Schedule dialog waits for the owner's Submit.
+        Earliest publish January 5, 2027 (Roku's holiday blackout). shipped to the Dashboard, not submitted
 - **E2 The web** (archivewatch.org; docs/WEB-DESIGN.md; Chrome at 1440 and at phone width). First look 2026-12-17:
   - [x] W1 Home: the marquee's title ran off the edge only after the window changed width (my own resize); the
         carousel now keeps its slide. Category tiles keep their color: the look's rule allows it there. seen
@@ -984,4 +985,11 @@ when a person could use every control on it.
   play, where sync lives on each and how to remove it, and each device's own keys. Every statement is from the
   apps' code or docs; one I could not check (a long press on Apple TV) was left out. **Seen** locally.
 - Roku: both connected Chrome profiles still landed on Roku's sign-in page after that message. Not uploaded.
+- 9:10 PM: the owner had signed in on the SECOND connected Chrome profile ("Browser 2"); the first still showed
+  sign-in. Uploaded `P7b565b8021c91d19901a56f6bdd8e3a4.pkg` (minimum firmware already v15.1.0 b1). Static
+  analysis: 11 deprecation warnings (InitClientCertificates) and the AppDialog beacon warning, no errors. App
+  Behavior Analysis on a Roku Ultra 4660RW, 16.0.4: launch, deep linking, content play and screensaver all Pass.
+- Schedule publishing: every day of December 2026 and January 1 to 4 is blocked; the earliest is Tuesday,
+  January 5, 2027, 5:00 PM PT. Taken. Release notes typed (646 characters). The three checkboxes are unticked
+  and Submit is disabled: the owner's. The live version is 1.0.82 since December 12.
 
