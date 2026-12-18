@@ -228,8 +228,8 @@ work is complete, please. After the Roku audit should come a full web app audit 
         only inside its show still opens nothing: for the build after 1.0.83. seen
   - [x] W17 The TV layer: its focus, accessibility, QR, user-agent and Chromium 85 checks pass after every change
         (110 cases). Not looked at on a television.
-  - [ ] W18 Release: the site's tests run in a workflow now (`web-tests.yml`, 20 checks; the nine that drive a
-        browser are not in it). To do: confirm what is live, and PARITY.md's web cells.
+  - [x] W18 Release: the site's tests run in `web-tests.yml` (20 checks; nine browser-driven ones are not in it);
+        every change is live (seen on archivewatch.org); PARITY.md's web cells are written.
 - [ ] E2 Web: the same, after E1 is shipped. Its Keyword and Studio lists match text; the index now says
   exactly which titles carry each (columns 20 and 21), and its lists no longer name forms as themes.
 
@@ -967,3 +967,13 @@ when a person could use every control on it.
   my copy-plan change had left pointing at the wrong function (the behavior was intact).
 - The site names a playlist with the browser's own prompt() and confirms a delete with confirm(): plain, native,
   left as they are.
+
+### Tick 70, 2026-12-17: the web audit closes (W18)
+- archivewatch.org serves today's work: the Public Domain Day page and the collection cards **seen** on the live
+  site at 9:05 PM, and its script carries the copy plan, the cartoon rules and the A to Z rule.
+- PARITY.md: the web's four cells waiting on E2 are written, and Public Domain Day's.
+- **Open, all the owner's**: R24, Roku 1.0.83's upload (both Chrome profiles signed out of Roku, the owner said yes
+  at 4:45 PM); support.html, which speaks only of Apple TV (A, B or C asked). For a later build: a link to an
+  episode that lives only inside its show opens nothing on Roku; Cartoon Mode takes 10 s to fill on a Roku 2 XD;
+  the web's nine browser-driven tests are not in a workflow and two of them fail or hang.
+- The loop's schedule is removed: nothing is left that a tick can do without the owner.
