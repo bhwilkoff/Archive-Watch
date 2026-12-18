@@ -15,7 +15,7 @@
   const body = (film ? 'Film: ' + film + '\n' : '') +
     (where ? 'Seen in: ' + where + '\n' : '') + '\nWhat is wrong:\n';
   const subject = 'Archive Watch: something wrong with ' + (film || 'a film');
-  document.getElementById('report-email').href = 'mailto:ben@learningischange.com?subject=' +
+  document.getElementById('report-email').href = 'mailto:support@archivewatch.org?subject=' +
     encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 
   const gh = new URL('https://github.com/bhwilkoff/Archive-Watch/issues/new');
