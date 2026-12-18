@@ -1162,5 +1162,5 @@ a.person:focus-visible { outline: 2px solid var(--color-primary); outline-offset
 #search-episodes .btn-ghost { margin-top: 8px; }
 
 .shelf h2 .shelf-all { margin-left: 12px; font-size: 0.85rem; font-weight: 600; color: var(--text-dim); text-decoration: none; }
-.shelf h2 .shelf-all:hover, .shelf h2 .shelf-all:focus-visible { color: var(--text); text-decoration: underline; }
+.shelf h2 .shelf-all:hover, .shelf h2 .shelf-all:focus { color: var(--text); text-decoration: underline; }
 .mode-links { margin-bottom: 12px; }
