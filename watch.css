@@ -1175,3 +1175,5 @@ a.person:focus-visible { outline: 2px solid var(--color-primary); outline-offset
 .mode-links { margin-bottom: 12px; }
 
 .surprise-head button, .surprise-head .btn-ghost { white-space: nowrap; flex: none; }
+
+#details-archive { display: inline-block; margin: 4px var(--pad) 16px; }

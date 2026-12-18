@@ -217,11 +217,14 @@ work is complete, please. After the Roku audit should come a full web app audit 
   - [x] W10 Public Domain Day: Home's row has See All and leads in season; a page by year, 1930 back to 1923. seen
   - [x] W11 Channels, the guide, Arrange Channels, Create a Channel: looked at; only names changed. seen
   - [ ] W12 Library is looked at (Join a Room renamed); sync, playlists, a shared list and a room are not yet.
-  - [ ] W13 States: an unknown collection shows its raw id and nothing else; loading, empty, unreachable, not found.
+  - [x] W13 States: an unknown film, show, collection, playlist and an ended room each say so; an empty Browse offers
+        Clear Filters. seen
   - [x] W14 Phone width (390), nine pages: the filters are one row that scrolls; a card's words no longer show a
         third line's top. seen, in a frame
-  - [ ] W15 The static pages: a film's own page (/item/), About, Feeds, privacy, support, report.
-  - [ ] W16 A link to an episode that lives only inside its show (found on Roku).
+  - [x] W15 The static pages load and read cleanly. support.html speaks only of Apple TV and the Siri Remote, and is
+        every store's support link: the owner's words, asked 2026-12-17. seen
+  - [x] W16 A link to an episode opens and can play on the web, listed or inside its show. On Roku one that lives
+        only inside its show still opens nothing: for the build after 1.0.83. seen
   - [ ] W17 The TV layer (webOS, Tizen) still stands after each change.
   - [ ] W18 Release: the service worker's version, and what is live.
 - [ ] E2 Web: the same, after E1 is shipped. Its Keyword and Studio lists match text; the index now says
@@ -945,3 +948,10 @@ when a person could use every control on it.
   after the look). A real phone has not been used: the frame is Chrome's engine at a phone's width.
 - Channels on a desktop: the guide, Create a Channel and Arrange Channels open and read right. **Seen**.
 - The loop's last three ticks could not check store reviews or Roku more than once: Roku is still signed out.
+
+### Tick 68, 2026-12-17: the web's missing things, episode links and static pages (W13, W15, W16)
+- Opened in Chrome: an episode listed on the web and one that lives only in its show (both have Play), a film
+  that does not exist ("Not in Archive Watch", with the way to archive.org, which stood against the left edge
+  and has a margin now), a playlist that does not exist (Library), a room that has ended. All say what happened.
+- support, report, takedown, privacy and terms load and read cleanly at desktop width.
+- Open: W12 (sync, playlists, a shared list, a room), W17 (the TV layer), W18 (tests in a workflow, what is live).
