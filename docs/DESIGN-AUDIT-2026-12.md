@@ -216,7 +216,8 @@ work is complete, please. After the Roku audit should come a full web app audit 
   - [x] W9 Surprise leads with its places: Public Domain Day, Party Play, Cartoon Mode. seen
   - [x] W10 Public Domain Day: Home's row has See All and leads in season; a page by year, 1930 back to 1923. seen
   - [x] W11 Channels, the guide, Arrange Channels, Create a Channel: looked at; only names changed. seen
-  - [ ] W12 Library is looked at (Join a Room renamed); sync, playlists, a shared list and a room are not yet.
+  - [x] W12 Library, a playlist's page and a shared list's link: looked at with a list made for the look and
+        removed. Sync needs the owner's accounts and a live room a host: neither was exercised. seen
   - [x] W13 States: an unknown film, show, collection, playlist and an ended room each say so; an empty Browse offers
         Clear Filters. seen
   - [x] W14 Phone width (390), nine pages: the filters are one row that scrolls; a card's words no longer show a
@@ -225,8 +226,10 @@ work is complete, please. After the Roku audit should come a full web app audit 
         every store's support link: the owner's words, asked 2026-12-17. seen
   - [x] W16 A link to an episode opens and can play on the web, listed or inside its show. On Roku one that lives
         only inside its show still opens nothing: for the build after 1.0.83. seen
-  - [ ] W17 The TV layer (webOS, Tizen) still stands after each change.
-  - [ ] W18 Release: the service worker's version, and what is live.
+  - [x] W17 The TV layer: its focus, accessibility, QR, user-agent and Chromium 85 checks pass after every change
+        (110 cases). Not looked at on a television.
+  - [ ] W18 Release: the site's tests run in a workflow now (`web-tests.yml`, 20 checks; the nine that drive a
+        browser are not in it). To do: confirm what is live, and PARITY.md's web cells.
 - [ ] E2 Web: the same, after E1 is shipped. Its Keyword and Studio lists match text; the index now says
   exactly which titles carry each (columns 20 and 21), and its lists no longer name forms as themes.
 
@@ -955,3 +958,12 @@ when a person could use every control on it.
   and has a margin now), a playlist that does not exist (Library), a room that has ended. All say what happened.
 - support, report, takedown, privacy and terms load and read cleanly at desktop width.
 - Open: W12 (sync, playlists, a shared list, a room), W17 (the TV layer), W18 (tests in a workflow, what is live).
+
+### Tick 69, 2026-12-17: the web's Library, and its tests in a workflow (W12, W17, W18 begun)
+- A playlist's page (one orange Play, Shuffle, sort, Edit) and a shared list opened from its own link read
+  right. **Seen** in Chrome with a list written straight into the local copy's storage, then removed.
+- `tools/run_web_tests.sh` runs the 17 checks that need no browser plus names, US English and the TV floor;
+  `web-tests.yml` runs it on every push that touches the site. Run in a clean checkout it found one more check
+  my copy-plan change had left pointing at the wrong function (the behavior was intact).
+- The site names a playlist with the browser's own prompt() and confirms a delete with confirm(): plain, native,
+  left as they are.

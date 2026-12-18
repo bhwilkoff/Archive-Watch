@@ -55,8 +55,9 @@ check(onended.indexOf('c?.list') > -1 && onended.indexOf('c?.list') < onended.in
   'a list ends before the chooser, whose autoplay would carry on past it');
 check(!/Prefs\.autoplay/.test(onended.slice(0, onended.indexOf('this.showEndCard()'))),
   'the queue never asks the Autoplay setting');
-const noPicture = src.slice(src.indexOf('async noPicture('), src.indexOf('recover(kind) {'));
-check(/persist, muted, list,/.test(noPicture), 'moving to a copy with a picture stays in the list');
+// Every move to another copy goes through switchCopy, which noPicture calls.
+const noPicture = src.slice(src.indexOf('switchCopy(c, alt, startAt) {'), src.indexOf('recover(kind) {'));
+check(/persist, muted, list,/.test(noPicture) && /this\.switchCopy\(c, alt/.test(noPicture), 'moving to a copy with a picture stays in the list');
 const choose = src.slice(src.indexOf('async chooseCopy(v)'), src.indexOf('get autoplay() { return Prefs'));
 check(/queue: c\.queue/.test(choose) && /list: c\.list/.test(choose), 'choosing a copy mid-film stays in the list');
 check((src.match(/queueIndex: c\.queueIndex \+|queueIndex: queueIndex \+ 1/g) || []).length === 0,
