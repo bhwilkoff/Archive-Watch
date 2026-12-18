@@ -36,7 +36,7 @@ FULL_CATALOG = REPO / "catalog.json"
 SEED_CATALOG = REPO / "ArchiveWatch" / "ArchiveWatch" / "catalog.json"
 
 COLLECTION = "https://www.loc.gov/collections/national-screening-room/"
-UA = "ArchiveWatch-LoC/1.0 (https://github.com/bhwilkoff/Archive-Watch; learningischange.com)"
+UA = "ArchiveWatch-LoC/1.0 (https://github.com/bhwilkoff/Archive-Watch; support@archivewatch.org)"
 PD_YEAR_CUTOFF = 1930
 
 

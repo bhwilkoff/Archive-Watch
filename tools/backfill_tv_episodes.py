@@ -45,7 +45,7 @@ FULL_CATALOG = REPO / "catalog.json"
 SEED_CATALOG = REPO / "ArchiveWatch" / "ArchiveWatch" / "catalog.json"
 
 ADV_SEARCH   = A.ADV_SEARCH
-UA = "ArchiveWatch-TVBackfill/1.0 (https://github.com/bhwilkoff/Archive-Watch; learningischange.com)"
+UA = "ArchiveWatch-TVBackfill/1.0 (https://github.com/bhwilkoff/Archive-Watch; support@archivewatch.org)"
 
 # Shared Archive helpers.
 archive_meta = A.archive_meta

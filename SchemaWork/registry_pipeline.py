@@ -141,7 +141,7 @@ LOC_COLLECTIONS = [
 ]
 
 USER_AGENT = (
-    "VideoWorkRegistry/1.0 (learningischange.com) python-requests"
+    "VideoWorkRegistry/1.0 (support@archivewatch.org) python-requests"
 )
 
 # ---------------------------------------------------------------------------

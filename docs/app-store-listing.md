@@ -113,7 +113,7 @@ This beta is for trying the new Live Channels guide, building your own channels,
 - **Sign-in required to review?** No. Browsing + playback work fully signed-out.
 - **Demo account:** Not needed (no accounts; Sign in with Apple is optional and
   uses the reviewer's own Apple ID).
-- **Contact:** Ben Wilkoff · ben@learningischange.com
+- **Contact:** Ben Wilkoff · support@archivewatch.org
 - **Notes:**
 ```
 All content is public domain, streamed directly from the Internet Archive (archive.org). The app has no backend and collects no user data. Sign in with Apple is optional and only syncs the user's own favorites/watch-progress to their private iCloud (we have no access). Some archival streams can be slow or briefly unavailable on the source side — retry or pick another title.
@@ -269,7 +269,7 @@ Export compliance is declared in-binary (ITSAppUsesNonExemptEncryption = false; 
 ```
 
 - **Sign-in required to review?** No. Demo account: not needed.
-- **Contact:** Ben Wilkoff · ben@learningischange.com
+- **Contact:** Ben Wilkoff · support@archivewatch.org
 
 ## App Privacy (unchanged answer, updated rationale)
 **Data Not Collected** still holds: no backend, no analytics. CloudKit sync is

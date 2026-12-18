@@ -54,7 +54,7 @@ def search_page(query, page, rows=200):
         params.append(("fl[]", f))
     url = "https://archive.org/advancedsearch.php?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(
-        url, headers={"User-Agent": "ArchiveWatch-discovery (ben@learningischange.com)"})
+        url, headers={"User-Agent": "ArchiveWatch-discovery (support@archivewatch.org)"})
     for attempt in range(4):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:

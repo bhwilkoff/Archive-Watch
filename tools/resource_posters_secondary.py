@@ -72,7 +72,7 @@ REPO = Path(__file__).resolve().parent.parent
 CATALOG = REPO / "catalog.json"
 SECRETS = REPO / "Secrets.xcconfig"
 
-UA = "ArchiveWatch-secondary-posters/1.0 (https://github.com/bhwilkoff/Archive-Watch; learningischange.com)"
+UA = "ArchiveWatch-secondary-posters/1.0 (https://github.com/bhwilkoff/Archive-Watch; support@archivewatch.org)"
 SPARQL = "https://query.wikidata.org/sparql"
 WD_API = "https://www.wikidata.org/w/api.php"
 ENWIKI_API = "https://en.wikipedia.org/w/api.php"

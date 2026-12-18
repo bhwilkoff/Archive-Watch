@@ -172,7 +172,7 @@ free movies, cinema, film noir, animation, documentary, Internet Archive
 served catalog entirely on this platform — the index a TV reads never contains
 them (Decision 105), so there is nothing to un-hide.
 
-**Support:** archivewatch.org/support · **Privacy:** archivewatch.org/privacy ·
+**Support:** https://archivewatch.org/support.html · **Privacy:** https://archivewatch.org/privacy.html ·
 **Terms:** archivewatch.org/terms
 
 **Screenshots:** Home, Browse, a title page, Channels, and playback. Samsung's

@@ -41,7 +41,7 @@ SEED_CATALOG = REPO / "ArchiveWatch" / "ArchiveWatch" / "catalog.json"
 CANDIDATES   = REPO / "shared" / "editorial" / "discovery_candidates.json"
 
 SPARQL = "https://query.wikidata.org/sparql"
-UA = "ArchiveWatch-Discovery/1.0 (https://github.com/bhwilkoff/Archive-Watch; learningischange.com)"
+UA = "ArchiveWatch-Discovery/1.0 (https://github.com/bhwilkoff/Archive-Watch; support@archivewatch.org)"
 
 # US public-domain publication cutoff. Works published before this year are
 # PD by age alone (rolls forward every Jan 1: <1929 in 2025, <1930 in 2026).

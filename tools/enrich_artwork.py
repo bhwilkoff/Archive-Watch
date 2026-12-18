@@ -86,7 +86,7 @@ FANART_API     = "https://webservice.fanart.tv/v3/movies"
 OMDB_API       = "https://www.omdbapi.com/"
 AAPB_THUMB_TPL = "https://s3.amazonaws.com/americanarchive.org/thumbnail/{id}.jpg"
 TVMAZE_API     = "https://api.tvmaze.com"
-USER_AGENT = "ArchiveWatch-Enrichment/1.0 (learningischange.com) python-requests"
+USER_AGENT = "ArchiveWatch-Enrichment/1.0 (support@archivewatch.org) python-requests"
 
 
 # ---------------------------------------------------------------------------

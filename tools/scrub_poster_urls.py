@@ -30,7 +30,7 @@ from urllib.parse import urlparse
 
 import requests
 
-UA = "ArchiveWatch-Scrubber/1.0 (learningischange.com) python-requests"
+UA = "ArchiveWatch-Scrubber/1.0 (support@archivewatch.org) python-requests"
 TIMEOUT = 10
 
 SCRUB_HOSTS = {
