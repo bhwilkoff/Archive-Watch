@@ -2973,45 +2973,96 @@
   /* ---------------------------------------------------------------- *
    * Cartoon Mode — kid-leaning animation surface (PARITY §5)          *
    * ---------------------------------------------------------------- */
-  const CARTOON_CHARACTERS = [
-    ['Popeye', ['popeye']], ['Betty Boop', ['betty boop']],
-    ['Porky Pig', ['porky']], ['Mr. Magoo', ['magoo']],
-    ['Looney Tunes', ['looney']], ['Felix the Cat', ['felix']],
-    ['Daffy Duck', ['daffy']], ['Bosko', ['bosko']],
-    ['Mighty Mouse', ['mighty mouse']], ['Casper', ['casper']],
-    ['Superman', ['superman']], ['Little Lulu', ['little lulu']],
-  ];
+  // --- cartoon rules ---
+  /** Cartoon Mode's rows and its children's rule, every app's (KidsContent.swift,
+   *  CartoonMode.kt, Roku's cartoonGroups). A character is matched anywhere in the
+   *  title and search text; a theme's words only whole ("car" is in "Oscar"). */
+  const CartoonRules = {
+    GROUPS: [
+      ['Popeye', { any: ['popeye'] }], ['Betty Boop', { any: ['betty boop'] }],
+      ['Porky Pig', { any: ['porky'] }], ['Mr. Magoo', { any: ['magoo'] }],
+      ['Looney Tunes', { any: ['looney'] }], ['Felix the Cat', { any: ['felix'] }],
+      ['Daffy Duck', { any: ['daffy'] }], ['Bosko', { any: ['bosko'] }],
+      ['Mighty Mouse', { any: ['mighty mouse'] }], ['Casper', { any: ['casper'] }],
+      ['Mickey Mouse', { any: ['mickey mouse'] }], ['Superman', { any: ['superman'] }],
+      ['Little Lulu', { any: ['little lulu'] }], ['Gulliver', { any: ['gulliver'] }],
+      ['Gerald McBoing-Boing', { any: ['mcboing'] }], ['Bimbo', { any: ['bimbo'] }],
+      ['Funny Animals', { words: ['mouse', 'cat', 'dog', 'rabbit', 'bear', 'duck', 'pig', 'fox', 'squirrel'] }],
+      ['Sing-Along', { words: ['song', 'music', 'sing', 'musical', 'jazz', 'band', 'melody'] }],
+      ['Fairy Tales', { words: ['fairy', 'tale', 'prince', 'princess', 'king', 'queen', 'castle', 'giant', 'witch'] }],
+      ['Under the Sea', { words: ['sea', 'ocean', 'fish', 'underwater', 'mermaid', 'whale', 'pirate', 'sailor'] }],
+      ['Space & Robots', { words: ['space', 'rocket', 'planet', 'moon', 'robot', 'mars', 'martian', 'future'] }],
+      ['Spooky Fun', { words: ['ghost', 'spooky', 'haunted', 'skeleton', 'goblin'] }],
+      ['Holidays', { words: ['christmas', 'santa', 'holiday', 'new year', 'easter', 'halloween'] }],
+      ['Things That Go', { words: ['car', 'auto', 'airplane', 'plane', 'train', 'truck', 'race'] }],
+      ['Big Adventures', { words: ['adventure', 'jungle', 'island', 'treasure', 'explorer', 'safari'] }],
+      ['1930s Toons', { decade: 1930 }], ['1940s Toons', { decade: 1940 }], ['1950s Toons', { decade: 1950 }],
+    ],
+    // Nothing frightening, and none of archive.org's health and sex-education films,
+    // which are typed as animation too.
+    NEVER: [' horror ', ' war ', ' wars ', ' nightmare', ' death', ' ghost story', ' macabre', ' sex ',
+            ' contracept', ' birth control', ' reproduction', ' venereal', ' puberty', ' menstruat'],
+    text(r) { return ' ' + `${r[1] || ''} ${r[6] || ''} ${r[13] || ''}`.toLowerCase().replace(/[^a-z]+/g, ' ') + ' '; },
+    /** Index rows fit for the page: animation with professional art that may be recommended. */
+    pool(rows, pro, rec) {
+      return rows.filter(r => r[3] === 'animation' && pro(r) && rec(r))
+        .map(r => ({ r, t: CartoonRules.text(r) }))
+        .filter(x => !CartoonRules.NEVER.some(w => x.t.includes(w)));
+    },
+    holds(x, g) {
+      if (g.any) return g.any.some(w => x.t.includes(w));
+      if (g.words) return g.words.some(w => x.t.includes(` ${w} `) || x.t.includes(` ${w}s `));
+      return x.r[2] >= g.decade && x.r[2] < g.decade + 10;
+    },
+    /** [name, rows]: a character needs three films, a theme or a decade six. */
+    shelves(pool) {
+      return CartoonRules.GROUPS.map(([name, g]) => [name, pool.filter(x => CartoonRules.holds(x, g)).map(x => x.r), g])
+        .filter(([, rows, g]) => rows.length >= (g.any ? 3 : 6)).map(([name, rows]) => [name, rows.slice(0, 20)]);
+    },
+    /** Play All: mostly color, as on every app (index column 14). */
+    lineup(pool, shuffle, n) {
+      const old = r => r[2] > 0 && r[2] < 1930;
+      const color = shuffle(pool.filter(x => x.r[14] === 'c' || (x.r[14] !== 'b' && !old(x.r))).map(x => x.r));
+      const rest = shuffle(pool.filter(x => !(x.r[14] === 'c' || (x.r[14] !== 'b' && !old(x.r)))).map(x => x.r));
+      return shuffle(color.concat(rest.slice(0, Math.max(3, Math.floor(color.length * 0.15))))).slice(0, n);
+    },
+  };
+  // --- end cartoon rules ---
 
   const Cartoons = {
     rendered: false,
     async render() {
       if (this.rendered) return;
       this.rendered = true;
-      // Marathon plays the channel-pools cartoon pool (color-emphasized,
-      // URLs baked) — the web twin of the apps' marathon lineup.
+      const pool = CartoonRules.pool(Data.rows, r => Data.isPro(r), r => Data.rec(r));
+      // Play All is a lineup like Party Play, with sound: nothing is written to
+      // Continue Watching, and each film's file is found as its turn comes.
+      $('cartoons-marathon').hidden = !pool.length;
       $('cartoons-marathon').onclick = async () => {
-        const pools = await ChannelsView.loadPools();
-        const cartoon = pools?.channels?.find(c => c.id === 'cartoon');
-        if (!cartoon) return;
-        const queue = shuffle(cartoon.programs).map(p =>
-          ({ id: p[0], title: `${p[1]} · Cartoon Mode`, url: p[3] }));
-        if (queue.length) Player.start({ ...queue[0], queue, queueIndex: 0, persist: false,
-                                        lineup: 'marathon' });
+        const queue = CartoonRules.lineup(pool, shuffle, 60).map(r => ({ id: r[0], title: r[1] }));
+        for (let i = 0; i < Math.min(queue.length, 6); i++) {
+          const url = await Player.urlFor(queue[i].id);
+          if (url) {
+            Player.start({ ...queue[i], url, queue, queueIndex: i, persist: false, lineup: 'marathon' });
+            return;
+          }
+        }
       };
       const host = $('cartoons-shelves');
-      host.replaceChildren();          // a catalog reload renders it afresh
-      const animation = Data.rows.filter(r => r[3] === 'animation' && Data.rec(r));
-      for (const [name, terms] of CARTOON_CHARACTERS) {
-        const rows = animation.filter(r =>
-          terms.some(t => r[1].toLowerCase().includes(t))).slice(0, 20);
-        if (rows.length < 4) continue;
+      host.replaceChildren(...CartoonRules.shelves(pool).map(([name, rows]) => {
         const sec = document.createElement('section');
         sec.className = 'shelf';
         const h = document.createElement('h2'); h.textContent = name;
         const rail = document.createElement('div'); rail.className = 'shelf-row';
         rail.append(...rows.map(card));
         sec.append(h, rail);
-        host.append(sec);
+        return sec;
+      }));
+      if (!pool.length) {
+        const p = document.createElement('p');
+        p.className = 'muted';
+        p.textContent = Categories.hidden.has('animation') ? 'Animation is hidden in About.' : 'No cartoons could be loaded.';
+        host.append(p);
       }
     },
   };

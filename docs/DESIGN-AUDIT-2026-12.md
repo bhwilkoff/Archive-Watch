@@ -212,8 +212,8 @@ work is complete, please. After the Roku audit should come a full web app audit 
   - [x] W5 A show's page: Play first (Resume, or the next, or the first), Season 1 leads, Specials after. seen
   - [x] W6 Search: the show leads; episodes follow the films and shows, five at a time. seen
   - [x] W7 A film's page: a director who acts stands once; another copy when one fails (WEB-DESIGN §5.9). seen
-  - [ ] W8 Cartoon Mode: half its tiles have no picture; a written line under the heading; the shared lists and
-        children's rule; Play All.
+  - [ ] W8 Cartoon Mode: the shared lists, the children's rule, professional art only and Play All from the page's own
+        pool are built and tested (`test_web_cartoons.mjs`); NOT yet looked at in a browser.
   - [ ] W9 Surprise is twelve picks and a Re-roll: no Public Domain Day, Party Play, Cartoon Mode or wall from it.
   - [ ] W10 Public Domain Day: a row on Home; the page by year.
   - [ ] W11 Channels, the guide, Arrange, New channel.
@@ -923,3 +923,9 @@ when a person could use every control on it.
 - Cops listed Buster Keaton as director and again in the cast; once now. **Seen**.
 - PARITY: the web's row for Decision 194 is to be written with W18.
 - Roku: still signed out at 5:15 PM.
+
+### Tick 65, 2026-12-17: the web's Cartoon Mode (W8, fixed only)
+- `CartoonRules` in watch.js: every app's characters, themes and decades, nothing frightening and no health or
+  sex-education film, professional art only (the tiles with no picture), Play All from the same pool. 7/7 in
+  `test_web_cartoons.mjs`. Stopped at the usage limit before a look in Chrome: W8 stays open for that.
+- Roku: still signed out at 5:25 PM. `_frame.html` (untracked) and a local server on port 8777 are mine.
