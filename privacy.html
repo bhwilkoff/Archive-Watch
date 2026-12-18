@@ -19,7 +19,7 @@
 
   <main class="legal-main">
     <h2>Privacy Policy</h2>
-    <p class="updated">Last updated: October 1, 2026</p>
+    <p class="updated">Last updated: December 17, 2026</p>
 
     <p>
       Archive Watch is a free app for Apple TV, iPhone, iPad, Mac, Android,
@@ -30,6 +30,10 @@
       server features exist, all described below: the website&rsquo;s
       aggregate counter, Watch Together rooms, and the feeds for other players
       and AI assistants. None of them stores anything about who you are.
+      The one thing we keep that is tied to a person is the details someone
+      types into a removal request, described below. If you choose to sign in
+      so your library follows you between devices, that copy lives in your own
+      iCloud or Google Drive, not with us.
     </p>
     <p>
       Archive Watch is made and operated by <strong>Learning is Change,
@@ -46,6 +50,15 @@
       never send us information about you or how you use them. The only thing
       an app ever sends our server is a Watch Together room&rsquo;s playback
       position, and only if you open or join a room (see below).
+    </p>
+    <p>
+      The stores that carry the apps do keep their own records, under their own
+      policies, and give us totals with no names in them: how many people
+      downloaded the app, how many crashes there were and where in the app, the
+      ratings and reviews people chose to leave, and, for Roku, usage and crash
+      totals for the channel. Those come from Apple, Google Play, Amazon, and
+      Roku, not from anything inside the apps. Google Search
+      Console likewise tells us how many searches led to archivewatch.org.
     </p>
     <p>
       <strong>The website keeps one counter</strong>, described immediately
@@ -132,24 +145,72 @@
       <li><strong>Signing in to YouTube or Twitch</strong> happens on
         Google&rsquo;s or Twitch&rsquo;s own sign-in page, in a system sign-in
         window. Those pages may set their own cookies under their own privacy
-        policies; Archive Watch cannot read them.</li>
+        policies; Archive Watch cannot read them. The same is true of the
+        Google and Apple sign-in pages you may use for sync.</li>
     </ul>
 
-    <h3>Optional Sign in with Apple &amp; iCloud sync</h3>
+    <h3>Optional sign-in and sync: iCloud and Google Drive</h3>
     <p>
       Signing in is entirely optional. Browsing and playback work fully without
-      an account. If you choose to <strong>Sign in with Apple</strong>, it is
-      used only to sync your own Favorites, playlists, and watch progress across
-      the Apple TVs in your household, using your personal
-      <strong>iCloud private database</strong>. That data lives in your own
-      iCloud account — we have no access to it. The name and email associated
-      with your Apple ID are handled by Apple and are never sent to us.
+      an account, and the Roku app has no sign-in to sync at all. If you
+      choose to sign in, it is used only to sync your own Favorites, playlists,
+      custom channels, and watch progress, and the marks that record what you
+      deleted so a deletion reaches your other devices. Those marks are
+      kept for 90 days.
+    </p>
+    <ul>
+      <li><strong>Apple TV, iPhone, iPad, and Mac</strong> use
+        <strong>Sign in with Apple</strong> and your personal
+        <strong>iCloud private database</strong>. That data lives in your own
+        iCloud account &mdash; we have no access to it. The name and email
+        associated with your Apple ID are handled by Apple and are never sent
+        to us.</li>
+      <li><strong>Android and Google TV</strong> use
+        <strong>Sign in with Google</strong> and one small file in your own
+        <strong>Google Drive</strong>, in the hidden app-data folder that only
+        Archive Watch can open. The only Google permission requested is
+        <code>https://www.googleapis.com/auth/drive.appdata</code>, which cannot
+        see any of your other Drive files. The app holds the sign-in token in
+        memory and keeps only a note that sync is on. The Fire TV app has no
+        Google sign-in.</li>
+      <li><strong>The website</strong> can use either. Sign in with Google
+        loads Google&rsquo;s sign-in script, only when you press the button, and
+        the same one Drive file is used. Sign in with Apple loads
+        Apple&rsquo;s CloudKit script from <code>cdn.apple-cloudkit.com</code>
+        when you open Library, and uses the same iCloud database as the Apple
+        apps. Your browser keeps a note that you signed in, in its local
+        storage, and the website holds the Google token in memory only. Signed
+        into both, the website merges the two copies.</li>
+    </ul>
+    <p>
+      Either way the data goes between your device and your own iCloud or
+      Google account, and nowhere else. No server of ours receives it. Google
+      and Apple handle it under their own privacy policies.
     </p>
     <p>
-      You can remove this synced data at any time from
-      <strong>Settings &rarr; Account &rarr; Delete Account</strong> in the app,
-      which deletes your records from your iCloud private database and signs you
-      out.
+      <strong>Deleting it.</strong> On Apple TV, iPhone, iPad, and Mac,
+      <strong>Settings &rarr; Account &rarr; Delete Account</strong> deletes your
+      records from your iCloud private database and signs you out. On Android,
+      Google TV, and the website, Sign out stops syncing and forgets the
+      sign-in on that device; the file stays in your Google Drive until you
+      delete it, which only you can do, from Google Drive&rsquo;s Manage apps
+      settings, or until you revoke Archive Watch&rsquo;s access in your Google
+      account. The full list of ways to delete is on the
+      <a href="support.html#delete-data">support page</a>.
+    </p>
+
+    <h3>Optional subtitle account: OpenSubtitles</h3>
+    <p>
+      In the Apple and Android apps you can connect your own free
+      OpenSubtitles account to search for subtitles for a film. This is
+      optional and off until you do it. The app asks OpenSubtitles to sign you
+      in with the username and password you typed, and sends OpenSubtitles the
+      film&rsquo;s IMDb number so it can find subtitles. Your username and
+      password are kept on your device, in the Apple Keychain or in
+      Keystore-encrypted storage on Android, so the app can sign in again
+      without asking; they are never sent to us. Disconnect in Settings and
+      they are removed from the device. OpenSubtitles handles your account under
+      its own privacy policy.
     </p>
 
     <h3>Watch Together Studio: connecting a YouTube or Twitch account</h3>
@@ -234,8 +295,9 @@
         test in our build checks every error path for it before each
         release.</li>
       <li><strong>Nothing is logged about you.</strong> Archive Watch has no
-        analytics, no crash reporting service and no telemetry, on any
-        platform. Your channel name, your token and your viewers&rsquo; chat
+        analytics, no crash reporting software of its own and no telemetry, on
+        any platform. The stores report crashes to us as totals, described
+        above. Your channel name, your token and your viewers&rsquo; chat
         messages are never recorded anywhere outside your device.</li>
       <li><strong>The video itself goes straight to the platform.</strong> Your
         camera, your microphone and the film are encoded on your own device and
@@ -382,11 +444,23 @@
       <li><a href="https://www.themoviedb.org" rel="noopener">The Movie Database (TMDb)</a> (posters, cast, synopses)</li>
       <li>Wikidata and Wikimedia Commons (fallback metadata and images)</li>
       <li>The Library of Congress (fallback imagery)</li>
+      <li>GitHub, which hosts archivewatch.org and the catalog database the
+        Apple and Android apps download from time to time.</li>
     </ul>
     <p>
       These requests carry only what any internet request carries (such as your
       IP address) and are handled by those services under their own privacy
       policies. Archive Watch sends them no information that identifies you.
+    </p>
+    <p>
+      <strong>Sending a film to a television.</strong> In Chrome and other
+      Chromium browsers, the website loads Google&rsquo;s Cast library from
+      <code>gstatic.com</code> each time it opens, so Google sees that request
+      whether or not you use Cast. If you cast, the film&rsquo;s address goes to
+      your Chromecast or Google TV through Google Cast, and its receiver page
+      is served from archivewatch.org. AirPlay and SharePlay are Apple&rsquo;s;
+      Archive Watch gives them the film&rsquo;s identity so everyone in a
+      SharePlay session plays the same film, and nothing is sent to us.
     </p>
 
     <h3>Children</h3>
@@ -403,14 +477,15 @@
 
     <h3>Contact</h3>
     <p>
-      Questions about privacy? Email
-      <a href="mailto:ben@learningischange.com">ben@learningischange.com</a>.
+      Questions about privacy, or a request to delete what we hold about you?
+      Email <a href="mailto:support@archivewatch.org">support@archivewatch.org</a>.
     </p>
   </main>
 
   <footer class="legal-footer">
     Archive Watch — a free, non-commercial labor of love.
-    <a href="support.html">Support</a>
+    <a href="support.html">Support</a> ·
+    <a href="terms.html">Terms</a>
   </footer>
 
 </body>
