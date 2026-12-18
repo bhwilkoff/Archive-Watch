@@ -1407,6 +1407,24 @@
         sec.append(rail);
         return sec;
       };
+      // Public Domain Day: this year's class, with the way to every class. From
+      // December 26 to January 8 it leads the page (owner, 2026-12-16).
+      const pdRow = () => {
+        const y = PublicDomainDay.currentClass();
+        const pd = shuffle(Data.rows.filter(r =>
+          r[2] === y && Data.isPro(r) && Data.isFilm(r) && Data.plays(r) && Data.rec(r) && !used.has(dedupKey(r)))).slice(0, 16);
+        if (pd.length < 6) return;
+        pd.forEach(r => used.add(dedupKey(r)));
+        const sec = shelfSection('Public Domain Day', PublicDomainDay.rowSubtitle(y), pd);
+        const all = document.createElement('a');
+        all.className = 'shelf-all';
+        all.href = `#/browse?pd=${y}`;
+        all.textContent = 'See All';
+        sec.querySelector('h2')?.append(all);
+        host.append(sec);
+      };
+      const pdLeads = PublicDomainDay.isSeason() || /[?&]pdseason\b/.test(location.search);
+      if (pdLeads) pdRow();
       host.append(this.categoryTiles());
       // Featured shelves in the CANONICAL Apple-TV order (not featured.json file order) — owner
       // 2026-06-29 shelf parity. Ids absent from the catalog are skipped.
@@ -1456,14 +1474,7 @@
         gems.forEach(r => used.add(dedupKey(r)));
         host.append(shelfSection('Hidden Gems', 'Lovingly restored, rarely watched', gems));
       }
-      // Public Domain Day: this year's newly-free class, year - 96 (Decision 137).
-      const pdYear = new Date().getFullYear() - 96;
-      const pd = shuffle(Data.rows.filter(r =>
-        r[2] === pdYear && Data.isPro(r) && Data.isFilm(r) && Data.plays(r) && Data.rec(r) && !used.has(dedupKey(r)))).slice(0, 16);
-      if (pd.length >= 6) {
-        host.append(shelfSection('Public Domain Day',
-          `Published in ${pdYear}, public domain since January 1`, pd));
-      }
+      if (!pdLeads) pdRow();
       // Director shelves, the apps' topDirectors rule: a director with at
       // least 3 qualifying films, the top 4 by count then name, titled
       // "Directed by X" as on iOS/macOS.
@@ -1913,7 +1924,7 @@
         : Remembered.get(SortRules.key(surface), SortRules.BROWSE, SortRules.defaultSort(surface));
       // A theme or a studio is the index's own column (21, 22: places in the facet
       // lists), so a choice finds what was tagged with it and not text that mentions it.
-      const f = { type, decade, len, genre: q.get('genre') || '', collection: q.get('collection') || '',
+      const f = { type, decade, len, genre: q.get('genre') || '', collection: q.get('collection') || '', pd: q.get('pd') || '',
                   kw: (q.get('kw') || '').toLowerCase(), studio: (q.get('studio') || '').toLowerCase() };
       this.filtered = SortRules.sortRows(Data.rows.filter(r => this.passes(r, f, '')), sort);
       this.controls(f, sort);
@@ -1922,7 +1933,7 @@
       const noun = type === 'tv-series' ? 'show' : 'title';
       $('browse-count').textContent = `${n.toLocaleString()} ${noun}${n === 1 ? '' : 's'}`;
       $('browse-empty').hidden = n > 0;
-      $('browse-clear').href = f.collection ? `#/browse?collection=${encodeURIComponent(f.collection)}`
+      $('browse-clear').href = f.pd ? `#/browse?pd=${encodeURIComponent(f.pd)}` : f.collection ? `#/browse?collection=${encodeURIComponent(f.collection)}`
         : type ? `#/browse?type=${encodeURIComponent(type)}` : '#/browse';
       this.heading(f);
       this.shown = 0;
@@ -1948,7 +1959,8 @@
       const lenTest = (LENGTHS.find(l => l[0] === f.len) || [])[2];
       // A collection is every kind it holds; the type chips are for the whole catalog.
       const kind = f.collection ? Collections.holds(r, f.collection) : Data.matchesCategory(r, f.type);
-      return kind &&
+      // A class of Public Domain Day: its year, and only what may be recommended.
+      return kind && (skip === 'pd' || !f.pd || (r[2] === Number(f.pd) && Data.rec(r))) &&
         (skip === 'decade' || !f.decade || (r[2] && Math.floor(r[2] / 10) * 10 === Number(f.decade))) &&
         (skip === 'len' || !lenTest || lenTest(r[17] || 0)) &&
         (skip === 'genre' || !f.genre || String(r[13] || '').split('|').includes(f.genre)) &&
@@ -1960,8 +1972,9 @@
     async heading(f) {
       const title = $('browse-title'), blurb = $('browse-blurb');
       $('browse-type-chips').hidden = !!f.collection;
-      title.textContent = 'Browse';
-      blurb.hidden = true;
+      title.textContent = f.pd ? 'Public Domain Day' : 'Browse';
+      blurb.textContent = f.pd ? PublicDomainDay.sentence(Number(f.pd)) : '';
+      blurb.hidden = !f.pd;
       if (!f.collection) return;
       title.textContent = '';
       const m = ((await Collections.loadMeta()) || []).find(x => x.id === f.collection);
@@ -2029,11 +2042,21 @@
         const n = tally(rows, r => (r[13] ? String(r[13]).split('|') : []));
         return [...n].map(([g, c]) => ({ value: g, label: g, n: c })).sort(byCount);
       });
+      // The classes, newest first, each with how many of its works are here.
+      if (f.pd) {
+        this.fill($('browse-year'), 'Every year', f, 'pd', rows => {
+          const n = tally(rows, r => (r[2] && Data.rec(r) ? [r[2]] : []));
+          return PublicDomainDay.classes().map(y => ({ value: String(y), label: String(y), n: n.get(y) || 0 }));
+        });
+        $('browse-year').options[0].remove();
+        $('browse-year').value = f.pd;
+      } else $('browse-year').hidden = true;
       this.fill($('browse-decade'), 'All decades', f, 'decade', rows => {
         const n = tally(rows, r => (r[2] >= 1890 && r[2] <= 2029 ? [Math.floor(r[2] / 10) * 10] : []));
         return [...n].sort((a, b) => a[0] - b[0]).map(([d, c]) => ({ value: String(d), label: `${d}s`, n: c }));
       });
       // Minutes are index column 17; an unknown length matches no band.
+      if (f.pd) $('browse-decade').hidden = true;
       this.fill($('browse-length'), 'Any length', f, 'len', rows =>
         LENGTHS.map(([v, label, test]) => ({ value: v, label, n: rows.filter(r => test(r[17] || 0)).length })));
       const named = (list, col) => rows =>
@@ -2502,6 +2525,7 @@
         this.wired = true;
         $('surprise-reroll').onclick = () => this.deal();
       }
+      $('surprise-pd').href = `#/browse?pd=${PublicDomainDay.currentClass()}`;
       this.deal();
     },
     deal() {
@@ -2973,6 +2997,30 @@
   /* ---------------------------------------------------------------- *
    * Cartoon Mode — kid-leaning animation surface (PARITY §5)          *
    * ---------------------------------------------------------------- */
+  // --- public domain day ---
+  /** Every app's rule (Taxonomy.swift PublicDomainDay, Decision 137): the class that
+   *  entered on January 1 is the year 96 before; nothing entered by age from 1998 to
+   *  2018, so 1923 is the first. */
+  const PublicDomainDay = {
+    first: 1923,
+    currentClass(now) { return (now || new Date()).getFullYear() - 96; },
+    classes(now) {
+      const out = [];
+      for (let y = PublicDomainDay.currentClass(now); y >= PublicDomainDay.first; y--) out.push(y);
+      return out;
+    },
+    /** December 26 to January 8 on this device's calendar: Home's row leads. */
+    isSeason(now) {
+      const d = now || new Date(), m = d.getMonth() + 1, day = d.getDate();
+      return (m === 12 && day >= 26) || (m === 1 && day <= 8);
+    },
+    rowSubtitle(y) { return `Published in ${y}, public domain since January 1`; },
+    sentence(y) {
+      return `The Class of ${y} — works that entered the U.S. public domain on January 1, ${y + 96}.`;
+    },
+  };
+  // --- end public domain day ---
+
   // --- cartoon rules ---
   /** Cartoon Mode's rows and its children's rule, every app's (KidsContent.swift,
    *  CartoonMode.kt, Roku's cartoonGroups). A character is matched anywhere in the

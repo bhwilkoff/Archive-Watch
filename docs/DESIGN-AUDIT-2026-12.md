@@ -212,10 +212,9 @@ work is complete, please. After the Roku audit should come a full web app audit 
   - [x] W5 A show's page: Play first (Resume, or the next, or the first), Season 1 leads, Specials after. seen
   - [x] W6 Search: the show leads; episodes follow the films and shows, five at a time. seen
   - [x] W7 A film's page: a director who acts stands once; another copy when one fails (WEB-DESIGN §5.9). seen
-  - [ ] W8 Cartoon Mode: the shared lists, the children's rule, professional art only and Play All from the page's own
-        pool are built and tested (`test_web_cartoons.mjs`); NOT yet looked at in a browser.
-  - [ ] W9 Surprise is twelve picks and a Re-roll: no Public Domain Day, Party Play, Cartoon Mode or wall from it.
-  - [ ] W10 Public Domain Day: a row on Home; the page by year.
+  - [x] W8 Cartoon Mode: 21 rows, every tile a picture, the children's rule, Play All. seen
+  - [x] W9 Surprise leads with its places: Public Domain Day, Party Play, Cartoon Mode. seen
+  - [x] W10 Public Domain Day: Home's row has See All and leads in season; a page by year, 1930 back to 1923. seen
   - [ ] W11 Channels, the guide, Arrange, New channel.
   - [ ] W12 Library, sync, playlists, a shared list, a room.
   - [ ] W13 States: an unknown collection shows its raw id and nothing else; loading, empty, unreachable, not found.
@@ -929,3 +928,11 @@ when a person could use every control on it.
   sex-education film, professional art only (the tiles with no picture), Play All from the same pool. 7/7 in
   `test_web_cartoons.mjs`. Stopped at the usage limit before a look in Chrome: W8 stays open for that.
 - Roku: still signed out at 5:25 PM. `_frame.html` (untracked) and a local server on port 8777 are mine.
+
+### Tick 66, 2026-12-17: the web's Cartoon Mode seen, Surprise and Public Domain Day (W8, W9, W10)
+- Cartoon Mode, pushed unseen at tick 65, is right: 21 rows, 301 tiles each with a picture, Play All started The
+  Karnival Kid muted and left Continue Watching empty. **Seen** in Chrome from a local copy.
+- Surprise's places stood under twelve posters; they lead now, with Public Domain Day added. **Seen**, and pressed.
+- Public Domain Day: `#/browse?pd=1930`, 947 titles, a Year list to 1923 with counts; Home's row has See All and
+  leads with `?pdseason`. **Seen**. The year turning on January 1 is the clock's, not pressed.
+- Stores, 8:40 PM: iPhone, iPad and Apple TV live at 1.52.23; the Mac waiting for review. Roku still signed out.
