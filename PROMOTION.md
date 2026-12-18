@@ -97,4 +97,4 @@ purpose".
 | Real screenshots in the repository | Missing. The Play assets live on the owner's Desktop (`docs/play-store-listing.md`); the repository holds only `assets/app-store/` (a 21:9 header, a search image, and a Méliès frame). `docs/store/tv_screenshots.sh` and `mac-screenshots.sh` regenerate some |
 | Short video, 15 to 30 seconds of the app working | Missing. Only review demo recordings exist |
 | Store listing text in the owner's words | App Store doc stale (September 16); Play and Roku docs exist |
-| Support, privacy, and removal pages | In pull request "Public pages: support for every platform, privacy as the code behaves, one address"; waits on support@archivewatch.org receiving mail |
+| Support, privacy, and removal pages | Live on archivewatch.org since December 18, 2026, with `support@archivewatch.org` set up; no test message has been sent |
