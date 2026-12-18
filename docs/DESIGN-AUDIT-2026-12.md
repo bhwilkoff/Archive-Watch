@@ -215,10 +215,11 @@ work is complete, please. After the Roku audit should come a full web app audit 
   - [x] W8 Cartoon Mode: 21 rows, every tile a picture, the children's rule, Play All. seen
   - [x] W9 Surprise leads with its places: Public Domain Day, Party Play, Cartoon Mode. seen
   - [x] W10 Public Domain Day: Home's row has See All and leads in season; a page by year, 1930 back to 1923. seen
-  - [ ] W11 Channels, the guide, Arrange, New channel.
-  - [ ] W12 Library, sync, playlists, a shared list, a room.
+  - [x] W11 Channels, the guide, Arrange Channels, Create a Channel: looked at; only names changed. seen
+  - [ ] W12 Library is looked at (Join a Room renamed); sync, playlists, a shared list and a room are not yet.
   - [ ] W13 States: an unknown collection shows its raw id and nothing else; loading, empty, unreachable, not found.
-  - [ ] W14 Phone width, every page.
+  - [x] W14 Phone width (390), nine pages: the filters are one row that scrolls; a card's words no longer show a
+        third line's top. seen, in a frame
   - [ ] W15 The static pages: a film's own page (/item/), About, Feeds, privacy, support, report.
   - [ ] W16 A link to an episode that lives only inside its show (found on Roku).
   - [ ] W17 The TV layer (webOS, Tizen) still stands after each change.
@@ -936,3 +937,11 @@ when a person could use every control on it.
 - Public Domain Day: `#/browse?pd=1930`, 947 titles, a Year list to 1923 with counts; Home's row has See All and
   leads with `?pdseason`. **Seen**. The year turning on January 1 is the clock's, not pressed.
 - Stores, 8:40 PM: iPhone, iPad and Apple TV live at 1.52.23; the Mac waiting for review. Roku still signed out.
+
+### Tick 67, 2026-12-17: the web on a phone, and Channels (W11, W14)
+- At 390 wide, in a framed copy: Home, Browse, a film, a show, Collections, Public Domain Day, Search, Library,
+  Cartoon Mode, Surprise, Channels, About, Feeds. Browse's five lists stacked and pushed the films to mid-screen;
+  they are one row that scrolls sideways under 760 px. **Seen**. "Create Channel" wrapped in the header (fixed
+  after the look). A real phone has not been used: the frame is Chrome's engine at a phone's width.
+- Channels on a desktop: the guide, Create a Channel and Arrange Channels open and read right. **Seen**.
+- The loop's last three ticks could not check store reviews or Roku more than once: Roku is still signed out.

@@ -415,9 +415,18 @@ a { color: var(--color-accent); }
   background: var(--color-primary); border-color: var(--color-primary); color: #fff;
 }
 .browse-empty { padding: 24px var(--pad); }
-.browse-controls select { max-width: 100%; }
+/* On a phone the filters are one row that scrolls sideways, as the type chips do:
+   stacked, five lists pushed the films half a screen down. */
+.browse-controls select { flex: none; max-width: 62vw; }
+.browse-controls > * { flex: none; }
 .browse-controls {
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 8px var(--pad);
+  display: flex; flex-wrap: nowrap; gap: 10px; align-items: center; padding: 8px var(--pad);
+  overflow-x: auto; scrollbar-width: none;
+}
+.browse-controls::-webkit-scrollbar { display: none; }
+@media (min-width: 760px) {
+  .browse-controls { flex-wrap: wrap; overflow-x: visible; }
+  .browse-controls select { max-width: 100%; }
 }
 select, input[type="search"] {
   background: var(--bg-raise); color: var(--text);
@@ -802,7 +811,7 @@ input[type="search"] {
 }
 .coll-art img { height: 100%; width: auto; max-width: 32%; object-fit: contain; object-position: bottom; }
 .coll-card strong { font-size: 1.05rem; padding: 0 14px; }
-.coll-card span { color: var(--text-dim); font-size: 0.85rem; line-height: 1.35; padding: 0 14px 14px;
+.coll-card span { color: var(--text-dim); font-size: 0.85rem; line-height: 1.35; margin: 0 14px 14px;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .coll-card em { font-style: normal; color: var(--text-dim); font-size: 0.75rem; padding: 0 14px; }
 
@@ -1164,3 +1173,5 @@ a.person:focus-visible { outline: 2px solid var(--color-primary); outline-offset
 .shelf h2 .shelf-all { margin-left: 12px; font-size: 0.85rem; font-weight: 600; color: var(--text-dim); text-decoration: none; }
 .shelf h2 .shelf-all:hover, .shelf h2 .shelf-all:focus { color: var(--text); text-decoration: underline; }
 .mode-links { margin-bottom: 12px; }
+
+.surprise-head button, .surprise-head .btn-ghost { white-space: nowrap; flex: none; }
