@@ -207,7 +207,8 @@ work is complete, please. After the Roku audit should come a full web app audit 
         has one orange button; `test_names.py` now reads the site and its TV layer. seen
   - [x] W3 Browse: Genre, counts beside every choice, themes and studios from the index's columns, TV Shows as shows,
         the shared A to Z, and a line with Clear Filters when nothing matches (WEB-DESIGN §4.2b). seen
-  - [ ] W4 Collections are text cards counting "120 titles" (Film Noir has 384); a collection page takes the filters.
+  - [x] W4 Collections: cards show three films and the true count; a collection opens as Browse under its own name
+        with the filters (WEB-DESIGN §4.2c). seen
   - [ ] W5 A show's page: no Play; "Season 0" leads and is selected; episode pictures.
   - [ ] W6 Search: "ozzie" lists loose episodes first, the show nowhere above them (B30).
   - [ ] W7 A film's page: Buster Keaton twice in the cast row (B28); version names; another copy when one fails
@@ -899,3 +900,11 @@ when a person could use every control on it.
 - Browse: see W3. **Seen** in Chrome from a local copy: 71 pre-code comedies of the 1930s, A to Z from "Ambassador
   Bill"; 428 shows; an empty result. A chosen filter that finds nothing stays listed (fixed after the look).
 - The site's script is held by its service worker across reloads: a new local port is the clean way to look.
+
+### Tick 62, 2026-12-17: the web's Collections (W4)
+- Cards counted the index's sample ("120 titles" for most); they count every member now (Film Noir 384, Feature
+  Films 10,928) and show three posters. A collection is the Browse grid under its name: 37 mysteries in Film Noir.
+  An unknown id says Not in Archive Watch. **Seen** in Chrome from a local copy. The written line under
+  "Collections" is gone. Posters-before-stills was changed after the look.
+- `[hidden]` on the chips did nothing: a class with `display:flex` overrides it. Fixed for chips and selects.
+- Roku: still signed out in both Chrome profiles at 4:55 PM.

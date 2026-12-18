@@ -57,6 +57,7 @@ a { color: var(--color-accent); }
   border: 1px dashed var(--border); border-radius: var(--radius);
   color: var(--text-dim); font-size: 0.9rem;
 }
+.chips[hidden], .browse-controls select[hidden],
 .shelf-row[hidden], .grid[hidden], .playlist-list[hidden],
 .lib-card[hidden], #library-sync[hidden], #library-sync-apple[hidden] { display: none; }
 .lib-card {
@@ -781,19 +782,29 @@ input[type="search"] {
 
 /* ---- collections ---- */
 .coll-list {
-  display: grid; gap: 12px; padding: 8px var(--pad);
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  display: grid; gap: 14px; padding: 8px var(--pad);
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 }
 .coll-card {
-  display: flex; flex-direction: column; gap: 6px;
-  padding: 14px 16px; border-radius: var(--radius);
+  display: flex; flex-direction: column; gap: 4px;
+  border-radius: var(--radius); overflow: hidden;
   background: var(--bg-raise); border: 1px solid var(--border);
-  border-left: 4px solid var(--coll-accent, #555);
   color: var(--text); text-decoration: none;
 }
-.coll-card strong { font-size: 1rem; }
-.coll-card span { color: var(--text-dim); font-size: 0.85rem; line-height: 1.35; }
-.coll-card em { font-style: normal; color: var(--text-dim); font-size: 0.75rem; }
+/* Three of its posters, each whole (Decision 097), on the collection's color. */
+.coll-art {
+  display: flex; justify-content: center; gap: 8px; height: 150px; padding: 12px 12px 0;
+  background: var(--coll-accent, #555);
+  margin-bottom: 8px;
+}
+@supports (background: color-mix(in srgb, red 50%, black)) {
+  .coll-art { background: color-mix(in srgb, var(--coll-accent, #555) 28%, #0a0a0a); }
+}
+.coll-art img { height: 100%; width: auto; max-width: 32%; object-fit: contain; object-position: bottom; }
+.coll-card strong { font-size: 1.05rem; padding: 0 14px; }
+.coll-card span { color: var(--text-dim); font-size: 0.85rem; line-height: 1.35; padding: 0 14px 14px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.coll-card em { font-style: normal; color: var(--text-dim); font-size: 0.75rem; padding: 0 14px; }
 
 /* ---- share menu ---- */
 dialog.sharemenu {

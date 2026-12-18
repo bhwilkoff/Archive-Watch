@@ -210,6 +210,7 @@
       this.shelves = idx.shelves || {};
       this.directorRank = idx.directorRank || [];
       this.collections = idx.collections || {};
+      this.collectionIds = idx.collectionIds || [];
       // Tonight (WEB-DESIGN §4.1b): {date: archiveID}, chosen by rule in the
       // pipeline (build_catalog_index.tonight_schedule).
       this.tonight = idx.tonight || {};
@@ -1847,7 +1848,7 @@
         : Remembered.get(SortRules.key(surface), SortRules.BROWSE, SortRules.defaultSort(surface));
       // A theme or a studio is the index's own column (21, 22: places in the facet
       // lists), so a choice finds what was tagged with it and not text that mentions it.
-      const f = { type, decade, len, genre: q.get('genre') || '',
+      const f = { type, decade, len, genre: q.get('genre') || '', collection: q.get('collection') || '',
                   kw: (q.get('kw') || '').toLowerCase(), studio: (q.get('studio') || '').toLowerCase() };
       this.filtered = SortRules.sortRows(Data.rows.filter(r => this.passes(r, f, '')), sort);
       this.controls(f, sort);
@@ -1856,7 +1857,9 @@
       const noun = type === 'tv-series' ? 'show' : 'title';
       $('browse-count').textContent = `${n.toLocaleString()} ${noun}${n === 1 ? '' : 's'}`;
       $('browse-empty').hidden = n > 0;
-      $('browse-clear').href = type ? `#/browse?type=${encodeURIComponent(type)}` : '#/browse';
+      $('browse-clear').href = f.collection ? `#/browse?collection=${encodeURIComponent(f.collection)}`
+        : type ? `#/browse?type=${encodeURIComponent(type)}` : '#/browse';
+      this.heading(f);
       this.shown = 0;
       $('browse-grid').replaceChildren();
       this.more();
@@ -1878,12 +1881,34 @@
     /** Does a row pass every filter but `skip`? A list counts its choices that way. */
     passes(r, f, skip) {
       const lenTest = (LENGTHS.find(l => l[0] === f.len) || [])[2];
-      return Data.matchesCategory(r, f.type) &&
+      // A collection is every kind it holds; the type chips are for the whole catalog.
+      const kind = f.collection ? Collections.holds(r, f.collection) : Data.matchesCategory(r, f.type);
+      return kind &&
         (skip === 'decade' || !f.decade || (r[2] && Math.floor(r[2] / 10) * 10 === Number(f.decade))) &&
         (skip === 'len' || !lenTest || lenTest(r[17] || 0)) &&
         (skip === 'genre' || !f.genre || String(r[13] || '').split('|').includes(f.genre)) &&
         (skip === 'kw' || this.tagged(r, 21, Data.facets.keywords, f.kw)) &&
         (skip === 'studio' || this.tagged(r, 22, Data.facets.studios, f.studio));
+    },
+    /** A collection's grid wears its own name (the apps: the Browse grid under the
+     *  collection's title, with the same filters). */
+    async heading(f) {
+      const title = $('browse-title'), blurb = $('browse-blurb');
+      $('browse-type-chips').hidden = !!f.collection;
+      title.textContent = 'Browse';
+      blurb.hidden = true;
+      if (!f.collection) return;
+      title.textContent = '';
+      const m = ((await Collections.loadMeta()) || []).find(x => x.id === f.collection);
+      if ((location.hash.split('?')[1] || '').indexOf('collection=') < 0) return;   // left meanwhile
+      const known = m || Collections.members(f.collection).length;
+      title.textContent = m ? m.title : known ? f.collection.replace(/_/g, ' ') : 'Not in Archive Watch';
+      blurb.textContent = m ? (m.blurb || '') : '';
+      blurb.hidden = !blurb.textContent;
+      if (!known) {
+        $('browse-empty').hidden = true;
+        $('browse-count').textContent = '';
+      }
     },
     /** One list: its "any" row, then each choice that finds something, with how many. */
     fill(sel, any, f, key, choices, param) {
@@ -2822,34 +2847,53 @@
       if (!meta) e.textContent = "Collections couldn't load. Check your connection and try again.";
       return !meta;
     },
+    /** Every member: the index's column 20 holds the places of a title's
+     *  collections in `collectionIds`. `Data.collections` is only the first 120. */
+    holds(r, id) {
+      const at = Data.collectionIds.indexOf(id);
+      if (at >= 0 && r.length > 20) return String(r[20] || '').includes(`|${at}|`);
+      return (Data.collections[id] || []).includes(r[0]);
+    },
+    members(id) { return Data.rows.filter(r => this.holds(r, id)); },
+    /** A card shows its films (TV-DESIGN §4.9a): three of its posters, the count,
+     *  the name and its words. Ten titles or no card. */
     async renderList() {
       const metas = await this.loadMeta();
       const host = $('collections-list');
       if (this.failed('collections-error', metas)) { host.replaceChildren(); return; }
-      const available = metas.filter(m => (Data.collections[m.id] || []).length >= 6);
-      host.replaceChildren(...available.map(m => {
+      const counts = new Map();
+      for (const r of Data.rows) {
+        if (r.length <= 20 || !r[20]) continue;
+        for (const at of String(r[20]).split('|')) if (at) counts.set(+at, (counts.get(+at) || 0) + 1);
+      }
+      const size = id => counts.get(Data.collectionIds.indexOf(id)) || (Data.collections[id] || []).length;
+      host.replaceChildren(...metas.filter(m => size(m.id) >= 10).map(m => {
         const a = document.createElement('a');
         a.className = 'coll-card';
-        a.href = `#/collection/${encodeURIComponent(m.id)}`;
+        a.href = `#/browse?collection=${encodeURIComponent(m.id)}`;
         a.style.setProperty('--coll-accent', m.accent || '#555');
+        const art = document.createElement('div');
+        art.className = 'coll-art';
+        // Posters before stills: the other sources hold wide pictures too.
+        const sheet = r => /image\.tmdb\.org|media-amazon\.com|fanart\.tv/.test(r[4]) ? 0 : 1;
+        const three = (Data.collections[m.id] || []).map(id => Data.byID.get(id))
+          .filter(r => r && Data.isPro(r) && r[4]).sort((a, b) => sheet(a) - sheet(b)).slice(0, 3);
+        for (const row of three) {
+          const img = document.createElement('img');
+          img.alt = ''; img.loading = 'lazy';
+          wireArt(img, [Data.poster(row)], null, () => img.remove(), 160);
+          art.append(img);
+        }
+        const n = document.createElement('em');
+        n.textContent = `${size(m.id).toLocaleString()} titles`;
         const t = document.createElement('strong'); t.textContent = m.title;
         const b = document.createElement('span'); b.textContent = m.blurb || '';
-        const n = document.createElement('em');
-        n.textContent = `${(Data.collections[m.id] || []).length} titles`;
-        a.append(t, b, n);
+        a.append(art, n, t, b);
         return a;
       }));
     },
-    async renderOne(id) {
-      const metas = await this.loadMeta();
-      this.failed('collection-error', metas);
-      const m = (metas || []).find(x => x.id === id);
-      $('collection-title').textContent = m?.title || id;
-      $('collection-blurb').textContent = m?.blurb || '';
-      const rows = (Data.collections[id] || [])
-        .map(aid => Data.byID.get(aid)).filter(Boolean);
-      fillGrid($('collection-grid'), rows);
-    },
+    /** The old address of a collection's page. */
+    renderOne(id) { location.replace(`#/browse?collection=${encodeURIComponent(id)}`); },
   };
 
   /* ---------------------------------------------------------------- *

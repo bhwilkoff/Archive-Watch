@@ -74,7 +74,8 @@
     </section>
 
     <section id="view-browse" hidden>
-      <h1>Browse</h1>
+      <h1 id="browse-title">Browse</h1>
+      <p id="browse-blurb" class="muted" hidden></p>
       <div class="chips" id="browse-type-chips" role="group" aria-label="Type"></div>
       <div class="browse-controls">
         <select id="browse-genre" aria-label="Genre"></select>
@@ -172,7 +173,6 @@
 
     <section id="view-collections" hidden>
       <h1>Collections</h1>
-      <p class="muted">Curated corners of the archive, each with its own character.</p>
       <p id="collections-error" class="error" hidden></p>
       <div id="collections-list" class="coll-list"></div>
     </section>
