@@ -178,6 +178,21 @@ CADENCE = {
 }
 
 
+# Decision 196 (owner, 2026-12-17): "keep Bluesky and Mastodon; stop the
+# automated Instagram, Threads, and YouTube posting". The adapters, the
+# credentials and the ledger stay exactly as they were; this list is the whole
+# switch. Delete a name from it to resume that network. A platform named in
+# --only is still posted to, because that is an operator asking by hand.
+PAUSED_PLATFORMS = frozenset({"instagram", "threads", "youtube"})
+
+
+def is_active(platform: str, only) -> bool:
+    """Will this run post to `platform`, before the calendar is asked?"""
+    if only:
+        return platform in only
+    return platform not in PAUSED_PLATFORMS
+
+
 def posts_today(platform: str, day: int) -> bool:
     """Is this platform scheduled today? Unknown platforms always post."""
     return day in CADENCE.get(platform, ALL_WEEK)
@@ -1259,12 +1274,17 @@ def main() -> int:
     # The upload is real for a media probe even though nothing will be posted:
     # measuring the host means actually giving it a file.
     upload = args.live or args.probe_media
-    media_url = publish_media(card, spec, upload) if card else None
+    # Only Threads, Instagram and Facebook are handed a media URL, so a run in
+    # which none of them is active has nothing to host and nothing to wait for.
+    hosted = any(is_active(n, only) for n in ("threads", "instagram", "facebook"))
+    hosted_video = any(is_active(n, only) for n in ("threads", "instagram"))
+    media_url = publish_media(card, spec, upload) if card and hosted else None
     media_pt = (publish_media(card_pt, spec, upload)
-                if card_pt and card_pt != card else media_url)
+                if card_pt and card_pt != card and hosted else media_url)
     # Meta FETCHES media by URL rather than accepting bytes, so a Reel needs the
     # teaser published too — the same rolling release the cards use.
-    video_url = publish_media(video, spec, upload) if video else None
+    video_url = (publish_media(video, spec, upload)
+                 if video and hosted_video else None)
 
     if args.probe_media:
         started = time.time()
@@ -1325,6 +1345,9 @@ def main() -> int:
     day = dt.datetime.now(dt.timezone.utc).weekday()
     for name, fn in plan:
         if only and name not in only:
+            continue
+        if not is_active(name, only):
+            print(f"── {name}\n   (paused — Decision 196, PAUSED_PLATFORMS)\n")
             continue
         if not only and not args.ignore_cadence and not posts_today(name, day):
             print(f"── {name}\n   (not scheduled today — "

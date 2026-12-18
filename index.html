@@ -74,12 +74,15 @@
     </section>
 
     <section id="view-browse" hidden>
-      <h1>Browse</h1>
+      <h1 id="browse-title">Browse</h1>
+      <p id="browse-blurb" class="muted" hidden></p>
       <div class="chips" id="browse-type-chips" role="group" aria-label="Type"></div>
       <div class="browse-controls">
+        <select id="browse-genre" aria-label="Genre"></select>
+        <select id="browse-year" aria-label="Year made" hidden></select>
         <select id="browse-decade" aria-label="Decade"></select>
         <select id="browse-length" aria-label="Length" hidden></select>
-        <select id="browse-keyword" aria-label="Keyword"></select>
+        <select id="browse-keyword" aria-label="Theme"></select>
         <select id="browse-studio" aria-label="Studio"></select>
         <select id="browse-sort" aria-label="Sort">
           <option value="pop">Popular</option>
@@ -92,6 +95,7 @@
         <span id="browse-count" class="muted"></span>
         <a class="btn-ghost" href="#/collections">Collections</a>
       </div>
+      <p id="browse-empty" class="muted browse-empty" hidden>No titles match these filters. <a id="browse-clear" href="#/browse">Clear Filters</a></p>
       <div id="browse-grid" class="grid"></div>
       <div id="browse-sentinel" class="sentinel" aria-hidden="true"></div>
     </section>
@@ -109,7 +113,7 @@
         <h1>Library</h1>
         <a class="btn-ghost btn-icon" href="#/together">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 13.7c.5-.1 1-.2 1.5-.2 2.5 0 4.5 1.8 4.5 4.5"/></svg>
-          Join a room
+          Join a Room
         </a>
       </div>
       <div class="shelf">
@@ -161,16 +165,16 @@
         <h1>Surprise Me</h1>
         <button id="surprise-reroll" class="btn-primary">⟲ Re-roll</button>
       </div>
-      <div id="surprise-grid" class="grid"></div>
       <div class="mode-links">
-        <a class="btn-ghost" href="#/cartoons">Cartoon Mode</a>
+        <a id="surprise-pd" class="btn-ghost" href="#/browse">Public Domain Day</a>
         <button id="party-start" class="btn-ghost">Party Play</button>
+        <a class="btn-ghost" href="#/cartoons">Cartoon Mode</a>
       </div>
+      <div id="surprise-grid" class="grid"></div>
     </section>
 
     <section id="view-collections" hidden>
       <h1>Collections</h1>
-      <p class="muted">Curated corners of the archive, each with its own character.</p>
       <p id="collections-error" class="error" hidden></p>
       <div id="collections-list" class="coll-list"></div>
     </section>
@@ -200,7 +204,7 @@
         <h1 id="playlist-title"></h1>
         <button id="playlist-share" class="btn-ghost">Share</button>
         <button id="playlist-rename" class="btn-ghost" type="button">Rename</button>
-        <button id="playlist-delete" class="btn-ghost">Delete playlist</button>
+        <button id="playlist-delete" class="btn-ghost">Delete Playlist</button>
       </div>
       <div class="browse-controls">
         <button id="playlist-play" class="btn-primary" type="button" hidden>Play</button>
@@ -303,7 +307,8 @@
         <div class="detail-body">
           <h1 id="series-title"></h1>
           <p id="series-meta" class="muted"></p>
-          <p><button id="series-share" class="btn-ghost">Share</button></p>
+          <p class="series-actions"><button id="series-play" class="btn-primary" hidden>▶ Play</button>
+            <button id="series-share" class="btn-ghost">Share</button></p>
           <p id="series-overview"></p>
           <div id="series-season" class="season-chips" role="tablist" aria-label="Season" hidden></div>
           <p id="series-loading" class="muted">Loading episodes…</p>
@@ -546,7 +551,7 @@
   </dialog>
 
   <dialog id="channelorder" class="sharemenu channel-dlg">
-    <h2 class="dlg-title">Arrange channels</h2>
+    <h2 class="dlg-title">Arrange Channels</h2>
     <div id="channelorder-list" class="channel-order-list"></div>
     <button id="channelorder-done" class="btn-ghost">Done</button>
   </dialog>

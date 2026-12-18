@@ -199,31 +199,38 @@ work is complete, please. After the Roku audit should come a full web app audit 
   - [x] R25 Data, all apps: matches dated 1931 and later that do not explain their upload's name.
   - [x] R26 Data, all apps: 583 uploads under a third as long as the film they are matched to: pieces of it, or another film.
   - [x] R23 The Roku 2 XD still opens, browses and plays after all of it. seen
-  - [ ] R24 Release: 1.0.83 is packaged with its notes; the upload waits for the owner's word (asked 2026-12-17).
+  - [x] R24 Release: 1.0.83 uploaded 2026-12-17; analyses pass; the Schedule dialog waits for the owner's Submit.
+        Earliest publish January 5, 2027 (Roku's holiday blackout). shipped to the Dashboard, not submitted
 - **E2 The web** (archivewatch.org; docs/WEB-DESIGN.md; Chrome at 1440 and at phone width). First look 2026-12-17:
   - [x] W1 Home: the marquee's title ran off the edge only after the window changed width (my own resize); the
         carousel now keeps its slide. Category tiles keep their color: the look's rule allows it there. seen
   - [x] W2 Names and buttons (NAMES.md): Play All, Create Channel, Surprise Me, Default Version, Choose Version; About
         has one orange button; `test_names.py` now reads the site and its TV layer. seen
-  - [ ] W3 Browse: no Genre; Keyword and Studio should read the index's columns 21 and 22; no counts beside a choice;
-        A to Z by the shared rule; TV is its shows; commercials out of Movies; an empty result says nothing.
-  - [ ] W4 Collections are text cards counting "120 titles" (Film Noir has 384); a collection page takes the filters.
-  - [ ] W5 A show's page: no Play; "Season 0" leads and is selected; episode pictures.
-  - [ ] W6 Search: "ozzie" lists loose episodes first, the show nowhere above them (B30).
-  - [ ] W7 A film's page: Buster Keaton twice in the cast row (B28); version names; another copy when one fails
-        (Decision 194); resume.
-  - [ ] W8 Cartoon Mode: half its tiles have no picture; a written line under the heading; the shared lists and
-        children's rule; Play All.
-  - [ ] W9 Surprise is twelve picks and a Re-roll: no Public Domain Day, Party Play, Cartoon Mode or wall from it.
-  - [ ] W10 Public Domain Day: a row on Home; the page by year.
-  - [ ] W11 Channels, the guide, Arrange, New channel.
-  - [ ] W12 Library, sync, playlists, a shared list, a room.
-  - [ ] W13 States: an unknown collection shows its raw id and nothing else; loading, empty, unreachable, not found.
-  - [ ] W14 Phone width, every page.
-  - [ ] W15 The static pages: a film's own page (/item/), About, Feeds, privacy, support, report.
-  - [ ] W16 A link to an episode that lives only inside its show (found on Roku).
-  - [ ] W17 The TV layer (webOS, Tizen) still stands after each change.
-  - [ ] W18 Release: the service worker's version, and what is live.
+  - [x] W3 Browse: Genre, counts beside every choice, themes and studios from the index's columns, TV Shows as shows,
+        the shared A to Z, and a line with Clear Filters when nothing matches (WEB-DESIGN §4.2b). seen
+  - [x] W4 Collections: cards show three films and the true count; a collection opens as Browse under its own name
+        with the filters (WEB-DESIGN §4.2c). seen
+  - [x] W5 A show's page: Play first (Resume, or the next, or the first), Season 1 leads, Specials after. seen
+  - [x] W6 Search: the show leads; episodes follow the films and shows, five at a time. seen
+  - [x] W7 A film's page: a director who acts stands once; another copy when one fails (WEB-DESIGN §5.9). seen
+  - [x] W8 Cartoon Mode: 21 rows, every tile a picture, the children's rule, Play All. seen
+  - [x] W9 Surprise leads with its places: Public Domain Day, Party Play, Cartoon Mode. seen
+  - [x] W10 Public Domain Day: Home's row has See All and leads in season; a page by year, 1930 back to 1923. seen
+  - [x] W11 Channels, the guide, Arrange Channels, Create a Channel: looked at; only names changed. seen
+  - [x] W12 Library, a playlist's page and a shared list's link: looked at with a list made for the look and
+        removed. Sync needs the owner's accounts and a live room a host: neither was exercised. seen
+  - [x] W13 States: an unknown film, show, collection, playlist and an ended room each say so; an empty Browse offers
+        Clear Filters. seen
+  - [x] W14 Phone width (390), nine pages: the filters are one row that scrolls; a card's words no longer show a
+        third line's top. seen, in a frame
+  - [x] W15 The static pages load and read cleanly. support.html speaks only of Apple TV and the Siri Remote, and is
+        every store's support link: the owner's words, asked 2026-12-17. seen
+  - [x] W16 A link to an episode opens and can play on the web, listed or inside its show. On Roku one that lives
+        only inside its show still opens nothing: for the build after 1.0.83. seen
+  - [x] W17 The TV layer: its focus, accessibility, QR, user-agent and Chromium 85 checks pass after every change
+        (110 cases). Not looked at on a television.
+  - [x] W18 Release: the site's tests run in `web-tests.yml` (20 checks; nine browser-driven ones are not in it);
+        every change is live (seen on archivewatch.org); PARITY.md's web cells are written.
 - [ ] E2 Web: the same, after E1 is shipped. Its Keyword and Studio lists match text; the index now says
   exactly which titles carry each (columns 20 and 21), and its lists no longer name forms as themes.
 
@@ -891,3 +898,98 @@ when a person could use every control on it.
 - `test_web_ephemeral.mjs` had been failing on main: it did not know a restart that carries its own setting.
   The web's own tests are not in any workflow. Left for W18.
 - The Chrome tool cannot resize its window: phone width is looked at through a framed copy (`_frame.html`, untracked).
+
+### Tick 61, 2026-12-17: the web's Browse (W3), and Roku's upload stopped at sign-in
+- Owner, 4:45 PM: "Yes. Please submit the new build for Roku via chrome." Both connected Chrome profiles were
+  signed out of Roku ("For security reasons, you have been signed out"). The sign-in page is open in Browser 1;
+  the upload goes on when the owner has signed in. Publish date: on approval, unless they say January 1.
+- Browse: see W3. **Seen** in Chrome from a local copy: 71 pre-code comedies of the 1930s, A to Z from "Ambassador
+  Bill"; 428 shows; an empty result. A chosen filter that finds nothing stays listed (fixed after the look).
+- The site's script is held by its service worker across reloads: a new local port is the clean way to look.
+
+### Tick 62, 2026-12-17: the web's Collections (W4)
+- Cards counted the index's sample ("120 titles" for most); they count every member now (Film Noir 384, Feature
+  Films 10,928) and show three posters. A collection is the Browse grid under its name: 37 mysteries in Film Noir.
+  An unknown id says Not in Archive Watch. **Seen** in Chrome from a local copy. The written line under
+  "Collections" is gone. Posters-before-stills was changed after the look.
+- `[hidden]` on the chips did nothing: a class with `display:flex` overrides it. Fixed for chips and selects.
+- Roku: still signed out in both Chrome profiles at 4:55 PM.
+
+### Tick 63, 2026-12-17: the web's show page and Search (W5, W6)
+- A show had no Play and opened on "Season 0". Now Play S1 · E1 (or Resume), from the spine's file; **seen**: the
+  player opened on The Rivals, muted. The picture itself was not seen moving: a tab driven by the tool is hidden
+  and Chrome defers its video. Resume and "the one after" are in code, not pressed.
+- Search for "ozzie" opens with The Adventures of Ozzie and Harriet; the episode list moved under the grid. **Seen**.
+- Roku: still signed out at 5:05 PM.
+
+### Tick 64, 2026-12-17: the web answers a copy that fails (W7)
+- The site reloaded a film that would not start and then gave up; for a picture it could not decode it took any
+  H.264 file, the same film or not. `CopyPlan` is ported with the apps' cases (7/7). **Seen** in Chrome: Cops given
+  a missing file failed (error 4), moved to another upload's cops_512kb.mp4 of the same length, drew a 320-wide
+  picture, said nothing, and was remembered. The no-picture path and the four-copy limit were not exercised.
+- Cops listed Buster Keaton as director and again in the cast; once now. **Seen**.
+- PARITY: the web's row for Decision 194 is to be written with W18.
+- Roku: still signed out at 5:15 PM.
+
+### Tick 65, 2026-12-17: the web's Cartoon Mode (W8, fixed only)
+- `CartoonRules` in watch.js: every app's characters, themes and decades, nothing frightening and no health or
+  sex-education film, professional art only (the tiles with no picture), Play All from the same pool. 7/7 in
+  `test_web_cartoons.mjs`. Stopped at the usage limit before a look in Chrome: W8 stays open for that.
+- Roku: still signed out at 5:25 PM. `_frame.html` (untracked) and a local server on port 8777 are mine.
+
+### Tick 66, 2026-12-17: the web's Cartoon Mode seen, Surprise and Public Domain Day (W8, W9, W10)
+- Cartoon Mode, pushed unseen at tick 65, is right: 21 rows, 301 tiles each with a picture, Play All started The
+  Karnival Kid muted and left Continue Watching empty. **Seen** in Chrome from a local copy.
+- Surprise's places stood under twelve posters; they lead now, with Public Domain Day added. **Seen**, and pressed.
+- Public Domain Day: `#/browse?pd=1930`, 947 titles, a Year list to 1923 with counts; Home's row has See All and
+  leads with `?pdseason`. **Seen**. The year turning on January 1 is the clock's, not pressed.
+- Stores, 8:40 PM: iPhone, iPad and Apple TV live at 1.52.23; the Mac waiting for review. Roku still signed out.
+
+### Tick 67, 2026-12-17: the web on a phone, and Channels (W11, W14)
+- At 390 wide, in a framed copy: Home, Browse, a film, a show, Collections, Public Domain Day, Search, Library,
+  Cartoon Mode, Surprise, Channels, About, Feeds. Browse's five lists stacked and pushed the films to mid-screen;
+  they are one row that scrolls sideways under 760 px. **Seen**. "Create Channel" wrapped in the header (fixed
+  after the look). A real phone has not been used: the frame is Chrome's engine at a phone's width.
+- Channels on a desktop: the guide, Create a Channel and Arrange Channels open and read right. **Seen**.
+- The loop's last three ticks could not check store reviews or Roku more than once: Roku is still signed out.
+
+### Tick 68, 2026-12-17: the web's missing things, episode links and static pages (W13, W15, W16)
+- Opened in Chrome: an episode listed on the web and one that lives only in its show (both have Play), a film
+  that does not exist ("Not in Archive Watch", with the way to archive.org, which stood against the left edge
+  and has a margin now), a playlist that does not exist (Library), a room that has ended. All say what happened.
+- support, report, takedown, privacy and terms load and read cleanly at desktop width.
+- Open: W12 (sync, playlists, a shared list, a room), W17 (the TV layer), W18 (tests in a workflow, what is live).
+
+### Tick 69, 2026-12-17: the web's Library, and its tests in a workflow (W12, W17, W18 begun)
+- A playlist's page (one orange Play, Shuffle, sort, Edit) and a shared list opened from its own link read
+  right. **Seen** in Chrome with a list written straight into the local copy's storage, then removed.
+- `tools/run_web_tests.sh` runs the 17 checks that need no browser plus names, US English and the TV floor;
+  `web-tests.yml` runs it on every push that touches the site. Run in a clean checkout it found one more check
+  my copy-plan change had left pointing at the wrong function (the behavior was intact).
+- The site names a playlist with the browser's own prompt() and confirms a delete with confirm(): plain, native,
+  left as they are.
+
+### Tick 70, 2026-12-17: the web audit closes (W18)
+- archivewatch.org serves today's work: the Public Domain Day page and the collection cards **seen** on the live
+  site at 9:05 PM, and its script carries the copy plan, the cartoon rules and the A to Z rule.
+- PARITY.md: the web's four cells waiting on E2 are written, and Public Domain Day's.
+- **Open, all the owner's**: R24, Roku 1.0.83's upload (both Chrome profiles signed out of Roku, the owner said yes
+  at 4:45 PM); support.html, which speaks only of Apple TV (A, B or C asked). For a later build: a link to an
+  episode that lives only inside its show opens nothing on Roku; Cartoon Mode takes 10 s to fill on a Roku 2 XD;
+  the web's nine browser-driven tests are not in a workflow and two of them fail or hang.
+- The loop's schedule is removed: nothing is left that a tick can do without the owner.
+
+### After the loop, 2026-12-17: the Support page, and Roku still signed out
+- Owner: "I logged in on chrome. Add all platforms for support pages." support.html now covers Apple TV, iPhone,
+  iPad, Mac, Android, Google TV, Fire TV, Roku and the web: getting started, what to do when a film will not
+  play, where sync lives on each and how to remove it, and each device's own keys. Every statement is from the
+  apps' code or docs; one I could not check (a long press on Apple TV) was left out. **Seen** locally.
+- Roku: both connected Chrome profiles still landed on Roku's sign-in page after that message. Not uploaded.
+- 9:10 PM: the owner had signed in on the SECOND connected Chrome profile ("Browser 2"); the first still showed
+  sign-in. Uploaded `P7b565b8021c91d19901a56f6bdd8e3a4.pkg` (minimum firmware already v15.1.0 b1). Static
+  analysis: 11 deprecation warnings (InitClientCertificates) and the AppDialog beacon warning, no errors. App
+  Behavior Analysis on a Roku Ultra 4660RW, 16.0.4: launch, deep linking, content play and screensaver all Pass.
+- Schedule publishing: every day of December 2026 and January 1 to 4 is blocked; the earliest is Tuesday,
+  January 5, 2027, 5:00 PM PT. Taken. Release notes typed (646 characters). The three checkboxes are unticked
+  and Submit is disabled: the owner's. The live version is 1.0.82 since December 12.
+

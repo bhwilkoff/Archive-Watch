@@ -210,6 +210,7 @@
       this.shelves = idx.shelves || {};
       this.directorRank = idx.directorRank || [];
       this.collections = idx.collections || {};
+      this.collectionIds = idx.collectionIds || [];
       // Tonight (WEB-DESIGN §4.1b): {date: archiveID}, chosen by rule in the
       // pipeline (build_catalog_index.tonight_schedule).
       this.tonight = idx.tonight || {};
@@ -359,6 +360,50 @@
    * choice is per title and per browser: the right copy depends on this *
    * screen and this network.                                            *
    * ---------------------------------------------------------------- */
+  // --- copy plan ---
+  /** Which copy answers one that will not play (Decision 194; Swift's and Kotlin's
+   *  CopyPlan on the same cases, tools/test_web_copy_plan.mjs). A reel, a part or
+   *  another episode is never offered: it would look as if it had worked. */
+  const CopyPlan = {
+    most: 4,
+    key: v => `${v.item}/${v.name}`,
+    /** "5534.12" or "1:32:14", in seconds; null when archive.org gives neither. */
+    seconds(length) {
+      const s = String(length == null ? '' : length).trim();
+      if (/^\d+(\.\d+)?$/.test(s)) return Number(s);
+      if (/^\d+(:\d{1,2}){1,2}$/.test(s)) return s.split(':').reduce((a, b) => a * 60 + Number(b), 0);
+      return null;
+    },
+    /** The untried copies that are THIS film, best bet first: a lighter copy of the
+     *  same file, then another upload, then the rest. On the title's own item only
+     *  the same original's files; another upload must run as long (3%, 20 s at least). */
+    order(all, failed, runtime, tried) {
+      const key = CopyPlan.key;
+      const root = v => v.original || v.name;
+      const bad = all.find(v => key(v) === failed);
+      const length = (bad && bad.seconds) || runtime;
+      const ours = all.filter(v => {
+        if (tried.has(key(v))) return false;
+        if (bad && v.item === bad.item) return root(v) === root(bad);
+        if (!(v.other || (bad && bad.other)) || !v.seconds || !(length > 0)) return false;
+        return Math.abs(v.seconds - length) <= Math.max(20, length * 0.03);
+      });
+      const same = v => !!bad && v.item === bad.item;
+      const size = bad ? bad.size : Infinity;
+      const roomy = bad ? bad.size * 1.25 : 1.5e9;
+      const better = (a, b) => {
+        const fa = a.size <= roomy, fb = b.size <= roomy;
+        if (fa !== fb) return fa ? -1 : 1;
+        if (a.derivative !== b.derivative) return a.derivative ? -1 : 1;
+        return fa ? b.size - a.size : a.size - b.size;
+      };
+      const lighter = ours.filter(v => same(v) && v.size < size / 2).sort((a, b) => b.size - a.size);
+      const first = [lighter[0], ours.filter(v => !same(v)).sort(better)[0]].filter(Boolean);
+      return first.concat(ours.filter(v => !first.includes(v)).sort(better));
+    },
+  };
+  // --- end copy plan ---
+
   /** archive.org metadata, read once per item per visit: Detail's scenes,
    *  its copies and the player's no-picture fallback all read the same item.
    *  A failed read is forgotten, so the next asks again. Kept small — one
@@ -400,6 +445,7 @@
             size: Number(f.size), height: Number(f.height) || 0,
             format: (f.format || '').replace(/h\.264/i, 'H.264'),
             derivative: f.source === 'derivative',
+            seconds: CopyPlan.seconds(f.length),
           }));
       } catch { return null; }
     },
@@ -446,6 +492,23 @@
         .filter(Boolean);
       return `${parts.join(' · ')} — ${v.derivative ? 'Archive derivative' : 'uploader original'}`;
     },
+    /** A copy that played after another would not, kept two weeks (Decision 194). */
+    WORKED: 'aw.copyWorked',
+    worked(id) {
+      try {
+        const w = JSON.parse(localStorage.getItem(this.WORKED) || '{}')[id];
+        return w && Date.now() - w.at < 14 * 86400000 ? w : null;
+      } catch { return null; }
+    },
+    remember(id, url) {
+      const v = this.parse(url);
+      if (!v) return;
+      try {
+        const m = JSON.parse(localStorage.getItem(this.WORKED) || '{}');
+        m[id] = { item: v.item, name: v.name, at: Date.now() };
+        localStorage.setItem(this.WORKED, JSON.stringify(m));
+      } catch { /* private mode */ }
+    },
     read() { try { return JSON.parse(localStorage.getItem(this.KEY) || '{}'); } catch { return {}; } },
     chosen(id) { return this.read()[id] || null; },
     choose(id, v) {
@@ -455,7 +518,7 @@
     },
     /** The copy to play: the viewer's choice, else the pipeline's pick. */
     preferred(id, fallback) {
-      const c = this.chosen(id);
+      const c = this.chosen(id) || this.worked(id);
       return c ? this.url(c.item, c.name) : fallback;
     },
   };
@@ -821,9 +884,12 @@
   function searchRank(r, fq) {
     const t = foldText(r[1]);
     const d = foldText(r[12]);
-    const tier = t === fq ? 0
-      : (t.startsWith(fq) || t.startsWith('the ' + fq)) ? 1
-      : (t.includes(fq) || d.includes(fq)) ? 2 : 3;
+    // A show stands before the loose clips named after it (CatalogDB.search): a word
+    // of its title starts with the query, and it is television, not a serial.
+    const show = r[3] === 'tv-series' && (r[2] || 0) >= 1946 && fq.length >= 4 && (' ' + t).includes(' ' + fq);
+    const tier = t === fq ? 0 : show ? 1
+      : (t.startsWith(fq) || t.startsWith('the ' + fq)) ? 2
+      : (t.includes(fq) || d.includes(fq)) ? 3 : 4;
     return tier * 2 + (r[5] ? 0 : 1);
   }
 
@@ -1341,6 +1407,24 @@
         sec.append(rail);
         return sec;
       };
+      // Public Domain Day: this year's class, with the way to every class. From
+      // December 26 to January 8 it leads the page (owner, 2026-12-16).
+      const pdRow = () => {
+        const y = PublicDomainDay.currentClass();
+        const pd = shuffle(Data.rows.filter(r =>
+          r[2] === y && Data.isPro(r) && Data.isFilm(r) && Data.plays(r) && Data.rec(r) && !used.has(dedupKey(r)))).slice(0, 16);
+        if (pd.length < 6) return;
+        pd.forEach(r => used.add(dedupKey(r)));
+        const sec = shelfSection('Public Domain Day', PublicDomainDay.rowSubtitle(y), pd);
+        const all = document.createElement('a');
+        all.className = 'shelf-all';
+        all.href = `#/browse?pd=${y}`;
+        all.textContent = 'See All';
+        sec.querySelector('h2')?.append(all);
+        host.append(sec);
+      };
+      const pdLeads = PublicDomainDay.isSeason() || /[?&]pdseason\b/.test(location.search);
+      if (pdLeads) pdRow();
       host.append(this.categoryTiles());
       // Featured shelves in the CANONICAL Apple-TV order (not featured.json file order) — owner
       // 2026-06-29 shelf parity. Ids absent from the catalog are skipped.
@@ -1390,14 +1474,7 @@
         gems.forEach(r => used.add(dedupKey(r)));
         host.append(shelfSection('Hidden Gems', 'Lovingly restored, rarely watched', gems));
       }
-      // Public Domain Day: this year's newly-free class, year - 96 (Decision 137).
-      const pdYear = new Date().getFullYear() - 96;
-      const pd = shuffle(Data.rows.filter(r =>
-        r[2] === pdYear && Data.isPro(r) && Data.isFilm(r) && Data.plays(r) && Data.rec(r) && !used.has(dedupKey(r)))).slice(0, 16);
-      if (pd.length >= 6) {
-        host.append(shelfSection('Public Domain Day',
-          `Published in ${pdYear}, public domain since January 1`, pd));
-      }
+      if (!pdLeads) pdRow();
       // Director shelves, the apps' topDirectors rule: a director with at
       // least 3 qualifying films, the top 4 by count then name, titled
       // "Directed by X" as on iOS/macOS.
@@ -1665,7 +1742,7 @@
    * Browse — filters live in the URL (#/browse?type=…&decade=…)       *
    * ---------------------------------------------------------------- */
   const TYPES = [
-    ['', 'All'], ['feature-film', 'Films'], ['tv-series', 'TV'],
+    ['', 'All'], ['feature-film', 'Films'], ['tv-series', 'TV Shows'],
     ['tv-special', 'TV Specials'],
     ['silent-film', 'Silent'], ['animation', 'Animation'],
     ['short-film', 'Shorts'], ['newsreel', 'Newsreels'],
@@ -1695,15 +1772,27 @@
     defaultSort(surface) { return surface === 'tv' ? 'az' : 'pop'; },
     BROWSE: ['pop', 'rate', 'az', 'za', 'new', 'old'],
     key(surface) { return 'browseSort.' + surface; },
+    /** Where a title is filed (iOS-DESIGN §4.2d, every app): past any opening mark,
+     *  past The, A and An, at its first word. */
+    fileAt(title) {
+      const past = s => s.replace(/^[^\p{L}\p{N}]+/u, '');
+      const k = past(String(title || '').toLowerCase());
+      const rest = past(k.replace(/^(?:the|an|a) /, ''));
+      return rest || k;
+    },
+    /** Letters first, then titles that begin with a number or anything else. */
     byTitle(a, b) {
-      return String(a || '').localeCompare(String(b || ''), undefined, { sensitivity: 'base' });
+      const x = SortRules.fileAt(a), y = SortRules.fileAt(b);
+      const lx = /^\p{L}/u.test(x), ly = /^\p{L}/u.test(y);
+      if (lx !== ly) return lx ? -1 : 1;
+      return x.localeCompare(y, undefined, { sensitivity: 'base' });
     },
     /** Index rows: [id, title, year, type, …, rating10 (10), votes (11)]. */
     sortRows(rows, sort) {
       const t = SortRules.byTitle;
       const yr = r => r[2] || 0;
       if (sort === 'az') return [...rows].sort((a, b) => t(a[1], b[1]) || yr(a) - yr(b));
-      if (sort === 'za') return [...rows].sort((a, b) => t(b[1], a[1]) || yr(a) - yr(b));
+      if (sort === 'za') return [...rows].sort((a, b) => -t(a[1], b[1]) || yr(a) - yr(b));
       if (sort === 'new') return [...rows].sort((a, b) => (b[2] || 0) - (a[2] || 0));
       if (sort === 'old') return [...rows].sort((a, b) => (a[2] || 9999) - (b[2] || 9999));
       if (sort === 'rate') {
@@ -1833,21 +1922,20 @@
       const asked = q.get('sort');
       const sort = SortRules.BROWSE.indexOf(asked) >= 0 ? asked
         : Remembered.get(SortRules.key(surface), SortRules.BROWSE, SortRules.defaultSort(surface));
-      // Keyword/studio filters (Decision 046) run client-side against the index's
-      // search column (r[6]) — no per-row id map, so the committed index stays lean.
-      const kw = (q.get('kw') || '').toLowerCase();
-      const studio = (q.get('studio') || '').toLowerCase();
-      this.controls(type, decade, sort, kw, studio, len);
+      // A theme or a studio is the index's own column (21, 22: places in the facet
+      // lists), so a choice finds what was tagged with it and not text that mentions it.
+      const f = { type, decade, len, genre: q.get('genre') || '', collection: q.get('collection') || '', pd: q.get('pd') || '',
+                  kw: (q.get('kw') || '').toLowerCase(), studio: (q.get('studio') || '').toLowerCase() };
+      this.filtered = SortRules.sortRows(Data.rows.filter(r => this.passes(r, f, '')), sort);
+      this.controls(f, sort);
 
-      this.filtered = Data.rows.filter(r =>
-        Data.matchesCategory(r, type) &&
-        (!decade || (r[2] && Math.floor(r[2] / 10) * 10 === Number(decade))) &&
-        (!lenTest || lenTest(r[17] || 0)) &&
-        (!kw || (r[6] && r[6].includes(kw))) &&
-        (!studio || (r[6] && r[6].includes(studio))));
-      this.filtered = SortRules.sortRows(this.filtered, sort);
-
-      $('browse-count').textContent = `${this.filtered.length.toLocaleString()} titles`;
+      const n = this.filtered.length;
+      const noun = type === 'tv-series' ? 'show' : 'title';
+      $('browse-count').textContent = `${n.toLocaleString()} ${noun}${n === 1 ? '' : 's'}`;
+      $('browse-empty').hidden = n > 0;
+      $('browse-clear').href = f.pd ? `#/browse?pd=${encodeURIComponent(f.pd)}` : f.collection ? `#/browse?collection=${encodeURIComponent(f.collection)}`
+        : type ? `#/browse?type=${encodeURIComponent(type)}` : '#/browse';
+      this.heading(f);
       this.shown = 0;
       $('browse-grid').replaceChildren();
       this.more();
@@ -1856,6 +1944,63 @@
         if (es.some(e => e.isIntersecting)) this.more();
       });
       browseObserver.observe($('browse-sentinel'));
+    },
+
+    /** The places of a named theme or studio in a row's column, or its text in an
+     *  index from before the columns. */
+    tagged(r, col, list, name) {
+      if (!name) return true;
+      const at = (list || []).findIndex(x => x.toLowerCase() === name);
+      if (r.length > col && at >= 0) return String(r[col] || '').includes(`|${at}|`);
+      return !!r[6] && r[6].includes(name);
+    },
+    /** Does a row pass every filter but `skip`? A list counts its choices that way. */
+    passes(r, f, skip) {
+      const lenTest = (LENGTHS.find(l => l[0] === f.len) || [])[2];
+      // A collection is every kind it holds; the type chips are for the whole catalog.
+      const kind = f.collection ? Collections.holds(r, f.collection) : Data.matchesCategory(r, f.type);
+      // A class of Public Domain Day: its year, and only what may be recommended.
+      return kind && (skip === 'pd' || !f.pd || (r[2] === Number(f.pd) && Data.rec(r))) &&
+        (skip === 'decade' || !f.decade || (r[2] && Math.floor(r[2] / 10) * 10 === Number(f.decade))) &&
+        (skip === 'len' || !lenTest || lenTest(r[17] || 0)) &&
+        (skip === 'genre' || !f.genre || String(r[13] || '').split('|').includes(f.genre)) &&
+        (skip === 'kw' || this.tagged(r, 21, Data.facets.keywords, f.kw)) &&
+        (skip === 'studio' || this.tagged(r, 22, Data.facets.studios, f.studio));
+    },
+    /** A collection's grid wears its own name (the apps: the Browse grid under the
+     *  collection's title, with the same filters). */
+    async heading(f) {
+      const title = $('browse-title'), blurb = $('browse-blurb');
+      $('browse-type-chips').hidden = !!f.collection;
+      title.textContent = f.pd ? 'Public Domain Day' : 'Browse';
+      blurb.textContent = f.pd ? PublicDomainDay.sentence(Number(f.pd)) : '';
+      blurb.hidden = !f.pd;
+      if (!f.collection) return;
+      title.textContent = '';
+      const m = ((await Collections.loadMeta()) || []).find(x => x.id === f.collection);
+      if ((location.hash.split('?')[1] || '').indexOf('collection=') < 0) return;   // left meanwhile
+      const known = m || Collections.members(f.collection).length;
+      title.textContent = m ? m.title : known ? f.collection.replace(/_/g, ' ') : 'Not in Archive Watch';
+      blurb.textContent = m ? (m.blurb || '') : '';
+      blurb.hidden = !blurb.textContent;
+      if (!known) {
+        $('browse-empty').hidden = true;
+        $('browse-count').textContent = '';
+      }
+    },
+    /** One list: its "any" row, then each choice that finds something, with how many. */
+    fill(sel, any, f, key, choices, param) {
+      const rows = Data.rows.filter(r => this.passes(r, f, key));
+      const opts = choices(rows).filter(o => o.n > 0 || o.value === f[key]);
+      // What is chosen is always listed, so it can be seen and undone.
+      if (f[key] && !opts.some(o => o.value === f[key])) {
+        opts.unshift({ value: f[key], label: key === 'decade' ? `${f[key]}s` : f[key], n: 0 });
+      }
+      sel.replaceChildren(new Option(any, ''),
+        ...opts.map(o => new Option(`${o.label} (${o.n.toLocaleString()})`, o.value)));
+      sel.value = f[key];
+      sel.hidden = opts.length === 0;
+      sel.onchange = () => this.setParam(param || key, sel.value);
     },
 
     more() {
@@ -1870,7 +2015,8 @@
       location.hash = `#/browse?${q.toString()}`;
     },
 
-    controls(type, decade, sort, kw, studio, len) {
+    controls(f, sort) {
+      const type = f.type;
       const chips = $('browse-type-chips');
       chips.replaceChildren(...TYPES.map(([val, label]) => {
         const b = document.createElement('button');
@@ -1886,37 +2032,38 @@
         return b;
       }));
 
-      const decades = [...new Set(Data.rows.map(r => r[2] && Math.floor(r[2] / 10) * 10)
-        .filter(d => d && d >= 1890 && d <= 2020))].sort();
-      const sel = $('browse-decade');
-      sel.replaceChildren(new Option('All decades', ''),
-        ...decades.map(d => new Option(`${d}s`, String(d))));
-      sel.value = decade;
-      sel.onchange = () => this.setParam('decade', sel.value);
-
-      // Shown only once the published index carries minutes (schema 14):
-      // before that every length would match nothing.
-      const lenSel = $('browse-length');
-      lenSel.hidden = !Data.rows.some(r => r.length > 17 && r[17] > 0);
-      lenSel.replaceChildren(new Option('Any length', ''),
-        ...LENGTHS.map(([v, label]) => new Option(label, v)));
-      lenSel.value = len;
-      lenSel.onchange = () => this.setParam('len', lenSel.value);
-
-      // Keyword + studio facet dropdowns (Decision 046) — most-common names from
-      // the index; the long tail is still reachable via the free-text search box.
-      // <option> value is lowercased to match the lowercased search column.
-      const kwSel = $('browse-keyword');
-      kwSel.replaceChildren(new Option('All keywords', ''),
-        ...(Data.facets.keywords || []).map(k => new Option(k, k.toLowerCase())));
-      kwSel.value = kw;
-      kwSel.onchange = () => this.setParam('kw', kwSel.value);
-
-      const stSel = $('browse-studio');
-      stSel.replaceChildren(new Option('All studios', ''),
-        ...(Data.facets.studios || []).map(s => new Option(s, s.toLowerCase())));
-      stSel.value = studio;
-      stSel.onchange = () => this.setParam('studio', stSel.value);
+      const tally = (rows, each) => {
+        const n = new Map();
+        for (const r of rows) for (const k of each(r)) n.set(k, (n.get(k) || 0) + 1);
+        return n;
+      };
+      const byCount = (a, b) => b.n - a.n || a.label.localeCompare(b.label);
+      this.fill($('browse-genre'), 'All genres', f, 'genre', rows => {
+        const n = tally(rows, r => (r[13] ? String(r[13]).split('|') : []));
+        return [...n].map(([g, c]) => ({ value: g, label: g, n: c })).sort(byCount);
+      });
+      // The classes, newest first, each with how many of its works are here.
+      if (f.pd) {
+        this.fill($('browse-year'), 'Every year', f, 'pd', rows => {
+          const n = tally(rows, r => (r[2] && Data.rec(r) ? [r[2]] : []));
+          return PublicDomainDay.classes().map(y => ({ value: String(y), label: String(y), n: n.get(y) || 0 }));
+        });
+        $('browse-year').options[0].remove();
+        $('browse-year').value = f.pd;
+      } else $('browse-year').hidden = true;
+      this.fill($('browse-decade'), 'All decades', f, 'decade', rows => {
+        const n = tally(rows, r => (r[2] >= 1890 && r[2] <= 2029 ? [Math.floor(r[2] / 10) * 10] : []));
+        return [...n].sort((a, b) => a[0] - b[0]).map(([d, c]) => ({ value: String(d), label: `${d}s`, n: c }));
+      });
+      // Minutes are index column 17; an unknown length matches no band.
+      if (f.pd) $('browse-decade').hidden = true;
+      this.fill($('browse-length'), 'Any length', f, 'len', rows =>
+        LENGTHS.map(([v, label, test]) => ({ value: v, label, n: rows.filter(r => test(r[17] || 0)).length })));
+      const named = (list, col) => rows =>
+        (list || []).map(name => ({ value: name.toLowerCase(), label: name,
+          n: rows.filter(r => this.tagged(r, col, list, name.toLowerCase())).length })).sort(byCount);
+      this.fill($('browse-keyword'), 'All themes', f, 'kw', named(Data.facets.keywords, 21));
+      this.fill($('browse-studio'), 'All studios', f, 'studio', named(Data.facets.studios, 22));
 
       $('browse-sort').value = sort;
       $('browse-sort').onchange = () => {
@@ -2140,11 +2287,12 @@
     // OWN Detail (#/item/{archiveID}) — favorite / playlist / share all work there.
     renderEpisodes(hits) {
       let sec = document.getElementById('search-episodes');
-      if (!sec) { sec = document.createElement('div'); sec.id = 'search-episodes'; $('search-grid').before(sec); }
+      // Films and shows first, then episodes (tvOS-DESIGN §3.3b): five, and the rest behind a button.
+      if (!sec) { sec = document.createElement('div'); sec.id = 'search-episodes'; $('search-grid').after(sec); }
       sec.replaceChildren();
       if (!hits.length) return;
       const h = document.createElement('h2'); h.textContent = 'Episodes'; sec.append(h);
-      for (const [aid, , series, season, episode, title, still] of hits) {
+      const rowFor = ([aid, , series, season, episode, title, still]) => {
         const a = document.createElement('a');
         a.className = 'episode-row';
         a.href = `#/item/${encodeURIComponent(aid)}`;
@@ -2156,7 +2304,15 @@
           : (episode != null ? `Ep. ${episode}` : '');
         const s = document.createElement('span'); s.textContent = [series, num].filter(Boolean).join(' · ');
         meta.append(t, s); a.append(thumb, meta);
-        sec.append(a);
+        return a;
+      };
+      sec.append(...hits.slice(0, 5).map(rowFor));
+      if (hits.length > 5) {
+        const more = document.createElement('button');
+        more.className = 'btn-ghost';
+        more.textContent = `Show all ${hits.length} episodes`;
+        more.onclick = () => more.replaceWith(...hits.slice(5).map(rowFor));
+        sec.append(more);
       }
     },
   };
@@ -2369,6 +2525,7 @@
         this.wired = true;
         $('surprise-reroll').onclick = () => this.deal();
       }
+      $('surprise-pd').href = `#/browse?pd=${PublicDomainDay.currentClass()}`;
       this.deal();
     },
     deal() {
@@ -2788,78 +2945,172 @@
       if (!meta) e.textContent = "Collections couldn't load. Check your connection and try again.";
       return !meta;
     },
+    /** Every member: the index's column 20 holds the places of a title's
+     *  collections in `collectionIds`. `Data.collections` is only the first 120. */
+    holds(r, id) {
+      const at = Data.collectionIds.indexOf(id);
+      if (at >= 0 && r.length > 20) return String(r[20] || '').includes(`|${at}|`);
+      return (Data.collections[id] || []).includes(r[0]);
+    },
+    members(id) { return Data.rows.filter(r => this.holds(r, id)); },
+    /** A card shows its films (TV-DESIGN §4.9a): three of its posters, the count,
+     *  the name and its words. Ten titles or no card. */
     async renderList() {
       const metas = await this.loadMeta();
       const host = $('collections-list');
       if (this.failed('collections-error', metas)) { host.replaceChildren(); return; }
-      const available = metas.filter(m => (Data.collections[m.id] || []).length >= 6);
-      host.replaceChildren(...available.map(m => {
+      const counts = new Map();
+      for (const r of Data.rows) {
+        if (r.length <= 20 || !r[20]) continue;
+        for (const at of String(r[20]).split('|')) if (at) counts.set(+at, (counts.get(+at) || 0) + 1);
+      }
+      const size = id => counts.get(Data.collectionIds.indexOf(id)) || (Data.collections[id] || []).length;
+      host.replaceChildren(...metas.filter(m => size(m.id) >= 10).map(m => {
         const a = document.createElement('a');
         a.className = 'coll-card';
-        a.href = `#/collection/${encodeURIComponent(m.id)}`;
+        a.href = `#/browse?collection=${encodeURIComponent(m.id)}`;
         a.style.setProperty('--coll-accent', m.accent || '#555');
+        const art = document.createElement('div');
+        art.className = 'coll-art';
+        // Posters before stills: the other sources hold wide pictures too.
+        const sheet = r => /image\.tmdb\.org|media-amazon\.com|fanart\.tv/.test(r[4]) ? 0 : 1;
+        const three = (Data.collections[m.id] || []).map(id => Data.byID.get(id))
+          .filter(r => r && Data.isPro(r) && r[4]).sort((a, b) => sheet(a) - sheet(b)).slice(0, 3);
+        for (const row of three) {
+          const img = document.createElement('img');
+          img.alt = ''; img.loading = 'lazy';
+          wireArt(img, [Data.poster(row)], null, () => img.remove(), 160);
+          art.append(img);
+        }
+        const n = document.createElement('em');
+        n.textContent = `${size(m.id).toLocaleString()} titles`;
         const t = document.createElement('strong'); t.textContent = m.title;
         const b = document.createElement('span'); b.textContent = m.blurb || '';
-        const n = document.createElement('em');
-        n.textContent = `${(Data.collections[m.id] || []).length} titles`;
-        a.append(t, b, n);
+        a.append(art, n, t, b);
         return a;
       }));
     },
-    async renderOne(id) {
-      const metas = await this.loadMeta();
-      this.failed('collection-error', metas);
-      const m = (metas || []).find(x => x.id === id);
-      $('collection-title').textContent = m?.title || id;
-      $('collection-blurb').textContent = m?.blurb || '';
-      const rows = (Data.collections[id] || [])
-        .map(aid => Data.byID.get(aid)).filter(Boolean);
-      fillGrid($('collection-grid'), rows);
-    },
+    /** The old address of a collection's page. */
+    renderOne(id) { location.replace(`#/browse?collection=${encodeURIComponent(id)}`); },
   };
 
   /* ---------------------------------------------------------------- *
    * Cartoon Mode — kid-leaning animation surface (PARITY §5)          *
    * ---------------------------------------------------------------- */
-  const CARTOON_CHARACTERS = [
-    ['Popeye', ['popeye']], ['Betty Boop', ['betty boop']],
-    ['Porky Pig', ['porky']], ['Mr. Magoo', ['magoo']],
-    ['Looney Tunes', ['looney']], ['Felix the Cat', ['felix']],
-    ['Daffy Duck', ['daffy']], ['Bosko', ['bosko']],
-    ['Mighty Mouse', ['mighty mouse']], ['Casper', ['casper']],
-    ['Superman', ['superman']], ['Little Lulu', ['little lulu']],
-  ];
+  // --- public domain day ---
+  /** Every app's rule (Taxonomy.swift PublicDomainDay, Decision 137): the class that
+   *  entered on January 1 is the year 96 before; nothing entered by age from 1998 to
+   *  2018, so 1923 is the first. */
+  const PublicDomainDay = {
+    first: 1923,
+    currentClass(now) { return (now || new Date()).getFullYear() - 96; },
+    classes(now) {
+      const out = [];
+      for (let y = PublicDomainDay.currentClass(now); y >= PublicDomainDay.first; y--) out.push(y);
+      return out;
+    },
+    /** December 26 to January 8 on this device's calendar: Home's row leads. */
+    isSeason(now) {
+      const d = now || new Date(), m = d.getMonth() + 1, day = d.getDate();
+      return (m === 12 && day >= 26) || (m === 1 && day <= 8);
+    },
+    rowSubtitle(y) { return `Published in ${y}, public domain since January 1`; },
+    sentence(y) {
+      return `The Class of ${y} — works that entered the U.S. public domain on January 1, ${y + 96}.`;
+    },
+  };
+  // --- end public domain day ---
+
+  // --- cartoon rules ---
+  /** Cartoon Mode's rows and its children's rule, every app's (KidsContent.swift,
+   *  CartoonMode.kt, Roku's cartoonGroups). A character is matched anywhere in the
+   *  title and search text; a theme's words only whole ("car" is in "Oscar"). */
+  const CartoonRules = {
+    GROUPS: [
+      ['Popeye', { any: ['popeye'] }], ['Betty Boop', { any: ['betty boop'] }],
+      ['Porky Pig', { any: ['porky'] }], ['Mr. Magoo', { any: ['magoo'] }],
+      ['Looney Tunes', { any: ['looney'] }], ['Felix the Cat', { any: ['felix'] }],
+      ['Daffy Duck', { any: ['daffy'] }], ['Bosko', { any: ['bosko'] }],
+      ['Mighty Mouse', { any: ['mighty mouse'] }], ['Casper', { any: ['casper'] }],
+      ['Mickey Mouse', { any: ['mickey mouse'] }], ['Superman', { any: ['superman'] }],
+      ['Little Lulu', { any: ['little lulu'] }], ['Gulliver', { any: ['gulliver'] }],
+      ['Gerald McBoing-Boing', { any: ['mcboing'] }], ['Bimbo', { any: ['bimbo'] }],
+      ['Funny Animals', { words: ['mouse', 'cat', 'dog', 'rabbit', 'bear', 'duck', 'pig', 'fox', 'squirrel'] }],
+      ['Sing-Along', { words: ['song', 'music', 'sing', 'musical', 'jazz', 'band', 'melody'] }],
+      ['Fairy Tales', { words: ['fairy', 'tale', 'prince', 'princess', 'king', 'queen', 'castle', 'giant', 'witch'] }],
+      ['Under the Sea', { words: ['sea', 'ocean', 'fish', 'underwater', 'mermaid', 'whale', 'pirate', 'sailor'] }],
+      ['Space & Robots', { words: ['space', 'rocket', 'planet', 'moon', 'robot', 'mars', 'martian', 'future'] }],
+      ['Spooky Fun', { words: ['ghost', 'spooky', 'haunted', 'skeleton', 'goblin'] }],
+      ['Holidays', { words: ['christmas', 'santa', 'holiday', 'new year', 'easter', 'halloween'] }],
+      ['Things That Go', { words: ['car', 'auto', 'airplane', 'plane', 'train', 'truck', 'race'] }],
+      ['Big Adventures', { words: ['adventure', 'jungle', 'island', 'treasure', 'explorer', 'safari'] }],
+      ['1930s Toons', { decade: 1930 }], ['1940s Toons', { decade: 1940 }], ['1950s Toons', { decade: 1950 }],
+    ],
+    // Nothing frightening, and none of archive.org's health and sex-education films,
+    // which are typed as animation too.
+    NEVER: [' horror ', ' war ', ' wars ', ' nightmare', ' death', ' ghost story', ' macabre', ' sex ',
+            ' contracept', ' birth control', ' reproduction', ' venereal', ' puberty', ' menstruat'],
+    text(r) { return ' ' + `${r[1] || ''} ${r[6] || ''} ${r[13] || ''}`.toLowerCase().replace(/[^a-z]+/g, ' ') + ' '; },
+    /** Index rows fit for the page: animation with professional art that may be recommended. */
+    pool(rows, pro, rec) {
+      return rows.filter(r => r[3] === 'animation' && pro(r) && rec(r))
+        .map(r => ({ r, t: CartoonRules.text(r) }))
+        .filter(x => !CartoonRules.NEVER.some(w => x.t.includes(w)));
+    },
+    holds(x, g) {
+      if (g.any) return g.any.some(w => x.t.includes(w));
+      if (g.words) return g.words.some(w => x.t.includes(` ${w} `) || x.t.includes(` ${w}s `));
+      return x.r[2] >= g.decade && x.r[2] < g.decade + 10;
+    },
+    /** [name, rows]: a character needs three films, a theme or a decade six. */
+    shelves(pool) {
+      return CartoonRules.GROUPS.map(([name, g]) => [name, pool.filter(x => CartoonRules.holds(x, g)).map(x => x.r), g])
+        .filter(([, rows, g]) => rows.length >= (g.any ? 3 : 6)).map(([name, rows]) => [name, rows.slice(0, 20)]);
+    },
+    /** Play All: mostly color, as on every app (index column 14). */
+    lineup(pool, shuffle, n) {
+      const old = r => r[2] > 0 && r[2] < 1930;
+      const color = shuffle(pool.filter(x => x.r[14] === 'c' || (x.r[14] !== 'b' && !old(x.r))).map(x => x.r));
+      const rest = shuffle(pool.filter(x => !(x.r[14] === 'c' || (x.r[14] !== 'b' && !old(x.r)))).map(x => x.r));
+      return shuffle(color.concat(rest.slice(0, Math.max(3, Math.floor(color.length * 0.15))))).slice(0, n);
+    },
+  };
+  // --- end cartoon rules ---
 
   const Cartoons = {
     rendered: false,
     async render() {
       if (this.rendered) return;
       this.rendered = true;
-      // Marathon plays the channel-pools cartoon pool (color-emphasized,
-      // URLs baked) — the web twin of the apps' marathon lineup.
+      const pool = CartoonRules.pool(Data.rows, r => Data.isPro(r), r => Data.rec(r));
+      // Play All is a lineup like Party Play, with sound: nothing is written to
+      // Continue Watching, and each film's file is found as its turn comes.
+      $('cartoons-marathon').hidden = !pool.length;
       $('cartoons-marathon').onclick = async () => {
-        const pools = await ChannelsView.loadPools();
-        const cartoon = pools?.channels?.find(c => c.id === 'cartoon');
-        if (!cartoon) return;
-        const queue = shuffle(cartoon.programs).map(p =>
-          ({ id: p[0], title: `${p[1]} · Cartoon Mode`, url: p[3] }));
-        if (queue.length) Player.start({ ...queue[0], queue, queueIndex: 0, persist: false,
-                                        lineup: 'marathon' });
+        const queue = CartoonRules.lineup(pool, shuffle, 60).map(r => ({ id: r[0], title: r[1] }));
+        for (let i = 0; i < Math.min(queue.length, 6); i++) {
+          const url = await Player.urlFor(queue[i].id);
+          if (url) {
+            Player.start({ ...queue[i], url, queue, queueIndex: i, persist: false, lineup: 'marathon' });
+            return;
+          }
+        }
       };
       const host = $('cartoons-shelves');
-      host.replaceChildren();          // a catalog reload renders it afresh
-      const animation = Data.rows.filter(r => r[3] === 'animation' && Data.rec(r));
-      for (const [name, terms] of CARTOON_CHARACTERS) {
-        const rows = animation.filter(r =>
-          terms.some(t => r[1].toLowerCase().includes(t))).slice(0, 20);
-        if (rows.length < 4) continue;
+      host.replaceChildren(...CartoonRules.shelves(pool).map(([name, rows]) => {
         const sec = document.createElement('section');
         sec.className = 'shelf';
         const h = document.createElement('h2'); h.textContent = name;
         const rail = document.createElement('div'); rail.className = 'shelf-row';
         rail.append(...rows.map(card));
         sec.append(h, rail);
-        host.append(sec);
+        return sec;
+      }));
+      if (!pool.length) {
+        const p = document.createElement('p');
+        p.className = 'muted';
+        p.textContent = Categories.hidden.has('animation') ? 'Animation is hidden in About.' : 'No cartoons could be loaded.';
+        host.append(p);
       }
     },
   };
@@ -3634,7 +3885,8 @@
       const host = $('item-cast');
       const people = [];
       if (det.director) people.push({ name: det.director, role: 'Director', profilePath: det.directorProfilePath || null });
-      for (const c of det.cast || []) people.push(c);
+      // A director who is also in the cast stands once, as the director.
+      for (const c of det.cast || []) if (c.name !== det.director) people.push(c);
       host.replaceChildren(...people.slice(0, 10).map(p => {
         // A cast bubble LINKS to a search for that name. Search resolves a
         // person through people.json, so "cast -> filmography" needs no route
@@ -3956,6 +4208,7 @@
       // card, or episodes the episodes index still lists, open this page.
       const known = !!card || Data.episodes.some(e => e[1] === slug);
       $('series-share').hidden = !known;
+      $('series-play').hidden = true;
       if (!known) {
         $('series-title').textContent = 'Not in Archive Watch';
         $('series-meta').textContent = '';
@@ -4005,7 +4258,7 @@
         if (this.current !== slug) return;
         $('series-loading').hidden = true;
         const e = $('series-error');
-        e.textContent = `Couldn't load this series (${err.message}). Check your connection and retry.`;
+        e.textContent = `Couldn't load this series (${err.message}). Check your connection and try again.`;
         e.hidden = false;
         return;
       }
@@ -4028,7 +4281,10 @@
       $('series-overview').textContent = cut;
       if (series.posterURL) wireArt($('series-poster'), [series.posterURL]);
 
-      const seasons = (series.seasons || []).filter(s => (s.episodes || []).some(e => e.downloadURL));
+      // Specials (season 0) and unnumbered episodes stand after the numbered seasons.
+      const late = s => (s.seasonNumber > 0 ? 0 : 1);
+      const seasons = (series.seasons || []).filter(s => (s.episodes || []).some(e => e.downloadURL))
+        .sort((a, b) => late(a) - late(b));
       if (!seasons.length) {
         const e = $('series-error');
         e.textContent = 'This series is in the catalog, but no playable episodes have been matched yet.';
@@ -4058,7 +4314,7 @@
           b.className = 'season-chip';
           b.type = 'button';
           b.setAttribute('role', 'tab');
-          b.textContent = s.seasonNumber != null ? `Season ${s.seasonNumber}` : 'More';
+          b.textContent = s.seasonNumber > 0 ? `Season ${s.seasonNumber}` : s.seasonNumber === 0 ? 'Specials' : 'More';
           b.onclick = () => pick(i, chips);
           // tv.js stamps `tv` on <html>; read it live rather than caching, since
           // the TV layer boots after this script is parsed.
@@ -4069,10 +4325,40 @@
         });
         sel.replaceChildren(...chips);
         pick(0, chips);
+        this.playButton(slug, seasons, i => pick(i, chips));
       } else {
         sel.hidden = true;
         this.episodes(series, seasons[0]);
+        this.playButton(slug, seasons, () => {});
       }
+    },
+
+    /** Play leads (tvOS-DESIGN §3.4b): the episode left part way, else the one after
+     *  the last finished, else the first. Its season is the one shown. */
+    async playButton(slug, seasons, show) {
+      const eps = seasons.flatMap((s, i) => (s.episodes || []).filter(e => e.downloadURL).map(e => ({ e, i })));
+      if (!eps.length) return;
+      const progress = await DB.progress().catch(() => []);
+      if (this.current !== slug) return;
+      const at = new Map(progress.map(p => [p.id, p]));
+      const part = p => p && p.duration > 0 && p.position > 10 && p.position / p.duration < 0.95;
+      const done = p => p && p.duration > 0 && p.position / p.duration >= 0.95;
+      const latest = test => eps.map((x, n) => ({ n, p: at.get(x.e.archiveID) })).filter(x => test(x.p))
+        .sort((a, b) => (b.p.at || 0) - (a.p.at || 0))[0];
+      const left = latest(part), seen = latest(done);
+      const n = left ? left.n : seen ? Math.min(seen.n + 1, eps.length - 1) : 0;
+      const { e, i } = eps[n];
+      if (i > 0) show(i);
+      const b = $('series-play');
+      b.textContent = `▶ ${left ? 'Resume' : 'Play'} ${epLabel(e)}`.trim();
+      b.hidden = false;
+      // Straight from the spine's own file: the episode's page waits on a lookup first.
+      b.onclick = async () => {
+        const q = await Item.seasonQueue(e.archiveID, slug).catch(() => null);
+        if (this.current !== slug) return;
+        Player.start({ id: e.archiveID, title: e.title || $('series-title').textContent,
+                       url: Versions.preferred(e.archiveID, e.downloadURL), ...(q || {}) });
+      };
     },
 
     /** Rows render synchronously (the list must never wait on storage);
@@ -4500,6 +4786,12 @@
           this.fileFailed(c, video.src);
           return;
         }
+        // A film that would not start is answered with another copy of it; one that
+        // stopped in the middle gets its own copy back first (recover).
+        if (c && !c.room && !c.channel && video.readyState === 0 && video.error?.code >= 3) {
+          this.copyFailed(c, video.src);
+          return;
+        }
         this.recover('error');
       };
       // Party Play is background visuals, so it starts silent. Set on every
@@ -4521,6 +4813,8 @@
          the host's copy is the rule (Decision 143), so only say so there. */
       video.addEventListener('loadedmetadata', () => {
         if (this.ctx?.id === id && video.videoWidth === 0) this.noPicture(id, title, url, room);
+        // A copy that took over from one that would not play, and has a picture.
+        else if (this.rescued && this.rescued.id === id && this.rescued.url === url) Versions.remember(id, url);
       }, { once: true });
 
       // Title + description overlay (fades with the controls — see syncOverlay).
@@ -4767,26 +5061,49 @@
     },
 
     tried: new Map(),
-    async noPicture(id, title, url, room) {
+    /** The next copy of this film to try, or null: at most CopyPlan.most, never in
+     *  a room (the host's copy is the rule, Decision 143). */
+    async nextCopy(id, url, only) {
       const tried = this.tried.get(id) || new Set();
-      tried.add(url);
+      const at = Versions.parse(url);
+      if (at) tried.add(CopyPlan.key(at));
       this.tried.set(id, tried);
+      if (tried.size > CopyPlan.most) return null;
+      const all = await Versions.list(id);
+      const det = await Details.get(id).catch(() => null);
+      const plan = CopyPlan.order(all, at ? CopyPlan.key(at) : '', det?.runtimeSeconds || null, tried);
+      return plan.find(v => !only || only(v)) || null;
+    },
+    switchCopy(c, alt, startAt) {
+      const { id, title, queue, queueIndex, persist, muted, list, lineup } = c;
+      const url = Versions.url(alt.item, alt.name);
+      this.rescued = { id, url };
+      return this.start({ id, title, url, queue, queueIndex, persist, muted, list, lineup, startAt });
+    },
+    /** The file would not start. The network being down is not the copy's fault. */
+    async copyFailed(c, url) {
+      const answered = await API.fileAnswers(url);
+      if (this.ctx !== c || !$('player').open) return;
+      if (!answered) { this.recover('error'); return; }
+      const alt = await this.nextCopy(c.id, url);
+      if (this.ctx !== c) return;
+      if (alt) { this.switchCopy(c, alt, 0); return; }
+      const e = $('player-error');
+      e.textContent = 'No version of this film on archive.org would play. Try again later.';
+      e.hidden = false;
+    },
+    async noPicture(id, title, url, room) {
+      const c = this.ctx;
       if (!room) {
-        const alt = (await Versions.list(id)).find(v =>
-          /H\.264/.test(v.format) && !tried.has(Versions.url(v.item, v.name)));
-        if (alt && this.ctx?.id === id) {
-          const { queue, queueIndex, persist, muted, list } = this.ctx;
-          return this.start({ id, title, url: Versions.url(alt.item, alt.name), queue, queueIndex,
-                              persist, muted, list, startAt: $('video').currentTime || 0 });
-        }
+        const alt = await this.nextCopy(id, url, v => /H\.264/.test(v.format));
+        if (alt && this.ctx === c && c?.id === id) return this.switchCopy(c, alt, $('video').currentTime || 0);
       }
       if (this.ctx?.id !== id) return;
       const e = $('player-error');
-      e.textContent = "This copy's picture doesn't play in this browser. " +
+      e.textContent = "This version's picture doesn't play in this browser. " +
         'Safari or the Archive Watch app may play it.';
       e.hidden = false;
     },
-
     recover(kind) {
       const video = $('video');
       if (!this.ctx || !video.src) return;

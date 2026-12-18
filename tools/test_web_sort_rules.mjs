@@ -57,7 +57,7 @@ const byRank = [
   ranked('harakiri', 'Harakiri', 86, 90669, 257),
   ranked('soundie', 'Soundie', null, null, 121),           // archive.org reviewers only
   ranked('plain', 'Unrated', null, null, null),
-  ranked('tie-b', 'B Tie', 70, 900, 100), ranked('tie-a', 'A Tie', 70, 900, 100),
+  ranked('tie-b', 'Beta Tie', 70, 900, 100), ranked('tie-a', 'Alpha Tie', 70, 900, 100),
 ];
 const rk = SortRules.sortRows(byRank, 'rate');
 check(ids(rk) === 'harakiri,soundie,tie-a,tie-b,vierte,plain',
@@ -70,6 +70,13 @@ const twins = [row('b2', 'Beau Geste', 1939, 'feature-film'), row('b1', 'Beau Ge
 check(ids(SortRules.sortRows(twins, 'az')) === 'a,b1,b2,z', 'A–Z ignores case and ties by year');
 check(ids(SortRules.sortRows(twins, 'za')) === 'z,b1,b2,a', 'Z–A reverses the title and still ties by year');
 check(SortRules.sortRows(twins, 'pop') === twins, 'Popular keeps the index order');
+// A to Z files a title at its first word (iOS-DESIGN §4.2d): past a quotation mark and
+// past The, A and An; a title that begins with a number comes after the letters.
+const shelf = [row('q', '"Zebra" Stripes', 1920, 'feature-film'), row('the', 'The Apple', 1920, 'feature-film'),
+               row('n', '13 Ghosts', 1920, 'feature-film'), row('an', 'An Echo', 1920, 'feature-film'),
+               row('a', 'A', 1920, 'feature-film'), row('m', 'Metropolis', 1920, 'feature-film')];
+check(ids(SortRules.sortRows(shelf, 'az')) === 'a,the,an,m,q,n', 'A to Z: marks and articles are passed, numbers last (got ' + ids(SortRules.sortRows(shelf, 'az')) + ')');
+check(ids([...shelf].sort((x, y) => String(x[1]).localeCompare(String(y[1])))) !== 'a,the,an,m,q,n', 'control: the plain string order differs');
 
 // --- playlists: My Order
 const lists = [

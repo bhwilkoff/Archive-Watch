@@ -38,7 +38,12 @@ const MATCHES = {
   'his girl': ['bugs', 'hgf'],
   'hitchcock': ['news', 'notorious'],
 };
-const EXPECT = { 'metro': 'metro', 'his girl': 'hgf', 'hitchcock': 'notorious' };
+// A show before the clips named after it; a serial of the 1930s is not that show.
+const show = (id, title, year) => { const r = row(id, title, 1); r[2] = year; r[3] = 'tv-series'; return r; };
+ROWS.push(row('ozcartoon', 'Ozzie of the Mounted', 1), row('ozclip', 'Ozzie and Harriet', 1),
+          show('ozshow', 'The Adventures of Ozzie and Harriet', 1952), show('ozserial', 'Detective Ozzie', 1936));
+MATCHES['ozzie'] = ['ozcartoon', 'ozclip', 'ozserial', 'ozshow'];
+const EXPECT = { 'metro': 'metro', 'his girl': 'hgf', 'hitchcock': 'notorious', 'ozzie': 'ozshow' };
 
 const ranked = (q) => {
   const fq = foldText(q).trim();

@@ -154,8 +154,8 @@ const Data = new Function('TV_TYPES', 'API', 'shuffle', `return ${objectText(src
     return { files: [{ name: `${item}.mp4`, size: '90000000', height: '480', format: 'h.264' }] };
   } };
   const Aliases = { all: async () => ({ other: 'film' }) };
-  const Versions = new Function('Meta', 'Aliases', 'Data', 'localStorage',
-    `return ${objectText(src, 'Versions')};`)(Meta, Aliases, { episodeMeta: new Map() }, null);
+  const Versions = new Function('Meta', 'Aliases', 'Data', 'localStorage', 'CopyPlan',
+    `return ${objectText(src, 'Versions')};`)(Meta, Aliases, { episodeMeta: new Map() }, null, { seconds: () => null });
   const v1 = await Versions.list('film');
   const v2 = await Versions.list('film');
   check(v2.length === 2 && v1.length < 2,

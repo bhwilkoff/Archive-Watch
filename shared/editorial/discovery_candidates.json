@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-17T10:45:18Z",
+  "updated_at": "2026-12-18T10:20:52Z",
   "description": "Public-domain film candidates discovered via Wikidata (P724 Internet Archive ID + P6216 public-domain flag), not yet in our catalogs. Drained by tools/ingest_candidates.py.",
   "stats": {
-    "total": 76901,
-    "new_this_run": 2,
-    "awaiting_ingest": 1013,
-    "with_archive_id": 68579
+    "total": 76908,
+    "new_this_run": 3,
+    "awaiting_ingest": 1017,
+    "with_archive_id": 68582
   },
   "candidates": [
     {
@@ -107569,6 +107569,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-11T20:16:45Z",
       "ingested_at": "2026-12-11T20:26:26Z"
+    },
+    {
+      "iaid": "no-2012-chilean",
+      "title": "No (2012)",
+      "year": 2012,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-18T10:14:16Z",
+      "ingested_at": "2026-12-18T10:20:52Z"
     },
     {
       "iaid": "CompilationOfClassicTvFootage",
@@ -949528,6 +949542,34 @@
       "discovered_at": "2026-12-17T10:39:52Z"
     },
     {
+      "iaid": "000939",
+      "title": "000939",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "prelinger",
+      "status": "ingested",
+      "discovered_at": "2026-12-18T10:14:16Z",
+      "ingested_at": "2026-12-18T10:20:52Z"
+    },
+    {
+      "iaid": "000983",
+      "title": "000983",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "prelinger",
+      "status": "ingested",
+      "discovered_at": "2026-12-18T10:14:16Z",
+      "ingested_at": "2026-12-18T10:20:52Z"
+    },
+    {
       "iaid": null,
       "title": "The Three from the Filling Station",
       "year": 1930,
@@ -1050836,6 +1050878,28 @@
       "discovered_at": "2026-06-01T03:38:14Z"
     },
     {
+      "wikidataQID": "Q12472777",
+      "title": "Ateng Sok Tahu",
+      "year": 1976,
+      "iaid": null,
+      "imdbID": "tt21614844",
+      "pdFlagged": false,
+      "rightsConfidence": "low",
+      "status": "new",
+      "discovered_at": "2026-12-18T10:01:04Z"
+    },
+    {
+      "wikidataQID": "Q12472778",
+      "title": "Q12472778",
+      "year": 1976,
+      "iaid": null,
+      "imdbID": null,
+      "pdFlagged": false,
+      "rightsConfidence": "low",
+      "status": "new",
+      "discovered_at": "2026-12-18T10:01:04Z"
+    },
+    {
       "wikidataQID": "Q12493500",
       "title": "Laila Majenun",
       "year": 1975,
@@ -1052044,6 +1052108,17 @@
       "rightsConfidence": "low",
       "status": "new",
       "discovered_at": "2026-11-05T11:28:40Z"
+    },
+    {
+      "wikidataQID": "Q5658926",
+      "title": "Q5658926",
+      "year": 1971,
+      "iaid": null,
+      "imdbID": "tt0219744",
+      "pdFlagged": false,
+      "rightsConfidence": "low",
+      "status": "new",
+      "discovered_at": "2026-12-18T10:01:04Z"
     },
     {
       "wikidataQID": "Q7959293",
@@ -1054354,6 +1054429,21 @@
       "rightsConfidence": "low",
       "status": "new",
       "discovered_at": "2026-06-01T03:38:14Z"
+    },
+    {
+      "iaid": "bernie-phyls-new-england-commercial-october-2007",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Bernie & Phyl's (New England) Commercial, October (2007)",
+      "year": 2007,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-18T10:20:07Z",
+      "ingested_at": "2026-12-18T10:20:52Z"
     }
   ]
 }

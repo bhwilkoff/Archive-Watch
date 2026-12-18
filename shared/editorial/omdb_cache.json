@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "OMDb lookup results keyed by IMDb ID. Positive = poster_url; negative = null (so we don't burn daily quota retrying items OMDb doesn't have). Populated by the scheduled omdb-backfill GitHub Action + local runs of tools/omdb_backfill.py. The exporter overlays this cache over DB rows at export time.",
-  "updated_at": "2026-12-17T09:17:46Z",
+  "updated_at": "2026-12-18T08:22:27Z",
   "entries": {
     "tt0007613": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BYzUwNTY4NWUtNGRhMy00YjVmLWEyNmQtYTQyNWQyNDZhNjFmXkEyXkFqcGc@._V1_SX300.jpg",
@@ -33844,11 +33844,11 @@
     },
     "nm0101038": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm0101038\" to type \\'Double\\''",
-      "last_tried": "2026-12-17T09:17:46Z"
+      "last_tried": "2026-12-18T08:22:27Z"
     },
     "nm1947784": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm1947784\" to type \\'Double\\''",
-      "last_tried": "2026-12-17T09:17:46Z"
+      "last_tried": "2026-12-18T08:22:27Z"
     },
     "tt0000046": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BZWM2N2MzMGMtNzNkNi00OTc2LTg5NDQtNWViNTA2MGIwNmFhXkEyXkFqcGdeQXVyNTI2NTY2MDI@._V1_SX300.jpg",
@@ -417470,6 +417470,70 @@
       ],
       "critics": null,
       "fetched_at": "2026-12-16T13:30:45Z",
+      "schema": 4
+    },
+    "tt0023115": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTg0OTEwODM4M15BMl5BanBnXkFtZTcwNTcyMTAzMQ@@._V1_SX300.jpg",
+      "imdb_rating": 6.2,
+      "imdb_votes": 74,
+      "content_rating": "Passed",
+      "plot": "A frontier newspaper editor Kirby battles outlaw Tiger Morris who is causing indian uprisings to drive away settlers so that he will can claim a gold deposit as his own. With the help of General Custer, right wins out. Presented in serial form in 12 episodes.",
+      "runtime_min": 213,
+      "director": "Spencer Gordon Bennet, Thomas Storey",
+      "actors": [
+        "Lon Chaney Jr.",
+        "Dorothy Gulliver",
+        "Francis X. Bushman Jr."
+      ],
+      "genres": [
+        "Drama",
+        "Western"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-18T08:22:27Z",
+      "schema": 4
+    },
+    "tt0026018": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZTAxMTc4MGQtYzk0Ny00YmZiLThhOWItY2VjZTMxMjUzOGE5L2ltYWdlXkEyXkFqcGdeQXVyMDMxMjQwMw@@._V1_SX300.jpg",
+      "imdb_rating": 5.2,
+      "imdb_votes": 72,
+      "content_rating": "Approved",
+      "plot": "A 12-episode serial in which two Eagle Scouts get lost in the jungles of Central America. They are captured by natives, discover treasure and are rescued by the U.S, government.",
+      "runtime_min": 228,
+      "director": "Edward Laurier, Vin Moore, Spencer Gordon Bennet",
+      "actors": [
+        "Bobby Cox",
+        "Jim Vance",
+        "Carter Dixon"
+      ],
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-18T08:22:27Z",
+      "schema": 4
+    },
+    "tt0072117": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZjJiOGYzY2UtNGI5OS00OWQxLWE0NzUtOTE1YjExMTNmN2ZiXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.5,
+      "imdb_votes": 491,
+      "content_rating": null,
+      "plot": "Set on the sun-drenched southern coast of Iran, from which director Amir Naderi hails, \"Harmonica\" begins as a young boy receives a musical present from abroad. Fascinated and envious, his friends make him the leader of the pack, as they compete for the privilege of holding the harmonica or even blowing a few notes. No one is more obsessed than Amiroo, gentle and heavy-set, who seems willing to do anything to get close to the harmonica and its owner. Few films have more powerfully depicted the cruelty that is also part of childhood, as games and horseplay take on an increasingly sinister edge.",
+      "runtime_min": 75,
+      "director": "Amir Naderi",
+      "actors": [
+        "Masoud Gudarzi",
+        "Mehdi Javadi",
+        "Shahla Darvishi"
+      ],
+      "genres": [
+        "Drama",
+        "Family"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-18T08:22:27Z",
       "schema": 4
     }
   },

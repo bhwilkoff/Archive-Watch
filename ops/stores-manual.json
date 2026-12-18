@@ -16,9 +16,9 @@
    "store": "Roku Channel Store",
    "platform": "Roku",
    "state": "LIVE",
-   "version": "1.0.65",
-   "since": "2026-09-15",
-   "note": "Channel 881015. 1.0.65 published 2026-09-15 (Dashboard: Last publish Sep 15, 2026) — the first build the legacy tier can run. Roku has no API to read this from; the app's own analytics arrive daily by scheduled delivery. NOTE: sunset players on Roku OS 9.1 (Roku 2 XD etc.) are NOT offered new channels by the Streaming Store regardless of the package's v8.0.0 floor — see ROKU-SUBMISSION.md §Legacy players.",
+   "version": "1.0.82",
+   "since": "2026-12-12",
+   "note": "Channel 881015. 1.0.82 published 2026-12-12 (Dashboard: Last publish Dec 12, 2026). 1.0.83 uploaded 2026-12-17: static analysis warnings only, App Behavior Analysis 4/4 on a Roku Ultra 4660RW; the Schedule dialog is filled and waits for the owner's three certifications. Roku's holiday blackout makes January 5, 2027 5:00 PM PT the earliest publish. Roku has no API to read this from; the app's own analytics arrive daily by scheduled delivery. NOTE: sunset players on Roku OS 9.1 (Roku 2 XD etc.) are NOT offered new channels by the Streaming Store regardless of the package's v8.0.0 floor — see ROKU-SUBMISSION.md §Legacy players.",
    "url": "https://channelstore.roku.com/details/12a571a872732e40fe8d1d6c59f3849f:5ec8f46dcec2324229c8d096ea23c089/archive-watch",
    "api": null,
    "route": "no API — its Looker dashboards deliver to us daily"

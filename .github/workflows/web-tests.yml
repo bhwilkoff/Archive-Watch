@@ -1,0 +1,48 @@
+name: Web tests
+
+# The website's own checks (tools/run_web_tests.sh): the rules read out of the shipped
+# watch.js and tv.js. They stood in tools/ and ran only when somebody remembered: one had
+# been failing on main unnoticed (2026-12-17).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'watch.js'
+      - 'watch.css'
+      - 'tv.js'
+      - 'tv.css'
+      - 'sw.js'
+      - 'js/**'
+      - 'tools/test_web_*'
+      - 'tools/test_tv_*'
+      - 'tools/run_web_tests.sh'
+      - '.github/workflows/web-tests.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: The site's rules, as shipped
+        run: bash tools/run_web_tests.sh

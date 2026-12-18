@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-17T10:45:29Z",
+  "updated_at": "2026-12-18T10:21:08Z",
   "description": "Missing-episode queue: canonical episodes (from OMDb) that we don't yet have on Archive. Drained by tools/backfill_tv_episodes.py.",
   "stats": {
-    "total": 19632,
-    "wanted": 19361,
+    "total": 19710,
+    "wanted": 19439,
     "fulfilled": 271,
-    "series_with_gaps": 401
+    "series_with_gaps": 403
   },
   "wants": [
     {
@@ -13977,6 +13977,626 @@
       "episodeImdbID": "tt1497410",
       "status": "wanted",
       "added_at": "2026-06-19T09:23:32Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 1,
+      "episode": 1,
+      "title": "He'll Never See Daylight",
+      "episodeImdbID": "tt0072683",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 1,
+      "episode": 2,
+      "title": "The 5½ Pound Junkie",
+      "episodeImdbID": "tt0518748",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 1,
+      "episode": 3,
+      "title": "Woman in the Harbor",
+      "episodeImdbID": "tt0518770",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 1,
+      "episode": 4,
+      "title": "If You Can't Pay the Price...",
+      "episodeImdbID": "tt0518711",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 1,
+      "episode": 5,
+      "title": "The Half-Million Dollar Baby",
+      "episodeImdbID": "tt0518707",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 1,
+      "episode": 6,
+      "title": "Ragtime Billy Peaches",
+      "episodeImdbID": "tt0518731",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 1,
+      "episode": 7,
+      "title": "The Coppelli Oath",
+      "episodeImdbID": "tt0518744",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 1,
+      "episode": 8,
+      "title": "Walk Like You Talk",
+      "episodeImdbID": "tt0518766",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 1,
+      "episode": 9,
+      "title": "The Mansion",
+      "episodeImdbID": "tt0518753",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 1,
+      "episode": 10,
+      "title": "Keep Your Eye on the Sparrow",
+      "episodeImdbID": "tt0518716",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 1,
+      "episode": 11,
+      "title": "The Secret of Terry Lake",
+      "episodeImdbID": "tt0518758",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 1,
+      "episode": 12,
+      "title": "This Ain't My Bag",
+      "episodeImdbID": "tt0518764",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 2,
+      "episode": 1,
+      "title": "The Goodbye Orphan Annie Blues",
+      "episodeImdbID": "tt0518751",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 2,
+      "episode": 2,
+      "title": "The Glory Game",
+      "episodeImdbID": "tt0518750",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 2,
+      "episode": 3,
+      "title": "On the Road",
+      "episodeImdbID": "tt0518725",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 2,
+      "episode": 4,
+      "title": "Nobody in a Nothing Place",
+      "episodeImdbID": "tt0518722",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 2,
+      "episode": 5,
+      "title": "The Fire Man",
+      "episodeImdbID": "tt0518747",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 2,
+      "episode": 6,
+      "title": "Double Image",
+      "episodeImdbID": "tt0518704",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 2,
+      "episode": 7,
+      "title": "Photography by John Doe",
+      "episodeImdbID": "tt0518728",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 2,
+      "episode": 8,
+      "title": "Set-Up City",
+      "episodeImdbID": "tt0518733",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 2,
+      "episode": 9,
+      "title": "A Bite of the Apple",
+      "episodeImdbID": "tt0518690",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 2,
+      "episode": 10,
+      "title": "When Dues Come Down",
+      "episodeImdbID": "tt0518767",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 2,
+      "episode": 11,
+      "title": "The Big Hand's on Trouble",
+      "episodeImdbID": "tt0518741",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 2,
+      "episode": 12,
+      "title": "Count the Days I'm Gone",
+      "episodeImdbID": "tt0518698",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 2,
+      "episode": 13,
+      "title": "Sharper Than a Serpent's Tooth",
+      "episodeImdbID": "tt0518734",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 2,
+      "episode": 14,
+      "title": "The Left Hand of the Devil",
+      "episodeImdbID": "tt0518752",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 2,
+      "episode": 15,
+      "title": "Murder for Me",
+      "episodeImdbID": "tt0518720",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 2,
+      "episode": 16,
+      "title": "Pay or Die",
+      "episodeImdbID": "tt0518727",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 2,
+      "episode": 17,
+      "title": "The Blood Bond",
+      "episodeImdbID": "tt0518742",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 2,
+      "episode": 18,
+      "title": "The Dippers",
+      "episodeImdbID": "tt0518745",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 2,
+      "episode": 19,
+      "title": "Dead Man Out",
+      "episodeImdbID": "tt0518700",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 2,
+      "episode": 20,
+      "title": "Death on the Run",
+      "episodeImdbID": "tt0518702",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 2,
+      "episode": 22,
+      "title": "And Down Will Come Baby",
+      "episodeImdbID": "tt0518692",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 3,
+      "episode": 2,
+      "title": "Soldier in the Jungle",
+      "episodeImdbID": "tt0518736",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 3,
+      "episode": 3,
+      "title": "Runway Cowboy",
+      "episodeImdbID": "tt0518732",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 3,
+      "episode": 9,
+      "title": "Crazy Annie",
+      "episodeImdbID": "tt0518699",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 3,
+      "episode": 10,
+      "title": "Nothin' for Nothin'",
+      "episodeImdbID": "tt0518724",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 3,
+      "episode": 17,
+      "title": "Not on Our Block",
+      "episodeImdbID": "tt0518723",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 3,
+      "episode": 21,
+      "title": "Carla",
+      "episodeImdbID": "tt0518697",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 1,
+      "title": "New Girl in Town",
+      "episodeImdbID": "tt0518721",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 2,
+      "title": "Somebody Killed Cock Robin",
+      "episodeImdbID": "tt0518737",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 4,
+      "title": "The Sky Is Falling",
+      "episodeImdbID": "tt0518759",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 5,
+      "title": "It's Hard But It's Fair",
+      "episodeImdbID": "tt0518713",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 6,
+      "title": "Buddy",
+      "episodeImdbID": "tt0518695",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 7,
+      "title": "Por Nada",
+      "episodeImdbID": "tt0518730",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 8,
+      "title": "Make the Sun Shine",
+      "episodeImdbID": "tt0518719",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 9,
+      "title": "Lyman P. Dokker, Fed",
+      "episodeImdbID": "tt0518718",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 10,
+      "title": "It Goes with the Job",
+      "episodeImdbID": "tt0518712",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 11,
+      "title": "Hot Horse",
+      "episodeImdbID": "tt0518709",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 12,
+      "title": "Why Me?",
+      "episodeImdbID": "tt0518768",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 13,
+      "title": "I'll Take You to Lunch",
+      "episodeImdbID": "tt0518710",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 14,
+      "title": "It's a Boy",
+      "episodeImdbID": "tt0518714",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 15,
+      "title": "Just for Laughs",
+      "episodeImdbID": "tt0518715",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 16,
+      "title": "The Marker",
+      "episodeImdbID": "tt0518754",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 17,
+      "title": "The Stone Conspiracy",
+      "episodeImdbID": "tt0518761",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 18,
+      "title": "The Appointment",
+      "episodeImdbID": "tt0518740",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 19,
+      "title": "Woman Trouble",
+      "episodeImdbID": "tt0518769",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 20,
+      "title": "The Gadjo",
+      "episodeImdbID": "tt0518749",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 21,
+      "title": "Barney",
+      "episodeImdbID": "tt0518693",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 22,
+      "title": "The Dream",
+      "episodeImdbID": "tt0518746",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 23,
+      "title": "The Snake Chaser",
+      "episodeImdbID": "tt0518760",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 4,
+      "episode": 24,
+      "title": "The Bundle",
+      "episodeImdbID": "tt0518743",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
     },
     {
       "seriesID": "bat-masterson-1958",
@@ -45271,6 +45891,166 @@
       "episodeImdbID": "tt0564787",
       "status": "wanted",
       "added_at": "2026-06-02T08:32:33Z"
+    },
+    {
+      "seriesID": "down-to-earth-with-zac-efron-2020",
+      "seriesTitle": "Down to Earth with Zac Efron",
+      "season": 1,
+      "episode": 1,
+      "title": "Iceland",
+      "episodeImdbID": "tt12625752",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "down-to-earth-with-zac-efron-2020",
+      "seriesTitle": "Down to Earth with Zac Efron",
+      "season": 1,
+      "episode": 2,
+      "title": "France",
+      "episodeImdbID": "tt12683318",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "down-to-earth-with-zac-efron-2020",
+      "seriesTitle": "Down to Earth with Zac Efron",
+      "season": 1,
+      "episode": 3,
+      "title": "Costa Rica",
+      "episodeImdbID": "tt12683320",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "down-to-earth-with-zac-efron-2020",
+      "seriesTitle": "Down to Earth with Zac Efron",
+      "season": 1,
+      "episode": 4,
+      "title": "Sardinia",
+      "episodeImdbID": "tt12683322",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "down-to-earth-with-zac-efron-2020",
+      "seriesTitle": "Down to Earth with Zac Efron",
+      "season": 1,
+      "episode": 5,
+      "title": "Lima",
+      "episodeImdbID": "tt12683324",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "down-to-earth-with-zac-efron-2020",
+      "seriesTitle": "Down to Earth with Zac Efron",
+      "season": 1,
+      "episode": 6,
+      "title": "Puerto Rico",
+      "episodeImdbID": "tt12683328",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "down-to-earth-with-zac-efron-2020",
+      "seriesTitle": "Down to Earth with Zac Efron",
+      "season": 1,
+      "episode": 7,
+      "title": "London",
+      "episodeImdbID": "tt12683326",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "down-to-earth-with-zac-efron-2020",
+      "seriesTitle": "Down to Earth with Zac Efron",
+      "season": 1,
+      "episode": 8,
+      "title": "Iquitos",
+      "episodeImdbID": "tt12683330",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "down-to-earth-with-zac-efron-2020",
+      "seriesTitle": "Down to Earth with Zac Efron",
+      "season": 2,
+      "episode": 1,
+      "title": "Habitat Conservation",
+      "episodeImdbID": "tt14368714",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "down-to-earth-with-zac-efron-2020",
+      "seriesTitle": "Down to Earth with Zac Efron",
+      "season": 2,
+      "episode": 2,
+      "title": "Regenerative Agriculture",
+      "episodeImdbID": "tt23576380",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "down-to-earth-with-zac-efron-2020",
+      "seriesTitle": "Down to Earth with Zac Efron",
+      "season": 2,
+      "episode": 3,
+      "title": "Great Barrier Reef",
+      "episodeImdbID": "tt23576384",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "down-to-earth-with-zac-efron-2020",
+      "seriesTitle": "Down to Earth with Zac Efron",
+      "season": 2,
+      "episode": 4,
+      "title": "Torres Strait",
+      "episodeImdbID": "tt23576386",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "down-to-earth-with-zac-efron-2020",
+      "seriesTitle": "Down to Earth with Zac Efron",
+      "season": 2,
+      "episode": 5,
+      "title": "Waste",
+      "episodeImdbID": "tt23576388",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "down-to-earth-with-zac-efron-2020",
+      "seriesTitle": "Down to Earth with Zac Efron",
+      "season": 2,
+      "episode": 6,
+      "title": "Wildfire",
+      "episodeImdbID": "tt23576394",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "down-to-earth-with-zac-efron-2020",
+      "seriesTitle": "Down to Earth with Zac Efron",
+      "season": 2,
+      "episode": 7,
+      "title": "Aboriginal Voices",
+      "episodeImdbID": "tt23576396",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "down-to-earth-with-zac-efron-2020",
+      "seriesTitle": "Down to Earth with Zac Efron",
+      "season": 2,
+      "episode": 8,
+      "title": "Eco Innovators",
+      "episodeImdbID": "tt23576398",
+      "status": "wanted",
+      "added_at": "2026-12-18T10:21:08Z"
     },
     {
       "seriesID": "dr-shrinker-1976",

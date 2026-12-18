@@ -783,6 +783,19 @@ keep serving it.
 
 ## Session Log
 
+### 2026-12-17 — The Roku and web audits (E1, E2 of the design audit)
+
+Owner: "let's make sure all of these design, interface, and database updates are making an impact on the Roku
+app as well ... After the Roku audit should come a full web app audit." Log: `docs/DESIGN-AUDIT-2026-12.md`.
+- Roku 1.0.83 is uploaded and passes both analyses; the Schedule dialog (release notes in) waits for the owner's
+  three certifications and Submit. Roku's holiday blackout: the earliest publish is January 5, 2027, 5 PM PT.
+- The web is live with the audit: filters with counts, A to Z, collections, a show's Play, Public Domain Day by
+  year, Cartoon Mode's children's rule, another copy when one fails, and `web-tests.yml`.
+- Data, all apps: 139 modern uploads under an old film's date hidden (two Nazi clips, one pornographic), 62 wrong
+  matches cleared, thirty hateful archive.org reviews refused by `comment_fit._HATE`, casts in TMDb's billing.
+- Apple approved 1.52.23 on iPhone, iPad and Apple TV; the Mac was still waiting.
+**Next**: the owner's Submit on Roku; January 1 below. support.html covers every platform since 2026-12-17.
+
 ### 2026-12-17 — The design audit of Apple TV, iPhone, iPad, Mac and Android, submitted as 1.52.23
 
 Owner: "a full design audit of the surfaces on the Apple TV, iPhone/iPad, and Android app versions", then
@@ -792,27 +805,5 @@ Owner: "a full design audit of the surfaces on the Apple TV, iPhone/iPad, and An
 - Release builds tried first: Fire TV (CI's own APK) and Pixel (same code, upload key) opened and played a film.
 - "Phone Glass Test" was a 2026-09-14 test import; it is off the account (iPad and Apple TV list the owner's five).
 **Next**: E1, the Roku audit; then E2, the web audit. January 1 work is the entry below.
-
-### 2026-12-09 — John Howard's eighth email, and early uploads of 1931 films
-
-Owner: *"Build the fixes for John's requests that align with our work on the app,
-draft the email response, and work on the notification language"*, then *"push the
-new releases to every platform that needs them."* Version 1.49.0.
-- iPhone: Animation lists open Cartoon Mode; a finished download has Save or Share
-  File (Mac: Save a Copy…); the channel menu says "Commercial Breaks".
-- Web: a one-season show no longer wears the last show's season chips; Public Domain
-  Day (web Home, Top Shelf) is year - 96, as the apps have it (it showed 1931 early).
-- Decision 189: 13 uploads of claimed films hidden, two of them Dracula (1931).
-- 1.49.1 (2204) replaces 1.49.0 in Apple's queue: every iPhone share sheet stays open
-  (Decision 190). Owner, 2026-12-10: stop using the iPhone Duo to test.
-- 2026-12-10: Fire TV vc74 smoke-tested on the Fire TV (Home, Detail, play) and
-  committed to Amazon review. Roku 1.0.82 uploaded: static analysis warnings only,
-  App Behavior Analysis 4/4 pass; Schedule dialog left open with notes for the owner.
-**Next, for January 1** (Duke's list: cspd.law.duke.edu/publicdomainday/2027):
-ingest the missing 1931 films hidden; a release run at 1 a.m. Mountain (the nightly
-audit runs on UTC and could release on December 31); the Public Domain Day page;
-on-device reminders. The owner edits docs/PUBLIC-DOMAIN-DAY-COPY.md first; App Store
-event by 2026-12-14, app updates by 2026-12-16. John's mixed-playlist channel: after
-January. The reply to John is a Gmail draft.
 
 Older entries: `docs/SESSION-LOG.md` (verbatim, back to 2026-04-17).

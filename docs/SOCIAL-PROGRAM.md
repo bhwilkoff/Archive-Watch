@@ -6,6 +6,21 @@ feels wrong, fix this document first, then the code.
 
 ---
 
+## 0. What posts today (owner, 2026-12-17)
+
+**Bluesky and Mastodon post; Instagram, Threads, and YouTube do not.** The
+owner kept the two networks that are free and deletable and stopped the three
+that showed no readings (Decision 196). Facebook was not part of that decision
+and is unchanged. Nothing was removed: the adapters, the credentials, the
+ledger, and the metrics reader are as they were, and the switch is one list,
+`PAUSED_PLATFORMS` in `tools/social_post.py`. To resume a network, delete its
+name from that list; a hand-run `--only instagram` still reaches a paused
+network. Sections 3 to 8 below describe the program as designed for five
+networks, and apply to the two that post. The owner's own posts, written by
+hand, are where people have come from (`docs/SOCIAL-GROWTH.md`).
+
+---
+
 ## 1. Why this exists, and the one rule that governs it
 
 Archive Watch holds ~26,700 public-domain films that almost nobody knows are

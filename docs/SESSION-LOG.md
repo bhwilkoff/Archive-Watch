@@ -1,5 +1,27 @@
 # Archive Watch — Session Log (archive)
 
+### 2026-12-09 — John Howard's eighth email, and early uploads of 1931 films
+
+Owner: *"Build the fixes for John's requests that align with our work on the app,
+draft the email response, and work on the notification language"*, then *"push the
+new releases to every platform that needs them."* Version 1.49.0.
+- iPhone: Animation lists open Cartoon Mode; a finished download has Save or Share
+  File (Mac: Save a Copy…); the channel menu says "Commercial Breaks".
+- Web: a one-season show no longer wears the last show's season chips; Public Domain
+  Day (web Home, Top Shelf) is year - 96, as the apps have it (it showed 1931 early).
+- Decision 189: 13 uploads of claimed films hidden, two of them Dracula (1931).
+- 1.49.1 (2204) replaces 1.49.0 in Apple's queue: every iPhone share sheet stays open
+  (Decision 190). Owner, 2026-12-10: stop using the iPhone Duo to test.
+- 2026-12-10: Fire TV vc74 smoke-tested on the Fire TV (Home, Detail, play) and
+  committed to Amazon review. Roku 1.0.82 uploaded: static analysis warnings only,
+  App Behavior Analysis 4/4 pass; Schedule dialog left open with notes for the owner.
+**Next, for January 1** (Duke's list: cspd.law.duke.edu/publicdomainday/2027):
+ingest the missing 1931 films hidden; a release run at 1 a.m. Mountain (the nightly
+audit runs on UTC and could release on December 31); the Public Domain Day page;
+on-device reminders. The owner edits docs/PUBLIC-DOMAIN-DAY-COPY.md first; App Store
+event by 2026-12-14, app updates by 2026-12-16. John's mixed-playlist channel: after
+January. The reply to John is a Gmail draft.
+
 ### 2026-11-30 — Workers deploy with the Keychain's Cloudflare token
 
 Found wrangler's login expired. Added `tools/cf.sh`, which hands wrangler the owner's shared Cloudflare API token from the Keychain (`cloudflare:CLOUDFLARE_API_TOKEN`); checked with `tools/cf.sh wrangler whoami` (signed in, read-only, nothing deployed). Deploy with `tools/cf.sh wrangler deploy`. Why and how: DECISIONS 188. Left: nothing for the owner to do.
