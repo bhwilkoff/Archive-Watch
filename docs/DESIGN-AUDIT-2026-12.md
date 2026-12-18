@@ -977,3 +977,11 @@ when a person could use every control on it.
   episode that lives only inside its show opens nothing on Roku; Cartoon Mode takes 10 s to fill on a Roku 2 XD;
   the web's nine browser-driven tests are not in a workflow and two of them fail or hang.
 - The loop's schedule is removed: nothing is left that a tick can do without the owner.
+
+### After the loop, 2026-12-17: the Support page, and Roku still signed out
+- Owner: "I logged in on chrome. Add all platforms for support pages." support.html now covers Apple TV, iPhone,
+  iPad, Mac, Android, Google TV, Fire TV, Roku and the web: getting started, what to do when a film will not
+  play, where sync lives on each and how to remove it, and each device's own keys. Every statement is from the
+  apps' code or docs; one I could not check (a long press on Apple TV) was left out. **Seen** locally.
+- Roku: both connected Chrome profiles still landed on Roku's sign-in page after that message. Not uploaded.
+
