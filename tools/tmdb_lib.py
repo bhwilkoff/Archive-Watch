@@ -23,7 +23,7 @@ import requests
 
 TMDB_API = "https://api.themoviedb.org/3"
 IMG_BASE = "https://image.tmdb.org/t/p/w780"
-USER_AGENT = "ArchiveWatch-TMDb/1.0 (learningischange.com)"
+USER_AGENT = "ArchiveWatch-TMDb/1.0 (support@archivewatch.org)"
 
 
 def load_tmdb_token(secrets_path: Path | None = None):

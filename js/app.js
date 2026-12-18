@@ -583,7 +583,7 @@
      Public suggestion → email the curator (no backend; uses mailto)
   ---------------------------------------------------------------- */
 
-  const CURATOR_EMAIL = 'ben@learningischange.com';
+  const CURATOR_EMAIL = 'support@archivewatch.org';
 
   function suggestionFeedback(msg, kind) {
     const el = $('suggest-feedback');

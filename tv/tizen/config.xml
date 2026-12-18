@@ -11,7 +11,7 @@
 
   <name>Archive Watch</name>
   <description>A cinematheque for the Internet Archive — public-domain feature films, classic TV, silent cinema, animation and newsreels. Free, no account.</description>
-  <author href="https://archivewatch.org" email="ben@learningischange.com">Ben Wilkoff</author>
+  <author href="https://archivewatch.org" email="support@archivewatch.org">Ben Wilkoff</author>
 
   <content src="index.html"/>
   <icon src="icon.png"/>

@@ -62,8 +62,8 @@ Then fill the listing (App Information / Pricing / Version):
   in `docs/app-store-listing.md`.
 - **Support URL** + **Privacy Policy URL** (required) — ✅ DONE, live on GitHub
   Pages:
-  - Privacy: https://bhwilkoff.github.io/Archive-Watch/privacy.html
-  - Support: https://bhwilkoff.github.io/Archive-Watch/support.html
+  - Privacy: https://archivewatch.org/privacy.html
+  - Support: https://archivewatch.org/support.html
 - **App Privacy** questionnaire: the app ships a `PrivacyInfo.xcprivacy` already.
   Recommended answer is **Data Not Collected** (no backend; CloudKit private-DB
   data the developer can't read; sync currently gated off) — see the App Privacy

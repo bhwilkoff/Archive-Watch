@@ -59,7 +59,7 @@ REPORT = REPO / "shared" / "editorial" / "tv_rebuild_report.json"
 TVMAZE = "https://api.tvmaze.com"
 ARCHIVE_META = "https://archive.org/metadata/"
 ARCHIVE_DL = "https://archive.org/download/"
-UA = "ArchiveWatch-TV/1.0 (https://github.com/bhwilkoff/Archive-Watch; learningischange.com)"
+UA = "ArchiveWatch-TV/1.0 (https://github.com/bhwilkoff/Archive-Watch; support@archivewatch.org)"
 
 # AVPlayer can decode H.264/HEVC in MP4/MOV/m4v + HLS. NOT Ogg/MKV/AVI/webm.
 PLAYABLE_EXT = (".mp4", ".m4v", ".mov", ".m3u8")

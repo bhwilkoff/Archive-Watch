@@ -47,7 +47,7 @@ WANTS_PATH   = REPO / "shared" / "editorial" / "episode_wants.json"
 SECRETS_PATH = REPO / "Secrets.xcconfig"
 
 OMDB = "https://www.omdbapi.com/"
-UA = "ArchiveWatch-EpisodeWants/1.0 (learningischange.com)"
+UA = "ArchiveWatch-EpisodeWants/1.0 (support@archivewatch.org)"
 
 
 def norm_title(t):

@@ -21,7 +21,7 @@ from pathlib import Path
 import requests
 
 OMDB_API = "https://www.omdbapi.com/"
-USER_AGENT = "ArchiveWatch-OMDb/2.0 (learningischange.com) python-requests"
+USER_AGENT = "ArchiveWatch-OMDb/2.0 (support@archivewatch.org) python-requests"
 
 # Artwork sources we treat as "already designed" — never overwrite these
 # with an OMDb poster. (OMDb posters are good but TMDb/Wikidata/Commons

@@ -116,7 +116,7 @@ metadata sources, and a link to donate to the Internet Archive.
   playback.
 - **Content rating:** general audiences; mature collections are filtered by
   default and gated behind a Settings toggle.
-- **Support / privacy:** archivewatch.org/support · archivewatch.org/privacy
+- **Support / privacy:** https://archivewatch.org/support.html · https://archivewatch.org/privacy.html
 
 ---
 

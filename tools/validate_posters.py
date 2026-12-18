@@ -62,7 +62,7 @@ CATALOG = REPO / "catalog.json"
 #     compliant UA     -> 20/20 alive
 # That single header was most of why this workflow reported 99% "transient" and
 # validated almost nothing, night after night.
-UA = ("ArchiveWatch/1.0 (+https://archivewatch.org; ben@learningischange.com) "
+UA = ("ArchiveWatch/1.0 (+https://archivewatch.org; support@archivewatch.org) "
       "python-urllib")
 
 # Hosts that rot and are worth re-checking. tmdb is reliable + 12k items, so it is

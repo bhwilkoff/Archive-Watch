@@ -20,7 +20,7 @@ import requests
 ADV_SEARCH   = "https://archive.org/advancedsearch.php"
 ARCHIVE_META = "https://archive.org/metadata/"
 ARCHIVE_DL   = "https://archive.org/download/"
-UA = "ArchiveWatch-Lib/1.0 (https://github.com/bhwilkoff/Archive-Watch; learningischange.com)"
+UA = "ArchiveWatch-Lib/1.0 (https://github.com/bhwilkoff/Archive-Watch; support@archivewatch.org)"
 
 VIDEO_RE = re.compile(r"(mp4|h\.?264|mpeg-?4|matroska|webm|quicktime|512kb|ogg video)")
 ADULT_MARKERS = {"pron", "adult", "erotica", "sexploitation", "nudism"}

@@ -574,3 +574,27 @@ reading the old posts, so the Instagram, Threads, and YouTube rows go quiet
 rather than disappearing. The token refresh step in `social-post.yml` still
 keeps the Meta tokens alive on purpose, so a resumed network works the day it
 is resumed.
+
+## 197 — One contact address and one set of site URLs, everywhere a person or a store is told how to reach the app
+*Date: 2026-12-18*
+
+The contact address is `support@archivewatch.org`, the support URL is
+`https://archivewatch.org/support.html`, the privacy policy URL is
+`https://archivewatch.org/privacy.html`, and the website is
+`https://archivewatch.org`. Store listing sources, the guides that say what to
+type into a store console, the web suggestion form's mailto, the Tizen
+`config.xml` author, and the contact part of every tool's User-Agent now carry
+these and no personal address.
+
+**Why**: the owner, 2026-12-18: "We are trying to get everything synced up
+across all of our apps. Why wouldn't we change the app submissions and the
+other documentation to match our unified approach?" The public website already
+used the support address; the listings and the documentation still named a
+personal one.
+
+**How to apply**: a new listing, form, config file, or User-Agent takes the four
+values above. Records stay as they were written: session logs, dated replies to
+App Review and to Google, user-feedback records, and evidence already
+submitted. A line that names which Google or Apple account owns a console, a
+Cloud project, or a test device keeps that account's address, because it is a
+fact about the account and not a way to reach the app.

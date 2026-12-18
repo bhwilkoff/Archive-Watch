@@ -123,7 +123,7 @@ MIN_YEAR, MAX_YEAR = 1900, dt.date.today().year + 1
 COVERS_ITEM = "archivewatch-covers"
 COVERS_URL = f"https://archive.org/download/{COVERS_ITEM}/"
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
-USER_AGENT = "ArchiveWatch/1.0 (https://archivewatch.org; ben@learningischange.com)"
+USER_AGENT = "ArchiveWatch/1.0 (https://archivewatch.org; support@archivewatch.org)"
 IMAGE_EXT_RE = re.compile(r"\.(jpe?g|png|gif)(\?.*)?$", re.I)
 DIMS_CACHE = REPO / "ops" / "image-dims.json"
 # Films whose real poster is the wrong SHAPE get a fitted 2:3 rendition

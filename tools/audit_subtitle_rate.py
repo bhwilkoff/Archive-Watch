@@ -47,7 +47,7 @@ from concurrent.futures import ThreadPoolExecutor
 from subtitle_asset import published_vtt_url
 
 CATALOG = "catalog.json"
-UA = {"User-Agent": "ArchiveWatch-pipeline (subtitle rate audit; ben@learningischange.com)"}
+UA = {"User-Agent": "ArchiveWatch-pipeline (subtitle rate audit; support@archivewatch.org)"}
 
 # The cue's END is what must land inside the film. Reading the START instead
 # mis-flags a correctly-timed file whose final cue ends right at the runtime.
