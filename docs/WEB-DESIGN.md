@@ -459,6 +459,8 @@ separate tool with its own conventions (CLAUDE.md) — these rules govern the
   seeks when 10s < position < 95%.
 - **§5.4 Video is never cached** by the service worker.
 
+**§5.9 A copy that fails is answered with another copy of the same film** (Decision 194, 2026-12-17). `CopyPlan` in watch.js is Swift's and Kotlin's rule on the same cases (`tools/test_web_copy_plan.mjs`): a lighter file of the same original, then another upload that runs as long (3%, 20 s at least), then the rest; four at most; never in a room or on a channel, never a reel or a trailer. It answers a film that would not start (the server answered, the file did not) and a picture this browser cannot decode (H.264 copies only). A film that stopped in the middle gets its own copy back first. What worked is kept two weeks (`aw.copyWorked`) and is what Play uses, after the viewer's own choice.
+
 ## §6 Look
 
 - **§6.1 Dark theater canvas** (`#0A0A0A`), brand chrome per the shared

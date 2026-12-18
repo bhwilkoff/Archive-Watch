@@ -211,8 +211,7 @@ work is complete, please. After the Roku audit should come a full web app audit 
         with the filters (WEB-DESIGN §4.2c). seen
   - [x] W5 A show's page: Play first (Resume, or the next, or the first), Season 1 leads, Specials after. seen
   - [x] W6 Search: the show leads; episodes follow the films and shows, five at a time. seen
-  - [ ] W7 A film's page: Buster Keaton twice in the cast row (B28); version names; another copy when one fails
-        (Decision 194); resume.
+  - [x] W7 A film's page: a director who acts stands once; another copy when one fails (WEB-DESIGN §5.9). seen
   - [ ] W8 Cartoon Mode: half its tiles have no picture; a written line under the heading; the shared lists and
         children's rule; Play All.
   - [ ] W9 Surprise is twelve picks and a Re-roll: no Public Domain Day, Party Play, Cartoon Mode or wall from it.
@@ -915,3 +914,12 @@ when a person could use every control on it.
   and Chrome defers its video. Resume and "the one after" are in code, not pressed.
 - Search for "ozzie" opens with The Adventures of Ozzie and Harriet; the episode list moved under the grid. **Seen**.
 - Roku: still signed out at 5:05 PM.
+
+### Tick 64, 2026-12-17: the web answers a copy that fails (W7)
+- The site reloaded a film that would not start and then gave up; for a picture it could not decode it took any
+  H.264 file, the same film or not. `CopyPlan` is ported with the apps' cases (7/7). **Seen** in Chrome: Cops given
+  a missing file failed (error 4), moved to another upload's cops_512kb.mp4 of the same length, drew a 320-wide
+  picture, said nothing, and was remembered. The no-picture path and the four-copy limit were not exercised.
+- Cops listed Buster Keaton as director and again in the cast; once now. **Seen**.
+- PARITY: the web's row for Decision 194 is to be written with W18.
+- Roku: still signed out at 5:15 PM.

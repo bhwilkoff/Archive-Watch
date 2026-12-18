@@ -360,6 +360,50 @@
    * choice is per title and per browser: the right copy depends on this *
    * screen and this network.                                            *
    * ---------------------------------------------------------------- */
+  // --- copy plan ---
+  /** Which copy answers one that will not play (Decision 194; Swift's and Kotlin's
+   *  CopyPlan on the same cases, tools/test_web_copy_plan.mjs). A reel, a part or
+   *  another episode is never offered: it would look as if it had worked. */
+  const CopyPlan = {
+    most: 4,
+    key: v => `${v.item}/${v.name}`,
+    /** "5534.12" or "1:32:14", in seconds; null when archive.org gives neither. */
+    seconds(length) {
+      const s = String(length == null ? '' : length).trim();
+      if (/^\d+(\.\d+)?$/.test(s)) return Number(s);
+      if (/^\d+(:\d{1,2}){1,2}$/.test(s)) return s.split(':').reduce((a, b) => a * 60 + Number(b), 0);
+      return null;
+    },
+    /** The untried copies that are THIS film, best bet first: a lighter copy of the
+     *  same file, then another upload, then the rest. On the title's own item only
+     *  the same original's files; another upload must run as long (3%, 20 s at least). */
+    order(all, failed, runtime, tried) {
+      const key = CopyPlan.key;
+      const root = v => v.original || v.name;
+      const bad = all.find(v => key(v) === failed);
+      const length = (bad && bad.seconds) || runtime;
+      const ours = all.filter(v => {
+        if (tried.has(key(v))) return false;
+        if (bad && v.item === bad.item) return root(v) === root(bad);
+        if (!(v.other || (bad && bad.other)) || !v.seconds || !(length > 0)) return false;
+        return Math.abs(v.seconds - length) <= Math.max(20, length * 0.03);
+      });
+      const same = v => !!bad && v.item === bad.item;
+      const size = bad ? bad.size : Infinity;
+      const roomy = bad ? bad.size * 1.25 : 1.5e9;
+      const better = (a, b) => {
+        const fa = a.size <= roomy, fb = b.size <= roomy;
+        if (fa !== fb) return fa ? -1 : 1;
+        if (a.derivative !== b.derivative) return a.derivative ? -1 : 1;
+        return fa ? b.size - a.size : a.size - b.size;
+      };
+      const lighter = ours.filter(v => same(v) && v.size < size / 2).sort((a, b) => b.size - a.size);
+      const first = [lighter[0], ours.filter(v => !same(v)).sort(better)[0]].filter(Boolean);
+      return first.concat(ours.filter(v => !first.includes(v)).sort(better));
+    },
+  };
+  // --- end copy plan ---
+
   /** archive.org metadata, read once per item per visit: Detail's scenes,
    *  its copies and the player's no-picture fallback all read the same item.
    *  A failed read is forgotten, so the next asks again. Kept small — one
@@ -401,6 +445,7 @@
             size: Number(f.size), height: Number(f.height) || 0,
             format: (f.format || '').replace(/h\.264/i, 'H.264'),
             derivative: f.source === 'derivative',
+            seconds: CopyPlan.seconds(f.length),
           }));
       } catch { return null; }
     },
@@ -447,6 +492,23 @@
         .filter(Boolean);
       return `${parts.join(' · ')} — ${v.derivative ? 'Archive derivative' : 'uploader original'}`;
     },
+    /** A copy that played after another would not, kept two weeks (Decision 194). */
+    WORKED: 'aw.copyWorked',
+    worked(id) {
+      try {
+        const w = JSON.parse(localStorage.getItem(this.WORKED) || '{}')[id];
+        return w && Date.now() - w.at < 14 * 86400000 ? w : null;
+      } catch { return null; }
+    },
+    remember(id, url) {
+      const v = this.parse(url);
+      if (!v) return;
+      try {
+        const m = JSON.parse(localStorage.getItem(this.WORKED) || '{}');
+        m[id] = { item: v.item, name: v.name, at: Date.now() };
+        localStorage.setItem(this.WORKED, JSON.stringify(m));
+      } catch { /* private mode */ }
+    },
     read() { try { return JSON.parse(localStorage.getItem(this.KEY) || '{}'); } catch { return {}; } },
     chosen(id) { return this.read()[id] || null; },
     choose(id, v) {
@@ -456,7 +518,7 @@
     },
     /** The copy to play: the viewer's choice, else the pipeline's pick. */
     preferred(id, fallback) {
-      const c = this.chosen(id);
+      const c = this.chosen(id) || this.worked(id);
       return c ? this.url(c.item, c.name) : fallback;
     },
   };
@@ -3724,7 +3786,8 @@
       const host = $('item-cast');
       const people = [];
       if (det.director) people.push({ name: det.director, role: 'Director', profilePath: det.directorProfilePath || null });
-      for (const c of det.cast || []) people.push(c);
+      // A director who is also in the cast stands once, as the director.
+      for (const c of det.cast || []) if (c.name !== det.director) people.push(c);
       host.replaceChildren(...people.slice(0, 10).map(p => {
         // A cast bubble LINKS to a search for that name. Search resolves a
         // person through people.json, so "cast -> filmography" needs no route
@@ -4624,6 +4687,12 @@
           this.fileFailed(c, video.src);
           return;
         }
+        // A film that would not start is answered with another copy of it; one that
+        // stopped in the middle gets its own copy back first (recover).
+        if (c && !c.room && !c.channel && video.readyState === 0 && video.error?.code >= 3) {
+          this.copyFailed(c, video.src);
+          return;
+        }
         this.recover('error');
       };
       // Party Play is background visuals, so it starts silent. Set on every
@@ -4645,6 +4714,8 @@
          the host's copy is the rule (Decision 143), so only say so there. */
       video.addEventListener('loadedmetadata', () => {
         if (this.ctx?.id === id && video.videoWidth === 0) this.noPicture(id, title, url, room);
+        // A copy that took over from one that would not play, and has a picture.
+        else if (this.rescued && this.rescued.id === id && this.rescued.url === url) Versions.remember(id, url);
       }, { once: true });
 
       // Title + description overlay (fades with the controls — see syncOverlay).
@@ -4891,26 +4962,49 @@
     },
 
     tried: new Map(),
-    async noPicture(id, title, url, room) {
+    /** The next copy of this film to try, or null: at most CopyPlan.most, never in
+     *  a room (the host's copy is the rule, Decision 143). */
+    async nextCopy(id, url, only) {
       const tried = this.tried.get(id) || new Set();
-      tried.add(url);
+      const at = Versions.parse(url);
+      if (at) tried.add(CopyPlan.key(at));
       this.tried.set(id, tried);
+      if (tried.size > CopyPlan.most) return null;
+      const all = await Versions.list(id);
+      const det = await Details.get(id).catch(() => null);
+      const plan = CopyPlan.order(all, at ? CopyPlan.key(at) : '', det?.runtimeSeconds || null, tried);
+      return plan.find(v => !only || only(v)) || null;
+    },
+    switchCopy(c, alt, startAt) {
+      const { id, title, queue, queueIndex, persist, muted, list, lineup } = c;
+      const url = Versions.url(alt.item, alt.name);
+      this.rescued = { id, url };
+      return this.start({ id, title, url, queue, queueIndex, persist, muted, list, lineup, startAt });
+    },
+    /** The file would not start. The network being down is not the copy's fault. */
+    async copyFailed(c, url) {
+      const answered = await API.fileAnswers(url);
+      if (this.ctx !== c || !$('player').open) return;
+      if (!answered) { this.recover('error'); return; }
+      const alt = await this.nextCopy(c.id, url);
+      if (this.ctx !== c) return;
+      if (alt) { this.switchCopy(c, alt, 0); return; }
+      const e = $('player-error');
+      e.textContent = 'No version of this film on archive.org would play. Try again later.';
+      e.hidden = false;
+    },
+    async noPicture(id, title, url, room) {
+      const c = this.ctx;
       if (!room) {
-        const alt = (await Versions.list(id)).find(v =>
-          /H\.264/.test(v.format) && !tried.has(Versions.url(v.item, v.name)));
-        if (alt && this.ctx?.id === id) {
-          const { queue, queueIndex, persist, muted, list } = this.ctx;
-          return this.start({ id, title, url: Versions.url(alt.item, alt.name), queue, queueIndex,
-                              persist, muted, list, startAt: $('video').currentTime || 0 });
-        }
+        const alt = await this.nextCopy(id, url, v => /H\.264/.test(v.format));
+        if (alt && this.ctx === c && c?.id === id) return this.switchCopy(c, alt, $('video').currentTime || 0);
       }
       if (this.ctx?.id !== id) return;
       const e = $('player-error');
-      e.textContent = "This copy's picture doesn't play in this browser. " +
+      e.textContent = "This version's picture doesn't play in this browser. " +
         'Safari or the Archive Watch app may play it.';
       e.hidden = false;
     },
-
     recover(kind) {
       const video = $('video');
       if (!this.ctx || !video.src) return;
