@@ -1156,3 +1156,7 @@ a.person:focus-visible { outline: 2px solid var(--color-primary); outline-offset
 .search-doors { grid-column: 1 / -1; }
 .search-doors .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .search-doors p { margin: 4px 0 10px; }
+
+.series-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.series-actions [hidden] { display: none; }
+#search-episodes .btn-ghost { margin-top: 8px; }

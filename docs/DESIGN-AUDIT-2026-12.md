@@ -209,8 +209,8 @@ work is complete, please. After the Roku audit should come a full web app audit 
         the shared A to Z, and a line with Clear Filters when nothing matches (WEB-DESIGN §4.2b). seen
   - [x] W4 Collections: cards show three films and the true count; a collection opens as Browse under its own name
         with the filters (WEB-DESIGN §4.2c). seen
-  - [ ] W5 A show's page: no Play; "Season 0" leads and is selected; episode pictures.
-  - [ ] W6 Search: "ozzie" lists loose episodes first, the show nowhere above them (B30).
+  - [x] W5 A show's page: Play first (Resume, or the next, or the first), Season 1 leads, Specials after. seen
+  - [x] W6 Search: the show leads; episodes follow the films and shows, five at a time. seen
   - [ ] W7 A film's page: Buster Keaton twice in the cast row (B28); version names; another copy when one fails
         (Decision 194); resume.
   - [ ] W8 Cartoon Mode: half its tiles have no picture; a written line under the heading; the shared lists and
@@ -908,3 +908,10 @@ when a person could use every control on it.
   "Collections" is gone. Posters-before-stills was changed after the look.
 - `[hidden]` on the chips did nothing: a class with `display:flex` overrides it. Fixed for chips and selects.
 - Roku: still signed out in both Chrome profiles at 4:55 PM.
+
+### Tick 63, 2026-12-17: the web's show page and Search (W5, W6)
+- A show had no Play and opened on "Season 0". Now Play S1 · E1 (or Resume), from the spine's file; **seen**: the
+  player opened on The Rivals, muted. The picture itself was not seen moving: a tab driven by the tool is hidden
+  and Chrome defers its video. Resume and "the one after" are in code, not pressed.
+- Search for "ozzie" opens with The Adventures of Ozzie and Harriet; the episode list moved under the grid. **Seen**.
+- Roku: still signed out at 5:05 PM.

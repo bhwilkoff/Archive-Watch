@@ -822,9 +822,12 @@
   function searchRank(r, fq) {
     const t = foldText(r[1]);
     const d = foldText(r[12]);
-    const tier = t === fq ? 0
-      : (t.startsWith(fq) || t.startsWith('the ' + fq)) ? 1
-      : (t.includes(fq) || d.includes(fq)) ? 2 : 3;
+    // A show stands before the loose clips named after it (CatalogDB.search): a word
+    // of its title starts with the query, and it is television, not a serial.
+    const show = r[3] === 'tv-series' && (r[2] || 0) >= 1946 && fq.length >= 4 && (' ' + t).includes(' ' + fq);
+    const tier = t === fq ? 0 : show ? 1
+      : (t.startsWith(fq) || t.startsWith('the ' + fq)) ? 2
+      : (t.includes(fq) || d.includes(fq)) ? 3 : 4;
     return tier * 2 + (r[5] ? 0 : 1);
   }
 
@@ -2199,11 +2202,12 @@
     // OWN Detail (#/item/{archiveID}) — favorite / playlist / share all work there.
     renderEpisodes(hits) {
       let sec = document.getElementById('search-episodes');
-      if (!sec) { sec = document.createElement('div'); sec.id = 'search-episodes'; $('search-grid').before(sec); }
+      // Films and shows first, then episodes (tvOS-DESIGN §3.3b): five, and the rest behind a button.
+      if (!sec) { sec = document.createElement('div'); sec.id = 'search-episodes'; $('search-grid').after(sec); }
       sec.replaceChildren();
       if (!hits.length) return;
       const h = document.createElement('h2'); h.textContent = 'Episodes'; sec.append(h);
-      for (const [aid, , series, season, episode, title, still] of hits) {
+      const rowFor = ([aid, , series, season, episode, title, still]) => {
         const a = document.createElement('a');
         a.className = 'episode-row';
         a.href = `#/item/${encodeURIComponent(aid)}`;
@@ -2215,7 +2219,15 @@
           : (episode != null ? `Ep. ${episode}` : '');
         const s = document.createElement('span'); s.textContent = [series, num].filter(Boolean).join(' · ');
         meta.append(t, s); a.append(thumb, meta);
-        sec.append(a);
+        return a;
+      };
+      sec.append(...hits.slice(0, 5).map(rowFor));
+      if (hits.length > 5) {
+        const more = document.createElement('button');
+        more.className = 'btn-ghost';
+        more.textContent = `Show all ${hits.length} episodes`;
+        more.onclick = () => more.replaceWith(...hits.slice(5).map(rowFor));
+        sec.append(more);
       }
     },
   };
@@ -4034,6 +4046,7 @@
       // card, or episodes the episodes index still lists, open this page.
       const known = !!card || Data.episodes.some(e => e[1] === slug);
       $('series-share').hidden = !known;
+      $('series-play').hidden = true;
       if (!known) {
         $('series-title').textContent = 'Not in Archive Watch';
         $('series-meta').textContent = '';
@@ -4083,7 +4096,7 @@
         if (this.current !== slug) return;
         $('series-loading').hidden = true;
         const e = $('series-error');
-        e.textContent = `Couldn't load this series (${err.message}). Check your connection and retry.`;
+        e.textContent = `Couldn't load this series (${err.message}). Check your connection and try again.`;
         e.hidden = false;
         return;
       }
@@ -4106,7 +4119,10 @@
       $('series-overview').textContent = cut;
       if (series.posterURL) wireArt($('series-poster'), [series.posterURL]);
 
-      const seasons = (series.seasons || []).filter(s => (s.episodes || []).some(e => e.downloadURL));
+      // Specials (season 0) and unnumbered episodes stand after the numbered seasons.
+      const late = s => (s.seasonNumber > 0 ? 0 : 1);
+      const seasons = (series.seasons || []).filter(s => (s.episodes || []).some(e => e.downloadURL))
+        .sort((a, b) => late(a) - late(b));
       if (!seasons.length) {
         const e = $('series-error');
         e.textContent = 'This series is in the catalog, but no playable episodes have been matched yet.';
@@ -4136,7 +4152,7 @@
           b.className = 'season-chip';
           b.type = 'button';
           b.setAttribute('role', 'tab');
-          b.textContent = s.seasonNumber != null ? `Season ${s.seasonNumber}` : 'More';
+          b.textContent = s.seasonNumber > 0 ? `Season ${s.seasonNumber}` : s.seasonNumber === 0 ? 'Specials' : 'More';
           b.onclick = () => pick(i, chips);
           // tv.js stamps `tv` on <html>; read it live rather than caching, since
           // the TV layer boots after this script is parsed.
@@ -4147,10 +4163,40 @@
         });
         sel.replaceChildren(...chips);
         pick(0, chips);
+        this.playButton(slug, seasons, i => pick(i, chips));
       } else {
         sel.hidden = true;
         this.episodes(series, seasons[0]);
+        this.playButton(slug, seasons, () => {});
       }
+    },
+
+    /** Play leads (tvOS-DESIGN §3.4b): the episode left part way, else the one after
+     *  the last finished, else the first. Its season is the one shown. */
+    async playButton(slug, seasons, show) {
+      const eps = seasons.flatMap((s, i) => (s.episodes || []).filter(e => e.downloadURL).map(e => ({ e, i })));
+      if (!eps.length) return;
+      const progress = await DB.progress().catch(() => []);
+      if (this.current !== slug) return;
+      const at = new Map(progress.map(p => [p.id, p]));
+      const part = p => p && p.duration > 0 && p.position > 10 && p.position / p.duration < 0.95;
+      const done = p => p && p.duration > 0 && p.position / p.duration >= 0.95;
+      const latest = test => eps.map((x, n) => ({ n, p: at.get(x.e.archiveID) })).filter(x => test(x.p))
+        .sort((a, b) => (b.p.at || 0) - (a.p.at || 0))[0];
+      const left = latest(part), seen = latest(done);
+      const n = left ? left.n : seen ? Math.min(seen.n + 1, eps.length - 1) : 0;
+      const { e, i } = eps[n];
+      if (i > 0) show(i);
+      const b = $('series-play');
+      b.textContent = `▶ ${left ? 'Resume' : 'Play'} ${epLabel(e)}`.trim();
+      b.hidden = false;
+      // Straight from the spine's own file: the episode's page waits on a lookup first.
+      b.onclick = async () => {
+        const q = await Item.seasonQueue(e.archiveID, slug).catch(() => null);
+        if (this.current !== slug) return;
+        Player.start({ id: e.archiveID, title: e.title || $('series-title').textContent,
+                       url: Versions.preferred(e.archiveID, e.downloadURL), ...(q || {}) });
+      };
     },
 
     /** Rows render synchronously (the list must never wait on storage);
