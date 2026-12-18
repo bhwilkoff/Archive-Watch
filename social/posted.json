@@ -6661,6 +6661,30 @@
    "kind": "animation",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-18T19:30:26.183664+00:00",
+   "id": "the-broadway-melody-1929-by-harry-beaumont",
+   "title": "The Broadway Melody",
+   "slot": "one-line",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4xq7lf7iu2a",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-18T19:30:26.183664+00:00",
+   "id": "the-broadway-melody-1929-by-harry-beaumont",
+   "title": "The Broadway Melody",
+   "slot": "one-line",
+   "platform": "mastodon",
+   "url": "https://mastodon.social/@archivewatch/117808971943369455",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }
