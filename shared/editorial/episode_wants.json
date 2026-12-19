@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-18T10:21:08Z",
+  "updated_at": "2026-12-19T09:54:53Z",
   "description": "Missing-episode queue: canonical episodes (from OMDb) that we don't yet have on Archive. Drained by tools/backfill_tv_episodes.py.",
   "stats": {
-    "total": 19710,
-    "wanted": 19439,
+    "total": 19711,
+    "wanted": 19440,
     "fulfilled": 271,
     "series_with_gaps": 403
   },
@@ -64596,6 +64596,16 @@
       "episodeImdbID": "tt0597523",
       "status": "wanted",
       "added_at": "2026-07-13T07:11:33Z"
+    },
+    {
+      "seriesID": "have-gun-will-travel-1957",
+      "seriesTitle": "Have Gun - Will Travel",
+      "season": 3,
+      "episode": 1,
+      "title": "First, Catch a Tiger",
+      "episodeImdbID": "tt0597517",
+      "status": "wanted",
+      "added_at": "2026-12-19T09:54:53Z"
     },
     {
       "seriesID": "have-gun-will-travel-1957",
