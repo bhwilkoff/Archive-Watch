@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "OMDb lookup results keyed by IMDb ID. Positive = poster_url; negative = null (so we don't burn daily quota retrying items OMDb doesn't have). Populated by the scheduled omdb-backfill GitHub Action + local runs of tools/omdb_backfill.py. The exporter overlays this cache over DB rows at export time.",
-  "updated_at": "2026-12-18T08:22:27Z",
+  "updated_at": "2026-12-19T07:58:49Z",
   "entries": {
     "tt0007613": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BYzUwNTY4NWUtNGRhMy00YjVmLWEyNmQtYTQyNWQyNDZhNjFmXkEyXkFqcGc@._V1_SX300.jpg",
@@ -33844,11 +33844,11 @@
     },
     "nm0101038": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm0101038\" to type \\'Double\\''",
-      "last_tried": "2026-12-18T08:22:27Z"
+      "last_tried": "2026-12-19T07:58:49Z"
     },
     "nm1947784": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm1947784\" to type \\'Double\\''",
-      "last_tried": "2026-12-18T08:22:27Z"
+      "last_tried": "2026-12-19T07:58:49Z"
     },
     "tt0000046": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BZWM2N2MzMGMtNzNkNi00OTc2LTg5NDQtNWViNTA2MGIwNmFhXkEyXkFqcGdeQXVyNTI2NTY2MDI@._V1_SX300.jpg",
@@ -417534,6 +417534,28 @@
       ],
       "critics": null,
       "fetched_at": "2026-12-18T08:22:27Z",
+      "schema": 4
+    },
+    "tt0176809": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNjNlM2QxNDMtNjE2ZC00Zjg1LTg1MzQtZDBjZmYzMDZlMmFhXkEyXkFqcGc@._V1_QL75_UY562_CR8,0,380,562_.jpg",
+      "imdb_rating": 7.0,
+      "imdb_votes": 1584,
+      "content_rating": null,
+      "plot": "Jack and Martin are members of rival Chinese triads in the middle of a gang war. Both of their gang leaders like to get advice from a fortune teller living in Thailand. On one such trip, Martin's gang ambushes Jack's at a Thai hotel. There is a spectacular shootout, in which both Martin and Jack are severely wounded. The leader of Jack's gang was at the hotel, unlike Martin's, and escapes. Afterwards, both gang leaders, Mr. Fong of Martin's and Mr. Yam of Jack's, go to a general and make peace. Meanwhile, both Jack and Martin are hospitalized. Martin's legs are amputated, and his girlfriend whores herself in order to get them back into Hong Kong...",
+      "runtime_min": 99,
+      "director": "Johnnie To",
+      "actors": [
+        "Leon Lai",
+        "Ching-Wan Lau",
+        "Fiona Leung"
+      ],
+      "genres": [
+        "Action",
+        "Crime",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-19T07:58:49Z",
       "schema": 4
     }
   },
