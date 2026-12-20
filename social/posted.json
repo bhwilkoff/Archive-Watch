@@ -6733,6 +6733,30 @@
    "kind": "short-film",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-20T19:04:28.765110+00:00",
+   "id": "williamsburgrestored",
+   "title": "Williamsburg Restored",
+   "slot": "from-the-vaults",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n54pp4v6pz2v",
+   "format": "video",
+   "kind": "short-film",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-20T19:04:28.765110+00:00",
+   "id": "williamsburgrestored",
+   "title": "Williamsburg Restored",
+   "slot": "from-the-vaults",
+   "platform": "mastodon",
+   "url": "https://mastodon.social/@archivewatch/117820195987726074",
+   "format": "video",
+   "kind": "short-film",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }

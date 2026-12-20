@@ -9228,6 +9228,84 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4m7stpxjb25",
+   "platform": "bluesky",
+   "id": "JohnParkersDaughterOfHorror1955",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-14T05:37:45.456583+00:00",
+   "sampled": "2026-12-20T19:05:18.583907+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117783047959615168",
+   "platform": "mastodon",
+   "id": "JohnParkersDaughterOfHorror1955",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-14T05:37:45.456583+00:00",
+   "sampled": "2026-12-20T19:05:18.583907+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4mqwamqle2k",
+   "platform": "bluesky",
+   "id": "silent-rescued-by-rover",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-14T10:43:52.661892+00:00",
+   "sampled": "2026-12-20T19:05:18.583907+00:00",
+   "metrics": {
+    "likes": 1,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5276onkzp2s",
+   "platform": "bluesky",
+   "id": "Brzdac1921",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-19T19:03:38.591605+00:00",
+   "sampled": "2026-12-20T19:05:18.583907+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117814529080928397",
+   "platform": "mastodon",
+   "id": "Brzdac1921",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-19T19:03:38.591605+00:00",
+   "sampled": "2026-12-20T19:05:18.583907+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
   }
  ]
 }
