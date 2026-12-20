@@ -255,28 +255,64 @@
   "artworkSource": "commons",
   "cast": [
     {
+      "name": "George J. Lewis",
+      "character": "Vic Gordon",
+      "order": 0,
+      "profilePath": "/cgo8gX8VDRoQV42rgQKJU4ceP3p.jpg"
+    },
+    {
       "name": "Linda Stirling",
       "character": "Barbara Meredith",
-      "order": 0,
+      "order": 1,
       "profilePath": "/aeWmvxgNYUgoiQNP7SeEVS30e1M.jpg"
     },
     {
       "name": "Lucien Littlefield",
       "character": "'Tenpoint' Jackson",
-      "order": 1,
-      "profilePath": "/65jnSJmU2BC4Jrpg2Nfg6glU6wN.jpg"
-    },
-    {
-      "name": "George J. Lewis",
-      "character": "Vic Gordon",
       "order": 2,
-      "profilePath": "/cgo8gX8VDRoQV42rgQKJU4ceP3p.jpg"
+      "profilePath": "/65jnSJmU2BC4Jrpg2Nfg6glU6wN.jpg"
     },
     {
       "name": "Francis McDonald",
       "character": "Dan Hammond",
       "order": 3,
       "profilePath": "/5sIApbjJvZx0KvEDEk7BWKUuAeg.jpg"
+    },
+    {
+      "name": "Hal Taliaferro",
+      "character": "Baxter",
+      "order": 4,
+      "profilePath": "/xAg9Rx5g3M58oPE46eD6yJK9ea5.jpg"
+    },
+    {
+      "name": "John Merton",
+      "character": "Ed Harris",
+      "order": 5,
+      "profilePath": "/eQT9ybQdRpnElZG6N0zdVyJjtrh.jpg"
+    },
+    {
+      "name": "John Hamilton",
+      "character": "Mr. Walsh",
+      "order": 6,
+      "profilePath": "/9VZWWtnDccfRvT3mtXMNMg53uqp.jpg"
+    },
+    {
+      "name": "Tom Chatterton",
+      "character": "Crescent City Councilman",
+      "order": 7,
+      "profilePath": "/wVqT4BBuBbe8TjgS91l1MgI0za4.jpg"
+    },
+    {
+      "name": "Tom London",
+      "character": "James Bradley",
+      "order": 8,
+      "profilePath": "/rbVlUje245VaQZ1paxO66W73dbP.jpg"
+    },
+    {
+      "name": "Jack Kirk",
+      "character": "Marshal Wetherby",
+      "order": 9,
+      "profilePath": "/1wbf5Vtd8ks36a48vnGnodAOtNs.jpg"
     }
   ]
 }

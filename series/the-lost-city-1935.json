@@ -257,21 +257,51 @@
   "cast": [
     {
       "name": "Juanita Hansen",
-      "character": null,
+      "character": "Princess Elyata of Tarik",
       "order": 0,
       "profilePath": "/7MIPfbm7WNF09sM2O6NLplKJQd3.jpg"
     },
     {
       "name": "George Chesebro",
-      "character": null,
+      "character": "Stanley Morton",
       "order": 1,
       "profilePath": "/s8A5WerpnAjIom4ezjiTEcDEOc4.jpg"
     },
     {
-      "name": "Frank Clark",
+      "name": "Al Ferguson",
       "character": null,
       "order": 2,
-      "profilePath": "/c6b4cqIxBKYCjJlSTlXpr2RHKPU.jpg"
+      "profilePath": "/pqsu8OuPrGPMwuvvPsL1cVMzEMr.jpg"
+    },
+    {
+      "name": "Frank Clark",
+      "character": "Michael Donovan",
+      "order": 3,
+      "profilePath": "/5R56EgC0xuMeeY9ikreBMTJgEn2.jpg"
+    },
+    {
+      "name": "Hector Dion",
+      "character": "Gagga",
+      "order": 4,
+      "profilePath": null
+    },
+    {
+      "name": "Irene Wallace",
+      "character": null,
+      "order": 5,
+      "profilePath": null
+    },
+    {
+      "name": "Marjorie Lake",
+      "character": null,
+      "order": 6,
+      "profilePath": null
+    },
+    {
+      "name": "Jack Abraham",
+      "character": null,
+      "order": 7,
+      "profilePath": null
     }
   ]
 }

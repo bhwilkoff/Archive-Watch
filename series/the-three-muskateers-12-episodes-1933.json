@@ -256,100 +256,64 @@
   "artworkSource": "commons",
   "cast": [
     {
-      "name": "Gordon De Main",
-      "character": "Colonel Duval",
+      "name": "Jack Mulhall",
+      "character": "Clancy",
       "order": 0,
-      "profilePath": "/99B8IX2Evs7QJCueWHkVweJQCgz.jpg"
+      "profilePath": "/4r33PICmACJZ2Bjum0v1EkvOxbx.jpg"
     },
     {
-      "name": "Hooper Atchley",
-      "character": "El Kadur",
+      "name": "Raymond Hatton",
+      "character": "Renard",
       "order": 1,
-      "profilePath": "/ab6UN3WPvemElRJfApwyrR4MclU.jpg"
+      "profilePath": "/eTiQiDcMhwD3DCE6yINa7RKd5NJ.jpg"
     },
     {
-      "name": "Francis X. Bushman, Jr.",
+      "name": "Francis X. Bushman Jr.",
       "character": "Dutch Schmidt",
       "order": 2,
       "profilePath": "/eEFnfSZ1LjSazkdBxVcy0F2ahed.jpg"
     },
     {
-      "name": "Edward Peil",
-      "character": null,
+      "name": "John Wayne",
+      "character": "Lt. Tom Wayne",
       "order": 3,
-      "profilePath": "/tkebpmT8PggXYd2Qu028umqEZzc.jpg"
-    },
-    {
-      "name": "Al Ferguson",
-      "character": "Ali",
-      "order": 4,
-      "profilePath": "/pqsu8OuPrGPMwuvvPsL1cVMzEMr.jpg"
-    },
-    {
-      "name": "Jack Mulhall",
-      "character": "Clancy",
-      "order": 5,
-      "profilePath": "/4r33PICmACJZ2Bjum0v1EkvOxbx.jpg"
+      "profilePath": "/4VmiGmCwSnratHtYmT2AyXrdQ64.jpg"
     },
     {
       "name": "Ruth Hall",
       "character": "Elaine Corday",
-      "order": 6,
+      "order": 4,
       "profilePath": "/keV5J9Jc1HG2eDJjhFXHCRUHVdh.jpg"
-    },
-    {
-      "name": "Noah Beery Jr.",
-      "character": "Noah Stubbs",
-      "order": 7,
-      "profilePath": "/oFdEn3ePUmhltOmF16Ggu1h1pQk.jpg"
-    },
-    {
-      "name": "George Magrill",
-      "character": "El Maghreb",
-      "order": 8,
-      "profilePath": "/t3vYcOrJ6EAzjjMdiXfNWXUn1wt.jpg"
-    },
-    {
-      "name": "Robert Frazer",
-      "character": "Major Booth",
-      "order": 9,
-      "profilePath": "/t6vR9YlN5O7D1NXQvOIOV0fDMEy.jpg"
-    },
-    {
-      "name": "Robert Warwick",
-      "character": "Col. Brent",
-      "order": 10,
-      "profilePath": "/dEOopjfb85VTKf0vRqBQtod550B.jpg"
-    },
-    {
-      "name": "William Desmond",
-      "character": "Capt. Boncour",
-      "order": 11,
-      "profilePath": "/4ZrHPcaKiybXcApPdG7bF29xvwO.jpg"
     },
     {
       "name": "Lon Chaney Jr.",
       "character": "Lt. Armand Corday",
-      "order": 12,
+      "order": 5,
       "profilePath": "/4DHZ2jXQFbTuslsaOmrmrJ9HMMd.jpg"
     },
     {
-      "name": "Yakima Canutt",
-      "character": null,
-      "order": 13,
-      "profilePath": "/j1KK4F240wbX1cL7Gg4mVBDKoiq.jpg"
+      "name": "Hooper Atchley",
+      "character": "El Kadur",
+      "order": 6,
+      "profilePath": "/ab6UN3WPvemElRJfApwyrR4MclU.jpg"
     },
     {
-      "name": "Raymond Hatton",
-      "character": "Renard",
-      "order": 14,
-      "profilePath": "/eTiQiDcMhwD3DCE6yINa7RKd5NJ.jpg"
+      "name": "Gordon De Main",
+      "character": "Colonel Duval",
+      "order": 7,
+      "profilePath": "/99B8IX2Evs7QJCueWHkVweJQCgz.jpg"
     },
     {
-      "name": "John Wayne",
-      "character": "Lt. Tom Wayne",
-      "order": 15,
-      "profilePath": "/4VmiGmCwSnratHtYmT2AyXrdQ64.jpg"
+      "name": "Robert Frazer",
+      "character": "Major Booth",
+      "order": 8,
+      "profilePath": "/t6vR9YlN5O7D1NXQvOIOV0fDMEy.jpg"
+    },
+    {
+      "name": "Noah Beery Jr.",
+      "character": "Noah Stubbs",
+      "order": 9,
+      "profilePath": "/oFdEn3ePUmhltOmF16Ggu1h1pQk.jpg"
     }
   ]
 }

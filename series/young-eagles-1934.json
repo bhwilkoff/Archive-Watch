@@ -6,12 +6,14 @@
   "title": "Young Eagles",
   "yearStart": 1934,
   "yearEnd": null,
-  "overview": null,
-  "posterURL": "https://archive.org/services/img/chapter-01-the-crash",
-  "backdropURL": null,
-  "genres": [],
+  "overview": "Two Boy Scouts win an around-the-world trip with a crack aviator, and find themselves crash-landed in the South American jungles after the ace forgets to refuel in Ecuador.",
+  "posterURL": "https://image.tmdb.org/t/p/w780/4q4R9mRPh5mvjwokgmHbYjNLTOW.jpg",
+  "backdropURL": "https://image.tmdb.org/t/p/w1280/w740wWBMQR7TZAiXeQNSGSY3GNP.jpg",
+  "genres": [
+    "Adventure"
+  ],
   "networks": [],
-  "creator": null,
+  "creator": "Vin Moore",
   "seasons": [
     {
       "seasonNumber": 1,
@@ -250,6 +252,67 @@
   "episodesCount": 12,
   "canonicalEpisodesCount": null,
   "tvdbID": null,
-  "artworkSource": "archive",
-  "cast": []
+  "artworkSource": "tmdb",
+  "cast": [
+    {
+      "name": "Bobby Cox",
+      "character": null,
+      "order": 0,
+      "profilePath": "/kThph1sgAh151gzl0YdmdaEMBFq.jpg"
+    },
+    {
+      "name": "Jim Vance",
+      "character": null,
+      "order": 1,
+      "profilePath": null
+    },
+    {
+      "name": "Carter Dixon",
+      "character": null,
+      "order": 2,
+      "profilePath": null
+    },
+    {
+      "name": "Iron Eyes Cody",
+      "character": null,
+      "order": 3,
+      "profilePath": "/23h9CuvnyzjJGYsodDTXbiaBuA.jpg"
+    },
+    {
+      "name": "Jules Cowles",
+      "character": null,
+      "order": 4,
+      "profilePath": "/j1JQLQ7vyRylIb4OHaGQlpIHXRd.jpg"
+    },
+    {
+      "name": "Earl Dwire",
+      "character": null,
+      "order": 5,
+      "profilePath": "/1DZox89bVEBbTC2yu5UBLNCvO6I.jpg"
+    },
+    {
+      "name": "Ray Erlenborn",
+      "character": null,
+      "order": 6,
+      "profilePath": null
+    },
+    {
+      "name": "Bob Ferrey",
+      "character": null,
+      "order": 7,
+      "profilePath": null
+    },
+    {
+      "name": "Frank Lackteen",
+      "character": null,
+      "order": 8,
+      "profilePath": "/b06QcR4mZrsrMxyhOz4vhbfMy2P.jpg"
+    },
+    {
+      "name": "Merrill McCormick",
+      "character": null,
+      "order": 9,
+      "profilePath": null
+    }
+  ]
 }

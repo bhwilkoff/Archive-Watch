@@ -162,36 +162,64 @@
   "artworkSource": "commons",
   "cast": [
     {
-      "name": "Édouard Mathé",
-      "character": "Sir Francis Grey",
+      "name": "Mary Harald",
+      "character": "Tih Minh",
       "order": 0,
-      "profilePath": "/mczsFE4xvwQuemE6Sb8KM6ziXTK.jpg"
-    },
-    {
-      "name": "Louis Leubas",
-      "character": "Kistna",
-      "order": 1,
-      "profilePath": "/yEu4dzxPRJqRGE5lSSVmFVtYiR5.jpg"
+      "profilePath": "/cEI2akIuKQhmmfsbiHPrpz1csbu.jpg"
     },
     {
       "name": "René Cresté",
       "character": "Jacques d'Athys",
-      "order": 2,
+      "order": 1,
       "profilePath": "/74zMVUcXJQZNySYMR2A7ffUwC7Q.jpg"
     },
     {
       "name": "Georges Biscot",
       "character": "Placido",
+      "order": 2,
+      "profilePath": "/fboe3xMZa2Recvz9iYrrdbvxubx.jpg"
+    },
+    {
+      "name": "Édouard Mathé",
+      "character": "Sir Francis Grey",
       "order": 3,
-      "profilePath": "/uS5VoUjixJEU2HTPow3yabYIsuD.jpg"
+      "profilePath": "/mczsFE4xvwQuemE6Sb8KM6ziXTK.jpg"
+    },
+    {
+      "name": "Louis Leubas",
+      "character": "Kistna",
+      "order": 4,
+      "profilePath": "/yEu4dzxPRJqRGE5lSSVmFVtYiR5.jpg"
     },
     {
       "name": "Gaston Michel",
       "character": "Dr. Gilson",
-      "order": 4,
+      "order": 5,
       "profilePath": "/nqHyTN4sPzPxrC60N1rlqengnZX.jpg"
+    },
+    {
+      "name": "Marcel Marquet",
+      "character": "Dr. Clauzel",
+      "order": 6,
+      "profilePath": null
+    },
+    {
+      "name": "Émile André",
+      "character": "Dr. Davesnes",
+      "order": 7,
+      "profilePath": "/cyfZWWKWTHQhOS0wkuDO2VOmLpL.jpg"
+    },
+    {
+      "name": "Georgette Faraboni",
+      "character": "La marquise Dolorès",
+      "order": 8,
+      "profilePath": "/tSJ9SxzgWJAO12mpskjQFna2X8.jpg"
+    },
+    {
+      "name": "Jeanne Rollette",
+      "character": "Rosette",
+      "order": 9,
+      "profilePath": "/9GoFDNYjqs6vUFSvCClUR3Bmf2J.jpg"
     }
-  ],
-  "seriesImdbID": null,
-  "canonicalEpisodeCount": 0
+  ]
 }

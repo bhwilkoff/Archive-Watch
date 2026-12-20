@@ -148,31 +148,6 @@
    ]
   },
   {
-   "slug": "mister-ed-1961",
-   "tvmazeID": 4133,
-   "title": "Mister Ed",
-   "matched": true,
-   "canonEps": 143,
-   "ourItems": 170,
-   "mappedEps": 143,
-   "extras": 2,
-   "repicked": 0,
-   "deadItems": 0,
-   "repickSkipped": 0,
-   "bundles": 2,
-   "availableEps": 145,
-   "kinds": [
-    "series"
-   ],
-   "mergedFrom": 1,
-   "consumedRefs": [
-    {
-     "kind": "series",
-     "ref": "mister-ed-1961"
-    }
-   ]
-  },
-  {
    "slug": "here-s-lucy-1968",
    "tvmazeID": 14149,
    "title": "Here's Lucy",
@@ -194,6 +169,31 @@
     {
      "kind": "series",
      "ref": "here-s-lucy-1968"
+    }
+   ]
+  },
+  {
+   "slug": "mister-ed-1961",
+   "tvmazeID": 4133,
+   "title": "Mister Ed",
+   "matched": true,
+   "canonEps": 143,
+   "ourItems": 170,
+   "mappedEps": 143,
+   "extras": 2,
+   "repicked": 0,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 2,
+   "availableEps": 145,
+   "kinds": [
+    "series"
+   ],
+   "mergedFrom": 1,
+   "consumedRefs": [
+    {
+     "kind": "series",
+     "ref": "mister-ed-1961"
     }
    ]
   },
@@ -273,31 +273,6 @@
    ]
   },
   {
-   "slug": "one-step-beyond-1959",
-   "tvmazeID": 18552,
-   "title": "One Step Beyond",
-   "matched": true,
-   "canonEps": 97,
-   "ourItems": 191,
-   "mappedEps": 97,
-   "extras": 6,
-   "repicked": 0,
-   "deadItems": 0,
-   "repickSkipped": 0,
-   "bundles": 3,
-   "availableEps": 103,
-   "kinds": [
-    "series"
-   ],
-   "mergedFrom": 1,
-   "consumedRefs": [
-    {
-     "kind": "series",
-     "ref": "one-step-beyond-1959"
-    }
-   ]
-  },
-  {
    "slug": "four-star-playhouse-1952",
    "tvmazeID": 58257,
    "title": "Four Star Playhouse",
@@ -323,19 +298,19 @@
    ]
   },
   {
-   "slug": "lock-up-1959",
-   "tvmazeID": 20524,
-   "title": "Lock-Up",
+   "slug": "one-step-beyond-1959",
+   "tvmazeID": 18552,
+   "title": "One Step Beyond",
    "matched": true,
-   "canonEps": 78,
-   "ourItems": 186,
-   "mappedEps": 69,
-   "extras": 24,
+   "canonEps": 97,
+   "ourItems": 191,
+   "mappedEps": 97,
+   "extras": 6,
    "repicked": 0,
    "deadItems": 0,
    "repickSkipped": 0,
    "bundles": 3,
-   "availableEps": 93,
+   "availableEps": 103,
    "kinds": [
     "series"
    ],
@@ -343,7 +318,7 @@
    "consumedRefs": [
     {
      "kind": "series",
-     "ref": "lock-up-1959"
+     "ref": "one-step-beyond-1959"
     }
    ]
   },
@@ -369,6 +344,31 @@
     {
      "kind": "series",
      "ref": "room-222-1969"
+    }
+   ]
+  },
+  {
+   "slug": "lock-up-1959",
+   "tvmazeID": 20524,
+   "title": "Lock-Up",
+   "matched": true,
+   "canonEps": 78,
+   "ourItems": 186,
+   "mappedEps": 69,
+   "extras": 24,
+   "repicked": 0,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 3,
+   "availableEps": 93,
+   "kinds": [
+    "series"
+   ],
+   "mergedFrom": 1,
+   "consumedRefs": [
+    {
+     "kind": "series",
+     "ref": "lock-up-1959"
     }
    ]
   },
@@ -899,18 +899,18 @@
    ]
   },
   {
-   "slug": "bonanza-1959",
-   "tvmazeID": 4378,
-   "title": "Bonanza",
+   "slug": "the-cisco-kid-1950",
+   "tvmazeID": 2141,
+   "title": "The Cisco Kid",
    "matched": true,
-   "canonEps": 431,
+   "canonEps": 156,
    "ourItems": 34,
-   "mappedEps": 32,
-   "extras": 2,
+   "mappedEps": 31,
+   "extras": 3,
    "repicked": 0,
    "deadItems": 0,
    "repickSkipped": 0,
-   "bundles": 0,
+   "bundles": 1,
    "availableEps": 34,
    "kinds": [
     "series"
@@ -919,7 +919,7 @@
    "consumedRefs": [
     {
      "kind": "series",
-     "ref": "bonanza-1959"
+     "ref": "the-cisco-kid-1950"
     }
    ]
   },
@@ -949,19 +949,19 @@
    ]
   },
   {
-   "slug": "the-cisco-kid-1950",
-   "tvmazeID": 2141,
-   "title": "The Cisco Kid",
+   "slug": "bonanza-1959",
+   "tvmazeID": 4378,
+   "title": "Bonanza",
    "matched": true,
-   "canonEps": 156,
-   "ourItems": 34,
-   "mappedEps": 31,
-   "extras": 3,
+   "canonEps": 431,
+   "ourItems": 32,
+   "mappedEps": 32,
+   "extras": 0,
    "repicked": 0,
    "deadItems": 0,
    "repickSkipped": 0,
-   "bundles": 1,
-   "availableEps": 34,
+   "bundles": 0,
+   "availableEps": 32,
    "kinds": [
     "series"
    ],
@@ -969,7 +969,7 @@
    "consumedRefs": [
     {
      "kind": "series",
-     "ref": "the-cisco-kid-1950"
+     "ref": "bonanza-1959"
     }
    ]
   },
@@ -1025,31 +1025,6 @@
     {
      "kind": "single",
      "ref": "dads_army_202604"
-    }
-   ]
-  },
-  {
-   "slug": "law-of-the-plainsman-1959",
-   "tvmazeID": 79727,
-   "title": "Law of the Plainsman",
-   "matched": true,
-   "canonEps": 30,
-   "ourItems": 31,
-   "mappedEps": 21,
-   "extras": 10,
-   "repicked": 0,
-   "deadItems": 0,
-   "repickSkipped": 0,
-   "bundles": 1,
-   "availableEps": 31,
-   "kinds": [
-    "series"
-   ],
-   "mergedFrom": 1,
-   "consumedRefs": [
-    {
-     "kind": "series",
-     "ref": "law-of-the-plainsman-1959"
     }
    ]
   },
@@ -1184,19 +1159,19 @@
    ]
   },
   {
-   "slug": "last-of-the-summer-wine-1973",
-   "tvmazeID": 8049,
-   "title": "Last of the Summer Wine",
+   "slug": "law-of-the-plainsman-1959",
+   "tvmazeID": 79727,
+   "title": "Law of the Plainsman",
    "matched": true,
-   "canonEps": 293,
-   "ourItems": 34,
-   "mappedEps": 24,
-   "extras": 6,
+   "canonEps": 30,
+   "ourItems": 31,
+   "mappedEps": 21,
+   "extras": 10,
    "repicked": 0,
    "deadItems": 0,
    "repickSkipped": 0,
-   "bundles": 5,
-   "availableEps": 30,
+   "bundles": 1,
+   "availableEps": 31,
    "kinds": [
     "series"
    ],
@@ -1204,7 +1179,7 @@
    "consumedRefs": [
     {
      "kind": "series",
-     "ref": "last-of-the-summer-wine-1973"
+     "ref": "law-of-the-plainsman-1959"
     }
    ]
   },
@@ -1259,6 +1234,31 @@
    ]
   },
   {
+   "slug": "last-of-the-summer-wine-1973",
+   "tvmazeID": 8049,
+   "title": "Last of the Summer Wine",
+   "matched": true,
+   "canonEps": 293,
+   "ourItems": 34,
+   "mappedEps": 24,
+   "extras": 6,
+   "repicked": 0,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 5,
+   "availableEps": 30,
+   "kinds": [
+    "series"
+   ],
+   "mergedFrom": 1,
+   "consumedRefs": [
+    {
+     "kind": "series",
+     "ref": "last-of-the-summer-wine-1973"
+    }
+   ]
+  },
+  {
    "slug": "mr-mrs-north-1952",
    "tvmazeID": 25758,
    "title": "Mr. & Mrs. North",
@@ -1305,31 +1305,6 @@
     {
      "kind": "series",
      "ref": "soldiers-of-fortune-1955"
-    }
-   ]
-  },
-  {
-   "slug": "stories-of-the-century-1954",
-   "tvmazeID": 16191,
-   "title": "Stories of the Century",
-   "matched": true,
-   "canonEps": 39,
-   "ourItems": 29,
-   "mappedEps": 16,
-   "extras": 13,
-   "repicked": 0,
-   "deadItems": 0,
-   "repickSkipped": 0,
-   "bundles": 0,
-   "availableEps": 29,
-   "kinds": [
-    "series"
-   ],
-   "mergedFrom": 1,
-   "consumedRefs": [
-    {
-     "kind": "series",
-     "ref": "stories-of-the-century-1954"
     }
    ]
   },
@@ -1979,31 +1954,6 @@
    ]
   },
   {
-   "slug": "the-lone-ranger-1949",
-   "tvmazeID": 2146,
-   "title": "The Lone Ranger",
-   "matched": true,
-   "canonEps": 221,
-   "ourItems": 28,
-   "mappedEps": 16,
-   "extras": 6,
-   "repicked": 0,
-   "deadItems": 0,
-   "repickSkipped": 0,
-   "bundles": 1,
-   "availableEps": 22,
-   "kinds": [
-    "series"
-   ],
-   "mergedFrom": 1,
-   "consumedRefs": [
-    {
-     "kind": "series",
-     "ref": "the-lone-ranger-1949"
-    }
-   ]
-  },
-  {
    "slug": "climax-1954",
    "tvmazeID": 21855,
    "title": "Climax!",
@@ -2025,31 +1975,6 @@
     {
      "kind": "series",
      "ref": "climax-1954"
-    }
-   ]
-  },
-  {
-   "slug": "the-rebel-1959",
-   "tvmazeID": 4951,
-   "title": "The Rebel",
-   "matched": true,
-   "canonEps": 76,
-   "ourItems": 21,
-   "mappedEps": 17,
-   "extras": 4,
-   "repicked": 0,
-   "deadItems": 0,
-   "repickSkipped": 0,
-   "bundles": 0,
-   "availableEps": 21,
-   "kinds": [
-    "series"
-   ],
-   "mergedFrom": 1,
-   "consumedRefs": [
-    {
-     "kind": "series",
-     "ref": "the-rebel-1959"
     }
    ]
   },
@@ -2139,6 +2064,31 @@
     {
      "kind": "single",
      "ref": "the-prisoner-complete-series-1967"
+    }
+   ]
+  },
+  {
+   "slug": "the-rebel-1959",
+   "tvmazeID": 4951,
+   "title": "The Rebel",
+   "matched": true,
+   "canonEps": 76,
+   "ourItems": 20,
+   "mappedEps": 17,
+   "extras": 3,
+   "repicked": 0,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 0,
+   "availableEps": 20,
+   "kinds": [
+    "series"
+   ],
+   "mergedFrom": 1,
+   "consumedRefs": [
+    {
+     "kind": "series",
+     "ref": "the-rebel-1959"
     }
    ]
   },
@@ -2253,6 +2203,31 @@
    ]
   },
   {
+   "slug": "stories-of-the-century-1954",
+   "tvmazeID": 16191,
+   "title": "Stories of the Century",
+   "matched": true,
+   "canonEps": 39,
+   "ourItems": 19,
+   "mappedEps": 16,
+   "extras": 3,
+   "repicked": 0,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 0,
+   "availableEps": 19,
+   "kinds": [
+    "series"
+   ],
+   "mergedFrom": 1,
+   "consumedRefs": [
+    {
+     "kind": "series",
+     "ref": "stories-of-the-century-1954"
+    }
+   ]
+  },
+  {
    "slug": "the-dinah-shore-chevy-show-1956",
    "tvmazeID": 10603,
    "title": "The Dinah Shore Chevy Show",
@@ -2328,6 +2303,31 @@
    ]
   },
   {
+   "slug": "the-lone-ranger-1949",
+   "tvmazeID": 2146,
+   "title": "The Lone Ranger",
+   "matched": true,
+   "canonEps": 221,
+   "ourItems": 24,
+   "mappedEps": 16,
+   "extras": 2,
+   "repicked": 0,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 1,
+   "availableEps": 18,
+   "kinds": [
+    "series"
+   ],
+   "mergedFrom": 1,
+   "consumedRefs": [
+    {
+     "kind": "series",
+     "ref": "the-lone-ranger-1949"
+    }
+   ]
+  },
+  {
    "slug": "date-with-the-angels-1957",
    "tvmazeID": 23466,
    "title": "Date with the Angels",
@@ -2374,31 +2374,6 @@
     {
      "kind": "series",
      "ref": "out-of-the-unknown-1965"
-    }
-   ]
-  },
-  {
-   "slug": "the-buccaneers-1956",
-   "tvmazeID": 28387,
-   "title": "The Buccaneers",
-   "matched": true,
-   "canonEps": 39,
-   "ourItems": 17,
-   "mappedEps": 15,
-   "extras": 2,
-   "repicked": 0,
-   "deadItems": 0,
-   "repickSkipped": 0,
-   "bundles": 0,
-   "availableEps": 17,
-   "kinds": [
-    "series"
-   ],
-   "mergedFrom": 1,
-   "consumedRefs": [
-    {
-     "kind": "series",
-     "ref": "the-buccaneers-1956"
     }
    ]
   },
@@ -2499,6 +2474,31 @@
     {
      "kind": "series",
      "ref": "sigmund-and-the-sea-monsters-1973"
+    }
+   ]
+  },
+  {
+   "slug": "the-buccaneers-1956",
+   "tvmazeID": 28387,
+   "title": "The Buccaneers",
+   "matched": true,
+   "canonEps": 39,
+   "ourItems": 15,
+   "mappedEps": 15,
+   "extras": 0,
+   "repicked": 0,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 0,
+   "availableEps": 15,
+   "kinds": [
+    "series"
+   ],
+   "mergedFrom": 1,
+   "consumedRefs": [
+    {
+     "kind": "series",
+     "ref": "the-buccaneers-1956"
     }
    ]
   },
@@ -2677,31 +2677,6 @@
     {
      "kind": "series",
      "ref": "belle-et-s-bastien-1965"
-    }
-   ]
-  },
-  {
-   "slug": "gemini-man-1976",
-   "tvmazeID": 3659,
-   "title": "Gemini Man",
-   "matched": true,
-   "canonEps": 11,
-   "ourItems": 24,
-   "mappedEps": 11,
-   "extras": 2,
-   "repicked": 0,
-   "deadItems": 0,
-   "repickSkipped": 0,
-   "bundles": 2,
-   "availableEps": 13,
-   "kinds": [
-    "series"
-   ],
-   "mergedFrom": 1,
-   "consumedRefs": [
-    {
-     "kind": "series",
-     "ref": "gemini-man-1976"
     }
    ]
   },
@@ -2982,6 +2957,31 @@
     {
      "kind": "series",
      "ref": "frontier-doctor-1958"
+    }
+   ]
+  },
+  {
+   "slug": "gemini-man-1976",
+   "tvmazeID": 3659,
+   "title": "Gemini Man",
+   "matched": true,
+   "canonEps": 11,
+   "ourItems": 12,
+   "mappedEps": 11,
+   "extras": 1,
+   "repicked": 0,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 1,
+   "availableEps": 12,
+   "kinds": [
+    "series"
+   ],
+   "mergedFrom": 1,
+   "consumedRefs": [
+    {
+     "kind": "series",
+     "ref": "gemini-man-1976"
     }
    ]
   },
@@ -3325,31 +3325,6 @@
     {
      "kind": "series",
      "ref": "26-men-1957"
-    }
-   ]
-  },
-  {
-   "slug": "annie-oakley-1954",
-   "tvmazeID": 9475,
-   "title": "Annie Oakley",
-   "matched": true,
-   "canonEps": 81,
-   "ourItems": 9,
-   "mappedEps": 6,
-   "extras": 3,
-   "repicked": 0,
-   "deadItems": 0,
-   "repickSkipped": 0,
-   "bundles": 0,
-   "availableEps": 9,
-   "kinds": [
-    "series"
-   ],
-   "mergedFrom": 1,
-   "consumedRefs": [
-    {
-     "kind": "series",
-     "ref": "annie-oakley-1954"
     }
    ]
   },
@@ -3981,6 +3956,31 @@
    ]
   },
   {
+   "slug": "annie-oakley-1954",
+   "tvmazeID": 9475,
+   "title": "Annie Oakley",
+   "matched": true,
+   "canonEps": 81,
+   "ourItems": 6,
+   "mappedEps": 6,
+   "extras": 0,
+   "repicked": 0,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 0,
+   "availableEps": 6,
+   "kinds": [
+    "series"
+   ],
+   "mergedFrom": 1,
+   "consumedRefs": [
+    {
+     "kind": "series",
+     "ref": "annie-oakley-1954"
+    }
+   ]
+  },
+  {
    "slug": "bayou-classic-1974",
    "tvmazeID": 72855,
    "title": "Bayou Classic",
@@ -4269,31 +4269,6 @@
    ]
   },
   {
-   "slug": "bat-masterson-1958",
-   "tvmazeID": 4379,
-   "title": "Bat Masterson",
-   "matched": true,
-   "canonEps": 108,
-   "ourItems": 5,
-   "mappedEps": 4,
-   "extras": 1,
-   "repicked": 0,
-   "deadItems": 0,
-   "repickSkipped": 0,
-   "bundles": 0,
-   "availableEps": 5,
-   "kinds": [
-    "series"
-   ],
-   "mergedFrom": 1,
-   "consumedRefs": [
-    {
-     "kind": "series",
-     "ref": "bat-masterson-1958"
-    }
-   ]
-  },
-  {
    "slug": "make-room-for-daddy-1953",
    "tvmazeID": 12740,
    "title": "Make Room for Daddy",
@@ -4458,6 +4433,31 @@
    ]
   },
   {
+   "slug": "bat-masterson-1958",
+   "tvmazeID": 4379,
+   "title": "Bat Masterson",
+   "matched": true,
+   "canonEps": 108,
+   "ourItems": 4,
+   "mappedEps": 4,
+   "extras": 0,
+   "repicked": 0,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 0,
+   "availableEps": 4,
+   "kinds": [
+    "series"
+   ],
+   "mergedFrom": 1,
+   "consumedRefs": [
+    {
+     "kind": "series",
+     "ref": "bat-masterson-1958"
+    }
+   ]
+  },
+  {
    "slug": "boston-blackie-1951",
    "tvmazeID": 56313,
    "title": "Boston Blackie",
@@ -4584,6 +4584,31 @@
     {
      "kind": "series",
      "ref": "death-valley-days-1952"
+    }
+   ]
+  },
+  {
+   "slug": "down-to-earth-with-zac-efron-2020",
+   "tvmazeID": 48866,
+   "title": "Down to Earth with Zac Efron",
+   "matched": true,
+   "canonEps": 16,
+   "ourItems": 4,
+   "mappedEps": 0,
+   "extras": 4,
+   "repicked": 0,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 0,
+   "availableEps": 4,
+   "kinds": [
+    "series"
+   ],
+   "mergedFrom": 1,
+   "consumedRefs": [
+    {
+     "kind": "series",
+     "ref": "down-to-earth-with-zac-efron-2020"
     }
    ]
   },
@@ -4793,43 +4818,6 @@
     {
      "kind": "series",
      "ref": "window-on-main-street-1961"
-    }
-   ]
-  },
-  {
-   "slug": "down-to-earth-with-zac-efron-2020",
-   "tvmazeID": 48866,
-   "title": "Down to Earth with Zac Efron",
-   "matched": true,
-   "canonEps": 16,
-   "ourItems": 4,
-   "mappedEps": 0,
-   "extras": 4,
-   "repicked": 0,
-   "deadItems": 0,
-   "repickSkipped": 0,
-   "bundles": 0,
-   "availableEps": 4,
-   "kinds": [
-    "orphan-episode"
-   ],
-   "mergedFrom": 1,
-   "consumedRefs": [
-    {
-     "kind": "orphan-episode",
-     "ref": "jsc2022m000164_Down_to_Earth_S2_E5_A_New_Chapter"
-    },
-    {
-     "kind": "orphan-episode",
-     "ref": "jsc2022m000159_Down_to_Earth_S2_E4_Adapt"
-    },
-    {
-     "kind": "orphan-episode",
-     "ref": "jsc2022m000235_Down_to_Earth_S2_E6_Leaving_Home"
-    },
-    {
-     "kind": "orphan-episode",
-     "ref": "jsc2023m000088_Down_to_Earth_S2_E8_Homecoming"
     }
    ]
   },
@@ -6714,7 +6702,7 @@
    "tvmazeID": 9539,
    "title": "NBC Nightly News",
    "matched": true,
-   "canonEps": 4917,
+   "canonEps": 4924,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -6902,11 +6890,11 @@
    ]
   },
   {
-   "slug": "mr-bean-2002",
-   "tvmazeID": 5251,
+   "slug": "mr-bean-1990",
+   "tvmazeID": 1719,
    "title": "Mr. Bean",
    "matched": true,
-   "canonEps": 180,
+   "canonEps": 14,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -7098,7 +7086,7 @@
    "tvmazeID": 4735,
    "title": "Bread",
    "matched": true,
-   "canonEps": 74,
+   "canonEps": 72,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -7166,11 +7154,11 @@
    ]
   },
   {
-   "slug": "bless-this-house-1971",
-   "tvmazeID": 7763,
+   "slug": "bless-this-house-1995",
+   "tvmazeID": 56547,
    "title": "Bless This House",
    "matched": true,
-   "canonEps": 65,
+   "canonEps": 16,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -8510,11 +8498,11 @@
    ]
   },
   {
-   "slug": "the-hungry-games-alaska-s-big-bear-challenge-2024",
-   "tvmazeID": 78046,
-   "title": "The Hungry Games: Alaska's Big Bear Challenge",
+   "slug": "bear-in-the-big-blue-house-1997",
+   "tvmazeID": 8913,
+   "title": "Bear in the Big Blue House",
    "matched": true,
-   "canonEps": 3,
+   "canonEps": 116,
    "ourItems": 0,
    "mappedEps": 0,
    "extras": 0,
@@ -9302,11 +9290,11 @@
    ]
   },
   {
-   "slug": "wacky-races-2017",
-   "tvmazeID": 33400,
+   "slug": "wacky-races-1968",
+   "tvmazeID": 5751,
    "title": "Wacky Races",
    "matched": true,
-   "canonEps": 78,
+   "canonEps": 34,
    "ourItems": 0,
    "mappedEps": 0,
    "extras": 0,
@@ -9398,11 +9386,11 @@
    ]
   },
   {
-   "slug": "life-on-mars-2008",
-   "tvmazeID": 945,
+   "slug": "life-on-mars-2006",
+   "tvmazeID": 850,
    "title": "Life on Mars",
    "matched": true,
-   "canonEps": 17,
+   "canonEps": 16,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -9494,11 +9482,11 @@
    ]
   },
   {
-   "slug": "dr-slump-1981",
-   "tvmazeID": 55244,
+   "slug": "dr-slump-1997",
+   "tvmazeID": 55245,
    "title": "Dr. Slump",
    "matched": true,
-   "canonEps": 243,
+   "canonEps": 74,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -9566,11 +9554,11 @@
    ]
   },
   {
-   "slug": "tv-systrar-2021",
-   "tvmazeID": 50970,
-   "title": "Två systrar",
+   "slug": "tvf-pitchers-2015",
+   "tvmazeID": 7329,
+   "title": "TVF Pitchers",
    "matched": true,
-   "canonEps": 8,
+   "canonEps": 10,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -9686,11 +9674,11 @@
    ]
   },
   {
-   "slug": "ghostwriter-1992",
-   "tvmazeID": 15727,
+   "slug": "ghostwriter-2019",
+   "tvmazeID": 43788,
    "title": "Ghostwriter",
    "matched": true,
-   "canonEps": 74,
+   "canonEps": 39,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -10886,11 +10874,11 @@
    ]
   },
   {
-   "slug": "dennis-the-menace-1986",
-   "tvmazeID": 26779,
+   "slug": "dennis-the-menace-1959",
+   "tvmazeID": 2121,
    "title": "Dennis the Menace",
    "matched": true,
-   "canonEps": 36,
+   "canonEps": 146,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -12204,6 +12192,30 @@
      "ref": "defenders-of-the-earth-s-01-e-01-escape-from-mongo"
     }
    ]
+  },
+  {
+   "slug": "the-tommy-cooper-hour-1973",
+   "tvmazeID": 81324,
+   "title": "The Tommy Cooper Hour",
+   "matched": true,
+   "canonEps": 10,
+   "ourItems": 1,
+   "mappedEps": 0,
+   "extras": 1,
+   "repicked": 0,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 0,
+   "kinds": [
+    "single"
+   ],
+   "mergedFrom": 1,
+   "consumedRefs": [
+    {
+     "kind": "single",
+     "ref": "TommyCooperHour"
+    }
+   ]
   }
  ],
  "reclassifyArchiveIDs": [
@@ -12465,7 +12477,8 @@
   "les-cinq-dernieres-minutes",
   "101-dalmatians-the-series_202608",
   "les-enquetes-du-commissaire-maigret",
-  "defenders-of-the-earth-s-01-e-01-escape-from-mongo"
+  "defenders-of-the-earth-s-01-e-01-escape-from-mongo",
+  "TommyCooperHour"
  ],
  "orphanSeriesSlugs": [],
  "unmatched": [
@@ -23724,6 +23737,69 @@
    "items": 1,
    "kind": "single",
    "ref": "unbeatable-banzuke-s-01-e-01"
+  },
+  {
+   "title": "Bonanza - Bitter Water",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "Bonanza-BitterWater"
+  },
+  {
+   "title": "Bonanza - Death on Sun Mountain",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "Bonanza-DeathOnSunMountain"
+  },
+  {
+   "title": "Gemini Man Season 1",
+   "year": 1976,
+   "items": 1,
+   "kind": "single",
+   "ref": "geminiman_202203"
+  },
+  {
+   "title": "Quatermass II - Complete Season 1 (colorized) (BBC Sci-fi Series, 1955, sci-fi, imdb score: 7.1)",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "quatermass-ii-1955-episode-2-colorized-576p-sd"
+  },
+  {
+   "title": "Lost In Space promo",
+   "year": 1965,
+   "items": 1,
+   "kind": "single",
+   "ref": "LostInSpacePromo"
+  },
+  {
+   "title": "Cameron's VHS Tape Collection",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "Camerons-VHS-Tape-Collection"
+  },
+  {
+   "title": "The Best of The Best of The Electric Company Episodes",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "20230730_20230730_0705"
+  },
+  {
+   "title": "ZOOM WGBH TV Series 1972-73",
+   "year": 1972,
+   "items": 1,
+   "kind": "single",
+   "ref": "1.-zoom-season-1-cast-2-zoom-barrel-cracker-whistle-1972"
+  },
+  {
+   "title": "Bob Vila's Home Again Season 1-5",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "bob-vila-season-2-episode-14"
   }
  ]
 }

@@ -6,12 +6,16 @@
   "title": "The Last Frontier",
   "yearStart": 1932,
   "yearEnd": null,
-  "overview": null,
-  "posterURL": "https://archive.org/services/img/the.-last.-frontier.-e-02",
-  "backdropURL": null,
-  "genres": [],
+  "overview": "A frontier newspaper editor Kirby battles outlaw Tiger Morris who is causing indian uprisings to drive away settlers so that he will can claim a gold deposit as his own. With the help of General Custer, right wins out. Presented in serial form in 12 episodes.",
+  "posterURL": "https://image.tmdb.org/t/p/w780/qHSPWURzZTcZQBHv60Py9bqYJO0.jpg",
+  "backdropURL": "https://image.tmdb.org/t/p/w1280/5uKD53OsgFfsosmbhwWBoSxL2lK.jpg",
+  "genres": [
+    "Western",
+    "Action",
+    "Adventure"
+  ],
   "networks": [],
-  "creator": null,
+  "creator": "Spencer Gordon Bennet",
   "seasons": [
     {
       "seasonNumber": 1,
@@ -250,6 +254,61 @@
   "episodesCount": 12,
   "canonicalEpisodesCount": null,
   "tvdbID": null,
-  "artworkSource": "archive",
-  "cast": []
+  "artworkSource": "tmdb",
+  "cast": [
+    {
+      "name": "Lon Chaney Jr.",
+      "character": null,
+      "order": 0,
+      "profilePath": "/4DHZ2jXQFbTuslsaOmrmrJ9HMMd.jpg"
+    },
+    {
+      "name": "Dorothy Gulliver",
+      "character": null,
+      "order": 1,
+      "profilePath": "/8V5fHkRuQa2kXF7LFaQ5ESyomNx.jpg"
+    },
+    {
+      "name": "Francis X. Bushman Jr.",
+      "character": null,
+      "order": 2,
+      "profilePath": "/eEFnfSZ1LjSazkdBxVcy0F2ahed.jpg"
+    },
+    {
+      "name": "William Desmond",
+      "character": null,
+      "order": 3,
+      "profilePath": "/4ZrHPcaKiybXcApPdG7bF29xvwO.jpg"
+    },
+    {
+      "name": "Joe Bonomo",
+      "character": null,
+      "order": 4,
+      "profilePath": "/9iUlrtqxErFBCUVxnRhIoJYNE37.jpg"
+    },
+    {
+      "name": "Pete Morrison",
+      "character": null,
+      "order": 5,
+      "profilePath": "/qara0GJaqWc32cpw76Ty5UVPb7x.jpg"
+    },
+    {
+      "name": "LeRoy Mason",
+      "character": null,
+      "order": 6,
+      "profilePath": "/xMeRfIeWppJTsNXsXahVIGMDenL.jpg"
+    },
+    {
+      "name": "Yakima Canutt",
+      "character": null,
+      "order": 7,
+      "profilePath": "/j1KK4F240wbX1cL7Gg4mVBDKoiq.jpg"
+    },
+    {
+      "name": "Slim Cole",
+      "character": null,
+      "order": 8,
+      "profilePath": null
+    }
+  ]
 }

@@ -336,40 +336,28 @@
   "artworkSource": "commons",
   "cast": [
     {
-      "name": "William Fawcett",
-      "character": null,
+      "name": "Judd Holdren",
+      "character": "Captain Video",
       "order": 0,
-      "profilePath": "/ep0wJtC7nwKs2QUoPIWPD77zVxO.jpg"
-    },
-    {
-      "name": "Skelton Knaggs",
-      "character": null,
-      "order": 1,
-      "profilePath": "/xbUWhjciDvMOx1WdoFHwU4680Ph.jpg"
+      "profilePath": "/gjpzszVLXNdUZxpCptZdkO4lKF3.jpg"
     },
     {
       "name": "George Eldredge",
       "character": "Dr. Tobor",
-      "order": 2,
+      "order": 1,
       "profilePath": "/4sWV8w8lX6UC0mnI8wmESKcwO6z.jpg"
-    },
-    {
-      "name": "Don C. Harvey",
-      "character": null,
-      "order": 3,
-      "profilePath": "/fu0TL4OisSESWMtzouWJBDZeCKL.jpg"
-    },
-    {
-      "name": "Judd Holdren",
-      "character": "Captain Video",
-      "order": 4,
-      "profilePath": "/gjpzszVLXNdUZxpCptZdkO4lKF3.jpg"
     },
     {
       "name": "Gene Roth",
       "character": "Vultura",
-      "order": 5,
+      "order": 2,
       "profilePath": "/mx7J3DIue4s5ShNaxmdq8TNFxPY.jpg"
+    },
+    {
+      "name": "Larry Stewart",
+      "character": "Ranger",
+      "order": 3,
+      "profilePath": null
     }
   ]
 }
