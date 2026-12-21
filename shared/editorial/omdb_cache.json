@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "OMDb lookup results keyed by IMDb ID. Positive = poster_url; negative = null (so we don't burn daily quota retrying items OMDb doesn't have). Populated by the scheduled omdb-backfill GitHub Action + local runs of tools/omdb_backfill.py. The exporter overlays this cache over DB rows at export time.",
-  "updated_at": "2026-12-20T08:16:05Z",
+  "updated_at": "2026-12-21T09:00:30Z",
   "entries": {
     "tt0007613": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BYzUwNTY4NWUtNGRhMy00YjVmLWEyNmQtYTQyNWQyNDZhNjFmXkEyXkFqcGc@._V1_SX300.jpg",
@@ -33844,11 +33844,11 @@
     },
     "nm0101038": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm0101038\" to type \\'Double\\''",
-      "last_tried": "2026-12-20T08:16:05Z"
+      "last_tried": "2026-12-21T09:00:30Z"
     },
     "nm1947784": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm1947784\" to type \\'Double\\''",
-      "last_tried": "2026-12-20T08:16:05Z"
+      "last_tried": "2026-12-21T09:00:30Z"
     },
     "tt0000046": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BZWM2N2MzMGMtNzNkNi00OTc2LTg5NDQtNWViNTA2MGIwNmFhXkEyXkFqcGdeQXVyNTI2NTY2MDI@._V1_SX300.jpg",
@@ -417556,6 +417556,59 @@
       ],
       "critics": null,
       "fetched_at": "2026-12-19T07:58:49Z",
+      "schema": 4
+    },
+    "tt0040673": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMmEzZWU3Y2ItNjU3MC00NTUxLTg2OTQtOTMzMDZmNTMyYzk1XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.5,
+      "imdb_votes": 46,
+      "content_rating": null,
+      "plot": "This Oscar-nominated USAF film covers the Berlin Airlift from the initial closure of the city in 1948 through 1949. It explains how, what and why that supported the city.",
+      "runtime_min": 15,
+      "director": null,
+      "actors": [],
+      "genres": [
+        "Documentary",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-21T09:00:30Z",
+      "schema": 4
+    },
+    "tt0445796": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZjI0ODFhN2YtNzZjMS00YjQ4LThhNGMtMzAyMmY0YTY3MjRmXkEyXkFqcGdeQXVyMTIzNDMxMDE@._V1_SX300.jpg",
+      "imdb_rating": 4.6,
+      "imdb_votes": 19,
+      "content_rating": null,
+      "plot": "Young Dr. Fletcher is in love with Alice Chalmers, a young nurse of much refinement who through unfortunate circumstances has been obliged to earn her own living. They love not wisely but too well. Dr. Fletcher writes to his father asking his consent for his marriage with the young nurse. The father, however, has higher plans with his son and at once comes to visit him. He refuses to give his consent and visits the young lady. After a stormy interview she writes to her lover as follows: \"My Dear Robert: Your father has just told me of his plans for your future, also that marriage with a girl of wealth and social position can alone assure your rapid advancement. Hence, in view of your father's objection to our marriage, I leave you free to act as you may judge best. Helen. P.S. However I must see you again as there is something you should know and which may affect your decision.\" The father takes the letter, tears off the postscript and tells his son that his sweetheart has given him up. Two years have passed. Miss Chalmers lies in the hospital on her death bed, in her arms the little child, the son of the young doctor. Learning of his wedding she writes a note to him begging him to see her at once as otherwise it may be too late. The letter unfortunately reaches the hands of Miss Manning, the daughter of a rich banker, who on the morning of her wedding day hurries to the hospital there to learn the life story of her intended. She promises Alice to take care of the little waif. A last pressure of the hand and the poor girl dies. The wedding guests are assembled, the groom is waiting with a happy smile for his intended, but she is nowhere to be found. The door is thrown open, the young lady enters, throws open her coat and shows the little baby to his father. Consternation all around. The young doctor is horror-stricken. He sees the duplicity of his father who vainly tries to excuse his act. The guests are dismissed. The doctor takes his baby to care for it in the future. The bride recognizing that her intended was only misguided, offers to share with him the cares of the little one.",
+      "runtime_min": 10,
+      "director": null,
+      "actors": [],
+      "genres": [
+        "Drama",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-21T09:00:30Z",
+      "schema": 4
+    },
+    "tt1537906": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "Technicolor 2-reeler on the US Coast Guard.",
+      "runtime_min": null,
+      "director": null,
+      "actors": [
+        "Jackson Beck"
+      ],
+      "genres": [
+        "Documentary",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-21T09:00:30Z",
       "schema": 4
     }
   },
