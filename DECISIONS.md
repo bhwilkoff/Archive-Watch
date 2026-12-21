@@ -298,6 +298,9 @@ into every session and the index alone carries every title.)
 - 193 — A Mac job on Intel installs nothing from Homebrew; unclear playback verdicts are settled on Linux
 - 194 — A copy that fails is answered with another copy of the same film, and a copy is the same film only if it is as long
 - 195 — An uploader's date is not evidence of age; an early date on an open upload is looked at by a person
+- 196 — The automated social program posts to Bluesky and Mastodon only; Instagram, Threads, and YouTube are paused by one list
+- 197 — One contact address and one set of site URLs, everywhere a person or a store is told how to reach the app
+- 198 — A workflow's run script reads every expression through env, never inline
 
 ---
 
@@ -598,3 +601,25 @@ App Review and to Google, user-feedback records, and evidence already
 submitted. A line that names which Google or Apple account owns a console, a
 Cloud project, or a test device keeps that account's address, because it is a
 fact about the account and not a way to reach the app.
+
+## 198 — A workflow's run script reads every expression through env, never inline
+*Date: 2026-12-21*
+
+In `social-post.yml`, every `${{ … }}` a `run:` script needs (the chosen
+film's title, the slot, `dry_run`, `only`, `probe_media`, the event name and
+schedule) is set in the step's `env:` and read in the script as a quoted shell
+variable. No expression is written into the script text itself.
+
+**Why**: Actions pastes an expression into the script before bash parses it,
+so a value is read as code. On 2026-12-18 (run 50205508587) the title
+`"The Edge of Night" - 15 August` turned `git commit -m "Social: posted …"` into
+pathspecs; the Bluesky post went out and its ledger entry was never pushed, so
+the film could have been chosen again. A title with `$()` or backticks would
+have run them. Titles come from archive.org uploaders, so they are not ours to
+trust. The lost entry was restored from the run log and the live post.
+
+**How to apply**: in any workflow, pass event inputs, step outputs, and catalog
+values to a script through `env:`; `actionlint` does not catch a step output
+written inline. The same day, `delete-account.html` was added (sign-in data lives only in the
+person's own iCloud or Google Drive; the page says how to delete it on each
+platform) and `.wrangler/` was ignored at every depth.

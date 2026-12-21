@@ -1,5 +1,15 @@
 # Archive Watch — Session Log (archive)
 
+### 2026-12-17 — The design audit of Apple TV, iPhone, iPad, Mac and Android, submitted as 1.52.23
+
+Owner: "a full design audit of the surfaces on the Apple TV, iPhone/iPad, and Android app versions", then
+"Yes, submit all apps that are ready and delete the test playlist." Plan and tick log: `docs/DESIGN-AUDIT-2026-12.md`.
+- Submitted 2026-12-17: App Store 1.52.23 (2250) on iPhone/iPad, Apple TV and Mac (waiting for review); Play
+  versionCode 75 promoted to production; Amazon versionCode 75 committed to review. Read live state from Pulse.
+- Release builds tried first: Fire TV (CI's own APK) and Pixel (same code, upload key) opened and played a film.
+- "Phone Glass Test" was a 2026-09-14 test import; it is off the account (iPad and Apple TV list the owner's five).
+**Next**: E1, the Roku audit; then E2, the web audit. January 1 work is the entry below.
+
 ### 2026-12-09 — John Howard's eighth email, and early uploads of 1931 films
 
 Owner: *"Build the fixes for John's requests that align with our work on the app,

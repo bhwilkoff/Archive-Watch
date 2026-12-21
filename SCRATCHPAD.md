@@ -783,6 +783,19 @@ keep serving it.
 
 ## Session Log
 
+### 2026-12-21 — Social ledger commit, account deletion page, and the wrangler cache
+
+Asked to fix four documented defects (the fleet's list). Found: the social ledger commit put the film title into
+the shell script, the fleet listed no deletion page, and `.wrangler/cache` was tracked. Decision 198.
+- `social-post.yml` reads every expression through `env:`. Reproduced locally: a title with `$()` and backticks
+  ran both under the old form; one with an unbalanced quote exited 2. The only lost entry in the last 100 runs,
+  "The Edge of Night" - 15 August on Bluesky (2026-12-18), is back in `social/posted.json`.
+- `delete-account.html`, linked from Support and Privacy. Sign-in stores the Library only in the person's
+  iCloud or Google Drive; Delete Account on Apple devices purges it, Drive's Manage apps deletes the Android file.
+- `docs/app-store-rights-evidence.html` keeps its address: it is the evidence submitted to App Review
+  (Decision 197 keeps those as written).
+**Next**: the fleet's manifest needs a `delete_account` page and `deletion.page` once this is live.
+
 ### 2026-12-17 — The Roku and web audits (E1, E2 of the design audit)
 
 Owner: "let's make sure all of these design, interface, and database updates are making an impact on the Roku
@@ -795,15 +808,5 @@ app as well ... After the Roku audit should come a full web app audit." Log: `do
   matches cleared, thirty hateful archive.org reviews refused by `comment_fit._HATE`, casts in TMDb's billing.
 - Apple approved 1.52.23 on iPhone, iPad and Apple TV; the Mac was still waiting.
 **Next**: the owner's Submit on Roku; January 1 below. support.html covers every platform since 2026-12-17.
-
-### 2026-12-17 — The design audit of Apple TV, iPhone, iPad, Mac and Android, submitted as 1.52.23
-
-Owner: "a full design audit of the surfaces on the Apple TV, iPhone/iPad, and Android app versions", then
-"Yes, submit all apps that are ready and delete the test playlist." Plan and tick log: `docs/DESIGN-AUDIT-2026-12.md`.
-- Submitted 2026-12-17: App Store 1.52.23 (2250) on iPhone/iPad, Apple TV and Mac (waiting for review); Play
-  versionCode 75 promoted to production; Amazon versionCode 75 committed to review. Read live state from Pulse.
-- Release builds tried first: Fire TV (CI's own APK) and Pixel (same code, upload key) opened and played a film.
-- "Phone Glass Test" was a 2026-09-14 test import; it is off the account (iPad and Apple TV list the owner's five).
-**Next**: E1, the Roku audit; then E2, the web audit. January 1 work is the entry below.
 
 Older entries: `docs/SESSION-LOG.md` (verbatim, back to 2026-04-17).
