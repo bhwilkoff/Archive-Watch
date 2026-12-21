@@ -6757,6 +6757,18 @@
    "kind": "short-film",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-21T01:54:26.869832+00:00",
+   "id": "ptp_la-voix-du-rossignol_wladyslaw-starewicz_mkv_x264_654x450_105303",
+   "title": "Voice of the Nightingale",
+   "slot": "now-showing",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n55gm3qgeg2v",
+   "format": "video",
+   "kind": "animation",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }
