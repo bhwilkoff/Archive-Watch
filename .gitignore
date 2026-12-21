@@ -132,5 +132,7 @@ auto.key
 
 # wrangler's LOCAL runtime state — a miniflare D1 and a cf.json cache, written
 # by `wrangler dev --local`. Machine-specific, regenerated on demand, and one
-# of them is a SQLite database: none of it is source.
-worker/.wrangler/
+# of them is a SQLite database: none of it is source. At the repository root it
+# also caches the Cloudflare account wrangler last used, which is not ours to
+# publish. The pattern matches a .wrangler/ folder at any depth.
+.wrangler/
