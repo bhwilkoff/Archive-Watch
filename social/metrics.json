@@ -9322,6 +9322,100 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4pfravk3j2v",
+   "platform": "bluesky",
+   "id": "BillSpragueCollection-MADAMEBUTTERFLY-1915-MaryPickfordRarity",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-15T12:02:10.733848+00:00",
+   "sampled": "2026-12-21T22:25:57.467660+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117790223473333592",
+   "platform": "mastodon",
+   "id": "BillSpragueCollection-MADAMEBUTTERFLY-1915-MaryPickfordRarity",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-15T12:02:10.733848+00:00",
+   "sampled": "2026-12-21T22:25:57.467660+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4pvbim3hk22",
+   "platform": "bluesky",
+   "id": "Mclintock.avi",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-15T16:39:46.211565+00:00",
+   "sampled": "2026-12-21T22:25:57.467660+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n54pp4v6pz2v",
+   "platform": "bluesky",
+   "id": "williamsburgrestored",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-20T19:04:28.765110+00:00",
+   "sampled": "2026-12-21T22:25:57.467660+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117820195987726074",
+   "platform": "mastodon",
+   "id": "williamsburgrestored",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-20T19:04:28.765110+00:00",
+   "sampled": "2026-12-21T22:25:57.467660+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n55gm3qgeg2v",
+   "platform": "bluesky",
+   "id": "ptp_la-voix-du-rossignol_wladyslaw-starewicz_mkv_x264_654x450_105303",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-21T01:54:26.869832+00:00",
+   "sampled": "2026-12-21T22:25:57.467660+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
   }
  ]
 }
