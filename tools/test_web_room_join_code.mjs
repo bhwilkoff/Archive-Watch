@@ -19,7 +19,7 @@ import { spawn } from "node:child_process";
 const FILM = process.argv[2] || "that-certain-thing-1928";
 const SITE = process.argv[3] || "https://archivewatch.org/";
 const WORKER = "https://archivewatch-pulse.benwilkoff.workers.dev/together";
-const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const PORT = 9334;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failures = 0;
