@@ -67,9 +67,11 @@ jobs:
 
       - name: Choose the day's film
         id: select
+        env:
+          SLOT: ${{ github.event.inputs.slot || 'auto' }}
         run: |
           python tools/social_select.py \
-            --slot "${{ github.event.inputs.slot || 'auto' }}" \
+            --slot "$SLOT" \
             --out social/out/post.json --explain
           echo "title=$(python -c "import json;print(json.load(open('social/out/post.json'))['title'])")" >> "$GITHUB_OUTPUT"
 
@@ -163,23 +165,28 @@ jobs:
           # (octet-stream, signed, expiring). archive.org serves image/jpeg.
           IAS3_ACCESS_KEY: ${{ secrets.IAS3_ACCESS_KEY }}
           IAS3_SECRET_KEY: ${{ secrets.IAS3_SECRET_KEY }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
+          INPUT_ONLY: ${{ github.event.inputs.only }}
+          INPUT_PROBE_MEDIA: ${{ github.event.inputs.probe_media }}
         run: |
           # A scheduled run is LIVE; a manual run is a dry run unless the box
           # is unticked. The default on the button is the safe one.
           LIVE="--live"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && \
-             [ "${{ github.event.inputs.dry_run }}" != "false" ]; then
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && \
+             [ "$INPUT_DRY_RUN" != "false" ]; then
             LIVE=""
           fi
           # The evening cron is the Bluesky-only second post. The ledger has
           # already recorded the morning's film by then, so the selector
           # cannot choose it again -- the second post is a different film.
           ONLY=""
-          if [ "${{ github.event.schedule }}" = "0 23 * * *" ]; then
+          if [ "$EVENT_SCHEDULE" = "0 23 * * *" ]; then
             ONLY="--only bluesky"
           fi
-          if [ -n "${{ github.event.inputs.only }}" ]; then
-            ONLY="--only ${{ github.event.inputs.only }}"
+          if [ -n "$INPUT_ONLY" ]; then
+            ONLY="--only $INPUT_ONLY"
           fi
           # The teaser is optional: --video is passed only if the cut
           # succeeded, and each adapter decides what to do with it (Bluesky
@@ -192,7 +199,7 @@ jobs:
           # decides MEDIA_READY_TIMEOUT. Posts nothing, so it is safe to run
           # any time.
           PROBE=""
-          if [ "${{ github.event.inputs.probe_media }}" = "true" ]; then
+          if [ "$INPUT_PROBE_MEDIA" = "true" ]; then
             PROBE="--probe-media"; LIVE=""
           fi
           python tools/social_post.py \
@@ -221,6 +228,8 @@ jobs:
 
       - name: Commit the ledger
         if: always()
+        env:
+          POSTED_TITLE: ${{ steps.select.outputs.title }}
         run: |
           if git diff --quiet -- social/posted.json social/metrics.json; then
             echo "ledger unchanged (nothing posted)"; exit 0
@@ -228,7 +237,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add social/posted.json social/metrics.json
-          git commit -m "Social: posted ${{ steps.select.outputs.title }} [skip ci]"
+          git commit -m "Social: posted ${POSTED_TITLE} [skip ci]"
           for i in 1 2 3 4 5; do
             if git pull --rebase --autostash origin main && git push; then
               echo "ledger pushed on attempt $i"; exit 0
