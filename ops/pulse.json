@@ -6,8 +6,8 @@
    "state": "READY_FOR_SALE",
    "version": "1.52.23",
    "live": "1.52.23",
-   "repoVersion": "1.52.23",
-   "repoBuild": "2250",
+   "repoVersion": "1.52.24",
+   "repoBuild": "2251",
    "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution"
   },
   {
@@ -16,8 +16,8 @@
    "state": "READY_FOR_SALE",
    "version": "1.52.23",
    "live": "1.52.23",
-   "repoVersion": "1.52.23",
-   "repoBuild": "2250",
+   "repoVersion": "1.52.24",
+   "repoBuild": "2251",
    "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution"
   },
   {
@@ -26,8 +26,8 @@
    "state": "READY_FOR_SALE",
    "version": "1.52.23",
    "live": "1.52.23",
-   "repoVersion": "1.52.23",
-   "repoBuild": "2250",
+   "repoVersion": "1.52.24",
+   "repoBuild": "2251",
    "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution"
   },
   {
@@ -114,8 +114,8 @@
    "store": "Web (PWA)",
    "platform": "archivewatch.org",
    "state": "LIVE",
-   "version": "c9080f7",
-   "since": "2026-12-21T17:47:34Z",
+   "version": "c554fe4",
+   "since": "2026-12-21T23:57:13Z",
    "note": "Ships on every Pages deploy; the version is the deploy's commit, read from GitHub.",
    "url": "https://archivewatch.org",
    "api": null,
@@ -127,17 +127,17 @@
  "ratings": [
   {
    "store": "App Store",
-   "average": 4.36364,
-   "count": 11,
+   "average": 4.41667,
+   "count": 12,
    "version": "1.52.23",
    "releasedAt": "2026-12-17T21:35:32Z",
    "url": "https://apps.apple.com/us/app/archive-watch/id6776697407?uo=4"
   },
   {
    "store": "Google Play",
-   "average": 4.11,
+   "average": 4.2,
    "count": null,
-   "via": "Play's daily export to 2026-12-18",
+   "via": "Play's daily export to 2026-12-19",
    "url": "https://play.google.com/store/apps/details?id=com.archivewatch.app"
   }
  ],
@@ -169,6 +169,18 @@
    "device": "a32",
    "appVersion": "1.49.0",
    "url": "https://play.google.com/console/developers/app/com.archivewatch.app/user-feedback"
+  },
+  {
+   "store": "App Store",
+   "id": "00000193-ec32-3f03-7a5e-bb4000000000",
+   "rating": 5,
+   "title": "Amazing!! The best app ever!",
+   "body": "I don’t usually review anything but this is amazing so I have to.I very much enjoy old films especially those old Hercules ones and westerns( you should watch Hercules unchained it is a masterpiece) and this has like almost all of them! Also no ads which is IMPOSSIBLE to find an app with no ads. And my last two reasons why this is the best app ever: one, I don’t need to make an account so that is amazing on its own and second this basically cured my doom scrolling, Instead of scrolling whenever I have free time I play one of the movies on my playlists or have the app select me a random old commercial( that is one of my favorite features) so yeah that is why this is the best app ever!",
+   "author": "An-AppStore-user",
+   "territory": "USA",
+   "date": "2026-12-20T11:21:13-08:00",
+   "responded": false,
+   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews"
   },
   {
    "store": "Google Play",
@@ -481,7 +493,7 @@
    "2": 1,
    "3": 0,
    "4": 0,
-   "5": 7
+   "5": 8
   },
   "Google Play": {
    "1": 0,
@@ -494,6 +506,36 @@
  "social": {
   "posts": [
    {
+    "at": "2026-12-21T22:25:21.469031+00:00",
+    "platform": "bluesky",
+    "title": "One Week",
+    "id": "OneWeek1920",
+    "slot": "now-showing",
+    "format": "video",
+    "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n57leylcew2p",
+    "likes": null,
+    "reposts": null,
+    "replies": null,
+    "views": null,
+    "window": null,
+    "live": true
+   },
+   {
+    "at": "2026-12-21T22:25:21.469031+00:00",
+    "platform": "mastodon",
+    "title": "One Week",
+    "id": "OneWeek1920",
+    "slot": "now-showing",
+    "format": "video",
+    "url": "https://mastodon.social/@archivewatch/117826647151804906",
+    "likes": null,
+    "reposts": null,
+    "replies": null,
+    "views": null,
+    "window": null,
+    "live": true
+   },
+   {
     "at": "2026-12-21T01:54:26.869832+00:00",
     "platform": "bluesky",
     "title": "Voice of the Nightingale",
@@ -501,11 +543,11 @@
     "slot": "now-showing",
     "format": "video",
     "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n55gm3qgeg2v",
-    "likes": null,
-    "reposts": null,
-    "replies": null,
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
     "views": null,
-    "window": null,
+    "window": "24h",
     "live": true
    },
    {
@@ -516,11 +558,11 @@
     "slot": "from-the-vaults",
     "format": "video",
     "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n54pp4v6pz2v",
-    "likes": null,
-    "reposts": null,
-    "replies": null,
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
     "views": null,
-    "window": null,
+    "window": "24h",
     "live": true
    },
    {
@@ -531,11 +573,11 @@
     "slot": "from-the-vaults",
     "format": "video",
     "url": "https://mastodon.social/@archivewatch/117820195987726074",
-    "likes": null,
-    "reposts": null,
-    "replies": null,
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
     "views": null,
-    "window": null,
+    "window": "24h",
     "live": true
    },
    {
@@ -626,6 +668,21 @@
     "replies": 0,
     "views": null,
     "window": "24h",
+    "live": true
+   },
+   {
+    "at": "2026-12-18T01:59:46.606910+00:00",
+    "platform": "bluesky",
+    "title": "\"The Edge of Night\" - 15 August",
+    "id": "TheEdgeOfNight15August1960",
+    "slot": "one-line",
+    "format": "video",
+    "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4vviguku42v",
+    "likes": null,
+    "reposts": null,
+    "replies": null,
+    "views": null,
+    "window": null,
     "live": true
    },
    {
@@ -880,7 +937,7 @@
     "reposts": 0,
     "replies": 0,
     "views": null,
-    "window": "24h",
+    "window": "7d",
     "live": true
    },
    {
@@ -895,7 +952,7 @@
     "reposts": 0,
     "replies": 0,
     "views": null,
-    "window": "24h",
+    "window": "7d",
     "live": true
    },
    {
@@ -910,7 +967,7 @@
     "reposts": 0,
     "replies": 0,
     "views": null,
-    "window": "24h",
+    "window": "7d",
     "live": true
    },
    {
@@ -2247,69 +2304,24 @@
     "views": null,
     "window": "7d",
     "live": true
-   },
-   {
-    "at": "2026-11-27T23:25:00.455976+00:00",
-    "platform": "instagram",
-    "title": "The Love Bug",
-    "id": "BillSpragueCollectionTHELOVEBUG",
-    "slot": "now-showing",
-    "format": "card",
-    "url": "https://www.instagram.com/p/DgQ2uz4FqY8/",
-    "likes": null,
-    "reposts": null,
-    "replies": null,
-    "views": null,
-    "window": null,
-    "live": null
-   },
-   {
-    "at": "2026-11-27T23:25:00.455976+00:00",
-    "platform": "youtube",
-    "title": "The Love Bug",
-    "id": "BillSpragueCollectionTHELOVEBUG",
-    "slot": "now-showing",
-    "format": "video",
-    "url": "https://youtube.com/watch?v=F46aNLjt_K4",
-    "likes": null,
-    "reposts": null,
-    "replies": null,
-    "views": null,
-    "window": null,
-    "live": null
-   },
-   {
-    "at": "2026-11-27T05:02:23.754175+00:00",
-    "platform": "bluesky",
-    "title": "The Adventures of Prince Achmed",
-    "id": "the.-adventures.-of.-prince.-achmed.-1926.720p.-blu-ray.x-264-public-hd_202508",
-    "slot": "one-line",
-    "format": "video",
-    "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3bfwjz3zh2t",
-    "likes": 0,
-    "reposts": 0,
-    "replies": 0,
-    "views": null,
-    "window": "7d",
-    "live": true
    }
   ],
   "byPlatform": {
    "bluesky": {
-    "posts": 46,
+    "posts": 47,
     "likes": 3,
     "replies": 0,
     "reposts": 1,
     "views": 0,
-    "measured": 44
+    "measured": 45
    },
    "mastodon": {
-    "posts": 22,
+    "posts": 23,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
     "views": 0,
-    "measured": 21
+    "measured": 22
    },
    "threads": {
     "posts": 13,
@@ -2320,7 +2332,7 @@
     "measured": 0
    },
    "instagram": {
-    "posts": 19,
+    "posts": 18,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -2328,7 +2340,7 @@
     "measured": 0
    },
    "youtube": {
-    "posts": 20,
+    "posts": 19,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -2337,15 +2349,15 @@
    }
   },
   "totalPosts": 120,
-  "measured": 306,
+  "measured": 309,
   "reach": {
    "bluesky": {
     "followers": 59,
-    "posts": 207
+    "posts": 208
    },
    "mastodon": {
     "followers": 0,
-    "posts": 103
+    "posts": 104
    },
    "instagram": {
     "followers": 1,
@@ -2356,7 +2368,7 @@
    }
   },
   "deleted": 0,
-  "unverified": 52
+  "unverified": 50
  },
  "health": {
   "applePerf": {
@@ -2366,16 +2378,6 @@
   },
   "appleDownloads": {
    "daily": [
-    {
-     "date": "2026-11-20",
-     "units": 28,
-     "byDevice": {
-      "iPhone": 22,
-      "Desktop": 2,
-      "Apple TV": 2,
-      "iPad": 2
-     }
-    },
     {
      "date": "2026-11-21",
      "units": 45,
@@ -2670,68 +2672,68 @@
    "total14d": 971,
    "total28d": 1498,
    "byDevice": {
-    "iPhone": 1131,
-    "iPad": 224,
-    "Apple TV": 199,
-    "Desktop": 50
+    "iPhone": 1109,
+    "iPad": 222,
+    "Apple TV": 197,
+    "Desktop": 48
    },
    "byCountry": {
-    "US": 647,
+    "US": 638,
     "ES": 78,
-    "GB": 77,
-    "CA": 57,
-    "NG": 44,
-    "MX": 41,
-    "AU": 37,
-    "SA": 37,
+    "GB": 76,
+    "CA": 55,
+    "NG": 43,
+    "MX": 40,
+    "AU": 36,
+    "SA": 36,
     "FR": 30,
     "IN": 28,
     "GH": 27,
     "CM": 24,
     "TR": 24,
-    "DE": 23
+    "DE": 22
    },
    "byVersion": {
     "1.48.2": 732,
     "1.49.1": 613,
     "1.52.23": 204,
-    "1.47.45": 46,
-    "1.47.42": 9
+    "1.47.45": 22,
+    "1.47.42": 5
    },
    "perDevice": {
     "iPhone": {
      "byCountry": {
-      "US": 392,
+      "US": 385,
       "ES": 59,
-      "NG": 43,
+      "NG": 42,
       "GB": 41,
-      "CA": 35,
-      "MX": 34,
+      "CA": 33,
+      "MX": 33,
       "AU": 29,
-      "SA": 27,
       "GH": 27,
+      "SA": 26,
       "CM": 24,
       "TR": 22,
       "FR": 21,
       "IN": 20,
-      "PK": 19
+      "BR": 18
      },
      "byVersion": {
       "1.49.1": 473,
       "1.48.2": 457,
       "1.52.23": 163,
-      "1.47.45": 38
+      "1.47.45": 16
      },
-     "units": 1131
+     "units": 1109
     },
     "Apple TV": {
      "byCountry": {
-      "US": 130,
+      "US": 129,
       "GB": 13,
       "CA": 11,
       "ES": 8,
-      "AU": 5,
       "DK": 5,
+      "AU": 4,
       "DE": 3,
       "IT": 2,
       "RU": 2,
@@ -2745,9 +2747,9 @@
       "1.48.2": 135,
       "1.49.1": 51,
       "1.52.23": 10,
-      "1.47.42": 3
+      "1.47.42": 1
      },
-     "units": 199
+     "units": 197
     },
     "iPad": {
      "byCountry": {
@@ -2762,22 +2764,22 @@
       "MX": 5,
       "AE": 5,
       "TH": 3,
-      "JP": 3,
       "CH": 3,
-      "PK": 3
+      "PK": 3,
+      "SE": 3
      },
      "byVersion": {
       "1.48.2": 116,
       "1.49.1": 74,
       "1.52.23": 26,
-      "1.47.45": 8
+      "1.47.45": 6
      },
-     "units": 224
+     "units": 222
     },
     "Desktop": {
      "byCountry": {
-      "US": 18,
-      "GB": 8,
+      "US": 17,
+      "GB": 7,
       "FR": 3,
       "CH": 2,
       "IN": 2,
@@ -2794,15 +2796,15 @@
      "byVersion": {
       "1.48.2": 24,
       "1.49.1": 15,
-      "1.47.42": 6,
-      "1.52.23": 5
+      "1.52.23": 5,
+      "1.47.42": 4
      },
-     "units": 50
+     "units": 48
     }
    },
    "skippedProductTypes": {
-    "F7": 9054,
-    "F3": 334
+    "F7": 9034,
+    "F3": 326
    }
   },
   "playVitals": {
@@ -2816,8 +2818,8 @@
     "type": "APPLICATION_NOT_RESPONDING",
     "cause": "Native method - android.os.MessageQueue.nativePollOnce",
     "location": "Input dispatching timed out",
-    "users": 13,
-    "reports": 14,
+    "users": 10,
+    "reports": 11,
     "lastSeen": "2026-12-19T18:00:00Z",
     "firstBuild": "73",
     "lastBuild": "74",
@@ -3099,17 +3101,23 @@
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
-    "cause": "[libart.so] art::DumpNativeStack",
+    "cause": "[libhwui.so] android::uirenderer::renderthread::RenderThread::threadLoop",
     "location": "Input dispatching timed out",
     "users": 1,
     "reports": 1,
-    "lastSeen": "2026-11-22T11:00:00Z",
+    "lastSeen": "2026-11-25T21:00:00Z",
     "firstBuild": "73",
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/c3b61061aed4fad2ccf6fb5c80c68084/details",
-    "fixedIn": null,
+    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/e585dd3f05a2c86113ef89c1fca296d0/details",
+    "fixedIn": {
+     "build": 1704,
+     "version": "1.42.692",
+     "what": "ANR: RenderThread stalled in the Mali GPU driver",
+     "fix": "full-screen RenderEffect blur removed on televisions and low-RAM devices; the 96 px upscale is the wash (a driver stall, so a mitigation, verified by the cluster not recurring)",
+     "versionCode": 64
+    },
     "ours": "at app.archivewatch.android.app.AppContainer$special$$inlined$-addInterceptor$1.intercept (AppContainer.java:1399)"
    }
   ],
@@ -3549,7 +3557,7 @@
     "pt_PT": 121
    },
    "readVia": "service account",
-   "staleDays": 4,
+   "staleDays": 5,
    "monthsFound": [
     "2026-11",
     "2026-12"
@@ -3557,11 +3565,6 @@
   },
   "playDaily": {
    "ratings": [
-    {
-     "date": "2026-10-20",
-     "daily": 0.0,
-     "total": 3.8333
-    },
     {
      "date": "2026-10-21",
      "daily": 0.0,
@@ -3856,6 +3859,11 @@
      "date": "2026-12-18",
      "daily": 0.0,
      "total": 4.1111
+    },
+    {
+     "date": "2026-12-19",
+     "daily": 5.0,
+     "total": 4.2
     }
    ],
    "crashes": [
@@ -4118,9 +4126,14 @@
      "date": "2026-12-19",
      "crashes": 0,
      "anrs": 2
+    },
+    {
+     "date": "2026-12-20",
+     "crashes": 0,
+     "anrs": 1
     }
    ],
-   "asOf": "2026-12-19"
+   "asOf": "2026-12-20"
   },
   "playAcquisition": {
    "daily": [
@@ -4606,7 +4619,7 @@
      "freshnessInfo": [
       {
        "aggregationPeriod": "HOURLY",
-       "latestDataTimestamp": "2026-12-21T15"
+       "latestDataTimestamp": "2026-12-21T23"
       },
       {
        "aggregationPeriod": "DAILY",
@@ -4618,28 +4631,28 @@
      "name": "anrMetricSet",
      "description": "App ANR (Application Not Responding) metrics",
      "metrics": [
-      "userPerceivedAnrRate28dUserWeighted",
-      "anrRate28dUserWeighted",
-      "anrCount",
-      "userPerceivedAnrRate7dUserWeighted",
-      "userPerceivedAnrRate",
-      "anrRate",
+      "distinctDevices",
       "anrRate7dUserWeighted",
-      "distinctDevices"
+      "anrRate",
+      "userPerceivedAnrRate",
+      "userPerceivedAnrRate7dUserWeighted",
+      "anrCount",
+      "anrRate28dUserWeighted",
+      "userPerceivedAnrRate28dUserWeighted"
      ],
      "dimensions": [
-      "deviceName",
-      "versionCode",
-      "osVersion",
-      "deviceType",
-      "countryCode",
+      "deviceOS",
       "deviceModel",
-      "deviceOS"
+      "countryCode",
+      "deviceType",
+      "osVersion",
+      "versionCode",
+      "deviceName"
      ],
      "freshnessInfo": [
       {
        "aggregationPeriod": "HOURLY",
-       "latestDataTimestamp": "2026-12-21T15"
+       "latestDataTimestamp": "2026-12-21T23"
       },
       {
        "aggregationPeriod": "DAILY",
@@ -4651,28 +4664,28 @@
      "name": "lmkMetricSet",
      "description": "Low Memory Killer metrics",
      "metrics": [
-      "lmkCount",
       "lmkRate28dUserWeighted",
-      "userPerceivedLmkRate28dUserWeighted",
-      "lmkRate7dUserWeighted",
-      "lmkRate",
-      "userPerceivedLmkRate",
+      "lmkCount",
+      "distinctDevices",
       "userPerceivedLmkRate7dUserWeighted",
-      "distinctDevices"
+      "userPerceivedLmkRate",
+      "lmkRate",
+      "lmkRate7dUserWeighted",
+      "userPerceivedLmkRate28dUserWeighted"
      ],
      "dimensions": [
-      "deviceType",
       "osVersion",
-      "versionCode",
-      "deviceName",
-      "deviceOS",
+      "deviceType",
+      "countryCode",
       "deviceModel",
-      "countryCode"
+      "deviceOS",
+      "deviceName",
+      "versionCode"
      ],
      "freshnessInfo": [
       {
        "aggregationPeriod": "HOURLY",
-       "latestDataTimestamp": "2026-12-21T15"
+       "latestDataTimestamp": "2026-12-21T23"
       },
       {
        "aggregationPeriod": "DAILY",
@@ -4854,15 +4867,15 @@
      "value": 54
     },
     {
-     "key": "GB",
-     "value": 6
-    },
-    {
      "key": "ES",
      "value": 6
     },
     {
      "key": "CA",
+     "value": 6
+    },
+    {
+     "key": "GB",
      "value": 6
     },
     {
@@ -5152,25 +5165,8 @@
     "Average Minutes Streamed per Viewer": 48.76,
     "Account Channel Uninstalls": 160.0
    },
-   "tiles": [
-    "ave_minutes___visitor",
-    "average_daily_visitors",
-    "brightscript_crash_logs",
-    "brightscript_crash_logs_with_stacktraces",
-    "channel_crashes_by_product",
-    "channel_visitors_and_streaming_viewers",
-    "cumulative_net_installs",
-    "data_transfer_speeds",
-    "devices_with_channel_crashes",
-    "devices_with_channel_crashes_by_product",
-    "install_base_growth",
-    "minutes_streamed",
-    "new_installs",
-    "rebuffers-tile",
-    "total_hours_streamed",
-    "uninstalls"
-   ],
-   "dropsRead": 2,
+   "tiles": [],
+   "dropsRead": 0,
    "unreadable": [],
    "byReport": {
     "App Health": {
@@ -6253,18 +6249,13 @@
   "catalog": {
    "schema": 18,
    "items": 43169,
-   "playable": 42734,
-   "professionalArt": 11594,
-   "withBif": 10509,
+   "playable": 42741,
+   "professionalArt": 11593,
+   "withBif": 10510,
    "builtAt": null
   },
   "webUsage": {
    "daily": [
-    {
-     "date": "2026-09-22",
-     "views": 3366,
-     "visits": 1203
-    },
     {
      "date": "2026-09-23",
      "views": 2418,
@@ -6712,101 +6703,102 @@
     },
     {
      "date": "2026-12-21",
-     "views": 4049,
-     "visits": 1000
+     "views": 5071,
+     "visits": 1256
+    },
+    {
+     "date": "2026-12-22",
+     "views": 321,
+     "visits": 96
     }
    ],
-   "views28d": 142768,
-   "views7d": 44286,
-   "visits28d": 36930,
-   "visits7d": 11545,
+   "views28d": 141195,
+   "views7d": 39848,
+   "visits28d": 36585,
+   "visits7d": 10374,
    "byPath": {
-    "/item": 151805,
-    "/": 84214,
-    "/browse": 80619,
-    "/search": 30674,
-    "/series": 16001,
-    "/other": 13088,
-    "/channels": 5776,
-    "/library": 4116,
-    "/surprise": 3239,
-    "/collections": 1825,
-    "/collection": 1521,
-    "/about": 513
+    "/item": 150976,
+    "/": 83546,
+    "/browse": 80382,
+    "/search": 30475,
+    "/series": 15996,
+    "/other": 13092,
+    "/channels": 5757,
+    "/library": 4090,
+    "/surprise": 3221,
+    "/collections": 1817,
+    "/collection": 1508,
+    "/about": 509
    },
-   "since": "2026-09-22",
+   "since": "2026-09-23",
    "splitFrom": "2026-09-10"
   },
   "webTitles": {
-   "since": "2026-09-22",
+   "since": "2026-09-23",
    "topPlayed": [
     {
      "id": "the-twilight-zone-1959-s-01-e-00-original-pilot@s1e01",
-     "count": 717
+     "count": 723
     },
     {
      "id": "the-twilight-zone-1959-s-01-e-00-original-pilot@s1e00",
-     "count": 349
+     "count": 351
     },
     {
      "id": "charlie_chaplin_film_fest",
-     "count": 199
+     "count": 198
     },
     {
      "id": "the-twilight-zone-1959-s-01-e-00-original-pilot@s1e02",
-     "count": 180
+     "count": 181
     },
     {
      "id": "a-propos-de-nice_1930",
      "count": 174
     },
     {
-     "id": "suddenly",
-     "count": 158
-    },
-    {
      "id": "his_girl_friday",
      "count": 156
     },
     {
+     "id": "suddenly",
+     "count": 155
+    },
+    {
      "id": "tarzans_revenge",
-     "count": 139
+     "count": 136
     },
     {
      "id": "Sita1080pFLAC",
-     "count": 132
+     "count": 133
+    },
+    {
+     "id": "ptp_the-ten-commandments_cecil-b-demille_blu-ray_x264_mkv_720p_180770",
+     "count": 126
     },
     {
      "id": "The_Little_Shop_of_Horrors.mpeg",
-     "count": 126
+     "count": 124
     },
     {
      "id": "morocco-30-1538596735589",
      "count": 123
     },
     {
-     "id": "ptp_the-ten-commandments_cecil-b-demille_blu-ray_x264_mkv_720p_180770",
-     "count": 121
-    },
-    {
      "id": "alfred-hitchcock-presents-s-1e-1-colorized-720p-hd@s1e01",
-     "count": 117
+     "count": 118
     },
     {
      "id": "the-twilight-zone-1959-s-01-e-00-original-pilot@s1e03",
-     "count": 115
-    },
-    {
-     "id": "candy1968hdchristianmarquandmoviehdmpgun.com",
-     "count": 109
+     "count": 117
     },
     {
      "id": "the-twilight-zone-1959-s-01-e-00-original-pilot@s1e04",
      "count": 107
     },
     {
-     "id": "boob-tube-the-1975-colleen-brennan-john-alderman-lyllah-torena-elana-casey-jon-r",
-     "count": 103
+     "id": "candy1968hdchristianmarquandmoviehdmpgun.com",
+     "count": 105
     },
     {
      "id": "metropolis-1927-4-k-u-rnemls-bwry",
@@ -6821,11 +6813,15 @@
      "count": 93
     },
     {
-     "id": "silent-akt-skulpturen-studienfilm-fr-bildende-knstler",
-     "count": 92
+     "id": "rain1932",
+     "count": 90
     },
     {
-     "id": "rain1932",
+     "id": "silent-akt-skulpturen-studienfilm-fr-bildende-knstler",
+     "count": 90
+    },
+    {
+     "id": "dishonored_lady",
      "count": 90
     },
     {
@@ -6833,11 +6829,11 @@
      "count": 89
     },
     {
-     "id": "ChildBride",
-     "count": 86
+     "id": "boob-tube-the-1975-colleen-brennan-john-alderman-lyllah-torena-elana-casey-jon-r",
+     "count": 88
     },
     {
-     "id": "dishonored_lady",
+     "id": "ChildBride",
      "count": 86
     }
    ],
@@ -6868,7 +6864,7 @@
     },
     {
      "id": "series:the-twilight-zone-1959",
-     "count": 2091
+     "count": 2103
     },
     {
      "id": "AlanWatts-ThingsAndThinks-Kqed-1959",
@@ -6892,11 +6888,11 @@
     },
     {
      "id": "series:the-addams-family-1964",
-     "count": 565
+     "count": 567
     },
     {
      "id": "series:alfred-hitchcock-presents-1955",
-     "count": 524
+     "count": 527
     },
     {
      "id": "series:adam-12-1968",
@@ -6908,19 +6904,15 @@
     },
     {
      "id": "charlie_chaplin_film_fest",
-     "count": 289
+     "count": 287
     },
     {
      "id": "his_girl_friday",
-     "count": 261
+     "count": 262
     },
     {
      "id": "the-twilight-zone-1959-s-01-e-00-original-pilot@s1e01",
-     "count": 259
-    },
-    {
-     "id": "series:all-in-the-family-1971",
-     "count": 238
+     "count": 261
     },
     {
      "id": "a-propos-de-nice_1930",
@@ -6928,28 +6920,27 @@
     },
     {
      "id": "Sita1080pFLAC",
-     "count": 232
+     "count": 233
+    },
+    {
+     "id": "series:all-in-the-family-1971",
+     "count": 231
     },
     {
      "id": "suddenly",
-     "count": 223
+     "count": 222
     },
     {
      "id": "The_Little_Shop_of_Horrors.mpeg",
-     "count": 200
+     "count": 195
     },
     {
-     "id": "dishonored_lady",
-     "count": 193
+     "id": "tarzans_revenge",
+     "count": 191
     }
    ],
    "topAmbient": [],
    "daily": [
-    {
-     "date": "2026-09-22",
-     "open": 1038,
-     "play": 323
-    },
     {
      "date": "2026-09-23",
      "open": 374,
@@ -7397,20 +7388,25 @@
     },
     {
      "date": "2026-12-21",
-     "open": 1115,
-     "play": 651
+     "open": 1381,
+     "play": 778
+    },
+    {
+     "date": "2026-12-22",
+     "open": 68,
+     "play": 56
     }
    ],
-   "distinctPlayed": 12430,
-   "distinctOpened": 16295,
+   "distinctPlayed": 12415,
+   "distinctOpened": 16198,
    "totals": {
-    "open": 114699,
-    "play": 47705
+    "open": 113995,
+    "play": 47565
    },
    "scope": "the WEBSITE only — the apps collect nothing, and they are most of the audience, so this is a sample rather than the platform"
   },
   "searchConsole": {
-   "through": "2026-12-19",
+   "through": "2026-12-20",
    "daily": [
     {
      "date": "2026-09-20",
@@ -8048,482 +8044,459 @@
      "impressions": 960,
      "ctr": 0.2229,
      "position": 13.67
+    },
+    {
+     "date": "2026-12-20",
+     "clicks": 188,
+     "impressions": 1061,
+     "ctr": 0.1772,
+     "position": 16.26
     }
    ],
    "last28": {
-    "clicks": 11159,
-    "impressions": 334706,
-    "ctr": 0.0333,
-    "position": 10.6,
+    "clicks": 11053,
+    "impressions": 329173,
+    "ctr": 0.0336,
+    "position": 10.61,
     "days": 28
    },
    "prev28": {
-    "clicks": 7478,
-    "impressions": 233005,
-    "ctr": 0.0321,
-    "position": 9.29,
+    "clicks": 7514,
+    "impressions": 230413,
+    "ctr": 0.0326,
+    "position": 9.34,
     "days": 28
    },
    "queries": [
     {
      "key": "archive watch",
-     "clicks": 1364,
-     "impressions": 1906,
-     "ctr": 0.7156,
+     "clicks": 1423,
+     "impressions": 1976,
+     "ctr": 0.7201,
      "position": 1.03,
-     "prevClicks": 776,
-     "prevImpressions": 1097,
+     "prevClicks": 773,
+     "prevImpressions": 1096,
      "prevPosition": 1.01
     },
     {
      "key": "archivewatch",
-     "clicks": 283,
-     "impressions": 384,
-     "ctr": 0.737,
-     "position": 1.02,
+     "clicks": 308,
+     "impressions": 416,
+     "ctr": 0.7404,
+     "position": 1.01,
      "prevClicks": 58,
      "prevImpressions": 76,
      "prevPosition": 1.0
     },
     {
      "key": "internet archive movies",
-     "clicks": 271,
-     "impressions": 12633,
-     "ctr": 0.0215,
+     "clicks": 266,
+     "impressions": 12125,
+     "ctr": 0.0219,
      "position": 5.26,
-     "prevClicks": 405,
-     "prevImpressions": 17608,
-     "prevPosition": 5.14
+     "prevClicks": 391,
+     "prevImpressions": 17366,
+     "prevPosition": 5.15
     },
     {
      "key": "archive.org movies",
-     "clicks": 269,
-     "impressions": 5653,
-     "ctr": 0.0476,
-     "position": 4.73,
-     "prevClicks": 264,
-     "prevImpressions": 6106,
-     "prevPosition": 5.0
+     "clicks": 259,
+     "impressions": 5485,
+     "ctr": 0.0472,
+     "position": 4.79,
+     "prevClicks": 276,
+     "prevImpressions": 6152,
+     "prevPosition": 4.94
     },
     {
      "key": "internet archive",
      "clicks": 140,
-     "impressions": 30910,
+     "impressions": 30878,
      "ctr": 0.0045,
-     "position": 6.65,
+     "position": 6.66,
      "prevClicks": 33,
-     "prevImpressions": 5211,
-     "prevPosition": 7.62
+     "prevImpressions": 5247,
+     "prevPosition": 7.61
     },
     {
      "key": "movie archive",
-     "clicks": 134,
-     "impressions": 1837,
-     "ctr": 0.0729,
-     "position": 6.39,
-     "prevClicks": 130,
-     "prevImpressions": 1952,
-     "prevPosition": 6.73
+     "clicks": 133,
+     "impressions": 1781,
+     "ctr": 0.0747,
+     "position": 6.4,
+     "prevClicks": 131,
+     "prevImpressions": 1914,
+     "prevPosition": 6.74
     },
     {
      "key": "archive org",
-     "clicks": 104,
-     "impressions": 7520,
-     "ctr": 0.0138,
-     "position": 6.16,
-     "prevClicks": 85,
-     "prevImpressions": 9786,
-     "prevPosition": 6.37
+     "clicks": 103,
+     "impressions": 7418,
+     "ctr": 0.0139,
+     "position": 6.14,
+     "prevClicks": 82,
+     "prevImpressions": 9228,
+     "prevPosition": 6.42
     },
     {
      "key": "archive watch movies",
-     "clicks": 98,
-     "impressions": 149,
-     "ctr": 0.6577,
+     "clicks": 99,
+     "impressions": 150,
+     "ctr": 0.66,
      "position": 1.15,
-     "prevClicks": 50,
-     "prevImpressions": 104,
-     "prevPosition": 1.38
+     "prevClicks": 48,
+     "prevImpressions": 101,
+     "prevPosition": 1.4
     },
     {
      "key": "internet archive movies free",
-     "clicks": 97,
-     "impressions": 3745,
-     "ctr": 0.0259,
-     "position": 4.79,
-     "prevClicks": 108,
-     "prevImpressions": 3805,
+     "clicks": 96,
+     "impressions": 3629,
+     "ctr": 0.0265,
+     "position": 4.82,
+     "prevClicks": 106,
+     "prevImpressions": 3777,
      "prevPosition": 5.17
     },
     {
      "key": "archivewatch.org",
-     "clicks": 67,
-     "impressions": 87,
-     "ctr": 0.7701,
+     "clicks": 68,
+     "impressions": 88,
+     "ctr": 0.7727,
      "position": 1.01,
-     "prevClicks": 29,
-     "prevImpressions": 53,
+     "prevClicks": 30,
+     "prevImpressions": 54,
      "prevPosition": 1.02
     },
     {
      "key": "archive movies",
-     "clicks": 60,
-     "impressions": 727,
-     "ctr": 0.0825,
-     "position": 4.57,
+     "clicks": 57,
+     "impressions": 694,
+     "ctr": 0.0821,
+     "position": 4.59,
      "prevClicks": 58,
-     "prevImpressions": 938,
-     "prevPosition": 4.25
+     "prevImpressions": 948,
+     "prevPosition": 4.24
     },
     {
      "key": "archive.org",
      "clicks": 49,
-     "impressions": 5178,
+     "impressions": 5143,
      "ctr": 0.0095,
-     "position": 6.45,
-     "prevClicks": 42,
-     "prevImpressions": 4022,
-     "prevPosition": 6.58
+     "position": 6.44,
+     "prevClicks": 37,
+     "prevImpressions": 3787,
+     "prevPosition": 6.63
     },
     {
      "key": "archive org movies",
-     "clicks": 43,
-     "impressions": 493,
-     "ctr": 0.0872,
-     "position": 4.86,
-     "prevClicks": 28,
-     "prevImpressions": 589,
-     "prevPosition": 5.09
+     "clicks": 40,
+     "impressions": 480,
+     "ctr": 0.0833,
+     "position": 4.93,
+     "prevClicks": 31,
+     "prevImpressions": 584,
+     "prevPosition": 5.05
     },
     {
      "key": "movies archive",
      "clicks": 30,
-     "impressions": 360,
-     "ctr": 0.0833,
-     "position": 4.14,
-     "prevClicks": 27,
-     "prevImpressions": 403,
-     "prevPosition": 4.28
+     "impressions": 346,
+     "ctr": 0.0867,
+     "position": 4.19,
+     "prevClicks": 26,
+     "prevImpressions": 404,
+     "prevPosition": 4.23
     },
     {
      "key": "twilight zone archive",
-     "clicks": 26,
-     "impressions": 114,
-     "ctr": 0.2281,
-     "position": 3.24,
-     "prevClicks": 27,
-     "prevImpressions": 99,
-     "prevPosition": 4.32
+     "clicks": 25,
+     "impressions": 109,
+     "ctr": 0.2294,
+     "position": 3.18,
+     "prevClicks": 28,
+     "prevImpressions": 100,
+     "prevPosition": 4.22
     },
     {
      "key": "the twilight zone internet archive",
      "clicks": 22,
-     "impressions": 171,
-     "ctr": 0.1287,
-     "position": 6.23,
+     "impressions": 169,
+     "ctr": 0.1302,
+     "position": 6.21,
      "prevClicks": 12,
      "prevImpressions": 161,
-     "prevPosition": 6.66
+     "prevPosition": 6.68
     },
     {
      "key": "the dangerous stranger 1977",
      "clicks": 20,
-     "impressions": 233,
-     "ctr": 0.0858,
-     "position": 3.59,
+     "impressions": 235,
+     "ctr": 0.0851,
+     "position": 3.57,
      "prevClicks": 0,
      "prevImpressions": 0,
      "prevPosition": null
     },
     {
-     "key": "movie archives",
-     "clicks": 19,
-     "impressions": 371,
-     "ctr": 0.0512,
-     "position": 5.16,
-     "prevClicks": 25,
-     "prevImpressions": 408,
-     "prevPosition": 5.23
+     "key": "free movie archive",
+     "clicks": 20,
+     "impressions": 80,
+     "ctr": 0.25,
+     "position": 2.9,
+     "prevClicks": 15,
+     "prevImpressions": 98,
+     "prevPosition": 3.14
     },
     {
-     "key": "film archive",
+     "key": "internet archive videos",
      "clicks": 19,
-     "impressions": 316,
-     "ctr": 0.0601,
-     "position": 10.54,
-     "prevClicks": 20,
-     "prevImpressions": 331,
-     "prevPosition": 10.57
+     "impressions": 503,
+     "ctr": 0.0378,
+     "position": 6.9,
+     "prevClicks": 13,
+     "prevImpressions": 499,
+     "prevPosition": 6.96
+    },
+    {
+     "key": "movie archives",
+     "clicks": 19,
+     "impressions": 359,
+     "ctr": 0.0529,
+     "position": 5.18,
+     "prevClicks": 23,
+     "prevImpressions": 411,
+     "prevPosition": 5.23
     },
     {
      "key": "the twilight zone archive",
      "clicks": 19,
-     "impressions": 101,
-     "ctr": 0.1881,
-     "position": 4.69,
-     "prevClicks": 10,
-     "prevImpressions": 69,
-     "prevPosition": 5.13
+     "impressions": 100,
+     "ctr": 0.19,
+     "position": 4.67,
+     "prevClicks": 8,
+     "prevImpressions": 66,
+     "prevPosition": 5.0
     },
     {
-     "key": "internet archive videos",
+     "key": "archive watch online",
+     "clicks": 19,
+     "impressions": 33,
+     "ctr": 0.5758,
+     "position": 2.18,
+     "prevClicks": 15,
+     "prevImpressions": 25,
+     "prevPosition": 1.44
+    },
+    {
+     "key": "film archive",
      "clicks": 18,
-     "impressions": 511,
-     "ctr": 0.0352,
-     "position": 6.86,
-     "prevClicks": 14,
-     "prevImpressions": 511,
-     "prevPosition": 7.0
+     "impressions": 313,
+     "ctr": 0.0575,
+     "position": 10.6,
+     "prevClicks": 21,
+     "prevImpressions": 325,
+     "prevPosition": 10.49
     },
     {
      "key": "twilight zone internet archive",
      "clicks": 18,
-     "impressions": 159,
-     "ctr": 0.1132,
+     "impressions": 151,
+     "ctr": 0.1192,
      "position": 6.26,
      "prevClicks": 6,
-     "prevImpressions": 163,
-     "prevPosition": 6.4
-    },
-    {
-     "key": "archive watch online",
-     "clicks": 18,
-     "impressions": 31,
-     "ctr": 0.5806,
-     "position": 2.1,
-     "prevClicks": 15,
-     "prevImpressions": 26,
-     "prevPosition": 1.46
+     "prevImpressions": 171,
+     "prevPosition": 6.39
     },
     {
      "key": "the twilight zone 1959",
      "clicks": 17,
-     "impressions": 181,
-     "ctr": 0.0939,
-     "position": 11.3,
+     "impressions": 179,
+     "ctr": 0.095,
+     "position": 11.33,
      "prevClicks": 2,
-     "prevImpressions": 50,
-     "prevPosition": 15.78
+     "prevImpressions": 51,
+     "prevPosition": 14.75
     },
     {
      "key": "old movie archive",
      "clicks": 16,
      "impressions": 78,
      "ctr": 0.2051,
-     "position": 3.01,
-     "prevClicks": 12,
+     "position": 2.99,
+     "prevClicks": 11,
      "prevImpressions": 27,
-     "prevPosition": 1.89
-    },
-    {
-     "key": "free movie archive",
-     "clicks": 16,
-     "impressions": 73,
-     "ctr": 0.2192,
-     "position": 2.84,
-     "prevClicks": 15,
-     "prevImpressions": 101,
-     "prevPosition": 3.14
-    },
-    {
-     "key": "movies free download internet archive",
-     "clicks": 15,
-     "impressions": 423,
-     "ctr": 0.0355,
-     "position": 6.34,
-     "prevClicks": 10,
-     "prevImpressions": 348,
-     "prevPosition": 6.99
-    },
-    {
-     "key": "watch archive",
-     "clicks": 15,
-     "impressions": 92,
-     "ctr": 0.163,
-     "position": 3.45,
-     "prevClicks": 8,
-     "prevImpressions": 70,
-     "prevPosition": 2.7
+     "prevPosition": 1.93
     },
     {
      "key": "archieve watch",
-     "clicks": 15,
-     "impressions": 24,
-     "ctr": 0.625,
-     "position": 4.29,
+     "clicks": 16,
+     "impressions": 25,
+     "ctr": 0.64,
+     "position": 4.16,
      "prevClicks": 11,
      "prevImpressions": 15,
      "prevPosition": 1.0
     },
     {
-     "key": "archive watch app",
-     "clicks": 14,
-     "impressions": 75,
-     "ctr": 0.1867,
-     "position": 1.6,
-     "prevClicks": 7,
-     "prevImpressions": 49,
-     "prevPosition": 2.02
-    },
-    {
      "key": "archive watch.org",
-     "clicks": 13,
-     "impressions": 16,
-     "ctr": 0.8125,
+     "clicks": 16,
+     "impressions": 19,
+     "ctr": 0.8421,
      "position": 1.0,
      "prevClicks": 0,
      "prevImpressions": 0,
      "prevPosition": null
     },
     {
+     "key": "movies free download internet archive",
+     "clicks": 14,
+     "impressions": 414,
+     "ctr": 0.0338,
+     "position": 6.39,
+     "prevClicks": 10,
+     "prevImpressions": 339,
+     "prevPosition": 6.87
+    },
+    {
+     "key": "watch archive",
+     "clicks": 14,
+     "impressions": 92,
+     "ctr": 0.1522,
+     "position": 3.53,
+     "prevClicks": 9,
+     "prevImpressions": 71,
+     "prevPosition": 2.66
+    },
+    {
+     "key": "archive watch app",
+     "clicks": 14,
+     "impressions": 76,
+     "ctr": 0.1842,
+     "position": 1.61,
+     "prevClicks": 7,
+     "prevImpressions": 49,
+     "prevPosition": 2.0
+    },
+    {
      "key": "internet archive movie",
      "clicks": 12,
-     "impressions": 443,
-     "ctr": 0.0271,
-     "position": 5.02,
+     "impressions": 433,
+     "ctr": 0.0277,
+     "position": 5.06,
      "prevClicks": 15,
-     "prevImpressions": 481,
-     "prevPosition": 5.41
+     "prevImpressions": 468,
+     "prevPosition": 5.35
     },
     {
      "key": "movie archive website",
      "clicks": 11,
-     "impressions": 156,
-     "ctr": 0.0705,
-     "position": 3.63,
-     "prevClicks": 20,
-     "prevImpressions": 157,
-     "prevPosition": 3.56
+     "impressions": 149,
+     "ctr": 0.0738,
+     "position": 3.64,
+     "prevClicks": 19,
+     "prevImpressions": 153,
+     "prevPosition": 3.54
     },
     {
      "key": "https://archive.org/details/movies",
      "clicks": 11,
-     "impressions": 133,
-     "ctr": 0.0827,
-     "position": 3.41,
+     "impressions": 127,
+     "ctr": 0.0866,
+     "position": 3.39,
      "prevClicks": 3,
-     "prevImpressions": 80,
-     "prevPosition": 3.67
+     "prevImpressions": 83,
+     "prevPosition": 3.66
     },
     {
      "key": "internet video archive",
      "clicks": 11,
-     "impressions": 101,
-     "ctr": 0.1089,
-     "position": 7.5,
+     "impressions": 98,
+     "ctr": 0.1122,
+     "position": 7.54,
      "prevClicks": 3,
-     "prevImpressions": 37,
-     "prevPosition": 6.35
+     "prevImpressions": 39,
+     "prevPosition": 6.31
     },
     {
      "key": "archive movies free",
      "clicks": 11,
-     "impressions": 94,
-     "ctr": 0.117,
-     "position": 3.83,
-     "prevClicks": 8,
-     "prevImpressions": 110,
-     "prevPosition": 3.43
+     "impressions": 92,
+     "ctr": 0.1196,
+     "position": 3.84,
+     "prevClicks": 7,
+     "prevImpressions": 108,
+     "prevPosition": 3.44
     },
     {
      "key": "masculin feminin internet archive",
-     "clicks": 11,
-     "impressions": 27,
-     "ctr": 0.4074,
-     "position": 4.96,
-     "prevClicks": 0,
-     "prevImpressions": 0,
-     "prevPosition": null
-    },
-    {
-     "key": "internet archive film",
      "clicks": 10,
-     "impressions": 858,
-     "ctr": 0.0117,
-     "position": 6.02,
-     "prevClicks": 11,
-     "prevImpressions": 905,
-     "prevPosition": 5.52
+     "impressions": 24,
+     "ctr": 0.4167,
+     "position": 4.75,
+     "prevClicks": 1,
+     "prevImpressions": 4,
+     "prevPosition": 6.25
     },
     {
      "key": "internet archive free movies",
-     "clicks": 10,
-     "impressions": 331,
-     "ctr": 0.0302,
-     "position": 5.02,
+     "clicks": 9,
+     "impressions": 317,
+     "ctr": 0.0284,
+     "position": 5.03,
      "prevClicks": 7,
-     "prevImpressions": 417,
+     "prevImpressions": 420,
      "prevPosition": 5.2
     },
     {
      "key": "movies internet archive",
      "clicks": 9,
-     "impressions": 210,
-     "ctr": 0.0429,
-     "position": 5.4,
+     "impressions": 200,
+     "ctr": 0.045,
+     "position": 5.45,
      "prevClicks": 3,
-     "prevImpressions": 385,
-     "prevPosition": 5.99
+     "prevImpressions": 382,
+     "prevPosition": 5.93
     },
     {
-     "key": "archive. org movies",
-     "clicks": 9,
-     "impressions": 136,
-     "ctr": 0.0662,
-     "position": 4.94,
-     "prevClicks": 2,
-     "prevImpressions": 153,
-     "prevPosition": 4.88
-    },
-    {
-     "key": "pierrot le fou internet archive",
-     "clicks": 9,
-     "impressions": 17,
-     "ctr": 0.5294,
-     "position": 3.65,
-     "prevClicks": 0,
-     "prevImpressions": 0,
-     "prevPosition": null
+     "key": "internet archive film",
+     "clicks": 8,
+     "impressions": 814,
+     "ctr": 0.0098,
+     "position": 6.07,
+     "prevClicks": 13,
+     "prevImpressions": 920,
+     "prevPosition": 5.51
     },
     {
      "key": "internet movie archive",
      "clicks": 8,
-     "impressions": 427,
-     "ctr": 0.0187,
-     "position": 4.64,
-     "prevClicks": 7,
-     "prevImpressions": 604,
-     "prevPosition": 4.87
+     "impressions": 422,
+     "ctr": 0.019,
+     "position": 4.6,
+     "prevClicks": 6,
+     "prevImpressions": 579,
+     "prevPosition": 4.93
     },
     {
-     "key": "movie archive.org",
+     "key": "archive. org movies",
      "clicks": 8,
-     "impressions": 229,
-     "ctr": 0.0349,
-     "position": 4.98,
-     "prevClicks": 2,
-     "prevImpressions": 227,
-     "prevPosition": 4.88
+     "impressions": 133,
+     "ctr": 0.0602,
+     "position": 4.96,
+     "prevClicks": 3,
+     "prevImpressions": 151,
+     "prevPosition": 4.84
     },
     {
      "key": "archieve.org movies",
      "clicks": 8,
-     "impressions": 56,
-     "ctr": 0.1429,
-     "position": 3.86,
+     "impressions": 54,
+     "ctr": 0.1481,
+     "position": 3.85,
      "prevClicks": 7,
-     "prevImpressions": 82,
-     "prevPosition": 4.41
-    },
-    {
-     "key": "ikiru internet archive",
-     "clicks": 8,
-     "impressions": 41,
-     "ctr": 0.1951,
-     "position": 5.9,
-     "prevClicks": 0,
-     "prevImpressions": 0,
-     "prevPosition": null
+     "prevImpressions": 81,
+     "prevPosition": 4.37
     },
     {
      "key": "twilight zone full episodes",
@@ -8538,112 +8511,122 @@
     {
      "key": "colette_1977",
      "clicks": 8,
-     "impressions": 31,
-     "ctr": 0.2581,
-     "position": 7.84,
+     "impressions": 28,
+     "ctr": 0.2857,
+     "position": 7.93,
      "prevClicks": 2,
-     "prevImpressions": 10,
-     "prevPosition": 8.4
+     "prevImpressions": 13,
+     "prevPosition": 8.08
     },
     {
      "key": "a man escaped internet archive",
      "clicks": 8,
-     "impressions": 17,
-     "ctr": 0.4706,
-     "position": 3.29,
+     "impressions": 16,
+     "ctr": 0.5,
+     "position": 3.19,
      "prevClicks": 2,
-     "prevImpressions": 4,
-     "prevPosition": 4.5
+     "prevImpressions": 5,
+     "prevPosition": 4.6
+    },
+    {
+     "key": "pierrot le fou internet archive",
+     "clicks": 8,
+     "impressions": 16,
+     "ctr": 0.5,
+     "position": 3.62,
+     "prevClicks": 1,
+     "prevImpressions": 3,
+     "prevPosition": 4.67
     },
     {
      "key": "internet archives movies",
      "clicks": 7,
-     "impressions": 467,
-     "ctr": 0.015,
-     "position": 5.0,
-     "prevClicks": 10,
-     "prevImpressions": 646,
-     "prevPosition": 4.8
+     "impressions": 461,
+     "ctr": 0.0152,
+     "position": 4.98,
+     "prevClicks": 9,
+     "prevImpressions": 623,
+     "prevPosition": 4.84
+    },
+    {
+     "key": "movie archive.org",
+     "clicks": 7,
+     "impressions": 215,
+     "ctr": 0.0326,
+     "position": 5.03,
+     "prevClicks": 3,
+     "prevImpressions": 238,
+     "prevPosition": 4.83
     },
     {
      "key": "twilight zone internet archive all 175 episodes",
      "clicks": 7,
-     "impressions": 139,
-     "ctr": 0.0504,
-     "position": 8.56,
+     "impressions": 135,
+     "ctr": 0.0519,
+     "position": 8.53,
      "prevClicks": 3,
-     "prevImpressions": 90,
-     "prevPosition": 8.18
+     "prevImpressions": 92,
+     "prevPosition": 8.23
     },
     {
      "key": "movies on internet archive",
      "clicks": 7,
-     "impressions": 138,
-     "ctr": 0.0507,
-     "position": 5.86,
+     "impressions": 133,
+     "ctr": 0.0526,
+     "position": 5.71,
      "prevClicks": 4,
-     "prevImpressions": 216,
-     "prevPosition": 7.29
+     "prevImpressions": 214,
+     "prevPosition": 7.27
     },
     {
      "key": "archive org movies free",
      "clicks": 7,
      "impressions": 107,
      "ctr": 0.0654,
-     "position": 4.19,
+     "position": 4.37,
      "prevClicks": 12,
-     "prevImpressions": 184,
-     "prevPosition": 4.59
+     "prevImpressions": 178,
+     "prevPosition": 4.53
     },
     {
      "key": "archive films",
      "clicks": 7,
-     "impressions": 89,
-     "ctr": 0.0787,
-     "position": 7.45,
-     "prevClicks": 5,
-     "prevImpressions": 85,
-     "prevPosition": 5.87
-    },
-    {
-     "key": "archive movie watch online",
-     "clicks": 7,
-     "impressions": 72,
-     "ctr": 0.0972,
-     "position": 7.4,
-     "prevClicks": 2,
-     "prevImpressions": 55,
-     "prevPosition": 6.91
+     "impressions": 86,
+     "ctr": 0.0814,
+     "position": 7.43,
+     "prevClicks": 4,
+     "prevImpressions": 84,
+     "prevPosition": 6.0
     },
     {
      "key": "internet archive twilight zone season 2",
      "clicks": 7,
-     "impressions": 64,
-     "ctr": 0.1094,
-     "position": 4.31,
+     "impressions": 63,
+     "ctr": 0.1111,
+     "position": 4.33,
      "prevClicks": 6,
-     "prevImpressions": 96,
+     "prevImpressions": 94,
      "prevPosition": 4.77
     },
     {
      "key": "archived movies",
      "clicks": 7,
-     "impressions": 47,
-     "ctr": 0.1489,
-     "position": 3.62,
-     "prevClicks": 5,
-     "prevImpressions": 59,
+     "impressions": 48,
+     "ctr": 0.1458,
+     "position": 3.75,
+     "prevClicks": 4,
+     "prevImpressions": 58,
      "prevPosition": 3.66
     },
     {
-     "key": "the movie archive free movies",
+     "key": "ikiru internet archive",
      "clicks": 7,
-     "impressions": 47,
-     "ctr": 0.1489,
-     "position": 4.87,
-     "prevClicks": 3,
-     "prevImpressions": 35,
-     "prevPosition": 4.97
+     "impressions": 38,
+     "ctr": 0.1842,
+     "position": 5.79,
+     "prevClicks": 1,
+     "prevImpressions": 5,
+     "prevPosition": 7.2
     },
     {
      "key": "twilight zone 1959 internet archive season 1",
@@ -8652,38 +8635,18 @@
      "ctr": 0.2593,
      "position": 8.19,
      "prevClicks": 1,
-     "prevImpressions": 24,
-     "prevPosition": 5.79
-    },
-    {
-     "key": "ordet 1955 internet archive",
-     "clicks": 7,
-     "impressions": 15,
-     "ctr": 0.4667,
-     "position": 2.4,
-     "prevClicks": 1,
-     "prevImpressions": 1,
-     "prevPosition": 1.0
+     "prevImpressions": 21,
+     "prevPosition": 5.67
     },
     {
      "key": "internet archive films",
      "clicks": 6,
-     "impressions": 393,
-     "ctr": 0.0153,
-     "position": 6.23,
+     "impressions": 384,
+     "ctr": 0.0156,
+     "position": 6.26,
      "prevClicks": 12,
-     "prevImpressions": 466,
+     "prevImpressions": 457,
      "prevPosition": 5.19
-    },
-    {
-     "key": "public domain movies",
-     "clicks": 6,
-     "impressions": 347,
-     "ctr": 0.0173,
-     "position": 11.09,
-     "prevClicks": 2,
-     "prevImpressions": 277,
-     "prevPosition": 10.28
     },
     {
      "key": "internet archive free",
@@ -8698,72 +8661,92 @@
     {
      "key": "archive.org movie",
      "clicks": 6,
-     "impressions": 169,
-     "ctr": 0.0355,
-     "position": 4.55,
+     "impressions": 160,
+     "ctr": 0.0375,
+     "position": 4.67,
      "prevClicks": 11,
-     "prevImpressions": 173,
-     "prevPosition": 4.7
-    },
-    {
-     "key": "moviearchive",
-     "clicks": 6,
-     "impressions": 120,
-     "ctr": 0.05,
-     "position": 5.92,
-     "prevClicks": 7,
-     "prevImpressions": 98,
-     "prevPosition": 5.94
-    },
-    {
-     "key": "twilight zone 1959",
-     "clicks": 6,
-     "impressions": 116,
-     "ctr": 0.0517,
-     "position": 11.09,
-     "prevClicks": 1,
-     "prevImpressions": 27,
-     "prevPosition": 19.11
+     "prevImpressions": 176,
+     "prevPosition": 4.59
     },
     {
      "key": "mechanized death",
      "clicks": 6,
-     "impressions": 115,
-     "ctr": 0.0522,
-     "position": 5.97,
+     "impressions": 113,
+     "ctr": 0.0531,
+     "position": 5.96,
      "prevClicks": 17,
-     "prevImpressions": 263,
-     "prevPosition": 6.38
+     "prevImpressions": 261,
+     "prevPosition": 6.36
+    },
+    {
+     "key": "twilight zone 1959",
+     "clicks": 6,
+     "impressions": 113,
+     "ctr": 0.0531,
+     "position": 10.94,
+     "prevClicks": 1,
+     "prevImpressions": 28,
+     "prevPosition": 18.64
     },
     {
      "key": "internet archive filmes",
      "clicks": 6,
-     "impressions": 105,
-     "ctr": 0.0571,
-     "position": 7.33,
+     "impressions": 99,
+     "ctr": 0.0606,
+     "position": 7.55,
      "prevClicks": 3,
-     "prevImpressions": 183,
-     "prevPosition": 5.74
+     "prevImpressions": 180,
+     "prevPosition": 5.66
     },
     {
      "key": "إنترنت أرشيف أفلام",
      "clicks": 6,
-     "impressions": 100,
-     "ctr": 0.06,
-     "position": 5.65,
+     "impressions": 97,
+     "ctr": 0.0619,
+     "position": 5.57,
      "prevClicks": 6,
-     "prevImpressions": 117,
+     "prevImpressions": 113,
      "prevPosition": 6.95
+    },
+    {
+     "key": "archive movie watch online",
+     "clicks": 6,
+     "impressions": 70,
+     "ctr": 0.0857,
+     "position": 7.43,
+     "prevClicks": 3,
+     "prevImpressions": 54,
+     "prevPosition": 7.06
+    },
+    {
+     "key": "the movie archive free movies",
+     "clicks": 6,
+     "impressions": 45,
+     "ctr": 0.1333,
+     "position": 5.29,
+     "prevClicks": 4,
+     "prevImpressions": 39,
+     "prevPosition": 4.67
     },
     {
      "key": "where to watch",
      "clicks": 6,
-     "impressions": 44,
-     "ctr": 0.1364,
+     "impressions": 43,
+     "ctr": 0.1395,
      "position": 4.02,
      "prevClicks": 1,
-     "prevImpressions": 10,
-     "prevPosition": 5.1
+     "prevImpressions": 11,
+     "prevPosition": 5.0
+    },
+    {
+     "key": "more",
+     "clicks": 6,
+     "impressions": 35,
+     "ctr": 0.1714,
+     "position": 4.26,
+     "prevClicks": 0,
+     "prevImpressions": 0,
+     "prevPosition": null
     },
     {
      "key": "the twilight zone season 1 internet archive",
@@ -8776,24 +8759,14 @@
      "prevPosition": null
     },
     {
-     "key": "more",
-     "clicks": 6,
-     "impressions": 33,
-     "ctr": 0.1818,
-     "position": 4.27,
-     "prevClicks": 0,
-     "prevImpressions": 0,
-     "prevPosition": null
-    },
-    {
      "key": "alias smith and jones internet archive",
      "clicks": 6,
-     "impressions": 29,
-     "ctr": 0.2069,
-     "position": 3.86,
+     "impressions": 27,
+     "ctr": 0.2222,
+     "position": 3.63,
      "prevClicks": 2,
-     "prevImpressions": 29,
-     "prevPosition": 5.93
+     "prevImpressions": 31,
+     "prevPosition": 6.0
     },
     {
      "key": "twilight zone season 2 internet archive",
@@ -8802,18 +8775,28 @@
      "ctr": 0.3333,
      "position": 4.39,
      "prevClicks": 8,
-     "prevImpressions": 60,
-     "prevPosition": 5.45
+     "prevImpressions": 58,
+     "prevPosition": 5.33
+    },
+    {
+     "key": "ordet 1955 internet archive",
+     "clicks": 6,
+     "impressions": 14,
+     "ctr": 0.4286,
+     "position": 2.43,
+     "prevClicks": 2,
+     "prevImpressions": 2,
+     "prevPosition": 1.5
     },
     {
      "key": "internet archive harakiri",
      "clicks": 6,
-     "impressions": 13,
-     "ctr": 0.4615,
-     "position": 5.23,
+     "impressions": 11,
+     "ctr": 0.5455,
+     "position": 4.82,
      "prevClicks": 1,
-     "prevImpressions": 13,
-     "prevPosition": 7.08
+     "prevImpressions": 14,
+     "prevPosition": 6.93
     },
     {
      "key": "randall and hopkirk internet archive",
@@ -8838,72 +8821,92 @@
     {
      "key": "free movies download internet archive",
      "clicks": 5,
-     "impressions": 225,
-     "ctr": 0.0222,
-     "position": 5.38,
+     "impressions": 222,
+     "ctr": 0.0225,
+     "position": 5.28,
      "prevClicks": 2,
-     "prevImpressions": 132,
-     "prevPosition": 6.7
+     "prevImpressions": 131,
+     "prevPosition": 6.82
     },
     {
      "key": "archive tv",
      "clicks": 5,
-     "impressions": 173,
-     "ctr": 0.0289,
-     "position": 8.18,
+     "impressions": 169,
+     "ctr": 0.0296,
+     "position": 8.15,
      "prevClicks": 6,
-     "prevImpressions": 254,
-     "prevPosition": 7.84
+     "prevImpressions": 244,
+     "prevPosition": 7.88
     },
     {
      "key": "archives.org movies",
      "clicks": 5,
-     "impressions": 138,
-     "ctr": 0.0362,
-     "position": 4.22,
+     "impressions": 135,
+     "ctr": 0.037,
+     "position": 4.27,
      "prevClicks": 6,
-     "prevImpressions": 106,
-     "prevPosition": 4.42
+     "prevImpressions": 104,
+     "prevPosition": 4.36
     },
     {
      "key": "movies archive.org",
      "clicks": 5,
-     "impressions": 126,
-     "ctr": 0.0397,
-     "position": 4.74,
-     "prevClicks": 8,
-     "prevImpressions": 158,
-     "prevPosition": 4.72
+     "impressions": 124,
+     "ctr": 0.0403,
+     "position": 4.88,
+     "prevClicks": 7,
+     "prevImpressions": 153,
+     "prevPosition": 4.71
     },
     {
      "key": "archive . org",
      "clicks": 5,
-     "impressions": 119,
-     "ctr": 0.042,
+     "impressions": 118,
+     "ctr": 0.0424,
      "position": 7.05,
      "prevClicks": 1,
-     "prevImpressions": 177,
-     "prevPosition": 7.06
+     "prevImpressions": 173,
+     "prevPosition": 7.08
     },
     {
      "key": "internet archive twilight zone",
      "clicks": 5,
-     "impressions": 117,
-     "ctr": 0.0427,
-     "position": 10.62,
+     "impressions": 115,
+     "ctr": 0.0435,
+     "position": 10.7,
      "prevClicks": 4,
-     "prevImpressions": 101,
-     "prevPosition": 6.42
+     "prevImpressions": 98,
+     "prevPosition": 6.44
+    },
+    {
+     "key": "moviearchive",
+     "clicks": 5,
+     "impressions": 114,
+     "ctr": 0.0439,
+     "position": 6.03,
+     "prevClicks": 8,
+     "prevImpressions": 97,
+     "prevPosition": 5.74
     },
     {
      "key": "internet archive public domain movies",
      "clicks": 5,
-     "impressions": 80,
-     "ctr": 0.0625,
-     "position": 5.72,
+     "impressions": 75,
+     "ctr": 0.0667,
+     "position": 5.64,
      "prevClicks": 1,
-     "prevImpressions": 67,
-     "prevPosition": 5.39
+     "prevImpressions": 70,
+     "prevPosition": 5.49
+    },
+    {
+     "key": "the twilight zone internet archive season 1",
+     "clicks": 5,
+     "impressions": 70,
+     "ctr": 0.0714,
+     "position": 8.39,
+     "prevClicks": 9,
+     "prevImpressions": 44,
+     "prevPosition": 6.09
     },
     {
      "key": "internet archive the twilight zone",
@@ -8912,35 +8915,35 @@
      "ctr": 0.0794,
      "position": 6.92,
      "prevClicks": 4,
-     "prevImpressions": 40,
-     "prevPosition": 7.45
-    },
-    {
-     "key": "archive internet movies",
-     "clicks": 5,
-     "impressions": 61,
-     "ctr": 0.082,
-     "position": 3.52,
-     "prevClicks": 2,
-     "prevImpressions": 61,
-     "prevPosition": 3.34
+     "prevImpressions": 39,
+     "prevPosition": 6.95
     },
     {
      "key": "internet archive twilight zone season 1",
      "clicks": 5,
-     "impressions": 56,
-     "ctr": 0.0893,
-     "position": 6.82,
+     "impressions": 54,
+     "ctr": 0.0926,
+     "position": 6.74,
      "prevClicks": 6,
      "prevImpressions": 39,
-     "prevPosition": 7.21
+     "prevPosition": 7.23
     },
     {
      "key": "archive.com movies",
      "clicks": 5,
-     "impressions": 55,
-     "ctr": 0.0909,
-     "position": 5.44,
+     "impressions": 53,
+     "ctr": 0.0943,
+     "position": 5.38,
+     "prevClicks": 0,
+     "prevImpressions": 0,
+     "prevPosition": null
+    },
+    {
+     "key": "watch online movies archive",
+     "clicks": 5,
+     "impressions": 49,
+     "ctr": 0.102,
+     "position": 3.06,
      "prevClicks": 0,
      "prevImpressions": 0,
      "prevPosition": null
@@ -8948,52 +8951,42 @@
     {
      "key": "movie archive free",
      "clicks": 5,
-     "impressions": 49,
-     "ctr": 0.102,
-     "position": 3.27,
+     "impressions": 48,
+     "ctr": 0.1042,
+     "position": 3.29,
      "prevClicks": 11,
      "prevImpressions": 60,
-     "prevPosition": 3.1
-    },
-    {
-     "key": "free movies archive",
-     "clicks": 5,
-     "impressions": 45,
-     "ctr": 0.1111,
-     "position": 3.22,
-     "prevClicks": 8,
-     "prevImpressions": 52,
-     "prevPosition": 2.54
+     "prevPosition": 3.08
     },
     {
      "key": "movie archives free",
      "clicks": 5,
-     "impressions": 44,
-     "ctr": 0.1136,
+     "impressions": 41,
+     "ctr": 0.122,
      "position": 3.34,
      "prevClicks": 3,
-     "prevImpressions": 50,
+     "prevImpressions": 49,
      "prevPosition": 3.16
+    },
+    {
+     "key": "the twilight zone internet archive season 2",
+     "clicks": 5,
+     "impressions": 38,
+     "ctr": 0.1316,
+     "position": 5.21,
+     "prevClicks": 2,
+     "prevImpressions": 30,
+     "prevPosition": 5.2
     },
     {
      "key": "movie archives free online",
      "clicks": 5,
-     "impressions": 38,
-     "ctr": 0.1316,
-     "position": 3.42,
+     "impressions": 36,
+     "ctr": 0.1389,
+     "position": 3.5,
      "prevClicks": 2,
      "prevImpressions": 37,
-     "prevPosition": 2.95
-    },
-    {
-     "key": "public domain video archive",
-     "clicks": 5,
-     "impressions": 35,
-     "ctr": 0.1429,
-     "position": 8.06,
-     "prevClicks": 10,
-     "prevImpressions": 46,
-     "prevPosition": 6.52
+     "prevPosition": 2.84
     },
     {
      "key": "movie archieve",
@@ -9002,28 +8995,28 @@
      "ctr": 0.1786,
      "position": 6.36,
      "prevClicks": 2,
-     "prevImpressions": 22,
-     "prevPosition": 6.5
+     "prevImpressions": 21,
+     "prevPosition": 6.48
     },
     {
-     "key": "archive movie website",
+     "key": "the twilight zone free",
      "clicks": 5,
-     "impressions": 23,
-     "ctr": 0.2174,
-     "position": 2.61,
-     "prevClicks": 8,
-     "prevImpressions": 48,
-     "prevPosition": 2.62
+     "impressions": 26,
+     "ctr": 0.1923,
+     "position": 10.04,
+     "prevClicks": 0,
+     "prevImpressions": 0,
+     "prevPosition": null
     },
     {
      "key": "free film archives",
      "clicks": 5,
-     "impressions": 22,
-     "ctr": 0.2273,
-     "position": 2.86,
+     "impressions": 20,
+     "ctr": 0.25,
+     "position": 2.8,
      "prevClicks": 7,
-     "prevImpressions": 30,
-     "prevPosition": 5.13
+     "prevImpressions": 32,
+     "prevPosition": 5.03
     },
     {
      "key": "le cercle rouge internet archive",
@@ -9036,6 +9029,16 @@
      "prevPosition": null
     },
     {
+     "key": "archives watch",
+     "clicks": 5,
+     "impressions": 16,
+     "ctr": 0.3125,
+     "position": 1.12,
+     "prevClicks": 7,
+     "prevImpressions": 17,
+     "prevPosition": 1.0
+    },
+    {
      "key": "the face of another internet archive",
      "clicks": 5,
      "impressions": 16,
@@ -9046,14 +9049,14 @@
      "prevPosition": 4.5
     },
     {
-     "key": "archives watch",
+     "key": "the twilight zone online",
      "clicks": 5,
-     "impressions": 15,
-     "ctr": 0.3333,
-     "position": 1.13,
-     "prevClicks": 7,
-     "prevImpressions": 17,
-     "prevPosition": 1.0
+     "impressions": 14,
+     "ctr": 0.3571,
+     "position": 10.14,
+     "prevClicks": 0,
+     "prevImpressions": 0,
+     "prevPosition": null
     },
     {
      "key": "picnic at hanging rock internet archive",
@@ -9069,28 +9072,28 @@
    "pages": [
     {
      "key": "https://archivewatch.org/",
-     "clicks": 5743,
-     "impressions": 137392,
-     "ctr": 0.0418,
-     "position": 9.3,
-     "prevClicks": 4343,
-     "prevImpressions": 119021,
-     "prevPosition": 7.88
+     "clicks": 5745,
+     "impressions": 135018,
+     "ctr": 0.0425,
+     "position": 9.37,
+     "prevClicks": 4348,
+     "prevImpressions": 116289,
+     "prevPosition": 7.89
     },
     {
      "key": "https://archivewatch.org/series/the-twilight-zone-1959/",
-     "clicks": 660,
-     "impressions": 5544,
-     "ctr": 0.119,
-     "position": 8.59,
-     "prevClicks": 265,
-     "prevImpressions": 2612,
-     "prevPosition": 8.02
+     "clicks": 659,
+     "impressions": 5466,
+     "ctr": 0.1206,
+     "position": 8.58,
+     "prevClicks": 264,
+     "prevImpressions": 2665,
+     "prevPosition": 8.01
     },
     {
      "key": "https://archivewatch.org/index.html",
      "clicks": 87,
-     "impressions": 6379,
+     "impressions": 6385,
      "ctr": 0.0136,
      "position": 6.04,
      "prevClicks": 223,
@@ -9099,113 +9102,103 @@
     },
     {
      "key": "https://archivewatch.org/films/",
-     "clicks": 52,
-     "impressions": 1589,
-     "ctr": 0.0327,
-     "position": 3.95,
-     "prevClicks": 14,
-     "prevImpressions": 409,
-     "prevPosition": 3.36
-    },
-    {
-     "key": "https://archivewatch.org/series/alfred-hitchcock-presents-1955/",
-     "clicks": 49,
-     "impressions": 485,
-     "ctr": 0.101,
-     "position": 12.26,
-     "prevClicks": 33,
-     "prevImpressions": 294,
-     "prevPosition": 10.5
+     "clicks": 51,
+     "impressions": 1567,
+     "ctr": 0.0325,
+     "position": 3.94,
+     "prevClicks": 15,
+     "prevImpressions": 447,
+     "prevPosition": 3.4
     },
     {
      "key": "https://archivewatch.org/item/200323_The_Dangerous_Stranger_color/",
      "clicks": 46,
-     "impressions": 520,
-     "ctr": 0.0885,
-     "position": 3.94,
+     "impressions": 521,
+     "ctr": 0.0883,
+     "position": 3.87,
      "prevClicks": 0,
      "prevImpressions": 0,
      "prevPosition": null
     },
     {
      "key": "https://archivewatch.org/item/vivre-sa-vie-godard/",
-     "clicks": 45,
-     "impressions": 382,
-     "ctr": 0.1178,
-     "position": 10.35,
+     "clicks": 46,
+     "impressions": 377,
+     "ctr": 0.122,
+     "position": 10.36,
      "prevClicks": 0,
      "prevImpressions": 0,
      "prevPosition": null
     },
     {
+     "key": "https://archivewatch.org/series/alfred-hitchcock-presents-1955/",
+     "clicks": 45,
+     "impressions": 463,
+     "ctr": 0.0972,
+     "position": 12.47,
+     "prevClicks": 37,
+     "prevImpressions": 314,
+     "prevPosition": 10.34
+    },
+    {
      "key": "https://archivewatch.org/item/harakiri-1962_202510/",
      "clicks": 37,
-     "impressions": 323,
-     "ctr": 0.1146,
-     "position": 17.79,
+     "impressions": 313,
+     "ctr": 0.1182,
+     "position": 17.84,
      "prevClicks": 25,
-     "prevImpressions": 304,
-     "prevPosition": 15.82
+     "prevImpressions": 310,
+     "prevPosition": 15.91
     },
     {
      "key": "https://archivewatch.org/series/the-addams-family-1964/",
-     "clicks": 32,
-     "impressions": 561,
-     "ctr": 0.057,
-     "position": 15.64,
-     "prevClicks": 65,
-     "prevImpressions": 827,
-     "prevPosition": 14.38
+     "clicks": 31,
+     "impressions": 540,
+     "ctr": 0.0574,
+     "position": 15.66,
+     "prevClicks": 66,
+     "prevImpressions": 840,
+     "prevPosition": 14.46
     },
     {
      "key": "https://archivewatch.org/item/a-man-escaped-bresson/",
-     "clicks": 31,
-     "impressions": 174,
-     "ctr": 0.1782,
-     "position": 18.61,
-     "prevClicks": 3,
-     "prevImpressions": 11,
-     "prevPosition": 7.64
+     "clicks": 29,
+     "impressions": 169,
+     "ctr": 0.1716,
+     "position": 19.11,
+     "prevClicks": 5,
+     "prevImpressions": 17,
+     "prevPosition": 5.82
     },
     {
      "key": "https://archivewatch.org/series/alias-smith-and-jones-1973/",
-     "clicks": 28,
-     "impressions": 316,
-     "ctr": 0.0886,
-     "position": 8.45,
-     "prevClicks": 6,
-     "prevImpressions": 173,
-     "prevPosition": 8.53
+     "clicks": 27,
+     "impressions": 307,
+     "ctr": 0.0879,
+     "position": 8.55,
+     "prevClicks": 7,
+     "prevImpressions": 178,
+     "prevPosition": 8.2
     },
     {
      "key": "https://archivewatch.org/item/masculin-feminin-godard/",
-     "clicks": 28,
-     "impressions": 84,
-     "ctr": 0.3333,
-     "position": 6.79,
+     "clicks": 27,
+     "impressions": 82,
+     "ctr": 0.3293,
+     "position": 6.7,
      "prevClicks": 0,
      "prevImpressions": 0,
      "prevPosition": null
     },
     {
      "key": "https://archivewatch.org/item/je-tu-il-elle/",
-     "clicks": 27,
-     "impressions": 203,
-     "ctr": 0.133,
-     "position": 17.08,
-     "prevClicks": 0,
-     "prevImpressions": 0,
-     "prevPosition": null
-    },
-    {
-     "key": "https://archivewatch.org/item/murmur-of-the-heart/",
-     "clicks": 20,
-     "impressions": 244,
-     "ctr": 0.082,
-     "position": 12.01,
-     "prevClicks": 0,
-     "prevImpressions": 0,
-     "prevPosition": null
+     "clicks": 25,
+     "impressions": 199,
+     "ctr": 0.1256,
+     "position": 17.29,
+     "prevClicks": 3,
+     "prevImpressions": 11,
+     "prevPosition": 26.73
     },
     {
      "key": "https://archivewatch.org/item/in-a-wild-moment-un-moment-degarement-1977-jean-pierre-marielle-christine-dejoux/",
@@ -9220,72 +9213,62 @@
     {
      "key": "https://archivewatch.org/item/the-face-of-another-1966-jap/",
      "clicks": 20,
-     "impressions": 100,
-     "ctr": 0.2,
-     "position": 10.04,
+     "impressions": 97,
+     "ctr": 0.2062,
+     "position": 10.25,
      "prevClicks": 5,
-     "prevImpressions": 11,
-     "prevPosition": 25.82
+     "prevImpressions": 14,
+     "prevPosition": 21.0
     },
     {
-     "key": "https://archivewatch.org/item/ikiru-1952-jpn/",
+     "key": "https://archivewatch.org/item/murmur-of-the-heart/",
      "clicks": 19,
-     "impressions": 135,
-     "ctr": 0.1407,
-     "position": 16.95,
-     "prevClicks": 0,
-     "prevImpressions": 0,
-     "prevPosition": null
+     "impressions": 242,
+     "ctr": 0.0785,
+     "position": 12.06,
+     "prevClicks": 2,
+     "prevImpressions": 6,
+     "prevPosition": 32.83
     },
     {
      "key": "https://archivewatch.org/item/cleo-from-5-to-7-agnes/",
      "clicks": 19,
-     "impressions": 114,
-     "ctr": 0.1667,
-     "position": 6.22,
+     "impressions": 113,
+     "ctr": 0.1681,
+     "position": 6.23,
      "prevClicks": 0,
      "prevImpressions": 0,
      "prevPosition": null
-    },
-    {
-     "key": "https://archivewatch.org/item/ordet-dreyer/",
-     "clicks": 19,
-     "impressions": 94,
-     "ctr": 0.2021,
-     "position": 16.27,
-     "prevClicks": 0,
-     "prevImpressions": 0,
-     "prevPosition": null
-    },
-    {
-     "key": "https://archivewatch.org/item/la-belle-et-la-bete-1946/",
-     "clicks": 19,
-     "impressions": 88,
-     "ctr": 0.2159,
-     "position": 11.11,
-     "prevClicks": 2,
-     "prevImpressions": 5,
-     "prevPosition": 19.8
     },
     {
      "key": "https://archivewatch.org/item/LDFT7579/",
      "clicks": 18,
-     "impressions": 564,
-     "ctr": 0.0319,
-     "position": 8.17,
+     "impressions": 559,
+     "ctr": 0.0322,
+     "position": 8.04,
      "prevClicks": 7,
-     "prevImpressions": 375,
-     "prevPosition": 7.6
+     "prevImpressions": 392,
+     "prevPosition": 7.62
     },
     {
      "key": "https://archivewatch.org/item/in-the-realm-of-the-senses-jpn/",
      "clicks": 18,
-     "impressions": 339,
-     "ctr": 0.0531,
-     "position": 17.65,
+     "impressions": 331,
+     "ctr": 0.0544,
+     "position": 17.31,
      "prevClicks": 2,
-     "prevImpressions": 19,
-     "prevPosition": 32.68
+     "prevImpressions": 27,
+     "prevPosition": 32.41
+    },
+    {
+     "key": "https://archivewatch.org/item/ikiru-1952-jpn/",
+     "clicks": 18,
+     "impressions": 131,
+     "ctr": 0.1374,
+     "position": 17.24,
+     "prevClicks": 0,
+     "prevImpressions": 0,
+     "prevPosition": null
     },
     {
      "key": "https://archivewatch.org/item/my-sister-in-law-la-pretora-1976-edwige-fenech-raf-luca-giancarlo-dettori-marina/",
@@ -9293,6 +9276,26 @@
      "impressions": 110,
      "ctr": 0.1636,
      "position": 9.23,
+     "prevClicks": 0,
+     "prevImpressions": 0,
+     "prevPosition": null
+    },
+    {
+     "key": "https://archivewatch.org/item/la-belle-et-la-bete-1946/",
+     "clicks": 18,
+     "impressions": 85,
+     "ctr": 0.2118,
+     "position": 10.78,
+     "prevClicks": 3,
+     "prevImpressions": 8,
+     "prevPosition": 20.12
+    },
+    {
+     "key": "https://archivewatch.org/item/lola-1961-fr/",
+     "clicks": 18,
+     "impressions": 61,
+     "ctr": 0.2951,
+     "position": 5.54,
      "prevClicks": 0,
      "prevImpressions": 0,
      "prevPosition": null
@@ -9308,16 +9311,6 @@
      "prevPosition": null
     },
     {
-     "key": "https://archivewatch.org/item/lola-1961-fr/",
-     "clicks": 17,
-     "impressions": 58,
-     "ctr": 0.2931,
-     "position": 5.47,
-     "prevClicks": 0,
-     "prevImpressions": 0,
-     "prevPosition": null
-    },
-    {
      "key": "https://archivewatch.org/item/malizia-malicious-1973-laura-antonelli-turi-ferro-alessandro-momo-tina-aumont-an/",
      "clicks": 16,
      "impressions": 355,
@@ -9328,14 +9321,14 @@
      "prevPosition": null
     },
     {
-     "key": "https://archivewatch.org/item/sex_1920/",
+     "key": "https://archivewatch.org/item/ordet-dreyer/",
      "clicks": 16,
-     "impressions": 164,
-     "ctr": 0.0976,
-     "position": 10.41,
-     "prevClicks": 6,
-     "prevImpressions": 83,
-     "prevPosition": 7.95
+     "impressions": 90,
+     "ctr": 0.1778,
+     "position": 16.38,
+     "prevClicks": 4,
+     "prevImpressions": 7,
+     "prevPosition": 10.0
     },
     {
      "key": "https://archivewatch.org/item/el-circulo-rojo-vose-sellada/",
@@ -9348,21 +9341,21 @@
      "prevPosition": null
     },
     {
-     "key": "https://archivewatch.org/item/8-and-a-half-fellini/",
+     "key": "https://archivewatch.org/item/sex_1920/",
      "clicks": 14,
-     "impressions": 123,
-     "ctr": 0.1138,
-     "position": 16.98,
-     "prevClicks": 0,
-     "prevImpressions": 0,
-     "prevPosition": null
+     "impressions": 163,
+     "ctr": 0.0859,
+     "position": 10.9,
+     "prevClicks": 8,
+     "prevImpressions": 85,
+     "prevPosition": 7.88
     },
     {
      "key": "https://archivewatch.org/item/medea-passolini/",
      "clicks": 14,
-     "impressions": 119,
-     "ctr": 0.1176,
-     "position": 14.22,
+     "impressions": 116,
+     "ctr": 0.1207,
+     "position": 14.36,
      "prevClicks": 0,
      "prevImpressions": 0,
      "prevPosition": null
@@ -9378,24 +9371,34 @@
      "prevPosition": null
     },
     {
-     "key": "https://archivewatch.org/item/le-samourai-melville/",
-     "clicks": 14,
-     "impressions": 74,
-     "ctr": 0.1892,
-     "position": 18.58,
-     "prevClicks": 2,
-     "prevImpressions": 16,
-     "prevPosition": 17.12
-    },
-    {
      "key": "https://archivewatch.org/item/fruit-is-ripe-the-griechische-feigen-1977-olivia-pascal-betty-verges-jessica-dub/",
      "clicks": 13,
-     "impressions": 147,
-     "ctr": 0.0884,
-     "position": 11.35,
+     "impressions": 145,
+     "ctr": 0.0897,
+     "position": 11.24,
      "prevClicks": 0,
      "prevImpressions": 0,
      "prevPosition": null
+    },
+    {
+     "key": "https://archivewatch.org/item/8-and-a-half-fellini/",
+     "clicks": 13,
+     "impressions": 113,
+     "ctr": 0.115,
+     "position": 14.83,
+     "prevClicks": 1,
+     "prevImpressions": 20,
+     "prevPosition": 30.7
+    },
+    {
+     "key": "https://archivewatch.org/item/le-samourai-melville/",
+     "clicks": 13,
+     "impressions": 67,
+     "ctr": 0.194,
+     "position": 19.0,
+     "prevClicks": 3,
+     "prevImpressions": 23,
+     "prevPosition": 16.35
     },
     {
      "key": "https://archivewatch.org/item/intimate-games-1976-george-baker-monika-ringwald-anna-bergman-maria-st-clare-hea/",
@@ -9408,14 +9411,14 @@
      "prevPosition": 10.83
     },
     {
-     "key": "https://archivewatch.org/item/hiroshimamonamourpart1/",
+     "key": "https://archivewatch.org/item/oswald-the-lucky-rabbit-full-series-walt-disney-walter-lantz/",
      "clicks": 12,
-     "impressions": 159,
-     "ctr": 0.0755,
-     "position": 20.41,
-     "prevClicks": 14,
-     "prevImpressions": 125,
-     "prevPosition": 12.03
+     "impressions": 118,
+     "ctr": 0.1017,
+     "position": 8.41,
+     "prevClicks": 2,
+     "prevImpressions": 24,
+     "prevPosition": 7.79
     },
     {
      "key": "https://archivewatch.org/item/1945-lady-in-train-la-dama-del-tren-charles-david-vose/",
@@ -9430,32 +9433,42 @@
     {
      "key": "https://archivewatch.org/item/bishops-wife-1947/",
      "clicks": 11,
-     "impressions": 195,
-     "ctr": 0.0564,
-     "position": 7.67,
+     "impressions": 193,
+     "ctr": 0.057,
+     "position": 7.58,
      "prevClicks": 5,
-     "prevImpressions": 26,
-     "prevPosition": 4.12
-    },
-    {
-     "key": "https://archivewatch.org/item/sally-sargent-1968/",
-     "clicks": 11,
-     "impressions": 171,
-     "ctr": 0.0643,
-     "position": 7.88,
-     "prevClicks": 20,
-     "prevImpressions": 1422,
-     "prevPosition": 5.31
+     "prevImpressions": 28,
+     "prevPosition": 5.0
     },
     {
      "key": "https://archivewatch.org/item/43804MechanizedDeath/",
      "clicks": 11,
-     "impressions": 170,
-     "ctr": 0.0647,
+     "impressions": 168,
+     "ctr": 0.0655,
      "position": 6.01,
      "prevClicks": 21,
-     "prevImpressions": 370,
-     "prevPosition": 6.57
+     "prevImpressions": 367,
+     "prevPosition": 6.55
+    },
+    {
+     "key": "https://archivewatch.org/item/sally-sargent-1968/",
+     "clicks": 11,
+     "impressions": 166,
+     "ctr": 0.0663,
+     "position": 7.89,
+     "prevClicks": 20,
+     "prevImpressions": 1427,
+     "prevPosition": 5.33
+    },
+    {
+     "key": "https://archivewatch.org/item/hiroshimamonamourpart1/",
+     "clicks": 11,
+     "impressions": 154,
+     "ctr": 0.0714,
+     "position": 20.54,
+     "prevClicks": 15,
+     "prevImpressions": 126,
+     "prevPosition": 12.37
     },
     {
      "key": "https://archivewatch.org/series/the-outer-limits-1963/",
@@ -9470,32 +9483,22 @@
     {
      "key": "https://archivewatch.org/item/GrazieNonnaLoverBoy1975FullMovieItalian/",
      "clicks": 11,
-     "impressions": 128,
-     "ctr": 0.0859,
-     "position": 15.37,
-     "prevClicks": 8,
-     "prevImpressions": 104,
-     "prevPosition": 16.26
-    },
-    {
-     "key": "https://archivewatch.org/item/oswald-the-lucky-rabbit-full-series-walt-disney-walter-lantz/",
-     "clicks": 11,
-     "impressions": 117,
-     "ctr": 0.094,
-     "position": 8.37,
-     "prevClicks": 2,
-     "prevImpressions": 24,
-     "prevPosition": 7.79
+     "impressions": 126,
+     "ctr": 0.0873,
+     "position": 15.14,
+     "prevClicks": 7,
+     "prevImpressions": 102,
+     "prevPosition": 16.0
     },
     {
      "key": "https://archivewatch.org/item/harvey-colorized/",
      "clicks": 11,
-     "impressions": 110,
-     "ctr": 0.1,
+     "impressions": 105,
+     "ctr": 0.1048,
      "position": 5.58,
      "prevClicks": 5,
-     "prevImpressions": 36,
-     "prevPosition": 8.58
+     "prevImpressions": 40,
+     "prevPosition": 8.18
     },
     {
      "key": "https://archivewatch.org/item/hill-24-doesnt-answer/",
@@ -9510,9 +9513,9 @@
     {
      "key": "https://archivewatch.org/item/pale-flower-jpn/",
      "clicks": 11,
-     "impressions": 89,
-     "ctr": 0.1236,
-     "position": 9.67,
+     "impressions": 88,
+     "ctr": 0.125,
+     "position": 9.74,
      "prevClicks": 0,
      "prevImpressions": 0,
      "prevPosition": null
@@ -9524,8 +9527,8 @@
      "ctr": 0.1719,
      "position": 6.98,
      "prevClicks": 4,
-     "prevImpressions": 37,
-     "prevPosition": 6.84
+     "prevImpressions": 35,
+     "prevPosition": 7.14
     },
     {
      "key": "https://archivewatch.org/item/silent-farmer-al-falfa-sees-new-york/",
@@ -9550,9 +9553,9 @@
     {
      "key": "https://archivewatch.org/series/planet-of-the-apes-1974/",
      "clicks": 10,
-     "impressions": 172,
-     "ctr": 0.0581,
-     "position": 10.88,
+     "impressions": 163,
+     "ctr": 0.0613,
+     "position": 11.1,
      "prevClicks": 0,
      "prevImpressions": 0,
      "prevPosition": null
@@ -9560,128 +9563,118 @@
     {
      "key": "https://archivewatch.org/item/kalle-anka-och-hans-vanner-onskar-god-jul-original-1958/",
      "clicks": 10,
-     "impressions": 78,
-     "ctr": 0.1282,
-     "position": 10.5,
+     "impressions": 71,
+     "ctr": 0.1408,
+     "position": 10.31,
      "prevClicks": 0,
      "prevImpressions": 0,
      "prevPosition": null
     }
    ],
    "filmPages": {
-    "clicks": 3731,
-    "impressions": 43588,
+    "clicks": 3670,
+    "impressions": 42026,
     "pages": 989,
     "top": [
      {
       "key": "https://archivewatch.org/series/the-twilight-zone-1959/",
-      "clicks": 660,
-      "impressions": 5544,
-      "ctr": 0.119,
-      "position": 8.59,
-      "prevClicks": 265,
-      "prevImpressions": 2612,
-      "prevPosition": 8.02
-     },
-     {
-      "key": "https://archivewatch.org/series/alfred-hitchcock-presents-1955/",
-      "clicks": 49,
-      "impressions": 485,
-      "ctr": 0.101,
-      "position": 12.26,
-      "prevClicks": 33,
-      "prevImpressions": 294,
-      "prevPosition": 10.5
+      "clicks": 659,
+      "impressions": 5466,
+      "ctr": 0.1206,
+      "position": 8.58,
+      "prevClicks": 264,
+      "prevImpressions": 2665,
+      "prevPosition": 8.01
      },
      {
       "key": "https://archivewatch.org/item/200323_The_Dangerous_Stranger_color/",
       "clicks": 46,
-      "impressions": 520,
-      "ctr": 0.0885,
-      "position": 3.94,
+      "impressions": 521,
+      "ctr": 0.0883,
+      "position": 3.87,
       "prevClicks": 0,
       "prevImpressions": 0,
       "prevPosition": null
      },
      {
       "key": "https://archivewatch.org/item/vivre-sa-vie-godard/",
-      "clicks": 45,
-      "impressions": 382,
-      "ctr": 0.1178,
-      "position": 10.35,
+      "clicks": 46,
+      "impressions": 377,
+      "ctr": 0.122,
+      "position": 10.36,
       "prevClicks": 0,
       "prevImpressions": 0,
       "prevPosition": null
      },
      {
+      "key": "https://archivewatch.org/series/alfred-hitchcock-presents-1955/",
+      "clicks": 45,
+      "impressions": 463,
+      "ctr": 0.0972,
+      "position": 12.47,
+      "prevClicks": 37,
+      "prevImpressions": 314,
+      "prevPosition": 10.34
+     },
+     {
       "key": "https://archivewatch.org/item/harakiri-1962_202510/",
       "clicks": 37,
-      "impressions": 323,
-      "ctr": 0.1146,
-      "position": 17.79,
+      "impressions": 313,
+      "ctr": 0.1182,
+      "position": 17.84,
       "prevClicks": 25,
-      "prevImpressions": 304,
-      "prevPosition": 15.82
+      "prevImpressions": 310,
+      "prevPosition": 15.91
      },
      {
       "key": "https://archivewatch.org/series/the-addams-family-1964/",
-      "clicks": 32,
-      "impressions": 561,
-      "ctr": 0.057,
-      "position": 15.64,
-      "prevClicks": 65,
-      "prevImpressions": 827,
-      "prevPosition": 14.38
+      "clicks": 31,
+      "impressions": 540,
+      "ctr": 0.0574,
+      "position": 15.66,
+      "prevClicks": 66,
+      "prevImpressions": 840,
+      "prevPosition": 14.46
      },
      {
       "key": "https://archivewatch.org/item/a-man-escaped-bresson/",
-      "clicks": 31,
-      "impressions": 174,
-      "ctr": 0.1782,
-      "position": 18.61,
-      "prevClicks": 3,
-      "prevImpressions": 11,
-      "prevPosition": 7.64
+      "clicks": 29,
+      "impressions": 169,
+      "ctr": 0.1716,
+      "position": 19.11,
+      "prevClicks": 5,
+      "prevImpressions": 17,
+      "prevPosition": 5.82
      },
      {
       "key": "https://archivewatch.org/series/alias-smith-and-jones-1973/",
-      "clicks": 28,
-      "impressions": 316,
-      "ctr": 0.0886,
-      "position": 8.45,
-      "prevClicks": 6,
-      "prevImpressions": 173,
-      "prevPosition": 8.53
+      "clicks": 27,
+      "impressions": 307,
+      "ctr": 0.0879,
+      "position": 8.55,
+      "prevClicks": 7,
+      "prevImpressions": 178,
+      "prevPosition": 8.2
      },
      {
       "key": "https://archivewatch.org/item/masculin-feminin-godard/",
-      "clicks": 28,
-      "impressions": 84,
-      "ctr": 0.3333,
-      "position": 6.79,
+      "clicks": 27,
+      "impressions": 82,
+      "ctr": 0.3293,
+      "position": 6.7,
       "prevClicks": 0,
       "prevImpressions": 0,
       "prevPosition": null
      },
      {
       "key": "https://archivewatch.org/item/je-tu-il-elle/",
-      "clicks": 27,
-      "impressions": 203,
-      "ctr": 0.133,
-      "position": 17.08,
-      "prevClicks": 0,
-      "prevImpressions": 0,
-      "prevPosition": null
-     },
-     {
-      "key": "https://archivewatch.org/item/murmur-of-the-heart/",
-      "clicks": 20,
-      "impressions": 244,
-      "ctr": 0.082,
-      "position": 12.01,
-      "prevClicks": 0,
-      "prevImpressions": 0,
-      "prevPosition": null
+      "clicks": 25,
+      "impressions": 199,
+      "ctr": 0.1256,
+      "position": 17.29,
+      "prevClicks": 3,
+      "prevImpressions": 11,
+      "prevPosition": 26.73
      },
      {
       "key": "https://archivewatch.org/item/in-a-wild-moment-un-moment-degarement-1977-jean-pierre-marielle-christine-dejoux/",
@@ -9696,72 +9689,62 @@
      {
       "key": "https://archivewatch.org/item/the-face-of-another-1966-jap/",
       "clicks": 20,
-      "impressions": 100,
-      "ctr": 0.2,
-      "position": 10.04,
+      "impressions": 97,
+      "ctr": 0.2062,
+      "position": 10.25,
       "prevClicks": 5,
-      "prevImpressions": 11,
-      "prevPosition": 25.82
+      "prevImpressions": 14,
+      "prevPosition": 21.0
      },
      {
-      "key": "https://archivewatch.org/item/ikiru-1952-jpn/",
+      "key": "https://archivewatch.org/item/murmur-of-the-heart/",
       "clicks": 19,
-      "impressions": 135,
-      "ctr": 0.1407,
-      "position": 16.95,
-      "prevClicks": 0,
-      "prevImpressions": 0,
-      "prevPosition": null
+      "impressions": 242,
+      "ctr": 0.0785,
+      "position": 12.06,
+      "prevClicks": 2,
+      "prevImpressions": 6,
+      "prevPosition": 32.83
      },
      {
       "key": "https://archivewatch.org/item/cleo-from-5-to-7-agnes/",
       "clicks": 19,
-      "impressions": 114,
-      "ctr": 0.1667,
-      "position": 6.22,
+      "impressions": 113,
+      "ctr": 0.1681,
+      "position": 6.23,
       "prevClicks": 0,
       "prevImpressions": 0,
       "prevPosition": null
-     },
-     {
-      "key": "https://archivewatch.org/item/ordet-dreyer/",
-      "clicks": 19,
-      "impressions": 94,
-      "ctr": 0.2021,
-      "position": 16.27,
-      "prevClicks": 0,
-      "prevImpressions": 0,
-      "prevPosition": null
-     },
-     {
-      "key": "https://archivewatch.org/item/la-belle-et-la-bete-1946/",
-      "clicks": 19,
-      "impressions": 88,
-      "ctr": 0.2159,
-      "position": 11.11,
-      "prevClicks": 2,
-      "prevImpressions": 5,
-      "prevPosition": 19.8
      },
      {
       "key": "https://archivewatch.org/item/LDFT7579/",
       "clicks": 18,
-      "impressions": 564,
-      "ctr": 0.0319,
-      "position": 8.17,
+      "impressions": 559,
+      "ctr": 0.0322,
+      "position": 8.04,
       "prevClicks": 7,
-      "prevImpressions": 375,
-      "prevPosition": 7.6
+      "prevImpressions": 392,
+      "prevPosition": 7.62
      },
      {
       "key": "https://archivewatch.org/item/in-the-realm-of-the-senses-jpn/",
       "clicks": 18,
-      "impressions": 339,
-      "ctr": 0.0531,
-      "position": 17.65,
+      "impressions": 331,
+      "ctr": 0.0544,
+      "position": 17.31,
       "prevClicks": 2,
-      "prevImpressions": 19,
-      "prevPosition": 32.68
+      "prevImpressions": 27,
+      "prevPosition": 32.41
+     },
+     {
+      "key": "https://archivewatch.org/item/ikiru-1952-jpn/",
+      "clicks": 18,
+      "impressions": 131,
+      "ctr": 0.1374,
+      "position": 17.24,
+      "prevClicks": 0,
+      "prevImpressions": 0,
+      "prevPosition": null
      },
      {
       "key": "https://archivewatch.org/item/my-sister-in-law-la-pretora-1976-edwige-fenech-raf-luca-giancarlo-dettori-marina/",
@@ -9769,6 +9752,26 @@
       "impressions": 110,
       "ctr": 0.1636,
       "position": 9.23,
+      "prevClicks": 0,
+      "prevImpressions": 0,
+      "prevPosition": null
+     },
+     {
+      "key": "https://archivewatch.org/item/la-belle-et-la-bete-1946/",
+      "clicks": 18,
+      "impressions": 85,
+      "ctr": 0.2118,
+      "position": 10.78,
+      "prevClicks": 3,
+      "prevImpressions": 8,
+      "prevPosition": 20.12
+     },
+     {
+      "key": "https://archivewatch.org/item/lola-1961-fr/",
+      "clicks": 18,
+      "impressions": 61,
+      "ctr": 0.2951,
+      "position": 5.54,
       "prevClicks": 0,
       "prevImpressions": 0,
       "prevPosition": null
@@ -9784,16 +9787,6 @@
       "prevPosition": null
      },
      {
-      "key": "https://archivewatch.org/item/lola-1961-fr/",
-      "clicks": 17,
-      "impressions": 58,
-      "ctr": 0.2931,
-      "position": 5.47,
-      "prevClicks": 0,
-      "prevImpressions": 0,
-      "prevPosition": null
-     },
-     {
       "key": "https://archivewatch.org/item/malizia-malicious-1973-laura-antonelli-turi-ferro-alessandro-momo-tina-aumont-an/",
       "clicks": 16,
       "impressions": 355,
@@ -9804,14 +9797,14 @@
       "prevPosition": null
      },
      {
-      "key": "https://archivewatch.org/item/sex_1920/",
+      "key": "https://archivewatch.org/item/ordet-dreyer/",
       "clicks": 16,
-      "impressions": 164,
-      "ctr": 0.0976,
-      "position": 10.41,
-      "prevClicks": 6,
-      "prevImpressions": 83,
-      "prevPosition": 7.95
+      "impressions": 90,
+      "ctr": 0.1778,
+      "position": 16.38,
+      "prevClicks": 4,
+      "prevImpressions": 7,
+      "prevPosition": 10.0
      },
      {
       "key": "https://archivewatch.org/item/el-circulo-rojo-vose-sellada/",
@@ -9822,641 +9815,651 @@
       "prevClicks": 0,
       "prevImpressions": 0,
       "prevPosition": null
+     },
+     {
+      "key": "https://archivewatch.org/item/sex_1920/",
+      "clicks": 14,
+      "impressions": 163,
+      "ctr": 0.0859,
+      "position": 10.9,
+      "prevClicks": 8,
+      "prevImpressions": 85,
+      "prevPosition": 7.88
      }
     ]
    },
    "countries": [
     {
      "key": "usa",
-     "clicks": 3012,
-     "impressions": 107461,
-     "ctr": 0.028,
-     "position": 9.89,
-     "prevClicks": 2229,
-     "prevImpressions": 81002,
-     "prevPosition": 9.75
+     "clicks": 2985,
+     "impressions": 105829,
+     "ctr": 0.0282,
+     "position": 9.88,
+     "prevClicks": 2214,
+     "prevImpressions": 79536,
+     "prevPosition": 9.81
     },
     {
      "key": "ind",
-     "clicks": 902,
-     "impressions": 23356,
-     "ctr": 0.0386,
-     "position": 8.94,
-     "prevClicks": 640,
-     "prevImpressions": 15335,
-     "prevPosition": 7.71
+     "clicks": 887,
+     "impressions": 22880,
+     "ctr": 0.0388,
+     "position": 9.0,
+     "prevClicks": 653,
+     "prevImpressions": 15230,
+     "prevPosition": 7.69
     },
     {
      "key": "gbr",
-     "clicks": 850,
-     "impressions": 24778,
-     "ctr": 0.0343,
-     "position": 9.81,
-     "prevClicks": 539,
-     "prevImpressions": 17040,
-     "prevPosition": 10.64
+     "clicks": 837,
+     "impressions": 24318,
+     "ctr": 0.0344,
+     "position": 9.85,
+     "prevClicks": 557,
+     "prevImpressions": 17005,
+     "prevPosition": 10.66
     },
     {
      "key": "can",
-     "clicks": 419,
-     "impressions": 12456,
-     "ctr": 0.0336,
-     "position": 10.51,
-     "prevClicks": 254,
-     "prevImpressions": 8893,
-     "prevPosition": 9.48
+     "clicks": 416,
+     "impressions": 12287,
+     "ctr": 0.0339,
+     "position": 10.52,
+     "prevClicks": 249,
+     "prevImpressions": 8804,
+     "prevPosition": 9.64
     },
     {
      "key": "esp",
-     "clicks": 385,
-     "impressions": 3622,
-     "ctr": 0.1063,
-     "position": 9.06,
-     "prevClicks": 112,
-     "prevImpressions": 2690,
-     "prevPosition": 8.65
+     "clicks": 380,
+     "impressions": 3545,
+     "ctr": 0.1072,
+     "position": 9.03,
+     "prevClicks": 116,
+     "prevImpressions": 2668,
+     "prevPosition": 8.8
     },
     {
      "key": "bra",
-     "clicks": 258,
-     "impressions": 9565,
+     "clicks": 255,
+     "impressions": 9458,
      "ctr": 0.027,
-     "position": 20.31,
-     "prevClicks": 106,
-     "prevImpressions": 7373,
-     "prevPosition": 13.37
+     "position": 20.22,
+     "prevClicks": 109,
+     "prevImpressions": 7332,
+     "prevPosition": 13.58
     },
     {
      "key": "deu",
-     "clicks": 256,
-     "impressions": 5063,
-     "ctr": 0.0506,
-     "position": 10.71,
-     "prevClicks": 179,
-     "prevImpressions": 4040,
-     "prevPosition": 9.76
+     "clicks": 252,
+     "impressions": 4968,
+     "ctr": 0.0507,
+     "position": 10.74,
+     "prevClicks": 181,
+     "prevImpressions": 3989,
+     "prevPosition": 9.85
     },
     {
      "key": "pak",
-     "clicks": 243,
-     "impressions": 5353,
-     "ctr": 0.0454,
-     "position": 12.78,
-     "prevClicks": 139,
-     "prevImpressions": 2969,
-     "prevPosition": 8.01
+     "clicks": 240,
+     "impressions": 5244,
+     "ctr": 0.0458,
+     "position": 12.84,
+     "prevClicks": 142,
+     "prevImpressions": 3001,
+     "prevPosition": 8.11
     },
     {
      "key": "fra",
      "clicks": 236,
-     "impressions": 4707,
-     "ctr": 0.0501,
-     "position": 12.48,
-     "prevClicks": 132,
-     "prevImpressions": 3664,
-     "prevPosition": 12.7
+     "impressions": 4596,
+     "ctr": 0.0513,
+     "position": 12.43,
+     "prevClicks": 134,
+     "prevImpressions": 3645,
+     "prevPosition": 12.73
     },
     {
      "key": "aus",
-     "clicks": 232,
-     "impressions": 6183,
-     "ctr": 0.0375,
-     "position": 11.07,
-     "prevClicks": 188,
-     "prevImpressions": 5200,
-     "prevPosition": 9.3
+     "clicks": 230,
+     "impressions": 6007,
+     "ctr": 0.0383,
+     "position": 11.05,
+     "prevClicks": 187,
+     "prevImpressions": 5191,
+     "prevPosition": 9.34
     },
     {
      "key": "lbn",
-     "clicks": 206,
-     "impressions": 1357,
-     "ctr": 0.1518,
-     "position": 5.33,
-     "prevClicks": 21,
-     "prevImpressions": 568,
-     "prevPosition": 5.93
+     "clicks": 208,
+     "impressions": 1307,
+     "ctr": 0.1591,
+     "position": 5.41,
+     "prevClicks": 24,
+     "prevImpressions": 621,
+     "prevPosition": 5.65
     },
     {
      "key": "phl",
-     "clicks": 185,
-     "impressions": 5160,
-     "ctr": 0.0359,
-     "position": 9.67,
-     "prevClicks": 132,
-     "prevImpressions": 3017,
-     "prevPosition": 7.83
+     "clicks": 181,
+     "impressions": 5076,
+     "ctr": 0.0357,
+     "position": 9.66,
+     "prevClicks": 134,
+     "prevImpressions": 3015,
+     "prevPosition": 7.87
     },
     {
      "key": "ita",
-     "clicks": 180,
-     "impressions": 5006,
-     "ctr": 0.036,
-     "position": 8.67,
-     "prevClicks": 136,
-     "prevImpressions": 4689,
-     "prevPosition": 7.68
+     "clicks": 179,
+     "impressions": 4898,
+     "ctr": 0.0365,
+     "position": 8.78,
+     "prevClicks": 141,
+     "prevImpressions": 4620,
+     "prevPosition": 7.66
     },
     {
      "key": "mex",
-     "clicks": 159,
-     "impressions": 2991,
-     "ctr": 0.0532,
-     "position": 14.06,
+     "clicks": 163,
+     "impressions": 2956,
+     "ctr": 0.0551,
+     "position": 14.07,
      "prevClicks": 59,
-     "prevImpressions": 2715,
-     "prevPosition": 8.97
-    },
-    {
-     "key": "irn",
-     "clicks": 135,
-     "impressions": 3905,
-     "ctr": 0.0346,
-     "position": 7.68,
-     "prevClicks": 77,
-     "prevImpressions": 3530,
-     "prevPosition": 7.16
+     "prevImpressions": 2669,
+     "prevPosition": 9.0
     },
     {
      "key": "tur",
-     "clicks": 131,
-     "impressions": 2357,
-     "ctr": 0.0556,
-     "position": 9.61,
-     "prevClicks": 80,
-     "prevImpressions": 1959,
-     "prevPosition": 9.05
+     "clicks": 133,
+     "impressions": 2348,
+     "ctr": 0.0566,
+     "position": 9.62,
+     "prevClicks": 78,
+     "prevImpressions": 1882,
+     "prevPosition": 8.98
+    },
+    {
+     "key": "irn",
+     "clicks": 130,
+     "impressions": 3830,
+     "ctr": 0.0339,
+     "position": 7.69,
+     "prevClicks": 79,
+     "prevImpressions": 3439,
+     "prevPosition": 7.2
     },
     {
      "key": "idn",
-     "clicks": 118,
-     "impressions": 5082,
-     "ctr": 0.0232,
-     "position": 8.56,
+     "clicks": 126,
+     "impressions": 5030,
+     "ctr": 0.025,
+     "position": 8.61,
      "prevClicks": 70,
-     "prevImpressions": 2746,
-     "prevPosition": 9.67
+     "prevImpressions": 2697,
+     "prevPosition": 9.66
     },
     {
      "key": "nld",
-     "clicks": 114,
-     "impressions": 3341,
-     "ctr": 0.0341,
-     "position": 9.73,
-     "prevClicks": 105,
-     "prevImpressions": 2326,
-     "prevPosition": 9.18
-    },
-    {
-     "key": "zaf",
-     "clicks": 109,
-     "impressions": 3629,
-     "ctr": 0.03,
-     "position": 12.05,
-     "prevClicks": 90,
-     "prevImpressions": 2450,
-     "prevPosition": 6.93
+     "clicks": 115,
+     "impressions": 3274,
+     "ctr": 0.0351,
+     "position": 9.75,
+     "prevClicks": 102,
+     "prevImpressions": 2323,
+     "prevPosition": 9.14
     },
     {
      "key": "pol",
      "clicks": 105,
-     "impressions": 2165,
-     "ctr": 0.0485,
-     "position": 8.53,
-     "prevClicks": 66,
-     "prevImpressions": 1722,
-     "prevPosition": 8.49
+     "impressions": 2112,
+     "ctr": 0.0497,
+     "position": 8.58,
+     "prevClicks": 65,
+     "prevImpressions": 1675,
+     "prevPosition": 8.59
+    },
+    {
+     "key": "zaf",
+     "clicks": 104,
+     "impressions": 3558,
+     "ctr": 0.0292,
+     "position": 12.09,
+     "prevClicks": 92,
+     "prevImpressions": 2431,
+     "prevPosition": 6.93
     },
     {
      "key": "swe",
-     "clicks": 101,
-     "impressions": 2183,
-     "ctr": 0.0463,
-     "position": 9.0,
-     "prevClicks": 69,
-     "prevImpressions": 1563,
-     "prevPosition": 8.25
+     "clicks": 99,
+     "impressions": 2128,
+     "ctr": 0.0465,
+     "position": 9.03,
+     "prevClicks": 71,
+     "prevImpressions": 1571,
+     "prevPosition": 8.26
     },
     {
      "key": "arg",
-     "clicks": 100,
-     "impressions": 3368,
-     "ctr": 0.0297,
-     "position": 21.91,
-     "prevClicks": 56,
-     "prevImpressions": 2474,
-     "prevPosition": 10.26
+     "clicks": 97,
+     "impressions": 3334,
+     "ctr": 0.0291,
+     "position": 21.94,
+     "prevClicks": 59,
+     "prevImpressions": 2449,
+     "prevPosition": 10.41
     },
     {
      "key": "egy",
      "clicks": 97,
-     "impressions": 1574,
-     "ctr": 0.0616,
-     "position": 8.98,
-     "prevClicks": 80,
-     "prevImpressions": 1158,
-     "prevPosition": 9.33
+     "impressions": 1560,
+     "ctr": 0.0622,
+     "position": 8.96,
+     "prevClicks": 79,
+     "prevImpressions": 1117,
+     "prevPosition": 9.43
     },
     {
      "key": "irl",
-     "clicks": 94,
-     "impressions": 2043,
-     "ctr": 0.046,
-     "position": 8.38,
-     "prevClicks": 61,
-     "prevImpressions": 1521,
-     "prevPosition": 7.62
+     "clicks": 93,
+     "impressions": 2004,
+     "ctr": 0.0464,
+     "position": 8.43,
+     "prevClicks": 58,
+     "prevImpressions": 1498,
+     "prevPosition": 7.57
     },
     {
      "key": "sau",
-     "clicks": 78,
-     "impressions": 2156,
+     "clicks": 77,
+     "impressions": 2129,
      "ctr": 0.0362,
-     "position": 11.2,
+     "position": 11.27,
      "prevClicks": 69,
-     "prevImpressions": 1328,
-     "prevPosition": 8.42
+     "prevImpressions": 1317,
+     "prevPosition": 8.37
     },
     {
      "key": "are",
-     "clicks": 76,
-     "impressions": 2216,
-     "ctr": 0.0343,
-     "position": 13.15,
-     "prevClicks": 76,
-     "prevImpressions": 1142,
-     "prevPosition": 7.94
-    },
-    {
-     "key": "bel",
-     "clicks": 72,
-     "impressions": 1744,
-     "ctr": 0.0413,
-     "position": 8.17,
-     "prevClicks": 50,
-     "prevImpressions": 1367,
-     "prevPosition": 8.19
+     "clicks": 75,
+     "impressions": 2180,
+     "ctr": 0.0344,
+     "position": 13.26,
+     "prevClicks": 72,
+     "prevImpressions": 1131,
+     "prevPosition": 7.88
     },
     {
      "key": "ken",
+     "clicks": 72,
+     "impressions": 1904,
+     "ctr": 0.0378,
+     "position": 8.39,
+     "prevClicks": 61,
+     "prevImpressions": 1680,
+     "prevPosition": 6.01
+    },
+    {
+     "key": "bel",
      "clicks": 70,
-     "impressions": 1955,
-     "ctr": 0.0358,
-     "position": 8.3,
-     "prevClicks": 60,
-     "prevImpressions": 1679,
-     "prevPosition": 5.97
+     "impressions": 1707,
+     "ctr": 0.041,
+     "position": 8.18,
+     "prevClicks": 49,
+     "prevImpressions": 1348,
+     "prevPosition": 8.29
     },
     {
      "key": "bgd",
-     "clicks": 68,
-     "impressions": 8122,
-     "ctr": 0.0084,
-     "position": 10.18,
-     "prevClicks": 52,
-     "prevImpressions": 1578,
-     "prevPosition": 13.1
-    },
-    {
-     "key": "grc",
-     "clicks": 67,
-     "impressions": 1552,
-     "ctr": 0.0432,
-     "position": 8.09,
-     "prevClicks": 41,
-     "prevImpressions": 1255,
-     "prevPosition": 8.14
+     "clicks": 69,
+     "impressions": 8052,
+     "ctr": 0.0086,
+     "position": 10.15,
+     "prevClicks": 46,
+     "prevImpressions": 1601,
+     "prevPosition": 13.14
     },
     {
      "key": "jpn",
      "clicks": 67,
-     "impressions": 1421,
-     "ctr": 0.0471,
-     "position": 8.4,
-     "prevClicks": 52,
-     "prevImpressions": 1211,
-     "prevPosition": 8.11
-    },
-    {
-     "key": "mys",
-     "clicks": 64,
-     "impressions": 1846,
-     "ctr": 0.0347,
-     "position": 10.33,
-     "prevClicks": 49,
-     "prevImpressions": 1078,
-     "prevPosition": 9.17
+     "impressions": 1389,
+     "ctr": 0.0482,
+     "position": 8.42,
+     "prevClicks": 50,
+     "prevImpressions": 1201,
+     "prevPosition": 8.18
     },
     {
      "key": "isr",
-     "clicks": 64,
-     "impressions": 1630,
-     "ctr": 0.0393,
-     "position": 11.17,
+     "clicks": 63,
+     "impressions": 1614,
+     "ctr": 0.039,
+     "position": 11.16,
      "prevClicks": 47,
-     "prevImpressions": 906,
-     "prevPosition": 9.41
+     "prevImpressions": 889,
+     "prevPosition": 9.59
     },
     {
-     "key": "rus",
-     "clicks": 61,
-     "impressions": 1979,
-     "ctr": 0.0308,
-     "position": 15.32,
-     "prevClicks": 27,
-     "prevImpressions": 1535,
-     "prevPosition": 13.57
+     "key": "grc",
+     "clicks": 62,
+     "impressions": 1514,
+     "ctr": 0.041,
+     "position": 8.12,
+     "prevClicks": 46,
+     "prevImpressions": 1251,
+     "prevPosition": 8.17
     },
     {
      "key": "dza",
-     "clicks": 58,
-     "impressions": 1221,
-     "ctr": 0.0475,
-     "position": 13.29,
-     "prevClicks": 57,
-     "prevImpressions": 843,
+     "clicks": 62,
+     "impressions": 1219,
+     "ctr": 0.0509,
+     "position": 13.27,
+     "prevClicks": 56,
+     "prevImpressions": 799,
      "prevPosition": 7.5
     },
     {
-     "key": "rou",
-     "clicks": 56,
-     "impressions": 1866,
-     "ctr": 0.03,
-     "position": 8.26,
-     "prevClicks": 56,
-     "prevImpressions": 1298,
-     "prevPosition": 8.69
+     "key": "rus",
+     "clicks": 60,
+     "impressions": 1940,
+     "ctr": 0.0309,
+     "position": 15.11,
+     "prevClicks": 26,
+     "prevImpressions": 1514,
+     "prevPosition": 14.08
     },
     {
-     "key": "dnk",
-     "clicks": 56,
-     "impressions": 1147,
-     "ctr": 0.0488,
-     "position": 8.55,
-     "prevClicks": 23,
-     "prevImpressions": 757,
-     "prevPosition": 7.72
+     "key": "mys",
+     "clicks": 60,
+     "impressions": 1824,
+     "ctr": 0.0329,
+     "position": 10.34,
+     "prevClicks": 51,
+     "prevImpressions": 1060,
+     "prevPosition": 9.4
     },
     {
      "key": "prt",
-     "clicks": 55,
-     "impressions": 1208,
-     "ctr": 0.0455,
-     "position": 8.24,
-     "prevClicks": 35,
-     "prevImpressions": 863,
-     "prevPosition": 7.94
+     "clicks": 60,
+     "impressions": 1203,
+     "ctr": 0.0499,
+     "position": 8.16,
+     "prevClicks": 34,
+     "prevImpressions": 849,
+     "prevPosition": 8.01
+    },
+    {
+     "key": "dnk",
+     "clicks": 57,
+     "impressions": 1122,
+     "ctr": 0.0508,
+     "position": 8.53,
+     "prevClicks": 25,
+     "prevImpressions": 762,
+     "prevPosition": 7.78
     },
     {
      "key": "nga",
      "clicks": 53,
-     "impressions": 2056,
-     "ctr": 0.0258,
-     "position": 6.58,
-     "prevClicks": 56,
-     "prevImpressions": 1817,
-     "prevPosition": 6.06
+     "impressions": 2001,
+     "ctr": 0.0265,
+     "position": 6.57,
+     "prevClicks": 55,
+     "prevImpressions": 1805,
+     "prevPosition": 6.04
+    },
+    {
+     "key": "rou",
+     "clicks": 50,
+     "impressions": 1842,
+     "ctr": 0.0271,
+     "position": 8.32,
+     "prevClicks": 62,
+     "prevImpressions": 1288,
+     "prevPosition": 8.67
     },
     {
      "key": "mar",
-     "clicks": 47,
-     "impressions": 1876,
-     "ctr": 0.0251,
-     "position": 20.38,
-     "prevClicks": 54,
-     "prevImpressions": 671,
-     "prevPosition": 7.58
+     "clicks": 48,
+     "impressions": 1837,
+     "ctr": 0.0261,
+     "position": 20.63,
+     "prevClicks": 51,
+     "prevImpressions": 686,
+     "prevPosition": 7.64
     },
     {
      "key": "fin",
-     "clicks": 47,
-     "impressions": 893,
-     "ctr": 0.0526,
+     "clicks": 48,
+     "impressions": 867,
+     "ctr": 0.0554,
      "position": 8.96,
      "prevClicks": 33,
      "prevImpressions": 862,
-     "prevPosition": 7.68
+     "prevPosition": 7.57
     },
     {
      "key": "nzl",
-     "clicks": 46,
-     "impressions": 1694,
-     "ctr": 0.0272,
+     "clicks": 47,
+     "impressions": 1667,
+     "ctr": 0.0282,
      "position": 9.71,
      "prevClicks": 29,
-     "prevImpressions": 944,
-     "prevPosition": 8.86
-    },
-    {
-     "key": "che",
-     "clicks": 46,
-     "impressions": 927,
-     "ctr": 0.0496,
-     "position": 8.55,
-     "prevClicks": 27,
-     "prevImpressions": 801,
-     "prevPosition": 10.2
+     "prevImpressions": 946,
+     "prevPosition": 8.92
     },
     {
      "key": "vnm",
-     "clicks": 45,
-     "impressions": 2512,
-     "ctr": 0.0179,
-     "position": 20.7,
-     "prevClicks": 27,
-     "prevImpressions": 705,
-     "prevPosition": 10.15
+     "clicks": 46,
+     "impressions": 2499,
+     "ctr": 0.0184,
+     "position": 20.74,
+     "prevClicks": 28,
+     "prevImpressions": 700,
+     "prevPosition": 10.39
     },
     {
      "key": "chl",
+     "clicks": 46,
+     "impressions": 1532,
+     "ctr": 0.03,
+     "position": 14.56,
+     "prevClicks": 12,
+     "prevImpressions": 714,
+     "prevPosition": 9.76
+    },
+    {
+     "key": "che",
      "clicks": 45,
-     "impressions": 1547,
-     "ctr": 0.0291,
-     "position": 14.58,
-     "prevClicks": 13,
-     "prevImpressions": 726,
-     "prevPosition": 9.6
+     "impressions": 900,
+     "ctr": 0.05,
+     "position": 8.61,
+     "prevClicks": 27,
+     "prevImpressions": 783,
+     "prevPosition": 10.43
     },
     {
      "key": "irq",
-     "clicks": 45,
-     "impressions": 919,
-     "ctr": 0.049,
-     "position": 9.07,
-     "prevClicks": 21,
-     "prevImpressions": 545,
-     "prevPosition": 9.28
+     "clicks": 44,
+     "impressions": 913,
+     "ctr": 0.0482,
+     "position": 9.06,
+     "prevClicks": 23,
+     "prevImpressions": 533,
+     "prevPosition": 9.32
     },
     {
      "key": "aut",
      "clicks": 43,
-     "impressions": 1289,
-     "ctr": 0.0334,
-     "position": 7.85,
+     "impressions": 1280,
+     "ctr": 0.0336,
+     "position": 7.75,
      "prevClicks": 19,
-     "prevImpressions": 673,
-     "prevPosition": 9.25
+     "prevImpressions": 645,
+     "prevPosition": 9.47
     },
     {
      "key": "ukr",
      "clicks": 42,
-     "impressions": 1077,
-     "ctr": 0.039,
-     "position": 12.66,
-     "prevClicks": 20,
-     "prevImpressions": 970,
-     "prevPosition": 10.83
+     "impressions": 1060,
+     "ctr": 0.0396,
+     "position": 12.64,
+     "prevClicks": 19,
+     "prevImpressions": 947,
+     "prevPosition": 10.78
     },
     {
      "key": "tha",
      "clicks": 41,
-     "impressions": 1255,
-     "ctr": 0.0327,
-     "position": 9.34,
-     "prevClicks": 23,
-     "prevImpressions": 909,
-     "prevPosition": 9.17
+     "impressions": 1234,
+     "ctr": 0.0332,
+     "position": 9.42,
+     "prevClicks": 25,
+     "prevImpressions": 901,
+     "prevPosition": 8.97
     },
     {
      "key": "cze",
      "clicks": 37,
-     "impressions": 706,
-     "ctr": 0.0524,
-     "position": 8.88,
-     "prevClicks": 30,
-     "prevImpressions": 539,
-     "prevPosition": 8.17
+     "impressions": 697,
+     "ctr": 0.0531,
+     "position": 8.91,
+     "prevClicks": 29,
+     "prevImpressions": 528,
+     "prevPosition": 8.31
+    },
+    {
+     "key": "hrv",
+     "clicks": 37,
+     "impressions": 653,
+     "ctr": 0.0567,
+     "position": 7.19,
+     "prevClicks": 15,
+     "prevImpressions": 518,
+     "prevPosition": 6.53
     },
     {
      "key": "nor",
      "clicks": 36,
-     "impressions": 989,
-     "ctr": 0.0364,
-     "position": 8.83,
-     "prevClicks": 29,
-     "prevImpressions": 727,
-     "prevPosition": 7.48
-    },
-    {
-     "key": "hrv",
-     "clicks": 36,
-     "impressions": 662,
-     "ctr": 0.0544,
-     "position": 7.1,
-     "prevClicks": 15,
-     "prevImpressions": 518,
-     "prevPosition": 6.58
+     "impressions": 977,
+     "ctr": 0.0368,
+     "position": 8.8,
+     "prevClicks": 25,
+     "prevImpressions": 698,
+     "prevPosition": 7.35
     },
     {
      "key": "sgp",
-     "clicks": 35,
-     "impressions": 1337,
-     "ctr": 0.0262,
-     "position": 9.39,
-     "prevClicks": 25,
-     "prevImpressions": 839,
-     "prevPosition": 9.71
+     "clicks": 34,
+     "impressions": 1313,
+     "ctr": 0.0259,
+     "position": 9.46,
+     "prevClicks": 26,
+     "prevImpressions": 846,
+     "prevPosition": 9.47
     },
     {
      "key": "per",
      "clicks": 33,
-     "impressions": 1488,
-     "ctr": 0.0222,
-     "position": 13.43,
-     "prevClicks": 14,
-     "prevImpressions": 721,
-     "prevPosition": 8.57
-    },
-    {
-     "key": "npl",
-     "clicks": 31,
-     "impressions": 920,
-     "ctr": 0.0337,
-     "position": 10.36,
-     "prevClicks": 26,
-     "prevImpressions": 496,
-     "prevPosition": 7.52
+     "impressions": 1459,
+     "ctr": 0.0226,
+     "position": 13.47,
+     "prevClicks": 15,
+     "prevImpressions": 729,
+     "prevPosition": 8.76
     },
     {
      "key": "srb",
      "clicks": 31,
-     "impressions": 842,
-     "ctr": 0.0368,
-     "position": 8.64,
-     "prevClicks": 20,
-     "prevImpressions": 505,
-     "prevPosition": 7.76
+     "impressions": 840,
+     "ctr": 0.0369,
+     "position": 8.79,
+     "prevClicks": 21,
+     "prevImpressions": 492,
+     "prevPosition": 7.77
     },
     {
-     "key": "tza",
+     "key": "npl",
      "clicks": 30,
-     "impressions": 1193,
-     "ctr": 0.0251,
-     "position": 6.88,
-     "prevClicks": 36,
-     "prevImpressions": 1107,
-     "prevPosition": 5.14
-    },
-    {
-     "key": "col",
-     "clicks": 29,
-     "impressions": 1655,
-     "ctr": 0.0175,
-     "position": 19.62,
-     "prevClicks": 18,
-     "prevImpressions": 839,
-     "prevPosition": 8.98
-    },
-    {
-     "key": "kor",
-     "clicks": 29,
-     "impressions": 1286,
-     "ctr": 0.0226,
-     "position": 9.35,
-     "prevClicks": 24,
-     "prevImpressions": 824,
-     "prevPosition": 9.13
+     "impressions": 908,
+     "ctr": 0.033,
+     "position": 10.33,
+     "prevClicks": 23,
+     "prevImpressions": 485,
+     "prevPosition": 7.44
     },
     {
      "key": "uga",
-     "clicks": 29,
-     "impressions": 813,
-     "ctr": 0.0357,
-     "position": 6.75,
-     "prevClicks": 19,
-     "prevImpressions": 585,
-     "prevPosition": 5.72
+     "clicks": 30,
+     "impressions": 796,
+     "ctr": 0.0377,
+     "position": 6.67,
+     "prevClicks": 17,
+     "prevImpressions": 591,
+     "prevPosition": 5.88
+    },
+    {
+     "key": "col",
+     "clicks": 28,
+     "impressions": 1648,
+     "ctr": 0.017,
+     "position": 19.61,
+     "prevClicks": 18,
+     "prevImpressions": 837,
+     "prevPosition": 9.08
+    },
+    {
+     "key": "kor",
+     "clicks": 28,
+     "impressions": 1260,
+     "ctr": 0.0222,
+     "position": 9.27,
+     "prevClicks": 25,
+     "prevImpressions": 834,
+     "prevPosition": 9.23
+    },
+    {
+     "key": "tza",
+     "clicks": 28,
+     "impressions": 1162,
+     "ctr": 0.0241,
+     "position": 6.85,
+     "prevClicks": 37,
+     "prevImpressions": 1097,
+     "prevPosition": 5.26
     }
    ],
    "devices": [
     {
      "key": "MOBILE",
-     "clicks": 5420,
-     "impressions": 153697,
-     "ctr": 0.0353,
-     "position": 11.35,
-     "prevClicks": 3607,
-     "prevImpressions": 100762,
-     "prevPosition": 8.02
+     "clicks": 5369,
+     "impressions": 151152,
+     "ctr": 0.0355,
+     "position": 11.41,
+     "prevClicks": 3621,
+     "prevImpressions": 99697,
+     "prevPosition": 8.04
     },
     {
      "key": "DESKTOP",
-     "clicks": 5020,
-     "impressions": 169522,
-     "ctr": 0.0296,
-     "position": 10.13,
-     "prevClicks": 3492,
-     "prevImpressions": 123767,
-     "prevPosition": 10.47
+     "clicks": 4968,
+     "impressions": 166825,
+     "ctr": 0.0298,
+     "position": 10.1,
+     "prevClicks": 3516,
+     "prevImpressions": 122220,
+     "prevPosition": 10.56
     },
     {
      "key": "TABLET",
-     "clicks": 719,
-     "impressions": 11487,
-     "ctr": 0.0626,
-     "position": 7.4,
-     "prevClicks": 379,
-     "prevImpressions": 8476,
-     "prevPosition": 7.27
+     "clicks": 716,
+     "impressions": 11196,
+     "ctr": 0.064,
+     "position": 7.41,
+     "prevClicks": 377,
+     "prevImpressions": 8496,
+     "prevPosition": 7.24
     }
    ],
    "sitemaps": [
@@ -10479,21 +10482,30 @@
    "indexedShare": 0.967,
    "byState": {
     "Submitted and indexed": 145,
-    "Crawled - currently not indexed": 4,
-    "URL is unknown to Google": 1
+    "URL is unknown to Google": 3,
+    "Discovered - currently not indexed": 1,
+    "Crawled - currently not indexed": 1
    },
    "faults": [],
    "examples": [
     {
-     "url": "https://archivewatch.org/item/1940-06-19_Queen_Lauds_Soldierettes/",
-     "state": "Crawled - currently not indexed",
+     "url": "https://archivewatch.org/item/Pa2117Indust/",
+     "state": "Discovered - currently not indexed",
      "verdict": "NEUTRAL",
-     "lastCrawl": "2026-10-21T17:02:07Z",
-     "fetch": "SUCCESSFUL",
-     "googleCanonical": "https://archivewatch.org/item/1940-06-19_Queen_Lauds_Soldierettes/"
+     "lastCrawl": null,
+     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+     "googleCanonical": null
     },
     {
-     "url": "https://archivewatch.org/item/SVS-2349/",
+     "url": "https://archivewatch.org/item/JI2zQpANMnz2LoIYGhWe9Ajly75DX3/",
+     "state": "Crawled - currently not indexed",
+     "verdict": "NEUTRAL",
+     "lastCrawl": "2026-11-08T17:35:47Z",
+     "fetch": "SUCCESSFUL",
+     "googleCanonical": "https://archivewatch.org/item/JI2zQpANMnz2LoIYGhWe9Ajly75DX3/"
+    },
+    {
+     "url": "https://archivewatch.org/item/6118_Inside_Russia_Moscow_and_Leningrad_01_45_44_15/",
      "state": "URL is unknown to Google",
      "verdict": "NEUTRAL",
      "lastCrawl": null,
@@ -10501,28 +10513,20 @@
      "googleCanonical": null
     },
     {
-     "url": "https://archivewatch.org/item/68-10-13-3-03-the-beatles-bill-medley-barbara-feldon/",
-     "state": "Crawled - currently not indexed",
+     "url": "https://archivewatch.org/item/204789_Ziegler_Collection_000047/",
+     "state": "URL is unknown to Google",
      "verdict": "NEUTRAL",
-     "lastCrawl": "2026-10-06T04:03:16Z",
-     "fetch": "SUCCESSFUL",
-     "googleCanonical": "https://archivewatch.org/item/68-10-13-3-03-the-beatles-bill-medley-barbara-feldon/"
+     "lastCrawl": null,
+     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+     "googleCanonical": null
     },
     {
-     "url": "https://archivewatch.org/item/gov.archives.arc.43302.1/",
-     "state": "Crawled - currently not indexed",
+     "url": "https://archivewatch.org/item/fc-fc-4797/",
+     "state": "URL is unknown to Google",
      "verdict": "NEUTRAL",
-     "lastCrawl": "2026-10-20T03:45:15Z",
-     "fetch": "SUCCESSFUL",
-     "googleCanonical": "https://archivewatch.org/item/gov.archives.arc.43302.1/"
-    },
-    {
-     "url": "https://archivewatch.org/item/QOD8h9gsoi5BscBcQn0IafRFntdOJS/",
-     "state": "Crawled - currently not indexed",
-     "verdict": "NEUTRAL",
-     "lastCrawl": "2026-12-02T04:07:00Z",
-     "fetch": "SUCCESSFUL",
-     "googleCanonical": "https://archivewatch.org/item/QOD8h9gsoi5BscBcQn0IafRFntdOJS/"
+     "lastCrawl": null,
+     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+     "googleCanonical": null
     }
    ],
    "since": "2026-09-25"
@@ -10968,30 +10972,42 @@
      "date": "2026-12-21",
      "rooms": 0,
      "guests": 0
+    },
+    {
+     "date": "2026-12-22",
+     "rooms": 0,
+     "guests": 0
     }
    ],
    "roomsSince": "2026-09-25",
    "youtubeDaily": [
     {
-     "date": "2026-09-23",
-     "calls": 243,
-     "errors": 2,
-     "units": 1344,
+     "date": "2026-09-24",
+     "calls": 1823,
+     "errors": 3,
+     "units": 10152,
+     "lives": 13
+    },
+    {
+     "date": "2026-09-25",
+     "calls": 172,
+     "errors": 0,
+     "units": 936,
      "lives": 2
     },
     {
-     "date": "2026-09-24",
-     "calls": 1810,
-     "errors": 3,
-     "units": 9998,
-     "lives": 14
+     "date": "2026-09-26",
+     "calls": 139,
+     "errors": 0,
+     "units": 728,
+     "lives": 1
     },
     {
-     "date": "2026-09-26",
-     "calls": 262,
+     "date": "2026-09-27",
+     "calls": 123,
      "errors": 0,
-     "units": 2174,
-     "lives": 5
+     "units": 1446,
+     "lives": 4
     },
     {
      "date": "2026-10-01",
@@ -11015,44 +11031,44 @@
      "units": 10490
     },
     "LiveBroadcast.Bind": {
-     "calls": 24,
+     "calls": 23,
      "errors": 1,
-     "units": 1200
+     "units": 1150
     },
     "LiveBroadcast.Insert": {
-     "calls": 24,
+     "calls": 23,
      "errors": 0,
-     "units": 1200
+     "units": 1150
     },
     "LiveStream.Insert": {
-     "calls": 24,
+     "calls": 23,
      "errors": 0,
-     "units": 1200
+     "units": 1150
     },
     "LiveBroadcast.Transition": {
-     "calls": 23,
-     "errors": 2,
-     "units": 1150
+     "calls": 22,
+     "errors": 1,
+     "units": 1100
     },
     "Thumbnail.Set": {
      "calls": 14,
      "errors": 0,
      "units": 700
     },
-    "Channel.List": {
-     "calls": 475,
-     "errors": 0,
-     "units": 475
-    },
     "LiveChatMessage.Insert": {
      "calls": 9,
      "errors": 0,
      "units": 450
     },
+    "Channel.List": {
+     "calls": 443,
+     "errors": 0,
+     "units": 443
+    },
     "LiveBroadcast.List": {
-     "calls": 299,
-     "errors": 1,
-     "units": 299
+     "calls": 277,
+     "errors": 0,
+     "units": 277
     },
     "Video.List": {
      "calls": 202,
@@ -11079,31 +11095,30 @@
    "livesNote": "YouTube sign-in shows only",
    "daily": [
     {
-     "date": "2026-09-23",
-     "lives": 2,
-     "units": 1344
-    },
-    {
      "date": "2026-09-24",
-     "lives": 14,
-     "units": 9998
+     "lives": 13,
+     "units": 10152
     },
     {
      "date": "2026-09-25",
      "rooms": 1,
-     "guests": 1
+     "guests": 1,
+     "lives": 2,
+     "units": 936
     },
     {
      "date": "2026-09-26",
      "rooms": 12,
      "guests": 10,
-     "lives": 5,
-     "units": 2174
+     "lives": 1,
+     "units": 728
     },
     {
      "date": "2026-09-27",
      "rooms": 0,
-     "guests": 0
+     "guests": 0,
+     "lives": 4,
+     "units": 1446
     },
     {
      "date": "2026-09-28",
@@ -11531,6 +11546,11 @@
     },
     {
      "date": "2026-12-21",
+     "rooms": 0,
+     "guests": 0
+    },
+    {
+     "date": "2026-12-22",
      "rooms": 0,
      "guests": 0
     }
@@ -12124,24 +12144,31 @@
     },
     {
      "date": "2026-12-21",
-     "signin": 74,
+     "signin": 87,
      "play": 11,
-     "channel": 123,
-     "mcp": 53
+     "channel": 138,
+     "mcp": 99
+    },
+    {
+     "date": "2026-12-22",
+     "signin": 5,
+     "play": 3,
+     "channel": 1,
+     "mcp": 0
     }
    ],
    "since": "2026-09-27",
    "last28": {
-    "signin": 4015,
-    "play": 5924,
-    "channel": 24591,
-    "mcp": 282
+    "signin": 3975,
+    "play": 5926,
+    "channel": 21302,
+    "mcp": 315
    },
    "prev28": {
-    "signin": 1333,
-    "play": 1158,
-    "channel": 43098,
-    "mcp": 57
+    "signin": 1319,
+    "play": 1046,
+    "channel": 46253,
+    "mcp": 70
    }
   }
  },
@@ -12155,8 +12182,33 @@
   "clones14d": null,
   "url": "https://github.com/bhwilkoff/Archive-Watch"
  },
- "asks": [],
+ "asks": [
+  {
+   "kind": "review",
+   "who": "An-AppStore-user",
+   "where": "App Store",
+   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
+   "date": "2026-12-20T11:21:13-08:00",
+   "text": "And my last two reasons why this is the best app ever: one, I don’t need to make an account so that is amazing on its own and second this basically cured my doom scrolling, Instead of scrolling whenever I have free time I play one of the movies on my playlist…"
+  }
+ ],
  "loves": [
+  {
+   "kind": "review",
+   "who": "An-AppStore-user",
+   "where": "App Store",
+   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
+   "date": "2026-12-20T11:21:13-08:00",
+   "text": "The best app ever!"
+  },
+  {
+   "kind": "review",
+   "who": "An-AppStore-user",
+   "where": "App Store",
+   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
+   "date": "2026-12-20T11:21:13-08:00",
+   "text": "I don’t usually review anything but this is amazing so I have to.I very much enjoy old films especially those old Hercules ones and westerns( you should watch Hercules unchained it is a masterpiece) and this has like almost all of them!"
+  },
   {
    "kind": "review",
    "who": "Mealsotoo22222222",
@@ -12226,222 +12278,222 @@
   "apple_stores": {
    "ok": true,
    "note": "3 Apple platform(s)",
-   "at": "2026-12-21T17:57:49+00:00"
+   "at": "2026-12-22T02:07:59+00:00"
   },
   "apple_reviews": {
    "ok": true,
-   "note": "8 review(s)",
-   "at": "2026-12-21T17:57:49+00:00"
+   "note": "9 review(s)",
+   "at": "2026-12-22T02:07:59+00:00"
   },
   "apple_rating": {
    "ok": true,
-   "note": "4.36364 from 11",
-   "at": "2026-12-21T17:57:49+00:00"
+   "note": "4.41667 from 12",
+   "at": "2026-12-22T02:07:59+00:00"
   },
   "apple_performance": {
    "ok": true,
    "note": "Apple has not aggregated enough device data yet",
-   "at": "2026-12-21T17:57:50+00:00"
+   "at": "2026-12-22T02:08:00+00:00"
   },
   "apple_downloads": {
    "ok": true,
-   "note": "1604 first-time download(s) over 31 day(s), 4 device type(s), 108 country/countries; skipped 9388 unit(s) across 2 other product type(s)",
-   "at": "2026-12-21T17:58:19+00:00"
+   "note": "1576 first-time download(s) over 30 day(s), 4 device type(s), 108 country/countries; skipped 9360 unit(s) across 2 other product type(s)",
+   "at": "2026-12-22T02:08:26+00:00"
   },
   "play_stores": {
    "ok": true,
    "note": "3 track(s)",
-   "at": "2026-12-21T17:58:21+00:00"
+   "at": "2026-12-22T02:08:27+00:00"
   },
   "play_reviews": {
    "ok": true,
    "note": "2 review(s) in Play's 7-day window",
-   "at": "2026-12-21T17:58:21+00:00"
+   "at": "2026-12-22T02:08:28+00:00"
   },
   "play_vitals": {
    "ok": true,
    "note": "crashRate=0.00111, anrRate=0.01444",
-   "at": "2026-12-21T17:58:22+00:00"
+   "at": "2026-12-22T02:08:30+00:00"
   },
   "play_crashes": {
    "ok": true,
    "note": "20 cluster(s), 0 still on build 75",
-   "at": "2026-12-21T17:58:48+00:00"
+   "at": "2026-12-22T02:09:00+00:00"
   },
   "play_users": {
    "ok": true,
    "note": "27 day(s) of users, 5 dimension(s)",
-   "at": "2026-12-21T17:58:51+00:00"
+   "at": "2026-12-22T02:09:04+00:00"
   },
   "play_reports": {
    "ok": true,
-   "note": "2449 install(s) over 28 day(s) to 2026-12-17 (4d behind — Play's normal reporting lag), 7 report(s)",
-   "at": "2026-12-21T17:58:57+00:00"
+   "note": "2449 install(s) over 28 day(s) to 2026-12-17 (5d behind — Play's normal reporting lag), 7 report(s)",
+   "at": "2026-12-22T02:09:13+00:00"
   },
   "play_daily_exports": {
    "ok": true,
-   "note": "ratings: 79 day(s) to 2026-12-18, crashes: 52 day(s) to 2026-12-19",
-   "at": "2026-12-21T17:58:59+00:00"
+   "note": "ratings: 80 day(s) to 2026-12-19, crashes: 53 day(s) to 2026-12-20",
+   "at": "2026-12-22T02:09:15+00:00"
   },
   "play_rating": {
    "ok": true,
-   "note": "4.11 from an uncounted number of rating(s), via Play's daily export to 2026-12-18",
-   "at": "2026-12-21T17:58:59+00:00"
+   "note": "4.2 from an uncounted number of rating(s), via Play's daily export to 2026-12-19",
+   "at": "2026-12-22T02:09:15+00:00"
   },
   "play_acquisition": {
    "ok": true,
    "note": "1977 acquisition(s) from 3874 visitor(s) to 2026-12-15, 51% conversion",
-   "at": "2026-12-21T17:59:00+00:00"
+   "at": "2026-12-22T02:09:18+00:00"
   },
   "play_listing_manual": {
    "ok": true,
    "note": "1180 install click(s) to 2026-10-03, read by hand on 2026-10-07",
-   "at": "2026-12-21T17:59:00+00:00"
+   "at": "2026-12-22T02:09:18+00:00"
   },
   "amazon_vitals": {
    "ok": true,
    "note": "3 metric set(s) with data, 0 empty",
-   "at": "2026-12-21T17:59:02+00:00"
+   "at": "2026-12-22T02:09:20+00:00"
   },
   "amazon_installs": {
    "ok": true,
    "note": "88 install(s) across 2 month(s), 12 countries",
-   "at": "2026-12-21T17:59:02+00:00"
+   "at": "2026-12-22T02:09:21+00:00"
   },
   "amazon_live": {
    "ok": true,
    "note": "versionCode 75 is live on Fire TV",
-   "at": "2026-12-21T17:59:14+00:00"
+   "at": "2026-12-22T02:09:33+00:00"
   },
   "roku_engagement": {
    "ok": true,
-   "note": "2 drop(s), 8 day(s), 16 tile(s) from 2 report(s) [App Engagement, App Health]",
-   "at": "2026-12-21T17:59:15+00:00"
+   "note": "no delivery waiting — the schedule fires daily at 06:00, so this is normal between runs",
+   "at": "2026-12-22T02:09:33+00:00"
   },
   "manual_stores": {
    "ok": true,
    "note": "5 declared store(s), 2 version(s) read rather than declared",
-   "at": "2026-12-21T17:59:15+00:00"
+   "at": "2026-12-22T02:09:34+00:00"
   },
   "social_program": {
    "ok": true,
-   "note": "565 post(s) across 5 platform(s), 306 measured",
-   "at": "2026-12-21T17:59:15+00:00"
+   "note": "568 post(s) across 5 platform(s), 309 measured",
+   "at": "2026-12-22T02:09:34+00:00"
   },
   "social_reach": {
    "ok": true,
    "note": "bluesky=59, mastodon=0, instagram=1",
-   "at": "2026-12-21T17:59:16+00:00"
+   "at": "2026-12-22T02:09:35+00:00"
   },
   "social_replies": {
    "ok": true,
    "note": "2 reply/mention notification(s)",
-   "at": "2026-12-21T17:59:16+00:00"
+   "at": "2026-12-22T02:09:36+00:00"
   },
   "social_liveness": {
    "ok": true,
-   "note": "68 live, 0 deleted, 52 could not be checked",
-   "at": "2026-12-21T17:59:43+00:00"
+   "note": "70 live, 0 deleted, 50 could not be checked",
+   "at": "2026-12-22T02:09:46+00:00"
   },
   "youtube_channel": {
    "ok": true,
    "note": "stats need youtube.readonly (the token is upload-only, by design), 0 comment(s)",
-   "at": "2026-12-21T17:59:44+00:00"
+   "at": "2026-12-22T02:09:48+00:00"
   },
   "mentions_reddit": {
    "ok": false,
    "note": "HTTP Error 404: Not Found",
-   "at": "2026-12-21T17:59:44+00:00"
+   "at": "2026-12-22T02:09:48+00:00"
   },
   "mentions_hn": {
    "ok": true,
    "note": "0 kept of 0",
-   "at": "2026-12-21T17:59:44+00:00"
+   "at": "2026-12-22T02:09:48+00:00"
   },
   "mentions_lemmy": {
    "ok": true,
    "note": "0 kept",
-   "at": "2026-12-21T17:59:47+00:00"
+   "at": "2026-12-22T02:09:50+00:00"
   },
   "mentions_news": {
    "ok": true,
    "note": "0 kept",
-   "at": "2026-12-21T17:59:47+00:00"
+   "at": "2026-12-22T02:09:50+00:00"
   },
   "mentions_bluesky": {
    "ok": true,
    "note": "4 kept",
-   "at": "2026-12-21T17:59:48+00:00"
+   "at": "2026-12-22T02:09:52+00:00"
   },
   "mentions_mastodon": {
    "ok": true,
    "note": "1 kept",
-   "at": "2026-12-21T17:59:55+00:00"
+   "at": "2026-12-22T02:09:58+00:00"
   },
   "github": {
    "ok": true,
    "note": "2 star(s), 3 open issue(s), 2 from outside",
-   "at": "2026-12-21T17:59:56+00:00"
+   "at": "2026-12-22T02:10:01+00:00"
   },
   "workflows": {
    "ok": true,
    "note": "0 finding(s), 0 urgent",
-   "at": "2026-12-21T18:01:04+00:00"
+   "at": "2026-12-22T02:11:41+00:00"
   },
   "catalog": {
    "ok": true,
    "note": "43169 items, schema 18",
-   "at": "2026-12-21T18:01:05+00:00"
+   "at": "2026-12-22T02:11:42+00:00"
   },
   "web_usage": {
    "ok": true,
-   "note": "393791 route view(s) and 120419 visit(s) over 91 day(s), 14 surface(s)",
-   "at": "2026-12-21T18:01:05+00:00"
+   "note": "391768 route view(s) and 119568 visit(s) over 91 day(s), 14 surface(s)",
+   "at": "2026-12-22T02:11:42+00:00"
   },
   "web_titles": {
    "ok": true,
-   "note": "12430 film(s) played, 16295 opened, over 91 day(s)",
-   "at": "2026-12-21T18:01:28+00:00"
+   "note": "12415 film(s) played, 16198 opened, over 91 day(s)",
+   "at": "2026-12-22T02:11:57+00:00"
   },
   "search_console": {
    "ok": true,
-   "note": "11159 clicks / 334706 impressions in 28 days to 2026-12-19 (prior 28: 7478 / 233005)",
-   "at": "2026-12-21T18:01:32+00:00"
+   "note": "11053 clicks / 329173 impressions in 28 days to 2026-12-20 (prior 28: 7514 / 230413)",
+   "at": "2026-12-22T02:12:00+00:00"
   },
   "search_index": {
    "ok": true,
    "note": "145/150 sampled film pages indexed of 43,169 published; 0 technical fault(s)",
-   "at": "2026-12-21T18:03:37+00:00"
+   "at": "2026-12-22T02:14:02+00:00"
   },
   "together_rooms": {
    "ok": true,
    "note": "38 room(s), 41 guest join(s) since the tally began",
-   "at": "2026-12-21T18:03:37+00:00"
+   "at": "2026-12-22T02:14:02+00:00"
   },
   "youtube_usage": {
    "ok": true,
-   "note": "24 YouTube broadcast(s) in 90 days; peak quota day 9,998/10,000 units",
-   "at": "2026-12-21T18:03:39+00:00"
+   "note": "23 YouTube broadcast(s) in 90 days; peak quota day 10,152/10,000 units",
+   "at": "2026-12-22T02:14:03+00:00"
   },
   "together_summary": {
    "ok": true,
    "note": "28 days: {'rooms': 6, 'guests': 6, 'lives': 0}",
-   "at": "2026-12-21T18:03:39+00:00"
+   "at": "2026-12-22T02:14:03+00:00"
   },
   "feeds_usage": {
    "ok": true,
-   "note": "28 days: 4015 player sign-in(s), 5924 play(s), 24591 channel tune(s), 282 assistant call(s)",
-   "at": "2026-12-21T18:03:39+00:00"
+   "note": "28 days: 3975 player sign-in(s), 5926 play(s), 21302 channel tune(s), 315 assistant call(s)",
+   "at": "2026-12-22T02:14:04+00:00"
   },
   "distribution": {
    "ok": true,
-   "note": "App Store: 8 rated, Google Play: 2 rated",
-   "at": "2026-12-21T18:03:39+00:00"
+   "note": "App Store: 9 rated, Google Play: 2 rated",
+   "at": "2026-12-22T02:14:04+00:00"
   },
   "asks": {
    "ok": true,
-   "note": "0 request(s), 8 bit(s) of praise",
-   "at": "2026-12-21T18:03:39+00:00"
+   "note": "1 request(s), 10 bit(s) of praise",
+   "at": "2026-12-22T02:14:04+00:00"
   }
  },
  "_apply": true,
@@ -14287,10 +14339,28 @@
    "filmPagesIndexed": 0.967,
    "searchClicks28d": 11159,
    "urgent": 0
+  },
+  {
+   "date": "2026-12-22",
+   "appleRating": 4.41667,
+   "appleRatings": 12,
+   "playRating": 4.2,
+   "playRatings": null,
+   "reviews": 15,
+   "mentions": 16,
+   "posts": 120,
+   "likes": 3,
+   "followers": 60,
+   "stars": 2,
+   "views14d": null,
+   "catalogItems": 43169,
+   "filmPagesIndexed": 0.967,
+   "searchClicks28d": 11053,
+   "urgent": 0
   }
  ],
- "generatedAt": "2026-12-21T18:03:39+00:00",
- "repoVersion": "1.52.23",
- "repoBuild": "2250",
+ "generatedAt": "2026-12-22T02:14:04+00:00",
+ "repoVersion": "1.52.24",
+ "repoBuild": "2251",
  "_": "Written by tools/pulse_collect.py. `history` is the series and is append-only per day; everything else is the latest reading. A source that could not answer says so in `sources` — never assume a zero."
 }
