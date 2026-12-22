@@ -73,6 +73,9 @@ struct RootView: View {
     @State private var devChannelItems: [Catalog.Item] = []
     @State private var showDevChannel = false
     @State private var showCaptionDiag = false
+    /// tvOS-DESIGN §2.1a: false until the shell is on screen. A path set on a tab's NavigationStack before the
+    /// launch-focus host appeared left Home in the focus tree under the pushed page, so launch links and doors wait.
+    @State private var shellReady = false
     #if DEBUG
     /// Harness door: AW_IDLE=<seconds> turns the idle screensaver on, that soon.
     private static let idleDoor = ProcessInfo.processInfo.environment["AW_IDLE"].flatMap(Int.init)
@@ -104,6 +107,7 @@ struct RootView: View {
         // Siri / Shortcuts requests (Decision 015). Handle one set before
         // we appeared (cold launch via "Hey Siri…") and any set while live.
         .task { handleIntent(inbox.request) }
+        .onChange(of: shellReady) { _, _ in handleIntent(inbox.request) }
         // DEBUG door for MOVING THE TOKEN between Google accounts/channels.
         //
         // Google offers its Brand Account chooser only at CONSENT, and an app
@@ -189,7 +193,8 @@ struct RootView: View {
         // playback, which is how the Top Shelf's Play route is exercised on a
         // simulator (`simctl openurl` raises a system "Open in…?" prompt that
         // needs a Simulator GUI to dismiss). Both unset in production (no-op).
-        .task {
+        .task(id: shellReady) {
+            guard shellReady else { return }
             // `AW_START_TAB=<tab>` lands directly on a tab, the tvOS twin of the
             // macOS hook. Verifying a Library change otherwise means driving the
             // sidebar blind over the remote, and the standing rule here is that
@@ -264,8 +269,8 @@ struct RootView: View {
         // Screenshot/dev affordance: `AW_START_MODE=kids|party|saver` lands on that
         // immersive tab once the catalog is ready (`saver` also opens the running
         // screensaver directly). Unset in production (no-op).
-        .task {
-            guard let m = ProcessInfo.processInfo.environment["AW_START_MODE"] else { return }
+        .task(id: shellReady) {
+            guard shellReady, let m = ProcessInfo.processInfo.environment["AW_START_MODE"] else { return }
             let route: ModeRoute? = ["kids": .cartoons, "party": .party, "saver": .saver][m]
             guard let route else { return }
             for _ in 0..<150 {
@@ -326,9 +331,9 @@ struct RootView: View {
     /// AW_LAUNCH_FOCUS=system (measurement only) leaves the bare TabView, the negative control.
     @ViewBuilder private var shell: some View {
         if LaunchDiag.systemSidebar {
-            tabs
+            tabs.onAppear { shellReady = true }
         } else {
-            SidebarLaunchFocusHost { tabs }.ignoresSafeArea()
+            SidebarLaunchFocusHost(onAppear: { shellReady = true }) { tabs }.ignoresSafeArea()
         }
     }
 
@@ -342,7 +347,7 @@ struct RootView: View {
 
     /// Route a Siri/Shortcuts request into the live navigation state.
     private func handleIntent(_ request: IntentInbox.Request?) {
-        guard let request else { return }
+        guard shellReady, let request else { return }
         switch request {
         case .surprise:
             router.surprisePath = NavigationPath()
@@ -586,13 +591,17 @@ nonisolated enum LaunchDiag {
 /// update. Focus in the content collapses the sidebar into its pill, and the anchor hands focus to Home's default.
 struct SidebarLaunchFocusHost<Content: View>: UIViewControllerRepresentable {
     @Environment(\.self) private var environment
+    let onAppear: () -> Void
     @ViewBuilder let content: () -> Content
 
     func makeUIViewController(context: Context) -> SidebarLaunchFocusController {
-        SidebarLaunchFocusController(rootView: root())
+        let controller = SidebarLaunchFocusController(rootView: root())
+        controller.onAppear = onAppear
+        return controller
     }
 
     func updateUIViewController(_ controller: SidebarLaunchFocusController, context: Context) {
+        controller.onAppear = onAppear
         controller.rootView = root()
     }
 
@@ -612,6 +621,12 @@ final class SidebarLaunchFocusController: UIHostingController<AnyView> {
     private var observer: (any NSObjectProtocol)?
     private var retries: Task<Void, Never>?
     private var finished = false
+    var onAppear: (() -> Void)?
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        onAppear?()
+    }
 
     override var preferredFocusEnvironments: [any UIFocusEnvironment] {
         preferred.map { [$0] } ?? super.preferredFocusEnvironments
@@ -670,6 +685,7 @@ final class SidebarLaunchFocusController: UIHostingController<AnyView> {
     private func finish(_ why: String) {
         guard !finished else { return }
         finished = true
+        SidebarLaunchAnchor.View.launchOver = true
         retries?.cancel()
         if let observer { NotificationCenter.default.removeObserver(observer) }
         observer = nil
@@ -687,7 +703,7 @@ final class SidebarLaunchFocusController: UIHostingController<AnyView> {
     }
 }
 
-/// A plain view behind Home that holds focus once, at launch, for `SidebarLaunchFocusController`: focus here collapses
+/// A plain view behind Home (and behind Detail, for a launch straight into one) that holds focus once, at launch, for `SidebarLaunchFocusController`: focus here collapses
 /// the sidebar and puts Home's items in the focus tree, and `onHeld` (Home's FocusState) moves focus to its default.
 /// It is never focusable again after that, and it draws nothing.
 struct SidebarLaunchAnchor: UIViewRepresentable {
@@ -695,11 +711,13 @@ struct SidebarLaunchAnchor: UIViewRepresentable {
 
     final class View: UIView {
         static weak var current: View?
-        private(set) var holds = true
+        /// Set when the launch hand-off ends: an anchor made after that (a Detail pushed later) never holds.
+        static var launchOver = false
+        private(set) var holds = !View.launchOver
         var onHeld: (() -> Void)?
         private var handing: Task<Void, Never>?
 
-        override var canBecomeFocused: Bool { holds }
+        override var canBecomeFocused: Bool { holds && !View.launchOver }
 
         override func didMoveToWindow() {
             super.didMoveToWindow()

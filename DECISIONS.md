@@ -643,3 +643,9 @@ hero is focused at 3.3 s from process start against 11.1 s.
 **How to apply**: do not replace the sidebar or add focus retries for this. Home's default focus target must observe
 `launchClaim`. A new tvOS release gets the 5-launch measurement again with `AW_LAUNCH_DIAG=1`, and
 `AW_LAUNCH_FOCUS=system` as the control.
+
+*Amended 2026-12-21*: never push onto a tab's path before the host is on screen. Ear Drama's port of this host drew a
+launch push over Home; here a cold `archivewatch://item/` left Home's anchor focusable behind Detail and Play waited
+12.3 s. Every launch route (`IntentInbox`, `AW_START_ITEM`/`TAB`/`MODE`, `AW_OPEN_COLLECTION`) now waits for
+`shellReady`, set by the host's `viewDidAppear`, and Detail has its own anchor (Play at 3.6 to 3.8 s). The host still
+forwards the whole environment: the push was the cause, and the app's SwiftData container and objects ride in it.

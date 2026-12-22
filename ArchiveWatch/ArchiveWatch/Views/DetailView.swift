@@ -121,6 +121,8 @@ struct DetailView: View {
                 scenes = await ArchiveVersions.scenes(for: item.archiveID, default: url)
             }
             .defaultFocus($focusTarget, .play, priority: .userInitiated)
+            // tvOS-DESIGN §2.1a: a launch straight into Detail (deep link, Top Shelf) hands launch focus to Play.
+            .background { SidebarLaunchAnchor { focusTarget = .play } }
             .task(id: item.archiveID) {
                 // id: item.archiveID so this re-fires when the user
                 // pushes a new DetailView (e.g. from "More Like This")

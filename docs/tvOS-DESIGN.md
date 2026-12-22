@@ -100,8 +100,13 @@ content collapses the sidebar, and the anchor hands it to the hero banner (`Hero
 Measured 2026-12-21, Release, 5 cold launches each, milliseconds from process start to the hero focused:
 **3.26 to 3.34 s** against **10.99 to 11.19 s** for the bare TabView (same build, `AW_LAUNCH_FOCUS=system`). About
 2.7 s of both is catalog load before the shell exists.
+Launch links and doors (cold deep link, Top Shelf, `AW_START_*`) wait until the host's `viewDidAppear` (`shellReady`):
+a path set before the host was on screen left Home in the focus tree under the pushed page (the hand-off focused Home's
+anchor behind Detail, and Play got focus at 12.3 s). Detail carries its own anchor that hands launch focus to Play, so
+a cold deep link focuses Play at 3.6 to 3.8 s and `play/` starts the player at 4.6 s (Release, Ben Bedroom,
+2026-12-21). An anchor made after the hand-off ends never takes focus.
 Limits: it stands down at the first swipe or arrow that moves focus, a Menu press, focus reaching content another way,
-or 5 s; a launch into another tab or a pushed page has no anchor and keeps the system behavior; it depends on the
+or 5 s; a launch into another tab or a pushed page other than Detail has no anchor and keeps the system behavior; it depends on the
 sidebar being a `UICollectionView` (re-measure on each tvOS release). Anything added around the TabView that is a
 preference (`preferredColorScheme`) stays outside the host. `AW_LAUNCH_DIAG=1` logs `AWFOCUS` lines and mutes players.
 
