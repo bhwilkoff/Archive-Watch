@@ -77,7 +77,7 @@ jobs:
   android:
     # macOS: the RTMP congestion and severed-link tests depend on small loopback
     # socket buffers; on Linux the kernel absorbs the throttle they measure.
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -127,4 +127,4 @@ jobs:
           node-version: '24'
       - run: brew install mediamtx ffmpeg
       - name: The Watch Together Studio suite
-        run: tools/test_studio_all.sh
+        run: bash tools/test_studio_all.sh
