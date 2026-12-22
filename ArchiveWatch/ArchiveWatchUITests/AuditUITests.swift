@@ -905,46 +905,6 @@ final class AuditUITests: XCTestCase {
         snap("playlist-edit-cleanup")
     }
 
-    /// Isolates the "dead toggle" report: which switch, by LABEL, and does it
-    /// flip when tapped on its own row rather than by index? An index says
-    /// nothing about which control was hit, and a control scrolled under the
-    /// keyboard or a section header is not the same finding as a dead one.
-    func test_11_settingsToggleDiagnostic() {
-        launch()
-        let gear = app.buttons["Settings"].firstMatch
-        let target = gear.exists ? gear : app.images["gearshape"].firstMatch
-        _ = tapAndExpect(target, "diag-settings-open",
-                         appears: app.navigationBars["Settings"])
-
-        for i in 0..<app.switches.count {
-            let sw = app.switches.element(boundBy: i)
-            guard sw.exists else { continue }
-            print("[AWSWITCH] #\(i) label=\(sw.label) value=\(sw.value as? String ?? "nil") " +
-                  "hittable=\(sw.isHittable) frame=\(sw.frame)")
-        }
-
-        // Tap each by label, scrolling it into view first.
-        for i in 0..<app.switches.count {
-            let sw = app.switches.element(boundBy: i)
-            guard sw.exists else { continue }
-            let name = sw.label
-            if !sw.isHittable { app.swipeUp(); sleep(1) }
-            guard sw.isHittable else {
-                print("[AWSWITCH] SKIP unreachable \(name)"); continue
-            }
-            let before = sw.value as? String
-            sw.tap(); sleep(2)
-            let after = app.switches.element(boundBy: i).value as? String
-            print("[AWSWITCH] TAP \(name): \(before ?? "nil") -> \(after ?? "nil")")
-            if before == after {
-                snap("dead-toggle-\(name.prefix(24))")
-            } else {
-                sw.tap(); sleep(1)      // restore
-            }
-        }
-        snap("diag-settings-end")
-    }
-
     /// Decisive experiment for the 9-of-9 "dead toggle" report. XCUITest
     /// exposes a SwiftUI Toggle as an element spanning the WHOLE ROW (358pt
     /// wide), so `.tap()` lands on the label, not the switch. This tries the
@@ -1119,6 +1079,7 @@ final class AuditUITests: XCTestCase {
             back()
         } else {
             snap("cast-bubble-not-found")
+            XCTFail("His Girl Friday shows no cast bubble for Cary Grant or Howard Hawks")
         }
         for _ in 0..<3 { app.swipeUp(); sleep(1) }
         snap("detail-more-like-this")

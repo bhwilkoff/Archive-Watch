@@ -7,7 +7,7 @@ import { spawn } from "node:child_process";
 
 const SITE = process.argv[2] || "http://127.0.0.1:18768/";
 const PORT = 9336;
-const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failures = 0;
 const check = (label, ok, detail = "") => {

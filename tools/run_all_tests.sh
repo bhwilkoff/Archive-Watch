@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Every Python or Node test in tools/, found by name, so a new one is run without
+# anybody adding it to a list. A test that nothing runs does not count.
+#   bash tools/run_all_tests.sh py|node
+# No test at all is a failure, and so is a test that hangs.
+set -u
+cd "$(dirname "$0")/.."
+case "${1:-}" in
+  py)   files=(tools/test_*.py);  run=python3 ;;
+  node) files=(tools/test_*.mjs); run=node ;;
+  *) echo "usage: $0 py|node"; exit 2 ;;
+esac
+limit=""; command -v timeout >/dev/null && limit="timeout 300"
+fail=0; n=0
+for t in "${files[@]}"; do
+  [ -f "$t" ] || continue
+  n=$((n + 1))
+  if out=$($limit "$run" "$t" 2>&1 </dev/null); then
+    echo "ok   $t"
+  else
+    rc=$?; fail=$((fail + 1)); echo "::error file=$t::$t failed (exit $rc)"; echo "$out" | tail -25
+  fi
+done
+echo "$1 tests: $((n - fail))/$n passed"
+[ "$n" -gt 0 ] && [ "$fail" -eq 0 ]

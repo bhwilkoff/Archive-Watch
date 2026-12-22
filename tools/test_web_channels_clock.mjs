@@ -9,7 +9,7 @@ const args = process.argv.slice(2);
 const CONTROL = args.includes("--control");
 const SITE = args.find((a) => a.startsWith("http")) || "http://127.0.0.1:18770/";
 const PORT = 9338;
-const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failures = 0;
 const check = (l, ok, d = "") => { console.log(`${ok ? "PASS" : "FAIL"} ${l}${d ? ` — ${d}` : ""}`); if (!ok) failures++; };

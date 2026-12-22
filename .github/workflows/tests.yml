@@ -1,0 +1,129 @@
+name: Tests
+
+# Every test that can run without a person's devices. A red job blocks merging.
+# Python and Node tests are found by file name (tools/run_all_tests.sh), so a new
+# one needs no list. The XCUITest walks are not here: they drive real devices.
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - '*.html'
+      - '*.js'
+      - '*.css'
+      - 'js/**'
+      - 'tools/**'
+      - 'worker/**'
+      - 'android/**'
+      - 'roku/**'
+      - 'ArchiveWatch/**'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install --quiet requests numpy Pillow pyyaml
+      - name: The built catalog (test_film_feeds reads it)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/catalog_release.py fetch
+      - run: bash tools/run_all_tests.sh py
+      - name: The scripts still parse
+        run: for f in watch.js tv.js sw.js; do node --check "$f"; done
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Chrome for the browser tests, and a local Worker for the room test
+        run: |
+          printf '#!/bin/sh\nexec google-chrome --no-sandbox "$@"\n' > "$RUNNER_TEMP/chrome"
+          chmod +x "$RUNNER_TEMP/chrome"
+          echo "CHROME=$RUNNER_TEMP/chrome" >> "$GITHUB_ENV"
+          for sql in schema-rooms.sql migrate-rooms-copy.sql; do
+            npx --yes wrangler d1 execute archivewatch-pulse --local -c worker/wrangler.toml --file=worker/$sql >/dev/null 2>&1 || true
+          done
+          nohup npx --yes wrangler dev --local --port 8799 -c worker/wrangler.toml > "$RUNNER_TEMP/wrangler.log" 2>&1 &
+          for _ in $(seq 1 90); do
+            curl -s --max-time 2 -X POST -H 'content-type: application/json' -d '{"filmID":"aw-ready"}' http://127.0.0.1:8799/together/new | grep -q '"code"' && exit 0
+            sleep 1
+          done
+          tail -20 "$RUNNER_TEMP/wrangler.log"; exit 1
+      - run: bash tools/run_all_tests.sh node
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: A local RTMP server, so the publishing tests run instead of skipping
+        run: |
+          curl -sSfL https://github.com/bluenviron/mediamtx/releases/download/v1.15.0/mediamtx_v1.15.0_linux_amd64.tar.gz | tar xz -C "$RUNNER_TEMP" mediamtx
+          printf 'rtmpAddress: :19351\napi: yes\napiAddress: :9997\nhls: no\nwebrtc: no\nrtsp: no\nsrt: no\npaths:\n  all:\n    source: publisher\n' > "$RUNNER_TEMP/mtx.yml"
+          nohup "$RUNNER_TEMP/mediamtx" "$RUNNER_TEMP/mtx.yml" > "$RUNNER_TEMP/mtx.log" 2>&1 &
+          for _ in $(seq 1 30); do curl -s --max-time 1 http://127.0.0.1:9997/v3/paths/list >/dev/null && exit 0; sleep 1; done
+          cat "$RUNNER_TEMP/mtx.log"; exit 1
+      - name: Unit tests
+        working-directory: android
+        run: ./gradlew --no-daemon testGoogleDebugUnitTest
+      - name: A skipped or missing test is not a pass
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import glob, sys, xml.etree.ElementTree as ET
+          ran = 0; skipped = []
+          for f in glob.glob('android/app/build/test-results/testGoogleDebugUnitTest/*.xml'):
+              for case in ET.parse(f).getroot().iter('testcase'):
+                  ran += 1
+                  if case.find('skipped') is not None:
+                      skipped.append(f"{case.get('classname')}.{case.get('name')}")
+          print(f"{ran} tests, {len(skipped)} skipped", *skipped, sep="\n")
+          sys.exit(1 if skipped or not ran else 0)
+          PY
+
+  studio:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: brew install mediamtx ffmpeg
+      - name: The Watch Together Studio suite
+        run: tools/test_studio_all.sh
