@@ -9432,6 +9432,84 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4rgx5v57l2s",
+   "platform": "bluesky",
+   "id": "OutofThi1954",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-16T07:28:46.190443+00:00",
+   "sampled": "2026-12-22T20:43:16.800557+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117794808996905024",
+   "platform": "mastodon",
+   "id": "OutofThi1954",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-16T07:28:46.190443+00:00",
+   "sampled": "2026-12-22T20:43:16.800557+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4rqhuecmj2a",
+   "platform": "bluesky",
+   "id": "FrancoisIerEtTriboulet",
+   "slot": "double-bill",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-16T10:19:10.369923+00:00",
+   "sampled": "2026-12-22T20:43:16.800557+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n57leylcew2p",
+   "platform": "bluesky",
+   "id": "OneWeek1920",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-21T22:25:21.469031+00:00",
+   "sampled": "2026-12-22T20:43:16.800557+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117826647151804906",
+   "platform": "mastodon",
+   "id": "OneWeek1920",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-21T22:25:21.469031+00:00",
+   "sampled": "2026-12-22T20:43:16.800557+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
   }
  ]
 }
