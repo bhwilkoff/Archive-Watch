@@ -33,6 +33,13 @@
     "app-shipping@universal-app-skills": true,
     "app-learning@universal-app-skills": true,
     "app-social@universal-app-skills": true,
-    "all-ios-skills@swift-ios-skills": true
+    "all-ios-skills@swift-ios-skills": false,
+    "ios-ai-ml-skills@swift-ios-skills": true,
+    "ios-app-framework-skills@swift-ios-skills": true,
+    "ios-data-framework-skills@swift-ios-skills": true,
+    "ios-engineering-skills@swift-ios-skills": true,
+    "ios-platform-skills@swift-ios-skills": true,
+    "swift-core-skills@swift-ios-skills": true,
+    "swiftui-skills@swift-ios-skills": true
   }
 }
