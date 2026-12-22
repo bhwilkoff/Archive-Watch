@@ -4,6 +4,7 @@ name: Apple build check
 
 on:
   push:
+    branches: [main]
     paths:
       - 'ArchiveWatch/**'
       - 'AppVersion.xcconfig'
