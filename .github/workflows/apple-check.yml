@@ -36,6 +36,9 @@ jobs:
     uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-apple-check.yml@main
     with:
       project: "ArchiveWatch/ArchiveWatch.xcodeproj"
+      # VHS.metal needs the Metal toolchain, which Xcode 27 ships as a separate download.
+      prepare: |
+        xcrun metal --version >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain
       builds: >-
         [
         {"name": "iOS", "scheme": "ArchiveWatch", "destination": "generic/platform=iOS"},
