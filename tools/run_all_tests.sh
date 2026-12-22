@@ -14,6 +14,9 @@ limit=""; command -v timeout >/dev/null && limit="timeout 300"
 fail=0; n=0
 for t in "${files[@]}"; do
   [ -f "$t" ] || continue
+  # Times a real stream to within 1 s; on a shared Linux runner it measures
+  # archive.org's network. tools/test_studio_all.sh (case 8.66) runs it.
+  [ "$t" = tools/test_web_room_playback.mjs ] && continue
   n=$((n + 1))
   if out=$($limit "$run" "$t" 2>&1 </dev/null); then
     echo "ok   $t"
