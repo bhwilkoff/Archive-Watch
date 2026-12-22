@@ -92,6 +92,12 @@ def serve(client):
                                   struct.pack("ii", 1, 0))
             except Exception:
                 pass
+            # Linux does not tear a connection down on close() while another
+            # thread is blocked reading it, so the cut never happened there.
+            # SHUT_RD wakes the readers and sends nothing; the RST stands.
+            for s in (client, upstream):
+                try: s.shutdown(socket.SHUT_RD)
+                except Exception: pass
             for s in (client, upstream):
                 try: s.close()
                 except Exception: pass

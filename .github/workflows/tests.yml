@@ -75,9 +75,7 @@ jobs:
       - run: bash tools/run_all_tests.sh node
 
   android:
-    # macOS: the RTMP congestion and severed-link tests depend on small loopback
-    # socket buffers; on Linux the kernel absorbs the throttle they measure.
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -93,9 +91,9 @@ jobs:
           node-version: '24'
       - name: A local RTMP server and Worker, so those tests run instead of skipping
         run: |
-          brew install mediamtx
+          curl -sSfL https://github.com/bluenviron/mediamtx/releases/download/v1.15.0/mediamtx_v1.15.0_linux_amd64.tar.gz | tar xz -C "$RUNNER_TEMP" mediamtx
           printf 'rtmpAddress: :19351\napi: yes\napiAddress: :9997\nhls: no\nwebrtc: no\nrtsp: no\nsrt: no\npaths:\n  all:\n    source: publisher\n' > "$RUNNER_TEMP/mtx.yml"
-          nohup mediamtx "$RUNNER_TEMP/mtx.yml" > "$RUNNER_TEMP/mtx.log" 2>&1 &
+          nohup "$RUNNER_TEMP/mediamtx" "$RUNNER_TEMP/mtx.yml" > "$RUNNER_TEMP/mtx.log" 2>&1 &
           for _ in $(seq 1 30); do curl -s --max-time 1 http://127.0.0.1:9997/v3/paths/list >/dev/null && break; sleep 1; done
           curl -s --max-time 1 http://127.0.0.1:9997/v3/paths/list >/dev/null || { cat "$RUNNER_TEMP/mtx.log"; exit 1; }
           bash tools/ci_local_worker.sh

@@ -154,6 +154,9 @@ srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
 # DEVICE at it, which is the only way the Android engine can be tested
 # through the shipping app rather than from a JVM.
 bind_host = os.environ.get("AW_PROXY_BIND", "127.0.0.1")
+# A narrow link holds little: left alone, Linux buffers megabytes here and the
+# publisher never feels the throttle. Accepted sockets inherit this.
+srv.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 65536)
 srv.bind((bind_host, listen_port))
 srv.listen(8)
 print(f"throttle-proxy {bind_host}:{listen_port} -> {target_port}", flush=True)
