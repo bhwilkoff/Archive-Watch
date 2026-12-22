@@ -311,11 +311,12 @@ that runs on iPad — both sets below. Upload order (up to 10 each):
 
 (Search/Library are empty states on a fresh install — skipped.)
 
-To regenerate: install the Debug build on the sim and launch with
+To regenerate, in cloud CI only (no simulator runs on the owner's computer;
+there, capture from a real iPhone): install the Debug build on the sim and launch with
 `SIMCTL_CHILD_AW_START_TAB=<home|browse|channels|search|library>` (the iOS tab
 raw values) or `SIMCTL_CHILD_AW_START_ITEM=<archiveID>`; wait ~25–30 s on cold
-start (seed DB load) before `xcrun simctl io <udid> screenshot`. Boot ONE sim
-at a time (two iOS 26 sims booting together can wedge "Waiting on System App").
+start (seed DB load) before `xcrun simctl io <udid> screenshot`. One
+sim per job (two iOS 26 sims booting together can wedge "Waiting on System App").
 
 ---
 
