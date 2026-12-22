@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-21T11:27:32Z",
+  "updated_at": "2026-12-22T11:12:53Z",
   "description": "Missing-episode queue: canonical episodes (from OMDb) that we don't yet have on Archive. Drained by tools/backfill_tv_episodes.py.",
   "stats": {
-    "total": 19711,
-    "wanted": 19440,
+    "total": 19714,
+    "wanted": 19443,
     "fulfilled": 271,
     "series_with_gaps": 403
   },
@@ -34301,6 +34301,16 @@
       "episodeImdbID": "tt0556629",
       "status": "wanted",
       "added_at": "2026-06-03T23:58:16Z"
+    },
+    {
+      "seriesID": "death-valley-days-1952",
+      "seriesTitle": "Death Valley Days",
+      "season": 8,
+      "episode": 1,
+      "title": "Olvera",
+      "episodeImdbID": "tt0556686",
+      "status": "wanted",
+      "added_at": "2026-12-22T11:12:53Z"
     },
     {
       "seriesID": "death-valley-days-1952",
@@ -180088,6 +180098,16 @@
       "seriesID": "the-rifleman-1958",
       "seriesTitle": "The Rifleman",
       "season": 1,
+      "episode": 5,
+      "title": "The Brother-in-Law",
+      "episodeImdbID": "tt0686677",
+      "status": "wanted",
+      "added_at": "2026-12-22T11:12:53Z"
+    },
+    {
+      "seriesID": "the-rifleman-1958",
+      "seriesTitle": "The Rifleman",
+      "season": 1,
       "episode": 6,
       "title": "Eight Hours to Die",
       "episodeImdbID": "tt0686610",
@@ -180313,6 +180333,16 @@
       "episodeImdbID": "tt0686664",
       "status": "wanted",
       "added_at": "2026-09-27T09:47:41Z"
+    },
+    {
+      "seriesID": "the-rifleman-1958",
+      "seriesTitle": "The Rifleman",
+      "season": 1,
+      "episode": 38,
+      "title": "Outlaw's Inheritance",
+      "episodeImdbID": "tt0686646",
+      "status": "wanted",
+      "added_at": "2026-12-22T11:12:53Z"
     },
     {
       "seriesID": "the-rifleman-1958",
