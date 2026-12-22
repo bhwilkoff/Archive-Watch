@@ -1,7 +1,7 @@
 # Project Scratchpad — Archive Watch
 
-> **How this file works.** It is loaded into every session, so it stays
-> small: a true Current State, the open owner decisions, and the two most
+> **How this file works.** It is not loaded on its own: open it at the
+> start of a session, as `AGENTS.md` says. It stays small: a true Current State, the open owner decisions, and the two most
 > recent session-log entries. When you add a session-log entry, MOVE the
 > oldest one here into `docs/SESSION-LOG.md` (verbatim, newest first).
 > Rewrite Current State when it is wrong rather than appending to it.
