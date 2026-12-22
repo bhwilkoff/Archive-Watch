@@ -22,7 +22,7 @@ One meaty unit per tick, highest-risk first:
    green across warm-up (build 958+ is installed).
 2. **W5 verify** — the un-clipped subtitles sheet on iPhone hardware
    ("Ben 15 Pro" is paired; try `devicectl device capture screenshot` on
-   it; fall back to the iPhone simulator for pure layout).
+   it; never the simulator on the owner's computer).
 3. **W1 timing** — run the era deck; `caption_pacing` grades bursts and
    too-fast dwells from the engine's displayed-line trace; on a FAIL, pull
    `awdiag.log`, find the mechanism (late-finalized analyzer batches vs
