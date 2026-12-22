@@ -20,6 +20,7 @@ set -u
 # The device comes from the bench (tools/bench.py), never a hardcoded UDID.
 DEV=${APP_DEVICE:-$(python3 "$(dirname "$0")/bench.py" get "${ATV_DEVICE:-atv}" udid 2>/dev/null)}
 [ -n "$DEV" ] || { echo "no Apple TV udid: set APP_DEVICE or add an 'atv' entry to the bench manifest"; exit 1; }
+python3 "$(dirname "$0")/bench.py" may "$DEV" || exit 1     # it copies files off the device
 WAIT=${APP_START_WAIT:-80}
 ATV=${APP_ATV:-/tmp/atv.sh}
 DIAG=${APP_DIAG_PATH:-Library/Caches/appdiag.log}
