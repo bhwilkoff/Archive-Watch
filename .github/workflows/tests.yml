@@ -32,12 +32,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  runner:
+    uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-apple-runner.yml@main
+
   python:
     # macOS: several of these compile a Swift rule or need the Mac's stat.
-    runs-on: macos-26
+    needs: runner
+    runs-on: ${{ needs.runner.outputs.label }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - uses: bhwilkoff/UniversalAppTemplate/.github/actions/select-xcode@main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -114,15 +119,3 @@ jobs:
           print(f"{ran} tests, {len(skipped)} skipped", *skipped, sep="\n")
           sys.exit(1 if skipped or not ran else 0)
           PY
-
-  studio:
-    runs-on: macos-26
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - run: brew install mediamtx ffmpeg
-      - name: The Watch Together Studio suite
-        run: bash tools/test_studio_all.sh

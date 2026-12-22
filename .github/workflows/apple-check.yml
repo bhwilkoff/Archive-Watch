@@ -8,11 +8,19 @@ on:
     paths:
       - 'ArchiveWatch/**'
       - 'AppVersion.xcconfig'
+      - 'tools/*.swift'
+      - 'tools/test_studio_all.sh'
+      - 'tools/test_rtmp_*'
+      - 'tools/rtmp_*'
       - '.github/workflows/apple-check.yml'
   pull_request:
     paths:
       - 'ArchiveWatch/**'
       - 'AppVersion.xcconfig'
+      - 'tools/*.swift'
+      - 'tools/test_studio_all.sh'
+      - 'tools/test_rtmp_*'
+      - 'tools/rtmp_*'
       - '.github/workflows/apple-check.yml'
   workflow_dispatch:
 
@@ -34,3 +42,21 @@ jobs:
         {"name": "tvOS", "scheme": "ArchiveWatch", "destination": "generic/platform=tvOS"},
         {"name": "macOS", "scheme": "Archive Watch Mac", "destination": "platform=macOS"}
         ]
+
+  # The Watch Together Studio suite compiles the app's Swift, so it runs only for Apple changes.
+  runner:
+    uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-apple-runner.yml@main
+
+  studio:
+    needs: runner
+    runs-on: ${{ needs.runner.outputs.label }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: bhwilkoff/UniversalAppTemplate/.github/actions/select-xcode@main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: brew install mediamtx ffmpeg
+      - name: The Watch Together Studio suite
+        run: bash tools/test_studio_all.sh
