@@ -39,7 +39,7 @@ Files, entitlements, and sync need a real device. Simulators and emulators run o
 
 ## Tests
 
-A test counts once it has been seen to fail for the right reason. Say what a person would notice, and what we would do if it failed; if the answer is nothing, delete it. Existing, compiling, or not crashing is not a result. Hold design and copy to the written rule, never to a saved picture. A failing check blocks merging.
+A test counts once it has been seen to fail for the right reason. Say what a person would notice, and what we would do if it failed; if the answer is nothing, delete it. Existing, compiling, or not crashing is not a result. Hold design and copy to the written rule, never to a saved picture. A failing check blocks merging. How: `docs/TESTING.md`.
 
 ## Design
 

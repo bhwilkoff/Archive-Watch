@@ -56,6 +56,19 @@ def shared_run(a, b, n=SAME):
     return next((a[i:i + n] for i in range(len(a) - n + 1) if a[i:i + n] in seen), "")
 
 
+def repeated_sections(text):
+    """`## ` sections that come twice in one file, by heading or by what they say."""
+    text = re.sub(r"^```.*?^```", lambda m: m.group().replace("#", ""), text, flags=re.M | re.S)
+    seen, twice = set(), []
+    for part in re.split(r"^(?=## )", text, flags=re.M)[1:]:
+        head, _, body = part.partition("\n")
+        keys = {flat(head)} | ({flat(body)} if len(flat(body)) > SAME else set())
+        if keys & seen:
+            twice.append(head.strip())
+        seen |= keys
+    return twice
+
+
 def simulator_leave(text):
     """Sentences that let an agent start a simulator or emulator."""
     sentences = re.split(r"(?<=[.;:!?])\s+(?=[A-Z*`-])|\n\s*(?:[-*|#]|\d+\.)\s*|\n\s*\n", text)
@@ -96,6 +109,8 @@ check(not twice, f"AGENTS.md repeats nothing from {RULES}", f'both say "{twice}"
 for name in READ_BY_AGENTS:
     leave = simulator_leave(read(name))
     check(not leave, f"{name} gives no leave to start a simulator", " / ".join(leave)[:300])
+    again = repeated_sections(read(name))
+    check(not again, f"{name} holds each section once", ", ".join(again))
 
 loaded = imports("CLAUDE.md")
 names = {str(p.relative_to(ROOT.resolve())) for p in loaded}

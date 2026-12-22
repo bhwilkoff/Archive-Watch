@@ -54,12 +54,38 @@ disagree about what the Fire TV is called:
     iphone       the test iPhone               roku        the Roku (roku-<x> more)
     mac          this Mac's window capture     windows     the Windows box
 
+The Mac itself is shared too, with the owner as well as with other sessions:
+
+    mac-browser-1, -2    agent browsers (tools/agentweb.py), about 500 MB each
+    mac-profile-<name>   a kept, signed-in agent browser profile
+    mac-input-<bundle>   driving one native app
+    mac-heavy            a build, a video encode, a big test suite
+    mac-front            anything that must come to the front: only when the owner
+                         asked to see it
+
+TAKING A LEASE IS ONE STEP. Until December 2026 this wrote a shared ".tmp" file and
+renamed it over the lease: two sessions starting at the same instant could both win
+(5 rounds in 30) or neither (6 in 30). Now every change to a lease happens under a
+lock on ~/.device-lease/.lock, which the kernel releases if the holder dies, and a
+free lease is created with link(), which fails if the file exists, so an older copy
+of this file in another repo cannot be overwritten either. Another tool that speaks
+this protocol should take the same lock.
+
+A SLEEPING MAC IS NOT A DEAD HOLDER. The wall clock runs while the Mac sleeps, so on
+waking every lease looked expired and a peer could take a device still in use. A lease
+from hold() also records its end on the clock that stops during sleep ("awake"), and is
+free only when both have passed. If a holder does lose its lease, to a tool that reads
+only "expires", hold() stops the run: two sessions on one device is the worse outcome.
+
     python3 tools/devlease.py              # who holds what
     python3 tools/devlease.py release-all  # release only OUR leases
 """
 import contextlib
 import json
 import os
+import signal
+import subprocess
+import sys
 import threading
 import time
 from pathlib import Path
@@ -71,6 +97,7 @@ DEFAULT_TTL = 900          # 15 min: longer than any single run here, short enou
 OWNER = os.environ.get("DEVICE_LEASE_OWNER",
                        Path(__file__).resolve().parent.parent.name.lower())
 # Set by a parent process (a suite) that holds leases on behalf of its children.
+# Comma-separated when a suite runs a wrapper that holds a lease of its own.
 HOLDER_ENV = "DEVICE_LEASE_HOLDER_PID"
 
 
@@ -79,13 +106,46 @@ def _ours(held):
     if not held:
         return False
     pid = held.get("pid")
-    return pid == os.getpid() or (str(pid) == os.environ.get(HOLDER_ENV, "")
-                                  and pid is not None)
+    return pid is not None and (
+        pid == os.getpid() or str(pid) in os.environ.get(HOLDER_ENV, "").split(","))
 
 
 def _path(dev):
     DIR.mkdir(parents=True, exist_ok=True)
     return DIR / f"{dev}.json"
+
+
+LOCK_WAIT = 5.0             # seconds: a holder needs milliseconds, so longer means it is stuck
+_mine = {}                  # device -> the lease this process holds
+
+
+def _awake():
+    """Seconds since boot, not counting sleep."""
+    clock = getattr(time, "CLOCK_UPTIME_RAW", getattr(time, "CLOCK_MONOTONIC", None))
+    return time.clock_gettime(clock) if clock is not None else time.monotonic()
+
+
+@contextlib.contextmanager
+def _locked():
+    """One process at a time reads and changes the lease files. TimeoutError if another
+    process sits on the lock: a stuck peer must not hang every session."""
+    try:
+        import fcntl
+    except ImportError:                 # Windows: link() alone still picks one winner
+        yield
+        return
+    DIR.mkdir(parents=True, exist_ok=True)
+    with open(DIR / ".lock", "w") as f:
+        end = time.monotonic() + LOCK_WAIT
+        while True:
+            try:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)   # the kernel frees it if we die
+                break
+            except BlockingIOError:
+                if time.monotonic() >= end:
+                    raise TimeoutError(f"{DIR / '.lock'} has been held for {LOCK_WAIT:g} s") from None
+                time.sleep(0.02)
+        yield
 
 
 def _alive(pid):
@@ -102,6 +162,19 @@ def _alive(pid):
     return True
 
 
+def _expired(d):
+    if d.get("expires", 0) >= time.time():
+        return False
+    start, end = d.get("awake") or (0, 0)
+    return not start <= _awake() < end      # before start: the Mac restarted since
+
+
+def _record(task, ttl):
+    now, awake = time.time(), _awake()
+    return {"owner": OWNER, "pid": os.getpid(), "task": task,
+            "acquired": now, "expires": now + ttl, "awake": [awake, awake + ttl]}
+
+
 def read(dev):
     """The current lease, or None when free / expired / held by a dead process."""
     p = _path(dev)
@@ -109,7 +182,7 @@ def read(dev):
         d = json.loads(p.read_text())
     except (OSError, ValueError):
         return None
-    if d.get("expires", 0) < time.time():
+    if _expired(d):
         return None                     # expired: treated as free, not stolen
     # A killed session must not hold the bench for the rest of its TTL. A sweep died
     # to a timeout without releasing, and the next sweep was refused for four more
@@ -122,52 +195,101 @@ def read(dev):
     return d
 
 
+def _refusal(held):
+    left = int(held.get("expires", 0) - time.time())
+    return (f"{held.get('owner', '?')} (pid {held.get('pid')}) — "
+            f"{held.get('task') or 'unnamed work'}, {left}s left")
+
+
 def try_lease(dev, task="", ttl=DEFAULT_TTL):
     """Take `dev` if it is free. Returns (ok, holder_description)."""
-    held = read(dev)
-    if held and _ours(held) and held.get("pid") != os.getpid():
-        return True, ""                 # inherited from the suite that spawned us
-    if held and held.get("pid") != os.getpid():
-        who = held.get("owner", "?")
-        what = held.get("task") or "unnamed work"
-        left = int(held.get("expires", 0) - time.time())
-        return False, f"{who} (pid {held.get('pid')}) — {what}, {left}s left"
-
-    rec = {"owner": OWNER, "pid": os.getpid(), "task": task,
-           "acquired": time.time(), "expires": time.time() + ttl}
-    # O_EXCL so two processes racing for a free device cannot both win. Losing the
-    # race is not an error — it means someone else got there first, which is the
-    # whole point.
-    tmp = _path(dev).with_suffix(".tmp")
+    path = _path(dev)
+    tmp = DIR / f".{dev}.{os.getpid()}.{threading.get_ident()}.new"
     try:
-        with open(tmp, "w") as f:
-            json.dump(rec, f)
-        os.replace(tmp, _path(dev))
+        with _locked():
+            held = read(dev)
+            if held and held.get("pid") != os.getpid():
+                # Inherited from the suite that spawned us, or somebody else's.
+                return (True, "") if _ours(held) else (False, _refusal(held))
+            record = _record(task, ttl)
+            tmp.write_text(json.dumps(record))
+            path.unlink(missing_ok=True)     # ours already, expired, or a dead holder's
+            try:
+                os.link(tmp, path)
+            except FileExistsError:          # a tool that does not take the lock
+                return False, _refusal(read(dev) or {})
+            _mine[dev] = record
     except OSError as e:
         return False, f"could not write lease: {e}"
-    back = read(dev)
-    if not back or back.get("pid") != os.getpid():
-        return False, "lost the race to another session"
+    finally:
+        with contextlib.suppress(OSError):
+            tmp.unlink()
     return True, ""
 
 
 def release(dev):
-    held = read(dev)
-    if held and held.get("pid") != os.getpid():
-        return False                    # never release someone else's
-    with contextlib.suppress(OSError):
-        _path(dev).unlink()
+    _mine.pop(dev, None)
+    try:
+        with _locked():
+            held = read(dev)
+            if held and held.get("pid") != os.getpid():
+                return False            # never release someone else's
+            with contextlib.suppress(OSError):
+                _path(dev).unlink()
+    except TimeoutError:
+        return False                    # it frees itself when this process ends
     return True
 
 
 def renew(dev, ttl=DEFAULT_TTL):
-    """Extend our own lease. A long run must not expire mid-flight."""
-    held = read(dev)
-    if not held or held.get("pid") != os.getpid():
-        return False
-    held["expires"] = time.time() + ttl
-    _path(dev).write_text(json.dumps(held))
+    """Extend our own lease, even one that ran out or was deleted, as long as nobody else
+    has the device. False means a peer has it now: stop using it. TimeoutError means
+    nothing was learned: try again."""
+    with _locked():
+        ours = _mine.get(dev)
+        if ours and ours["pid"] != os.getpid():
+            ours = None                 # a fork inherits _mine, not the lease
+        try:
+            on_file = json.loads(_path(dev).read_text())
+        except (OSError, ValueError):
+            on_file = None
+        if on_file and on_file.get("pid") != os.getpid():
+            if read(dev) or not ours:
+                return False            # a live peer's, or never ours
+        elif not ours:
+            return False
+        record = {**ours, **{k: v for k, v in _record("", ttl).items() if k in ("expires", "awake")}}
+        tmp = DIR / f".{dev}.{os.getpid()}.{threading.get_ident()}.new"
+        tmp.write_text(json.dumps(record))
+        os.replace(tmp, _path(dev))     # whole or not at all: a reader never sees half
+        _mine[dev] = record
     return True
+
+
+def mac_busy(max_load=None, min_free=15):
+    """Why this Mac should not be given heavy work now, or "".
+
+    The owner works on it at the same time. Asked once, before the work starts:
+    asked again later it would count our own load against us."""
+    if sys.platform != "darwin" or os.environ.get("CI"):
+        return ""
+    limit = float(os.environ.get("MAC_MAX_LOAD", 8) if max_load is None else max_load)
+    now = os.getloadavg()[0]
+    if now > limit:
+        return f"load {now:.1f} is over {limit:g}"
+    try:
+        out = subprocess.run(["memory_pressure"], capture_output=True, text=True, timeout=10).stdout
+        free = int(out.split("free percentage:")[1].split("%")[0])
+    except (OSError, subprocess.SubprocessError, IndexError, ValueError):
+        return ""
+    return f"memory {free}% free is under {min_free}%" if free < min_free else ""
+
+
+def _stop_the_run():
+    """KeyboardInterrupt in the main thread, so the run's own cleanup happens. A job started
+    in the background may have SIGINT ignored; then it is SIGTERM."""
+    sig = signal.SIGINT if callable(signal.getsignal(signal.SIGINT)) else signal.SIGTERM
+    signal.pthread_kill(threading.main_thread().ident, sig)
 
 
 @contextlib.contextmanager
@@ -200,11 +322,18 @@ def hold(devs, task="", ttl=DEFAULT_TTL, wait=0):
     stop = threading.Event()
 
     def _renew():
-        # Renew at a third of the TTL: a run longer than the TTL must not expire
-        # mid-flight and hand the device to a peer while we are still using it.
-        while not stop.wait(max(30, ttl / 3)):
+        # Often, whatever the TTL: after a sleep, tools that read only "expires" think
+        # the device is free until this has run.
+        while not stop.wait(min(30, ttl / 3)):
             for d in taken:
-                renew(d, ttl)
+                try:
+                    kept = renew(d, ttl)
+                except OSError:
+                    continue            # the lock was busy; the next turn is soon
+                if not kept and not stop.is_set():
+                    print(f"STOPPED: {d} now belongs to {_refusal(read(d) or {})}", file=sys.stderr)
+                    _stop_the_run()
+                    return
 
     t = threading.Thread(target=_renew, daemon=True)
     t.start()
@@ -212,6 +341,7 @@ def hold(devs, task="", ttl=DEFAULT_TTL, wait=0):
         yield taken
     finally:
         stop.set()
+        t.join(LOCK_WAIT + 1)           # a renewal in flight must not outlive the release
         for d in taken:
             release(d)
 
@@ -219,25 +349,15 @@ def hold(devs, task="", ttl=DEFAULT_TTL, wait=0):
 def child_env(env=None):
     """The environment a child runner needs to inherit this process's leases."""
     e = dict(os.environ if env is None else env)
-    e[HOLDER_ENV] = str(os.getpid())
+    e[HOLDER_ENV] = ",".join(p for p in (e.get(HOLDER_ENV), str(os.getpid())) if p)
     return e
 
 
 @contextlib.contextmanager
 def lease(dev, task="", ttl=DEFAULT_TTL, wait=0):
     """Hold `dev` for the block. Raises if it cannot be had within `wait` seconds."""
-    deadline = time.time() + wait
-    while True:
-        ok, holder = try_lease(dev, task, ttl)
-        if ok:
-            break
-        if time.time() >= deadline:
-            raise RuntimeError(f"{dev} is leased by {holder}")
-        time.sleep(3)
-    try:
+    with hold([dev], task, ttl, wait):
         yield
-    finally:
-        release(dev)
 
 
 def status():
@@ -251,7 +371,6 @@ def status():
 
 
 if __name__ == "__main__":
-    import sys
     if len(sys.argv) > 1 and sys.argv[1] == "release-all":
         for dev, _ in status():
             print(f"  released {dev}" if release(dev) else f"  {dev} is not ours")
