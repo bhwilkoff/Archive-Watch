@@ -1,0 +1,35 @@
+# Compiles the Apple targets when Apple files change. Nothing is signed or uploaded; the store
+# build stays appstore-build.yml (dispatch only). A newer push cancels an older run.
+name: Apple build check
+
+on:
+  push:
+    paths:
+      - 'ArchiveWatch/**'
+      - 'AppVersion.xcconfig'
+      - '.github/workflows/apple-check.yml'
+  pull_request:
+    paths:
+      - 'ArchiveWatch/**'
+      - 'AppVersion.xcconfig'
+      - '.github/workflows/apple-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apple-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apple:
+    uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-apple-check.yml@main
+    with:
+      project: "ArchiveWatch/ArchiveWatch.xcodeproj"
+      builds: >-
+        [
+        {"name": "iOS", "scheme": "ArchiveWatch", "destination": "generic/platform=iOS"},
+        {"name": "tvOS", "scheme": "ArchiveWatch", "destination": "generic/platform=tvOS"},
+        {"name": "macOS", "scheme": "Archive Watch Mac", "destination": "platform=macOS"}
+        ]
