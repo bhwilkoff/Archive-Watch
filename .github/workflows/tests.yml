@@ -71,6 +71,7 @@ jobs:
           chmod +x "$RUNNER_TEMP/chrome"
           echo "CHROME=$RUNNER_TEMP/chrome" >> "$GITHUB_ENV"
           bash tools/ci_local_worker.sh
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - run: bash tools/run_all_tests.sh node
 
   android:
