@@ -86,13 +86,24 @@ currently holds 8. A new surface earns a tab ONLY if it owns a distinct top-leve
 verb (§1.3) AND would be buried if nested. Default to nesting. Adding a 10th tab
 requires removing or merging one first.
 
-2.1a **The sidebar is the system's, launch focus included** (owner, 2026-09-28:
-*"We want native implementations wherever possible, so a custom sidebar doesn't
-make sense."*). Measured on Fireplace: at launch tvOS gives the
-`.sidebarAdaptable` sidebar focus until it auto-hides (~20 s); a claim retry, a
-first-frame focusable hero and `resetFocus(in:)` in a root `focusScope` changed
-nothing, and no public API collapses it. Accepted as system behavior; do not
-hand-build a sidebar to change it.
+2.1a **The sidebar is the system's and opens collapsed, focus on Home's hero** (owner, 2026-09-28: *"We want native
+implementations wherever possible, so a custom sidebar doesn't make sense."*; 2026-12-21: *"Can you apply the same fix
+for the sidebar on Archive Watch if it is working so much better (1 second vs 20 seconds) or at least document it for
+that project so that it gets picked up?"*). This replaces the 2026-09-28 reading that the launch hold was to be accepted:
+the sidebar stays Apple's (`TabView` + `.sidebarAdaptable`, the pill, Left or Menu to open it, Select to choose) and
+nothing about it is hand-built. Only launch focus changes. A bare TabView hands its sidebar first focus and keeps it
+until the sidebar's own timer (Ben Bedroom, tvOS 27.4: about 8 s after the sidebar appears); while it is open the
+content is not in the focus tree, so no SwiftUI focus call reaches it. `SidebarLaunchFocusHost` hosts the TabView in a
+`UIHostingController` containing both the sidebar and Home; when the sidebar takes focus without a press it names
+`SidebarLaunchAnchor` (an invisible view behind Home) as its preferred focus environment for one update. Focus in the
+content collapses the sidebar, and the anchor hands it to the hero banner (`HeroCarousel`, `launchClaim`).
+Measured 2026-12-21, Release, 5 cold launches each, milliseconds from process start to the hero focused:
+**3.26 to 3.34 s** against **10.99 to 11.19 s** for the bare TabView (same build, `AW_LAUNCH_FOCUS=system`). About
+2.7 s of both is catalog load before the shell exists.
+Limits: it stands down at the first swipe or arrow that moves focus, a Menu press, focus reaching content another way,
+or 5 s; a launch into another tab or a pushed page has no anchor and keeps the system behavior; it depends on the
+sidebar being a `UICollectionView` (re-measure on each tvOS release). Anything added around the TabView that is a
+preference (`preferredColorScheme`) stays outside the host. `AW_LAUNCH_DIAG=1` logs `AWFOCUS` lines and mutes players.
 
 2.2 **The canonical tab set** (v1 target):
 Home · Movies · TV Shows · **Channels** · Collections · Search · **Library** ·

@@ -35,6 +35,7 @@ struct HomeView: View {
     @State private var shelfSeed: UInt64 = UInt64.random(in: 0..<UInt64.max)
 
     @State private var visit = 0
+    @State private var launchClaim = 0   // tvOS-DESIGN §2.1a
     @State private var heroItems: [Catalog.Item] = []
     // All Home shelves, computed in one render-order pass with a single shared
     // seen-set so no title repeats across any of them (see rebuild()).
@@ -87,7 +88,7 @@ struct HomeView: View {
         ScrollView(.vertical, showsIndicators: false) {
             VStack(alignment: .leading, spacing: 48) {
                 if !heroItems.isEmpty {
-                    HeroCarousel(items: heroItems)
+                    HeroCarousel(items: heroItems, launchClaim: launchClaim)
                 }
                 if PublicDomainDay.isSeason() { publicDomainRow }
                 if !Showcase.isOn { ContinueWatchingRow() }
@@ -118,6 +119,7 @@ struct HomeView: View {
             }
             .padding(.bottom, 80)
         }
+        .background { SidebarLaunchAnchor { launchClaim += 1 } }
         .background(Color.black.ignoresSafeArea())
         .task(id: homeDataKey) {
             // tvOS's sidebar TabView builds Home TWICE at launch (measured on
@@ -311,6 +313,7 @@ struct HomeView: View {
 
 struct HeroCarousel: View {
     let items: [Catalog.Item]
+    var launchClaim = 0
     // ONE full-width focusable banner whose content swaps (playbook §9.2): no
     // neighbor slivers, and the index wraps with modulo. Manual paging:
     //  • RIGHT has no neighbor, so `.onMoveCommand(.right)` advances (and wraps).
@@ -366,7 +369,9 @@ struct HeroCarousel: View {
         // A Left press landed on the catcher -> bounce focus back to the banner
         // FIRST (so it's never on the catcher when index hits 0 and the catcher is
         // removed), then step to the previous hero.
+        .onChange(of: launchClaim) { _, _ in focus = .banner }
         .onChange(of: focus) { _, f in
+            LaunchDiag.mark("hero.focus \(f.map { String(describing: $0) } ?? "none")")
             if f == .leftCatch {
                 focus = .banner
                 advance(-1)

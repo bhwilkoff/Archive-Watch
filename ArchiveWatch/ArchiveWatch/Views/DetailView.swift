@@ -2831,7 +2831,7 @@ struct PlayerScreen: View {
         tunePlaybackBuffering(item: playerItem, player: p)
         p.isMuted = muted   // #3 party play (persists across lineup advances)
         #if DEBUG
-        if ProcessInfo.processInfo.environment["AW_MUTE"] == "1" { p.isMuted = true }
+        if ProcessInfo.processInfo.environment["AW_MUTE"] == "1" || LaunchDiag.enabled { p.isMuted = true }
         awdiag("AWLIST title=%@ index=%d of=%d muted=%@", activeArchiveID, lineupIndex,
                lineup?.count ?? 0, p.isMuted ? "yes" : "no")
         #endif

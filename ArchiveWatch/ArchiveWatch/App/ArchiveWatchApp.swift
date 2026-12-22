@@ -15,6 +15,7 @@ struct ArchiveWatchApp: App {
         awdiag("AWLIFE LAUNCH %@ pid=%d",
                Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?",
                ProcessInfo.processInfo.processIdentifier)
+        LaunchDiag.watchFocus()
         URLCache.shared = URLCache(
             memoryCapacity: 100_000_000,
             diskCapacity: 500_000_000

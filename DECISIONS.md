@@ -298,6 +298,7 @@ into every session and the index alone carries every title.)
 - 193 — A Mac job on Intel installs nothing from Homebrew; unclear playback verdicts are settled on Linux
 - 194 — A copy that fails is answered with another copy of the same film, and a copy is the same film only if it is as long
 - 195 — An uploader's date is not evidence of age; an early date on an open upload is looked at by a person
+- 198 — The tvOS sidebar stays Apple's; only launch focus is handed to Home, by a UIKit focus request from a hosting controller around it
 
 ---
 
@@ -598,3 +599,22 @@ App Review and to Google, user-feedback records, and evidence already
 submitted. A line that names which Google or Apple account owns a console, a
 Cloud project, or a test device keeps that account's address, because it is a
 fact about the account and not a way to reach the app.
+
+---
+
+## 198 — The tvOS sidebar stays Apple's; only launch focus is handed to Home
+*Date: 2026-12-21*
+
+The `.sidebarAdaptable` TabView is hosted in a `UIHostingController`; when its sidebar takes focus at launch without a
+press, the controller requests focus for an invisible anchor behind Home for one update, and Home then focuses the hero
+(tvOS-DESIGN 2.1a, `RootView.swift`).
+
+**Why**: the sidebar held launch focus about 8 s and we had recorded that as unchangeable. It was unchangeable only for
+SwiftUI focus calls: while the sidebar is open the content is not in the focus tree, so there is nothing to name. UIKit
+honors a request from an environment that contains the focused item. Found on the sister app Ear Drama first; here the
+hero is focused at 3.3 s from process start against 11.1 s.
+
+**How to apply**: do not replace the sidebar or add focus retries for this. Home's default focus target must observe
+`launchClaim`. A new tvOS release gets the 5-launch measurement again with `AW_LAUNCH_DIAG=1`, and
+`AW_LAUNCH_FOCUS=system` as the control.
+

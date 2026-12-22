@@ -218,6 +218,7 @@ struct EpisodePlayerScreen: View {
                 .compactMap { $0 }
             + suppressedDateMetadata()
         let p = AVPlayer(playerItem: item)
+        if LaunchDiag.enabled { p.isMuted = true }
         tunePlaybackBuffering(item: item, player: p)
         player = p
         freezeGuard.attach(to: p, item: item)
