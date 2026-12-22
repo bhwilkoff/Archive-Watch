@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "OMDb lookup results keyed by IMDb ID. Positive = poster_url; negative = null (so we don't burn daily quota retrying items OMDb doesn't have). Populated by the scheduled omdb-backfill GitHub Action + local runs of tools/omdb_backfill.py. The exporter overlays this cache over DB rows at export time.",
-  "updated_at": "2026-12-21T09:00:30Z",
+  "updated_at": "2026-12-22T08:59:51Z",
   "entries": {
     "tt0007613": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BYzUwNTY4NWUtNGRhMy00YjVmLWEyNmQtYTQyNWQyNDZhNjFmXkEyXkFqcGc@._V1_SX300.jpg",
@@ -33844,11 +33844,11 @@
     },
     "nm0101038": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm0101038\" to type \\'Double\\''",
-      "last_tried": "2026-12-21T09:00:30Z"
+      "last_tried": "2026-12-22T08:59:51Z"
     },
     "nm1947784": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm1947784\" to type \\'Double\\''",
-      "last_tried": "2026-12-21T09:00:30Z"
+      "last_tried": "2026-12-22T08:59:51Z"
     },
     "tt0000046": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BZWM2N2MzMGMtNzNkNi00OTc2LTg5NDQtNWViNTA2MGIwNmFhXkEyXkFqcGdeQXVyNTI2NTY2MDI@._V1_SX300.jpg",
@@ -417609,6 +417609,367 @@
       ],
       "critics": null,
       "fetched_at": "2026-12-21T09:00:30Z",
+      "schema": 4
+    },
+    "tt0012401": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYzYyMDMwMWQtOTYyNC00MmEyLWExZDctN2RiZDVlNjhmNmNmXkEyXkFqcGc@._V1_QL75_UY562_CR25,0,380,562_.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "While on a train trip, Mary Ryan runs into her old friend Jane Loomis. Mary was once a professional thief but is now reformed. Jane tells her that her uncle, Judge Loomis, has invited her to live with he and his family, but that she is planning to elope with her boyfriend instead. When the train arrives at the town where Judge Looms lives, Mary gets off and passes herself off as Jane. Complications ensue.",
+      "runtime_min": 60,
+      "director": "Christy Cabanne",
+      "actors": [
+        "Harriet Hammond",
+        "George Nichols",
+        "Dulcie Cooper"
+      ],
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-22T08:59:51Z",
+      "schema": 4
+    },
+    "tt0036633": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNWFhYjQ1OTAtMTJkZi00ODVlLTg4N2MtN2FkZTFkNjFmOGUzXkEyXkFqcGdeQXVyMTY5Nzc4MDY@._V1_SX300.jpg",
+      "imdb_rating": 6.2,
+      "imdb_votes": 87,
+      "content_rating": "Approved",
+      "plot": "Theatrical agent Waldo Main (John Eldredge) is inducted into the army, and turns his (now clientless) agency over to his secretary Dottie Duncan (Joan Davis). Dottie decides to organize an all-girl orchestra to fill the void caused by so many orchestra members being called to service due to WWII, and joins struggling singers/songwriters Sally Richards (Jane Frazee) and Sue Ford ('Judy Clark') in this endeavor. Dottie's screwball schemes to get engagements for the group often lead to disaster.",
+      "runtime_min": 74,
+      "director": "Charles Barton",
+      "actors": [
+        "Joan Davis",
+        "Jane Frazee",
+        "John Hubbard"
+      ],
+      "genres": [
+        "Comedy",
+        "Music",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-22T08:59:51Z",
+      "schema": 4
+    },
+    "tt0062804": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjYwMGI1YjgtODMxMy00NWZlLWE5Y2MtZDBiMmI5OGE5ZmJiXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.8,
+      "imdb_votes": 1623,
+      "content_rating": null,
+      "plot": "A chronicle of Johann Sebastian Bach's life, eschewing drama to focus almost entirely on his music. Narrated by his wife Anna in voiceover, it consists largely of static scenes of Bach conducting and/or playing his brilliant compositions.",
+      "runtime_min": 94,
+      "director": "Danièle Huillet, Jean-Marie Straub",
+      "actors": [
+        "Gustav Leonhardt",
+        "Christiane Lang",
+        "Paolo Carlini"
+      ],
+      "genres": [
+        "Biography",
+        "Drama",
+        "History"
+      ],
+      "critics": {
+        "rt": 100
+      },
+      "fetched_at": "2026-12-22T08:59:51Z",
+      "schema": 4
+    },
+    "tt0065261": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNDIzMmNiNDAtNGRlMi00MGE0LWI4NzQtZTMzMzc4MTNkZTJiXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.0,
+      "imdb_votes": 1787,
+      "content_rating": "X",
+      "plot": "During a strike strike-breakers are being transported to Lunde, where they are assaulted by the strikers. The military are sent in. On the 14th May 1931 there is a confrontation between demonstrators and the military who open fire and five people are killed and five injured.",
+      "runtime_min": 115,
+      "director": "Bo Widerberg",
+      "actors": [
+        "Peter Schildt",
+        "Kerstin Tidelius",
+        "Roland Hedlund"
+      ],
+      "genres": [
+        "Drama",
+        "History",
+        "Romance"
+      ],
+      "critics": {
+        "rt": 88
+      },
+      "fetched_at": "2026-12-22T08:59:51Z",
+      "schema": 4
+    },
+    "tt0067870": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYmE2YzA2ZDAtOGY5OS00MDY5LWFkMzEtMGNjN2Q0NjM5ZjRlXkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg",
+      "imdb_rating": 5.0,
+      "imdb_votes": 1074,
+      "content_rating": "R",
+      "plot": "In 1895, in a small town ravaged by the Mexican Revolution, the revolutionary leader Aguila and his men massacre the town's locals and the military garrison soldiers.Ten years later Aguila,now a reformed priest, sees a newly-arrived woman who is looking for those responsible for murdering her husband. The town is run by the corrupt Don Carlos who promises to help Alvira find those who killed her husband,in return for the gold reward Alvira is offering. Don Carlos has no idea where Aguila is or what Aguila looks like but he's prepared to do anything in order to collect the gold reward offered by Alvira. Everything is complicated by the sudden arrival of the Mexican Army led by a brutal Colonel whose face looks very familiar to the town priest.",
+      "runtime_min": 95,
+      "director": "Robert Parrish, Irving Lerner",
+      "actors": [
+        "Telly Savalas",
+        "Robert Shaw",
+        "Stella Stevens"
+      ],
+      "genres": [
+        "Action",
+        "Drama",
+        "Western"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-22T08:59:51Z",
+      "schema": 4
+    },
+    "tt0075747": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYWFjOWMxY2ItZmUyNy00YzUxLWJmM2QtYTY1YTA4NjFmMDVlXkEyXkFqcGdeQXVyODE5NzE3OTE@._V1_SX300.jpg",
+      "imdb_rating": 7.4,
+      "imdb_votes": 696,
+      "content_rating": null,
+      "plot": "The film follows the life of a successful film star, revealing her increasing alienation in a role both glamorized and patronized by society. After being forced into show business by her family, she spends her time between studios and disastrous love affairs, and feels more and more dissatisfied.",
+      "runtime_min": 142,
+      "director": "Shyam Benegal",
+      "actors": [
+        "Smita Patil",
+        "Anant Nag",
+        "Naseeruddin Shah"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-22T08:59:51Z",
+      "schema": 4
+    },
+    "tt0140951": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZjA2YThlODAtOTNjYy00N2Q2LWFmMjgtNmQ4OTBlZDg2ZTJiXkEyXkFqcGdeQXVyMDM0MzU2NA@@._V1_SX300.jpg",
+      "imdb_rating": 6.1,
+      "imdb_votes": 102,
+      "content_rating": null,
+      "plot": "An experimental film from Stan Brakhage with clips and cuts of doctors, nurses, patients, and operations at a hospital.",
+      "runtime_min": 35,
+      "director": "Stan Brakhage",
+      "actors": [],
+      "genres": [
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-22T08:59:51Z",
+      "schema": 4
+    },
+    "tt0150087": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": null,
+      "director": "Bob Kuwahara",
+      "actors": [],
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-22T08:59:51Z",
+      "schema": 4
+    },
+    "tt0150274": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": null,
+      "director": "Connie Rasinski",
+      "actors": [
+        "Lionel Wilson"
+      ],
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-22T08:59:51Z",
+      "schema": 4
+    },
+    "tt0184086": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNzVjOGFkZTEtZmEyNS00OTI1LThlMWUtZjhkYjRlYjdjMzcxXkEyXkFqcGdeQXVyMTc3MDAzMQ@@._V1_SX300.jpg",
+      "imdb_rating": 6.1,
+      "imdb_votes": 19,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 70,
+      "director": "Catrano Catrani",
+      "actors": [
+        "Raúl del Valle",
+        "Juan Carlos Lamas",
+        "Marcela López Rey"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-22T08:59:51Z",
+      "schema": 4
+    },
+    "tt0189375": {
+      "poster_url": null,
+      "imdb_rating": 6.0,
+      "imdb_votes": 9,
+      "content_rating": null,
+      "plot": "María, a teenager from Buenos Aires, goes to stay with her distant relatives, Teresa and her husband Juan, who live in a small town. Tensions arise when an attraction develops between Juan and María.",
+      "runtime_min": 95,
+      "director": "David José Kohon",
+      "actors": [
+        "Mario Passano",
+        "Beatriz Barbieri",
+        "Zulema Katz"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-22T08:59:51Z",
+      "schema": 4
+    },
+    "tt0278418": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 4,
+      "director": "Stan Brakhage",
+      "actors": [],
+      "genres": [
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-22T08:59:51Z",
+      "schema": 4
+    },
+    "tt0974563": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": null,
+      "director": null,
+      "actors": [
+        "George Bunny"
+      ],
+      "genres": [
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-22T08:59:51Z",
+      "schema": 4
+    },
+    "tt1712211": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": 7,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 10,
+      "director": "Alberto Botelho",
+      "actors": [
+        "Robert Daniels"
+      ],
+      "genres": [
+        "Documentary",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-22T08:59:51Z",
+      "schema": 4
+    },
+    "tt1821315": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "Shortly after NASA Administrator Michael Griffin announced that NASA would add a servicing mission to the Hubble Space Telescope, Hubble's most prominent camera and most used instrument, died. The incredible engineering challenge to understand the problem, develop a strategy to fix ACS that astronauts could perform, create the tools and new circuit board components in an incredibly short time, could not have been accomplished if the Space Telescope Imaging Spectrograph (STIS) hadn't failed a few years earlier. Goddard Engineers leveraged techniques they developed for STIS repair to fix ACS.",
+      "runtime_min": 5,
+      "director": null,
+      "actors": [],
+      "genres": [
+        "Short",
+        "News"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-22T08:59:51Z",
+      "schema": 4
+    },
+    "tt2496074": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": null,
+      "director": null,
+      "actors": [],
+      "genres": [
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-22T08:59:51Z",
+      "schema": 4
+    },
+    "tt29439075": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "A condescending narrator explains to children how mail ends up in their mailbox.",
+      "runtime_min": 11,
+      "director": null,
+      "actors": [],
+      "genres": [
+        "Short",
+        "Documentary"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-22T08:59:51Z",
+      "schema": 4
+    },
+    "tt42116035": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNGFlMTVhZTQtNWU5Ny00YTRlLThjODYtNWMwYjRjYzA1Y2RlXkEyXkFqcGc@._V1_QL75_UX1000_CR0,95,1000,563_.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 16,
+      "director": "Kyôko Michishita",
+      "actors": [],
+      "genres": [
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-22T08:59:51Z",
+      "schema": 4
+    },
+    "tt9138122": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 5,
+      "director": "Luis Bras",
+      "actors": [],
+      "genres": [
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-22T08:59:51Z",
       "schema": 4
     }
   },
