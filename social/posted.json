@@ -6805,6 +6805,18 @@
    "kind": "silent-film",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-22T03:44:55.456680+00:00",
+   "id": "the.-uninvited.-1944_202512",
+   "title": "The Uninvited",
+   "slot": "viewer-said",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5a5bc554226",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": "CUTESTKITTY"
   }
  ]
 }
