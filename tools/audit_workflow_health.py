@@ -145,6 +145,12 @@ def self_cancelling(name: str) -> bool:
 URGENT_SEVERITIES = ("BROKEN", "KILLED")
 
 
+# Appended to a finding's printed line when its fix is already in flight. The
+# reporter (tools/report_workflow_health.py) reads the printed lines back and
+# keys on this exact text, so it is the contract between the two scripts.
+FIX_IN_FLIGHT = "may already be fixed and awaiting its next scheduled run"
+
+
 def urgent_findings(findings):
     """The findings that should FAIL the job — i.e. send the owner an email.
 
@@ -388,7 +394,7 @@ def main() -> int:
             if newer_ok:
                 why += (f" — but a manual run on "
                         f"{newer_ok[0]['run_started_at'][:10]} SUCCEEDED, so this "
-                        f"may already be fixed and awaiting its next scheduled run")
+                        f"{FIX_IN_FLIGHT}")
             # A later successful DISPATCH means a fix has shipped and the
             # schedule has not had its say yet. Still REPORTED, but it must not
             # fail the job: GitHub emails on failure, and a check that is red

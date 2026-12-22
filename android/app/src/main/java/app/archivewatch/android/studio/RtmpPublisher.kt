@@ -311,6 +311,11 @@ class RtmpPublisher {
 
         val raw = Socket()
         raw.tcpNoDelay = true
+        // Bounded, or Linux (and so Android) grows the send buffer to
+        // megabytes: a narrow uplink then hides there as seconds of delay and
+        // the queue cap above never fires. 256 kB still carries ~6 Mbps at
+        // 300 ms round trip.
+        raw.sendBufferSize = 256 * 1024
         raw.connect(InetSocketAddress(host, port), timeoutMs)
         val s = if (tls) {
             (SSLSocketFactory.getDefault() as SSLSocketFactory)

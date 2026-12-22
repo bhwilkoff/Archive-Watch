@@ -27,9 +27,14 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import pathlib
 import re
 import subprocess
 import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+# The auditor owns the in-flight marker; importing it keeps the two in step.
+from audit_workflow_health import FIX_IN_FLIGHT  # noqa: E402
 
 TITLE = "Workflow health: attention needed"
 LABEL = "workflow-health"
@@ -60,6 +65,18 @@ def findings(summary_path: str) -> list:
     return out
 
 
+def split(found: list) -> tuple[list, list]:
+    """(urgent, in_flight). The same rule as audit_workflow_health.urgent_findings:
+    a finding whose fix is already in flight (a later manual run succeeded; the
+    schedule has not had its say) is REPORTED, never raised. Without this a monthly
+    workflow held the issue open for weeks over a bug already fixed. It cannot hide
+    a real break: once a schedule fires after the fix and still fails, the auditor
+    stops printing the marker and the finding is urgent again."""
+    in_flight = [f for f in found if f[0] in URGENT and FIX_IN_FLIGHT in f[1]]
+    urgent = [f for f in found if f[0] in URGENT and f not in in_flight]
+    return urgent, in_flight
+
+
 def open_issue() -> dict | None:
     try:
         rows = json.loads(gh("issue", "list", "--state", "open", "--search",
@@ -77,12 +94,14 @@ def main() -> int:
     a = ap.parse_args()
 
     found = findings(a.summary)
-    urgent = [f for f in found if f[0] in URGENT]
+    urgent, in_flight = split(found)
     run = (f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/"
            f"{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/"
            f"{os.environ.get('GITHUB_RUN_ID', '')}")
 
-    print(f"{len(found)} finding(s), {len(urgent)} urgent")
+    print(f"{len(found)} finding(s), {len(urgent)} urgent"
+          + (f", {len(in_flight)} with a fix in flight (reported, not raised)"
+             if in_flight else ""))
     for sev, what in found:
         print(f"  {sev:<8} {what[:90]}")
     if a.dry_run:
@@ -92,8 +111,11 @@ def main() -> int:
 
     if not urgent:
         if existing:
-            gh("issue", "close", str(existing["number"]), "--comment",
-               f"The fleet is clean as of the latest audit — {run}")
+            note = (f"Nothing urgent as of the latest audit — {run}"
+                    + (f"\n\n{len(in_flight)} finding(s) still reported with a fix "
+                       f"in flight, awaiting their next scheduled run."
+                       if in_flight else ""))
+            gh("issue", "close", str(existing["number"]), "--comment", note)
             print(f"closed #{existing['number']}: nothing urgent")
         else:
             print("nothing urgent, no open issue — nothing to do")
@@ -104,7 +126,7 @@ def main() -> int:
             "skipped. GitHub emails about ordinary failures already.", "",
             "| severity | workflow |", "|---|---|"]
     body += [f"| **{sev}** | {what} |" for sev, what in urgent]
-    other = [f for f in found if f[0] not in URGENT]
+    other = [f for f in found if f not in urgent]
     if other:
         body += ["", "Also reported, not urgent:", ""]
         body += [f"- `{sev}` {what}" for sev, what in other]

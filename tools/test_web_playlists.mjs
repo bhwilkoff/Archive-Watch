@@ -7,7 +7,7 @@
 import { spawn } from "node:child_process";
 const SITE = process.argv[2] || "http://127.0.0.1:18771/";
 const PORT = 9339;
-const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failures = 0;
 const check = (l, ok, d = "") => { console.log(`${ok ? "PASS" : "FAIL"} ${l}${d ? ` — ${d}` : ""}`); if (!ok) failures++; };
@@ -46,7 +46,7 @@ try {
     { id: "pl-older", name: "Older new", archiveIDs: [], createdAt: 2000, modifiedAt: 2000 },
     { id: "pl-newest", name: "Newest new", archiveIDs: [], createdAt: 3000, modifiedAt: 3000 },
   ];
-  await ev(`new Promise((res, rej) => { const q = indexedDB.open('archivewatch', 4);
+  await ev(`new Promise((res, rej) => { const q = indexedDB.open('archivewatch');
     q.onupgradeneeded = () => { for (const s of ['favorites','progress','playlists','channels']) q.result.createObjectStore(s, { keyPath: 'id' }); q.result.createObjectStore('tombstones', { keyPath: 'key' }); };
     q.onsuccess = () => { const t = q.result.transaction('playlists', 'readwrite'); const s = t.objectStore('playlists');
       for (const p of ${JSON.stringify(seed)}) s.put(p); t.oncomplete = () => { q.result.close(); res(true); }; t.onerror = () => rej(t.error); };
@@ -66,7 +66,7 @@ try {
   check("Move down moves the list", (await names()) === "Older new|Newest new|Arranged", await names());
   check("focus follows the moved list", (await ev("document.activeElement.getAttribute('aria-label')")) === "Move down: Newest new",
     await ev("document.activeElement.getAttribute('aria-label')"));
-  const stored = await ev(`new Promise(res => { const q = indexedDB.open('archivewatch', 4); q.onsuccess = () => {
+  const stored = await ev(`new Promise(res => { const q = indexedDB.open('archivewatch'); q.onsuccess = () => {
     const r = q.result.transaction('playlists').objectStore('playlists').getAll(); r.onsuccess = () => { q.result.close(); res(r.result.map(p => [p.id, p.sortIndex, p.modifiedAt > 5000])); }; }; })`);
   const by = Object.fromEntries(stored.map(x => [x[0], x]));
   check("every list now has its place", by["pl-older"][1] === 0 && by["pl-newest"][1] === 1 && by["pl-arranged"][1] === 2, JSON.stringify(stored));

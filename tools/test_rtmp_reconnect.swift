@@ -227,7 +227,10 @@ struct ReconnectHarness {
         let diagnose = ProcessInfo.processInfo.environment["AW_STUDIO_DIAG"] == "1"
         var framesToWatch = 0
         var reconnectedAt: Date? = nil
-        while Date().timeIntervalSince(started) < runSeconds {
+        // A fixed number of frames, not a fixed time: the recording's length is
+        // the frames sent, and a slow machine (a CI runner managed 12 fps)
+        // recorded too little to pass a run that had resumed correctly.
+        while frame < Int(runSeconds * Double(video.fps)) {
             video.encode(frame: frame)
             for s in box.drainVideo() {
                 if let f = EncodedVideoFrame(s) {
@@ -276,7 +279,8 @@ struct ReconnectHarness {
                     }
                 }
             }
-            try? await Task.sleep(nanoseconds: 33_000_000)
+            let due = started.addingTimeInterval(Double(frame) / Double(video.fps)).timeIntervalSinceNow
+            if due > 0 { try? await Task.sleep(nanoseconds: UInt64(due * 1_000_000_000)) }
         }
         video.finish()
         _ = reconnectedAt

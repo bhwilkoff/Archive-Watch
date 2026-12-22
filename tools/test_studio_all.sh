@@ -316,9 +316,12 @@ if xcrun swiftc -O tools/studio_tone_app.swift -o "$TONEAPP/Contents/MacOS/ToneT
    && xcrun swiftc -parse-as-library -O $S/StudioAudio.swift $S/StudioProcessTap.swift $S/StudioAudioProcesses.swift \
         "$SHIM" tools/test_studio_calltap_rate.swift -o "$SCRATCH/calltap" 2> "$SCRATCH/calltap.build"; then
   set +e
-  "$SCRATCH/calltap" "$TONEAPP" --switch-rate 2>&1 | grep -v '^20' | tail -8; rc1=${PIPESTATUS[0]}
+  "$SCRATCH/calltap" "$TONEAPP" --switch-rate 2>&1 | grep -v '^20' | tail -8 | tee "$SCRATCH/calltap.log"; rc1=${PIPESTATUS[0]}
   "$SCRATCH/calltap" "$TONEAPP" --control 2>&1 | grep -v '^20' | tail -4; rc2=${PIPESTATUS[0]}
-  if [ "$rc1" = 0 ] && [ "$rc2" = 0 ]; then row "8.76 call audio keeps its pitch" PASS ""; PASS=$((PASS+1))
+  # A hosted runner cannot grant Audio Recording, so there it cannot run.
+  if [ -n "${CI:-}" ] && grep -q "refused to start capturing" "$SCRATCH/calltap.log"; then
+    row "8.76 call audio keeps its pitch" SKIP "no Audio Recording permission in CI"; SKIP=$((SKIP+1))
+  elif [ "$rc1" = 0 ] && [ "$rc2" = 0 ]; then row "8.76 call audio keeps its pitch" PASS ""; PASS=$((PASS+1))
   else row "8.76 call audio keeps its pitch" FAIL "exit $rc1/$rc2"; FAIL=$((FAIL+1)); fi
 else
   row "8.76 call audio keeps its pitch" FAIL "did not compile"; FAIL=$((FAIL+1))
@@ -547,12 +550,13 @@ fi
 # §8.55 — ending a show survives the caller's cancellation (tvOS End, A12).
 python3 -m http.server 18765 --bind 127.0.0.1 >/dev/null 2>&1 &
 HTTPPID=$!
-sleep 1
+for _ in $(seq 1 60); do curl -s --max-time 1 -o /dev/null http://127.0.0.1:18765/ && break; sleep 0.5; done
 if swiftc -O -o "$SCRATCH/endcancel" tools/test_studio_end_cancel.swift >"$SCRATCH/endcancel.build" 2>&1 \
    && "$SCRATCH/endcancel" 18765 >"$SCRATCH/endcancel.log" 2>&1; then
   row "8.55 end survives cancellation" PASS ""; PASS=$((PASS+1))
 else
   row "8.55 end survives cancellation" FAIL "a cancelled teardown never completes the broadcast"
+  tail -15 "$SCRATCH/endcancel.build" "$SCRATCH/endcancel.log" 2>/dev/null
   FAIL=$((FAIL+1))
 fi
 kill $HTTPPID 2>/dev/null || true
