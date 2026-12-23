@@ -52,7 +52,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - run: pip install requests
@@ -174,7 +174,7 @@ jobs:
 
         if: always()
 
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
 
         with:
 
@@ -205,7 +205,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install --quiet requests
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: free-subs-deltas
         continue-on-error: true

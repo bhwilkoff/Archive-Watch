@@ -98,7 +98,7 @@ jobs:
       # appending as we go is that a partial run is still worth keeping.
       - name: Keep the results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: color-deltas
           path: color-deltas.jsonl
@@ -123,7 +123,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install --quiet requests
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: color-deltas
         continue-on-error: true

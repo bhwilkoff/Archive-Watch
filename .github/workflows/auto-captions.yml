@@ -89,7 +89,7 @@ jobs:
           echo "shards=$(python3 -c "import json;print(json.dumps(list(range($N))))")" >> "$GITHUB_OUTPUT"
           echo '## Auto-caption selection' >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"; tail -3 select.log >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: caption-work
           path: work/
@@ -104,7 +104,7 @@ jobs:
         shard: ${{ fromJson(needs.select.outputs.shards) }}
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: caption-work
           path: work
@@ -132,7 +132,7 @@ jobs:
             --max-minutes ${{ github.event.inputs.max_minutes || '240' }} | tee cap.log
           echo "## Shard ${{ matrix.shard }}" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"; tail -4 cap.log >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: captions-${{ matrix.shard }}
           path: generated/
@@ -155,7 +155,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install --quiet requests
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: captions-*
           merge-multiple: true

@@ -43,7 +43,7 @@ jobs:
         run: bash tools/ci_apt.sh ffmpeg
 
       - name: Cache the CLIP model
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/huggingface
           key: openclip-vit-b-32
