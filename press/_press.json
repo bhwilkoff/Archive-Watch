@@ -1,0 +1,216 @@
+{
+  "name": "Archive Watch",
+  "home": "../",
+  "icon": "icon.png",
+  "line": "Public-domain films and television from the Internet Archive, free to watch.",
+  "line_source": {
+    "file": "docs/app-store-listing.md",
+    "says": [
+      "public-domain moving-image collection",
+      "**Price: Free**"
+    ]
+  },
+  "theme": {
+    "display": "\"Fraunces\", \"New York\", ui-serif, Georgia, serif",
+    "body": "\"Inter\", -apple-system, BlinkMacSystemFont, system-ui, sans-serif",
+    "dark": {
+      "bg": "#0A0A0A",
+      "ink": "#F4F4F6",
+      "muted": "#9CA0AC",
+      "rule": "#2C2E38",
+      "accent": "#FF5C35"
+    },
+    "frame": "1px solid var(--rule)",
+    "radius": "10px"
+  },
+  "links": [
+    {
+      "label": "Watch on the web",
+      "url": "https://archivewatch.org/",
+      "source": {
+        "file": "CNAME",
+        "says": "archivewatch.org"
+      }
+    },
+    {
+      "label": "App Store",
+      "url": "https://apps.apple.com/us/app/archive-watch/id6776697407",
+      "source": {
+        "file": "index.html",
+        "says": "https://apps.apple.com/us/app/archive-watch/id6776697407"
+      }
+    },
+    {
+      "label": "Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.archivewatch.app",
+      "source": {
+        "file": "index.html",
+        "says": "https://play.google.com/store/apps/details?id=com.archivewatch.app"
+      }
+    },
+    {
+      "label": "Amazon Appstore",
+      "url": "https://www.amazon.com/gp/mas/dl/android?p=com.archivewatch.app",
+      "source": {
+        "file": "index.html",
+        "says": "https://www.amazon.com/gp/mas/dl/android?p=com.archivewatch.app"
+      }
+    },
+    {
+      "label": "Roku Channel Store",
+      "url": "https://channelstore.roku.com/details/12a571a872732e40fe8d1d6c59f3849f:5ec8f46dcec2324229c8d096ea23c089/archive-watch",
+      "source": {
+        "file": "index.html",
+        "says": "https://channelstore.roku.com/details/12a571a872732e40fe8d1d6c59f3849f:5ec8f46dcec2324229c8d096ea23c089/archive-watch"
+      }
+    }
+  ],
+  "about_from": "From the App Store listing.",
+  "about": [
+    {
+      "text": "Archive Watch turns the Internet Archive's vast public-domain moving-image collection into a cinematheque: feature films, classic television, silent cinema, animation, newsreels, vintage commercials, and ephemeral film.",
+      "source": {
+        "file": "docs/app-store-listing.md",
+        "says": [
+          "feature films, classic television, silent cinema, animation, newsreels",
+          "vintage commercials and ephemeral film"
+        ]
+      }
+    },
+    {
+      "heading": "Live channels",
+      "items": [
+        "A programmed channel guide that shows what is on now and next.",
+        "Vintage public-domain commercials between programs.",
+        "Your own channel from any mix of genre, type, and era."
+      ],
+      "source": {
+        "file": "docs/app-store-listing.md",
+        "says": [
+          "programmed, scrolling channel guide",
+          "Vintage public-domain commercials play between programs",
+          "Build your own channel from any mix of genre, type, and era"
+        ]
+      }
+    },
+    {
+      "heading": "Browsing",
+      "items": [
+        "Hand-curated shelves beside the most-watched titles from the Archive.",
+        "Browse by decade, genre, and collection.",
+        "Classic television with series, seasons, and episodes.",
+        "Surprise Me picks something for you."
+      ],
+      "source": {
+        "file": "docs/app-store-listing.md",
+        "says": [
+          "Hand-curated shelves",
+          "Browse by decade, genre, and collection",
+          "real series, seasons, and episodes",
+          "Surprise Me"
+        ]
+      }
+    },
+    {
+      "text": "Metadata and artwork come from TMDb, Wikidata, Wikimedia Commons, and the Library of Congress. This product uses the TMDb API but is not endorsed or certified by TMDb.",
+      "source": {
+        "file": "docs/app-store-listing.md",
+        "says": "Metadata and artwork come from TMDb, Wikidata, Wikimedia Commons, and the Library of Congress. This product uses the TMDb API but is not endorsed or certified by TMDb."
+      },
+      "heading": "Sources and credits"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Platforms",
+      "value": "Web, iPhone, iPad, Mac, Apple TV, Android, Fire TV, and Roku",
+      "source": {
+        "file": "index.html",
+        "says": [
+          "https://apps.apple.com/us/app/archive-watch/id6776697407",
+          "https://play.google.com/store/apps/details?id=com.archivewatch.app",
+          "https://www.amazon.com/gp/mas/dl/android?p=com.archivewatch.app",
+          "https://channelstore.roku.com/details/12a571a872732e40fe8d1d6c59f3849f:5ec8f46dcec2324229c8d096ea23c089/archive-watch"
+        ]
+      }
+    },
+    {
+      "label": "Price",
+      "value": "Free, with no ads, subscriptions, or in-app purchases",
+      "source": {
+        "file": "docs/app-store-listing.md",
+        "says": "No subscription, no in-app purchases, no ads"
+      }
+    },
+    {
+      "label": "Account",
+      "value": "None needed to watch",
+      "source": {
+        "file": "docs/app-store-listing.md",
+        "says": "No account required to watch"
+      }
+    },
+    {
+      "label": "Maker",
+      "value": "Learning is Change, Inc.",
+      "source": {
+        "url": "https://apps.apple.com/us/app/archive-watch/id6776697407"
+      }
+    },
+    {
+      "label": "First on the App Store",
+      "value": "June 2026",
+      "source": {
+        "url": "https://apps.apple.com/us/app/archive-watch/id6776697407"
+      }
+    },
+    {
+      "label": "Website",
+      "value": "archivewatch.org",
+      "source": {
+        "file": "CNAME",
+        "says": "archivewatch.org"
+      },
+      "url": "https://archivewatch.org/"
+    },
+    {
+      "label": "Contact",
+      "value": "support@archivewatch.org",
+      "source": {
+        "file": "support.html",
+        "says": "support@archivewatch.org"
+      },
+      "url": "mailto:support@archivewatch.org"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "shots/iphone-1.jpg",
+      "alt": "Home on iPhone, with The Kid featured above categories and popular films"
+    },
+    {
+      "src": "shots/iphone-2.jpg",
+      "alt": "Metropolis on iPhone, with Play, Favorite, Download, and Together"
+    },
+    {
+      "src": "shots/iphone-3.jpg",
+      "alt": "Channels on iPhone, showing what is on now and next"
+    },
+    {
+      "src": "shots/iphone-4.jpg",
+      "alt": "The General on iPhone"
+    },
+    {
+      "src": "shots/iphone-5.jpg",
+      "alt": "Browse on iPhone, a grid of film posters"
+    },
+    {
+      "src": "shots/iphone-6.jpg",
+      "alt": "A Trip to the Moon on iPhone"
+    },
+    {
+      "src": "shots/iphone-7.jpg",
+      "alt": "Sherlock Jr. on iPhone"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# The press page at /press/: its facts still match their sources, and the
+# owner's slots hold nothing without a dated owner entry.
+name: Press page
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  press:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/test_press_page.py
