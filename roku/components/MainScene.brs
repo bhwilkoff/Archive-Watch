@@ -922,7 +922,11 @@ sub onChannelDecadePicked(pick as String)
         ' reporting a match count for a channel that does not exist.
         print "AWCH channel limit reached"
         refocus(m.channels)
-        m.channels.callFunc("sayNoMatch", "You have the most channels Roku can keep. Delete one to make another.")
+        if awUserChannels().Count() >= awMaxUserChannels()
+            m.channels.callFunc("sayNoMatch", "You have the most channels Roku can keep. Delete one to make another.")
+        else
+            m.channels.callFunc("sayNoMatch", "Your library is full. Remove something in Library first.")
+        end if
         return
     end if
     reloadChannels()
