@@ -4,6 +4,9 @@ package app.archivewatch.android.ui
 // §9.4. There is no new screen here: §9.1 (and §5.1 before it) says the Studio
 // is the player with overlays, never a parallel transport.
 
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.background
@@ -24,7 +27,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.RadioButton
-import androidx.compose.foundation.clickable
 import app.archivewatch.android.studio.StudioCard
 import app.archivewatch.android.studio.StudioLayout
 import androidx.compose.material3.Slider
@@ -130,19 +132,25 @@ fun StudioPanel(health: StudioHealth, onDismiss: () -> Unit, onEnd: () -> Unit) 
             // sense." A radio list rather than a dropdown because there are
             // five and they are a choice, not a setting to hunt for.
             Text("Where you go", fontWeight = FontWeight.SemiBold)
-            Text("A camera is needed for all but the first — a television has none.",
-                 fontSize = 12.sp, color = Color(0xFF8A8F98))
             Spacer(Modifier.size(8.dp))
-            for (option in StudioLayout.entries) {
-                Row(
-                    Modifier.fillMaxWidth().clickable { StudioController.layout = option },
-                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
-                ) {
-                    RadioButton(
-                        selected = StudioController.layout == option,
-                        onClick = { StudioController.layout = option },
-                    )
-                    Text(option.label, fontSize = 14.sp)
+            // A television has no camera: those placements are shown, and off.
+            val hasCamera = androidx.compose.ui.platform.LocalContext.current.packageManager
+                .hasSystemFeature(android.content.pm.PackageManager.FEATURE_CAMERA_ANY)
+            Column(Modifier.selectableGroup()) {
+                for (option in StudioLayout.entries) {
+                    val enabled = hasCamera || !option.showsCamera
+                    Row(
+                        Modifier.fillMaxWidth().selectable(
+                            selected = StudioController.layout == option, enabled = enabled,
+                            role = Role.RadioButton, onClick = { StudioController.layout = option },
+                        ),
+                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = StudioController.layout == option, onClick = null,
+                                    enabled = enabled, modifier = Modifier.padding(12.dp))
+                        Text(option.label, fontSize = 14.sp,
+                             color = if (enabled) Color.Unspecified else Color(0xFF8A8F98))
+                    }
                 }
             }
 
@@ -154,8 +162,6 @@ fun StudioPanel(health: StudioHealth, onDismiss: () -> Unit, onEnd: () -> Unit) 
             // moments a broadcast has and a film does not: before it starts,
             // in the middle, at the end. They existed on macOS and iOS only.
             Text("Show a card", fontWeight = FontWeight.SemiBold)
-            Text("Replaces the picture for your audience.",
-                 fontSize = 12.sp, color = Color(0xFF8A8F98))
             Spacer(Modifier.size(8.dp))
             val cards: List<Pair<String, StudioCard?>> = listOf(
                 "None" to null,
@@ -163,15 +169,19 @@ fun StudioPanel(health: StudioHealth, onDismiss: () -> Unit, onEnd: () -> Unit) 
                 "Intermission" to StudioCard.Intermission,
                 "Thanks for watching" to StudioCard.Ending,
             )
-            for ((label, value) in cards) {
-                val selected = StudioController.card?.javaClass == value?.javaClass
-                Row(
-                    Modifier.fillMaxWidth().clickable { StudioController.card = value },
-                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
-                ) {
-                    RadioButton(selected = selected,
-                                onClick = { StudioController.card = value })
-                    Text(label, fontSize = 14.sp)
+            Column(Modifier.selectableGroup()) {
+                for ((label, value) in cards) {
+                    val selected = StudioController.card?.javaClass == value?.javaClass
+                    Row(
+                        Modifier.fillMaxWidth().selectable(
+                            selected = selected, role = Role.RadioButton,
+                            onClick = { StudioController.card = value },
+                        ),
+                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(12.dp))
+                        Text(label, fontSize = 14.sp)
+                    }
                 }
             }
 

@@ -1,5 +1,7 @@
 package app.archivewatch.android.ui.screens
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.filled.PauseCircle
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
@@ -590,11 +592,17 @@ private fun EditingPhase(
                         ) { Text(b.label, maxLines = 1) }
                     }
                 }
-                Text(
-                    "Drag the caption on the preview to place it (on the video or in the bars).",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                // The same placement as dragging it, without the drag (WCAG 2.5.7).
+                val places = listOf("Top" to 0.14f, "Middle" to 0.5f, "Bottom" to 0.82f)
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    places.forEachIndexed { i, (label, y) ->
+                        SegmentedButton(
+                            selected = captionStyle.posY == y,
+                            onClick = { onCaptionStyle(captionStyle.copy(posX = 0.5f, posY = y)) },
+                            shape = SegmentedButtonDefaults.itemShape(i, places.size),
+                        ) { Text(label, maxLines = 1) }
+                    }
+                }
             }
         }
 
@@ -676,13 +684,17 @@ private fun CaptionedPreview(
             )
         }
 
-        // Play affordance when paused.
-        if (!isPlaying) {
+        // A real button: large over a paused frame, small in the corner while playing.
+        IconButton(
+            onClick = onTogglePlay,
+            modifier = Modifier.align(if (isPlaying) Alignment.BottomStart else Alignment.Center)
+                .size(if (isPlaying) 48.dp else 64.dp),
+        ) {
             Icon(
-                Icons.Default.PlayCircle,
-                contentDescription = "Play",
+                if (isPlaying) Icons.Default.PauseCircle else Icons.Default.PlayCircle,
+                contentDescription = if (isPlaying) "Pause" else "Play",
                 tint = Color.White.copy(alpha = 0.85f),
-                modifier = Modifier.align(Alignment.Center).width(50.dp).height(50.dp),
+                modifier = Modifier.size(if (isPlaying) 30.dp else 50.dp),
             )
         }
     }

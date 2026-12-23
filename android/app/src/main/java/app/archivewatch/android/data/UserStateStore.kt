@@ -435,8 +435,8 @@ class UserStateStore(context: Context) {
                 listOf(archiveID),
             ) { c -> listOf(c.getLong(0), c.getLong(1), c.getLong(2), c.getLong(3), c.getLong(4)) }
                 .firstOrNull()
-            val (pos0, dur, at0, firstAt, plays) = existing ?: listOf(0L, 0L, now, now, 0L)
-            val (pos, at) = if (watched) pos0 to at0 else unmarkedProgress(pos0, dur, now)
+            val (pos0, dur, _, firstAt, plays) = existing ?: listOf(0L, 0L, now, now, 0L)
+            val (pos, at) = markedProgress(watched, pos0, dur, now)
             exec(
                 "INSERT OR REPLACE INTO progress (id, position, duration, at, firstAt, plays, everDone) " +
                     "VALUES (?, ?, ?, ?, ?, ?, ?)",
@@ -457,6 +457,13 @@ class UserStateStore(context: Context) {
             "SELECT id, position, duration, at FROM progress " +
                 "WHERE position > 2000 AND duration > 0 AND position < duration * 95 / 100 " +
                 "ORDER BY at DESC LIMIT ?"
+
+        /**
+         * Marking and un-marking are both the viewer's edit, stamped now: under
+         * the old stamp the flag never reached a device holding the same row.
+         */
+        fun markedProgress(watched: Boolean, positionMs: Long, durationMs: Long, now: Long): Pair<Long, Long> =
+            if (watched) positionMs to now else unmarkedProgress(positionMs, durationMs, now)
 
         /**
          * An un-mark: a position at 95% or more still reads as watched

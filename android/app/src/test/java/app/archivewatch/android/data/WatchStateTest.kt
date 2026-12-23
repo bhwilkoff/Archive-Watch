@@ -110,4 +110,10 @@ class WatchStateTest {
         assertTrue(UserStateStore.mergedEverDone(mineDone = null, mineAt = 0, cloudDone = true, cloudAt = 5))
         assertFalse(UserStateStore.mergedEverDone(mineDone = null, mineAt = 0, cloudDone = null, cloudAt = 5))
     }
+
+    @Test
+    fun `a mark is stamped now, so it beats the other device's older copy`() {
+        val (_, at) = UserStateStore.markedProgress(true, 1_000, 10_000, now = 500)
+        assertTrue(UserStateStore.mergedEverDone(mineDone = false, mineAt = 100, cloudDone = true, cloudAt = at))
+    }
 }

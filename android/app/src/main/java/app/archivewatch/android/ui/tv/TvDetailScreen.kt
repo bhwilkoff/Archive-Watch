@@ -1,5 +1,7 @@
 package app.archivewatch.android.ui.tv
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import app.archivewatch.android.ui.uniqueBy
 import app.archivewatch.android.ui.theme.BrandSurface
 import app.archivewatch.android.studio.canHostWatchTogether
@@ -605,11 +607,15 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                         horizontalArrangement = Arrangement.spacedBy(TvDims.PosterSpacing),
                     ) {
                         items(scenes.uniqueBy { it.seconds }, key = { it.seconds }) { scene ->
+                            val t = scene.seconds
+                            val at = if (t >= 3600) "%d:%02d:%02d".format(t / 3600, t / 60 % 60, t % 60)
+                                     else "%d:%02d".format(t / 60, t % 60)
                             Column(Modifier.width(240.dp)) {
                                 Box(
                                     Modifier
                                         .fillMaxWidth()
                                         .aspectRatio(4f / 3f)
+                                        .semantics { contentDescription = "Play from $at" }
                                         .tvFocusable(
                                             onClick = {
                                                 nav.push(Route.Player(PlaySpec(
@@ -631,10 +637,8 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
                                         modifier = Modifier.fillMaxSize(),
                                     )
                                 }
-                                val t = scene.seconds
                                 Text(
-                                    if (t >= 3600) "%d:%02d:%02d".format(t / 3600, t / 60 % 60, t % 60)
-                                    else "%d:%02d".format(t / 60, t % 60),
+                                    at,
                                     fontSize = TvType.Label, color = Color(0xFFB0B0B0),
                                     modifier = Modifier.padding(top = 8.dp),
                                 )
