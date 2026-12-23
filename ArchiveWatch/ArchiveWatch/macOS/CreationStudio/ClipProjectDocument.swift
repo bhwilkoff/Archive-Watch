@@ -103,7 +103,8 @@ final class ClipProjectDocument: ReferenceFileDocument, @unchecked Sendable {
         var children: [String: FileWrapper] = [Self.timelineFileName: timeline]
         // The saved copy stands in for a file the cache has lost (macOS may
         // purge Library/Caches while the project is open).
-        let saved = configuration.existingFile?.fileWrappers?[Self.mediaDirName]?.fileWrappers
+        let existing = configuration.existingFile.flatMap { $0.isDirectory ? $0.fileWrappers : nil }
+        let saved = existing?[Self.mediaDirName]?.fileWrappers
         if let media = Self.mediaWrapper(for: snapshot, saved: saved) { children[Self.mediaDirName] = media }
         return FileWrapper(directoryWithFileWrappers: children)
     }
