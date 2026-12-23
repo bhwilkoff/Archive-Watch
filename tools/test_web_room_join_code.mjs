@@ -129,7 +129,8 @@ try {
   await evaluate(`document.getElementById('together-code').value = '${heard}';
     document.getElementById('together-join').requestSubmit()`);
   const inRoom = `location.hash === '#/together/${room.code}' && document.getElementById('together-join').hidden
-    && document.getElementById('together-error').hidden && !!document.querySelector('video')?.currentSrc`;
+    && document.getElementById('together-error').hidden && document.getElementById('player').open
+    && !!document.querySelector('video')?.hasAttribute('src') && document.querySelector('video').readyState >= 1`;
   const joined = await waitFor(inRoom, 45000);
   check(`typing "${heard}" joins room ${room.code}`, joined, await text("together-note") || await text("together-error"));
   check("the field hides once joined", await evaluate(`document.getElementById('together-join').hidden`));
@@ -144,6 +145,8 @@ try {
   // The first join must not be able to pass this one.
   await evaluate(`document.querySelector('video').removeAttribute('src'); document.querySelector('video').load();
     document.getElementById('player').close()`);
+  check("the first join is cleared away", !(await evaluate(`document.getElementById('player').open
+    || document.querySelector('video').hasAttribute('src')`)));
   await cdp("Page.navigate", { url: `${SITE}#/together/${room.code}` });
   check("CONTROL: a bare #/together/<code> link joins too",
         await waitFor(inRoom, 45000));

@@ -25,12 +25,6 @@ python registry_pipeline.py --report             # score distribution report, no
 python registry_pipeline.py --refresh-engagement # refresh IA engagement, rescore, exit
 ```
 
-Run the unit tests (no network required):
-
-```bash
-python test_registry.py
-```
-
 ## Architecture
 
 ```
@@ -246,7 +240,6 @@ automatically.
 
 ```
 registry_pipeline.py   # the pipeline (all sources, scoring, report modes)
-test_registry.py       # 25 unit tests, no network required
 video_registry.db      # output SQLite, created on first run
 README.md              # this file
 ```

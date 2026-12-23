@@ -762,7 +762,7 @@ final class ResilientStreamLoader: NSObject, AVAssetResourceLoaderDelegate, @unc
 
     /// TEST-ONLY: read a byte range through the exact block-cache code the
     /// player's small reads use, so a harness can compare it byte-for-byte
-    /// with a direct fetch (tools/test_loader_block_integrity.swift).
+    /// with a direct fetch (test_loader_block_integrity.swift (git history)).
     func debugReadRange(offset: Int64, length: Int) async throws -> Data {
         var out = Data()
         var cursor = offset

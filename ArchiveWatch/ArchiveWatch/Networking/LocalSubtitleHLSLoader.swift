@@ -6,7 +6,7 @@ import AVFoundation
 // WHY THIS EXISTS, measured rather than assumed: `SubtitleStore` writes a local
 // HLS master whose video segment is the remote https MP4, and the original
 // design handed AVPlayer that `file://` master directly. It never plays.
-// `tools/test_local_master_playback.swift` puts the two shapes side by side
+// test_local_master_playback.swift (git history) puts the two shapes side by side
 // against the SAME film: the already-published remote master reaches
 // .readyToPlay with a legible group of ["English"] and advances, while the local
 // master sits at .unknown indefinitely with an EMPTY error log and zero access
@@ -26,7 +26,7 @@ import AVFoundation
 //
 // `resolveNode` is a required parameter with no default so this file compiles
 // against Foundation + AVFoundation + AirPlayRouting alone, which is what lets
-// `tools/test_local_subtitle_loader.swift` exercise the SHIPPED code.
+// test_local_subtitle_loader.swift (git history) exercise the SHIPPED code.
 //
 // AVURLAsset holds its resourceLoader delegate WEAKLY — the caller must retain
 // the loader for the asset's lifetime (the player screens keep it in @State).

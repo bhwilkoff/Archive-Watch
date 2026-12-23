@@ -1022,7 +1022,7 @@ struct PlayerView: UIViewControllerRepresentable {
         }
 
         /// The film's audio is already being decoded for playback, so this costs
-        /// no extra bytes — `tools/test_live_audio_tap.swift` measured 9.1s of
+        /// no extra bytes — test_live_audio_tap.swift (git history) measured 9.1s of
         /// PCM captured in 8.8s of wall clock from a REMOTE asset.
         /// Transcribe AHEAD of playback and pop complete captions on in time.
         ///

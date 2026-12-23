@@ -63,8 +63,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 tools/catalog_release.py fetch
       - run: bash tools/run_all_tests.sh py
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: The scripts still parse
-        run: for f in watch.js tv.js sw.js; do node --check "$f"; done
+        run: |
+          for f in watch.js tv.js sw.js cast-sender.js js/*.js; do node --check "$f"; done
+          # A truncated append drops every CSS rule after it without an error.
+          python3 -c "s=open('watch.css').read(); assert s.count('{')==s.count('}'), 'watch.css braces'"
 
   web:
     runs-on: ubuntu-latest

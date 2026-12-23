@@ -15,7 +15,7 @@ import Speech
 // buffers in real time — which is exactly what `SpeechAnalyzer` consumes
 // (`AnalyzerInput(buffer:)`). Measured on a remote archive.org MP4 before
 // building this: 106 tap callbacks and 9.1s of PCM captured in 8.8s of wall
-// clock (`tools/test_live_audio_tap.swift`).
+// clock (test_live_audio_tap.swift (git history)).
 //
 // So the cost of captioning a film the viewer is already watching is zero extra
 // bytes. That is what every other streaming app does, and it is what the "full
