@@ -256,41 +256,37 @@ private struct DecadeTileSmall: View {
     let decade: Int
     let count: Int
 
-    private var era: (label: String, accent: Color) {
+    private var era: String {
         switch decade {
-        case ..<1910:     ("Earliest",   Color(hex: "#C9A66B") ?? .brown)
-        case 1910...1927: ("Silent Era", Color(hex: "#C9A66B") ?? .brown)
-        case 1928...1939: ("Pre-Code",   Color(hex: "#FF5C35") ?? .orange)
-        case 1940...1949: ("Wartime",    Color(hex: "#8A8F98") ?? .gray)
-        case 1950...1959: ("Atomic Age", Color(hex: "#2D5BFF") ?? .blue)
-        case 1960...1969: ("New Wave",   Color(hex: "#FF4D8D") ?? .pink)
-        case 1970...1979: ("Analog",     Color(hex: "#7C5BBA") ?? .purple)
-        case 1980...1989: ("Home Video", Color(hex: "#3FA796") ?? .teal)
-        default:          ("Modern",     Color(hex: "#E8A317") ?? .yellow)
+        case ..<1910:     "Earliest"
+        case 1910...1927: "Silent Era"
+        case 1928...1939: "Pre-Code"
+        case 1940...1949: "Wartime"
+        case 1950...1959: "Atomic Age"
+        case 1960...1969: "New Wave"
+        case 1970...1979: "Analog"
+        case 1980...1989: "Home Video"
+        default:          "Modern"
         }
     }
 
+    // Neutral, as on Apple TV and Android: a category color means a kind of
+    // film, and small white text on the light ones could not be read.
     var body: some View {
-        ZStack(alignment: .bottomLeading) {
-            LinearGradient(colors: [era.accent.opacity(0.9), era.accent.mix(with: .black, by: 0.5)],
-                           startPoint: .topLeading, endPoint: .bottomTrailing)
-            VStack(alignment: .leading, spacing: 2) {
-                // verbatim: locale grouping would render "1,960s".
-                Text(verbatim: "\(decade)s")
-                    .font(.system(size: 24, weight: .black, design: .serif))
-                    .foregroundStyle(.white)
-                Text(era.label.uppercased())
-                    .font(.system(size: 9, weight: .bold)).tracking(1.2)
-                    .foregroundStyle(.white.opacity(0.9))
-                    .lineLimit(1).minimumScaleFactor(0.8)
-                Spacer(minLength: 0)
-                Text("\(count) titles").font(.caption2)
-                    .foregroundStyle(.white.opacity(0.75))
-            }
-            .padding(12)
+        VStack(alignment: .leading, spacing: 2) {
+            // verbatim: locale grouping would render "1,960s".
+            Text(verbatim: "\(decade)s")
+                .font(.system(.title2, design: .serif, weight: .black))
+            Text(era.uppercased())
+                .font(.caption2.bold()).tracking(1.2)
+                .lineLimit(1)
+            Spacer(minLength: 0)
+            Text("\(count) titles").font(.caption2).foregroundStyle(.secondary)
         }
-        .frame(width: 130, height: 96)
-        .clipShape(.rect(cornerRadius: 10))
+        .padding(12)
+        .frame(minWidth: 130, minHeight: 96, alignment: .leading)
+        .fixedSize()
+        .background(.quaternary, in: .rect(cornerRadius: 10))
     }
 }
 

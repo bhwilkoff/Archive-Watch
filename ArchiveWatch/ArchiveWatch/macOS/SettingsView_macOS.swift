@@ -10,7 +10,12 @@ struct SettingsView: View {
     @Environment(AccountStore.self) private var account
     @Environment(\.modelContext) private var ctx
     @State private var showDeleteAccount = false
+    @State private var deletionError: String?
     @State private var showRemoveDownloads = false
+
+    private func deleteAccount() {
+        Task { deletionError = await account.deleteAccount() }
+    }
 
     var body: some View {
         @Bindable var store = store
@@ -115,15 +120,13 @@ struct SettingsView: View {
         .alert("Delete Account?", isPresented: $showDeleteAccount) {
             Button("Cancel", role: .cancel) { }
             Button("Delete Account", role: .destructive) {
-                Task {
-                    _ = await CloudKitSyncService.shared.deleteAllCloudData()
-                    account.signOut()
-                }
+                deleteAccount()
             }
         } message: {
             Text("This permanently deletes your synced favorites, playlists, and watch "
                  + "progress from iCloud and signs you out. Titles saved on this Mac stay here.")
         }
+        .modifier(AccountDeletionFailed(message: $deletionError, retry: deleteAccount))
         .confirmationDialog("Remove all downloads?", isPresented: $showRemoveDownloads) {
             Button("Remove All Downloads", role: .destructive) { DownloadManager.shared.removeAll() }
         } message: {

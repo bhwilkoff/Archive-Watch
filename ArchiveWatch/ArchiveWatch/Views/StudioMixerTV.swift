@@ -136,26 +136,17 @@ struct StudioMixerTV: View {
             Button(duckEnabled ? "Auto-duck is on" : "Auto-duck is off") {
                 onDuck(!duckEnabled)
             }
-            .font(.system(size: 29, weight: .medium))
+            .scaledFont(TVType.body, weight: .medium)
 
-            // §4: never hide health numbers — and never hide what the controls do.
-            Text("Roll the remote's pad to set the highlighted channel · up and "
-                 + "down to switch · left and right for half a level · play/pause "
-                 + "pauses the film without ending the broadcast · Menu to go back")
-                .font(.system(size: 26))
+            // The one gesture nothing on screen shows.
+            Text("Roll the remote's pad to set the level.")
+                .scaledFont(TVType.body)
                 .foregroundStyle(.white.opacity(0.7))
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: 1200, alignment: .leading)
-            Text("8 is the level the source already has.")
-                .font(.system(size: 26))
-                .foregroundStyle(.white.opacity(0.55))
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: 1200, alignment: .leading)
 
             if filmPaused {
                 Label("Film paused — your audience sees a still picture",
                       systemImage: "pause.circle")
-                    .font(.system(size: 28, weight: .medium))
+                    .scaledFont(TVType.body, weight: .medium)
                     .foregroundStyle(.white.opacity(0.9))
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -202,7 +193,7 @@ struct StudioMixerTV: View {
         let level = MixLevel.level(gain)
         HStack(alignment: .center, spacing: 34) {
             Text(name)
-                .font(.system(size: 38, weight: selected ? .bold : .medium))
+                .scaledFont(TVType.heading, weight: selected ? .bold : .medium)
                 .foregroundStyle(.white.opacity(selected ? 1 : 0.55))
                 .frame(width: 260, alignment: .leading)
 
@@ -285,6 +276,12 @@ struct StudioMixerTV: View {
                             .offset(x: knob / 2 - 1.5
                                     + travel * (Double(i) / MixLevel.maximum))
                     }
+                    // Level 8 is the source's own loudness, said on the track.
+                    Text("Source")
+                        .scaledFont(TVType.meta)
+                        .foregroundStyle(.white.opacity(0.55))
+                        .fixedSize()
+                        .position(x: knob / 2 + travel * (MixLevel.unity / MixLevel.maximum), y: -8)
                     Capsule()
                         .fill(.white)
                         .frame(width: knob, height: selected ? 44 : 34)
@@ -314,7 +311,7 @@ struct StudioMixerTV: View {
                 Spacer()
                 Text("10").foregroundStyle(.white.opacity(0.4))
             }
-            .font(.system(size: 23, weight: .medium))
+            .scaledFont(TVType.meta, weight: .medium)
             .monospacedDigit()
         }
         .frame(maxWidth: 880)

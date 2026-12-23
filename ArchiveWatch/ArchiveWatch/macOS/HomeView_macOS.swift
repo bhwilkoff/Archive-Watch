@@ -174,6 +174,8 @@ struct HomeView: View {
 // (pointer idiom) so it doesn't shift out from under the cursor.
 struct HeroCarousel: View {
     let items: [Catalog.Item]
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @State private var index = 0
     @State private var hovering = false
 
@@ -205,9 +207,10 @@ struct HeroCarousel: View {
         // to this @MainActor closure could trip a Swift-runtime executor fault). The task is bound to
         // the item pool: SwiftUI cancels + restarts it when the pool swaps (resetting the index) and
         // cancels it on disappear, so there is no stray timer firing into a torn-down view.
-        .task(id: items.map(\.archiveID)) {
+        .task(id: [String(reduceMotion || voiceOver)] + items.map(\.archiveID)) {
             index = 0
-            guard items.count > 1, !Showcase.isOn else { return }
+            // No page turns by itself under Reduce Motion or VoiceOver (WCAG 2.2.2).
+            guard items.count > 1, !Showcase.isOn, !reduceMotion, !voiceOver else { return }
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(7))
                 if Task.isCancelled { break }
@@ -365,35 +368,37 @@ private struct DecadeTileSmall: View {
     let count: Int
     @State private var hovering = false
 
-    private var era: (label: String, accent: Color) {
+    private var era: String {
         switch decade {
-        case ..<1910:     ("Earliest",   Color(hex: "#C9A66B") ?? .brown)
-        case 1910...1927: ("Silent Era", Color(hex: "#C9A66B") ?? .brown)
-        case 1928...1939: ("Pre-Code",   Color(hex: "#FF5C35") ?? .orange)
-        case 1940...1949: ("Wartime",    Color(hex: "#8A8F98") ?? .gray)
-        case 1950...1959: ("Atomic Age", Color(hex: "#2D5BFF") ?? .blue)
-        case 1960...1969: ("New Wave",   Color(hex: "#FF4D8D") ?? .pink)
-        case 1970...1979: ("Analog",     Color(hex: "#7C5BBA") ?? .purple)
-        case 1980...1989: ("Home Video", Color(hex: "#3FA796") ?? .teal)
-        default:          ("Modern",     Color(hex: "#E8A317") ?? .yellow)
+        case ..<1910:     "Earliest"
+        case 1910...1927: "Silent Era"
+        case 1928...1939: "Pre-Code"
+        case 1940...1949: "Wartime"
+        case 1950...1959: "Atomic Age"
+        case 1960...1969: "New Wave"
+        case 1970...1979: "Analog"
+        case 1980...1989: "Home Video"
+        default:          "Modern"
         }
     }
 
+    // Neutral, as on Apple TV and Android: a category color means a kind of
+    // film, and small white text on the light ones could not be read.
     var body: some View {
-        ZStack(alignment: .bottomLeading) {
-            LinearGradient(colors: [era.accent.opacity(0.9), era.accent.mix(with: .black, by: 0.5)],
-                           startPoint: .topLeading, endPoint: .bottomTrailing)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(verbatim: "\(decade)s").font(.system(size: 24, weight: .black, design: .serif))
-                    .foregroundStyle(.white)
-                Text(era.label.uppercased()).font(.system(size: 9, weight: .bold)).tracking(1.2)
-                    .foregroundStyle(.white.opacity(0.9)).lineLimit(1).minimumScaleFactor(0.8)
-                Spacer(minLength: 0)
-                Text("\(count) titles").font(.caption2).foregroundStyle(.white.opacity(0.75))
-            }.padding(12)
+        VStack(alignment: .leading, spacing: 2) {
+            // verbatim: locale grouping would render "1,960s".
+            Text(verbatim: "\(decade)s")
+                .font(.system(.title2, design: .serif, weight: .black))
+            Text(era.uppercased())
+                .font(.caption2.bold()).tracking(1.2)
+                .lineLimit(1)
+            Spacer(minLength: 0)
+            Text("\(count) titles").font(.caption2).foregroundStyle(.secondary)
         }
-        .frame(width: 140, height: 100)
-        .clipShape(.rect(cornerRadius: 10))
+        .padding(12)
+        .frame(minWidth: 140, minHeight: 100, alignment: .leading)
+        .fixedSize()
+        .background(.quaternary, in: .rect(cornerRadius: 10))
         .shadow(radius: hovering ? 6 : 1, y: hovering ? 3 : 1)
         .scaleEffect(hovering ? 1.02 : 1.0)
         .animation(.easeOut(duration: 0.12), value: hovering)

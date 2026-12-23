@@ -11,6 +11,11 @@ struct SettingsView: View {
     @Environment(AccountStore.self) private var account
     @Environment(\.modelContext) private var ctx
     @State private var showDeleteAccount = false
+    @State private var deletionError: String?
+
+    private func deleteAccount() {
+        Task { deletionError = await account.deleteAccount() }
+    }
 
     var body: some View {
         @Bindable var store = store
@@ -134,15 +139,13 @@ struct SettingsView: View {
                     .alert("Delete Account?", isPresented: $showDeleteAccount) {
                         Button("Cancel", role: .cancel) { }
                         Button("Delete Account", role: .destructive) {
-                            Task {
-                                _ = await CloudKitSyncService.shared.deleteAllCloudData()
-                                account.signOut()
-                            }
+                            deleteAccount()
                         }
                     } message: {
                         Text("This permanently deletes your synced favorites, playlists, and watch "
                              + "progress from iCloud and signs you out. Titles saved on this device stay here.")
                     }
+                    .modifier(AccountDeletionFailed(message: $deletionError, retry: deleteAccount))
             } else {
                 // Apple's canonical white-on-dark sign-in button. The app runs
                 // dark, so the old `.bordered` style drew #0047FF accent text on

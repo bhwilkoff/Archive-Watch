@@ -325,6 +325,8 @@ struct HeroCarousel: View {
     //    falls through to the sidebar. This gives "Left = previous movie until the
     //    leftmost, then sidebar" without the double-trigger.
     @Environment(Router.self) private var router
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @State private var index = 0
     @FocusState private var focus: Focus?
     @State private var claimedInitialFocus = false
@@ -379,8 +381,10 @@ struct HeroCarousel: View {
         }
         // Native structured-concurrency auto-advance (replaces a Combine Timer.publish whose @MainActor
         // delivery could trip a Swift-runtime executor fault). Cancelled on disappear.
-        .task {
-            guard !Showcase.isOn else { return }
+        .task(id: reduceMotion || voiceOver) {
+            // No page turns by itself under Reduce Motion or VoiceOver (WCAG 2.2.2);
+            // Right and Left still page.
+            guard !Showcase.isOn, !reduceMotion, !voiceOver else { return }
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(7))
                 if Task.isCancelled { break }

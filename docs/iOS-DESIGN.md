@@ -647,10 +647,15 @@ A chip is `ChipStyle`: neutral, inverted when it is on, 44pt to touch.
 7.1 **Brand vs semantic split is absolute** (Decision 013, tvOS-DESIGN §5.1).
 Chrome and CTAs use `Brand.primary` (`#FF5C35`) / `Brand.accent` (`#0047FF`)
 from `Design_iOS.swift`. Per-category semantic accents carry *content meaning
-only* — category tiles, collection cards, decade eras, surprise/mode chips,
+only* — category tiles, collection cards, surprise/mode chips,
 channel icons — sourced from `featured.json` / `CollectionMetadata` /
 `Channel` definitions via `Color(hex:)`, never hardcoded into a chrome role.
 Never a brand color for meaning, never a semantic color for chrome.
+Decade era tiles are neutral, their label `.caption2` or larger and the tile
+growing with text size (tvOS-DESIGN §6.0a).
+
+7.1b **No page turns by itself under Reduce Motion or VoiceOver** (WCAG 2.2.2):
+the hero keeps manual paging. The same on tvOS, macOS, and Android.
 
 7.2 **Dark-first.** The app pins `preferredColorScheme(.dark)` — a cinema, not
 a settings app. System semantic styles (`.primary/.secondary/.tertiary`,

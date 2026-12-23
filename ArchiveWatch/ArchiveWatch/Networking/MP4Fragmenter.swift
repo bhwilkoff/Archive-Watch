@@ -45,12 +45,12 @@ struct MP4Fragmenter {
             var header = 8
             if size32 == 1 {                       // 64-bit largesize
                 guard i + 16 <= range.upperBound else { break }
-                size = Int(be64(d, i + 8))
+                size = Int(clamping: be64(d, i + 8))
                 header = 16
             } else if size32 == 0 {                // extends to end
                 size = range.upperBound - i
             }
-            guard size >= header, i + size <= range.upperBound else { break }
+            guard size >= header, size <= range.upperBound - i else { break }
             out.append(Box(type: type, range: i..<(i + size),
                            payload: (i + header)..<(i + size)))
             i += size
@@ -73,11 +73,12 @@ struct MP4Fragmenter {
             var header = 8
             if size == 1 {
                 guard i + 16 <= d.count else { break }
-                size = Int(be64(d, i + 8)); header = 16
+                size = Int(clamping: be64(d, i + 8)); header = 16
             } else if size == 0 {
                 size = d.count - i
             }
-            guard size >= header else { break }
+            // Larger than any file we would fetch: `offset + size` must not overflow.
+            guard size >= header, size <= 1 << 48 else { break }
             let type = String(bytes: d[(i + 4)..<(i + 8)], encoding: .isoLatin1) ?? "????"
             out.append(Header(type: type, offset: i, size: size))
             i += size                      // may run past the buffer; that is fine
@@ -89,17 +90,19 @@ struct MP4Fragmenter {
         boxes(in: d, range: range).first { $0.type == type }
     }
 
+    // A read past the end is 0, never a trap: every file here was uploaded by
+    // the public, and `parse` refuses one whose tables do not fit.
+    static func byte(_ d: Data, _ i: Int) -> UInt8 {
+        i >= d.startIndex && i < d.endIndex ? d[i] : 0
+    }
     static func be16(_ d: Data, _ i: Int) -> UInt16 {
-        (UInt16(d[i]) << 8) | UInt16(d[i + 1])
+        (UInt16(byte(d, i)) << 8) | UInt16(byte(d, i + 1))
     }
     static func be32(_ d: Data, _ i: Int) -> UInt32 {
-        (UInt32(d[i]) << 24) | (UInt32(d[i + 1]) << 16)
-            | (UInt32(d[i + 2]) << 8) | UInt32(d[i + 3])
+        (UInt32(be16(d, i)) << 16) | UInt32(be16(d, i + 2))
     }
     static func be64(_ d: Data, _ i: Int) -> UInt64 {
-        var v: UInt64 = 0
-        for k in 0..<8 { v = (v << 8) | UInt64(d[i + k]) }
-        return v
+        (UInt64(be32(d, i)) << 32) | UInt64(be32(d, i + 4))
     }
 
     // MARK: - Parsed model
@@ -146,7 +149,7 @@ struct MP4Fragmenter {
         guard let mvhd = find("mvhd", in: d, range: moovBox.payload) else {
             throw Err.missing("mvhd")
         }
-        let mvVersion = d[mvhd.payload.lowerBound]
+        let mvVersion = byte(d, mvhd.payload.lowerBound)
         var mvTimescale: UInt32 = 600
         var mvDuration: UInt64 = 0
         if mvVersion == 1 {
@@ -156,6 +159,8 @@ struct MP4Fragmenter {
             mvTimescale = be32(d, mvhd.payload.lowerBound + 12)
             mvDuration = UInt64(be32(d, mvhd.payload.lowerBound + 16))
         }
+
+        guard mvTimescale > 0 else { throw Err.malformed("mvhd") }
 
         var tracks: [Track] = []
         for trak in boxes(in: d, range: moovBox.payload) where trak.type == "trak" {
@@ -182,18 +187,19 @@ struct MP4Fragmenter {
               let stbl = find("stbl", in: d, range: minf.payload)
         else { return nil }
 
-        let tkVer = d[tkhd.payload.lowerBound]
+        let tkVer = byte(d, tkhd.payload.lowerBound)
         let trackID = tkVer == 1 ? be32(d, tkhd.payload.lowerBound + 20)
                                  : be32(d, tkhd.payload.lowerBound + 12)
-        let mdVer = d[mdhd.payload.lowerBound]
+        let mdVer = byte(d, mdhd.payload.lowerBound)
         let timescale = mdVer == 1 ? be32(d, mdhd.payload.lowerBound + 20)
                                    : be32(d, mdhd.payload.lowerBound + 12)
         let duration: UInt64 = mdVer == 1 ? be64(d, mdhd.payload.lowerBound + 24)
                                           : UInt64(be32(d, mdhd.payload.lowerBound + 16))
+        guard timescale > 0, hdlr.payload.count >= 12 else { throw Err.malformed("mdhd/hdlr") }
         let handler = String(bytes: d[(hdlr.payload.lowerBound + 8)..<(hdlr.payload.lowerBound + 12)],
                              encoding: .isoLatin1) ?? "----"
 
-        let samples = try buildSamples(d, stbl: stbl)
+        let samples = try buildSamples(d, stbl: stbl, timescale: timescale)
         guard !samples.isEmpty else { return nil }
 
         return Track(id: trackID, timescale: timescale, duration: duration,
@@ -203,56 +209,72 @@ struct MP4Fragmenter {
 
     /// The heart of it: stts + stsc + stsz + stco/co64 (+ ctts, stss) give an
     /// absolute file offset and a duration for every sample.
-    private static func buildSamples(_ d: Data, stbl: Box) throws -> [Sample] {
+    private static func buildSamples(_ d: Data, stbl: Box, timescale: UInt32) throws -> [Sample] {
         guard let sttsB = find("stts", in: d, range: stbl.payload),
               let stscB = find("stsc", in: d, range: stbl.payload),
               let stszB = find("stsz", in: d, range: stbl.payload)
         else { throw Err.missing("stbl children") }
-        let chunkOffsets: [Int] = {
-            if let co = find("stco", in: d, range: stbl.payload) {
-                let n = Int(be32(d, co.payload.lowerBound + 4))
-                return (0..<n).map { Int(be32(d, co.payload.lowerBound + 8 + $0 * 4)) }
+        // A table's entry count, refused when its box cannot hold that many.
+        func entries(_ box: Box, at countOffset: Int, width: Int) throws -> Int {
+            let n = Int(be32(d, box.payload.lowerBound + countOffset))
+            guard n <= max(0, box.payload.count - countOffset - 4) / width else {
+                throw Err.malformed("\(box.type) count")
             }
-            if let co = find("co64", in: d, range: stbl.payload) {
-                let n = Int(be32(d, co.payload.lowerBound + 4))
-                return (0..<n).map { Int(be64(d, co.payload.lowerBound + 8 + $0 * 8)) }
+            return n
+        }
+        let chunkOffsets: [Int]
+        if let co = find("stco", in: d, range: stbl.payload) {
+            let n = try entries(co, at: 4, width: 4)
+            chunkOffsets = (0..<n).map { Int(be32(d, co.payload.lowerBound + 8 + $0 * 4)) }
+        } else if let co = find("co64", in: d, range: stbl.payload) {
+            let n = try entries(co, at: 4, width: 8)
+            chunkOffsets = try (0..<n).map { (i: Int) -> Int in
+                let v = be64(d, co.payload.lowerBound + 8 + i * 8)
+                guard v <= 1 << 48 else { throw Err.malformed("co64 offset") }
+                return Int(v)
             }
-            return []
-        }()
+        } else {
+            chunkOffsets = []
+        }
         guard !chunkOffsets.isEmpty else { throw Err.missing("stco/co64") }
 
-        // sizes
+        // sizes. No film holds ten million samples (a day of AAC is four), and
+        // no one frame is 64 MB; past either, the arrays or the box sizes built
+        // from them would end the app.
+        let largest = 64 << 20
         let defaultSize = Int(be32(d, stszB.payload.lowerBound + 4))
-        let sampleCount = Int(be32(d, stszB.payload.lowerBound + 8))
+        let sampleCount = defaultSize == 0 ? try entries(stszB, at: 8, width: 4)
+                                           : Int(be32(d, stszB.payload.lowerBound + 8))
+        guard sampleCount <= 10_000_000, defaultSize <= largest else { throw Err.malformed("stsz") }
         var sizes = [Int](repeating: defaultSize, count: sampleCount)
         if defaultSize == 0 {
             for i in 0..<sampleCount {
                 sizes[i] = Int(be32(d, stszB.payload.lowerBound + 12 + i * 4))
+                guard sizes[i] <= largest else { throw Err.malformed("stsz size") }
             }
         }
 
-        // durations (stts run-length)
+        // durations (stts run-length). One sample never lasts ten minutes.
         var durations = [UInt32](); durations.reserveCapacity(sampleCount)
-        let sttsN = Int(be32(d, sttsB.payload.lowerBound + 4))
+        let sttsN = try entries(sttsB, at: 4, width: 8)
         for i in 0..<sttsN {
             let base = sttsB.payload.lowerBound + 8 + i * 8
             let count = Int(be32(d, base)), delta = be32(d, base + 4)
-            for _ in 0..<count where durations.count < sampleCount {
-                durations.append(delta)
-            }
+            guard UInt64(delta) <= UInt64(timescale) * 600 else { throw Err.malformed("stts delta") }
+            durations.append(contentsOf: repeatElement(delta, count: min(count, sampleCount - durations.count)))
         }
         while durations.count < sampleCount { durations.append(durations.last ?? 0) }
 
         // composition offsets
         var ctts = [Int32](repeating: 0, count: sampleCount)
         if let c = find("ctts", in: d, range: stbl.payload) {
-            let n = Int(be32(d, c.payload.lowerBound + 4))
+            let n = try entries(c, at: 4, width: 8)
             var idx = 0
             for i in 0..<n {
                 let base = c.payload.lowerBound + 8 + i * 8
                 let count = Int(be32(d, base))
                 let off = Int32(bitPattern: be32(d, base + 4))
-                for _ in 0..<count where idx < sampleCount { ctts[idx] = off; idx += 1 }
+                for _ in 0..<min(count, sampleCount - idx) { ctts[idx] = off; idx += 1 }
             }
         }
 
@@ -260,7 +282,7 @@ struct MP4Fragmenter {
         var sync = [Bool](repeating: find("stss", in: d, range: stbl.payload) == nil,
                           count: sampleCount)
         if let s = find("stss", in: d, range: stbl.payload) {
-            let n = Int(be32(d, s.payload.lowerBound + 4))
+            let n = try entries(s, at: 4, width: 4)
             for i in 0..<n {
                 let num = Int(be32(d, s.payload.lowerBound + 8 + i * 4))
                 if num >= 1 && num <= sampleCount { sync[num - 1] = true }
@@ -269,11 +291,11 @@ struct MP4Fragmenter {
 
         // stsc -> samples per chunk, then walk chunks to get offsets
         struct SC { var firstChunk: Int; var perChunk: Int }
-        let stscN = Int(be32(d, stscB.payload.lowerBound + 4))
-        var entries: [SC] = []
+        let stscN = try entries(stscB, at: 4, width: 12)
+        var runs: [SC] = []
         for i in 0..<stscN {
             let base = stscB.payload.lowerBound + 8 + i * 12
-            entries.append(SC(firstChunk: Int(be32(d, base)),
+            runs.append(SC(firstChunk: Int(be32(d, base)),
                               perChunk: Int(be32(d, base + 4))))
         }
 
@@ -287,11 +309,11 @@ struct MP4Fragmenter {
         var entryIdx = 0
         for (ci, chunkOffset) in chunkOffsets.enumerated() {
             let chunkNo = ci + 1
-            while entryIdx + 1 < entries.count,
-                  entries[entryIdx + 1].firstChunk <= chunkNo {
+            while entryIdx + 1 < runs.count,
+                  runs[entryIdx + 1].firstChunk <= chunkNo {
                 entryIdx += 1
             }
-            let perChunk = entries.isEmpty ? 1 : entries[entryIdx].perChunk
+            let perChunk = runs.isEmpty ? 1 : runs[entryIdx].perChunk
             var off = chunkOffset
             for _ in 0..<perChunk {
                 guard s < sampleCount else { break }
@@ -308,8 +330,12 @@ struct MP4Fragmenter {
 
     enum Err: Error, CustomStringConvertible {
         case missing(String)
+        case malformed(String)
         var description: String {
-            switch self { case .missing(let w): return "MP4Fragmenter: missing \(w)" }
+            switch self {
+            case .missing(let w): return "MP4Fragmenter: missing \(w)"
+            case .malformed(let w): return "MP4Fragmenter: malformed \(w)"
+            }
         }
     }
 }

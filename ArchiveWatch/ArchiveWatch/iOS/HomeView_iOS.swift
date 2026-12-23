@@ -341,6 +341,8 @@ private struct HeroCarousel: View {
     let items: [Catalog.Item]
     @Environment(Router.self) private var router
     @Environment(\.horizontalSizeClass) private var hSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @State private var index = 0
 
     // iPhone portrait: a full-bleed banner ~16:9. iPad / regular width: a
@@ -353,9 +355,12 @@ private struct HeroCarousel: View {
     var body: some View {
         TabView(selection: $index) {
             ForEach(Array(items.enumerated()), id: \.element.id) { i, item in
-                card(item)
-                    .tag(i)
-                    .onTapGesture { router.openDetail(item) }
+                Button { router.openDetail(item) } label: {
+                    card(item).contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel([item.title, item.year.map(String.init)].compactMap { $0 }.joined(separator: ", "))
+                .tag(i)
             }
         }
         .tabViewStyle(.page(indexDisplayMode: .always))
@@ -363,9 +368,10 @@ private struct HeroCarousel: View {
         // Native structured-concurrency auto-advance (replaces a Combine Timer.publish whose @MainActor
         // delivery could trip a Swift-runtime executor fault). Restarts + resets on pool swap; cancelled
         // on disappear.
-        .task(id: items.map(\.archiveID)) {
+        .task(id: [String(reduceMotion || voiceOver)] + items.map(\.archiveID)) {
             index = 0
-            guard items.count > 1, !Showcase.isOn else { return }
+            // No page turns by itself under Reduce Motion or VoiceOver (WCAG 2.2.2).
+            guard items.count > 1, !Showcase.isOn, !reduceMotion, !voiceOver else { return }
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(7))
                 if Task.isCancelled { break }
