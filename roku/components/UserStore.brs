@@ -27,11 +27,18 @@ function awReadKey(key as String) as String
     return v
 end function
 
-sub awWriteKey(key as String, value as String)
+' The registry holds 32 KB; the margin is for the small settings keys.
+function awMaxStorage() as Integer : return 30000 : end function
+
+' False when the value was not saved, so the caller never says it was. A value
+' that shrinks is always written: removing must work on a full library.
+function awWriteKey(key as String, value as String) as Boolean
+    old = Len(awReadKey(key))
+    if Len(value) > old and awStorageUsed() - old + Len(value) > awMaxStorage() then return false
     sec = awSection()
-    sec.Write(key, value)
-    sec.Flush()
-end sub
+    if not sec.Write(key, value) then return false
+    return sec.Flush()
+end function
 
 function awSplit(s as String, sep as String) as Object
     out = []
@@ -72,7 +79,7 @@ function awToggleFavorite(id as String) as Dynamic
         if favs.Count() >= awMaxFavorites() then return invalid
         out.Unshift(id)
     end if
-    awWriteKey("fav", awJoin(out, Chr(10)))
+    if not awWriteKey("fav", awJoin(out, Chr(10))) then return invalid
     return (not found)
 end function
 
@@ -349,13 +356,13 @@ function awPlaylists() as Object
     return out
 end function
 
-sub awWritePlaylists(lists as Object)
+function awWritePlaylists(lists as Object) as Boolean
     rows = []
     for each p in lists
         rows.Push(p.id + Chr(9) + p.name + Chr(9) + awJoin(p.ids, ","))
     end for
-    awWriteKey("pl", awJoin(rows, Chr(10)))
-end sub
+    return awWriteKey("pl", awJoin(rows, Chr(10)))
+end function
 
 ' Returns the new playlist id, or invalid when the cap is reached — the caller
 ' must be able to SAY the library is full rather than silently doing nothing.
@@ -371,7 +378,7 @@ function awCreatePlaylist(name as String) as Dynamic
         if p.id = id then id = id + "x"
     end for
     lists.Push({ id: id, name: clean, ids: [] })
-    awWritePlaylists(lists)
+    if not awWritePlaylists(lists) then return invalid
     return id
 end function
 
@@ -389,8 +396,7 @@ function awAddToPlaylist(plID as String, aid as String) as Boolean
             end for
             if p.ids.Count() >= awMaxPlaylistItems() then return false
             p.ids.Push(aid)
-            awWritePlaylists(lists)
-            return true
+            return awWritePlaylists(lists)
         end if
     end for
     return false
