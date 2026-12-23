@@ -195,6 +195,10 @@ jobs:
           # site tree does not carry, so fetch it AFTER the rsync above —
           # 143 MB that must never land in the artifact.
           python3 tools/catalog_release.py fetch
+          # The rsync and the subtitle release bring every file ever made; the
+          # site keeps only those of titles the catalog shows. Fatal: a deploy
+          # that could not ask must not publish them.
+          python3 tools/drop_hidden_site_files.py --site _site
           # Guaranteed rights (pre-1930 by age — the one test nobody can
           # argue) and designed posters only — the owner's bar for what is
           # advertised to Roku (2026-09-10). ~3,000 films; floor well under.
