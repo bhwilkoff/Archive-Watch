@@ -508,13 +508,15 @@ fun HomeScreen(container: AppContainer, nav: Nav) {
 @Composable
 private fun HeroCarousel(items: List<CatalogItem>, tonightID: String?, onItem: (CatalogItem) -> Unit) {
     val pagerState = rememberPagerState { items.size }
-    // No page turns by itself with animations off or TalkBack on (WCAG 2.2.2).
     val context = LocalContext.current
-    val still = Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f ||
-        context.getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled == true
-    LaunchedEffect(items.size, still) {
-        while (!still) {
+    LaunchedEffect(items.size) {
+        while (true) {
             delay(7_000)
+            // No page turns by itself with animations off or TalkBack on (WCAG
+            // 2.2.2). Asked at every turn: neither change redraws this screen.
+            val still = Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f ||
+                context.getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled == true
+            if (still) continue
             val next = (pagerState.currentPage + 1) % items.size
             pagerState.animateScrollToPage(next)
         }

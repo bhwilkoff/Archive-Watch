@@ -136,17 +136,19 @@ fun StudioPanel(health: StudioHealth, onDismiss: () -> Unit, onEnd: () -> Unit) 
             // A television has no camera: those placements are shown, and off.
             val hasCamera = androidx.compose.ui.platform.LocalContext.current.packageManager
                 .hasSystemFeature(android.content.pm.PackageManager.FEATURE_CAMERA_ANY)
+            // Without one the picture is the film alone, whatever was last chosen.
+            val placement = if (hasCamera) StudioController.layout else StudioLayout.FILM
             Column(Modifier.selectableGroup()) {
                 for (option in StudioLayout.entries) {
                     val enabled = hasCamera || !option.showsCamera
                     Row(
                         Modifier.fillMaxWidth().selectable(
-                            selected = StudioController.layout == option, enabled = enabled,
+                            selected = placement == option, enabled = enabled,
                             role = Role.RadioButton, onClick = { StudioController.layout = option },
                         ),
                         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                     ) {
-                        RadioButton(selected = StudioController.layout == option, onClick = null,
+                        RadioButton(selected = placement == option, onClick = null,
                                     enabled = enabled, modifier = Modifier.padding(12.dp))
                         Text(option.label, fontSize = 14.sp,
                              color = if (enabled) Color.Unspecified else Color(0xFF8A8F98))
