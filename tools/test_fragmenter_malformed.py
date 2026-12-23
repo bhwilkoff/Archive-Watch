@@ -55,9 +55,24 @@ with tempfile.TemporaryDirectory() as t:
             return "hung"
         return r.stdout.strip() if r.returncode == 0 else f"crashed ({r.returncode})"
 
+    # The chapter list as an hour-long film has it: one entry per twenty minutes.
+    # Only the picture and the sound are played, so it must not refuse the film.
+    (d / "ch.txt").write_text(";FFMETADATA1\n[CHAPTER]\nTIMEBASE=1/1\nSTART=0\nEND=2\ntitle=Reel 1\n")
+    subprocess.run(["ffmpeg", "-v", "error", "-i", str(d / "good.mp4"), "-i", str(d / "ch.txt"), "-map", "0:v", "-map", "0:a",
+                    "-map_metadata", "1", "-c", "copy", "-movflags", "+faststart", str(d / "ch.mp4")], check=True, timeout=120)
+    chapters = (d / "ch.mp4").read_bytes()
+    chapters = chapters[:chapters.index(b"mdat") - 4]
+    trak = chapters.rindex(b"trak")
+    text = chapters.index(b"text", chapters.index(b"hdlr", trak))
+    # HandBrake's clock (1/1000 s), and twenty minutes on it.
+    for at, value in ((chapters.index(b"mdhd", trak) + 16, 1000), (chapters.index(b"stts", text) + 16, 1_200_000)):
+        chapters = chapters[:at] + struct.pack(">I", value) + chapters[at + 4:]
+
     bad = []
     if read(head) != "read":
         bad.append("CONTROL: the undamaged film is read")
+    if read(chapters) != "read":
+        bad.append("a film with a chapter longer than ten minutes is read")
     cases = list(damaged(head))
     for name, blob in cases:
         got = read(blob)

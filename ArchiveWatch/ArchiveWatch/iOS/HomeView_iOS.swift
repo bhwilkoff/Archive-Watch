@@ -359,7 +359,8 @@ private struct HeroCarousel: View {
                     card(item).contentShape(.rect)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel([item.title, item.year.map(String.init)].compactMap { $0 }.joined(separator: ", "))
+                .accessibilityLabel([item.archiveID == Tonight.currentID ? "Tonight" : nil, item.title,
+                                     item.year.map(String.init)].compactMap { $0 }.joined(separator: ", "))
                 .tag(i)
             }
         }
