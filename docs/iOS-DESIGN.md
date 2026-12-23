@@ -803,8 +803,8 @@ and the TV starts where the phone stopped.
   (`Networking/CastClient.swift`), to the same custom receiver `58AF34C3` the
   web and Android senders use, with the LOAD request field for field what
   `cast-sender.js` sends. No Google Cast SDK (Decision 127's reasoning).
-  `tools/test_cast_sender.swift` proves it against a real TV and reads the
-  verdict from the RECEIVER's MEDIA_STATUS.
+  Proved on a real TV from the RECEIVER's MEDIA_STATUS; check it there again
+  after changing the sender.
 - **Discovery starts when the sheet opens, never at launch.** Browsing
   `_googlecast._tcp` raises iOS's Local Network prompt, and a prompt with no
   visible reason is a prompt people refuse. It stops when the sheet closes.

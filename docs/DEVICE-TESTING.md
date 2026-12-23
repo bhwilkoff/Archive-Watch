@@ -263,7 +263,6 @@ xcodebuild -scheme "Archive Watch Mac"  -destination 'generic/platform=macOS'
 | `tools/atv_scenario.py` | Apple TV wake, launch, screenshot, OCR |
 | `tools/devlease.py` | Cooperative device sharing between sessions |
 | `FunctionalAudit.swift` (`AW_UI_AUDIT=1`) | 44 on-device tvOS assertions |
-| `tools/test_catalog_audit.swift` | The same checks against the live published DB, from the Mac |
 | `tools/test_home_screen_probe.py` | The backgrounded-launch guard — written to FAIL against the old code first |
 | `tools/verify_tv_focus.sh`, `tv_browser_tests.js` | Focus reachability on TV surfaces |
 | `tools/download_audit.py` + `DownloadAudit.swift` (`AW_DOWNLOAD_AUDIT`) | Offline downloads end to end: a real archive.org transfer, the file on disk, AVFoundation decoding it, removal — and the offline surfaces by OCR |

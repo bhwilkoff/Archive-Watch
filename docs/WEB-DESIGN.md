@@ -420,11 +420,9 @@ separate tool with its own conventions (CLAUDE.md) — these rules govern the
 
 - **§5.1 Native `<video controls playsinline>`** in the player dialog. The
   browser's ranged GETs handle seeking; PiP/AirPlay come free from the UA.
-- **§5.0 Web behaviour is locked by `tools/test_web.sh`.** Five suites, each
-  reading its function out of the SHIPPED `watch.js` so a test cannot drift
-  from what runs, plus a parse check and a CSS brace check (appending to a
-  stylesheet with `cat >>` silently drops every rule after a truncation). Run
-  it before any web commit. Each suite exists because a real defect got
+- **§5.0 Web behaviour is locked by `tools/test_*.mjs`** (`tools/run_all_tests.sh
+  node`, run by the Tests workflow). The suites that read a function out of the SHIPPED `watch.js` so a test cannot drift
+  from what runs. Each suite exists because a real defect got
   through: a Fire visitor sent to Google Play, doubled PiP and speed controls,
   a search chip that led to an empty grid, a poster fetched at w780 for a 230px
   box, and a search box that could not find an actor. Every one of those is
