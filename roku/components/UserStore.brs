@@ -31,10 +31,18 @@ end function
 function awMaxStorage() as Integer : return 30000 : end function
 
 ' False when the value was not saved, so the caller never says it was. A value
-' that shrinks is always written: removing must work on a full library.
+' that shrinks is always written: removing must work on a full library. Only
+' the four keys awStorageUsed counts are held to it; the margin is the others'.
 function awWriteKey(key as String, value as String) as Boolean
-    old = Len(awReadKey(key))
-    if Len(value) > old and awStorageUsed() - old + Len(value) > awMaxStorage() then return false
+    if key = "fav" or key = "prog" or key = "pl" or key = "uch"
+        old = Len(awReadKey(key))
+        if Len(value) > old and awStorageUsed() - old + Len(value) > awMaxStorage() then return false
+    end if
+    return awPutKey(key, value)
+end function
+
+' The write itself, with no budget: what the self-test puts back was there before.
+function awPutKey(key as String, value as String) as Boolean
     sec = awSection()
     if not sec.Write(key, value) then return false
     return sec.Flush()
@@ -203,6 +211,15 @@ sub awSetProgress(id as String, posn as Integer, dur as Integer, owner = "" as S
     for each r in out
         lines.Push(awProgressLine(r))
     end for
+    ' On a full library the oldest rows make room for this one, or no bookmark
+    ' would be saved again. Never below the space the rows already have.
+    old = Len(awReadKey("prog"))
+    room = awMaxStorage() - (awStorageUsed() - old)
+    if room < old then room = old
+    size = Len(awJoin(lines, Chr(10)))
+    while size > room and lines.Count() > 1
+        size = size - Len(lines.Pop()) - 1
+    end while
     awWriteKey("prog", awJoin(lines, Chr(10)))
 end sub
 
@@ -422,8 +439,7 @@ function awMoveInPlaylist(plID as String, aid as String, delta as Integer) as Bo
                     j = i + delta
                     if j < 0 or j >= p.ids.Count() then return false
                     t = p.ids[j] : p.ids[j] = p.ids[i] : p.ids[i] = t
-                    awWritePlaylists(lists)
-                    return true
+                    return awWritePlaylists(lists)
                 end if
             end for
         end if
@@ -538,6 +554,22 @@ function awStoreSelfTest() as String
 
     savedUch = awReadKey("uch")
     awWriteKey("uch", "")
+
+    ' A full library: a new favorite is refused and says so, a bookmark still
+    ' saves (the oldest row goes), and a setting still saves.
+    awWriteKey("prog", "")
+    awSetProgress("aw_test_1", 300, 1200)
+    awSetProgress("aw_test_2", 300, 1200)
+    awPutKey("pl", String(awMaxStorage() - awStorageUsed(), "x"))
+    if awToggleFavorite("aw_test_full") <> invalid then fails.Push("a full library took a favorite")
+    awSetProgress("aw_test_3", 300, 1200)
+    if awGetProgress("aw_test_3") <> 300 then fails.Push("a full library lost the bookmark")
+    if awGetProgress("aw_test_2") <> 300 then fails.Push("a newer bookmark went before the oldest")
+    if awGetProgress("aw_test_1") <> 0 then fails.Push("the oldest bookmark did not make room")
+    awSetSetting("aw_test_flag", true)
+    if not awGetSetting("aw_test_flag", false) then fails.Push("a full library refused a setting")
+    awWriteKey("pl", "")
+    awWriteKey("prog", "")
     uid = awCreateUserChannel("Test " + Chr(9) + "Channel", "silent-film", 1920)
     if uid = invalid
         fails.Push("createUserChannel refused")
@@ -550,7 +582,7 @@ function awStoreSelfTest() as String
         awDeleteUserChannel(uid)
         if awUserChannels().Count() <> 0 then fails.Push("deleteUserChannel did not delete")
     end if
-    awWriteKey("uch", savedUch)
+    awPutKey("uch", savedUch)
 
     if AWFold("château élysée ñandú") <> "chateau elysee nandu" then fails.Push("fold: " + AWFold("château élysée ñandú"))
     if AWFold(LCase("MÉLIÈS")) <> "melies" then fails.Push("fold of capitals")
@@ -568,11 +600,11 @@ function awStoreSelfTest() as String
     awSetSetting("aw_test_flag", false)
     if awGetSetting("aw_test_flag", true) then fails.Push("setting false read back as default")
 
-    awWriteKey("fav", savedFav)
-    awWriteKey("prog", savedProg)
-    awWriteKey("pl", savedPl)
+    awPutKey("fav", savedFav)
+    awPutKey("prog", savedProg)
+    awPutKey("pl", savedPl)
 
-    if fails.Count() = 0 then return "AWPL selftest PASS (47 assertions)"
+    if fails.Count() = 0 then return "AWPL selftest PASS (52 assertions)"
     out = "AWPL selftest FAIL:"
     for each f in fails
         out = out + Chr(10) + "   - " + f
@@ -612,7 +644,7 @@ function awCreateUserChannel(name as String, chType as String, decade as Integer
     for each c in lists
         rows.Push(c.id + Chr(9) + c.name + Chr(9) + c.type + Chr(9) + fmt(c.decade))
     end for
-    awWriteKey("uch", awJoin(rows, Chr(10)))
+    if not awWriteKey("uch", awJoin(rows, Chr(10))) then return invalid
     return id
 end function
 
