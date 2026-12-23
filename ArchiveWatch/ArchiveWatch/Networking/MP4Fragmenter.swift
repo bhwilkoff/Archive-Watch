@@ -174,6 +174,11 @@ struct MP4Fragmenter {
         let picture = tracks.filter { $0.handler == "vide" && !$0.isStillImage }.max { $0.samples.count < $1.samples.count }
         tracks = [picture, tracks.first { $0.handler == "soun" }].compactMap { $0 }
         guard !tracks.isEmpty else { throw Err.missing("trak") }
+        // One sample of the film never lasts ten minutes. Asked of the kept
+        // tracks only: a cover image is one sample as long as the film.
+        guard tracks.allSatisfy({ t in
+            t.samples.allSatisfy { UInt64($0.duration) <= UInt64(t.timescale) * 600 }
+        }) else { throw Err.malformed("stts delta") }
         return Movie(timescale: mvTimescale, duration: mvDuration,
                      tracks: tracks, ftyp: d.subdata(in: ftypBox.range))
     }
@@ -195,11 +200,16 @@ struct MP4Fragmenter {
                                    : be32(d, mdhd.payload.lowerBound + 12)
         let duration: UInt64 = mdVer == 1 ? be64(d, mdhd.payload.lowerBound + 24)
                                           : UInt64(be32(d, mdhd.payload.lowerBound + 16))
-        guard timescale > 0, hdlr.payload.count >= 12 else { throw Err.malformed("mdhd/hdlr") }
+        // A track the remux never carries (chapters, timecode, captions) is left
+        // out before its tables are judged: one that fits no film's rules must
+        // not refuse the film.
+        guard hdlr.payload.count >= 12 else { return nil }
         let handler = String(bytes: d[(hdlr.payload.lowerBound + 8)..<(hdlr.payload.lowerBound + 12)],
                              encoding: .isoLatin1) ?? "----"
+        guard handler == "vide" || handler == "soun" else { return nil }
+        guard timescale > 0 else { throw Err.malformed("mdhd") }
 
-        let samples = try buildSamples(d, stbl: stbl, timescale: timescale)
+        let samples = try buildSamples(d, stbl: stbl)
         guard !samples.isEmpty else { return nil }
 
         return Track(id: trackID, timescale: timescale, duration: duration,
@@ -209,7 +219,7 @@ struct MP4Fragmenter {
 
     /// The heart of it: stts + stsc + stsz + stco/co64 (+ ctts, stss) give an
     /// absolute file offset and a duration for every sample.
-    private static func buildSamples(_ d: Data, stbl: Box, timescale: UInt32) throws -> [Sample] {
+    private static func buildSamples(_ d: Data, stbl: Box) throws -> [Sample] {
         guard let sttsB = find("stts", in: d, range: stbl.payload),
               let stscB = find("stsc", in: d, range: stbl.payload),
               let stszB = find("stsz", in: d, range: stbl.payload)
@@ -254,13 +264,12 @@ struct MP4Fragmenter {
             }
         }
 
-        // durations (stts run-length). One sample never lasts ten minutes.
+        // durations (stts run-length)
         var durations = [UInt32](); durations.reserveCapacity(sampleCount)
         let sttsN = try entries(sttsB, at: 4, width: 8)
         for i in 0..<sttsN {
             let base = sttsB.payload.lowerBound + 8 + i * 8
             let count = Int(be32(d, base)), delta = be32(d, base + 4)
-            guard UInt64(delta) <= UInt64(timescale) * 600 else { throw Err.malformed("stts delta") }
             durations.append(contentsOf: repeatElement(delta, count: min(count, sampleCount - durations.count)))
         }
         while durations.count < sampleCount { durations.append(durations.last ?? 0) }

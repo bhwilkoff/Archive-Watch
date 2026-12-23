@@ -227,8 +227,12 @@ final class CloudKitSyncService {
         do {
             let status = try await CKContainer(identifier: CloudSync.containerID).accountStatus()
             guard status == .available else { throw AccountUnavailable() }
-            _ = try await database.modifyRecords(
+            // The call returns even when a record was refused: each result says.
+            let (_, deleted) = try await database.modifyRecords(
                 saving: [], deleting: Blob.allCases.map(\.recordID))
+            for result in deleted.values {
+                do { try result.get() } catch let e as CKError where e.code == .unknownItem { }
+            }
             // Legacy per-item records from the pre-rewrite design (only ever
             // reachable by query, which needs an index that may not exist) —
             // best-effort, never blocks the deletion completing.
@@ -265,7 +269,9 @@ final class CloudKitSyncService {
     private func save(_ db: CKDatabase, _ record: CKRecord, _ payload: Data) async throws {
         record["payload"] = payload as CKRecordValue
         record["modifiedAt"] = Date() as CKRecordValue
-        _ = try await db.modifyRecords(saving: [record], deleting: [], savePolicy: .allKeys)
+        let (saved, _) = try await db.modifyRecords(saving: [record], deleting: [], savePolicy: .allKeys)
+        // A record refused (a full iCloud, say) is in the results, not thrown.
+        for result in saved.values { _ = try result.get() }
     }
 
     // MARK: - Merges
