@@ -88,7 +88,7 @@ jobs:
       # lost, its films never reach the merge/published index, and --seen-from re-scans the same
       # slice every run — re-hitting the same poison film forever. With it, each run banks
       # progress and the shard advances past a bad film on the next run.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: stock-shard-${{ matrix.shard }}
@@ -125,7 +125,7 @@ jobs:
             echo "first run — fresh index"
           fi
           python3 tools/sqlite_publish_guard.py snapshot clips.sqlite --out .stock_baseline.json
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: shards
           pattern: stock-shard-*

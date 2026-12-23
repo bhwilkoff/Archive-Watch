@@ -127,7 +127,7 @@ jobs:
         # discard the run's work, which is how faststart-derivatives lost
         # two monthly passes in a row.
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: strict-delta-${{ matrix.shard }}
           path: delta-${{ matrix.shard }}.json
@@ -169,7 +169,7 @@ jobs:
         run: python tools/catalog_release.py fetch
 
       - name: Download all shard deltas
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: strict-delta-*
           path: deltas

@@ -252,7 +252,7 @@ jobs:
         # discard the run's work, which is how faststart-derivatives lost
         # two monthly passes in a row.
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: episode-audit
           path: tools/audit_series_episodes.csv

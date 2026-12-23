@@ -62,9 +62,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
@@ -75,11 +75,11 @@ jobs:
       # of ours ran). Only platform-tools here: `platforms;android-37` is not
       # in sdkmanager's stable channel either, and Gradle downloads the SDK
       # it compiles against on its own (that is how the 2026-09-09 run built).
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4
         with:
           packages: "platform-tools"
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -184,7 +184,7 @@ jobs:
 
       - name: Attach the Fire TV APK
         if: ${{ inputs.promote == '' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: amazon-release-apk
           path: android/app/build/outputs/apk/amazon/release/*.apk

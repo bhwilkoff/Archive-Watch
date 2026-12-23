@@ -234,9 +234,11 @@ jobs:
           # own after that — an empty programme, not a broken feed.
           python3 tools/build_feed.py --out _site
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
+          # v5 leaves dotfiles out unless asked; v3 published them (.well-known/, .nojekyll).
+          include-hidden-files: true
           path: _site
       # GitHub lists a just-uploaded artifact late: deploy-pages asked half a second
       # after the upload, found 0, and failed most deploys on 2026-11-24 (10 of 14
@@ -244,7 +246,7 @@ jobs:
       # publish: wait and deploy once more in the same run.
       - id: deployment
         continue-on-error: true
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       - name: Wait out a Pages blip
         if: steps.deployment.outcome == 'failure'
@@ -252,4 +254,4 @@ jobs:
 
       - id: deployment_retry
         if: steps.deployment.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

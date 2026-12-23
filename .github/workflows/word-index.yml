@@ -42,7 +42,7 @@ jobs:
         run: bash tools/ci_apt.sh ffmpeg
 
       - name: Cache the aligner model
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/torch
           key: mms-fa-aligner
