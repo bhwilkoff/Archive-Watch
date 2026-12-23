@@ -9557,6 +9557,68 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4tjbsyry326",
+   "platform": "bluesky",
+   "id": "silent-the-tantalizing-fly",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-17T03:15:50.666915+00:00",
+   "sampled": "2026-12-23T20:29:00.379729+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117803361374468818",
+   "platform": "mastodon",
+   "id": "silvery-moon",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-17T19:43:49.039734+00:00",
+   "sampled": "2026-12-23T20:29:00.379729+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5bw4um5v32j",
+   "platform": "bluesky",
+   "id": "woman-in-hiding-1950",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-22T20:42:59.153835+00:00",
+   "sampled": "2026-12-23T20:29:00.379729+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117831905870166890",
+   "platform": "mastodon",
+   "id": "woman-in-hiding-1950",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-22T20:42:59.153835+00:00",
+   "sampled": "2026-12-23T20:29:00.379729+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
   }
  ]
 }
