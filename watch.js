@@ -3387,10 +3387,10 @@
       const hint = document.getElementById('channels-hint');
       if (hint) {
         const mine = guideChannels.some(c => c.user);
-        hint.textContent = tv
-          ? (mine ? "Select a channel's name to move or delete it." : "Select a channel's name to move it.")
-          : 'Select a channel you created to delete it.';
-        hint.hidden = !tv && !mine;
+        // On a television only: elsewhere a channel's own delete button shows it.
+        hint.textContent = mine ? "Select a channel's name to move or delete it."
+                                : "Select a channel's name to move it.";
+        hint.hidden = !tv;
       }
       const until = now.getTime() + 26 * 3600e3;
       this.guide = [];
