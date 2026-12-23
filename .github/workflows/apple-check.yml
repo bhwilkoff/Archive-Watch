@@ -68,5 +68,9 @@ jobs:
         with:
           node-version: '24'
       - run: brew install mediamtx ffmpeg
+      # A hosted Mac cannot grant Audio Recording, play tones, carry the store
+      # credentials, or give ten minutes to the soak. Any other skip is red.
       - name: The Watch Together Studio suite
-        run: bash tools/test_studio_all.sh
+        env:
+          AW_ALLOWED_SKIPS: "8.76 8.21 8.9 8.3"
+        run: bash tools/test_studio_all.sh --strict
