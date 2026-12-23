@@ -13,13 +13,18 @@ conservative; a run is only re-run when all of these hold:
 
   * its conclusion is `failure` — or `cancelled` with ZERO jobs, see below,
   * every bad job got no further than "Set up job", so none of our own steps ran,
-  * it has been retried fewer than MAX_ATTEMPTS times, and
+  * it has been tried fewer than MAX_ATTEMPTS times,
+  * it has rested SPACING_MINUTES times its attempt number since it last ended,
+  * no newer push or pull_request run of the same workflow and branch replaced it, and
   * no later run of the same workflow has since succeeded — an hourly cron heals
     itself, and re-running a stale one is pure waste.
 
 Because "no step of ours ran" is the gate, a re-run can never repeat a side effect:
 there was no side effect. A genuine code failure always shows a completed "Set up job"
 plus a failing step of ours, so it is never touched here.
+
+When a run is still never-started after MAX_ATTEMPTS, the sweep says so and FAILS, once:
+later sweeps list it without failing again.
 
 SUPERSEDED RUNS (the second pass). 27 workflows share the `catalog-writers`
 concurrency group, several with 5.5-hour budgets, and GitHub keeps only ONE pending
@@ -55,7 +60,8 @@ Env:
   LOOKBACK_HOURS    how far back to sweep (default 12) — wide enough to still heal a
                     backlog after a multi-hour incident, since the sweeper's own cron
                     ticks are dropped during one too
-  MAX_ATTEMPTS      give up after this many attempts of a run (default 3)
+  MAX_ATTEMPTS      give up after this many attempts of a run (default 4)
+  SPACING_MINUTES   rest before try N+1 is N times this (default 10)
   MAX_RERUNS        cap on re-runs per sweep, so a bad day cannot become a storm (default 10)
   DRY_RUN           set to 1 to report what would be re-run without doing it
 """
@@ -68,9 +74,13 @@ import subprocess
 import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from urllib.parse import quote
 
 LOOKBACK_HOURS = int(os.environ.get("LOOKBACK_HOURS", "12"))
-MAX_ATTEMPTS = int(os.environ.get("MAX_ATTEMPTS", "3"))
+MAX_ATTEMPTS = int(os.environ.get("MAX_ATTEMPTS", "4"))
+SPACING_MINUTES = int(os.environ.get("SPACING_MINUTES", "10"))
+# This sweeper's caller file, read to learn whether a give-up was already reported.
+SWEEP_FILE = "retry-infra-failures.yml"
 MAX_RERUNS = int(os.environ.get("MAX_RERUNS", "10"))
 DRY_RUN = os.environ.get("DRY_RUN", "") not in ("", "0", "false")
 
@@ -131,14 +141,14 @@ def parse_ts(value: str) -> datetime:
 def never_ran_our_code(repo: str, run_id: int) -> bool:
     """True when every bad job in the run died before any step of ours executed."""
     jobs = gh_json("api", f"repos/{repo}/actions/runs/{run_id}/jobs?per_page=100")["jobs"]
-    bad = [j for j in jobs if j.get("conclusion") in ("failure", "cancelled")]
+    bad = [j for j in jobs if j.get("conclusion") not in (None, "success", "skipped", "neutral")]
     if not bad:
         return False
     for job in bad:
         for step in job.get("steps") or []:
             if step.get("name") in HARNESS_STEPS:
                 continue
-            if step.get("conclusion") is not None:
+            if step.get("conclusion") not in (None, "skipped"):
                 return False  # a step of ours ran — this is a real failure
     return True
 
@@ -236,14 +246,61 @@ def supersession_shape(repo: str, run_id: int) -> str | None:
     return None
 
 
-def healed_since(repo: str, workflow_id: int, created_at: datetime) -> bool:
-    """True when a later run of the same workflow already succeeded."""
+def healed_since(repo: str, run: dict) -> bool:
+    """True when a later run of the same workflow already succeeded.
+
+    For a push or pull request, only a success on the same branch counts: another
+    branch passing says nothing about this one.
+    """
+    created_at = parse_ts(run["created_at"])
+    branch = (f"&branch={quote(run.get('head_branch') or '')}"
+              if run.get("event") in ("push", "pull_request") else "")
     runs = gh_json(
         "api",
-        f"repos/{repo}/actions/workflows/{workflow_id}/runs"
-        "?status=success&per_page=20",
+        f"repos/{repo}/actions/workflows/{run['workflow_id']}/runs"
+        f"?status=success&per_page=20{branch}",
     )["workflow_runs"]
     return any(parse_ts(r["created_at"]) > created_at for r in runs)
+
+
+def resting(run: dict) -> bool:
+    """True while a run has not yet waited long enough for its next try."""
+    ended = run.get("updated_at")
+    if not ended:
+        return False
+    wait = timedelta(minutes=SPACING_MINUTES * run.get("run_attempt", 1))
+    return datetime.now(timezone.utc) - parse_ts(ended) < wait
+
+
+def replaced(repo: str, run: dict) -> bool:
+    """True when a newer run for the same branch took this push or pull request's place.
+
+    Re-running the old one would check old code, and in a cancel-in-progress group it
+    would cancel the newer run. Scheduled and dispatched work is never "replaced".
+    """
+    if run.get("event") not in ("push", "pull_request"):
+        return False
+    newer = gh_json(
+        "api",
+        f"repos/{repo}/actions/workflows/{run['workflow_id']}/runs"
+        f"?branch={quote(run.get('head_branch') or '')}&event={run['event']}&per_page=20",
+    )["workflow_runs"]
+    return any(r["id"] != run["id"] and parse_ts(r["created_at"]) > parse_ts(run["created_at"])
+               for r in newer)
+
+
+def already_reported(repo: str, run: dict) -> bool:
+    """True when a sweep has failed since this run ended, so the give-up was heard."""
+    ended = run.get("updated_at")
+    if not ended:
+        return False
+    try:
+        sweeps = gh_json(
+            "api", f"repos/{repo}/actions/workflows/{SWEEP_FILE}/runs?status=failure&per_page=20"
+        )["workflow_runs"]
+    except (RuntimeError, KeyError):
+        return False  # unknown: say it again rather than never
+    return any(parse_ts(s["created_at"]) > parse_ts(ended) for s in sweeps)
 
 
 def main() -> int:
@@ -269,20 +326,26 @@ def main() -> int:
         "api", f"repos/{repo}/actions/runs?status=failure&per_page=100"
     )["workflow_runs"]
 
-    reran, skipped = [], []
+    reran, skipped, gave_up = [], [], []
     for run in runs:
         created = parse_ts(run["created_at"])
         if created < cutoff:
             continue
         if run["name"] == self_name:
             continue  # never chase our own tail
-        if run.get("run_attempt", 1) >= MAX_ATTEMPTS:
-            skipped.append((run, f"already at attempt {run['run_attempt']}"))
-            continue
         if not never_ran_our_code(repo, run["id"]):
             continue  # a real failure — leave it alone and let it be seen
-        if healed_since(repo, run["workflow_id"], created):
+        if healed_since(repo, run):
             skipped.append((run, "a later run of this workflow already succeeded"))
+            continue
+        if replaced(repo, run):
+            skipped.append((run, "a newer run for this branch replaced it"))
+            continue
+        if run.get("run_attempt", 1) >= MAX_ATTEMPTS:
+            gave_up.append(run)
+            continue
+        if resting(run):
+            skipped.append((run, "waiting before the next try"))
             continue
         if len(reran) >= MAX_RERUNS:
             skipped.append((run, f"hit the {MAX_RERUNS}-re-run cap for this sweep"))
@@ -311,17 +374,23 @@ def main() -> int:
         created = parse_ts(run["created_at"])
         if created < cutoff or run["name"] == self_name:
             continue
-        if run.get("run_attempt", 1) >= MAX_ATTEMPTS:
-            skipped.append((run, f"already at attempt {run['run_attempt']}"))
-            continue
         shape = supersession_shape(repo, run["id"])
         if shape is None:
             continue  # a real cancel — a running job was stopped. Leave it.
+        if replaced(repo, run):
+            continue  # cancelled on purpose by a newer push
+        if run.get("run_attempt", 1) >= MAX_ATTEMPTS:
+            if not healed_since(repo, run):
+                gave_up.append(run)
+            continue
+        if resting(run):
+            skipped.append((run, "waiting before the next try"))
+            continue
         group = groups.get(os.path.basename(run.get("path") or ""))
         if group and group in busy:
             skipped.append((run, f"group '{group}' is busy — will retry next sweep"))
             continue
-        if healed_since(repo, run["workflow_id"], created):
+        if healed_since(repo, run):
             skipped.append((run, "a later run of this workflow already succeeded"))
             continue
         if len(reran) >= MAX_RERUNS:
@@ -349,7 +418,14 @@ def main() -> int:
         lines.append(f"  {prefix}: {run['name']} #{run['run_number']} — {run['html_url']}")
     for run, why in skipped:
         lines.append(f"  skipped: {run['name']} #{run['run_number']} — {why}")
-    if not reran and not skipped:
+    fresh = [run for run in gave_up if not already_reported(repo, run)]
+    for run in gave_up:
+        lines.append(f"  GAVE UP after {run['run_attempt']} attempts, never started: "
+                     f"{run['name']} #{run['run_number']} — {run['html_url']}")
+    for run in fresh:
+        print(f"::error::Gave up on {run['name']} #{run['run_number']}: GitHub never started it "
+              f"in {run['run_attempt']} attempts. {run['html_url']}")
+    if not reran and not skipped and not gave_up:
         lines.append("  nothing to do — no infrastructure failures found.")
     report = "\n".join(lines)
     print(report)
@@ -358,7 +434,7 @@ def main() -> int:
     if summary:
         with open(summary, "a") as fh:
             fh.write(f"## Runner-allocation sweep\n\n```\n{report}\n```\n")
-    return 0
+    return 1 if fresh and not DRY_RUN else 0
 
 
 if __name__ == "__main__":
