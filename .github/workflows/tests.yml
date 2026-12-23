@@ -22,22 +22,29 @@ on:
 
 permissions:
   contents: read
+  actions: read          # once per change: the pull request's run
+  pull-requests: read    # once per change: which pull request made a main commit
 
 defaults:
   run:
     shell: bash
 
+# Main runs do not share a group: a merge that skips the Mac must not cancel a direct push's build.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
   cancel-in-progress: true
 
 jobs:
   runner:
     uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-apple-runner.yml@main
 
+  once:
+    uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-apple-once.yml@main
+
   python:
     # macOS: several of these compile a Swift rule or need the Mac's stat.
-    needs: runner
+    needs: [runner, once]
+    if: ${{ !cancelled() && needs.runner.result == 'success' && needs.once.outputs.build != 'false' }}
     runs-on: ${{ needs.runner.outputs.label }}
     timeout-minutes: 20
     steps:
