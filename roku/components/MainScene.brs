@@ -1405,6 +1405,15 @@ sub onVersionPicked(pick as String)
     refocus(m.detail)
 end sub
 
+' Decision 124's words for where a synopsis came from, as every app says them.
+function awSynopsisSource(ss as Dynamic) as String
+    names = { tmdb: "Synopsis from TMDb", omdb: "Synopsis from OMDb", wikipedia: "Synopsis from Wikipedia", tvmaze: "Synopsis from TVmaze" }
+    names["agent-reviewed"] = "Synopsis, reviewed"
+    k = LCase(fmt(ss))
+    if names.DoesExist(k) then return names[k]
+    return "Uploader's description on archive.org"
+end function
+
 ' The three verbs an ephemeral lineup owes the viewer (ROKU-DESIGN §6.9): a
 ' film chosen by nobody raises "give it sound", "what IS this?" and "keep
 ' this". The owner sat through a Party Play film they could not identify
@@ -1432,7 +1441,28 @@ sub openPlayerOptions()
     if t = invalid or t = "" then t = "Now playing"
     m.moreMode = "player"
     print "AWPANEL open player id="; m.player.currentID
-    m.more.callFunc("open", { title: t, options: opts })
+    m.more.callFunc("open", { title: t, options: opts, about: "" })
+    askAbout(m.player.currentID)
+end sub
+
+' "What is on" (a viewer, 2026-11-14): the panel's heading names the film, and
+' its synopsis and source arrive under it from the same record Detail reads.
+sub askAbout(id as Dynamic)
+    if fmt(id) = "" then return
+    if m.about <> invalid then m.about.UnobserveField("detail")
+    m.about = CreateObject("roSGNode", "DetailTask")
+    m.about.ObserveField("detail", "onAbout")
+    m.about.archiveID = id
+    m.about.control = "RUN"
+end sub
+
+sub onAbout()
+    d = m.about.detail
+    if d = invalid or m.moreMode <> "player" or m.player = invalid then return
+    ' The lineup may have moved on while the record was fetched.
+    if fmt(d.id) <> fmt(m.player.currentID) or fmt(d.synopsis) = "" then return
+    m.more.about = fmt(d.synopsis) + Chr(10) + awSynopsisSource(d.synopsisSource)
+    print "AWPANEL about id="; d.id
 end sub
 
 sub onPlayerOptionPicked(pick as String)
@@ -2278,7 +2308,7 @@ end sub
 ' break, never more: this is a period detail, not a revenue model, and a
 ' viewer who wanted three minutes of adverts would not be here.
 function weaveBreaks(t as Object) as Object
-    items = [{ url: t.url, title: t.title, meta: t.meta, startAt: t.startAt, isAd: false }]
+    items = [{ id: t.id, url: t.url, title: t.title, meta: t.meta, startAt: t.startAt, isAd: false }]
     if t.queue = invalid then return items
     ads = []
     if m.chtask <> invalid and m.chtask.channels <> invalid and m.chtask.channels.ads <> invalid
@@ -2297,7 +2327,7 @@ function weaveBreaks(t as Object) as Object
                 end if
             end for
         end if
-        items.Push({ url: q.url, title: q.title, meta: t.channel + "  ·  live", startAt: 0, isAd: false })
+        items.Push({ id: q.id, url: q.url, title: q.title, meta: t.channel + "  ·  live", startAt: 0, isAd: false })
     end for
     return items
 end function
@@ -2322,7 +2352,8 @@ sub playChannelItem()
     ' A channel NEVER writes resume progress — not the programme and certainly
     ' not the advert.
     m.player.archiveID = ""
-    m.player.ephemeral = false : m.player.currentID = ""   ' urls only, no id to open
+    ' A programme answers Up like any lineup (§6.9); an advert is no title.
+    m.player.ephemeral = (it.isAd <> true) : m.player.currentID = fmt(it.id)
     m.player.progressOwner = "" : m.player.progressTitle = ""
     m.player.muted = false : m.player.roomCode = ""
     m.player.bifUrl = ""

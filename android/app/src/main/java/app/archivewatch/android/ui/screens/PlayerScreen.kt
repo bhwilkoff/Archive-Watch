@@ -84,6 +84,7 @@ import androidx.media3.session.MediaSession
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
+import androidx.media3.ui.PlayerControlView
 import androidx.media3.ui.PlayerView
 import app.archivewatch.android.studio.StudioController
 import app.archivewatch.android.studio.StudioSyncFollower
@@ -93,6 +94,7 @@ import app.archivewatch.android.BuildConfig
 import app.archivewatch.android.app.AppContainer
 import app.archivewatch.android.data.PlaySpec
 import app.archivewatch.android.data.captionsFor
+import app.archivewatch.android.data.synopsisProvenance
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -529,6 +531,9 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
     var nowDescription by remember { mutableStateOf(spec.description) }
     var nowID by remember { mutableStateOf(spec.id) }
     val nowCaptions = spec.captionsFor(nowID)
+    // A channel's queue carries no synopses: read the program on from the catalog.
+    val onNow = rememberWhatsOn(container, nowID, spec.channelIndex != null)
+    var showWhatsOn by remember { mutableStateOf(false) }
     val listPosition = if (spec.playlist) {
         app.archivewatch.android.data.PlaylistPlay.position(
             spec.queue.indexOfFirst { it.id == nowID }, spec.queue.size,
@@ -1196,7 +1201,7 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
                     modifier = Modifier.background(Color.Black.copy(alpha = 0.6f), CircleShape),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    IconButton(onClick = { surf(-1) }) {
+                    IconButton(onClick = { showWhatsOn = false; surf(-1) }) {
                         Icon(Icons.Default.KeyboardArrowUp, contentDescription = "Previous channel", tint = Color.White)
                     }
                     Text(
@@ -1205,12 +1210,41 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
                         color = Color.White,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.widthIn(min = 96.dp, max = 220.dp),
+                        modifier = Modifier
+                            .clickable(enabled = onNow?.synopsis?.isNotBlank() == true, onClickLabel = "What is on") {
+                                showWhatsOn = !showWhatsOn
+                                // Held long enough to read, then the chrome's own timing returns.
+                                playerViewRef?.controllerShowTimeoutMs =
+                                    if (showWhatsOn) WHATS_ON_HOLD_MS else PlayerControlView.DEFAULT_SHOW_TIMEOUT_MS
+                                playerViewRef?.showController()
+                            }
+                            .widthIn(min = 96.dp, max = 220.dp)
+                            .padding(vertical = 12.dp),
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                     )
-                    IconButton(onClick = { surf(1) }) {
+                    IconButton(onClick = { showWhatsOn = false; surf(1) }) {
                         Icon(Icons.Default.KeyboardArrowDown, contentDescription = "Next channel", tint = Color.White)
                     }
+                }
+            }
+        }
+
+        if (!isTv && surf != null) {
+            AnimatedVisibility(
+                visible = overlayVisible && showWhatsOn,
+                enter = fadeIn(),
+                exit = fadeOut(),
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .windowInsetsPadding(WindowInsets.systemBars)
+                    .padding(top = 112.dp, start = 16.dp, end = 16.dp),
+            ) {
+                onNow?.let { WhatsOnCard(it) { showWhatsOn = false } }
+            }
+            LaunchedEffect(overlayVisible) {
+                if (!overlayVisible && showWhatsOn) {
+                    showWhatsOn = false
+                    playerViewRef?.controllerShowTimeoutMs = PlayerControlView.DEFAULT_SHOW_TIMEOUT_MS
                 }
             }
         }
@@ -1262,7 +1296,8 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
-                nowDescription?.takeIf { it.isNotBlank() }?.let { desc ->
+                // On a channel the description is the program's own, never the queue's channel name.
+                (if (surf != null) onNow?.synopsis else nowDescription)?.takeIf { it.isNotBlank() }?.let { desc ->
                     Spacer(Modifier.height(4.dp))
                     Text(
                         text = desc,
@@ -1271,6 +1306,15 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis,
                     )
+                    if (surf != null) {
+                        onNow?.synopsisProvenance?.let {
+                            Text(
+                                text = it,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = Color.White.copy(alpha = 0.7f),
+                            )
+                        }
+                    }
                 }
             }
         }
