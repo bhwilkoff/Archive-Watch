@@ -3,6 +3,11 @@ name: Retry infrastructure failures
 # The sweep lives in the template: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-retry-infra-failures.yml
 # (docs/maintaining/REUSABLE-WORKFLOWS.md in the template).
 on:
+  # As soon as a Mac build fails: GitHub runs the cron below hours apart, not every 30 minutes.
+  # A new workflow that uses a Mac goes in this list, by its name.
+  workflow_run:
+    workflows: ["App Store build (cloud)", "Apple build check", "Auto-captions (Apple SpeechTranscriber, sharded macOS)", "Cover generation", "Faststart remux (generate \\+ host)", "Probe speech assets (diagnostic)", "Tests", "Verify playback (strict / AVFoundation)"]
+    types: [completed]
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
@@ -21,13 +26,15 @@ permissions:
   actions: write   # rerun-failed-jobs
 
 concurrency:
-  group: "retry-infra-failures"
+  # One per failed run, so a run being waited on never holds up another, or the sweep.
+  group: retry-infra-failures-${{ github.event.workflow_run.id || 'sweep' }}
   cancel-in-progress: false
 
 jobs:
   sweep:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'failure'
     uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-retry-infra-failures.yml@main
     with:
       lookback_hours: ${{ github.event.inputs.lookback_hours || '12' }}
       dry_run: ${{ github.event.inputs.dry_run || '0' }}
-
+      run_id: ${{ format('{0}', github.event.workflow_run.id) }}
