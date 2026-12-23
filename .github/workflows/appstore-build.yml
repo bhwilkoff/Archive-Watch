@@ -53,39 +53,17 @@ defaults:
     shell: bash
 
 jobs:
+  runner:
+    uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-apple-runner.yml@main
+
   build:
-    runs-on: xcode-27
+    needs: runner
+    runs-on: ${{ needs.runner.outputs.label }}
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
 
-      # The newest Xcode on the image that is NOT a beta (owner, 2026-10-08:
-      # "always build for the current version of Xcode that is publicly
-      # available (never the betas)" — a Release Candidate counts as final).
-      # Version symlinks like Xcode_27.1.app can point at a beta, so the
-      # resolved path is what is judged. The iOS 27.1 SDK is what lets the app
-      # fill both iPhone Duo displays (docs/research/IPHONE-DUO.md §2a).
-      - name: Select the newest non-beta Xcode
-        run: |
-          XC=""
-          for app in $(ls -d /Applications/Xcode_*.app | sort -V); do
-            real="$(cd "$app" && pwd -P)"
-            case "$real" in *[Bb]eta*) continue ;; esac
-            XC="$real"
-          done
-          [ -n "$XC" ] || { echo "::error::no non-beta Xcode on this image"; exit 1; }
-          echo "Selected Xcode: $XC"
-          sudo xcode-select -s "$XC"
-          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
-          "$XC/Contents/Developer/usr/bin/xcodebuild" -version
-          # Bsky Dreams' check: an older SDK runs the app boxed on the Duo, and
-          # nothing else in the run would say so.
-          SDK="$("$XC/Contents/Developer/usr/bin/xcodebuild" -showsdks | grep -o 'iphoneos[0-9.]*' | sort -V | tail -1)"
-          echo "iOS SDK: $SDK"
-          case "$SDK" in
-            iphoneos27.[1-9]*|iphoneos2[89]*|iphoneos[3-9][0-9]*) echo "::notice::$SDK — iPhone Duo runs edge to edge." ;;
-            *) echo "::warning::$SDK predates iOS 27.1 — on iPhone Duo the app runs boxed, without the vertical strip." ;;
-          esac
+      - uses: bhwilkoff/UniversalAppTemplate/.github/actions/select-xcode@main
 
       # Secrets.xcconfig is gitignored, so a fresh checkout has NONE of the
       # app-side API keys. That was silent: the keys resolve to the literal

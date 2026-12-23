@@ -1,0 +1,65 @@
+# Compiles the Apple targets when Apple files change. Nothing is signed or uploaded; the store
+# build stays appstore-build.yml (dispatch only). A newer push cancels an older run.
+name: Apple build check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ArchiveWatch/**'
+      - 'AppVersion.xcconfig'
+      - 'tools/*.swift'
+      - 'tools/test_studio_all.sh'
+      - 'tools/test_rtmp_*'
+      - 'tools/rtmp_*'
+      - '.github/workflows/apple-check.yml'
+  pull_request:
+    paths:
+      - 'ArchiveWatch/**'
+      - 'AppVersion.xcconfig'
+      - 'tools/*.swift'
+      - 'tools/test_studio_all.sh'
+      - 'tools/test_rtmp_*'
+      - 'tools/rtmp_*'
+      - '.github/workflows/apple-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apple-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apple:
+    uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-apple-check.yml@main
+    with:
+      project: "ArchiveWatch/ArchiveWatch.xcodeproj"
+      # VHS.metal needs the Metal toolchain, which Xcode 27 ships as a separate download.
+      prepare: |
+        xcrun metal --version >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain
+      builds: >-
+        [
+        {"name": "iOS", "scheme": "ArchiveWatch", "destination": "generic/platform=iOS"},
+        {"name": "tvOS", "scheme": "ArchiveWatch", "destination": "generic/platform=tvOS"},
+        {"name": "macOS", "scheme": "Archive Watch Mac", "destination": "platform=macOS"}
+        ]
+
+  # The Watch Together Studio suite compiles the app's Swift, so it runs only for Apple changes.
+  runner:
+    uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-apple-runner.yml@main
+
+  studio:
+    needs: runner
+    runs-on: ${{ needs.runner.outputs.label }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: bhwilkoff/UniversalAppTemplate/.github/actions/select-xcode@main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: brew install mediamtx ffmpeg
+      - name: The Watch Together Studio suite
+        run: bash tools/test_studio_all.sh
