@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="icon" href="{{icon}}">
+{{sheets}}<style>
+{{style}}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{display:block;height:auto;min-height:100vh;overflow:auto;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+main{max-width:64rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+a{color:var(--accent);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.75rem,10vw,5.5rem)}
+h2{font-size:1.75rem;margin-bottom:1rem}
+h3{font-size:1.15rem;margin:1.75rem 0 .5rem}
+p{margin:.75rem 0}
+header .top{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+header .top a{font-size:.95rem}
+header img{width:4.5rem;height:4.5rem;border-radius:22%}
+.line{font-size:1.35rem;line-height:1.4;max-width:34rem;margin:1rem 0 1.5rem}
+.links{display:flex;flex-wrap:wrap;gap:.75rem;list-style:none;margin:0;padding:0}
+.links a{display:inline-block;min-height:44px;padding:.55rem 1.1rem;border:var(--frame);border-radius:var(--radius);box-shadow:var(--shadow);color:var(--ink);text-decoration:none}
+.links a:hover{color:var(--accent)}
+section{margin-top:3.5rem}
+.text{max-width:40rem}
+.text ul{padding-left:1.1rem;margin:.5rem 0}
+.text li{margin:.35rem 0}
+.from{color:var(--muted);font-size:.9rem}
+dl{margin:0;max-width:40rem;border-top:1px solid var(--rule)}
+dl div{display:grid;grid-template-columns:10rem 1fr;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--rule)}
+dt{color:var(--muted)}
+dd{margin:0;overflow-wrap:anywhere}
+.shots ul{display:flex;gap:1.25rem;overflow-x:auto;list-style:none;margin:0;padding:0 .5rem 1rem 0;scroll-snap-type:x proximity}
+.shots li{flex:none;scroll-snap-align:start}
+.shots img{display:block;border:var(--frame);border-radius:var(--radius);box-shadow:var(--shadow);height:auto;max-width:82vw}
+.shots .tall img{height:30rem;width:auto;max-width:none}
+.shots .wide img{width:34rem}
+.owner{max-width:40rem}
+.owner blockquote{margin:0;font-size:1.35rem;line-height:1.45}
+.owner-one-line{margin-top:2rem;font-size:1.35rem}
+@media (max-width:34rem){dl div{grid-template-columns:1fr;gap:.1rem}.shots .tall img{height:26rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="top"><img src="{{icon}}" alt="" width="72" height="72"><a href="{{home}}">Open the site</a></div>
+<h1>{{name}}</h1>
+<p class="line">{{line}}</p>
+<ul class="links">{{links}}</ul>
+</header>
+{{slot:one-line}}
+{{slot:announcement}}
+<section class="text">
+<h2>About</h2>
+{{slot:paragraph}}
+{{about}}
+<p class="from">{{about_from}}</p>
+</section>
+{{slot:who-for}}
+<section>
+<h2>Facts</h2>
+<dl>
+{{facts}}</dl>
+</section>
+{{screenshots}}
+{{slot:quote}}
+<section>
+<h2>Downloads</h2>
+<p><a href="{{icon}}" download>App icon (PNG)</a></p>
+</section>
+</main>
+</body>
+</html>
