@@ -230,10 +230,17 @@ window.AWDriveSync = (() => {
         await DB.putProgressRaw(p);
       } else {
         const winner = (p.at || 0) > (mine.at || 0) ? { ...mine, ...p } : { ...mine };
-        // HISTORY = union, never LWW (Decision 078).
+        // HISTORY = union (Decision 078).
         winner.firstAt = Math.min(mine.firstAt || mine.at || now, p.firstAt || p.at || now);
         winner.plays = Math.max(mine.plays || 1, p.plays || 1);
-        winner.everDone = !!(mine.everDone || p.everDone);
+        // Android's `mergedEverDone`: when both carry the flag the newer
+        // record wins, so Mark as Not Watched stays; a record without it
+        // only ever adds.
+        const done = mine.everDone === undefined ? p.everDone
+          : p.everDone === undefined ? mine.everDone
+          : (p.at || 0) > (mine.at || 0) ? p.everDone : mine.everDone;
+        if (done === undefined) delete winner.everDone;
+        else winner.everDone = !!done;
         prog.set(p.id, winner);
         await DB.putProgressRaw(winner);
       }
