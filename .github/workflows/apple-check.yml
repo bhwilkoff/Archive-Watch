@@ -26,9 +26,12 @@ on:
 
 permissions:
   contents: read
+  actions: read          # once per change: the pull request's run
+  pull-requests: read    # once per change: which pull request made a main commit
 
+# Main runs do not share a group: a merge that skips the Mac must not cancel a direct push's build.
 concurrency:
-  group: apple-check-${{ github.ref }}
+  group: apple-check-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -50,8 +53,12 @@ jobs:
   runner:
     uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-apple-runner.yml@main
 
+  once:
+    uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-apple-once.yml@main
+
   studio:
-    needs: runner
+    needs: [runner, once]
+    if: ${{ !cancelled() && needs.runner.result == 'success' && needs.once.outputs.build != 'false' }}
     runs-on: ${{ needs.runner.outputs.label }}
     timeout-minutes: 60
     steps:
