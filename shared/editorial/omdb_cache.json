@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "OMDb lookup results keyed by IMDb ID. Positive = poster_url; negative = null (so we don't burn daily quota retrying items OMDb doesn't have). Populated by the scheduled omdb-backfill GitHub Action + local runs of tools/omdb_backfill.py. The exporter overlays this cache over DB rows at export time.",
-  "updated_at": "2026-12-22T08:59:51Z",
+  "updated_at": "2026-12-23T08:51:06Z",
   "entries": {
     "tt0007613": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BYzUwNTY4NWUtNGRhMy00YjVmLWEyNmQtYTQyNWQyNDZhNjFmXkEyXkFqcGc@._V1_SX300.jpg",
@@ -33844,11 +33844,11 @@
     },
     "nm0101038": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm0101038\" to type \\'Double\\''",
-      "last_tried": "2026-12-22T08:59:51Z"
+      "last_tried": "2026-12-23T08:51:06Z"
     },
     "nm1947784": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm1947784\" to type \\'Double\\''",
-      "last_tried": "2026-12-22T08:59:51Z"
+      "last_tried": "2026-12-23T08:51:06Z"
     },
     "tt0000046": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BZWM2N2MzMGMtNzNkNi00OTc2LTg5NDQtNWViNTA2MGIwNmFhXkEyXkFqcGdeQXVyNTI2NTY2MDI@._V1_SX300.jpg",
@@ -417970,6 +417970,173 @@
       ],
       "critics": null,
       "fetched_at": "2026-12-22T08:59:51Z",
+      "schema": 4
+    },
+    "tt0049228": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNWU0NDViZTktZGYzYi00MzY3LWJmZjAtZDk2ODdkNTE3MzQ1XkEyXkFqcGdeQXVyNTk1MTk0MDI@._V1_SX300.jpg",
+      "imdb_rating": 6.2,
+      "imdb_votes": 143,
+      "content_rating": "Approved",
+      "plot": "Four young starlets, from various parts of the world, are called to Hollywood to test for the lead in a major film. Each is romantically pursued by the director, composer, playboy, and actor.",
+      "runtime_min": 85,
+      "director": "Jack Sher",
+      "actors": [
+        "George Nader",
+        "Julie Adams",
+        "Sydney Chaplin"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-23T08:51:06Z",
+      "schema": 4
+    },
+    "tt0068413": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOWUwYjcyMDMtMTYwMy00NGQzLTk1MTYtZGU2NWM1ZmU4NWViXkEyXkFqcGdeQXVyMzU0NzkwMDg@._V1_SX300.jpg",
+      "imdb_rating": 5.5,
+      "imdb_votes": 178,
+      "content_rating": "PG",
+      "plot": "A country boy wants to make it big as a stockcar racer.",
+      "runtime_min": 88,
+      "director": "Leonard J. Horn",
+      "actors": [
+        "Robert Blake",
+        "Charlotte Rampling",
+        "Patrick O'Neal"
+      ],
+      "genres": [
+        "Action",
+        "Drama",
+        "Thriller"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-23T08:51:06Z",
+      "schema": 4
+    },
+    "tt0093633": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjQ1MjQ5MDAzMl5BMl5BanBnXkFtZTgwNjIwMTEwNDI@._V1_QL75_UX380_CR0,0,380,562_.jpg",
+      "imdb_rating": 7.0,
+      "imdb_votes": 1395,
+      "content_rating": "Not Rated",
+      "plot": "Following the deaths of her mother and her older brother, the struggling waitress Lin Hsiao-yang has to take care of both her preteen sister and her younger brother. She has her hands full, as the kid sister is a novice thief and the brother is an already experiences burglar. Meanwwhile, the waitress herself is trying to complete her studies at a night school.",
+      "runtime_min": 93,
+      "director": "Hsiao-Hsien Hou",
+      "actors": [
+        "Lin Yang",
+        "Fan Yang",
+        "Shu-Fen Hsin"
+      ],
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "critics": {
+        "rt": 100
+      },
+      "fetched_at": "2026-12-23T08:51:06Z",
+      "schema": 4
+    },
+    "tt0106725": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZTlkMjBiZTctNDViMi00ZWFhLWJmMTYtMzdkZWFmNjYwNmNjXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 4.9,
+      "imdb_votes": 925,
+      "content_rating": null,
+      "plot": "Unable to make even a middle-classed living, Sonia Khanna, who lives with her widowed and ailing mother, faces yet another challenge when she must get her mother hospitalized as well as come with money for medical expenses. She finds a job with Ooty-based widower Chaudhary Ranjit Singh as a governess for his children, but he prefers someone mature. So she dons the guise of an older woman, calls herself Savitri, and gets hired. Things get hilarious and out of control after she falls in love with her employer's nephew, Vijay, while being wooed by the later. And the turmoil turns deadly after she starts to get blackmailed by an unknown male.",
+      "runtime_min": 151,
+      "director": "Lawrence D'Souza",
+      "actors": [
+        "Madhuri Dixit",
+        "Salman Khan",
+        "Kader Khan"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-23T08:51:06Z",
+      "schema": 4
+    },
+    "tt0116153": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMmY4ZjA3NzctNzA3Mi00M2FmLTgzZGMtMzZhODgxOGU1NDQwXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 3.9,
+      "imdb_votes": 768,
+      "content_rating": "Not Rated",
+      "plot": "Mahesh is a honest and diligent young man, who has no knowledge of his background as he was raised in an orphanage. One day he meets Reshma, who is also an orphan, and both fall in love and get married. They live a harmonious life, and soon are proud parents of a healthy young boy who they name Lucky. Lucky grows up to be as honest and diligent as his dad, and his future appears to be very bright. Lucky has a childhood sweetheart in Lata, and both plan to marry soon with the blessings of their respective parents. Then Mahesh's world is turned upside down when he finds drugs in Lucky's pocket. He speaks to Lucky about this, and Lucky promises to give up drugs forever, and does live up to his promise. While driving home one day, Mahesh witnesses a drug peddler selling drugs to a group of youths, which also included Lucky. He notifies the police, and they arrest the youths, but the peddler manages to escape. All the other youth tested positive for drugs, except for Lucky. When he returns home, his parents refuse to believe him, this angers him and he and his father come close to fisticuffs. Mahesh asks Lucky to leave, and he does so. Even Lata will have nothing to do with him. Lucky regresses to drugs and his friends, until he runs out of money. Now he must either steal or even consider killing someone for money, - and the only ones he could think of taking money from are his parents. What will be Lucky's fate?",
+      "runtime_min": 153,
+      "director": "Mehmood, Tabrez Hashmi",
+      "actors": [
+        "Laila",
+        "Mehmood",
+        "Manzoor Ali"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-23T08:51:06Z",
+      "schema": 4
+    },
+    "tt0161530": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": null,
+      "director": "Dave Tendlar",
+      "actors": [
+        "John Myhers"
+      ],
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-23T08:51:06Z",
+      "schema": 4
+    },
+    "tt0204914": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMmY0MzlmNzctMjIyNy00NzZhLWFmZmYtNTliYjQzMmNiM2ExXkEyXkFqcGdeQXVyMTY5Nzc4MDY@._V1_SX300.jpg",
+      "imdb_rating": 7.7,
+      "imdb_votes": 8,
+      "content_rating": null,
+      "plot": "The life and oeuvre of Jorge Luis Borges, combining an interview with the author with dramatized scenes from his stories.",
+      "runtime_min": 60,
+      "director": "Ricardo Wullicher",
+      "actors": [
+        "Margarita Bali",
+        "Jorge Luis Borges",
+        "Vlady Kociancich"
+      ],
+      "genres": [
+        "Documentary"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-23T08:51:06Z",
+      "schema": 4
+    },
+    "tt0412308": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMDc4ODY1ZWItMTMxMS00NzEwLWE1MzQtMTVjNDUxZDIwY2Q4XkEyXkFqcGdeQXVyODE5NzE3OTE@._V1_SX300.jpg",
+      "imdb_rating": 7.1,
+      "imdb_votes": 2953,
+      "content_rating": null,
+      "plot": "The Sethna family resides in the hills of Panchgani. A retired sculptor Dinshaw heads the family of Dinshaw's wife Katy , brother Farokh, sister-in-law Tina and father Fardoonjee. When the bizarre Cyrus comes into their lives, it is soon revealed that things aren't quite right with the Sethna family. The original Indian title is \"Akoori.\"",
+      "runtime_min": 90,
+      "director": "Homi Adajania",
+      "actors": [
+        "Naseeruddin Shah",
+        "Dimple Kapadia",
+        "Saif Ali Khan"
+      ],
+      "genres": [
+        "Drama",
+        "Thriller"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-23T08:51:06Z",
       "schema": 4
     }
   },
