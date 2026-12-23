@@ -1,7 +1,7 @@
 #if os(tvOS)
 // tvOS-only: the harness drives tvOS surfaces (RootView is its only
 // caller) and references tvOS-scoped types (IntentInbox). iOS/macOS get the
-// same data checks via tools/test_catalog_audit.swift, which compiles the
+// same data checks via test_catalog_audit.swift (git history), which compiles the
 // shared CatalogDB directly. The macOS ARCHIVE failed on this file's first
 // shipping build because only tvOS had been rebuilt after adding it.
 import Foundation

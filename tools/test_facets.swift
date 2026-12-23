@@ -126,8 +126,8 @@ struct FacetTest {
             for f in [CatalogFacets(contentType: "documentary"), .init(contentType: "tv-series"),
                       .init(genre: "Comedy", decade: 1920), .init(contentType: "tv-series", decade: 1950)] {
                 let hits = db.search(q, facets: f, limit: 100_000)
-                check("search \(q) \(f.summary)", db.searchCount(q, f), hits.count)
-                check("search \(q) \(f.summary) inside the search", Set(hits.map(\.archiveID)).subtracting(all).count, 0)
+                check("search \(q) \(f)", db.searchCount(q, f), hits.count)
+                check("search \(q) \(f) inside the search", Set(hits.map(\.archiveID)).subtracting(all).count, 0)
                 if f.contentType == "documentary" {
                     // A search finds television documentaries too.
                     let want = db.search(q, limit: 100_000).filter {

@@ -50,7 +50,7 @@ enum SubtitleStore {
     ///
     /// The player takes the DIRECTORY, not the master file: a `file://` master
     /// is never handed to AVPlayer (it silently never loads — see
-    /// `tools/test_local_master_playback.swift`), so `LocalSubtitleHLSLoader`
+    /// test_local_master_playback.swift (git history)), so `LocalSubtitleHLSLoader`
     /// serves these files through a custom scheme instead.
     static func cachedDir(for archiveID: String) -> URL? {
         cachedHLS(for: archiveID)?.deletingLastPathComponent()

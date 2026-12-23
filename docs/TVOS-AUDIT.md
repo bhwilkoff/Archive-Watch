@@ -233,7 +233,7 @@ DEBUG launch — typography/truncation), Caption Diagnostics (Settings),
 
 Every T1 and T2 row is dispositioned. Six fixes shipped. The audit's product:
 this ledger, the on-device functional harness (`AW_UI_AUDIT=1`), its Mac twin
-(`tools/test_catalog_audit.swift`, runnable in CI against every published DB),
+(`test_catalog_audit.swift`, since removed; see git history),
 and the T3 owner-visual checklist above — the only rows a machine cannot
 close.
 

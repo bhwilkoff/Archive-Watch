@@ -111,11 +111,6 @@ platform including tvOS 26 and Android — if added, they are exactly what the
 ## Auditing — re-derive this document
 
 - **Catalog**: `python tools/audit_caption_tiers.py` (read-only; fetch first).
-- **Device shape** (macOS 27): `/tmp/awsel direct && /tmp/awsel loader` from
-  `tools/test_system_caption_selection.swift` — asserts the plain shape is
-  captioned AND the loader is not (the negative control that keeps D067
-  honest). One shape per process, always.
-- **Per-shape emission**: `tools/test_generated_subtitle_shapes.swift`.
 - **On the device itself**: Settings → Automatic Captions → **Caption
   Diagnostics** runs the full tier probe on-screen — the only oracle for an
   Apple TV, whose console cannot be read from a development machine.

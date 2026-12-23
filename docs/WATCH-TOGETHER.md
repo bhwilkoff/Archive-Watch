@@ -1497,7 +1497,7 @@ says what each case IS.
    AAC program to a local `mediamtx`; `ffprobe` reads back the server's
    recording and the harness asserts codec, resolution, frame rate and audio
    sample rate. The negative control is a port PROVEN closed first.
-1a. `tools/test_rtmp_destinations.swift` — the same publisher against the real
+1a. `test_rtmp_destinations.swift` (removed; in git history) — the same publisher against the real
    YouTube and Twitch ingest hosts with a deliberately invalid key. Requires
    `connectAcknowledged`, never merely a socket close. Needs no credential;
    run it before believing any platform change.

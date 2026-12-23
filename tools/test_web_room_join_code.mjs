@@ -87,6 +87,13 @@ try {
   };
 
   await cdp("Page.navigate", { url: `${SITE}#/library` });
+  // The Join link is static markup, on the page before the app has loaded its
+  // catalog and bound its router. Acting on it then failed this test whenever
+  // the load took longer than its waits (run 51186692043). Wait for the app's
+  // own ready mark (watch.js boot; tv.js waits on the same one).
+  if (!await waitFor(`document.documentElement.dataset.catalog === 'ready'`, 120000)) {
+    throw new Error("the site never finished loading its catalog");
+  }
   const link = await waitFor(`!!document.querySelector('#view-library a[href="#/together"]')`);
   check("Library carries a Join a room entry", link);
   await evaluate(`document.querySelector('#view-library a[href="#/together"]').click()`);
@@ -108,7 +115,9 @@ try {
   // Refused: three characters.
   await evaluate(`document.getElementById('together-code').value = 'ab1';
     document.getElementById('together-join').requestSubmit()`);
-  const refused = await waitFor(`/four letters or numbers/.test(document.getElementById('together-error').textContent)`, 3000);
+  // SHAREPLAY §11.10: refused means a visible message and no room joined.
+  const refused = await waitFor(`(() => { const e = document.getElementById('together-error');
+    return !e.hidden && e.textContent.trim() !== '' && location.hash === '#/together'; })()`, 3000);
   check("a short code is refused with a sentence", refused,
         JSON.stringify(await evaluate(`({ hash: location.hash, err: document.getElementById('together-error').textContent,
           errHidden: document.getElementById('together-error').hidden, bound: document.getElementById('together-join').dataset.bound || null,
@@ -119,7 +128,10 @@ try {
   const heard = room.code.toLowerCase().replace(/0/g, "o").replace(/1/g, "l");
   await evaluate(`document.getElementById('together-code').value = '${heard}';
     document.getElementById('together-join').requestSubmit()`);
-  const joined = await waitFor(`/with the room/.test(document.getElementById('together-note').textContent)`);
+  const inRoom = `location.hash === '#/together/${room.code}' && document.getElementById('together-join').hidden
+    && document.getElementById('together-error').hidden && document.getElementById('player').open
+    && !!document.querySelector('video')?.hasAttribute('src') && document.querySelector('video').readyState >= 1`;
+  const joined = await waitFor(inRoom, 45000);
   check(`typing "${heard}" joins room ${room.code}`, joined, await text("together-note") || await text("together-error"));
   check("the field hides once joined", await evaluate(`document.getElementById('together-join').hidden`));
   const playing = await waitFor(`(() => { const v = document.querySelector('video');
@@ -130,9 +142,14 @@ try {
   // Control: a bare-code LINK reaches the same room without the form.
   await cdp("Page.navigate", { url: `${SITE}#/home` });
   await sleep(1000);
+  // The first join must not be able to pass this one.
+  await evaluate(`document.querySelector('video').removeAttribute('src'); document.querySelector('video').load();
+    document.getElementById('player').close()`);
+  check("the first join is cleared away", !(await evaluate(`document.getElementById('player').open
+    || document.querySelector('video').hasAttribute('src')`)));
   await cdp("Page.navigate", { url: `${SITE}#/together/${room.code}` });
   check("CONTROL: a bare #/together/<code> link joins too",
-        await waitFor(`/with the room/.test(document.getElementById('together-note').textContent)`));
+        await waitFor(inRoom, 45000));
 } catch (e) {
   console.log("FAIL", e.message); failures++;
 } finally {
