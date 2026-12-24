@@ -179,11 +179,14 @@ jobs:
         env:
           IAS3_ACCESS_KEY: ${{ secrets.IAS3_ACCESS_KEY }}
           IAS3_SECRET_KEY: ${{ secrets.IAS3_SECRET_KEY }}
+          COVERS: ${{ needs.covers.result }}
         run: |
           if [ -z "$IAS3_ACCESS_KEY" ] || [ -z "$IAS3_SECRET_KEY" ]; then
             echo "::error::IAS3_ACCESS_KEY / IAS3_SECRET_KEY secrets are not set — add them in repo Settings → Secrets."
             exit 1
           fi
+          # A Mac job that never ran or was lost hands over no manifest. That job is already red.
+          if [ ! -f tools/covers_out/manifest.jsonl ] && [ "$COVERS" != success ]; then echo "no covers arrived from the Mac"; exit 0; fi
           python tools/upload_covers.py --item archivewatch-covers
 
       - name: Wire generated covers into the local catalog
