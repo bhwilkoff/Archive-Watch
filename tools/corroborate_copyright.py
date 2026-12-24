@@ -109,7 +109,8 @@ def norm_title(t):
 _CCE = None
 # Bumped with the Catalog of Copyright Entries table (2026-09-29): every
 # pre-1950 title checked under an older rule is asked again, once.
-CCE_RULE = 8
+# 9: descriptions stuck to titles trimmed, and hand-read entries added.
+CCE_RULE = 9
 
 
 def cce_renewal(title, year, minutes=None, kind=None):
@@ -121,7 +122,10 @@ def cce_renewal(title, year, minutes=None, kind=None):
     if _CCE is None:
         _CCE = {}
         try:
-            for r in json.loads((REPO / "shared/editorial/cce_renewals.json").read_text()):
+            editorial = REPO / "shared/editorial"
+            # Entries the OCR damaged, read on the page (the fetch cannot).
+            by_hand = json.loads((editorial / "cce_renewals_by_hand.json").read_text())["rows"]
+            for r in json.loads((editorial / "cce_renewals.json").read_text()) + by_hand:
                 # A chapter's own name says nothing about a film of that name:
                 # Overland with Kit Carson's "The fight for life" is not Pare
                 # Lorentz's. A chapter answers for its series, here, and for

@@ -2,11 +2,15 @@
 """The Catalog of Copyright Entries renewal table: films renewed in print are
 found; the public-domain canon (never renewed) is not; the parser reads both
 the 1950s section format and the 1970s interleaved one."""
+import datetime as dt
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import corroborate_copyright as C
 import fetch_cce_renewals as F
+import audit_rights as A
+import takedown_lib as T
+from us_date import us_today
 
 RENEWED = [("Frankenstein", 1931), ("The Invisible Man", 1933), ("Bride of Frankenstein", 1935),
            ("All Quiet on the Western Front", 1930), ("Flash Gordon", 1936), ("Batman", 1943), ("Jungle Jim", 1937),
@@ -175,6 +179,58 @@ if not C.cce_chapter("Batman", "", 1, 1943):
     bad.append("a chapter on record must be found by its number")
 if C.cce_chapter("Batman", "The bat's cave", 2, 1943) or C.cce_chapter("Flash Gordon", "The electrical brain", 1, 1943):
     bad.append("a chapter not on record must not be claimed")
+
+# A damaged "a" before "photoplay" ("2", "a2", "&") left the whole description in
+# the title, so "Up for Murder" and "Dude Ranch" (both 1931) were served as free.
+GARBLED = """
+UP FOR MURDER, a2 photoplay in seven
+reels by Universal Pictures Corp.
+\u00a9 27May31; LP2256. Universal Pic-
+tures Co., Inc. (PWH); 20May59;
+R236907.
+
+DUDE RANCH, 2 photoplay in seven reels
+by Paramount Publix Corp.
+\u00a9 15May31; L2220. Emka, Ltd. (PWH);
+8Sep58; R221061.
+
+THE SAILOR TAKES A WIFE, @ Peetu ey
+in 10 reels by Loew's Inc. \u00a9 28Dec45;
+L13. Loew's Inc. (PWH); 5Jan73; R543210.
+"""
+got = {r["t"] for r in F.parse(GARBLED, "x")}
+if got != {"UP FOR MURDER", "DUDE RANCH", "THE SAILOR TAKES A WIFE"}:
+    bad.append(f"garbled: got {sorted(got)}")
+# The trim must not cut a title, or give a trailer's renewal to the film.
+for raw, want in (("LIGHTS, ACTION, LUCAS! in one reel b", "LIGHTS, ACTION, LUCAS!"),
+                  ("STARK MAD, announcement trailer in one reel by Warner Bros",
+                   "STARK MAD, announcement trailer in one reel by Warner Bros")):
+    if F.STUCK.sub("", raw) != want:
+        bad.append(f"trim {raw!r}: got {F.STUCK.sub('', raw)!r}")
+C._CCE = None
+# The last nine were read on the scanned page: the OCR text cannot be parsed.
+for t in ("Up for Murder", "Dude Ranch", "A Connecticut Yankee", "Border Law", "Dishonored", "Hash House Blues",
+          "Lawyer's Secret", "Soda Poppa", "Trader Hound", "Ambassador Bill", "Jazz Mad"):
+    if not C.cce_renewal(t, 1931):
+        bad.append(f"not found in the committed table: {t} 1931")
+
+# The claim lapses with the year in the United States, not on the runner's clock.
+for when, year in (("2027-01-01T07:59", 2026), ("2027-01-01T08:00", 2027)):
+    now = dt.datetime.fromisoformat(when + "+00:00")
+    if us_today(now).year != year:
+        bad.append(f"us_today at {when}Z: want {year}")
+# The "until" lines (episode takedowns) lapse on the same clock.
+real = T.us_today
+T.us_today = lambda: dt.date(2026, 12, 31)
+if not any(v.get("until") == 2027 for v in T.load().values()):
+    bad.append("a takedown until 2027 must still hold on December 31, 2026 in the US")
+T.us_today = real
+film = {"archiveID": "x", "title": "Dude Ranch", "year": 1931, "contentType": "feature-film",
+        "copyrightClaimEvidence": {"via": "renewal"}}
+for age_line, hidden in ((2026 - 95, True), (2027 - 95, False)):
+    A.PD_BY_AGE = age_line
+    if (A.bucket(film)[1] == "hide") != hidden:
+        bad.append(f"1931 film with a renewal, age line {age_line}: want hidden={hidden}")
 
 for b in bad:
     print("FAIL", b)
