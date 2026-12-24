@@ -265,7 +265,7 @@ def _named_entries():
 
 
 def read_entry_runs(it, yi):
-    """A film whose printed entry a person read and named (a "tmdb" row of
+    """The row, or None. A film whose printed entry a person read and named (a "tmdb" row of
     cce_renewals_by_hand.json) is held for that entry's term. It cannot wait for
     copyrightClaimEvidence: corroborate_copyright asks only about titles past the
     age line, so a 1931 upload of a 1932 registration added after January 1
@@ -276,8 +276,8 @@ def read_entry_runs(it, yi):
         if it.get("tmdbID") == r["tmdb"] or (
                 isinstance(yi, int) and r["y"] - 1 <= yi <= r["y"]
                 and _core((it.get("title") or "").replace("&", " and ")) == _core(r["t"])):
-            return True
-    return False
+            return r
+    return None
 
 
 def colls(it):
@@ -855,7 +855,10 @@ def evidence_for(it, b):
         parts.append(f"archive_date={ad}" if ad is not None else "archive_date=unknown")
         parts.append(f"license={it.get('archiveLicense') or 'NONE'} (no CC0/CC dedication)")
     elif b == "copyright_claim_evidence":
-        e = it.get("copyrightClaimEvidence") or {}
+        read = read_entry_runs(it, y)
+        e = it.get("copyrightClaimEvidence") or (read and {
+            "via": f"Catalog of Copyright Entries, read by a person: renewal {read['r']} of {read['reg']} ({read['y']})",
+            "source": f"https://archive.org/details/{read['vol']}"}) or {}
         parts.append(f"{e.get('via', 'copyright claim')} — {e.get('source', '')}")
         if e.get("claimant"):
             parts.append(f"claimant {e['claimant']}")

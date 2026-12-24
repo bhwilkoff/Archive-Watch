@@ -90,6 +90,9 @@ if YEAR == 1931:
     check("a named list does not outrank a printed 1932", L.later_entry(listed, [entry], 1931) == entry)
     check("this year's renewal stands before a later namesake",
           not L.later_entry({**listed, "evidence": [{"renewal": "R2"}]}, [entry], 1931))
+    read = {**entry, "tmdb": 1}
+    check("a person's 1932 reading stands before a same-title renewal the scan attached",
+          L.later_entry({**listed, "evidence": [{"renewal": "R2"}]}, [read], 1931) == read)
     check("a 1941 remake's entry says nothing", not L.later_entry(listed, [{**entry, "y": 1941}], 1931))
     line = A_R.PD_BY_AGE
     for tmdb, name in later.items():
@@ -102,6 +105,8 @@ if YEAR == 1931:
             A_R.PD_BY_AGE = 1933
             check(f"released on January 1, 2028, {how}", A_R.bucket(it)[1] == "keep", name)
     A_R.PD_BY_AGE = 1932
+    why = A_R.evidence_for({"archiveID": "u", "title": "Mata Hari", "year": 1931}, "copyright_claim_evidence")
+    check("the manifest names the entry that holds it", "R229201" in why and "1932" in why, why)
     check("the 1920 film of the name is not held", A_R.bucket(
         {"archiveID": "silent", "title": "Dr. Jekyll and Mr. Hyde", "year": 1920, "tmdbID": 3016})[1] == "keep")
     A_R.PD_BY_AGE = line
