@@ -1040,8 +1040,8 @@ struct ChannelPlayer: View {
     /// A sheet (Party Play, Cartoons) draws its own Done and title; a channel
     /// that is the window root (§B8b) gets both from the window instead.
     var ownChrome: Bool = true
-    /// The program now playing, for a title bar that is not this view's.
-    var onNowTitle: ((String) -> Void)? = nil
+    /// The program now playing, for a window chrome that is not this view's.
+    var onNow: ((Catalog.Item?) -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     @State private var engine = ChannelEngine()
 
@@ -1058,7 +1058,7 @@ struct ChannelPlayer: View {
         }
         .onAppear { engine.start(lineup: lineup, startOffset: startOffset, muted: muted) }
         .onDisappear { engine.stop() }
-        .onChange(of: engine.nowTitle, initial: true) { _, t in onNowTitle?(t) }
+        .onChange(of: engine.nowItem?.archiveID, initial: true) { onNow?(engine.nowItem) }
         .toolbar {
             if ownChrome {
                 ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } }
@@ -1074,7 +1074,8 @@ struct ChannelPlayer: View {
 @Observable
 final class ChannelEngine {
     var player: AVPlayer?
-    var nowTitle = ""
+    var nowItem: Catalog.Item?
+    var nowTitle: String { nowItem?.title ?? "" }
     var failed = false
 
     private var items: [Catalog.Item] = []
@@ -1097,7 +1098,7 @@ final class ChannelEngine {
         #if DEBUG
         if ProcessInfo.processInfo.environment["AW_MUTE"] != nil { p.isMuted = true }
         #endif
-        nowTitle = items[idx].title
+        nowItem = items[idx]
         if startOffset > 5 { p.seek(to: CMTime(seconds: startOffset, preferredTimescale: 600)) }
         p.play()
         player = p
@@ -1149,7 +1150,7 @@ final class ChannelEngine {
         while idx < items.count {
             if let url = items[idx].videoURLParsed {
                 player.replaceCurrentItem(with: makeItem(for: url))
-                nowTitle = items[idx].title
+                nowItem = items[idx]
                 player.play()
                 return
             }

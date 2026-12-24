@@ -5,6 +5,8 @@
 <component name="OptionsList" extends="Group">
   <interface>
     <field id="options" type="array" />
+    <!-- A paragraph under the heading; it may arrive after the panel opens. -->
+    <field id="about" type="string" onChange="onAbout" />
     <field id="chosen" type="string" alwaysNotify="true" />
     <field id="closed" type="boolean" alwaysNotify="true" />
     <function name="open" />
@@ -16,6 +18,7 @@
     <Rectangle id="dim" />
     <Rectangle id="plate" />
     <Label id="head" />
+    <Label id="body" />
     <MarkupList id="list" />
   </children>
 </component>

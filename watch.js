@@ -3286,6 +3286,15 @@
   };
   // --- end channel rules ---
 
+  /** Where a synopsis came from, in words a viewer can weigh (Decision 124);
+      the same words as the apps'. */
+  function synopsisSourceName(source) {
+    return { tmdb: 'Synopsis from TMDb', omdb: 'Synopsis from OMDb',
+      wikipedia: 'Synopsis from Wikipedia', tvmaze: 'Synopsis from TVmaze',
+      'agent-reviewed': 'Synopsis, reviewed' }[(source || '').toLowerCase()]
+      || "Uploader's description on archive.org";
+  }
+
   // Web stand-ins for the apps' SF Symbol channel icons.
   const CHANNEL_ICONS = {
     drama: '🎭', comedy: '😄', noir: '🔍', thrill: '⚡', horror: '🌙',
@@ -3853,11 +3862,7 @@
         // uploader notes and reviews standing in for plots, and a viewer
         // could not tell. Every source is named; "archive" is the uploader.
         if (det.synopsis) {
-          const srcName = { tmdb: 'Synopsis from TMDb', omdb: 'Synopsis from OMDb',
-            wikipedia: 'Synopsis from Wikipedia', tvmaze: 'Synopsis from TVmaze',
-            'agent-reviewed': 'Synopsis, reviewed' }[(det.synopsisSource || '').toLowerCase()]
-            || "Uploader's description on archive.org";
-          $('item-desc-source').textContent = srcName;
+          $('item-desc-source').textContent = synopsisSourceName(det.synopsisSource);
           $('item-desc-source').hidden = false;
         }
         this.factsRow(det);
@@ -4848,9 +4853,13 @@
       // Title + description overlay (fades with the controls — see syncOverlay).
       $('player-overlay-title').textContent = title;
       $('player-overlay-desc').textContent = '';
+      $('player-overlay-source').textContent = '';
       Details.get(id).then(det => {
         if (this.ctx?.id !== id) return;
-        if (det?.synopsis) $('player-overlay-desc').textContent = det.synopsis;
+        if (det?.synopsis) {
+          $('player-overlay-desc').textContent = det.synopsis;
+          $('player-overlay-source').textContent = synopsisSourceName(det.synopsisSource);
+        }
         // Native subtitles (Decision 039): same-origin VTT on Pages → a <track>
         // the browser lists in its own CC menu. English defaults on.
         for (const [lang, label, vttURL] of (det?.captions || [])) {

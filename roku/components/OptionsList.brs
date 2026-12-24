@@ -17,6 +17,11 @@ sub init()
     m.head.font = m.t.uScreen : m.head.color = m.t.textPri
     m.head.translation = [px + 42, 78]
 
+    m.body = m.top.FindNode("body")
+    m.body.font = m.t.uMeta : m.body.color = m.t.textSec
+    m.body.translation = [px + 42, 156]
+    m.body.width = 822 : m.body.wrap = true : m.body.maxLines = 9
+
     ' Rows are OptionRow components (a 60 px pill with the label inset), not
     ' LabelList rows: a LabelList draws its text flush against its focus
     ' bitmap and sizes that bitmap to the whole row — on the Roku 2 XD the
@@ -33,6 +38,8 @@ end sub
 
 sub open(payload as Object)
     m.head.text = payload.title
+    m.top.about = ""
+    onAbout()
     ' Filters change the films behind the panel, so those stay in view.
     if payload.beside = true then m.dim.color = "0x00000055" else m.dim.color = "0x000000BB"
     m.ids = []
@@ -62,6 +69,14 @@ sub open(payload as Object)
     if sel < 0 or sel >= m.ids.Count() then sel = 0
     m.list.jumpToItem = sel
     m.list.setFocus(true)
+end sub
+
+' The rows sit under the paragraph when there is one.
+sub onAbout()
+    m.body.text = m.top.about
+    y = 186
+    if m.top.about <> "" then y = 186 + m.body.boundingRect().height + 24
+    m.list.translation = [m.head.translation[0], y]
 end sub
 
 sub onPick()

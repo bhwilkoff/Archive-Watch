@@ -425,10 +425,10 @@ sub tuneIn(idx as Integer)
             if startAt < 0 then startAt = 0
             queue = []
             for j = i + 1 to e.slots.Count() - 1
-                queue.Push({ url: fmt(e.slots[j].prog[3]), title: fmt(e.slots[j].prog[1]) })
+                queue.Push({ id: fmt(e.slots[j].prog[0]), url: fmt(e.slots[j].prog[3]), title: fmt(e.slots[j].prog[1]) })
                 if queue.Count() >= 12 then exit for
             end for
-            m.top.tune = { url: fmt(s.prog[3]), title: fmt(s.prog[1]),
+            m.top.tune = { id: fmt(s.prog[0]), url: fmt(s.prog[3]), title: fmt(s.prog[1]),
                            meta: fmt(c.title) + "  ·  live",
                            channel: fmt(c.title),
                            startAt: startAt, queue: queue }

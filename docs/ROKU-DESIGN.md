@@ -661,8 +661,13 @@ Mute**, **Open Title**, **Remember This Film**, **Back to the
 film**. Up, not `*`: Roku reserves `*` during playback for the device's own
 captions setting (§6.6b), and Up is the key Google TV uses for its player
 options. Only an ephemeral lineup takes Up — a chosen film has Detail behind
-Back and needs none of this — and the Channels path, which carries urls
-rather than ids, does not offer it.
+Back and needs none of this. A channel's program offers it too (2026-12-23;
+its queue carries ids now), and a commercial does not: an advert is no title.
+
+The panel also says **what is on** (a viewer, 2026-11-14): the film's synopsis
+and its source (Decision 124) under the heading, above the verbs. It arrives
+after the panel opens, from the record Detail reads; a film with none shows the
+heading and the verbs alone.
 
 *Remember* writes the film as WATCHED (`awSetProgress(id, dur, dur)`): Roku's
 Library has no history row, and its record of what was seen is the Watched

@@ -52,6 +52,8 @@ struct EpisodeNavigationKey: FocusedValueKey { typealias Value = EpisodeNavigati
 struct ChannelSurfing {
     let previous: () -> Void
     let next: () -> Void
+    /// Nil when the program on has no synopsis.
+    let whatsOn: (() -> Void)?
 }
 struct ChannelSurfingKey: FocusedValueKey { typealias Value = ChannelSurfing }
 struct FilmActionsKey: FocusedValueKey { typealias Value = FilmActions }
@@ -217,6 +219,9 @@ struct ControlsCommands: Commands {
             Button("Next Channel") { channels?.next() }
                 .keyboardShortcut(.downArrow, modifiers: [.command, .shift])
                 .disabled(channels == nil)
+            Button("What's On") { channels?.whatsOn?() }
+                .keyboardShortcut("i", modifiers: .command)
+                .disabled(channels?.whatsOn == nil)
             Divider()
             Menu("Speed") {
                 ForEach(Self.speeds, id: \.self) { s in

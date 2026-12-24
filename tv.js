@@ -1143,6 +1143,7 @@
     transportEl.innerHTML =
       '<p class="tv-tp-title"></p>' +
       '<p class="tv-tp-desc"></p>' +
+      '<p class="tv-tp-source"></p>' +
       '<div class="tv-tp-row">' +
         '<span class="tv-tp-state"></span>' +
         '<span class="tv-tp-now"></span>' +
@@ -1174,6 +1175,9 @@
     var dEl = el.querySelector('.tv-tp-desc');
     dEl.textContent = video.paused ? desc : '';
     dEl.hidden = !video.paused || !desc;
+    var sEl = el.querySelector('.tv-tp-source');
+    sEl.textContent = (document.getElementById('player-overlay-source') || {}).textContent || '';
+    sEl.hidden = dEl.hidden || !sEl.textContent;
     el.querySelector('.tv-tp-hint').textContent = ctx && ctx.channel
       ? 'OK play/pause · ▲ ▼ change channel · hold OK for options · Back to exit'
       : 'OK play/pause · ◀ ▶ 10s · ▲ options · Back to exit';

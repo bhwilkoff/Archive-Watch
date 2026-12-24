@@ -899,6 +899,7 @@ dialog#player::backdrop { background: rgba(0, 0, 0, 0.85); }
   pointer-events: none;
 }
 .player-overlay strong { display: block; font-size: 1.25rem; line-height: 1.2; }
+.player-overlay small { display: block; margin-top: 4px; font-size: 0.75rem; opacity: 0.7; }
 .player-overlay p {
   margin: 6px 0 0; font-size: 0.95rem; opacity: 0.85; max-width: 60ch;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
