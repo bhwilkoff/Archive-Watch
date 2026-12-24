@@ -37,6 +37,7 @@ import app.archivewatch.android.app.AppContainer
 import app.archivewatch.android.data.CatalogItem
 import app.archivewatch.android.data.UserPlaylist
 import app.archivewatch.android.ui.Nav
+import app.archivewatch.android.ui.Tab
 import app.archivewatch.android.ui.uniqueBy
 import app.archivewatch.android.ui.ResolvedList
 import app.archivewatch.android.ui.resolveListRows
@@ -153,10 +154,13 @@ fun TvLibraryScreen(container: AppContainer, nav: Nav) {
             TvJoinRoomScreen(container, nav)
         } else if (section == LibSection.Playlists) {
             if (playlists.isEmpty()) {
-                // The TV CAN make playlists — Detail's "Add to Playlist" overlay
-                // creates them. The old copy sent the viewer to another device
-                // for something the remote in their hand does.
-                TvEmpty("No playlists yet — open any film and choose Add to Playlist.")
+                // A film's page makes one; Browse is the way to a film. No
+                // sentence has to keep up with that button's label.
+                TvMessage(
+                    "No playlists yet",
+                    actionLabel = "Browse",
+                    takesFocus = false,
+                ) { nav.stack.clear(); nav.tab = Tab.Browse }
             } else {
                 // Lazy, so a long list scrolls to keep the focused row on screen
                 // (§3 rule 5); a Column ran past the bottom of the panel.

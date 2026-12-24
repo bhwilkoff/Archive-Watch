@@ -1487,7 +1487,7 @@ private fun PhonePlayerOptionsSheet(
             )
             if (tracks.isEmpty()) {
                 Text(
-                    "No subtitles are published for this copy. Use Get Subtitles on the title page.",
+                    "No subtitles are published for this version. Use Get Subtitles on the title page.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp),

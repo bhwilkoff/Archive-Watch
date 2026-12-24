@@ -18,6 +18,11 @@ assert found('Button("Retry") {}') == [(1, "Retry")] and not found('// "Retry"\n
 bad = [f"{p.relative_to(ROOT)}:{n} {w}" for d, g in (("ArchiveWatch/ArchiveWatch", "*.swift"), ("android/app/src/main/java", "*.kt"),
                                                 ("roku/components", "*.brs"))
        for p in (ROOT / d).rglob(g) for n, w in found(p.read_text(errors="replace"))]
+# "copy" for another upload or file of a title, inside a longer sentence.
+COPY = re.compile(r'"[^"\n]*(chooses the copy|published for this copy)[^"\n]*"')
+assert COPY.search('Text("the host chooses the copy.")') and not COPY.search('"The copy on archive.org may have been removed"')
+bad += [f"{p.relative_to(ROOT)}:{n} {m.group(1)}" for p in (ROOT / "android/app/src/main/java").rglob("*.kt")
+        for n, l in enumerate(p.read_text(errors="replace").splitlines(), 1) for m in COPY.finditer(l)]
 # The website and its TV layer: a name stands in quotes of any kind, or as an element's text.
 WEB = re.compile("(?:['\"`>]|[▶＋] ?)(" + "|".join(map(re.escape, RETIRED + ["New channel", "Default copy", "Choose copy"])) + ")(?:['\"`<…])")
 assert WEB.search("<button>▶ Marathon</button>") and WEB.search("link('Surprise me', x)") and not WEB.search("the marathon's queue")
