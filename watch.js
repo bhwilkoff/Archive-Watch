@@ -4751,10 +4751,30 @@
       if (ms > 0) this.noteTimer = setTimeout(() => { n.hidden = true; }, ms);
     },
 
+    /** Seek to `t` once the source has its metadata: Safari and Chrome can
+        drop a currentTime set on a source that has not loaded (join-in-progress
+        landed at 0:00), and Tizen 9.0 dropped it every time. One seek waits at
+        a time, and it belongs to the source it was asked for: a file that
+        never loads must not leave its seek for the next film's metadata to
+        set off, which opened that film at this one's saved minute. */
+    seekAt: 0,
+    seekWaiting: null,
+    seekWhenLoaded(t) {
+      const video = $('video');
+      if (this.seekWaiting) video.removeEventListener('loadedmetadata', this.seekWaiting);
+      this.seekWaiting = null;
+      this.seekAt = t > 0 ? t : 0;
+      if (!this.seekAt) return;
+      if (video.readyState >= 1) { video.currentTime = t; this.seekAt = 0; return; }
+      this.seekWaiting = () => { this.seekWaiting = null; this.seekAt = 0; video.currentTime = t; };
+      video.addEventListener('loadedmetadata', this.seekWaiting, { once: true });
+    },
+
     async start({ id, title, url, queue = null, queueIndex = 0,
                   startAt = 0, persist = true, muted = false, room = false,
                   lineup = null, channel = null, list = null }) {
       this.moving = null;
+      this.seekWhenLoaded(0);                 // the last film's, if it never loaded
       this.ctx = { id, title, queue, queueIndex, persist, muted, room, lineup, channel, list,
                    remembered: false };
       /* WHICH FILM was played, as one aggregate count. Fired HERE rather than
@@ -4832,26 +4852,22 @@
       }).catch(() => {});
       this.syncOverlay();
 
-      // Seek AFTER metadata arrives — Safari/Chrome can silently drop a
-      // currentTime set on a src that hasn't loaded yet (join-in-progress
-      // landed at 0:00 instead of mid-program).
+      // Seek AFTER metadata arrives (seekWhenLoaded).
       let seekTo = 0;
       if (startAt > 0) {
         seekTo = startAt;
       } else if (persist) {
         // Storage can refuse (a blocked site, a private window): the film
         // still plays, from the start.
+        const c = this.ctx;
         const saved = await DB.progressFor(id).catch(() => null);
-        if (saved && saved.position > 10 && (!saved.duration ||
+        // Another film started while storage answered: this place is not its.
+        if (this.ctx === c && saved && saved.position > 10 && (!saved.duration ||
             saved.position / saved.duration < 0.95)) {
           seekTo = saved.position;
         }
       }
-      if (seekTo > 0) {
-        if (video.readyState >= 1) video.currentTime = seekTo;
-        else video.addEventListener('loadedmetadata',
-          () => { video.currentTime = seekTo; }, { once: true });
-      }
+      if (seekTo > 0) this.seekWhenLoaded(seekTo);
 
       // A queue arrives here with the player already open, and the 2022 Samsung
       // floor (Chromium 85, Decision 162) throws on showing an open dialog.
@@ -5111,17 +5127,16 @@
       // and onerror is recover('error') — a reset must not trigger a reset.
       if (Date.now() < (this.recoveringUntil || 0)) return;
       this.recoveringUntil = Date.now() + 10000;   // its own emptied/waiting are not stalls
-      const t = video.currentTime || 0;
+      // A reset that never got its metadata still owes the film its place.
+      const t = video.currentTime || this.seekAt || 0;
       this.persist();
       const src = video.src;
-      // A FULL reload, and the seek waits for metadata: a currentTime set on
-      // an element with nothing loaded is dropped (Tizen 9.0 dropped it every
-      // time, and the film resumed nowhere).
+      // A FULL reload, and the seek waits for metadata (seekWhenLoaded).
       video.removeAttribute('src');
       video.load();
       video.src = src;
       video.load();
-      if (t > 0) video.addEventListener('loadedmetadata', () => { video.currentTime = t; }, { once: true });
+      this.seekWhenLoaded(t);
       video.play().catch(() => {
         const e = $('player-error');
         e.textContent = `Playback ${kind === 'stall' ? 'stalled' : 'failed'} — ` +
@@ -5196,6 +5211,7 @@
       $('player-endcard').hidden = true;
       $('player-note').hidden = true;
       TogetherView.stop();   // closing the player leaves the room (A16)
+      this.seekWhenLoaded(0);
       video.pause();
       video.removeAttribute('src');
       video.load();
