@@ -415,7 +415,7 @@ check("a public post keeps its link", _pub["loves"][0]["url"], "https://bsky.app
 
 print("\na column Google left out is not a zero")
 _keep = P._gcs_bytes
-_csv = "Date,Daily Device Installs,Active Device Installs\n2026-09-01,4,10\n2026-09-02,6,12\n"
+_csv = "Date,Daily Device Installs,Active Device Installs\n2026-09-01,4,10\n2026-09-02,6,12\n2026-09-03,,12\n"
 _served: list = []
 P._gcs_bytes = lambda bucket, obj: (_csv.encode("utf-16"), "stub") if obj.endswith("_overview.csv") and not _served.append(obj) and len(_served) == 1 else (None, None)
 os.environ["PLAY_REPORTS_BUCKET"] = "bucket"
@@ -425,7 +425,7 @@ P._gcs_bytes = _keep
 _pi = _st["health"]["playInstalls"]
 check("installs are summed", _pi["installs28d"], 10)
 check("missing uninstalls are unknown", _pi["uninstalls28d"], None)
-check("and unknown each day", [d["uninstalls"] for d in _pi["daily"]], [None, None])
+check("and unknown each day", [d["uninstalls"] for d in _pi["daily"]], [None, None, None])
 
 print(f"\n{PASS} passed, {FAIL} failed")
 sys.exit(1 if FAIL else 0)

@@ -730,13 +730,13 @@ def play_reports(state):
                 f"{state['health']['playInstalls']['asOf']}. Past the normal ~6-day "
                 f"lag and past the monthly-file delay, so check the bucket with "
                 f"tools/play_bucket_probe.py before assuming it is a lag. "
-                f"{sum(r['installs'] for r in recent)} install(s) over {len(recent)} day(s)")
+                f"{total(r['installs'] for r in recent)} install(s) over {len(recent)} day(s)")
     if stale_days is not None and stale_days > 3:
-        return (f"{sum(r['installs'] for r in recent)} install(s) over {len(recent)} day(s) "
+        return (f"{total(r['installs'] for r in recent)} install(s) over {len(recent)} day(s) "
                 f"to {state['health']['playInstalls']['asOf']} "
                 f"({stale_days}d behind — Play's normal reporting lag), "
                 f"{len(got)} report(s)")
-    return (f"{sum(r['installs'] for r in recent)} install(s) over {len(recent)} day(s), "
+    return (f"{total(r['installs'] for r in recent)} install(s) over {len(recent)} day(s), "
             f"{len(got)} report(s), via {', '.join(sorted(how))}")
 
 
