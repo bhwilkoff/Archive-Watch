@@ -315,8 +315,10 @@ def play_vitals(state):
     never guess at 'today'."""
     svc = _reporting()
     got, errs, notes = {}, [], []
-    for res, metric, mset in (("crashrate", "crashRate", "crashRateMetricSet"),
-                              ("anrrate", "anrRate", "anrRateMetricSet")):
+    # Google's published limits (1.09% crashes, 0.47% ANRs) are for the USER-PERCEIVED rates only.
+    for res, metric, mset, perceived in (
+            ("crashrate", "crashRate", "crashRateMetricSet", "userPerceivedCrashRate"),
+            ("anrrate", "anrRate", "anrRateMetricSet", "userPerceivedAnrRate")):
         api = getattr(svc.vitals(), res)()
         try:
             fresh = api.get(name=f"apps/{PLAY_PACKAGE}/{mset}").execute()
@@ -336,19 +338,18 @@ def play_vitals(state):
                                                "day": begin.day},
                                  "endTime": {"year": end.year, "month": end.month,
                                              "day": end.day}},
-                "metrics": [metric]}
+                "metrics": [metric, perceived]}
         try:
             d = api.query(name=f"apps/{PLAY_PACKAGE}/{mset}", body=body).execute()
-            vals = [float(m["decimalValue"]["value"])
-                    for r in d.get("rows", []) for m in r.get("metrics", [])
-                    if m.get("metric") == metric and m.get("decimalValue")]
-            if vals:
-                got[metric] = round(sum(vals) / len(vals), 5)
-                got[metric + "Days"] = len(vals)
-            else:
-                # Play withholds a rate below a minimum audience. That is a real
-                # answer about the app's size, not a broken reader.
-                notes.append(f"{metric}: too few users for Play to publish a rate")
+            for name_ in (metric, perceived):
+                vals = [float(m["decimalValue"]["value"])
+                        for r in d.get("rows", []) for m in r.get("metrics", [])
+                        if m.get("metric") == name_ and m.get("decimalValue")]
+                if vals:
+                    got[name_] = round(sum(vals) / len(vals), 5)
+                    got[name_ + "Days"] = len(vals)
+                else:
+                    notes.append(f"{name_}: too few users for Play to publish a rate")
         except Exception as e:                       # noqa: BLE001
             errs.append(f"{metric}: {str(e)[:90]}")
     state["health"]["playVitals"] = got
@@ -601,6 +602,21 @@ def _play_csv(raw):
     return list(csv.DictReader(io.StringIO(text)))
 
 
+def num_or_none(v):
+    """A missing or blank cell is NULL, never zero. A reader that defaults a missing
+    column to 0 reports uninstalls that nobody measured."""
+    try:
+        return int(float(str(v).replace(",", "").strip()))
+    except (TypeError, ValueError):
+        return None
+
+
+def total(vals):
+    """Sum what exists; None when nothing did."""
+    xs = [v for v in vals if v is not None]
+    return sum(xs) if xs else None
+
+
 def play_reports(state):
     """Installs, uninstalls, active devices and their splits, from the Play
     Console's Cloud Storage reports bucket.
@@ -642,18 +658,12 @@ def play_reports(state):
         raise RuntimeError(f"no reports readable in gs://{bucket} — a Console grant "
                            f"can take hours to reach the bucket's ACLs")
 
-    def num(v):
-        try:
-            return int(float(v))
-        except (TypeError, ValueError):
-            return 0
-
     daily = [{"date": r.get("Date"),
-              "installs": num(r.get("Daily Device Installs")),
-              "uninstalls": num(r.get("Daily Device Uninstalls")),
-              "upgrades": num(r.get("Daily Device Upgrades")),
-              "activeDevices": num(r.get("Active Device Installs")),
-              "userInstalls": num(r.get("Daily User Installs"))}
+              "installs": num_or_none(r.get("Daily Device Installs")),
+              "uninstalls": num_or_none(r.get("Daily Device Uninstalls")),
+              "upgrades": num_or_none(r.get("Daily Device Upgrades")),
+              "activeDevices": num_or_none(r.get("Active Device Installs")),
+              "userInstalls": num_or_none(r.get("Daily User Installs"))}
              for r in got.get("overview", []) if r.get("Date")]
     daily.sort(key=lambda r: r["date"])
 
@@ -661,9 +671,10 @@ def play_reports(state):
         agg = {}
         for r in got.get(kind, []):
             k = (r.get(col) or "").strip()
-            if not k:
+            v = num_or_none(r.get("Daily Device Installs"))
+            if not k or v is None:
                 continue
-            agg[k] = agg.get(k, 0) + num(r.get("Daily Device Installs"))
+            agg[k] = agg.get(k, 0) + v
         return dict(sorted(agg.items(), key=lambda kv: -kv[1])[:12])
 
     recent = daily[-28:]
@@ -685,8 +696,8 @@ def play_reports(state):
     state["health"]["playInstalls"] = {
         "asOf": newest,
         "daily": recent,
-        "installs28d": sum(r["installs"] for r in recent),
-        "uninstalls28d": sum(r["uninstalls"] for r in recent),
+        "installs28d": total(r["installs"] for r in recent),
+        "uninstalls28d": total(r["uninstalls"] for r in recent),
         "activeDevices": (recent[-1]["activeDevices"] if recent else None),
         "byCountry": split("country", "Country"),
         "byDevice": split("device", "Device"),
@@ -719,13 +730,13 @@ def play_reports(state):
                 f"{state['health']['playInstalls']['asOf']}. Past the normal ~6-day "
                 f"lag and past the monthly-file delay, so check the bucket with "
                 f"tools/play_bucket_probe.py before assuming it is a lag. "
-                f"{sum(r['installs'] for r in recent)} install(s) over {len(recent)} day(s)")
+                f"{total(r['installs'] for r in recent)} install(s) over {len(recent)} day(s)")
     if stale_days is not None and stale_days > 3:
-        return (f"{sum(r['installs'] for r in recent)} install(s) over {len(recent)} day(s) "
+        return (f"{total(r['installs'] for r in recent)} install(s) over {len(recent)} day(s) "
                 f"to {state['health']['playInstalls']['asOf']} "
                 f"({stale_days}d behind — Play's normal reporting lag), "
                 f"{len(got)} report(s)")
-    return (f"{sum(r['installs'] for r in recent)} install(s) over {len(recent)} day(s), "
+    return (f"{total(r['installs'] for r in recent)} install(s) over {len(recent)} day(s), "
             f"{len(got)} report(s), via {', '.join(sorted(how))}")
 
 
@@ -2926,6 +2937,55 @@ def history_row(state):
     }
 
 
+# ─────────────────────────────────────────────────────── what may be published
+
+# The reading is committed and served to anyone. It never says who wrote a review, on what
+# device, or from where, and never links into a private console (a console link can carry
+# the account's own number).
+CONSOLE_LINK = re.compile(
+    r"https?://(?:appstoreconnect\.apple\.com|play\.google\.com/console|developer\.amazon\.com(?!/docs)"
+    r"|developer\.roku\.com|seller\.lgappstv\.com|seller\.samsungapps\.com|search\.google\.com/search-console"
+    r"|partner\.microsoft\.com|console\.cloud\.google\.com|console\.firebase\.google\.com|dash\.cloudflare\.com)"
+    r"[^\s\"'<>)]*")
+# The Play reports bucket is named after the account's number.
+REPORTS_BUCKET = re.compile(r"(?:gs://)?pubsite_prod_(?:rev_)?\d+")
+EMAIL_ADDRESS = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+
+
+def _without_console_links(node):
+    if isinstance(node, dict):
+        return {k: _without_console_links(v) for k, v in node.items()
+                if not (isinstance(v, str) and CONSOLE_LINK.fullmatch(v))}
+    if isinstance(node, list):
+        return [_without_console_links(v) for v in node]
+    if isinstance(node, str):
+        return REPORTS_BUCKET.sub("[reports bucket]", CONSOLE_LINK.sub("[console link]", node))
+    return node
+
+
+def publishable(state: dict) -> dict:
+    """The whole reading, including what was carried over from an older one, as it may be published."""
+    out = dict(state)
+    out["reviews"] = [{k: v for k, v in r.items() if k not in ("author", "territory", "device")}
+                      for r in state.get("reviews") or []]
+    for key in ("asks", "loves"):
+        out[key] = [{k: v for k, v in r.items() if not (k == "who" and r.get("kind") == "review")}
+                    for r in state.get(key) or []]
+    health = dict(state.get("health") or {})
+    if health.get("playCrashes"):
+        # The page routes to a cluster by the id in its console address, so keep the id alone.
+        rows = []
+        for c in health["playCrashes"]:
+            m = re.search(r"/(?:crashes|anrs|errors)/([0-9a-f]+)", c.get("url") or "", re.I)
+            rows.append({**c, **({"id": m.group(1)} if m else {})})
+        health["playCrashes"] = rows
+    out["health"] = health
+    out["sources"] = {k: {**v, "note": EMAIL_ADDRESS.sub("[address removed]", v["note"])}
+                      if isinstance(v.get("note"), str) else v
+                      for k, v in (state.get("sources") or {}).items()}
+    return _without_console_links(out)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -3176,7 +3236,7 @@ def main() -> int:
         return 0
     if a.apply:
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(state, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        out.write_text(json.dumps(publishable(state), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"wrote {out} ({out.stat().st_size // 1024} KB, {len(state['history'])} history row(s))")
     else:
         print("(dry run — pass --apply to write)")

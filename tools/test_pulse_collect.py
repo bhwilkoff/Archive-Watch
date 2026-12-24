@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import re
+import os
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -391,6 +392,40 @@ check("a cursor that never moves is a failure", _raises(_pc.counter_titles), Tru
 _pc.get_json = lambda *a, **k: {"error": "D1 down", "rows": [], "next": None}
 check("an error body is a failure", _raises(_pc.counter_titles), True)
 _pc.get_json, _pc.WEB_COUNTER = _keep
+
+print("\nthe published reading names nobody")
+_console = "https://play.google.com/console/developers/1234567890123456789/app/99/vitals/crashes/abc123def/details"
+_pub = P.publishable({
+    "reviews": [{"store": "Google Play", "id": "r1", "rating": 5, "body": "Lovely", "author": "Pat Example",
+                 "territory": "DE", "device": "a32",
+                 "url": "https://play.google.com/console/developers/app/com.example/user-feedback"}],
+    "asks": [{"kind": "review", "who": "Pat Example", "text": "add subtitles"}],
+    "loves": [{"kind": "mention", "who": "someone.bsky.social", "url": "https://bsky.app/profile/someone.bsky.social/post/1"}],
+    "health": {"playCrashes": [{"cause": "a.b.c", "url": _console}]},
+    "stores": [{"store": "App Store", "url": "https://appstoreconnect.apple.com/apps/1/distribution"}],
+    "sources": {"play_reports": {"ok": False, "note": "403 gs://pubsite_prod_rev_01234567890123456789/stats for bot@x.iam.gserviceaccount.com"}},
+})
+_text = json.dumps(_pub)
+for _secret in ("Pat Example", "a32", '"DE"', "1234567890123456789", "01234567890123456789", "gserviceaccount",
+                "play.google.com/console", "appstoreconnect"):
+    check(f"{_secret} is not published", _secret in _text, False)
+check("a cluster keeps the id the page routes by", _pub["health"]["playCrashes"][0]["id"], "abc123def")
+check("the review's words stay", _pub["reviews"][0]["body"], "Lovely")
+check("a public post keeps its link", _pub["loves"][0]["url"], "https://bsky.app/profile/someone.bsky.social/post/1")
+
+print("\na column Google left out is not a zero")
+_keep = P._gcs_bytes
+_csv = "Date,Daily Device Installs,Active Device Installs\n2026-09-01,4,10\n2026-09-02,6,12\n2026-09-03,,12\n"
+_served: list = []
+P._gcs_bytes = lambda bucket, obj: (_csv.encode("utf-16"), "stub") if obj.endswith("_overview.csv") and not _served.append(obj) and len(_served) == 1 else (None, None)
+os.environ["PLAY_REPORTS_BUCKET"] = "bucket"
+_st = {"health": {}}
+P.play_reports(_st)
+P._gcs_bytes = _keep
+_pi = _st["health"]["playInstalls"]
+check("installs are summed", _pi["installs28d"], 10)
+check("missing uninstalls are unknown", _pi["uninstalls28d"], None)
+check("and unknown each day", [d["uninstalls"] for d in _pi["daily"]], [None, None, None])
 
 print(f"\n{PASS} passed, {FAIL} failed")
 sys.exit(1 if FAIL else 0)

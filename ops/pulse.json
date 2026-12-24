@@ -7,8 +7,7 @@
    "version": "1.52.23",
    "live": "1.52.23",
    "repoVersion": "1.52.27",
-   "repoBuild": "2254",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution"
+   "repoBuild": "2254"
   },
   {
    "store": "App Store",
@@ -17,8 +16,7 @@
    "version": "1.52.23",
    "live": "1.52.23",
    "repoVersion": "1.52.27",
-   "repoBuild": "2254",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution"
+   "repoBuild": "2254"
   },
   {
    "store": "App Store",
@@ -27,8 +25,7 @@
    "version": "1.52.23",
    "live": "1.52.23",
    "repoVersion": "1.52.27",
-   "repoBuild": "2254",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution"
+   "repoBuild": "2254"
   },
   {
    "store": "Google Play",
@@ -36,8 +33,7 @@
    "state": "COMPLETED",
    "version": "1.52.23",
    "live": "1.52.23",
-   "build": "75",
-   "url": "https://play.google.com/console/developers/app/com.archivewatch.app"
+   "build": "75"
   },
   {
    "store": "Google Play",
@@ -45,8 +41,7 @@
    "state": "DRAFT",
    "version": null,
    "live": null,
-   "build": "",
-   "url": "https://play.google.com/console/developers/app/com.archivewatch.app"
+   "build": ""
   },
   {
    "store": "Google Play",
@@ -54,8 +49,7 @@
    "state": "COMPLETED",
    "version": "1.52.23",
    "live": "1.52.23",
-   "build": "75",
-   "url": "https://play.google.com/console/developers/app/com.archivewatch.app"
+   "build": "75"
   },
   {
    "store": "Amazon Appstore",
@@ -64,7 +58,6 @@
    "version": "vc75",
    "since": "2026-09-10",
    "note": "Live and in-review versions are read from the Amazon submission API. Installs come from the sales report — every free install is a $0.00 Charge row. Device coverage went 38 -> 91 with the minSdk 23 build (Decision 115).",
-   "url": "https://developer.amazon.com/apps-and-games/console/apps/list.html",
    "api": "vitals",
    "route": "version read from the submission API; installs from the sales report",
    "manual": true,
@@ -93,7 +86,6 @@
    "version": null,
    "since": null,
    "note": "Package builds; a Seller Lounge account is the owner step.",
-   "url": "https://seller.lgappstv.com/",
    "api": null,
    "route": "declared by hand — no API",
    "manual": true
@@ -105,7 +97,6 @@
    "version": "1.45.10",
    "since": "2026-10-03",
    "note": "Submitted 2026-10-03 to TV Seller Office certification (app 3202610049114, Public Seller, US; 45 model groups 2022-2026). Samsung certifies by hand, ~1-2 weeks, possibly several cycles. Set LIVE here when the Seller Office says it is published.",
-   "url": "https://seller.samsungapps.com/",
    "api": null,
    "route": "declared by hand — no API",
    "manual": true
@@ -148,13 +139,9 @@
    "rating": 5,
    "title": "",
    "body": "🙏",
-   "author": "Hans-Joachim Herrgott",
-   "territory": "DE",
    "date": "2026-12-21T15:53:04+00:00",
    "responded": true,
-   "device": "malachite",
-   "appVersion": "1.49.0",
-   "url": "https://play.google.com/console/developers/app/com.archivewatch.app/user-feedback"
+   "appVersion": "1.49.0"
   },
   {
    "store": "Google Play",
@@ -162,13 +149,9 @@
    "rating": 5,
    "title": "",
    "body": "I love it🥰",
-   "author": "Phương Nguyễn",
-   "territory": "VI",
    "date": "2026-12-20T15:04:23+00:00",
    "responded": true,
-   "device": "a32",
-   "appVersion": "1.49.0",
-   "url": "https://play.google.com/console/developers/app/com.archivewatch.app/user-feedback"
+   "appVersion": "1.49.0"
   },
   {
    "store": "App Store",
@@ -176,11 +159,8 @@
    "rating": 5,
    "title": "Amazing!! The best app ever!",
    "body": "I don’t usually review anything but this is amazing so I have to.I very much enjoy old films especially those old Hercules ones and westerns( you should watch Hercules unchained it is a masterpiece) and this has like almost all of them! Also no ads which is IMPOSSIBLE to find an app with no ads. And my last two reasons why this is the best app ever: one, I don’t need to make an account so that is amazing on its own and second this basically cured my doom scrolling, Instead of scrolling whenever I have free time I play one of the movies on my playlists or have the app select me a random old commercial( that is one of my favorite features) so yeah that is why this is the best app ever!",
-   "author": "An-AppStore-user",
-   "territory": "USA",
    "date": "2026-12-20T11:21:13-08:00",
-   "responded": true,
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews"
+   "responded": true
   },
   {
    "store": "Google Play",
@@ -188,13 +168,9 @@
    "rating": 5,
    "title": "",
    "body": "The G.O.AT. Mind Blown Massive Library!",
-   "author": "Eleanor Hatfield",
-   "territory": "EN",
    "date": "2026-12-10T14:17:24+00:00",
    "responded": true,
-   "device": "SEI800ESTL",
-   "appVersion": "1.47.31",
-   "url": "https://play.google.com/console/developers/app/com.archivewatch.app/user-feedback"
+   "appVersion": "1.47.31"
   },
   {
    "store": "Google Play",
@@ -202,13 +178,9 @@
    "rating": 4,
    "title": "",
    "body": "Surprisingly good. Definitely worth a look.",
-   "author": "Roma",
-   "territory": "EN",
    "date": "2026-12-08T11:45:32+00:00",
    "responded": true,
-   "device": "XNA",
-   "appVersion": "1.47.31",
-   "url": "https://play.google.com/console/developers/app/com.archivewatch.app/user-feedback"
+   "appVersion": "1.47.31"
   },
   {
    "store": "App Store",
@@ -216,11 +188,8 @@
    "rating": 5,
    "title": "Apple TV",
    "body": "Thank you! I’m a classic movies fan and this app has made my Apple TV experience much, much better.",
-   "author": "Mealsotoo22222222",
-   "territory": "USA",
    "date": "2026-10-28T02:43:42-07:00",
-   "responded": true,
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews"
+   "responded": true
   },
   {
    "store": "App Store",
@@ -228,11 +197,8 @@
    "rating": 5,
    "title": "Excellent",
    "body": "I have explored the Archive with a browser occasionally over several years. Last week, I found your app for iPhone. I now have dark circles under my eyes. I can't watch it all at once but I am trying to with the vintage classic cartoons. (Some cartoon studios lost their copyrights for various reasons.) The app itself is excellent. Its small size puts other streaming apps to shame. The only improvement I can suggest is to reorganize the More menu for identifying serial episodes with a numerical index. For example, Spy Smasher (1942) series. I am currently watching the Anderson's UFO (1969) series of 26 episodes at 50 minutes each. I am going by whatever default sort but only seeing file type and size. Sorting options would help. Even an artificial index would be an improvement. I collected Buck Rogers (1939), and have a list of hundreds of vintage animations. Pat Sullivan's Felix the Cat series, and Mutt & Jeff series. Burt Gillett's Molly-Moo Cow series. Ted Eshbaugh's Goofy Goat (1931) series, and The Abominable Snowman. Harman & Ising's Bosko series from Looney Tunes. Van Beuren's Cubby Bear series, and the original Tom & Jerry series (two optimistic guys during the Depression).…",
-   "author": "jollyoldsaintnickname2",
-   "territory": "USA",
    "date": "2026-10-15T18:28:43-07:00",
-   "responded": true,
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews"
+   "responded": true
   },
   {
    "store": "Google Play",
@@ -240,13 +206,9 @@
    "rating": 5,
    "title": "",
    "body": "this app is a really good way to view films from the Archive. it's a simple design but that it actually a plus for it. I like playing stuff, while I listen to something else, like educational podcasts, or old radio shows. great for media preservation and I greatly thank the person or people that work on this, for seemingly free. preserve our history before ignorance burns it all away. they used to burn film reels after showing long enough, to save space. Dr who episodes have been lost that way",
-   "author": "Tommy Morris",
-   "territory": "EN",
    "date": "2026-10-08T15:13:04+00:00",
    "responded": true,
-   "device": "SHK",
-   "appVersion": "1.43.0",
-   "url": "https://play.google.com/console/developers/app/com.archivewatch.app/user-feedback"
+   "appVersion": "1.43.0"
   },
   {
    "store": "Google Play",
@@ -254,13 +216,9 @@
    "rating": 5,
    "title": "",
    "body": "what a beautiful app thank you so",
-   "author": "Jim Minder",
-   "territory": "EN",
    "date": "2026-09-17T15:42:57+00:00",
    "responded": true,
-   "device": "fogo",
-   "appVersion": "1.42.96",
-   "url": "https://play.google.com/console/developers/app/com.archivewatch.app/user-feedback"
+   "appVersion": "1.42.96"
   },
   {
    "store": "App Store",
@@ -268,11 +226,8 @@
    "rating": 5,
    "title": "Amazing app for classics",
    "body": "Great user experience and love the collection!",
-   "author": "hunterrams",
-   "territory": "USA",
    "date": "2026-09-11T08:03:01-07:00",
-   "responded": true,
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews"
+   "responded": true
   },
   {
    "store": "App Store",
@@ -280,11 +235,8 @@
    "rating": 5,
    "title": "Incredible App!!! 5 STARS!!!!!",
    "body": "This is my new favorite app! Very easy to browse and stream content from archive.org. Best of all, no ads whatsoever!!!! Please keep it that way. Thank you so much for developing this and releasing it for iOS and macOS. I can use it on all my devices iPhone, iPad & MacBook.",
-   "author": "JMenkin",
-   "territory": "USA",
    "date": "2026-09-10T18:06:39-07:00",
-   "responded": true,
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews"
+   "responded": true
   },
   {
    "store": "App Store",
@@ -292,11 +244,8 @@
    "rating": 5,
    "title": "I’ve always wanted this!",
    "body": "Works really well. Interface is intuitive and the feature set is absolutely bonkers. Curated channels? Random modes? A clip editor for sharing? Direct link to donate and support archive.org?? Unreal!! I’ve been wanting to make something like this for a long time. Before attempting to tackle this with AI (I have a life outside development lol) I figured I’d search again for something someone already made, and here it is. Thank you.",
-   "author": "Denzel_Denzel",
-   "territory": "USA",
    "date": "2026-09-07T09:22:24-07:00",
-   "responded": true,
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews"
+   "responded": true
   },
   {
    "store": "App Store",
@@ -304,11 +253,8 @@
    "rating": 5,
    "title": "A perfect way to explore vintage videos",
    "body": "Having an interface to browse internet archive videos via Apple TV is amazing. There is so much content to check out.",
-   "author": "shuffleman",
-   "territory": "USA",
    "date": "2026-09-03T12:13:10-07:00",
-   "responded": true,
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews"
+   "responded": true
   },
   {
    "store": "App Store",
@@ -316,11 +262,8 @@
    "rating": 5,
    "title": "EXCELLENT!",
    "body": "For Archive viewers, this is SO Much easier to find flicks and tv shows on archive, org compare to the regular search. Well done! Let us know in the website announcement if you need beta testers.",
-   "author": "nomorelandmines",
-   "territory": "USA",
    "date": "2026-09-03T11:24:09-07:00",
-   "responded": true,
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews"
+   "responded": true
   },
   {
    "store": "App Store",
@@ -328,11 +271,8 @@
    "rating": 2,
    "title": "Broken",
    "body": "Latest update will not play any films.",
-   "author": "JOMIDI3",
-   "territory": "USA",
    "date": "2026-08-16T08:02:17-07:00",
-   "responded": true,
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews"
+   "responded": true
   }
  ],
  "mentions": [
@@ -2828,9 +2768,9 @@
     "lastBuild": "75",
     "api": "30-34",
     "stale": false,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/a6de15e9a91794d45b55e1a9282d0460/details",
     "fixedIn": null,
-    "ours": "at app.archivewatch.android.app.AppContainer$special$$inlined$-addInterceptor$1.intercept (AppContainer.java:1399)"
+    "ours": "at app.archivewatch.android.app.AppContainer$special$$inlined$-addInterceptor$1.intercept (AppContainer.java:1399)",
+    "id": "a6de15e9a91794d45b55e1a9282d0460"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2843,9 +2783,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/c9ce8c9e8bd9fc06bae51928ae95d080/details",
     "fixedIn": null,
-    "ours": "at app.archivewatch.android.MainActivity.dispatchKeyEvent (MainActivity.kt:114)"
+    "ours": "at app.archivewatch.android.MainActivity.dispatchKeyEvent (MainActivity.kt:114)",
+    "id": "c9ce8c9e8bd9fc06bae51928ae95d080"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2858,9 +2798,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/1be18b4e7de80a9f63e8af8824efe435/details",
     "fixedIn": null,
-    "ours": "at app.archivewatch.android.app.AppContainer$special$$inlined$-addInterceptor$1.intercept (AppContainer.java:1399)"
+    "ours": "at app.archivewatch.android.app.AppContainer$special$$inlined$-addInterceptor$1.intercept (AppContainer.java:1399)",
+    "id": "1be18b4e7de80a9f63e8af8824efe435"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2873,9 +2813,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/2508e2ae81cbc84f2269339a2da9988e/details",
     "fixedIn": null,
-    "ours": null
+    "ours": null,
+    "id": "2508e2ae81cbc84f2269339a2da9988e"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2888,9 +2828,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/303a7ab741ed5298e7787c9f2af735ad/details",
     "fixedIn": null,
-    "ours": null
+    "ours": null,
+    "id": "303a7ab741ed5298e7787c9f2af735ad"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2903,9 +2843,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/43f6b82efa6a716f9c5d2261ccb49d9e/details",
     "fixedIn": null,
-    "ours": null
+    "ours": null,
+    "id": "43f6b82efa6a716f9c5d2261ccb49d9e"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2918,9 +2858,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/4af787316dd1b3656ee068a19dd1840c/details",
     "fixedIn": null,
-    "ours": "at app.archivewatch.android.data.CatalogDatabase.queryRawOrThrow (CatalogDatabase.kt:1018)"
+    "ours": "at app.archivewatch.android.data.CatalogDatabase.queryRawOrThrow (CatalogDatabase.kt:1018)",
+    "id": "4af787316dd1b3656ee068a19dd1840c"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2933,9 +2873,9 @@
     "lastBuild": "74",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/55bde89164fa87656e1fd5e338491619/details",
     "fixedIn": null,
-    "ours": "at app.archivewatch.android.MainActivity.onCreate (MainActivity.kt:34)"
+    "ours": "at app.archivewatch.android.MainActivity.onCreate (MainActivity.kt:34)",
+    "id": "55bde89164fa87656e1fd5e338491619"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2948,9 +2888,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/5d1560d80fc49d4295f2d79eccc8fa3c/details",
     "fixedIn": null,
-    "ours": null
+    "ours": null,
+    "id": "5d1560d80fc49d4295f2d79eccc8fa3c"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2963,9 +2903,9 @@
     "lastBuild": "75",
     "api": "34-34",
     "stale": false,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/734938bfc3e0714b4ed0a49c755daa40/details",
     "fixedIn": null,
-    "ours": "at app.archivewatch.android.app.AppContainer$special$$inlined$-addInterceptor$1.intercept (AppContainer.java:1399)"
+    "ours": "at app.archivewatch.android.app.AppContainer$special$$inlined$-addInterceptor$1.intercept (AppContainer.java:1399)",
+    "id": "734938bfc3e0714b4ed0a49c755daa40"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2978,9 +2918,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/77ab9379c189e1d1f1584dafff35bc93/details",
     "fixedIn": null,
-    "ours": "at app.archivewatch.android.data.CatalogDatabase.queryRawOrThrow (CatalogDatabase.kt:1018)"
+    "ours": "at app.archivewatch.android.data.CatalogDatabase.queryRawOrThrow (CatalogDatabase.kt:1018)",
+    "id": "77ab9379c189e1d1f1584dafff35bc93"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2993,9 +2933,9 @@
     "lastBuild": "73",
     "api": "30-30",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/7cbba910871ceb09a91c56a3d260951e/details",
     "fixedIn": null,
-    "ours": null
+    "ours": null,
+    "id": "7cbba910871ceb09a91c56a3d260951e"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -3008,9 +2948,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/9286463427f2629180d0869dcc01e099/details",
     "fixedIn": null,
-    "ours": null
+    "ours": null,
+    "id": "9286463427f2629180d0869dcc01e099"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -3023,9 +2963,9 @@
     "lastBuild": "75",
     "api": "34-34",
     "stale": false,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/a84dd6decaa4b9d12d97af7c5eab4f3b/details",
     "fixedIn": null,
-    "ours": "at app.archivewatch.android.ui.tv.TvSearchScreenKt.TvChipFlow$lambda$0 (TvSearchScreen.kt:1080)"
+    "ours": "at app.archivewatch.android.ui.tv.TvSearchScreenKt.TvChipFlow$lambda$0 (TvSearchScreen.kt:1080)",
+    "id": "a84dd6decaa4b9d12d97af7c5eab4f3b"
    },
    {
     "type": "CRASH",
@@ -3038,9 +2978,9 @@
     "lastBuild": "70",
     "api": "33-33",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/a95b0dbc314f4922ebbb13c0d0480aa0/details",
     "fixedIn": null,
-    "ours": "Exception android.database.SQLException: · at app.archivewatch.android.data.CatalogDatabase.queryRawOrThrow (CatalogDatabase.kt:1004)"
+    "ours": "Exception android.database.SQLException: · at app.archivewatch.android.data.CatalogDatabase.queryRawOrThrow (CatalogDatabase.kt:1004)",
+    "id": "a95b0dbc314f4922ebbb13c0d0480aa0"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -3053,9 +2993,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/af00e60e2191af0672c1c3dc2d9ee6a6/details",
     "fixedIn": null,
-    "ours": null
+    "ours": null,
+    "id": "af00e60e2191af0672c1c3dc2d9ee6a6"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -3068,9 +3008,9 @@
     "lastBuild": "74",
     "api": "30-30",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/b158315b114caf97b7a13fa0f3a9600d/details",
     "fixedIn": null,
-    "ours": "at app.archivewatch.android.data.CatalogDatabase.queryRawOrThrow (CatalogDatabase.kt:1018)"
+    "ours": "at app.archivewatch.android.data.CatalogDatabase.queryRawOrThrow (CatalogDatabase.kt:1018)",
+    "id": "b158315b114caf97b7a13fa0f3a9600d"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -3083,9 +3023,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/b6aa56e9c5add707adcc8ba8fa63fdf1/details",
     "fixedIn": null,
-    "ours": null
+    "ours": null,
+    "id": "b6aa56e9c5add707adcc8ba8fa63fdf1"
    },
    {
     "type": "CRASH",
@@ -3098,9 +3038,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/bcf8b4ca7a202d1ff20aef792767e7b9/details",
     "fixedIn": null,
-    "ours": null
+    "ours": null,
+    "id": "bcf8b4ca7a202d1ff20aef792767e7b9"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -3113,9 +3053,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/bd9105844b12eac81154489a74d2d46e/details",
     "fixedIn": null,
-    "ours": null
+    "ours": null,
+    "id": "bd9105844b12eac81154489a74d2d46e"
    }
   ],
   "playLiveBuild": 75,
@@ -4702,8 +4642,7 @@
     }
    },
    "empty": [],
-   "package": "com.archivewatch.app",
-   "console": "https://developer.amazon.com/reporting/console/apphealth/performance/applatency"
+   "package": "com.archivewatch.app"
   },
   "amazonInstalls": {
    "daily": [
@@ -4931,8 +4870,7 @@
    "transactionTypes": {
     "Charge": 90
    },
-   "readVia": "Appstore Sales Reporting API (free installs are $0.00 Charge rows)",
-   "console": "https://developer.amazon.com/apps-and-games/console/reports/download-center.html"
+   "readVia": "Appstore Sales Reporting API (free installs are $0.00 Charge rows)"
   },
   "amazonLive": {
    "liveVersionCode": 75,
@@ -4943,8 +4881,7 @@
     }
    ],
    "submissionInFlight": false,
-   "readVia": "a temporary edit, created and deleted",
-   "console": "https://developer.amazon.com/apps-and-games/console/apps/list.html"
+   "readVia": "a temporary edit, created and deleted"
   },
   "rokuEngagement": {
    "daily": [
@@ -6220,8 +6157,7 @@
     "App Health",
     "Viewership Summary"
    ],
-   "readVia": "Looker scheduled delivery -> Worker /ingest/roku (no Roku API exists)",
-   "console": "https://developer.roku.com/apps/analytics/engagement/881015"
+   "readVia": "Looker scheduled delivery -> Worker /ingest/roku (no Roku API exists)"
   },
   "issues": [
    {
@@ -10519,8 +10455,7 @@
      "submitted": 43236,
      "indexed": 0
     }
-   ],
-   "url": "https://search.google.com/search-console?resource_id=https%3A%2F%2Farchivewatch.org%2F"
+   ]
   },
   "searchIndex": {
    "published": 43274,
@@ -12245,9 +12180,7 @@
  "asks": [
   {
    "kind": "review",
-   "who": "An-AppStore-user",
    "where": "App Store",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
    "date": "2026-12-20T11:21:13-08:00",
    "text": "And my last two reasons why this is the best app ever: one, I don’t need to make an account so that is amazing on its own and second this basically cured my doom scrolling, Instead of scrolling whenever I have free time I play one of the movies on my playlist…"
   }
@@ -12255,81 +12188,61 @@
  "loves": [
   {
    "kind": "review",
-   "who": "An-AppStore-user",
    "where": "App Store",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
    "date": "2026-12-20T11:21:13-08:00",
    "text": "The best app ever!"
   },
   {
    "kind": "review",
-   "who": "An-AppStore-user",
    "where": "App Store",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
    "date": "2026-12-20T11:21:13-08:00",
    "text": "I don’t usually review anything but this is amazing so I have to.I very much enjoy old films especially those old Hercules ones and westerns( you should watch Hercules unchained it is a masterpiece) and this has like almost all of them!"
   },
   {
    "kind": "review",
-   "who": "Mealsotoo22222222",
    "where": "App Store",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
    "date": "2026-10-28T02:43:42-07:00",
    "text": "Apple TV Thank you!"
   },
   {
    "kind": "review",
-   "who": "jollyoldsaintnickname2",
    "where": "App Store",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
    "date": "2026-10-15T18:28:43-07:00",
    "text": "Excellent I have explored the Archive with a browser occasionally over several years."
   },
   {
    "kind": "review",
-   "who": "jollyoldsaintnickname2",
    "where": "App Store",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
    "date": "2026-10-15T18:28:43-07:00",
    "text": "(Some cartoon studios lost their copyrights for various reasons.) The app itself is excellent."
   },
   {
    "kind": "review",
-   "who": "hunterrams",
    "where": "App Store",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
    "date": "2026-09-11T08:03:01-07:00",
    "text": "Amazing app for classics Great user experience and love the collection!"
   },
   {
    "kind": "review",
-   "who": "JMenkin",
    "where": "App Store",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
    "date": "2026-09-10T18:06:39-07:00",
    "text": "Thank you so much for developing this and releasing it for iOS and macOS."
   },
   {
    "kind": "review",
-   "who": "Denzel_Denzel",
    "where": "App Store",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
    "date": "2026-09-07T09:22:24-07:00",
    "text": "Works really well."
   },
   {
    "kind": "review",
-   "who": "Denzel_Denzel",
    "where": "App Store",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
    "date": "2026-09-07T09:22:24-07:00",
    "text": "Interface is intuitive and the feature set is absolutely bonkers."
   },
   {
    "kind": "review",
-   "who": "shuffleman",
    "where": "App Store",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
    "date": "2026-09-03T12:13:10-07:00",
    "text": "A perfect way to explore vintage videos Having an interface to browse internet archive videos via Apple TV is amazing."
   }
