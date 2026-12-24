@@ -232,6 +232,62 @@ for age_line, hidden in ((2026 - 95, True), (2027 - 95, False)):
     if (A.bucket(film)[1] == "hide") != hidden:
         bad.append(f"1931 film with a renewal, age line {age_line}: want hidden={hidden}")
 
+# 1950 sits on both sides: renewals filed in 1977 are only in print, those filed
+# from 1978 only online, so a 1950 film is asked both.
+import json, tempfile
+C._CCE = None
+film50 = lambda i, t, y=1950: {"archiveID": i, "title": t, "year": y, "contentType": "feature-film"}
+asked_online = [film50("printed", "Winchester '73"), film50("registered-before", "Winchester '73", 1951),
+                film50("online", "Only Online"), film50("neither", "No Such Renewal Anywhere")]
+# Stamped by the online check alone, as every 1950 title was.
+for it in asked_online:
+    it.update(copyrightChecked="2026-12-01", copyrightRule=C.RULE, copyrightCheckedFor=C._asked(it))
+keep = C.CATALOG, C.usco_search, C.wikidata_claims, C.office_answers_as_expected
+with tempfile.TemporaryDirectory() as tmp:
+    C.CATALOG = Path(tmp) / "catalog.json"
+    C.CATALOG.write_text(json.dumps({"items": asked_online}))
+    online = {"hit": {"registration_number": "RE0000000001", "type_of_work_to_english": "Motion Pictures",
+                      "title_concatenated": "Only Online", "registration_date": "1978-01-05"}}
+    C.usco_search = lambda t: [online] if t == "Only Online" else []
+    C.wikidata_claims = lambda q, i: {}
+    C.office_answers_as_expected = lambda: True
+    C.main()
+    after = {i["archiveID"]: i for i in json.loads(C.CATALOG.read_text())["items"]}
+C.CATALOG, C.usco_search, C.wikidata_claims, C.office_answers_as_expected = keep
+for i, want in (("printed", "Catalog of Copyright"), ("registered-before", "Catalog of Copyright"),
+                ("online", "Copyright Office renewal"), ("neither", None)):
+    via = (after[i].get("copyrightClaimEvidence") or {}).get("via", "")
+    if (want not in via) if want else via:
+        bad.append(f"1950 film {i}: want {want}, got {via!r}")
+if C.targets([after["neither"]], dt.date.today()):
+    bad.append("a 1950 title with no claim must not be asked again the same day")
+
+# A claim lapses by the year its own entry prints, not the year on the upload:
+# Ride Him, Bosko is dated 1932 and was published in January 1933.
+for entry_year, upload_year, age_line, hidden in ((1933, 1932, 2028 - 95, True), (1933, 1932, 2029 - 95, False),
+                                                  (1949, 1950, 2045 - 95, False), (1949, 1950, 2044 - 95, True)):
+    A.PD_BY_AGE = age_line
+    it = {"archiveID": "x", "title": "T", "year": upload_year, "contentType": "animation",
+          "copyrightClaimEvidence": {"via": "renewal", "year": entry_year}}
+    if (A.bucket(it)[1] == "hide") != hidden:
+        bad.append(f"entry {entry_year}, upload {upload_year}, age line {age_line}: want hidden={hidden}")
+
+# Candidates read in the entry itself (2026-12-24): found, under the year the
+# entry gives, and the ones read and refused are cleared for their own upload only.
+C._CCE = None
+for t, y, term in (("Business and Pleasure", 1932, 1931), ("Ride Him, Bosko", 1932, 1933), ("The Green Hornet", 1940, 1939),
+                   ("Cat-Tastrophy", 1949, 1947), ("Dog Collared", 1951, 1949), ("Harvey", 1950, 1950),
+                   ("Mystery at the Burlesque", 1949, 1949), ("Frankenstein's Cat", 1942, 1942)):
+    got = (C.cce_renewal(t, y) or {}).get("year")
+    if got != term:
+        bad.append(f"read entry {t} {y}: term year {got}, want {term}")
+for t, y in (("The Dark Hour", 1936), ("War Dogs", 1942), ("Madame Bovary", 1947)):
+    if C.cce_renewal(t, y, 70, "feature-film"):
+        bad.append(f"refused candidate matched: {t} {y}")
+for i in ("65944-breakthrough-vwr", "campeon-a-la-fuerza-1950", "0812_County_Fair_Livestock_Judging_stock_shots_00_25_11_00"):
+    if i not in A.copyright_overrides():
+        bad.append(f"a wrong match is not cleared: {i}")
+
 for b in bad:
     print("FAIL", b)
 print(f"{'PASS' if not bad else 'FAIL'}: {len(RENEWED)} renewals, {len(CANON)} canon controls, {len(SEEN)} printed entries, "

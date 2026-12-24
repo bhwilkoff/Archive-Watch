@@ -673,3 +673,26 @@ would have released the whole class while it was still under copyright.
 - On January 1 nothing needs a hand: `publish-db` runs at 12:10 AM Pacific, the rights audit lifts the claims
   (Decision 151), the deploy after it adds Watch now, and `discover-content` asks archive.org for the films without a
   copy, once each and again every 30 days. Rehearsed on 2026-12-24 with the clock moved: all 50 films with a copy opened.
+
+---
+
+## 201 — A 1950 renewal is asked of print and online, and a claim lapses by its entry's own year
+*Date: 2026-12-24*
+
+A film of 1950 or 1951 is looked up in the printed Catalog of Copyright Entries as well as the Copyright Office's online
+records. A printed claim carries the year its entry gives, and `audit_rights` lifts it by that year, not the upload's.
+The 195 candidates left by the 1931 pass were read: 187 are recorded in `cce_renewals_by_hand.json`, 8 are not and stay
+in `tools/renewal_candidates.csv` with the reason.
+
+**Why**: the online records begin with renewals filed in 1978, and many 1950 films were renewed in 1977, so they read
+as free. An upload's year is often one off the entry's: Ride Him, Bosko is dated 1932 and was published in 1933, so the
+upload's year would have released it a year early.
+
+**How to apply**:
+- A candidate is confirmed only when the entry's title, year, and claimant are that film. Read the page image where the
+  text damaged a date or number.
+- `term` on a hand-read row is the year the term runs from when it is earlier than the entry's date (a notice year, or a
+  foreign first release).
+- A wrong match goes in `copyright_evidence_overrides.json`.
+- UTC New Year is 4 p.m. Pacific. `tools/us_date.py` holds the line.
+
