@@ -90,13 +90,14 @@ jobs:
             # 2026-08-09: ~27% of published caption tracks 404'd on Pages (Pages
             # then serves 404.html with HTTP 200, so the app saw "subtitles" that
             # were an HTML page).
-            gh release download subtitle-assets -p 'subs.tar.gz' -O subs.tar.gz || true
-            if [ -f subs.tar.gz ]; then
-              tar xzf subs.tar.gz && rm -f subs.tar.gz
-            else
+            # Asked of the download itself: one that fails part way leaves a
+            # file behind, and half a tarball unpacks into half a set.
+            if ! gh release download subtitle-assets -p 'subs.tar.gz' -O subs.tar.gz; then
               echo "::error::could not restore subs.tar.gz — refusing to run and republish a partial set"
               exit 1
             fi
+            tar xzf subs.tar.gz
+            rm -f subs.tar.gz
           fi
           echo "SUBS_BEFORE=$(find subs -type f | wc -l | tr -d ' ')" >> "$GITHUB_ENV"
 

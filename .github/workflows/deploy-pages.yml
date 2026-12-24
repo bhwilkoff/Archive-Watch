@@ -77,7 +77,8 @@ jobs:
             # subtitle-less one, and deploys run many times a day, so a
             # refusal self-heals on the next trigger.
             bash tools/gh_retry.sh gh release download subtitle-assets -p 'subs.tar.gz' -O subs.tar.gz
-            tar xzf subs.tar.gz && rm -f subs.tar.gz
+            tar xzf subs.tar.gz
+            rm -f subs.tar.gz
           fi
           echo "subs files: $(find subs -type f | wc -l)"
 
@@ -180,7 +181,8 @@ jobs:
           mkdir -p _site/roku-search/covers
           if gh release view roku-covers >/dev/null 2>&1; then
             bash tools/gh_retry.sh gh release download roku-covers -p 'roku-covers.tar.gz' -O roku-covers.tar.gz
-            tar xzf roku-covers.tar.gz -C _site/roku-search/covers && rm -f roku-covers.tar.gz
+            tar xzf roku-covers.tar.gz -C _site/roku-search/covers
+            rm -f roku-covers.tar.gz
           fi
           echo "roku covers: $(find _site/roku-search/covers -type f | wc -l)"
 
