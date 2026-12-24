@@ -1,5 +1,8 @@
 package app.archivewatch.android.ui.screens
 
+import androidx.compose.ui.platform.LocalContext
+import android.view.accessibility.AccessibilityManager
+import android.provider.Settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -505,9 +508,15 @@ fun HomeScreen(container: AppContainer, nav: Nav) {
 @Composable
 private fun HeroCarousel(items: List<CatalogItem>, tonightID: String?, onItem: (CatalogItem) -> Unit) {
     val pagerState = rememberPagerState { items.size }
+    val context = LocalContext.current
     LaunchedEffect(items.size) {
         while (true) {
             delay(7_000)
+            // No page turns by itself with animations off or TalkBack on (WCAG
+            // 2.2.2). Asked at every turn: neither change redraws this screen.
+            val still = Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f ||
+                context.getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled == true
+            if (still) continue
             val next = (pagerState.currentPage + 1) % items.size
             pagerState.animateScrollToPage(next)
         }

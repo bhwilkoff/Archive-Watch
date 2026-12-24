@@ -1,5 +1,10 @@
 package app.archivewatch.android.ui.tv
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.onLongClick
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.Role
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.border
@@ -85,6 +90,14 @@ fun Modifier.tvFocusable(
     /** A HELD Select (Android TV's long press), for a card's secondary action. */
     onLongClick: (() -> Unit)? = null,
 ): Modifier {
+    // TalkBack and VoiceView read the node's semantics, not its key handler.
+    val select = onClick
+    val held = onLongClick
+    val spoken = Modifier.semantics(mergeDescendants = true) {
+        role = Role.Button
+        onClick { select(); true }
+        if (held != null) onLongClick("More options") { held(); true }
+    }
     var focused by remember { mutableStateOf(false) }
     val longFired = remember { booleanArrayOf(false) }
     val scale by animateFloatAsState(
@@ -114,6 +127,7 @@ fun Modifier.tvFocusable(
             }
         }
         .then(focusRequester?.let { Modifier.focusRequester(it) } ?: Modifier)
+        .then(spoken)
         .focusable(interactionSource = interaction)
         .onKeyEvent { ev ->
             when {
