@@ -432,5 +432,19 @@ print("\na watched title is named from the catalog")
 check("an episode names its series and number", P.title_name({"tz": "The Twilight Zone"}, "tz@s1e02"), "The Twilight Zone, season 1 episode 2")
 check("an unknown id gets no name", P.title_name({}, "suddenly"), None)
 
+print("\nan ANR cluster is named from the thread that stopped answering")
+_anr = ('"main" tid=1 Native\n  at android.os.MessageQueue.nativePollOnce (Native method)\n\n'
+        '"DefaultDispatcher-worker-2" tid=19\n  at app.archivewatch.android.app.AppContainer.intercept (AppContainer.java:1399)\n')
+check("an idle main thread names none of our code", P.our_line(_anr), "")
+check("a busy one names its own frame", P.our_line('"main" tid=1\n  at app.archivewatch.android.MainActivity.onCreate (MainActivity.kt:34)\n'),
+      "at app.archivewatch.android.MainActivity.onCreate (MainActivity.kt:34)")
+check("a crash's plain stack still reads", P.our_line("Exception java.lang.IllegalStateException:\n  at app.archivewatch.android.ui.Nav.push (Nav.kt:1)"),
+      "Exception java.lang.IllegalStateException: · at app.archivewatch.android.ui.Nav.push (Nav.kt:1)")
+
+print("\nPlay's rate is the newest day's, per build")
+_rows = [{"startTime": {"year": 2026, "month": 12, "day": d}, "dimensions": [{"int64Value": b}],
+          "metrics": [{"decimalValue": {"value": v}}]} for d, b, v in ((23, "73", "0.0146"), (15, "73", "0.0156"), (23, "75", "0"))]
+check("newest day per build", P.latest_by_key(_rows), {"73": 0.0146, "75": 0.0})
+
 print(f"\n{PASS} passed, {FAIL} failed")
 sys.exit(1 if FAIL else 0)

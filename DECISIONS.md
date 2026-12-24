@@ -718,3 +718,23 @@ is never asked.
 
 **How to apply**: when a film's own entry gives a later year than its release, read it on the page and add a row with
 `tmdb`. Do not delete the film from the named lists; they record what those pages say.
+
+---
+
+## 202 — On a TV, what focus changes is read only where it is drawn, and an ANR is judged from the main thread
+*Date: 2026-12-24*
+
+Android's ANRs are on televisions: phones recorded none in 28 days, and the sampled devices are mostly 2 GB boxes.
+Home held the focused card in its own composition scope, so every step of the remote recomposed all of it; the
+ambient backdrop now reads it alone. A cluster's "our line" comes from the main thread's stack only, and Pulse
+publishes Play's 28-day user-weighted rate, per build.
+
+**Why**: the first app frame anywhere in a report named a network interceptor on a background thread as the cause of
+ANRs whose main thread was idle. The biggest cluster's main thread is idle, so its cause is not in Play's trace.
+
+**How to apply**:
+- Read a whole report before naming a cause. `MessageQueue.nativePollOnce` on `main` names none.
+- Measure a TV focus change on the box: hold the D-pad (`/system/bin/hid`) on a compiled release build and compare
+  `dumpsys gfxinfo` before and after.
+- A fix is judged by `userPerceivedAnrRateByBuild` for the build that carries it, against 0.47%.
+
