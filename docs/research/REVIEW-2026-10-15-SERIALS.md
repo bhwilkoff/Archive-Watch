@@ -6,8 +6,7 @@ against live archive.org metadata, today's `catalog.json` and the published
 
 ## The review
 
-5 stars, USA, iPhone, "jollyoldsaintnickname2", 2026-10-15
-(`00000193-ec32-3f03-6a7f-cdc700000000`, not yet answered). Pulse clamps
+5 stars, App Store, 2026-10-15 (not yet answered). Pulse clamps
 bodies at 1,200 characters (`tools/pulse_collect.py:164`); the full text was
 read from App Store Connect (`v1/customerReviews/<id>`). The parts that ask for
 something:

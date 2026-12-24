@@ -1,0 +1,1044 @@
+{
+ "_comment": "What a person adds to build_arriving.py: films two published lists name (a list's film has to be a film of that year on TMDb too), titles the scanned record misprints, and matches a person refused. Rewritten each year.",
+ "class": 1931,
+ "sources": {
+  "duke": {
+   "name": "Duke Law, Public Domain Day 2027",
+   "url": "https://cspd.law.duke.edu/publicdomainday/2027"
+  },
+  "copyrightlately": {
+   "name": "Copyright Lately, Public Domain Day 2027",
+   "url": "https://copyrightlately.com/public-domain-2027/"
+  }
+ },
+ "title_fixes": {
+  "THR FIGHTING SHERIFF": "The Fighting Sheriff",
+  "THE FIGHTING MARSHALL": "The Fighting Marshal",
+  "55 QUICK MILLIONS": "Quick Millions",
+  "THE TRON MAN": "Iron Man",
+  "LIKE YOUR NERVE": "I Like Your Nerve",
+  "LAUGH AND GET RIGHT": "Laugh and Get Rich",
+  "THE SIN OF MADELINE CLAUDET": "The Sin of Madelon Claudet",
+  "THE SOUTHERNER": "The Prodigal",
+  "NOT EXACTLY GENTLEMEN": "Three Rogues",
+  "FORBIDDEN ADVENTURE": "Newly Rich",
+  "FIFTY MILLION FRENCHMEN": "50 Million Frenchmen",
+  "WONDER WHO'S KISSING HER NOW": "I Wonder Who's Kissing Her Now",
+  "FRESHMANS LOVE": "Freshman Love",
+  "KENTUCKY BELLE": "Kentucky Belles"
+ },
+ "reject": [
+  {
+   "tmdb": 740481,
+   "why": "a Soviet film of the same name"
+  },
+  {
+   "tmdb": 311180,
+   "why": "the Italian Resurrection; the renewal is Universal's"
+  },
+  {
+   "tmdb": 670051,
+   "why": "Universal's Spanish-language Resurrection; the renewal names the English one"
+  },
+  {
+   "tmdb": 1710080,
+   "why": "the French Pardon Us, a separate version"
+  },
+  {
+   "tmdb": 186842,
+   "why": "Columbia's Scrappy cartoon; the renewal is the Fleischer cartoon's"
+  },
+  {
+   "tmdb": 940653,
+   "why": "an independent feature; the renewal is a Vitaphone short"
+  }
+ ],
+ "not_on_tmdb": [
+  {
+   "title": "Plant Growth",
+   "renewal": "R225629",
+   "minutes": 9
+  },
+  {
+   "title": "Plant Traps",
+   "renewal": "R240855",
+   "minutes": 10
+  },
+  {
+   "title": "Tiny Water Animals",
+   "renewal": "R240838",
+   "minutes": 10
+  }
+ ],
+ "films": [
+  {
+   "tmdb": 110781,
+   "title": "A Connecticut Yankee",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 50600,
+   "title": "A Free Soul",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 124262,
+   "title": "A House Divided",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 248741,
+   "title": "Alexander Hamilton",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 86232,
+   "title": "An American Tragedy",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 84298,
+   "title": "Arrowsmith",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 84299,
+   "title": "Bad Girl",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 156322,
+   "title": "Bad Sister",
+   "by": [
+    "duke",
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 162685,
+   "title": "Bargain Day",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 48755,
+   "title": "Beau Hunks",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 156318,
+   "title": "Berlin-Alexanderplatz",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 162722,
+   "title": "Big Ears",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 139753,
+   "title": "Bimbo’s Initiation",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 106095,
+   "title": "Birds of a Feather",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 42659,
+   "title": "Blonde Crazy",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 162584,
+   "title": "Blue Rhythm",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 165860,
+   "title": "Body and Soul",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 287480,
+   "title": "Catch-As-Catch-Can",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 50865,
+   "title": "Chickens Come Home",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 901,
+   "title": "City Lights",
+   "by": [
+    "duke",
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 29745,
+   "title": "City Streets",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 48756,
+   "title": "Come Clean",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 247609,
+   "title": "Daddy Long Legs",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 154515,
+   "title": "Dance, Fools, Dance",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 88213,
+   "title": "Daughter of the Dragon",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 116846,
+   "title": "Delicious",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 95759,
+   "title": "Der Kongreß tanzt (Congress Dances)",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 156326,
+   "title": "Die Dreigroschenoper (The Threepenny Opera)",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 99922,
+   "title": "Dirigible",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 73420,
+   "title": "Dishonored",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 144808,
+   "title": "Dizzy Red Riding Hood",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 144827,
+   "title": "Dogs Is Dogs",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 3019,
+   "title": "Dr. Jekyll and Mr. Hyde",
+   "by": [
+    "duke",
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 138,
+   "title": "Dracula",
+   "by": [
+    "duke",
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 39259,
+   "title": "Drácula",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 84277,
+   "title": "East Lynne",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 106098,
+   "title": "Egyptian Melodies",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 4540,
+   "title": "Emil und die Detektive",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 162593,
+   "title": "Fishin’ Around",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 42669,
+   "title": "Five Star Final",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 53232,
+   "title": "Five and Ten",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 162729,
+   "title": "Fly My Kite",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 3035,
+   "title": "Frankenstein",
+   "by": [
+    "duke",
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 120843,
+   "title": "Girls About Town",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 136106,
+   "title": "Honor Among Lovers",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 297722,
+   "title": "Huckleberry Finn",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 121020,
+   "title": "Illicit",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 30632,
+   "title": "Inspiration",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 162591,
+   "title": "Jack and the Beanstalk",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 42836,
+   "title": "Kameradschaft",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 26614,
+   "title": "La Chienne",
+   "by": [
+    "duke",
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 50830,
+   "title": "Laughing Gravy",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 32317,
+   "title": "Le Million",
+   "by": [
+    "duke",
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 320623,
+   "title": "Let’s Do Things",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 162732,
+   "title": "Little Daddy",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 832,
+   "title": "M",
+   "by": [
+    "duke",
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 42818,
+   "title": "Marius",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 97867,
+   "title": "Mary",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 162730,
+   "title": "Mask-A-Raid",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 35545,
+   "title": "Mata Hari",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 423811,
+   "title": "Merely Mary Ann",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 162577,
+   "title": "Mickey Cuts Up",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 162707,
+   "title": "Mickey Steps Out",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 134360,
+   "title": "Mickey’s Orphans",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 161643,
+   "title": "Minding the Baby",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 13911,
+   "title": "Monkey Business",
+   "by": [
+    "duke",
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 106100,
+   "title": "Mother Goose Melodies",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 156441,
+   "title": "My Sin",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 9653,
+   "title": "Mädchen in Uniform",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 51394,
+   "title": "Night Nurse",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 48903,
+   "title": "One Good Turn",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 48905,
+   "title": "Our Wife",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 144388,
+   "title": "Palmy Days",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 375282,
+   "title": "Pardon Us",
+   "by": [
+    "duke",
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 26884,
+   "title": "Platinum Blonde",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 52239,
+   "title": "Possessed",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 99283,
+   "title": "Private Lives",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 36049,
+   "title": "Rich and Strange",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 82397,
+   "title": "Safe in Hell",
+   "by": [
+    "duke",
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 117001,
+   "title": "Seas Beneath",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 162578,
+   "title": "Shiver My Timbers",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 53573,
+   "title": "Sidewalks of New York",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 162581,
+   "title": "Silly Scandals",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 84295,
+   "title": "Skippy",
+   "by": [
+    "duke",
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 17966,
+   "title": "Smart Money",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 164272,
+   "title": "Strictly Dishonorable",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 151590,
+   "title": "Susan Lenox (Her Fall and Rise)",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 977,
+   "title": "Tabu",
+   "by": [
+    "duke",
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 266397,
+   "title": "Tarnished Lady",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 121018,
+   "title": "Ten Cents a Dance",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 162321,
+   "title": "The Barnyard Broadcast",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 162559,
+   "title": "The Beach Party",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 39304,
+   "title": "The Birthday Party",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 38453,
+   "title": "The Black Camel",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 162738,
+   "title": "The Bum Bandit",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 106096,
+   "title": "The Busy Beavers",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 162331,
+   "title": "The Castaway",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 53178,
+   "title": "The Cat’s Out",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 42816,
+   "title": "The Champ",
+   "by": [
+    "duke",
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 106097,
+   "title": "The China Plate",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 302516,
+   "title": "The Cisco Kid",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 67586,
+   "title": "The Clock Store",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 42815,
+   "title": "The Criminal Code",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 162776,
+   "title": "The Delivery Boy",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 57222,
+   "title": "The Fox Hunt",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 95004,
+   "title": "The Guardsman",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 162571,
+   "title": "The Herring Murder Case",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 194310,
+   "title": "The Iron Man",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 99732,
+   "title": "The Last Flight",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 156329,
+   "title": "The Mad Genius",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 28257,
+   "title": "The Maltese Falcon",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 44463,
+   "title": "The Miracle Woman",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 162561,
+   "title": "The Moose Hunt",
+   "by": [
+    "duke",
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 138772,
+   "title": "The Neighbor’s Wife and Mine",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 320310,
+   "title": "The Pajama Party",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 275906,
+   "title": "The Pip from Pittsburg",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 17687,
+   "title": "The Public Enemy",
+   "by": [
+    "duke",
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 98413,
+   "title": "The Range Feud",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 28258,
+   "title": "The Secret Six",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 85504,
+   "title": "The Sin of Madelon Claudet",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 52748,
+   "title": "The Skin Game",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 31409,
+   "title": "The Smiling Lieutenant",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 67602,
+   "title": "The Spider and the Fly",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 206039,
+   "title": "The Squaw Man",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 91961,
+   "title": "The Star Witness",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 131455,
+   "title": "The Struggle",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 92168,
+   "title": "The Ugly Duckling",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 112882,
+   "title": "Tokyo Chorus",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 120845,
+   "title": "Tonight or Never",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 84296,
+   "title": "Trader Horn",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 162285,
+   "title": "Traffic Troubles",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 87306,
+   "title": "Transatlantic",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 320287,
+   "title": "War Mamas",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 95797,
+   "title": "Waterloo Bridge",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 188003,
+   "title": "Yelp Wanted",
+   "by": [
+    "copyrightlately"
+   ]
+  },
+  {
+   "tmdb": 31514,
+   "title": "À Nous la Liberté",
+   "by": [
+    "duke",
+    "copyrightlately"
+   ]
+  }
+ ]
+}

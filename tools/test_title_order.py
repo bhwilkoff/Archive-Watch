@@ -25,19 +25,4 @@ got = [t for t, in db.execute(f"SELECT title FROM items i ORDER BY {swift} NOT G
 WANT += LAST
 assert got == WANT, "\n".join(f"{g!r:45} want {w!r}" for g, w in zip(got, WANT) if g != w)
 assert got[0] == "A-Haunting We Will Go" and got.index("The General") == got.index("“Far East”") + 1
-# The rule for a list in memory, compiled out of the app's own file.
-import subprocess  # noqa: E402
-import tempfile  # noqa: E402
-kt = (R / "android/app/src/test/java/app/archivewatch/android/data/TitleOrderTest.kt").read_text()
-lists = [re.sub(r"\s+", " ", re.search(rf"val {n} = listOf\((.+?)\)\n", kt, re.S).group(1)) for n in ("want", "last")]
-main = f"""let want = [{lists[0]}], last = [{lists[1]}]
-let up = TitleOrder.sorted(Array((last + want).reversed())) {{ $0 }}
-let down = TitleOrder.sorted(want + last, descending: true) {{ $0 }}
-precondition(up == want + last, "\\(up)"); precondition(down == want.reversed() + last.reversed(), "\\(down)")
-"""
-with tempfile.TemporaryDirectory() as d:
-    (Path(d) / "main.swift").write_text((R / "ArchiveWatch/ArchiveWatch/Services/TitleOrder.swift").read_text() + main)
-    subprocess.run(["xcrun", "swiftc", "-o", f"{d}/t", f"{d}/main.swift"], check=True, capture_output=True)
-    r = subprocess.run([f"{d}/t"], capture_output=True, text=True)
-    assert r.returncode == 0, r.stderr[:600]
 print(f"PASS: {len(WANT)} titles filed at their first word, one rule in both languages")

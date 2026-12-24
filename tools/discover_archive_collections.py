@@ -37,6 +37,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import archive_lib as A  # noqa: E402
+from us_date import us_today  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 FULL_CATALOG = REPO / "catalog.json"
@@ -183,7 +184,7 @@ def main():
                          "(default 200).")
     # Decision 137: never a literal year. A US work enters the public domain
     # on January 1 of year + 96, so the newest PD year is this year - 96.
-    newest_pd = dt.date.today().year - 96
+    newest_pd = us_today().year - 96
     ap.add_argument("--pd-day-years",
                     default=",".join(str(y) for y in range(newest_pd - 2, newest_pd + 1)),
                     help="Comma-separated publication years to mine as a "

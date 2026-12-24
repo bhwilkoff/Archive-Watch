@@ -216,9 +216,9 @@ const stars = (r) => (typeof r === "number" && r > 0)
 const vstr = (v) => (v ? (/^\d/.test(v) ? `v${v}` : v) : "—");
 
 /* ── identities used in routes ──────────────────────────────────────────── */
-const crashId = (c) => (/\/(?:crashes|anrs|errors)\/([0-9a-f]+)/i.exec(c.url || "") || [])[1]
+const crashId = (c) => c.id || (/\/(?:crashes|anrs|errors)\/([0-9a-f]+)/i.exec(c.url || "") || [])[1]
   || hash(`${c.cause}|${c.location}|${c.firstBuild}`);
-const reviewId = (r) => r.id || hash(`${r.store}|${r.author}|${r.date}`);
+const reviewId = (r) => r.id || hash(`${r.store}|${r.date}|${r.body}`);
 const storeSlug = (s) => slugify(`${s.store}-${s.platform}`);
 const shortLoc = (c) => {
   const ex = String(c.location || "").split(".").pop();
@@ -279,7 +279,7 @@ const RULES = [
       .filter((v) => v.rating && v.rating <= r.threshold.stars && !v.responded
         && ageDays(v.date) <= r.threshold.days)
       .map((v) => ({ text: `${v.rating}★ on ${v.store}: ${v.title || clip(v.body, 60)}`,
-        num: "not replied", cmp: v.author || "", period: ago(v.date),
+        num: "not replied", cmp: v.store || "", period: ago(v.date),
         route: `review/${reviewId(v)}` })) },
   { id: "store-rejected", tier: "decide", path: "stores[].state", threshold: "REJECT|REMOVED|INVALID",
     find: (d) => (d.stores || []).filter((s) => STATE_CLASS(s.state || "") === "stop")
@@ -378,7 +378,7 @@ const RULES = [
       const said = five.map((v) => `${v.title} ${v.body}`).join(" ");
       return [
         ...five.map((v) => ({ text: `5★ on ${v.store}: ${v.title || clip(v.body, 60)}`,
-          num: v.author || "", period: ago(v.date), route: `review/${reviewId(v)}` })),
+          num: v.store || "", period: ago(v.date), route: `review/${reviewId(v)}` })),
         ...(d.loves || []).filter((l) => ageDays(l.date) <= r.threshold.days
             && !said.includes(String(l.text || "").slice(0, 30)))
           .map((l) => ({ text: `Praise: “${clip(l.text, 80)}”`, num: l.where || "",
@@ -1078,18 +1078,17 @@ function glance(d, list) {
   const vit = h.playVitals || {};
   if (typeof vit.crashRate === "number" || typeof vit.anrRate === "number") {
     let html = "";
-    if (typeof vit.crashRate === "number") {
-      html += `<div class="cap">Crash rate ${num(vit.crashRate * 100, 2)}%</div>` + C.bullet({
-        value: vit.crashRate * 100, max: 3, bands: [1.09, 2], target: 1.09, invert: true,
-        tone: vit.crashRate * 100 <= 1.09 ? "live" : "stop",
-        label: `crash rate ${(vit.crashRate * 100).toFixed(2)}%` });
-    }
-    if (typeof vit.anrRate === "number") {
-      html += `<div class="cap">ANR rate ${num(vit.anrRate * 100, 2)}%</div>` + C.bullet({
-        value: vit.anrRate * 100, max: 2, bands: [0.47, 1], target: 0.47, invert: true,
-        tone: vit.anrRate * 100 <= 0.47 ? "live" : "stop",
-        label: `ANR rate ${(vit.anrRate * 100).toFixed(2)}%` });
-    }
+    // Google's limits are for what a person notices. The all-events rate has no line to meet.
+    [["Crashes people notice", vit.userPerceivedCrashRate, 1.09, [1.09, 2], 3],
+     ["ANRs people notice", vit.userPerceivedAnrRate, 0.47, [0.47, 1], 2]].forEach(([name, rate, line, bands, max]) => {
+      if (typeof rate !== "number") return;
+      const pct = rate * 100;
+      html += `<div class="cap">${name} ${num(pct, 2)}%</div>` + C.bullet({
+        value: pct, max, bands, target: line, invert: true, tone: pct <= line ? "live" : "stop",
+        label: `${name} ${pct.toFixed(2)}%` });
+    });
+    if (typeof vit.crashRate === "number") html += `<div class="cap">All crashes ${num(vit.crashRate * 100, 2)}%</div>`;
+    if (typeof vit.anrRate === "number") html += `<div class="cap">All ANRs ${num(vit.anrRate * 100, 2)}%</div>`;
     panel(B("health"), { k: "Android vitals", right: vit.crashRateDays ? plural(vit.crashRateDays, "day") : "", chart: { html },
       cap: "Markers are Google's bad-behavior thresholds.", drill: "crashes" });
   } else if (h.playVitalsNote) {
@@ -1258,7 +1257,7 @@ function glance(d, list) {
       ]) },
       series: { label: "stars", agg: "mean", points: histPoints(d, "stars") },
       detail: (h.issues || []).map((i) => drow(`#${i.number} ${i.title}`, i.external ? "from outside" : "ours",
-        { note: `${i.author} · ${ago(i.updated)}`, href: i.url })),
+        { note: ago(i.updated), href: i.url })),
       href: g.url,
     });
   }
@@ -1400,8 +1399,8 @@ function said(d) {
   const isWant = (text) => asks.some((t) => t && (text || "").includes(t));
   const items = [
     ...(d.reviews || []).map((r) => ({
-      kind: "review", src: r.store, who: r.author, date: r.date, url: r.url,
-      rating: r.rating, lead: r.title, text: r.body, tag: r.territory,
+      kind: "review", src: r.store, date: r.date, url: r.url,
+      rating: r.rating, lead: r.title, text: r.body,
       extra: r.responded ? "replied" : "not replied", route: `review/${reviewId(r)}` })),
     ...(d.mentions || []).map((m, i) => ({
       kind: "mention", src: m.source, who: m.author, date: m.date, url: m.url,
@@ -1702,8 +1701,8 @@ const DRAWERS = {
     return {
       title: `${stars(r.rating)} ${r.store}`,
       quote: { lead: r.title, text: r.body },
-      facts: [["Rating", `${r.rating} of 5`], ["Author", r.author], ["Left", whenMT(r.date)],
-        ["Territory", r.territory], ["Device", r.device], ["App version", r.appVersion && vstr(r.appVersion)],
+      facts: [["Rating", `${r.rating} of 5`], ["Left", whenMT(r.date)],
+        ["App version", r.appVersion && vstr(r.appVersion)],
         ["Replied", r.responded ? "yes" : "not yet", r.responded ? "up" : "down"]],
       source: { href: r.url, label: r.responded ? "Open in the console" : "Reply in the console" },
     };

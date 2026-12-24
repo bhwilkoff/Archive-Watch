@@ -1,0 +1,1787 @@
+{
+ "_how": "Renewals read by a person in the printed entry itself, which this file records so the build does not rest on the OCR parser alone; tools/fetch_cce_renewals.py never writes it. Same fields as cce_renewals.json, plus 'printed' (the entry's title where the upload's differs), 'tmdb' (the film, where TMDb dates its release the year after the entry) and 'term' (the year the 95-year term runs from, where the entry's notice or a foreign first release is earlier than its date). The first nine (1931) were read on the page image on 2026-12-24; Lawyer's Secret is printed 'P224162', a broken R. The rest were confirmed on 2026-12-24 by title, year and claimant: read in the volume's text, and on the page image wherever that text damaged the date or the number. Chinatown Squad's number is broken on the page (R?06311). Arrowsmith, Dr. Jekyll and Mr. Hyde, and Mata Hari are 1932 entries (16, 5, and 14 January), read on the page images of the 1959 renewal volume and the 1912-1939 cumulative catalog: they are held through 2027.",
+ "rows": [
+  {
+   "t": "A CONNECTICUT YANKEE",
+   "y": 1931,
+   "reg": "L2048",
+   "r": "R210360",
+   "c": "Twentieth Century-Fox Film Corp. (PWH)",
+   "vol": "catalogofcopyrig3121213li",
+   "rl": 11
+  },
+  {
+   "t": "BORDER LAW",
+   "y": 1931,
+   "reg": "LP2409",
+   "r": "R220912",
+   "c": "Gail Pictures International Corp. (PWH)",
+   "vol": "catalogofcopyrig3121213li",
+   "rl": 6
+  },
+  {
+   "t": "DISHONORED",
+   "y": 1931,
+   "reg": "L2125",
+   "r": "R223832",
+   "c": "Emka, Ltd. (PWH)",
+   "vol": "catalogofcopyrig3121213li",
+   "rl": 10
+  },
+  {
+   "t": "HASH HOUSE BLUES",
+   "y": 1931,
+   "reg": "MP2910",
+   "r": "R226646",
+   "c": "Samba Pictures, Inc. (PWH)",
+   "vol": "catalogofcopyrig3121213li",
+   "rl": 1
+  },
+  {
+   "t": "LAWYER'S SECRET",
+   "y": 1931,
+   "reg": "L2275",
+   "r": "R224162",
+   "c": "Emka, Ltd. (PWH)",
+   "vol": "catalogofcopyrig3121213li",
+   "rl": 7
+  },
+  {
+   "t": "SODA POPPA",
+   "y": 1931,
+   "reg": "MP2624",
+   "r": "R216960",
+   "c": "Samba Pictures, Inc. (PWH)",
+   "vol": "catalogofcopyrig3121213li",
+   "rl": 1
+  },
+  {
+   "t": "TRADER HOUND",
+   "y": 1931,
+   "reg": "L2656",
+   "r": "R225483",
+   "c": "Loew's, Inc. (PWH)",
+   "vol": "catalogofcopyrig3121213li",
+   "rl": 2
+  },
+  {
+   "t": "AMBASSADOR BILL",
+   "y": 1931,
+   "reg": "L2591",
+   "r": "R229210",
+   "c": "Twentieth Century-Fox Film Corp. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "rl": 8
+  },
+  {
+   "t": "JAZZ MAD",
+   "y": 1931,
+   "reg": "L2565",
+   "r": "R238759",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "rl": 1
+  },
+  {
+   "t": "BIRTH OF JAZZ",
+   "y": 1932,
+   "reg": "MP3256",
+   "r": "R235958",
+   "c": "Samba Pictures, Inc. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "rl": 1
+  },
+  {
+   "t": "BUSINESS AND PLEASURE",
+   "tmdb": 247776,
+   "y": 1931,
+   "reg": "L2829",
+   "r": "R229214",
+   "c": "Twentieth Century-Fox Film Corp. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "rl": 8
+  },
+  {
+   "t": "COCKY COCK ROACH",
+   "y": 1932,
+   "reg": "L3197",
+   "r": "R255609",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofcopyr3141213libr",
+   "rl": 1
+  },
+  {
+   "t": "HIC-CUPS THE CHAMP",
+   "y": 1932,
+   "reg": "",
+   "r": "R239387",
+   "c": "Samba Pictures, Inc. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "rl": 1
+  },
+  {
+   "t": "LIGHTHOUSE KEEPING",
+   "y": 1932,
+   "reg": "MP3471",
+   "r": "R242765",
+   "c": "Samba Pictures, Inc. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "printed": "LIGHT HOUSEKEEPING",
+   "rl": 1
+  },
+  {
+   "t": "RADIO PATROL",
+   "y": 1932,
+   "reg": "LP3050",
+   "r": "R254119",
+   "c": "Universal Pictures Co., Inc. (PWH)",
+   "vol": "catalogofcopyr3141213libr",
+   "rl": 7
+  },
+  {
+   "t": "RAILROAD WRETCH",
+   "y": 1932,
+   "reg": "MP3221",
+   "r": "R234604",
+   "c": "Samba Pictures, Inc. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "rl": 1
+  },
+  {
+   "t": "RIDE HIM, BOSKO",
+   "y": 1933,
+   "reg": "M3752",
+   "r": "R269195",
+   "c": "Warner Bros. Pictures, Inc. (PWH)",
+   "vol": "catalogofcopyr3151213libr",
+   "rl": 1
+  },
+  {
+   "t": "SHOPWORN",
+   "y": 1932,
+   "reg": "LP2899",
+   "r": "R234600",
+   "c": "Columbia Pictures Corp. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "rl": 8
+  },
+  {
+   "t": "SOLDIER OLD MAN",
+   "y": 1932,
+   "reg": "MP3229",
+   "r": "R235633",
+   "c": "Samba Pictures, Inc. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "rl": 1
+  },
+  {
+   "t": "THE MAGICIAN",
+   "y": 1932,
+   "reg": "L3238",
+   "r": "R245711",
+   "c": "Twentieth Century-Fox Film Corp. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "printed": "CHANDU, THE MAGICIAN",
+   "rl": 8
+  },
+  {
+   "t": "THE NIGHT CLUB LADY",
+   "y": 1932,
+   "reg": "LP3181",
+   "r": "R242759",
+   "c": "Columbia Pictures Corp. (PWH)",
+   "vol": "catalogofcopyrig3131213li"
+  },
+  {
+   "t": "WHAT A KNIGHT",
+   "y": 1932,
+   "reg": "MP3220",
+   "r": "R234603",
+   "c": "Samba Pictures, Inc. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "rl": 1
+  },
+  {
+   "t": "BEANSTALK JACK",
+   "y": 1933,
+   "reg": "M4112",
+   "r": "R268861",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofcopyr3151213libr",
+   "rl": 1
+  },
+  {
+   "t": "BOSKO IN PERSON",
+   "y": 1933,
+   "reg": "M3958",
+   "r": "R272200",
+   "c": "Warner Bros. Pictures, Inc. (PWH)",
+   "vol": "catalogofcopyr3151213libr",
+   "rl": 1
+  },
+  {
+   "t": "I HEARD",
+   "y": 1933,
+   "reg": "M4261",
+   "r": "R273615",
+   "c": "U.M. & M. TV Corp. (PWH)",
+   "vol": "catalogofcopyr3151213libr",
+   "printed": "BETTY BOOP IN I HEARD",
+   "rl": 1
+  },
+  {
+   "t": "SITTIN' ON A BACKYARD FENCE",
+   "y": 1934,
+   "reg": "M4714",
+   "r": "R292121",
+   "c": "Warner Bros. Pictures, Inc. (PWH)",
+   "vol": "catalogofcopyr3161213libr",
+   "rl": 1
+  },
+  {
+   "t": "THE CIRCUS QUEEN MURDER",
+   "y": 1933,
+   "reg": "LP3773",
+   "r": "R256472",
+   "c": "Columbia Pictures Corp. (PWH)",
+   "vol": "catalogofcopyr3141213libr",
+   "rl": 7
+  },
+  {
+   "t": "BUSY BUS",
+   "y": 1934,
+   "reg": "MP4733",
+   "r": "R290494",
+   "c": "Screen Gems, Inc. (PWH)",
+   "vol": "catalogofcopyr3161213libr",
+   "rl": 1
+  },
+  {
+   "t": "MICE IN COUNCIL",
+   "y": 1934,
+   "reg": "M4939",
+   "r": "R281150",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofcopyr3151213libr",
+   "rl": 1
+  },
+  {
+   "t": "CHINATOWN SQUAD",
+   "y": 1935,
+   "reg": "LP5540",
+   "r": "R306311",
+   "c": "Universal Pictures Co., Inc. (PWH)",
+   "vol": "catalogofcopyr3161213libr",
+   "rl": 7
+  },
+  {
+   "t": "DIZZY DIVERS",
+   "y": 1935,
+   "reg": "MP5758",
+   "r": "R311535",
+   "c": "United Artists Associated, Inc. (PWH)",
+   "vol": "catalogofcopyr3171213libr",
+   "rl": 1
+  },
+  {
+   "t": "HITCH HIKE LADY",
+   "y": 1936,
+   "reg": "L6069",
+   "r": "R318942",
+   "c": "Republic Corp. (PWH)",
+   "vol": "catalogofcopyr3171213libr",
+   "rl": 8
+  },
+  {
+   "t": "HOLD 'EM YALE",
+   "y": 1935,
+   "reg": "L5463",
+   "r": "R294663",
+   "c": "Emka, Ltd. (PWH)",
+   "vol": "catalogofcopyr3161213libr",
+   "rl": 7
+  },
+  {
+   "t": "KANNIBAL KAPERS",
+   "y": 1935,
+   "reg": "MP6077",
+   "r": "R309319",
+   "c": "Screen Gems, Inc. (PWH)",
+   "vol": "catalogofcopyr3171213libr",
+   "rl": 1
+  },
+  {
+   "t": "THE HYP-NUT-TIST",
+   "y": 1935,
+   "reg": "MP5547",
+   "r": "R298703",
+   "c": "United Artists Associated, Inc. (PWH)",
+   "vol": "catalogofcopyr3161213libr",
+   "printed": "HYP-NUT-TIST",
+   "rl": 1
+  },
+  {
+   "t": "YE OLDE TOY SHOP",
+   "y": 1935,
+   "reg": "M6059",
+   "r": "R308301",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofcopyr3171213libr",
+   "rl": 1
+  },
+  {
+   "t": "UNTRAINED SEAL",
+   "y": 1936,
+   "reg": "MP6613",
+   "r": "R331027",
+   "c": "Columbia Pictures Corp. (PWH)",
+   "vol": "catalogofc19643181213libr",
+   "rl": 1
+  },
+  {
+   "t": "THE HOMELESS PUP",
+   "y": 1937,
+   "reg": "M7637",
+   "r": "R344393",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofc19643181213libr",
+   "rl": 1
+  },
+  {
+   "t": "ALWAYS GOODBYE",
+   "y": 1938,
+   "reg": "L8383",
+   "r": "R383942",
+   "c": "Twentieth Century-Fox Film Corporation (PWH)",
+   "vol": "catalogofc19663201213libr",
+   "rl": 8
+  },
+  {
+   "t": "DOOMSDAY",
+   "y": 1938,
+   "reg": "M8965",
+   "r": "R379715",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofc19663201213libr",
+   "printed": "GANDY GOOSE IN DOOMSDAY",
+   "rl": 1
+  },
+  {
+   "t": "SWING SCHOOL",
+   "y": 1938,
+   "reg": "M8488",
+   "r": "R371980",
+   "c": "Supat Industries, Inc. (PWH)",
+   "vol": "catalogofc19653191213libr",
+   "rl": 1
+  },
+  {
+   "t": "THE FRAME-UP",
+   "y": 1938,
+   "reg": "M9066",
+   "r": "R379717",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofc19663201213libr",
+   "printed": "GANDY GOOSE IN THE FRAME-UP",
+   "rl": 1
+  },
+  {
+   "t": "THE LAST INDIAN",
+   "y": 1938,
+   "reg": "M8566",
+   "r": "R364665",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofc19653191213libr",
+   "rl": 1
+  },
+  {
+   "t": "THE YOUNG IN HEART",
+   "y": 1938,
+   "reg": "L8427",
+   "r": "R373634",
+   "c": "Alco Pictures Corp. (PWH)",
+   "vol": "catalogofc19653191213libr",
+   "rl": 10
+  },
+  {
+   "t": "THRILLS AND CHILLS",
+   "y": 1938,
+   "reg": "M8964",
+   "r": "R379912",
+   "c": "Supat Industries, Inc. (PWH)",
+   "vol": "catalogofc19663201213libr",
+   "printed": "PUDGY IN THRILLS AND CHILLS",
+   "rl": 1
+  },
+  {
+   "t": "FORGED PASSPORT",
+   "y": 1939,
+   "reg": "L8705",
+   "r": "R400427",
+   "c": "Republic Corp. (PWH)",
+   "vol": "catalogofc19663201213libr",
+   "rl": 7
+  },
+  {
+   "t": "FROZEN FEET",
+   "y": 1939,
+   "reg": "M9291",
+   "r": "R384455",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofc19663201213libr",
+   "rl": 1
+  },
+  {
+   "t": "INVISIBLE STRIPES",
+   "y": 1939,
+   "reg": "LP9320",
+   "r": "R423747",
+   "c": "United Artists Television, Inc. (PWH)",
+   "vol": "catalogofc19673211213libr",
+   "rl": 9
+  },
+  {
+   "t": "NELL'S YELLS",
+   "y": 1939,
+   "reg": "MP9427",
+   "r": "R403989",
+   "c": "Columbia Pictures Corp. (PWH)",
+   "vol": "catalogofc19673211213libr",
+   "rl": 1
+  },
+  {
+   "t": "PARK YOUR BABY",
+   "y": 1939,
+   "reg": "LP9271",
+   "r": "R421606",
+   "c": "Screen Gems, Inc. (PWH)",
+   "vol": "catalogofc19673211213libr",
+   "rl": 1
+  },
+  {
+   "t": "THE ORPHAN DUCK",
+   "y": 1939,
+   "reg": "L3811",
+   "r": "R395387",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofc19663201213libr",
+   "rl": 1
+  },
+  {
+   "t": "THE TWO-HEADED GIANT",
+   "y": 1939,
+   "reg": "M9767",
+   "r": "R395391",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofc19663201213libr",
+   "printed": "TWO HEADED GIANT",
+   "rl": 1
+  },
+  {
+   "t": "ALL'S WELL THAT ENDS WELL",
+   "y": 1940,
+   "reg": "",
+   "r": "R408195",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofc19673211213libr",
+   "rl": 1
+  },
+  {
+   "t": "BLACK DIAMONDS",
+   "y": 1940,
+   "reg": "LP9757",
+   "r": "R416060",
+   "c": "Universal City Studios, Inc. (PWH)",
+   "vol": "catalogofc19673211213libr",
+   "rl": 6
+  },
+  {
+   "t": "BOWERY BOY",
+   "y": 1940,
+   "reg": "L10175",
+   "r": "R427549",
+   "c": "Repix, Inc. (PWH)",
+   "vol": "catalogofc19683221213libr",
+   "rl": 8
+  },
+  {
+   "t": "HOW WET WAS MY OCEAN",
+   "y": 1940,
+   "reg": "M10503",
+   "r": "R419399",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofc19673211213libr",
+   "rl": 1
+  },
+  {
+   "t": "LANDING OF THE PILGRIMS",
+   "y": 1940,
+   "reg": "M10891",
+   "r": "R427151",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofc19673211213libr",
+   "rl": 1
+  },
+  {
+   "t": "LILLIAN RUSSELL",
+   "y": 1940,
+   "reg": "L10070",
+   "r": "R432928",
+   "c": "Twentieth Century-Fox Film Corporation (PWH)",
+   "vol": "catalogofc19683221213libr",
+   "rl": 14
+  },
+  {
+   "t": "LUCKY DUCKY",
+   "y": 1940,
+   "reg": "M10502",
+   "r": "R419598",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofc19673211213libr",
+   "printed": "THE LUCKY DUCK",
+   "rl": 1
+  },
+  {
+   "t": "Flying coffins",
+   "y": 1939,
+   "reg": "LP9273",
+   "r": "R397968",
+   "c": "Universal City Studios, Inc. (PWH)",
+   "vol": "catalogofc19663201213libr",
+   "s": "THE GREEN HORNET",
+   "sr": 1
+  },
+  {
+   "t": "WIMMIN HADN'T OUGHTA DRIVE",
+   "y": 1940,
+   "reg": "L9850",
+   "r": "R435882",
+   "c": "United Artists Television, Inc. (PWH)",
+   "vol": "catalogofc19683221213libr",
+   "rl": 1
+  },
+  {
+   "t": "ALL THAT MONEY CAN BUY",
+   "y": 1941,
+   "reg": "L10745",
+   "r": "R457684",
+   "c": "Film Archives Trading Co. (PWH)",
+   "vol": "catalogofc19693231213libr",
+   "rl": 12
+  },
+  {
+   "t": "AMONG THE LIVING",
+   "y": 1941,
+   "reg": "L10913",
+   "r": "R445261",
+   "c": "Emka, Ltd., division of Universal City Studios (PWH)",
+   "vol": "catalogofc19683221213libr",
+   "rl": 8
+  },
+  {
+   "t": "FLIES AIN'T HUMAN",
+   "y": 1941,
+   "reg": "M11039",
+   "r": "R453510",
+   "c": "United Artists Television, Inc. (PWH)",
+   "vol": "catalogofc19693231213libr",
+   "rl": 1
+  },
+  {
+   "t": "HAIRLESS HECTOR",
+   "y": 1941,
+   "reg": "M10994",
+   "r": "R431406",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofc19683221213libr",
+   "rl": 1
+  },
+  {
+   "t": "HELLZAPOPPIN'",
+   "y": 1941,
+   "reg": "L10929",
+   "r": "R455084",
+   "c": "Universal City Studios, Inc. (PWH)",
+   "vol": "catalogofc19693231213libr",
+   "rl": 9
+  },
+  {
+   "t": "HOPPITY GOES TO TOWN",
+   "y": 1941,
+   "reg": "L11074",
+   "r": "R472425",
+   "c": "National Telefilm Associates, Inc. (PWH)",
+   "vol": "catalogofc19693231213libr",
+   "printed": "MR. BUG GOES TO TOWN"
+  },
+  {
+   "t": "INTERNATIONAL LADY",
+   "y": 1941,
+   "reg": "L10715",
+   "r": "R456523",
+   "c": "Edward Small Productions, Inc. (PWH)",
+   "vol": "catalogofc19693231213libr",
+   "rl": 12
+  },
+  {
+   "t": "POPEYE MEETS RIP VAN WINKLE",
+   "y": 1941,
+   "reg": "L10459",
+   "r": "R453506",
+   "c": "United Artists Television, Inc. (PWH)",
+   "vol": "catalogofc19693231213libr",
+   "rl": 1
+  },
+  {
+   "t": "WHAT A LITTLE SNEEZE WILL DO",
+   "y": 1941,
+   "reg": "M10925",
+   "r": "R431405",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofc19683221213libr",
+   "rl": 1
+  },
+  {
+   "t": "A TORRID TOREADOR",
+   "y": 1942,
+   "reg": "M12554",
+   "r": "R454248",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofc19693231213libr",
+   "rl": 1
+  },
+  {
+   "t": "DESTINATION UNKNOWN",
+   "y": 1942,
+   "reg": "L11468",
+   "r": "R467478",
+   "c": "Universal City Studios, Inc. (PWH)",
+   "vol": "catalogofc19693231213libr",
+   "rl": 7
+  },
+  {
+   "t": "DON'T TALK",
+   "y": 1942,
+   "reg": "L11363",
+   "r": "R457458",
+   "c": "Metro-Goldwyn-Mayer, Inc. (PWH)",
+   "vol": "catalogofc19693231213libr",
+   "rl": 2
+  },
+  {
+   "t": "FLEETS OF STREN'TH",
+   "y": 1942,
+   "reg": "L11192",
+   "r": "R474625",
+   "c": "United Artists Television, Inc. (PWH)",
+   "vol": "catalogofc19693231213libr",
+   "rl": 1
+  },
+  {
+   "t": "FRANKENSTEIN'S CAT",
+   "y": 1942,
+   "reg": "M13970",
+   "r": "R473805",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofc19693231213libr",
+   "rl": 1
+  },
+  {
+   "t": "HORACE TAKES OVER",
+   "y": 1942,
+   "reg": "L11455",
+   "r": "R488096",
+   "c": "United Artists Television, Inc. (PWH)",
+   "vol": "catalogofc19703241213libr",
+   "printed": "ONE THRILLING NIGHT",
+   "rl": 8
+  },
+  {
+   "t": "KID GLOVE KILLER",
+   "y": 1942,
+   "reg": "L11297",
+   "r": "R457459",
+   "c": "Metro-Goldwyn-Mayer, Inc. (PWH)",
+   "vol": "catalogofc19693231213libr",
+   "rl": 7
+  },
+  {
+   "t": "NORTH TO THE KLONDIKE",
+   "y": 1942,
+   "reg": "L11547",
+   "r": "R455781",
+   "c": "Universal City Studios, Inc. (PWH)",
+   "vol": "catalogofc19693231213libr",
+   "rl": 6
+  },
+  {
+   "t": "SECRET AGENT OF JAPAN",
+   "y": 1942,
+   "reg": "L11258",
+   "r": "R475967",
+   "c": "Twentieth Century-Fox Film Corporation (PWH)",
+   "vol": "catalogofc19703241213libr",
+   "rl": 8
+  },
+  {
+   "t": "SHERLOCK HOLMES AND THE VOICE OF TERROR",
+   "y": 1942,
+   "reg": "L11518",
+   "r": "R469394",
+   "c": "Universal City Studios, Inc. (PWH)",
+   "vol": "catalogofc19693231213libr",
+   "rl": 7
+  },
+  {
+   "t": "SPY SHIP",
+   "y": 1942,
+   "reg": "L11519",
+   "r": "R474647",
+   "c": "United Artists Television, Inc. (PWH)",
+   "vol": "catalogofc19693231213libr",
+   "rl": 6
+  },
+  {
+   "t": "STREET OF CHANCE",
+   "y": 1942,
+   "reg": "L11813",
+   "r": "R472321",
+   "c": "Emka, Ltd., division of Universal City Studios (PWH)",
+   "vol": "catalogofc19693231213libr",
+   "rl": 7
+  },
+  {
+   "t": "THE GLASS KEY",
+   "y": 1942,
+   "reg": "L11653",
+   "r": "R472315",
+   "c": "Emka, Ltd., division of Universal City Studios (PWH)",
+   "vol": "catalogofc19693231213libr",
+   "printed": "GLASS KEY",
+   "rl": 9
+  },
+  {
+   "t": "THE PALM BEACH STORY",
+   "y": 1942,
+   "reg": "L11763",
+   "r": "R472320",
+   "c": "Emka, Ltd., division of Universal City Studios (PWH)",
+   "vol": "catalogofc19693231213libr",
+   "printed": "PALM BEACH STORY",
+   "rl": 9
+  },
+  {
+   "t": "EDGE OF DARKNESS",
+   "y": 1943,
+   "reg": "L11994",
+   "r": "R498959",
+   "c": "United Artists Television, Inc. (PWH)",
+   "vol": "catalogofc19713251213libr",
+   "rl": 13
+  },
+  {
+   "t": "REVENGE OF THE ZOMBIES",
+   "y": 1943,
+   "reg": "L12266",
+   "r": "R503813",
+   "c": "United Artists Television, Inc. (PWH)",
+   "vol": "catalogofc19713251213libr",
+   "rl": 6
+  },
+  {
+   "t": "THE MYSTERY OF THE 13TH GUEST",
+   "y": 1943,
+   "reg": "L12388",
+   "r": "R503815",
+   "c": "United Artists Television, Inc. (PWH)",
+   "vol": "catalogofc19713251213libr",
+   "printed": "MYSTERY OF THE 13TH GUEST",
+   "rl": 6
+  },
+  {
+   "t": "ADDRESS UNKNOWN",
+   "y": 1944,
+   "reg": "L12703",
+   "r": "R523224",
+   "c": "Columbia Pictures Industries, Inc. (PWH)",
+   "vol": "catalogofc19723261213libr",
+   "rl": 8
+  },
+  {
+   "t": "ANGEL PUSS",
+   "y": 1944,
+   "reg": "M14967",
+   "r": "R521071",
+   "c": "United Artists Television, Inc. (PWH)",
+   "vol": "catalogofc19723261213libr",
+   "rl": 1
+  },
+  {
+   "t": "BEAUTIFUL BUT BROKE",
+   "y": 1944,
+   "reg": "L12776",
+   "r": "R517669",
+   "c": "Columbia Pictures Industries, Inc. (PWH)",
+   "vol": "catalogofc19713251213libr",
+   "rl": 8
+  },
+  {
+   "t": "CHRISTMAS HOLIDAY",
+   "y": 1944,
+   "reg": "L12745",
+   "r": "R509641",
+   "c": "Universal City Studios, Inc. (PWH)",
+   "vol": "catalogofc19713251213libr",
+   "rl": 10
+  },
+  {
+   "t": "DEAR OLD SWITZERLAND",
+   "y": 1944,
+   "reg": "L13239",
+   "r": "R539397",
+   "c": "Viacom International, Inc. (PWH)",
+   "vol": "catalogofc19723261213libr",
+   "rl": 1
+  },
+  {
+   "t": "END OF THE ROAD",
+   "y": 1944,
+   "reg": "L12826",
+   "r": "R520383",
+   "c": "Repix, Inc. (PWH)",
+   "vol": "catalogofc19713251213libr",
+   "rl": 5
+  },
+  {
+   "t": "I'LL BE SEEING YOU",
+   "y": 1944,
+   "reg": "L13338",
+   "r": "R534158",
+   "c": "American Broadcasting Companies, Inc. (PWH)",
+   "vol": "catalogofc19723261213libr",
+   "rl": 9
+  },
+  {
+   "t": "PIN UP GIRL",
+   "y": 1944,
+   "reg": "L12839",
+   "r": "R521448",
+   "c": "Twentieth Century-Fox Film Corporation (PWH)",
+   "vol": "catalogofc19723261213libr",
+   "rl": 10
+  },
+  {
+   "t": "THE BUTCHER OF SEVILLE",
+   "y": 1944,
+   "reg": "L12919",
+   "r": "R500602",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofc19713251213libr",
+   "rl": 1
+  },
+  {
+   "t": "THE HELICOPTER",
+   "y": 1944,
+   "reg": "M14829",
+   "r": "R500603",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofc19713251213libr",
+   "rl": 1
+  },
+  {
+   "t": "THE WHITE CLIFFS OF DOVER",
+   "y": 1944,
+   "reg": "L12695",
+   "r": "R505583",
+   "c": "Metro-Goldwyn-Mayer, Inc. (PWH)",
+   "vol": "catalogofc19713251213libr",
+   "rl": 13
+  },
+  {
+   "t": "TWO-MAN SUBMARINE",
+   "y": 1944,
+   "reg": "L12802",
+   "r": "R519947",
+   "c": "Columbia Pictures Industries, Inc. (PWH)",
+   "vol": "catalogofc19713251213libr",
+   "rl": 6
+  },
+  {
+   "t": "STAR IN THE NIGHT",
+   "y": 1945,
+   "reg": "L13550",
+   "r": "R539694",
+   "c": "United Artists Television, Inc. (PWH)",
+   "vol": "catalogofc19723261213libr",
+   "rl": 2
+  },
+  {
+   "t": "THE FOX AND THE DUCK",
+   "y": 1945,
+   "reg": "L13601",
+   "r": "R543148",
+   "c": "Viacom International, Inc. (PWH)",
+   "vol": "catalogofc19733271213libr",
+   "rl": 1
+  },
+  {
+   "t": "THE POWER OF THE WHISTLER",
+   "y": 1945,
+   "reg": "L13270",
+   "r": "R530828",
+   "c": "Columbia Pictures Industries, Inc. (PWH)",
+   "vol": "catalogofc19723261213libr",
+   "rl": 7
+  },
+  {
+   "t": "ATOMIC POWER!",
+   "y": 1946,
+   "reg": "MP25407",
+   "r": "R584093",
+   "c": "Time, Inc. (PWH)",
+   "vol": "catalogofcopyrig3281213li"
+  },
+  {
+   "t": "MIGHTY MOUSE IN THE TROJAN HORSE",
+   "y": 1946,
+   "reg": "L616",
+   "r": "R572103",
+   "c": "Viacom International, Inc. (PWH)",
+   "vol": "catalogofcopyrig3281213li",
+   "printed": "Mighty Mouse in the Trojan horse",
+   "rl": 1
+  },
+  {
+   "t": "NOBODY’S CHILDREN",
+   "y": 1946,
+   "reg": "MP25412",
+   "r": "R584098",
+   "c": "Time, Inc. (PWH)",
+   "vol": "catalogofcopyrig3281213li"
+  },
+  {
+   "t": "PICNIC PANIC",
+   "y": 1946,
+   "reg": "L549",
+   "r": "R555232",
+   "c": "Columbia Pictures Industries, Inc. (PWH)",
+   "vol": "catalogofc19733271213libr",
+   "rl": 1
+  },
+  {
+   "t": "RAINBOW OVER TEXAS",
+   "y": 1946,
+   "reg": "L372",
+   "r": "R554215",
+   "c": "Repix, Inc. (PWH)",
+   "vol": "catalogofc19733271213libr",
+   "rl": 7
+  },
+  {
+   "t": "SHE-WOLF OF LONDON",
+   "y": 1946,
+   "reg": "L286",
+   "r": "R560620",
+   "c": "Universal Pictures (PWH)",
+   "vol": "catalogofc19733271213libr",
+   "printed": "She wolf of London",
+   "rl": 7
+  },
+  {
+   "t": "THE BLUE DAHLIA",
+   "y": 1946,
+   "reg": "L261",
+   "r": "R548938",
+   "c": "Emka, Ltd., division of Universal City Studios (PWH)",
+   "vol": "catalogofc19733271213libr",
+   "printed": "BLUE DAHLIA",
+   "rl": 10
+  },
+  {
+   "t": "THE SHADOW RETURNS",
+   "y": 1946,
+   "reg": "L137",
+   "r": "R548096",
+   "c": "United Artists Television, Inc. (PWH)",
+   "vol": "catalogofc19733271213libr",
+   "rl": 6
+  },
+  {
+   "t": "FASHION MEANS BUSINESS",
+   "y": 1947,
+   "reg": "MP26036",
+   "r": "R599201",
+   "c": "Time, Inc. (PWH)",
+   "vol": "catalogofcopyrig3281213li"
+  },
+  {
+   "t": "HIGH TIDE",
+   "y": 1947,
+   "reg": "L1190",
+   "r": "R609061",
+   "c": "J. D. Wrather, Jr. (PWH)",
+   "vol": "catalogofcopyrig3291213libr",
+   "rl": 7
+  },
+  {
+   "t": "THE BISHOP'S WIFE",
+   "y": 1947,
+   "reg": "L1394",
+   "r": "R605070",
+   "c": "Samuel Goldwyn Productions (PWH)",
+   "vol": "catalogofcopyrig3291213libr"
+  },
+  {
+   "t": "THE INHERITANCE",
+   "y": 1947,
+   "reg": "",
+   "r": "R593275",
+   "c": "Rank Film Distributors, Ltd. (PWH)",
+   "vol": "catalogofcopyrig3281213li",
+   "printed": "Uncle Silas",
+   "rl": 8
+  },
+  {
+   "t": "THE PRETENDER",
+   "y": 1947,
+   "reg": "L1166",
+   "r": "R599785",
+   "c": "National Telefilm Associates, Inc. (PWH)",
+   "vol": "catalogofcopyrig3291213libr",
+   "rl": 7
+  },
+  {
+   "t": "LIVING IN A METROPOLIS",
+   "y": 1949,
+   "reg": "MP2473",
+   "r": "R646732",
+   "c": "Universal Education and Visual Arts (PWH)",
+   "vol": "1976motionpictur3301213libr"
+  },
+  {
+   "t": "PITFALL",
+   "y": 1948,
+   "reg": "L1760",
+   "r": "R616953",
+   "c": "National Telefilm Associates, Inc. (PWH)",
+   "vol": "catalogofcopyrig3291213libr",
+   "rl": 10
+  },
+  {
+   "t": "RAW DEAL",
+   "y": 1948,
+   "reg": "L1638",
+   "r": "R606246",
+   "c": "Edward Small Productions, Inc. (PWH)",
+   "vol": "catalogofcopyrig3291213libr"
+  },
+  {
+   "t": "SCUDDA HOO! SCUDDA HAY!",
+   "y": 1948,
+   "reg": "L1865",
+   "r": "R601501",
+   "c": "Twentieth Century-Fox Film Corporation (PWH)",
+   "vol": "catalogofcopyrig3291213libr"
+  },
+  {
+   "t": "YELLOW SKY",
+   "y": 1948,
+   "reg": "L2095",
+   "r": "R623648",
+   "c": "Twentieth Century-Fox Film Corporation (PWH)",
+   "vol": "1976motionpictur3301213libr"
+  },
+  {
+   "t": "CAT-TASTROPHY",
+   "y": 1949,
+   "reg": "L2435",
+   "r": "R595303",
+   "c": "Columbia Pictures Industries, Inc. (PWH)",
+   "vol": "catalogofcopyrig3291213libr",
+   "rl": 1,
+   "term": 1947
+  },
+  {
+   "t": "GRAPE NUTTY",
+   "y": 1949,
+   "reg": "L2472",
+   "r": "R595304",
+   "c": "Columbia Pictures Industries, Inc. (PWH)",
+   "vol": "catalogofcopyrig3291213libr",
+   "rl": 1,
+   "term": 1947
+  },
+  {
+   "t": "LOST BOUNDARIES",
+   "y": 1949,
+   "reg": "L2414",
+   "r": "R636267",
+   "c": "Warner Brothers, Inc. (PWH)",
+   "vol": "1976motionpictur3301213libr"
+  },
+  {
+   "t": "MARRY ME",
+   "y": 1949,
+   "reg": "LP355",
+   "r": "R664832",
+   "c": "Rank Film Distributors, Ltd. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "MYSTERY AT THE BURLESQUE",
+   "y": 1950,
+   "reg": "LP301",
+   "r": "R677436",
+   "c": "Allied Artists Pictures Corporation, formerly Monogram (PWH)",
+   "vol": "1977motionpictur3311213libr",
+   "term": 1949
+  },
+  {
+   "t": "ROPE OF SAND",
+   "y": 1949,
+   "reg": "L2315",
+   "r": "R638535",
+   "c": "Paramount Pictures Corporation (PWH)",
+   "vol": "1976motionpictur3301213libr"
+  },
+  {
+   "t": "SHEEP RANCH COUNTRY",
+   "y": 1949,
+   "reg": "MP2434",
+   "r": "R646719",
+   "c": "Universal Education and Visual Arts (PWH)",
+   "vol": "1976motionpictur3301213libr",
+   "printed": "Sheep ranch country: Southeastern Australia"
+  },
+  {
+   "t": "SWORD IN THE DESERT",
+   "y": 1949,
+   "reg": "L2558",
+   "r": "R646688",
+   "c": "Universal Pictures (PWH)",
+   "vol": "1976motionpictur3301213libr"
+  },
+  {
+   "t": "711 OCEAN DRIVE",
+   "y": 1950,
+   "reg": "LP225",
+   "r": "R668314",
+   "c": "Columbia Pictures Industries, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "AESOP'S FABLE: FOILING THE FOX",
+   "y": 1950,
+   "reg": "L2961",
+   "r": "R666049",
+   "c": "Viacom International, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "ALBERT IN BLUNDERLAND",
+   "y": 1950,
+   "reg": "LP347",
+   "r": "R670382",
+   "c": "Metro-Goldwyn-Mayer, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr",
+   "term": 1949
+  },
+  {
+   "t": "AMERICAN GUERRILLA IN THE PHILIPPINES",
+   "y": 1950,
+   "reg": "LP582",
+   "r": "R680835",
+   "c": "Twentieth Century-Fox Film Corporation (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "BEAVER VALLEY",
+   "y": 1950,
+   "reg": "MP3554",
+   "r": "R665897",
+   "c": "Walt Disney Productions (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "BROKEN ARROW",
+   "y": 1950,
+   "reg": "LP440",
+   "r": "R668847",
+   "c": "Twentieth Century-Fox Film Corporation (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "CAVEMAN INKI",
+   "y": 1951,
+   "reg": "M893",
+   "r": "R656677",
+   "c": "Warner Brothers, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr",
+   "term": 1949
+  },
+  {
+   "t": "CONVICTED",
+   "y": 1950,
+   "reg": "LP226",
+   "r": "R668315",
+   "c": "Columbia Pictures Industries, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "CUSTOMS AGENT",
+   "y": 1950,
+   "reg": "LP17",
+   "r": "R659066",
+   "c": "Columbia Pictures Industries, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "DAVY CROCKETT, INDIAN SCOUT",
+   "y": 1950,
+   "reg": "",
+   "r": "R653168",
+   "c": "United Artists Corporation (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "DEPORTED",
+   "y": 1950,
+   "reg": "LP533",
+   "r": "R680852",
+   "c": "Universal City Studios, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "DESTINATION BIG HOUSE",
+   "y": 1950,
+   "reg": "LP172",
+   "r": "R670676",
+   "c": "Repix, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "FEDERAL AGENT AT LARGE",
+   "y": 1950,
+   "reg": "L2957",
+   "r": "R665679",
+   "c": "Repix, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "GIDDYAP",
+   "y": 1950,
+   "reg": "LP253",
+   "r": "R671190",
+   "c": "Columbia Pictures Industries, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "GOLDEN SALAMANDER",
+   "y": 1950,
+   "reg": "LP133",
+   "r": "R651744",
+   "c": "Rank Film Distributors, Ltd. (PWH)",
+   "vol": "1977motionpictur3311213libr",
+   "printed": "The Golden salamander",
+   "term": 1949
+  },
+  {
+   "t": "GUN CRAZY",
+   "y": 1949,
+   "reg": "L2712",
+   "r": "R651073",
+   "c": "Pioneer Pictures Corporation (PWH)",
+   "vol": "1977motionpictur3311213libr",
+   "printed": "Deadly is the female"
+  },
+  {
+   "t": "HARBOR OF MISSING MEN",
+   "y": 1950,
+   "reg": "LP14",
+   "r": "R665664",
+   "c": "Repix, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "HARRIET CRAIG",
+   "y": 1950,
+   "reg": "LP969",
+   "r": "R680968",
+   "c": "Columbia Pictures Industries, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "HARVEY",
+   "y": 1950,
+   "reg": "LP427",
+   "r": "R680850",
+   "c": "Universal City Studios, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "HOUSE BY THE RIVER",
+   "y": 1950,
+   "reg": "LP13",
+   "r": "R665663",
+   "c": "Repix, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "I WAS A SHOPLIFTER",
+   "y": 1950,
+   "reg": "LP21",
+   "r": "R673603",
+   "c": "Universal City Studios, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "IF CATS COULD SING",
+   "y": 1950,
+   "reg": "LP447",
+   "r": "R673966",
+   "c": "Viacom International, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "IN A LONELY PLACE",
+   "y": 1950,
+   "reg": "LP290",
+   "r": "R671191",
+   "c": "Columbia Pictures Industries, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "KILL OR BE KILLED",
+   "y": 1950,
+   "reg": "LP79",
+   "r": "R668855",
+   "c": "National Telefilm Associates, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr",
+   "term": 1949
+  },
+  {
+   "t": "KISS TOMORROW GOODBYE",
+   "y": 1950,
+   "reg": "LP333",
+   "r": "R675850",
+   "c": "Richard Feiner and Company, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "LAST HOLIDAY",
+   "y": 1950,
+   "reg": "LP283",
+   "r": "R671530",
+   "c": "EMI Films, Ltd. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "MISTER 880",
+   "y": 1950,
+   "reg": "LP464",
+   "r": "R680830",
+   "c": "Twentieth Century-Fox Film Corporation (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "NIGHT AND THE CITY",
+   "y": 1950,
+   "reg": "LP236",
+   "r": "R666315",
+   "c": "Twentieth Century-Fox Film Corporation (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "NO MAN OF HER OWN",
+   "y": 1950,
+   "reg": "LP383",
+   "r": "R671461",
+   "c": "Paramount Pictures Corporation (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "ONCE A THIEF",
+   "y": 1950,
+   "reg": "LP187",
+   "r": "R668523",
+   "c": "United Artists Corporation (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "OUTSIDE THE WALL",
+   "y": 1950,
+   "reg": "LP119",
+   "r": "R673604",
+   "c": "Universal City Studios, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "PANIC IN THE STREETS",
+   "y": 1950,
+   "reg": "LP417",
+   "r": "R668846",
+   "c": "Twentieth Century-Fox Film Corporation (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "PUNCHY DE LEON",
+   "y": 1950,
+   "reg": "LP324",
+   "r": "R654956",
+   "c": "Columbia Pictures Industries, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr",
+   "term": 1949
+  },
+  {
+   "t": "RETURN OF THE FRONTIERSMAN",
+   "y": 1950,
+   "reg": "LP298",
+   "r": "R650850",
+   "c": "Warner Brothers, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr",
+   "term": 1949
+  },
+  {
+   "t": "RUSTLERS ON HORSEBACK",
+   "y": 1950,
+   "reg": "LP502",
+   "r": "R682669",
+   "c": "Repix, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "SHAKEDOWN",
+   "y": 1950,
+   "reg": "LP361",
+   "r": "R680845",
+   "c": "Universal City Studios, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "SO LONG AT THE FAIR",
+   "y": 1950,
+   "reg": "LP138",
+   "r": "R676213",
+   "c": "Rank Film Distributors, Ltd. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "SOUTH SEA SINNER",
+   "y": 1950,
+   "reg": "LP237",
+   "r": "R657836",
+   "c": "Universal Pictures (PWH)",
+   "vol": "1977motionpictur3311213libr",
+   "term": 1949
+  },
+  {
+   "t": "SOUTHSIDE 1-1000",
+   "y": 1950,
+   "reg": "LP543",
+   "r": "R677445",
+   "c": "Allied Artists Productions, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "SPELLBOUND HOUND",
+   "y": 1950,
+   "reg": "L328",
+   "r": "R658696",
+   "c": "Columbia Pictures Industries, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "SURRENDER",
+   "y": 1950,
+   "reg": "LP503",
+   "r": "R675452",
+   "c": "Repix, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "TARNISHED",
+   "y": 1950,
+   "reg": "L2931",
+   "r": "R665676",
+   "c": "Repix, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "TARZAN AND THE SLAVE GIRL",
+   "y": 1950,
+   "reg": "L2972",
+   "r": "R658063",
+   "c": "Warner Brothers, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "TEXAS TOM",
+   "y": 1950,
+   "reg": "L2924",
+   "r": "R654704",
+   "c": "Metro-Goldwyn-Mayer, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "THE ASTONISHED HEART",
+   "y": 1950,
+   "reg": "LP453",
+   "r": "R651743",
+   "c": "Rank Film Distributors, Ltd. (PWH)",
+   "vol": "1977motionpictur3311213libr",
+   "term": 1949
+  },
+  {
+   "t": "THE BARON OF ARIZONA",
+   "y": 1950,
+   "reg": "L2925",
+   "r": "R678508",
+   "c": "Deputy Corporation / Weiss Global Enterprises (PWH)",
+   "vol": "1977motionpictur3311213libr",
+   "printed": "Baron of Arizona"
+  },
+  {
+   "t": "THE DOG SHOW",
+   "y": 1950,
+   "reg": "LP202",
+   "r": "R668423",
+   "c": "Viacom International, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "THE FULLER BRUSH GIRL",
+   "y": 1950,
+   "reg": "LP441",
+   "r": "R680961",
+   "c": "Columbia Pictures Industries, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "THE GUNFIGHTER",
+   "y": 1950,
+   "reg": "LP229",
+   "r": "R663422",
+   "c": "Twentieth Century-Fox Film Corporation (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "THE KILLER THAT STALKED NEW YORK",
+   "y": 1950,
+   "reg": "LP322",
+   "r": "R674205",
+   "c": "Columbia Pictures Industries, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr",
+   "printed": "Frightened city (add. ti: Killer that stalked New York)"
+  },
+  {
+   "t": "THE LAWLESS",
+   "y": 1950,
+   "reg": "LP223",
+   "r": "R671459",
+   "c": "Paramount Pictures Corporation (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "THE MEN",
+   "y": 1950,
+   "reg": "LP329",
+   "r": "R670687",
+   "c": "National Telefilm Associates, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "THE MINER'S DAUGHTER",
+   "y": 1950,
+   "reg": "LP280",
+   "r": "R665719",
+   "c": "Columbia Pictures Industries, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "THE NEVADAN",
+   "y": 1950,
+   "reg": "L2898",
+   "r": "R663056",
+   "c": "Columbia Pictures Industries, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "THE POPCORN STORY",
+   "y": 1950,
+   "reg": "MP761",
+   "r": "R680988",
+   "c": "Columbia Pictures Industries, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr",
+   "printed": "The Pop corn story"
+  },
+  {
+   "t": "THE SLEEPING CITY",
+   "y": 1950,
+   "reg": "LP362",
+   "r": "R680846",
+   "c": "Universal City Studios, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "THIS SIDE OF THE LAW",
+   "y": 1950,
+   "reg": "LP297",
+   "r": "R650849",
+   "c": "Warner Brothers, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr",
+   "term": 1949
+  },
+  {
+   "t": "TRIAL WITHOUT JURY",
+   "y": 1950,
+   "reg": "LP190",
+   "r": "R670678",
+   "c": "Repix, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "TROUBLE INDEMNITY",
+   "y": 1950,
+   "reg": "L443",
+   "r": "R680364",
+   "c": "Columbia Pictures Industries, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "TWO FLAGS WEST",
+   "y": 1950,
+   "reg": "LP605",
+   "r": "R680836",
+   "c": "Twentieth Century-Fox Film Corporation (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "UNDER MY SKIN",
+   "y": 1950,
+   "reg": "LP97",
+   "r": "R659131",
+   "c": "Twentieth Century-Fox Film Corporation (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "WALK SOFTLY, STRANGER",
+   "y": 1949,
+   "reg": "LP414",
+   "r": "R656587",
+   "c": "RKO General, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "WHERE THE SIDEWALK ENDS",
+   "y": 1950,
+   "reg": "LP230",
+   "r": "R668844",
+   "c": "Twentieth Century-Fox Film Corporation (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "WHIRLPOOL",
+   "y": 1950,
+   "reg": "L2940",
+   "r": "R657310",
+   "c": "Twentieth Century-Fox Film Corporation (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "WINCHESTER '73",
+   "y": 1950,
+   "reg": "LP182",
+   "r": "R673607",
+   "c": "Universal City Studios, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "WOMAN IN HIDING",
+   "y": 1950,
+   "reg": "LP23",
+   "r": "R673609",
+   "c": "Universal City Studios, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "WOMEN FROM HEADQUARTERS",
+   "y": 1950,
+   "reg": "LP107",
+   "r": "R665670",
+   "c": "Repix, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "DOG COLLARED",
+   "y": 1951,
+   "reg": "MP802",
+   "r": "R656673",
+   "c": "Warner Brothers, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr",
+   "term": 1949
+  },
+  {
+   "t": "HOME MADE HOME",
+   "y": 1950,
+   "reg": "LP864",
+   "r": "R667151",
+   "c": "Walt Disney Productions (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "KATIE DID IT",
+   "y": 1951,
+   "reg": "LP873",
+   "r": "R680862",
+   "c": "Universal City Studios, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr",
+   "term": 1950
+  },
+  {
+   "t": "UNDER THE GUN",
+   "y": 1950,
+   "reg": "LP698",
+   "r": "R680858",
+   "c": "Universal City Studios, Inc. (PWH)",
+   "vol": "1977motionpictur3311213libr"
+  },
+  {
+   "t": "THE FILE ON THELMA JORDAN",
+   "y": 1949,
+   "reg": "L2455",
+   "r": "R638187",
+   "c": "Paramount Pictures Corporation (PWH)",
+   "vol": "1976motionpictur3301213libr"
+  },
+  {
+   "t": "ARROWSMITH",
+   "y": 1932,
+   "reg": "L2812",
+   "r": "R235356",
+   "c": "Howard Productions, Inc. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "rl": 11,
+   "tmdb": 84298
+  },
+  {
+   "t": "DR. JEKYLL AND MR. HYDE",
+   "y": 1932,
+   "reg": "L2738",
+   "r": "R228894",
+   "c": "Loew's, Inc. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "rl": 11,
+   "tmdb": 3019
+  },
+  {
+   "t": "MATA HARI",
+   "y": 1932,
+   "reg": "L2758",
+   "r": "R229201",
+   "c": "Loew's, Inc. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "rl": 10,
+   "tmdb": 35545
+  }
+ ]
+}

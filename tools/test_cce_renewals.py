@@ -2,11 +2,16 @@
 """The Catalog of Copyright Entries renewal table: films renewed in print are
 found; the public-domain canon (never renewed) is not; the parser reads both
 the 1950s section format and the 1970s interleaved one."""
+import datetime as dt
+import re
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import corroborate_copyright as C
 import fetch_cce_renewals as F
+import audit_rights as A
+import takedown_lib as T
+from us_date import us_today
 
 RENEWED = [("Frankenstein", 1931), ("The Invisible Man", 1933), ("Bride of Frankenstein", 1935),
            ("All Quiet on the Western Front", 1930), ("Flash Gordon", 1936), ("Batman", 1943), ("Jungle Jim", 1937),
@@ -175,6 +180,135 @@ if not C.cce_chapter("Batman", "", 1, 1943):
     bad.append("a chapter on record must be found by its number")
 if C.cce_chapter("Batman", "The bat's cave", 2, 1943) or C.cce_chapter("Flash Gordon", "The electrical brain", 1, 1943):
     bad.append("a chapter not on record must not be claimed")
+
+# A damaged "a" before "photoplay" ("2", "a2", "&") left the whole description in
+# the title, so "Up for Murder" and "Dude Ranch" (both 1931) were served as free.
+GARBLED = """
+UP FOR MURDER, a2 photoplay in seven
+reels by Universal Pictures Corp.
+\u00a9 27May31; LP2256. Universal Pic-
+tures Co., Inc. (PWH); 20May59;
+R236907.
+
+DUDE RANCH, 2 photoplay in seven reels
+by Paramount Publix Corp.
+\u00a9 15May31; L2220. Emka, Ltd. (PWH);
+8Sep58; R221061.
+
+THE SAILOR TAKES A WIFE, @ Peetu ey
+in 10 reels by Loew's Inc. \u00a9 28Dec45;
+L13. Loew's Inc. (PWH); 5Jan73; R543210.
+"""
+got = {r["t"] for r in F.parse(GARBLED, "x")}
+if got != {"UP FOR MURDER", "DUDE RANCH", "THE SAILOR TAKES A WIFE"}:
+    bad.append(f"garbled: got {sorted(got)}")
+# The trim must not cut a title, or give a trailer's renewal to the film.
+for raw, want in (("LIGHTS, ACTION, LUCAS! in one reel b", "LIGHTS, ACTION, LUCAS!"),
+                  ("STARK MAD, announcement trailer in one reel by Warner Bros",
+                   "STARK MAD, announcement trailer in one reel by Warner Bros")):
+    if F.STUCK.sub("", raw) != want:
+        bad.append(f"trim {raw!r}: got {F.STUCK.sub('', raw)!r}")
+C._CCE = None
+# The last nine were read on the scanned page: the OCR text cannot be parsed.
+for t in ("Up for Murder", "Dude Ranch", "A Connecticut Yankee", "Border Law", "Dishonored", "Hash House Blues",
+          "Lawyer's Secret", "Soda Poppa", "Trader Hound", "Ambassador Bill", "Jazz Mad"):
+    if not C.cce_renewal(t, 1931):
+        bad.append(f"not found in the committed table: {t} 1931")
+
+# The claim lapses with the year in the United States, not on the runner's clock.
+for when, year in (("2027-01-01T07:59", 2026), ("2027-01-01T08:00", 2027)):
+    now = dt.datetime.fromisoformat(when + "+00:00")
+    if us_today(now).year != year:
+        bad.append(f"us_today at {when}Z: want {year}")
+# The "until" lines (episode takedowns) lapse on the same clock.
+real = T.us_today
+T.us_today = lambda: dt.date(2026, 12, 31)
+if not any(v.get("until") == 2027 for v in T.load().values()):
+    bad.append("a takedown until 2027 must still hold on December 31, 2026 in the US")
+T.us_today = real
+film = {"archiveID": "x", "title": "Dude Ranch", "year": 1931, "contentType": "feature-film",
+        "copyrightClaimEvidence": {"via": "renewal"}}
+for age_line, hidden in ((2026 - 95, True), (2027 - 95, False)):
+    A.PD_BY_AGE = age_line
+    if (A.bucket(film)[1] == "hide") != hidden:
+        bad.append(f"1931 film with a renewal, age line {age_line}: want hidden={hidden}")
+
+# 1950 sits on both sides: renewals filed in 1977 are only in print, those filed
+# from 1978 only online, so a 1950 film is asked both.
+import json, tempfile
+C._CCE = None
+film50 = lambda i, t, y=1950: {"archiveID": i, "title": t, "year": y, "contentType": "feature-film"}
+asked_online = [film50("printed", "Winchester '73"), film50("registered-before", "Winchester '73", 1951),
+                film50("online", "Only Online"), film50("neither", "No Such Renewal Anywhere")]
+# Stamped by the online check alone, as every 1950 title was.
+for it in asked_online:
+    it.update(copyrightChecked="2026-12-01", copyrightRule=C.RULE, copyrightCheckedFor=C._asked(it))
+keep = C.CATALOG, C.usco_search, C.wikidata_claims, C.office_answers_as_expected
+with tempfile.TemporaryDirectory() as tmp:
+    C.CATALOG = Path(tmp) / "catalog.json"
+    C.CATALOG.write_text(json.dumps({"items": asked_online}))
+    online = {"hit": {"registration_number": "RE0000000001", "type_of_work_to_english": "Motion Pictures",
+                      "title_concatenated": "Only Online", "registration_date": "1978-01-05"}}
+    C.usco_search = lambda t: [online] if t == "Only Online" else []
+    C.wikidata_claims = lambda q, i: {}
+    C.office_answers_as_expected = lambda: True
+    C.main()
+    after = {i["archiveID"]: i for i in json.loads(C.CATALOG.read_text())["items"]}
+C.CATALOG, C.usco_search, C.wikidata_claims, C.office_answers_as_expected = keep
+for i, want in (("printed", "Catalog of Copyright"), ("registered-before", "Catalog of Copyright"),
+                ("online", "Copyright Office renewal"), ("neither", None)):
+    via = (after[i].get("copyrightClaimEvidence") or {}).get("via", "")
+    if (want not in via) if want else via:
+        bad.append(f"1950 film {i}: want {want}, got {via!r}")
+if C.targets([after["neither"]], dt.date.today()):
+    bad.append("a 1950 title with no claim must not be asked again the same day")
+
+# A claim lapses by the year its own entry prints, not the year on the upload:
+# Ride Him, Bosko is dated 1932 and was published in January 1933.
+for entry_year, upload_year, age_line, hidden in ((1933, 1932, 2028 - 95, True), (1933, 1932, 2029 - 95, False),
+                                                  (1949, 1950, 2045 - 95, False), (1949, 1950, 2044 - 95, True)):
+    A.PD_BY_AGE = age_line
+    it = {"archiveID": "x", "title": "T", "year": upload_year, "contentType": "animation",
+          "copyrightClaimEvidence": {"via": "renewal", "year": entry_year}}
+    if (A.bucket(it)[1] == "hide") != hidden:
+        bad.append(f"entry {entry_year}, upload {upload_year}, age line {age_line}: want hidden={hidden}")
+
+# Candidates read in the entry itself (2026-12-24): found, under the year the
+# entry gives, and the ones read and refused are cleared for their own upload only.
+C._CCE = None
+for t, y, term in (("Business and Pleasure", 1932, 1931), ("Ride Him, Bosko", 1932, 1933), ("The Green Hornet", 1940, 1939),
+                   ("Cat-Tastrophy", 1949, 1947), ("Dog Collared", 1951, 1949), ("Harvey", 1950, 1950),
+                   ("Mystery at the Burlesque", 1949, 1949), ("Frankenstein's Cat", 1942, 1942)):
+    got = (C.cce_renewal(t, y) or {}).get("year")
+    if got != term:
+        bad.append(f"read entry {t} {y}: term year {got}, want {term}")
+for t, y in (("The Dark Hour", 1936), ("War Dogs", 1942), ("Madame Bovary", 1947)):
+    if C.cce_renewal(t, y, 70, "feature-film"):
+        bad.append(f"refused candidate matched: {t} {y}")
+for i in ("65944-breakthrough-vwr", "campeon-a-la-fuerza-1950", "0812_County_Fair_Livestock_Judging_stock_shots_00_25_11_00"):
+    if i not in A.copyright_overrides():
+        bad.append(f"a wrong match is not cleared: {i}")
+
+# A claim stored before evidence carried a year prints it in `via`. It may hold
+# longer than the upload's year, never shorter: singapore-sue-1931 is (1932).
+for entry_year, upload_year, age_line, hidden in ((1932, 1931, 2027 - 95, True), (1932, 1931, 2028 - 95, False),
+                                                  (1931, 1932, 2027 - 95, True)):
+    A.PD_BY_AGE = age_line
+    it = {"archiveID": "x", "title": "T", "year": upload_year, "contentType": "animation",
+          "copyrightClaimEvidence": {"via": f"Catalog of Copyright Entries: renewal R1 of LP1 ({entry_year})"}}
+    if (A.bucket(it)[1] == "hide") != hidden:
+        bad.append(f"stored claim {entry_year}, upload {upload_year}, age line {age_line}: want hidden={hidden}")
+
+# An entry with no readable registration number cites the renewal alone, and a
+# claim stored as "of  (year)" is rewritten the same way.
+for t, y in (("Hic-Cups The Champ", 1932), ("All's Well That Ends Well", 1940), ("The Inheritance", 1947)):
+    via = (C.cce_renewal(t, y) or {}).get("via", "")
+    if re.search(r"renewal \S+ of", via) or not A._PRINTED_YEAR.search(via):
+        bad.append(f"evidence line for {t}: {via!r}")
+stored = [{"copyrightClaimEvidence": {"via": "Catalog of Copyright Entries: renewal R239387 of  (1932)"}}, {}]
+if C.tidy_claims(stored) != 1 or C.tidy_claims(stored) or \
+        stored[0]["copyrightClaimEvidence"]["via"] != "Catalog of Copyright Entries: renewal R239387 (1932)":
+    bad.append(f"a stored line is not tidied once: {stored[0]}")
 
 for b in bad:
     print("FAIL", b)

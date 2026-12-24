@@ -35,7 +35,37 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The app builds need the app's own files. A change to the Studio suite or its harnesses
+  # alone still runs `studio` below, but not these three builds. Any doubt builds.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      app: ${{ steps.diff.outputs.app }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2     # a pull request's merge commit and its base
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base=""
+          case "$EVENT" in
+            pull_request) base='HEAD^1' ;;
+            push) git fetch -q --depth=1 origin "$BEFORE" && base="$BEFORE" || true ;;
+          esac
+          app=true
+          # The last three are bundled by the project from outside ArchiveWatch/.
+          if [ -n "$base" ] && changed=$(git -c core.quotePath=false diff --name-only --no-renames "$base" HEAD) && [ -n "$changed" ]; then
+            grep -qE '^(ArchiveWatch/|AppVersion\.xcconfig$|\.github/workflows/apple-check\.yml$|featured\.json$|docs/taxonomy/collections\.json$|shared/editorial/collection_metadata\.json$)' <<<"$changed" || app=false
+          fi
+          echo "app=$app" >> "$GITHUB_OUTPUT"
+
   apple:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.app != 'false' }}
     uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-apple-check.yml@main
     with:
       project: "ArchiveWatch/ArchiveWatch.xcodeproj"

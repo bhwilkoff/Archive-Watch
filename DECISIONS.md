@@ -649,3 +649,72 @@ launch push over Home; here a cold `archivewatch://item/` left Home's anchor foc
 12.3 s. Every launch route (`IntentInbox`, `AW_START_ITEM`/`TAB`/`MODE`, `AW_OPEN_COLLECTION`) now waits for
 `shellReady`, set by the host's `viewDidAppear`, and Detail has its own anchor (Play at 3.6 to 3.8 s). The host still
 forwards the whole environment: the push was the cause, and the app's SwiftData container and objects ride in it.
+
+---
+
+## 200 — Films arriving on January 1 are listed from copyright records, and open on US time
+*Date: 2026-12-24*
+
+`archivewatch.org/1931/` lists the films that enter the US public domain on January 1, 2027 (WEB-DESIGN 3.2b). A film is
+on it only when TMDb releases it in 1931 **and** its US copyright renewal gives 1931, or Duke Law's or Copyright Lately's
+published list names it. The age line in every pipeline tool now turns over at midnight Pacific (`tools/us_date.py`),
+not on the runner's UTC clock.
+
+**Why**: TMDb alone dates 1,936 films to 1931, most of them foreign or undocumented, and its year is sometimes the wrong
+one (Cimarron is © 1930, The Right of Way opened in 1932). The renewal is a US government record of the year, so a reader
+who doubts a film can look it up. And in UTC the new year starts at 5 p.m. Pacific on December 31: a publish that evening
+would have released the whole class while it was still under copyright.
+
+**How to apply**:
+- Next year, in December: write `shared/editorial/arriving_lists.json` for the new class, run
+  `tools/build_arriving.py --year <class> --catalog <fresh catalog>`, and read what it leaves out. Nothing in CI builds it.
+- Never put an upload's id in `arriving.json`; it is public. `ready` says only that a copy exists.
+- `date.today().year - 95` is wrong in any rights rule. Use `us_today()`.
+- On January 1 nothing needs a hand: `publish-db` runs at 12:10 AM Pacific, the rights audit lifts the claims
+  (Decision 151), the deploy after it adds Watch now, and `discover-content` asks archive.org for the films without a
+  copy, once each and again every 30 days. Rehearsed on 2026-12-24 with the clock moved: all 50 films with a copy opened.
+- A hidden film leaves the site, so build the list after a rights pass, not before one: the first list left out the films
+  still playing that day. It reads `cce_renewals_by_hand.json` too. Two exceptions are written by hand: a renewal row
+  names its `tmdb` film when TMDb dates the release the year after the copyright, and `not_on_tmdb` lists a film TMDb has
+  no record of when a copy is in hand. Rehearsed again the same day: all 66 films with a copy opened.
+
+---
+
+## 201 — A 1950 renewal is asked of print and online, and a claim lapses by its entry's own year
+*Date: 2026-12-24*
+
+A film of 1950 or 1951 is looked up in the printed Catalog of Copyright Entries as well as the Copyright Office's online
+records. A printed claim carries the year its entry gives, and `audit_rights` lifts it by that year, not the upload's.
+The 195 candidates left by the 1931 pass were read: 187 are recorded in `cce_renewals_by_hand.json`, 8 are not and stay
+in `tools/renewal_candidates.csv` with the reason.
+
+**Why**: the online records begin with renewals filed in 1978, and many 1950 films were renewed in 1977, so they read
+as free. An upload's year is often one off the entry's: Ride Him, Bosko is dated 1932 and was published in 1933, so the
+upload's year would have released it a year early. A claim stored before this carries no year field; the one printed in
+its `via` can only extend it.
+
+**How to apply**:
+- A candidate is confirmed only when the entry's title, year, and claimant are that film. Read the page image where the
+  text damaged a date or number.
+- `term` on a hand-read row is the year the term runs from when it is earlier than the entry's date (a notice year, or a
+  foreign first release).
+- A wrong match goes in `copyright_evidence_overrides.json`.
+- UTC New Year is 4 p.m. Pacific. `tools/us_date.py` holds the line.
+
+
+---
+
+## 202 — A named list does not outrank the printed entry, and a read entry holds its film
+*Date: 2026-12-24*
+
+Arrowsmith, Dr. Jekyll and Mr. Hyde, and Mata Hari left `/1931/`. Their printed entries are 16, 5, and 14 January 1932,
+renewed in 1959, so they are held through 2027. `build_arriving.py` drops a list-only film whose renewal entry is the
+year after the class, and `audit_rights` holds any film a person's row names (`"tmdb"` in `cce_renewals_by_hand.json`)
+for that entry's term, with or without stored claim evidence.
+
+**Why**: the lists date a film by its premiere, and all three opened in December 1931. The claim evidence alone would not
+hold a new upload: `corroborate_copyright` asks only about titles past the age line, so a 1931 upload added after January 1
+is never asked.
+
+**How to apply**: when a film's own entry gives a later year than its release, read it on the page and add a row with
+`tmdb`. Do not delete the film from the named lists; they record what those pages say.

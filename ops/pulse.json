@@ -7,8 +7,7 @@
    "version": "1.52.23",
    "live": "1.52.23",
    "repoVersion": "1.52.27",
-   "repoBuild": "2254",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution"
+   "repoBuild": "2254"
   },
   {
    "store": "App Store",
@@ -17,8 +16,7 @@
    "version": "1.52.23",
    "live": "1.52.23",
    "repoVersion": "1.52.27",
-   "repoBuild": "2254",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution"
+   "repoBuild": "2254"
   },
   {
    "store": "App Store",
@@ -27,8 +25,7 @@
    "version": "1.52.23",
    "live": "1.52.23",
    "repoVersion": "1.52.27",
-   "repoBuild": "2254",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution"
+   "repoBuild": "2254"
   },
   {
    "store": "Google Play",
@@ -36,8 +33,7 @@
    "state": "COMPLETED",
    "version": "1.52.23",
    "live": "1.52.23",
-   "build": "75",
-   "url": "https://play.google.com/console/developers/app/com.archivewatch.app"
+   "build": "75"
   },
   {
    "store": "Google Play",
@@ -45,8 +41,7 @@
    "state": "DRAFT",
    "version": null,
    "live": null,
-   "build": "",
-   "url": "https://play.google.com/console/developers/app/com.archivewatch.app"
+   "build": ""
   },
   {
    "store": "Google Play",
@@ -54,8 +49,7 @@
    "state": "COMPLETED",
    "version": "1.52.23",
    "live": "1.52.23",
-   "build": "75",
-   "url": "https://play.google.com/console/developers/app/com.archivewatch.app"
+   "build": "75"
   },
   {
    "store": "Amazon Appstore",
@@ -64,7 +58,6 @@
    "version": "vc75",
    "since": "2026-09-10",
    "note": "Live and in-review versions are read from the Amazon submission API. Installs come from the sales report — every free install is a $0.00 Charge row. Device coverage went 38 -> 91 with the minSdk 23 build (Decision 115).",
-   "url": "https://developer.amazon.com/apps-and-games/console/apps/list.html",
    "api": "vitals",
    "route": "version read from the submission API; installs from the sales report",
    "manual": true,
@@ -93,7 +86,6 @@
    "version": null,
    "since": null,
    "note": "Package builds; a Seller Lounge account is the owner step.",
-   "url": "https://seller.lgappstv.com/",
    "api": null,
    "route": "declared by hand — no API",
    "manual": true
@@ -105,7 +97,6 @@
    "version": "1.45.10",
    "since": "2026-10-03",
    "note": "Submitted 2026-10-03 to TV Seller Office certification (app 3202610049114, Public Seller, US; 45 model groups 2022-2026). Samsung certifies by hand, ~1-2 weeks, possibly several cycles. Set LIVE here when the Seller Office says it is published.",
-   "url": "https://seller.samsungapps.com/",
    "api": null,
    "route": "declared by hand — no API",
    "manual": true
@@ -114,8 +105,8 @@
    "store": "Web (PWA)",
    "platform": "archivewatch.org",
    "state": "LIVE",
-   "version": "19b9aa8",
-   "since": "2026-12-24T15:37:47Z",
+   "version": "e732734",
+   "since": "2026-12-24T21:41:08Z",
    "note": "Ships on every Pages deploy; the version is the deploy's commit, read from GitHub.",
    "url": "https://archivewatch.org",
    "api": null,
@@ -137,7 +128,7 @@
    "store": "Google Play",
    "average": 4.27,
    "count": null,
-   "via": "Play's daily export to 2026-12-21",
+   "via": "Play's daily export to 2026-12-22",
    "url": "https://play.google.com/store/apps/details?id=com.archivewatch.app"
   }
  ],
@@ -148,13 +139,9 @@
    "rating": 5,
    "title": "",
    "body": "🙏",
-   "author": "Hans-Joachim Herrgott",
-   "territory": "DE",
    "date": "2026-12-21T15:53:04+00:00",
    "responded": true,
-   "device": "malachite",
-   "appVersion": "1.49.0",
-   "url": "https://play.google.com/console/developers/app/com.archivewatch.app/user-feedback"
+   "appVersion": "1.49.0"
   },
   {
    "store": "Google Play",
@@ -162,13 +149,9 @@
    "rating": 5,
    "title": "",
    "body": "I love it🥰",
-   "author": "Phương Nguyễn",
-   "territory": "VI",
    "date": "2026-12-20T15:04:23+00:00",
    "responded": true,
-   "device": "a32",
-   "appVersion": "1.49.0",
-   "url": "https://play.google.com/console/developers/app/com.archivewatch.app/user-feedback"
+   "appVersion": "1.49.0"
   },
   {
    "store": "App Store",
@@ -176,11 +159,8 @@
    "rating": 5,
    "title": "Amazing!! The best app ever!",
    "body": "I don’t usually review anything but this is amazing so I have to.I very much enjoy old films especially those old Hercules ones and westerns( you should watch Hercules unchained it is a masterpiece) and this has like almost all of them! Also no ads which is IMPOSSIBLE to find an app with no ads. And my last two reasons why this is the best app ever: one, I don’t need to make an account so that is amazing on its own and second this basically cured my doom scrolling, Instead of scrolling whenever I have free time I play one of the movies on my playlists or have the app select me a random old commercial( that is one of my favorite features) so yeah that is why this is the best app ever!",
-   "author": "An-AppStore-user",
-   "territory": "USA",
    "date": "2026-12-20T11:21:13-08:00",
-   "responded": true,
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews"
+   "responded": true
   },
   {
    "store": "Google Play",
@@ -188,13 +168,9 @@
    "rating": 5,
    "title": "",
    "body": "The G.O.AT. Mind Blown Massive Library!",
-   "author": "Eleanor Hatfield",
-   "territory": "EN",
    "date": "2026-12-10T14:17:24+00:00",
    "responded": true,
-   "device": "SEI800ESTL",
-   "appVersion": "1.47.31",
-   "url": "https://play.google.com/console/developers/app/com.archivewatch.app/user-feedback"
+   "appVersion": "1.47.31"
   },
   {
    "store": "Google Play",
@@ -202,13 +178,9 @@
    "rating": 4,
    "title": "",
    "body": "Surprisingly good. Definitely worth a look.",
-   "author": "Roma",
-   "territory": "EN",
    "date": "2026-12-08T11:45:32+00:00",
    "responded": true,
-   "device": "XNA",
-   "appVersion": "1.47.31",
-   "url": "https://play.google.com/console/developers/app/com.archivewatch.app/user-feedback"
+   "appVersion": "1.47.31"
   },
   {
    "store": "App Store",
@@ -216,11 +188,8 @@
    "rating": 5,
    "title": "Apple TV",
    "body": "Thank you! I’m a classic movies fan and this app has made my Apple TV experience much, much better.",
-   "author": "Mealsotoo22222222",
-   "territory": "USA",
    "date": "2026-10-28T02:43:42-07:00",
-   "responded": true,
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews"
+   "responded": true
   },
   {
    "store": "App Store",
@@ -228,11 +197,8 @@
    "rating": 5,
    "title": "Excellent",
    "body": "I have explored the Archive with a browser occasionally over several years. Last week, I found your app for iPhone. I now have dark circles under my eyes. I can't watch it all at once but I am trying to with the vintage classic cartoons. (Some cartoon studios lost their copyrights for various reasons.) The app itself is excellent. Its small size puts other streaming apps to shame. The only improvement I can suggest is to reorganize the More menu for identifying serial episodes with a numerical index. For example, Spy Smasher (1942) series. I am currently watching the Anderson's UFO (1969) series of 26 episodes at 50 minutes each. I am going by whatever default sort but only seeing file type and size. Sorting options would help. Even an artificial index would be an improvement. I collected Buck Rogers (1939), and have a list of hundreds of vintage animations. Pat Sullivan's Felix the Cat series, and Mutt & Jeff series. Burt Gillett's Molly-Moo Cow series. Ted Eshbaugh's Goofy Goat (1931) series, and The Abominable Snowman. Harman & Ising's Bosko series from Looney Tunes. Van Beuren's Cubby Bear series, and the original Tom & Jerry series (two optimistic guys during the Depression).…",
-   "author": "jollyoldsaintnickname2",
-   "territory": "USA",
    "date": "2026-10-15T18:28:43-07:00",
-   "responded": true,
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews"
+   "responded": true
   },
   {
    "store": "Google Play",
@@ -240,13 +206,9 @@
    "rating": 5,
    "title": "",
    "body": "this app is a really good way to view films from the Archive. it's a simple design but that it actually a plus for it. I like playing stuff, while I listen to something else, like educational podcasts, or old radio shows. great for media preservation and I greatly thank the person or people that work on this, for seemingly free. preserve our history before ignorance burns it all away. they used to burn film reels after showing long enough, to save space. Dr who episodes have been lost that way",
-   "author": "Tommy Morris",
-   "territory": "EN",
    "date": "2026-10-08T15:13:04+00:00",
    "responded": true,
-   "device": "SHK",
-   "appVersion": "1.43.0",
-   "url": "https://play.google.com/console/developers/app/com.archivewatch.app/user-feedback"
+   "appVersion": "1.43.0"
   },
   {
    "store": "Google Play",
@@ -254,13 +216,9 @@
    "rating": 5,
    "title": "",
    "body": "what a beautiful app thank you so",
-   "author": "Jim Minder",
-   "territory": "EN",
    "date": "2026-09-17T15:42:57+00:00",
    "responded": true,
-   "device": "fogo",
-   "appVersion": "1.42.96",
-   "url": "https://play.google.com/console/developers/app/com.archivewatch.app/user-feedback"
+   "appVersion": "1.42.96"
   },
   {
    "store": "App Store",
@@ -268,11 +226,8 @@
    "rating": 5,
    "title": "Amazing app for classics",
    "body": "Great user experience and love the collection!",
-   "author": "hunterrams",
-   "territory": "USA",
    "date": "2026-09-11T08:03:01-07:00",
-   "responded": true,
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews"
+   "responded": true
   },
   {
    "store": "App Store",
@@ -280,11 +235,8 @@
    "rating": 5,
    "title": "Incredible App!!! 5 STARS!!!!!",
    "body": "This is my new favorite app! Very easy to browse and stream content from archive.org. Best of all, no ads whatsoever!!!! Please keep it that way. Thank you so much for developing this and releasing it for iOS and macOS. I can use it on all my devices iPhone, iPad & MacBook.",
-   "author": "JMenkin",
-   "territory": "USA",
    "date": "2026-09-10T18:06:39-07:00",
-   "responded": true,
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews"
+   "responded": true
   },
   {
    "store": "App Store",
@@ -292,11 +244,8 @@
    "rating": 5,
    "title": "I’ve always wanted this!",
    "body": "Works really well. Interface is intuitive and the feature set is absolutely bonkers. Curated channels? Random modes? A clip editor for sharing? Direct link to donate and support archive.org?? Unreal!! I’ve been wanting to make something like this for a long time. Before attempting to tackle this with AI (I have a life outside development lol) I figured I’d search again for something someone already made, and here it is. Thank you.",
-   "author": "Denzel_Denzel",
-   "territory": "USA",
    "date": "2026-09-07T09:22:24-07:00",
-   "responded": true,
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews"
+   "responded": true
   },
   {
    "store": "App Store",
@@ -304,11 +253,8 @@
    "rating": 5,
    "title": "A perfect way to explore vintage videos",
    "body": "Having an interface to browse internet archive videos via Apple TV is amazing. There is so much content to check out.",
-   "author": "shuffleman",
-   "territory": "USA",
    "date": "2026-09-03T12:13:10-07:00",
-   "responded": true,
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews"
+   "responded": true
   },
   {
    "store": "App Store",
@@ -316,11 +262,8 @@
    "rating": 5,
    "title": "EXCELLENT!",
    "body": "For Archive viewers, this is SO Much easier to find flicks and tv shows on archive, org compare to the regular search. Well done! Let us know in the website announcement if you need beta testers.",
-   "author": "nomorelandmines",
-   "territory": "USA",
    "date": "2026-09-03T11:24:09-07:00",
-   "responded": true,
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews"
+   "responded": true
   },
   {
    "store": "App Store",
@@ -328,11 +271,8 @@
    "rating": 2,
    "title": "Broken",
    "body": "Latest update will not play any films.",
-   "author": "JOMIDI3",
-   "territory": "USA",
    "date": "2026-08-16T08:02:17-07:00",
-   "responded": true,
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews"
+   "responded": true
   }
  ],
  "mentions": [
@@ -506,6 +446,36 @@
  "social": {
   "posts": [
    {
+    "at": "2026-12-24T20:34:17.885924+00:00",
+    "platform": "bluesky",
+    "title": "Why Change Your Wife?",
+    "id": "Why_Change_Your_Wife",
+    "slot": "now-showing",
+    "format": "video",
+    "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5gwl663sw2i",
+    "likes": null,
+    "reposts": null,
+    "replies": null,
+    "views": null,
+    "window": null,
+    "live": true
+   },
+   {
+    "at": "2026-12-24T20:34:17.885924+00:00",
+    "platform": "mastodon",
+    "title": "Why Change Your Wife?",
+    "id": "Why_Change_Your_Wife",
+    "slot": "now-showing",
+    "format": "video",
+    "url": "https://mastodon.social/@archivewatch/117843196440585543",
+    "likes": null,
+    "reposts": null,
+    "replies": null,
+    "views": null,
+    "window": null,
+    "live": true
+   },
+   {
     "at": "2026-12-24T03:11:08.873804+00:00",
     "platform": "bluesky",
     "title": "The Tender Game",
@@ -528,11 +498,11 @@
     "slot": "double-bill",
     "format": "video",
     "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5efs7hhea2b",
-    "likes": null,
-    "reposts": null,
-    "replies": null,
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
     "views": null,
-    "window": null,
+    "window": "24h",
     "live": true
    },
    {
@@ -543,11 +513,11 @@
     "slot": "double-bill",
     "format": "video",
     "url": "https://mastodon.social/@archivewatch/117837512050403069",
-    "likes": null,
-    "reposts": null,
-    "replies": null,
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
     "views": null,
-    "window": null,
+    "window": "24h",
     "live": true
    },
    {
@@ -757,7 +727,7 @@
     "reposts": 0,
     "replies": 0,
     "views": null,
-    "window": "24h",
+    "window": "7d",
     "live": true
    },
    {
@@ -772,7 +742,7 @@
     "reposts": 0,
     "replies": 0,
     "views": null,
-    "window": "24h",
+    "window": "7d",
     "live": true
    },
    {
@@ -2274,54 +2244,24 @@
     "views": null,
     "window": null,
     "live": null
-   },
-   {
-    "at": "2026-11-29T03:44:51.616008+00:00",
-    "platform": "bluesky",
-    "title": "African School",
-    "id": "rpafricanschool",
-    "slot": "from-the-vaults",
-    "format": "video",
-    "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3gcj5aemo2r",
-    "likes": 0,
-    "reposts": 0,
-    "replies": 0,
-    "views": null,
-    "window": "7d",
-    "live": true
-   },
-   {
-    "at": "2026-11-28T22:12:48.329930+00:00",
-    "platform": "bluesky",
-    "title": "Little Brown Jug",
-    "id": "LittleBrownJug1948",
-    "slot": "now-showing",
-    "format": "video",
-    "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n3fpxfv4ct2e",
-    "likes": 0,
-    "reposts": 0,
-    "replies": 0,
-    "views": null,
-    "window": "7d",
-    "live": true
    }
   ],
   "byPlatform": {
    "bluesky": {
-    "posts": 50,
+    "posts": 49,
     "likes": 3,
     "replies": 0,
     "reposts": 1,
     "views": 0,
-    "measured": 48
+    "measured": 47
    },
    "mastodon": {
-    "posts": 23,
+    "posts": 24,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
     "views": 0,
-    "measured": 22
+    "measured": 23
    },
    "threads": {
     "posts": 12,
@@ -2349,15 +2289,15 @@
    }
   },
   "totalPosts": 120,
-  "measured": 316,
+  "measured": 318,
   "reach": {
    "bluesky": {
     "followers": 59,
-    "posts": 213
+    "posts": 214
    },
    "mastodon": {
     "followers": 0,
-    "posts": 106
+    "posts": 107
    },
    "instagram": {
     "followers": 2,
@@ -2811,10 +2751,14 @@
    }
   },
   "playVitals": {
-   "crashRate": 0.00153,
+   "crashRate": 0.00079,
    "crashRateDays": 27,
-   "anrRate": 0.01373,
-   "anrRateDays": 27
+   "userPerceivedCrashRate": 0.00079,
+   "userPerceivedCrashRateDays": 27,
+   "anrRate": 0.01299,
+   "anrRateDays": 27,
+   "userPerceivedAnrRate": 0.01299,
+   "userPerceivedAnrRateDays": 27
   },
   "playCrashes": [
    {
@@ -2828,9 +2772,9 @@
     "lastBuild": "75",
     "api": "30-34",
     "stale": false,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/a6de15e9a91794d45b55e1a9282d0460/details",
     "fixedIn": null,
-    "ours": "at app.archivewatch.android.app.AppContainer$special$$inlined$-addInterceptor$1.intercept (AppContainer.java:1399)"
+    "ours": "at app.archivewatch.android.app.AppContainer$special$$inlined$-addInterceptor$1.intercept (AppContainer.java:1399)",
+    "id": "a6de15e9a91794d45b55e1a9282d0460"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2843,9 +2787,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/c9ce8c9e8bd9fc06bae51928ae95d080/details",
     "fixedIn": null,
-    "ours": "at app.archivewatch.android.MainActivity.dispatchKeyEvent (MainActivity.kt:114)"
+    "ours": "at app.archivewatch.android.MainActivity.dispatchKeyEvent (MainActivity.kt:114)",
+    "id": "c9ce8c9e8bd9fc06bae51928ae95d080"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2858,9 +2802,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/1be18b4e7de80a9f63e8af8824efe435/details",
     "fixedIn": null,
-    "ours": "at app.archivewatch.android.app.AppContainer$special$$inlined$-addInterceptor$1.intercept (AppContainer.java:1399)"
+    "ours": "at app.archivewatch.android.app.AppContainer$special$$inlined$-addInterceptor$1.intercept (AppContainer.java:1399)",
+    "id": "1be18b4e7de80a9f63e8af8824efe435"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2873,9 +2817,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/2508e2ae81cbc84f2269339a2da9988e/details",
     "fixedIn": null,
-    "ours": null
+    "ours": null,
+    "id": "2508e2ae81cbc84f2269339a2da9988e"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2888,9 +2832,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/303a7ab741ed5298e7787c9f2af735ad/details",
     "fixedIn": null,
-    "ours": null
+    "ours": null,
+    "id": "303a7ab741ed5298e7787c9f2af735ad"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2903,9 +2847,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/43f6b82efa6a716f9c5d2261ccb49d9e/details",
     "fixedIn": null,
-    "ours": null
+    "ours": null,
+    "id": "43f6b82efa6a716f9c5d2261ccb49d9e"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2918,9 +2862,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/4af787316dd1b3656ee068a19dd1840c/details",
     "fixedIn": null,
-    "ours": "at app.archivewatch.android.data.CatalogDatabase.queryRawOrThrow (CatalogDatabase.kt:1018)"
+    "ours": "at app.archivewatch.android.data.CatalogDatabase.queryRawOrThrow (CatalogDatabase.kt:1018)",
+    "id": "4af787316dd1b3656ee068a19dd1840c"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2933,9 +2877,9 @@
     "lastBuild": "74",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/55bde89164fa87656e1fd5e338491619/details",
     "fixedIn": null,
-    "ours": "at app.archivewatch.android.MainActivity.onCreate (MainActivity.kt:34)"
+    "ours": "at app.archivewatch.android.MainActivity.onCreate (MainActivity.kt:34)",
+    "id": "55bde89164fa87656e1fd5e338491619"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2948,9 +2892,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/5d1560d80fc49d4295f2d79eccc8fa3c/details",
     "fixedIn": null,
-    "ours": null
+    "ours": null,
+    "id": "5d1560d80fc49d4295f2d79eccc8fa3c"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2963,9 +2907,9 @@
     "lastBuild": "75",
     "api": "34-34",
     "stale": false,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/734938bfc3e0714b4ed0a49c755daa40/details",
     "fixedIn": null,
-    "ours": "at app.archivewatch.android.app.AppContainer$special$$inlined$-addInterceptor$1.intercept (AppContainer.java:1399)"
+    "ours": "at app.archivewatch.android.app.AppContainer$special$$inlined$-addInterceptor$1.intercept (AppContainer.java:1399)",
+    "id": "734938bfc3e0714b4ed0a49c755daa40"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2978,9 +2922,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/77ab9379c189e1d1f1584dafff35bc93/details",
     "fixedIn": null,
-    "ours": "at app.archivewatch.android.data.CatalogDatabase.queryRawOrThrow (CatalogDatabase.kt:1018)"
+    "ours": "at app.archivewatch.android.data.CatalogDatabase.queryRawOrThrow (CatalogDatabase.kt:1018)",
+    "id": "77ab9379c189e1d1f1584dafff35bc93"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -2993,9 +2937,9 @@
     "lastBuild": "73",
     "api": "30-30",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/7cbba910871ceb09a91c56a3d260951e/details",
     "fixedIn": null,
-    "ours": null
+    "ours": null,
+    "id": "7cbba910871ceb09a91c56a3d260951e"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -3008,9 +2952,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/9286463427f2629180d0869dcc01e099/details",
     "fixedIn": null,
-    "ours": null
+    "ours": null,
+    "id": "9286463427f2629180d0869dcc01e099"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -3023,9 +2967,9 @@
     "lastBuild": "75",
     "api": "34-34",
     "stale": false,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/a84dd6decaa4b9d12d97af7c5eab4f3b/details",
     "fixedIn": null,
-    "ours": "at app.archivewatch.android.ui.tv.TvSearchScreenKt.TvChipFlow$lambda$0 (TvSearchScreen.kt:1080)"
+    "ours": "at app.archivewatch.android.ui.tv.TvSearchScreenKt.TvChipFlow$lambda$0 (TvSearchScreen.kt:1080)",
+    "id": "a84dd6decaa4b9d12d97af7c5eab4f3b"
    },
    {
     "type": "CRASH",
@@ -3038,9 +2982,9 @@
     "lastBuild": "70",
     "api": "33-33",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/a95b0dbc314f4922ebbb13c0d0480aa0/details",
     "fixedIn": null,
-    "ours": "Exception android.database.SQLException: · at app.archivewatch.android.data.CatalogDatabase.queryRawOrThrow (CatalogDatabase.kt:1004)"
+    "ours": "Exception android.database.SQLException: · at app.archivewatch.android.data.CatalogDatabase.queryRawOrThrow (CatalogDatabase.kt:1004)",
+    "id": "a95b0dbc314f4922ebbb13c0d0480aa0"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -3053,9 +2997,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/af00e60e2191af0672c1c3dc2d9ee6a6/details",
     "fixedIn": null,
-    "ours": null
+    "ours": null,
+    "id": "af00e60e2191af0672c1c3dc2d9ee6a6"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -3068,9 +3012,9 @@
     "lastBuild": "74",
     "api": "30-30",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/b158315b114caf97b7a13fa0f3a9600d/details",
     "fixedIn": null,
-    "ours": "at app.archivewatch.android.data.CatalogDatabase.queryRawOrThrow (CatalogDatabase.kt:1018)"
+    "ours": "at app.archivewatch.android.data.CatalogDatabase.queryRawOrThrow (CatalogDatabase.kt:1018)",
+    "id": "b158315b114caf97b7a13fa0f3a9600d"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -3083,9 +3027,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/b6aa56e9c5add707adcc8ba8fa63fdf1/details",
     "fixedIn": null,
-    "ours": null
+    "ours": null,
+    "id": "b6aa56e9c5add707adcc8ba8fa63fdf1"
    },
    {
     "type": "CRASH",
@@ -3098,9 +3042,9 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/bcf8b4ca7a202d1ff20aef792767e7b9/details",
     "fixedIn": null,
-    "ours": null
+    "ours": null,
+    "id": "bcf8b4ca7a202d1ff20aef792767e7b9"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -3113,18 +3057,14 @@
     "lastBuild": "73",
     "api": "34-34",
     "stale": true,
-    "url": "https://play.google.com/console/developers/7973176709446146294/app/4975776198955106385/vitals/crashes/bd9105844b12eac81154489a74d2d46e/details",
     "fixedIn": null,
-    "ours": null
+    "ours": null,
+    "id": "bd9105844b12eac81154489a74d2d46e"
    }
   ],
   "playLiveBuild": 75,
   "playUsers": {
    "daily": [
-    {
-     "date": "2026-11-26",
-     "users": 50.0
-    },
     {
      "date": "2026-11-27",
      "users": 60.0
@@ -3228,6 +3168,10 @@
     {
      "date": "2026-12-22",
      "users": 90.0
+    },
+    {
+     "date": "2026-12-23",
+     "users": 80.0
     }
    ],
    "byDimension": {
@@ -3236,21 +3180,22 @@
     },
     "versionCode": {
      "73": 1650.0,
-     "74": 320.0
+     "74": 320.0,
+     "75": 50.0
     },
     "apiLevel": {
      "36": 70.0,
      "37": 60.0
     },
     "deviceType": {
-     "PHONE": 1090.0
+     "PHONE": 1150.0
     },
     "deviceRamBucket": {
      "8192": 80.0,
      "4096": 60.0
     }
    },
-   "window": "2026-11-26..2026-12-23"
+   "window": "2026-11-27..2026-12-24"
   },
   "playInstalls": {
    "asOf": "2026-12-20",
@@ -3558,15 +3503,24 @@
    "monthsFound": [
     "2026-11",
     "2026-12"
+   ],
+   "columns": [
+    "Active Device Installs",
+    "Daily Device Installs",
+    "Daily Device Uninstalls",
+    "Daily Device Upgrades",
+    "Daily User Installs",
+    "Daily User Uninstalls",
+    "Date",
+    "Install events",
+    "Package name",
+    "Total User Installs",
+    "Uninstall events",
+    "Update events"
    ]
   },
   "playDaily": {
    "ratings": [
-    {
-     "date": "2026-10-23",
-     "daily": 0.0,
-     "total": 3.8333
-    },
     {
      "date": "2026-10-24",
      "daily": 0.0,
@@ -3861,6 +3815,11 @@
      "date": "2026-12-21",
      "daily": 5.0,
      "total": 4.2727
+    },
+    {
+     "date": "2026-12-22",
+     "daily": 0.0,
+     "total": 4.2727
     }
    ],
    "crashes": [
@@ -4138,9 +4097,14 @@
      "date": "2026-12-22",
      "crashes": 0,
      "anrs": 2
+    },
+    {
+     "date": "2026-12-23",
+     "crashes": 0,
+     "anrs": 1
     }
    ],
-   "asOf": "2026-12-22"
+   "asOf": "2026-12-23"
   },
   "playAcquisition": {
    "daily": [
@@ -4615,18 +4579,18 @@
       "distinctDevices"
      ],
      "dimensions": [
+      "deviceOS",
       "deviceName",
       "versionCode",
       "osVersion",
       "deviceType",
       "countryCode",
-      "deviceModel",
-      "deviceOS"
+      "deviceModel"
      ],
      "freshnessInfo": [
       {
        "aggregationPeriod": "HOURLY",
-       "latestDataTimestamp": "2026-12-24T13"
+       "latestDataTimestamp": "2026-12-24T19"
       },
       {
        "aggregationPeriod": "DAILY",
@@ -4638,13 +4602,46 @@
      "name": "anrMetricSet",
      "description": "App ANR (Application Not Responding) metrics",
      "metrics": [
-      "userPerceivedAnrRate28dUserWeighted",
-      "anrRate28dUserWeighted",
-      "anrCount",
       "userPerceivedAnrRate7dUserWeighted",
-      "userPerceivedAnrRate",
-      "anrRate",
+      "anrCount",
+      "anrRate28dUserWeighted",
+      "userPerceivedAnrRate28dUserWeighted",
+      "distinctDevices",
       "anrRate7dUserWeighted",
+      "anrRate",
+      "userPerceivedAnrRate"
+     ],
+     "dimensions": [
+      "versionCode",
+      "deviceName",
+      "deviceOS",
+      "deviceModel",
+      "countryCode",
+      "deviceType",
+      "osVersion"
+     ],
+     "freshnessInfo": [
+      {
+       "aggregationPeriod": "HOURLY",
+       "latestDataTimestamp": "2026-12-24T19"
+      },
+      {
+       "aggregationPeriod": "DAILY",
+       "latestDataTimestamp": "2026-12-23"
+      }
+     ]
+    },
+    "lmkMetricSet": {
+     "name": "lmkMetricSet",
+     "description": "Low Memory Killer metrics",
+     "metrics": [
+      "userPerceivedLmkRate7dUserWeighted",
+      "userPerceivedLmkRate",
+      "lmkRate",
+      "lmkRate7dUserWeighted",
+      "userPerceivedLmkRate28dUserWeighted",
+      "lmkRate28dUserWeighted",
+      "lmkCount",
       "distinctDevices"
      ],
      "dimensions": [
@@ -4659,40 +4656,7 @@
      "freshnessInfo": [
       {
        "aggregationPeriod": "HOURLY",
-       "latestDataTimestamp": "2026-12-24T13"
-      },
-      {
-       "aggregationPeriod": "DAILY",
-       "latestDataTimestamp": "2026-12-23"
-      }
-     ]
-    },
-    "lmkMetricSet": {
-     "name": "lmkMetricSet",
-     "description": "Low Memory Killer metrics",
-     "metrics": [
-      "userPerceivedLmkRate28dUserWeighted",
-      "lmkRate7dUserWeighted",
-      "lmkRate",
-      "userPerceivedLmkRate",
-      "userPerceivedLmkRate7dUserWeighted",
-      "distinctDevices",
-      "lmkCount",
-      "lmkRate28dUserWeighted"
-     ],
-     "dimensions": [
-      "versionCode",
-      "deviceName",
-      "deviceOS",
-      "deviceModel",
-      "countryCode",
-      "deviceType",
-      "osVersion"
-     ],
-     "freshnessInfo": [
-      {
-       "aggregationPeriod": "HOURLY",
-       "latestDataTimestamp": "2026-12-24T13"
+       "latestDataTimestamp": "2026-12-24T19"
       },
       {
        "aggregationPeriod": "DAILY",
@@ -4702,8 +4666,7 @@
     }
    },
    "empty": [],
-   "package": "com.archivewatch.app",
-   "console": "https://developer.amazon.com/reporting/console/apphealth/performance/applatency"
+   "package": "com.archivewatch.app"
   },
   "amazonInstalls": {
    "daily": [
@@ -4931,8 +4894,7 @@
    "transactionTypes": {
     "Charge": 90
    },
-   "readVia": "Appstore Sales Reporting API (free installs are $0.00 Charge rows)",
-   "console": "https://developer.amazon.com/apps-and-games/console/reports/download-center.html"
+   "readVia": "Appstore Sales Reporting API (free installs are $0.00 Charge rows)"
   },
   "amazonLive": {
    "liveVersionCode": 75,
@@ -4943,8 +4905,7 @@
     }
    ],
    "submissionInFlight": false,
-   "readVia": "a temporary edit, created and deleted",
-   "console": "https://developer.amazon.com/apps-and-games/console/apps/list.html"
+   "readVia": "a temporary edit, created and deleted"
   },
   "rokuEngagement": {
    "daily": [
@@ -6220,14 +6181,20 @@
     "App Health",
     "Viewership Summary"
    ],
-   "readVia": "Looker scheduled delivery -> Worker /ingest/roku (no Roku API exists)",
-   "console": "https://developer.roku.com/apps/analytics/engagement/881015"
+   "readVia": "Looker scheduled delivery -> Worker /ingest/roku (no Roku API exists)"
   },
   "issues": [
    {
+    "number": 63,
+    "title": "CI: a run is failing",
+    "url": "https://github.com/bhwilkoff/Archive-Watch/issues/63",
+    "updated": "2026-12-24T22:24:29Z",
+    "labels": [],
+    "external": false
+   },
+   {
     "number": 9,
     "title": "Removal case TD-X3SK08EX",
-    "author": "github-actions[bot]",
     "url": "https://github.com/bhwilkoff/Archive-Watch/issues/9",
     "updated": "2026-11-04T16:28:55Z",
     "labels": [],
@@ -6236,7 +6203,6 @@
    {
     "number": 8,
     "title": "Film problem:",
-    "author": "ashleybmua",
     "url": "https://github.com/bhwilkoff/Archive-Watch/issues/8",
     "updated": "2026-10-20T19:53:07Z",
     "labels": [
@@ -6247,7 +6213,6 @@
    {
     "number": 7,
     "title": "Film problem:",
-    "author": "djpeter84",
     "url": "https://github.com/bhwilkoff/Archive-Watch/issues/7",
     "updated": "2026-10-04T19:48:19Z",
     "labels": [
@@ -6259,31 +6224,27 @@
   "workflows": [
    {
     "severity": "SILENT",
-    "workflow": "Apple build check 0m, no yield line — cannot tell what it did"
+    "workflow": "Press page 0m, no yield line — cannot tell what it did"
    },
    {
     "severity": "SILENT",
-    "workflow": "Press page 1m, no yield line — cannot tell what it did"
+    "workflow": "Pulse 7m, no yield line — cannot tell what it did — but a manual run on 2026-12-24 SUCCEEDED, so this may already be fixed and awaiting its next scheduled run"
    },
    {
     "severity": "SILENT",
-    "workflow": "Pulse 11m, no yield line — cannot tell what it did"
+    "workflow": "Secrets check 1m, nothing reported — cannot tell what it did"
    },
    {
     "severity": "SILENT",
-    "workflow": "Secrets check 2m, nothing reported — cannot tell what it did"
-   },
-   {
-    "severity": "SILENT",
-    "workflow": "Takedown check 2m, no yield line — cannot tell what it did"
+    "workflow": "Takedown check 1m, no yield line — cannot tell what it did"
    }
   ],
   "catalog": {
    "schema": 18,
-   "items": 43274,
-   "playable": 42846,
-   "professionalArt": 11621,
-   "withBif": 10508,
+   "items": 43254,
+   "playable": 42826,
+   "professionalArt": 11606,
+   "withBif": 10497,
    "builtAt": null
   },
   "webUsage": {
@@ -6740,27 +6701,27 @@
     },
     {
      "date": "2026-12-24",
-     "views": 2177,
-     "visits": 599
+     "views": 3042,
+     "visits": 919
     }
    ],
-   "views28d": 147577,
-   "views7d": 39135,
-   "visits28d": 38071,
-   "visits7d": 10328,
+   "views28d": 148442,
+   "views7d": 40000,
+   "visits28d": 38391,
+   "visits7d": 10648,
    "byPath": {
-    "/item": 154103,
-    "/": 83735,
-    "/browse": 81351,
-    "/search": 31410,
-    "/series": 16171,
-    "/other": 13119,
-    "/channels": 5948,
-    "/library": 4153,
-    "/surprise": 3241,
+    "/item": 154421,
+    "/": 83958,
+    "/browse": 81488,
+    "/search": 31509,
+    "/series": 16197,
+    "/other": 13120,
+    "/channels": 5995,
+    "/library": 4160,
+    "/surprise": 3246,
     "/collections": 1790,
     "/collection": 1488,
-    "/about": 511
+    "/about": 512
    },
    "since": "2026-09-25",
    "splitFrom": "2026-09-10"
@@ -6770,67 +6731,83 @@
    "topPlayed": [
     {
      "id": "the-twilight-zone-1959-s-01-e-00-original-pilot@s1e01",
-     "count": 753
+     "count": 755,
+     "name": "The Twilight Zone: Where is Everybody?"
     },
     {
      "id": "the-twilight-zone-1959-s-01-e-00-original-pilot@s1e00",
-     "count": 369
+     "count": 371,
+     "name": "The Twilight Zone: Original Pilot"
     },
     {
      "id": "charlie_chaplin_film_fest",
-     "count": 199
+     "count": 199,
+     "name": "Charlie Chaplin Festival"
     },
     {
      "id": "the-twilight-zone-1959-s-01-e-00-original-pilot@s1e02",
-     "count": 189
+     "count": 190,
+     "name": "The Twilight Zone: One for the Angels"
     },
     {
      "id": "a-propos-de-nice_1930",
-     "count": 179
+     "count": 179,
+     "name": "À propos de Nice"
     },
     {
      "id": "his_girl_friday",
-     "count": 163
+     "count": 163,
+     "name": "His Girl Friday"
     },
     {
      "id": "suddenly",
-     "count": 153
+     "count": 153,
+     "name": "Suddenly"
     },
     {
      "id": "Sita1080pFLAC",
-     "count": 139
+     "count": 139,
+     "name": "Sita Sings the Blues"
     },
     {
      "id": "tarzans_revenge",
-     "count": 135
+     "count": 135,
+     "name": "Tarzan's Revenge"
     },
     {
      "id": "The_Little_Shop_of_Horrors.mpeg",
-     "count": 131
+     "count": 131,
+     "name": "The Little Shop of Horrors"
     },
     {
      "id": "ptp_the-ten-commandments_cecil-b-demille_blu-ray_x264_mkv_720p_180770",
-     "count": 128
+     "count": 129,
+     "name": "The Ten Commandments"
     },
     {
      "id": "morocco-30-1538596735589",
-     "count": 124
+     "count": 124,
+     "name": "Morocco"
     },
     {
      "id": "alfred-hitchcock-presents-s-1e-1-colorized-720p-hd@s1e01",
-     "count": 123
+     "count": 123,
+     "name": "Alfred Hitchcock Presents: Revenge"
     },
     {
      "id": "the-twilight-zone-1959-s-01-e-00-original-pilot@s1e03",
-     "count": 119
+     "count": 120,
+     "name": "The Twilight Zone: Mr. Denton on Doomsday"
     },
     {
      "id": "the-twilight-zone-1959-s-01-e-00-original-pilot@s1e04",
-     "count": 110
+     "count": 110,
+     "name": "The Twilight Zone: The Sixteen-Millimeter Shrine"
     },
     {
      "id": "candy1968hdchristianmarquandmoviehdmpgun.com",
-     "count": 104
+     "count": 104,
+     "name": "Candy"
     },
     {
      "id": "metropolis-1927-4-k-u-rnemls-bwry",
@@ -6838,23 +6815,28 @@
     },
     {
      "id": "Horror_Hotel",
-     "count": 96
+     "count": 96,
+     "name": "The City of the Dead"
     },
     {
      "id": "InvasionOfTheBeeGirls",
-     "count": 95
+     "count": 95,
+     "name": "Invasion of the Bee Girls"
     },
     {
      "id": "dishonored_lady",
-     "count": 92
+     "count": 92,
+     "name": "Dishonored Lady"
     },
     {
      "id": "the-addams-familycomplete@s1e01",
-     "count": 91
+     "count": 91,
+     "name": "The Addams Family: The Addams Family Goes to School"
     },
     {
      "id": "rain1932",
-     "count": 90
+     "count": 90,
+     "name": "Rain"
     },
     {
      "id": "silent-akt-skulpturen-studienfilm-fr-bildende-knstler",
@@ -6862,11 +6844,13 @@
     },
     {
      "id": "ChildBride",
-     "count": 87
+     "count": 87,
+     "name": "Child Bride"
     },
     {
      "id": "Phantom_From_Space",
-     "count": 85
+     "count": 85,
+     "name": "Phantom from Space"
     }
    ],
    "topOpened": [
@@ -6880,7 +6864,8 @@
     },
     {
      "id": "AlanWatts-OnBeingVague-Kqed-1959",
-     "count": 3670
+     "count": 3670,
+     "name": "Alan Watts: Alan Watts - On Being Vague - KQED - 1959"
     },
     {
      "id": "BF1942_last_stand",
@@ -6888,19 +6873,23 @@
     },
     {
      "id": "AlanWatts-Recollection-Kqed-1959",
-     "count": 2590
+     "count": 2590,
+     "name": "Alan Watts: Alan Watts - Recollection - KQED - 1959"
     },
     {
      "id": "AlanWatts-ManAndNature-Kqed-1959",
-     "count": 2570
+     "count": 2570,
+     "name": "Alan Watts: Alan Watts - Man and Nature - KQED - 1959"
     },
     {
      "id": "series:the-twilight-zone-1959",
-     "count": 2169
+     "count": 2172,
+     "name": "The Twilight Zone"
     },
     {
      "id": "AlanWatts-ThingsAndThinks-Kqed-1959",
-     "count": 1682
+     "count": 1682,
+     "name": "Alan Watts: Alan Watts - Things and Thinks - KQED - 1959"
     },
     {
      "id": "Groundwater1935",
@@ -6920,11 +6909,13 @@
     },
     {
      "id": "series:the-addams-family-1964",
-     "count": 571
+     "count": 571,
+     "name": "The Addams Family"
     },
     {
      "id": "series:alfred-hitchcock-presents-1955",
-     "count": 533
+     "count": 535,
+     "name": "Alfred Hitchcock Presents"
     },
     {
      "id": "series:adam-12-1968",
@@ -6936,39 +6927,48 @@
     },
     {
      "id": "charlie_chaplin_film_fest",
-     "count": 288
+     "count": 288,
+     "name": "Charlie Chaplin Festival"
     },
     {
      "id": "his_girl_friday",
-     "count": 282
+     "count": 283,
+     "name": "His Girl Friday"
     },
     {
      "id": "the-twilight-zone-1959-s-01-e-00-original-pilot@s1e01",
-     "count": 280
+     "count": 281,
+     "name": "The Twilight Zone: Where is Everybody?"
     },
     {
      "id": "Sita1080pFLAC",
-     "count": 250
+     "count": 250,
+     "name": "Sita Sings the Blues"
     },
     {
      "id": "a-propos-de-nice_1930",
-     "count": 247
+     "count": 247,
+     "name": "À propos de Nice"
     },
     {
      "id": "series:all-in-the-family-1971",
-     "count": 235
+     "count": 235,
+     "name": "All in the Family"
     },
     {
      "id": "suddenly",
-     "count": 225
+     "count": 225,
+     "name": "Suddenly"
     },
     {
      "id": "The_Little_Shop_of_Horrors.mpeg",
-     "count": 214
+     "count": 214,
+     "name": "The Little Shop of Horrors"
     },
     {
      "id": "ptp_the-ten-commandments_cecil-b-demille_blu-ray_x264_mkv_720p_180770",
-     "count": 192
+     "count": 193,
+     "name": "The Ten Commandments"
     }
    ],
    "topAmbient": [],
@@ -7425,15 +7425,15 @@
     },
     {
      "date": "2026-12-24",
-     "play": 331,
-     "open": 541
+     "open": 762,
+     "play": 445
     }
    ],
-   "distinctPlayed": 12602,
-   "distinctOpened": 16442,
+   "distinctPlayed": 12627,
+   "distinctOpened": 16478,
    "totals": {
-    "open": 116130,
-    "play": 48632
+    "open": 116351,
+    "play": 48746
    },
    "scope": "the WEBSITE only — the apps collect nothing, and they are most of the audience, so this is a sample rather than the platform"
   },
@@ -10519,22 +10519,21 @@
      "submitted": 43236,
      "indexed": 0
     }
-   ],
-   "url": "https://search.google.com/search-console?resource_id=https%3A%2F%2Farchivewatch.org%2F"
+   ]
   },
   "searchIndex": {
-   "published": 43274,
+   "published": 43254,
    "sampled": 150,
-   "indexedShare": 0.953,
+   "indexedShare": 0.973,
    "byState": {
-    "Submitted and indexed": 143,
-    "Crawled - currently not indexed": 4,
-    "Discovered - currently not indexed": 3
+    "Submitted and indexed": 146,
+    "Discovered - currently not indexed": 2,
+    "Crawled - currently not indexed": 2
    },
    "faults": [],
    "examples": [
     {
-     "url": "https://archivewatch.org/item/111-adc-8403/",
+     "url": "https://archivewatch.org/item/GMM-10340/",
      "state": "Discovered - currently not indexed",
      "verdict": "NEUTRAL",
      "lastCrawl": null,
@@ -10542,7 +10541,7 @@
      "googleCanonical": null
     },
     {
-     "url": "https://archivewatch.org/item/un-un-v30-r82-s1-2/",
+     "url": "https://archivewatch.org/item/xd-13654-word-processing-vwr/",
      "state": "Discovered - currently not indexed",
      "verdict": "NEUTRAL",
      "lastCrawl": null,
@@ -10550,44 +10549,20 @@
      "googleCanonical": null
     },
     {
-     "url": "https://archivewatch.org/item/h-hf-103-r1/",
-     "state": "Discovered - currently not indexed",
-     "verdict": "NEUTRAL",
-     "lastCrawl": null,
-     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-     "googleCanonical": null
-    },
-    {
-     "url": "https://archivewatch.org/item/JI2zQpANMnz2LoIYGhWe9Ajly75DX3/",
+     "url": "https://archivewatch.org/item/EUeirSt94To16OkS80kFTz3Hj12kbg/",
      "state": "Crawled - currently not indexed",
      "verdict": "NEUTRAL",
-     "lastCrawl": "2026-11-08T17:35:47Z",
+     "lastCrawl": "2026-11-23T07:26:33Z",
      "fetch": "SUCCESSFUL",
-     "googleCanonical": "https://archivewatch.org/item/JI2zQpANMnz2LoIYGhWe9Ajly75DX3/"
+     "googleCanonical": "https://archivewatch.org/item/EUeirSt94To16OkS80kFTz3Hj12kbg/"
     },
     {
-     "url": "https://archivewatch.org/item/hircin-kadin_movie/",
+     "url": "https://archivewatch.org/item/Expedition_59_Soyuz_MS-11_Deorbit_Burn_and_Landing_2019/",
      "state": "Crawled - currently not indexed",
      "verdict": "NEUTRAL",
-     "lastCrawl": "2026-09-29T03:28:52Z",
+     "lastCrawl": "2026-10-20T00:42:43Z",
      "fetch": "SUCCESSFUL",
-     "googleCanonical": "https://archivewatch.org/item/hircin-kadin_movie/"
-    },
-    {
-     "url": "https://archivewatch.org/item/SearchForTomorrow19August1953/",
-     "state": "Crawled - currently not indexed",
-     "verdict": "NEUTRAL",
-     "lastCrawl": "2026-10-16T16:31:31Z",
-     "fetch": "SUCCESSFUL",
-     "googleCanonical": "https://archivewatch.org/item/SearchForTomorrow19August1953/"
-    },
-    {
-     "url": "https://archivewatch.org/item/csmathi_000041/",
-     "state": "Crawled - currently not indexed",
-     "verdict": "NEUTRAL",
-     "lastCrawl": "2026-10-01T09:02:04Z",
-     "fetch": "SUCCESSFUL",
-     "googleCanonical": "https://archivewatch.org/item/csmathi_000041/"
+     "googleCanonical": "https://archivewatch.org/item/Expedition_59_Soyuz_MS-11_Deorbit_Burn_and_Landing_2019/"
     }
    ],
    "since": "2026-09-25"
@@ -11046,8 +11021,8 @@
     },
     {
      "date": "2026-12-24",
-     "rooms": 51,
-     "guests": 55
+     "rooms": 83,
+     "guests": 90
     }
    ],
    "roomsSince": "2026-09-25",
@@ -11060,11 +11035,18 @@
      "lives": 5
     },
     {
-     "date": "2026-10-01",
-     "calls": 90,
+     "date": "2026-09-30",
+     "calls": 51,
      "errors": 0,
-     "units": 733,
+     "units": 645,
      "lives": 2
+    },
+    {
+     "date": "2026-10-01",
+     "calls": 39,
+     "errors": 0,
+     "units": 88,
+     "lives": 0
     },
     {
      "date": "2026-10-03",
@@ -11169,14 +11151,16 @@
     {
      "date": "2026-09-30",
      "rooms": 0,
-     "guests": 0
+     "guests": 0,
+     "lives": 2,
+     "units": 645
     },
     {
      "date": "2026-10-01",
      "rooms": 0,
      "guests": 0,
-     "lives": 2,
-     "units": 733
+     "lives": 0,
+     "units": 88
     },
     {
      "date": "2026-10-02",
@@ -11597,13 +11581,13 @@
     },
     {
      "date": "2026-12-24",
-     "rooms": 51,
-     "guests": 55
+     "rooms": 83,
+     "guests": 90
     }
    ],
    "last28": {
-    "rooms": 120,
-    "guests": 126,
+    "rooms": 152,
+    "guests": 161,
     "lives": 0
    },
    "prev28": {
@@ -12211,18 +12195,18 @@
     },
     {
      "date": "2026-12-24",
-     "signin": 30,
-     "play": 8,
-     "channel": 155,
-     "mcp": 62
+     "signin": 58,
+     "play": 66,
+     "channel": 183,
+     "mcp": 85
     }
    ],
    "since": "2026-09-27",
    "last28": {
-    "signin": 4023,
-    "play": 5859,
-    "channel": 9824,
-    "mcp": 529
+    "signin": 4051,
+    "play": 5917,
+    "channel": 9852,
+    "mcp": 552
    },
    "prev28": {
     "signin": 1362,
@@ -12236,7 +12220,7 @@
   "stars": 2,
   "forks": 0,
   "watchers": 0,
-  "openIssues": 7,
+  "openIssues": 8,
   "views14d": null,
   "uniques14d": null,
   "clones14d": null,
@@ -12245,9 +12229,7 @@
  "asks": [
   {
    "kind": "review",
-   "who": "An-AppStore-user",
    "where": "App Store",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
    "date": "2026-12-20T11:21:13-08:00",
    "text": "And my last two reasons why this is the best app ever: one, I don’t need to make an account so that is amazing on its own and second this basically cured my doom scrolling, Instead of scrolling whenever I have free time I play one of the movies on my playlist…"
   }
@@ -12255,81 +12237,61 @@
  "loves": [
   {
    "kind": "review",
-   "who": "An-AppStore-user",
    "where": "App Store",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
    "date": "2026-12-20T11:21:13-08:00",
    "text": "The best app ever!"
   },
   {
    "kind": "review",
-   "who": "An-AppStore-user",
    "where": "App Store",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
    "date": "2026-12-20T11:21:13-08:00",
    "text": "I don’t usually review anything but this is amazing so I have to.I very much enjoy old films especially those old Hercules ones and westerns( you should watch Hercules unchained it is a masterpiece) and this has like almost all of them!"
   },
   {
    "kind": "review",
-   "who": "Mealsotoo22222222",
    "where": "App Store",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
    "date": "2026-10-28T02:43:42-07:00",
    "text": "Apple TV Thank you!"
   },
   {
    "kind": "review",
-   "who": "jollyoldsaintnickname2",
    "where": "App Store",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
    "date": "2026-10-15T18:28:43-07:00",
    "text": "Excellent I have explored the Archive with a browser occasionally over several years."
   },
   {
    "kind": "review",
-   "who": "jollyoldsaintnickname2",
    "where": "App Store",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
    "date": "2026-10-15T18:28:43-07:00",
    "text": "(Some cartoon studios lost their copyrights for various reasons.) The app itself is excellent."
   },
   {
    "kind": "review",
-   "who": "hunterrams",
    "where": "App Store",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
    "date": "2026-09-11T08:03:01-07:00",
    "text": "Amazing app for classics Great user experience and love the collection!"
   },
   {
    "kind": "review",
-   "who": "JMenkin",
    "where": "App Store",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
    "date": "2026-09-10T18:06:39-07:00",
    "text": "Thank you so much for developing this and releasing it for iOS and macOS."
   },
   {
    "kind": "review",
-   "who": "Denzel_Denzel",
    "where": "App Store",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
    "date": "2026-09-07T09:22:24-07:00",
    "text": "Works really well."
   },
   {
    "kind": "review",
-   "who": "Denzel_Denzel",
    "where": "App Store",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
    "date": "2026-09-07T09:22:24-07:00",
    "text": "Interface is intuitive and the feature set is absolutely bonkers."
   },
   {
    "kind": "review",
-   "who": "shuffleman",
    "where": "App Store",
-   "url": "https://appstoreconnect.apple.com/apps/6776697407/distribution/reviews",
    "date": "2026-09-03T12:13:10-07:00",
    "text": "A perfect way to explore vintage videos Having an interface to browse internet archive videos via Apple TV is amazing."
   }
@@ -12338,222 +12300,222 @@
   "apple_stores": {
    "ok": true,
    "note": "3 Apple platform(s)",
-   "at": "2026-12-24T15:44:47+00:00"
+   "at": "2026-12-24T21:56:34+00:00"
   },
   "apple_reviews": {
    "ok": true,
    "note": "9 review(s)",
-   "at": "2026-12-24T15:44:47+00:00"
+   "at": "2026-12-24T21:56:34+00:00"
   },
   "apple_rating": {
    "ok": true,
    "note": "4.41667 from 12",
-   "at": "2026-12-24T15:44:47+00:00"
+   "at": "2026-12-24T21:56:34+00:00"
   },
   "apple_performance": {
    "ok": true,
    "note": "Apple has not aggregated enough device data yet",
-   "at": "2026-12-24T15:44:48+00:00"
+   "at": "2026-12-24T21:56:35+00:00"
   },
   "apple_downloads": {
    "ok": true,
    "note": "1691 first-time download(s) over 31 day(s), 4 device type(s), 108 country/countries; skipped 7379 unit(s) across 2 other product type(s)",
-   "at": "2026-12-24T15:45:14+00:00"
+   "at": "2026-12-24T21:57:01+00:00"
   },
   "play_stores": {
    "ok": true,
    "note": "3 track(s)",
-   "at": "2026-12-24T15:45:16+00:00"
+   "at": "2026-12-24T21:57:03+00:00"
   },
   "play_reviews": {
    "ok": true,
    "note": "2 review(s) in Play's 7-day window",
-   "at": "2026-12-24T15:45:16+00:00"
+   "at": "2026-12-24T21:57:03+00:00"
   },
   "play_vitals": {
    "ok": true,
-   "note": "crashRate=0.00153, anrRate=0.01373",
-   "at": "2026-12-24T15:45:18+00:00"
+   "note": "crashRate=0.00079, userPerceivedCrashRate=0.00079, anrRate=0.01299, userPerceivedAnrRate=0.01299",
+   "at": "2026-12-24T21:57:05+00:00"
   },
   "play_crashes": {
    "ok": true,
    "note": "20 cluster(s), 3 still on build 75",
-   "at": "2026-12-24T15:45:52+00:00"
+   "at": "2026-12-24T21:57:27+00:00"
   },
   "play_users": {
    "ok": true,
    "note": "27 day(s) of users, 5 dimension(s)",
-   "at": "2026-12-24T15:45:57+00:00"
+   "at": "2026-12-24T21:57:30+00:00"
   },
   "play_reports": {
    "ok": true,
    "note": "2535 install(s) over 28 day(s) to 2026-12-20 (4d behind — Play's normal reporting lag), 7 report(s)",
-   "at": "2026-12-24T15:46:07+00:00"
+   "at": "2026-12-24T21:57:39+00:00"
   },
   "play_daily_exports": {
    "ok": true,
-   "note": "ratings: 82 day(s) to 2026-12-21, crashes: 55 day(s) to 2026-12-22",
-   "at": "2026-12-24T15:46:10+00:00"
+   "note": "ratings: 83 day(s) to 2026-12-22, crashes: 56 day(s) to 2026-12-23",
+   "at": "2026-12-24T21:57:41+00:00"
   },
   "play_rating": {
    "ok": true,
-   "note": "4.27 from an uncounted number of rating(s), via Play's daily export to 2026-12-21",
-   "at": "2026-12-24T15:46:10+00:00"
+   "note": "4.27 from an uncounted number of rating(s), via Play's daily export to 2026-12-22",
+   "at": "2026-12-24T21:57:41+00:00"
   },
   "play_acquisition": {
    "ok": true,
    "note": "2010 acquisition(s) from 3969 visitor(s) to 2026-12-18, 51% conversion",
-   "at": "2026-12-24T15:46:13+00:00"
+   "at": "2026-12-24T21:57:43+00:00"
   },
   "play_listing_manual": {
    "ok": true,
    "note": "1180 install click(s) to 2026-10-03, read by hand on 2026-10-07",
-   "at": "2026-12-24T15:46:13+00:00"
+   "at": "2026-12-24T21:57:43+00:00"
   },
   "amazon_vitals": {
    "ok": true,
    "note": "3 metric set(s) with data, 0 empty",
-   "at": "2026-12-24T15:46:14+00:00"
+   "at": "2026-12-24T21:57:45+00:00"
   },
   "amazon_installs": {
    "ok": true,
    "note": "90 install(s) across 2 month(s), 12 countries",
-   "at": "2026-12-24T15:46:16+00:00"
+   "at": "2026-12-24T21:57:46+00:00"
   },
   "amazon_live": {
    "ok": true,
    "note": "versionCode 75 is live on Fire TV",
-   "at": "2026-12-24T15:46:27+00:00"
+   "at": "2026-12-24T21:57:57+00:00"
   },
   "roku_engagement": {
    "ok": true,
    "note": "no delivery waiting — the schedule fires daily at 06:00, so this is normal between runs",
-   "at": "2026-12-24T15:46:27+00:00"
+   "at": "2026-12-24T21:57:57+00:00"
   },
   "manual_stores": {
    "ok": true,
    "note": "5 declared store(s), 2 version(s) read rather than declared",
-   "at": "2026-12-24T15:46:28+00:00"
+   "at": "2026-12-24T21:57:57+00:00"
   },
   "social_program": {
    "ok": true,
-   "note": "575 post(s) across 5 platform(s), 316 measured",
-   "at": "2026-12-24T15:46:28+00:00"
+   "note": "577 post(s) across 5 platform(s), 318 measured",
+   "at": "2026-12-24T21:57:57+00:00"
   },
   "social_reach": {
    "ok": true,
    "note": "bluesky=59, mastodon=0, instagram=2",
-   "at": "2026-12-24T15:46:29+00:00"
+   "at": "2026-12-24T21:57:58+00:00"
   },
   "social_replies": {
    "ok": true,
    "note": "2 reply/mention notification(s)",
-   "at": "2026-12-24T15:46:30+00:00"
+   "at": "2026-12-24T21:57:59+00:00"
   },
   "social_liveness": {
    "ok": true,
    "note": "73 live, 0 deleted, 47 could not be checked",
-   "at": "2026-12-24T15:46:46+00:00"
+   "at": "2026-12-24T21:58:15+00:00"
   },
   "youtube_channel": {
    "ok": true,
    "note": "stats need youtube.readonly (the token is upload-only, by design), 0 comment(s)",
-   "at": "2026-12-24T15:46:48+00:00"
+   "at": "2026-12-24T21:58:17+00:00"
   },
   "mentions_reddit": {
    "ok": false,
    "note": "HTTP Error 404: Not Found",
-   "at": "2026-12-24T15:46:48+00:00"
+   "at": "2026-12-24T21:58:17+00:00"
   },
   "mentions_hn": {
    "ok": true,
    "note": "0 kept of 0",
-   "at": "2026-12-24T15:46:49+00:00"
+   "at": "2026-12-24T21:58:18+00:00"
   },
   "mentions_lemmy": {
    "ok": true,
    "note": "0 kept",
-   "at": "2026-12-24T15:46:51+00:00"
+   "at": "2026-12-24T21:58:19+00:00"
   },
   "mentions_news": {
    "ok": true,
    "note": "0 kept",
-   "at": "2026-12-24T15:46:51+00:00"
+   "at": "2026-12-24T21:58:19+00:00"
   },
   "mentions_bluesky": {
    "ok": true,
    "note": "2 kept",
-   "at": "2026-12-24T15:46:53+00:00"
+   "at": "2026-12-24T21:58:21+00:00"
   },
   "mentions_mastodon": {
    "ok": true,
    "note": "0 kept",
-   "at": "2026-12-24T15:46:57+00:00"
+   "at": "2026-12-24T21:58:28+00:00"
   },
   "github": {
    "ok": true,
-   "note": "2 star(s), 3 open issue(s), 2 from outside",
-   "at": "2026-12-24T15:46:59+00:00"
+   "note": "2 star(s), 4 open issue(s), 2 from outside",
+   "at": "2026-12-24T23:41:22+00:00"
   },
   "workflows": {
    "ok": true,
-   "note": "5 finding(s), 0 urgent",
-   "at": "2026-12-24T15:48:30+00:00"
+   "note": "4 finding(s), 0 urgent",
+   "at": "2026-12-24T21:59:51+00:00"
   },
   "catalog": {
    "ok": true,
-   "note": "43274 items, schema 18",
-   "at": "2026-12-24T15:48:30+00:00"
+   "note": "43254 items, schema 18",
+   "at": "2026-12-24T21:59:51+00:00"
   },
   "web_usage": {
    "ok": true,
-   "note": "397426 route view(s) and 120324 visit(s) over 91 day(s), 14 surface(s)",
-   "at": "2026-12-24T15:48:30+00:00"
+   "note": "398291 route view(s) and 120644 visit(s) over 91 day(s), 14 surface(s)",
+   "at": "2026-12-24T21:59:52+00:00"
   },
   "web_titles": {
    "ok": true,
-   "note": "12602 film(s) played, 16442 opened, over 91 day(s)",
-   "at": "2026-12-24T15:48:39+00:00"
+   "note": "12627 film(s) played, 16478 opened, over 91 day(s)",
+   "at": "2026-12-24T22:00:06+00:00"
   },
   "search_console": {
    "ok": true,
    "note": "10965 clicks / 317418 impressions in 28 days to 2026-12-22 (prior 28: 7642 / 230164)",
-   "at": "2026-12-24T15:48:42+00:00"
+   "at": "2026-12-24T22:00:11+00:00"
   },
   "search_index": {
    "ok": true,
-   "note": "143/150 sampled film pages indexed of 43,274 published; 0 technical fault(s)",
-   "at": "2026-12-24T15:50:45+00:00"
+   "note": "146/150 sampled film pages indexed of 43,254 published; 0 technical fault(s)",
+   "at": "2026-12-24T22:02:14+00:00"
   },
   "together_rooms": {
    "ok": true,
-   "note": "152 room(s), 161 guest join(s) since the tally began",
-   "at": "2026-12-24T15:50:45+00:00"
+   "note": "184 room(s), 196 guest join(s) since the tally began",
+   "at": "2026-12-24T22:02:14+00:00"
   },
   "youtube_usage": {
    "ok": true,
    "note": "8 YouTube broadcast(s) in 90 days; peak quota day 3,418/10,000 units",
-   "at": "2026-12-24T15:50:46+00:00"
+   "at": "2026-12-24T22:02:15+00:00"
   },
   "together_summary": {
    "ok": true,
-   "note": "28 days: {'rooms': 120, 'guests': 126, 'lives': 0}",
-   "at": "2026-12-24T15:50:46+00:00"
+   "note": "28 days: {'rooms': 152, 'guests': 161, 'lives': 0}",
+   "at": "2026-12-24T22:02:15+00:00"
   },
   "feeds_usage": {
    "ok": true,
-   "note": "28 days: 4023 player sign-in(s), 5859 play(s), 9824 channel tune(s), 529 assistant call(s)",
-   "at": "2026-12-24T15:50:46+00:00"
+   "note": "28 days: 4051 player sign-in(s), 5917 play(s), 9852 channel tune(s), 552 assistant call(s)",
+   "at": "2026-12-24T22:02:15+00:00"
   },
   "distribution": {
    "ok": true,
    "note": "App Store: 9 rated, Google Play: 2 rated",
-   "at": "2026-12-24T15:50:46+00:00"
+   "at": "2026-12-24T22:02:15+00:00"
   },
   "asks": {
    "ok": true,
    "note": "1 request(s), 10 bit(s) of praise",
-   "at": "2026-12-24T15:50:46+00:00"
+   "at": "2026-12-24T22:02:15+00:00"
   }
  },
  "_apply": true,
@@ -14449,13 +14411,13 @@
    "followers": 61,
    "stars": 2,
    "views14d": null,
-   "catalogItems": 43274,
-   "filmPagesIndexed": 0.953,
+   "catalogItems": 43254,
+   "filmPagesIndexed": 0.973,
    "searchClicks28d": 10965,
    "urgent": 0
   }
  ],
- "generatedAt": "2026-12-24T15:50:46+00:00",
+ "generatedAt": "2026-12-24T23:41:22+00:00",
  "repoVersion": "1.52.27",
  "repoBuild": "2254",
  "_": "Written by tools/pulse_collect.py. `history` is the series and is append-only per day; everything else is the latest reading. A source that could not answer says so in `sources` — never assume a zero."

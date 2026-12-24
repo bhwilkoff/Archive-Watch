@@ -56,7 +56,7 @@ from __future__ import annotations
 
 import argparse
 import collections
-import datetime as _dt
+import functools
 import json
 import re
 import sys
@@ -68,6 +68,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from us_date import us_today  # noqa: E402
 import remediate_catalog as R  # noqa: E402  (_GOV_PD_COLLECTIONS, _clear_wrong_artwork, decade_of)
 
 REPO = Path(__file__).resolve().parent.parent
@@ -79,7 +80,8 @@ CATALOG = REPO / "catalog.json"
 # from 2024 and kept 1,691 items from 1929-30 in presumed_pd (the ERA
 # assumption) when they are PD by AGE. It follows the calendar now; the Studio
 # clients compute the same line (StudioRights.lastPublicDomainYear).
-PD_BY_AGE = _dt.date.today().year - 95
+# January 1 is January 1 in the United States, not on the runner's UTC clock.
+PD_BY_AGE = us_today().year - 95
 RENEWAL_ZONE_START = 1964
 MODERN = 1978
 EARLIEST_MOTION_YEAR = 1874
@@ -236,6 +238,46 @@ def pd_renewal_allowed(it):
         if (len(cw) >= 3 and canon in core) or (len(cw) <= 2 and core == canon):
             return True
     return False
+
+
+_PRINTED_YEAR = re.compile(r"Catalog of Copyright Entries: renewal \S+(?: of \S*)? \((\d{4})\)")
+
+
+def claim_runs(it, yi):
+    """Whether the claimed work is still within its term. The record's own year
+    decides where it gives one: an upload's year can be a year off the entry's."""
+    ev = it.get("copyrightClaimEvidence") or {}
+    year = ev.get("year")
+    if not isinstance(year, int):
+        # Stored before evidence carried its year: a printed claim names it in
+        # `via`. Those rows were not read by a person, so it only ever extends.
+        m = _PRINTED_YEAR.search(ev.get("via") or "")
+        year = max(yi, int(m.group(1))) if m and isinstance(yi, int) else yi
+    return isinstance(year, int) and year >= PD_BY_AGE
+
+
+_READ_ENTRIES = REPO / "shared/editorial/cce_renewals_by_hand.json"
+
+
+@functools.lru_cache(maxsize=1)
+def _named_entries():
+    return tuple(r for r in json.loads(_READ_ENTRIES.read_text())["rows"] if r.get("tmdb"))
+
+
+def read_entry_runs(it, yi):
+    """The row, or None. A film whose printed entry a person read and named (a "tmdb" row of
+    cce_renewals_by_hand.json) is held for that entry's term. It cannot wait for
+    copyrightClaimEvidence: corroborate_copyright asks only about titles past the
+    age line, so a 1931 upload of a 1932 registration added after January 1
+    would never be asked."""
+    for r in _named_entries():
+        if (r.get("term") or r["y"]) < PD_BY_AGE:
+            continue
+        if it.get("tmdbID") == r["tmdb"] or (
+                isinstance(yi, int) and r["y"] - 1 <= yi <= r["y"]
+                and _core((it.get("title") or "").replace("&", " and ")) == _core(r["t"])):
+            return r
+    return None
 
 
 def colls(it):
@@ -502,8 +544,11 @@ def bucket(it):
     # MGM's Escape (1940), Castle's News Parade of 1945 and Monogram's Junior
     # Prom are all in "prelinger" and all renewed (2026-09-30). A government
     # work cannot be copyrighted, so a government collection stays first.
+    if (read_entry_runs(it, yi) and not (cl & (GOV - CURATED_PD))
+            and it.get("archiveID") not in copyright_overrides()):
+        return "copyright_claim_evidence", "hide"
     if (cl & GOV and not (cl & (GOV - CURATED_PD)) and it.get("copyrightClaimEvidence")
-            and isinstance(yi, int) and yi >= PD_BY_AGE
+            and claim_runs(it, yi)
             and it.get("archiveID") not in copyright_overrides()):
         return "copyright_claim_evidence", "hide"
     if cl & GOV:
@@ -528,7 +573,7 @@ def bucket(it):
     # the database. If we truly don't know about the copyright status, then
     # they can stay." Past the age line the claim has expired, so the hide
     # lifts on its own; a person can clear a wrong match by listing it.
-    if (it.get("copyrightClaimEvidence") and isinstance(yi, int) and yi >= PD_BY_AGE
+    if (it.get("copyrightClaimEvidence") and claim_runs(it, yi)
             and it.get("archiveID") not in copyright_overrides()):
         return "copyright_claim_evidence", "hide"
     # 1964-77 with a real commercial footprint = a renewed studio film (copyright), NOT public
@@ -810,7 +855,10 @@ def evidence_for(it, b):
         parts.append(f"archive_date={ad}" if ad is not None else "archive_date=unknown")
         parts.append(f"license={it.get('archiveLicense') or 'NONE'} (no CC0/CC dedication)")
     elif b == "copyright_claim_evidence":
-        e = it.get("copyrightClaimEvidence") or {}
+        read = read_entry_runs(it, y)
+        e = it.get("copyrightClaimEvidence") or (read and {
+            "via": f"Catalog of Copyright Entries, read by a person: renewal {read['r']} of {read['reg']} ({read['y']})",
+            "source": f"https://archive.org/details/{read['vol']}"}) or {}
         parts.append(f"{e.get('via', 'copyright claim')} — {e.get('source', '')}")
         if e.get("claimant"):
             parts.append(f"claimant {e['claimant']}")

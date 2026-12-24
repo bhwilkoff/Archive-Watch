@@ -874,6 +874,53 @@
     },
   };
 
+  // --- arriving ---
+  /** The films that enter the public domain next January 1 (WEB-DESIGN §3.2b): their
+   *  pages are /<year>/<slug>/, and nothing here plays. The list is arriving.json,
+   *  written at deploy without the films the catalog already has. */
+  const Arriving = {
+    list: undefined,
+    async load() {
+      if (this.list !== undefined) return this.list;
+      try {
+        const r = await fetch(new URL('arriving.json', PAGES_ROOT));
+        this.list = r.ok ? await r.json() : null;
+      } catch { this.list = null; }
+      return this.list;
+    },
+    open(list, now) {
+      const [y, m, d] = list.opens.split('-').map(Number);
+      return (now || new Date()) >= new Date(y, m - 1, d);
+    },
+    /** A search's films, those it names first; `named` puts them above the grid. */
+    find(list, terms, now) {
+      const none = { heading: '', films: [], named: false };
+      if (!list || !terms.length) return none;
+      // The list's words carry no punctuation: "Dr." is found as "dr".
+      const words = terms.join(' ').replace(/['’]/g, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+      const films = words.length ? list.films.filter(f => words.every(w => f[3].includes(w))) : [];
+      const names = f => foldText(f[1]).replace(/^(the|a|an) /, '').startsWith(words.join(' ').replace(/^(the|a|an) /, ''));
+      films.sort((a, b) => names(b) - names(a));
+      return {
+        heading: Arriving.open(list, now) ? 'Public Domain, Not Playing Here Yet' : 'Arriving January 1',
+        films, named: films.length > 0 && names(films[0]),
+      };
+    },
+    card(list, [slug, title, poster]) {
+      const a = card([slug, title, list.class, 'feature-film', poster, poster ? 1 : 0]);
+      a.href = `/${list.class}/${slug}/`;
+      return a;
+    },
+    /** "See what arrives January 1", only until it has. */
+    link(list) {
+      const a = document.createElement('a');
+      a.href = `/${list.class}/`;
+      a.textContent = 'Arriving January 1';
+      return a;
+    },
+  };
+  // --- end arriving ---
+
   /** Lowercase and strip diacritics, so a viewer typing "melies" finds
    *  "Méliès". Used on BOTH sides of every search comparison — folding one
    *  side only is the same as not folding at all. */
@@ -1523,6 +1570,12 @@
         all.href = `#/browse?pd=${y}`;
         all.textContent = 'See All';
         sec.querySelector('h2')?.append(all);
+        Arriving.load().then(list => {
+          if (!list || Arriving.open(list)) return;
+          const next = Arriving.link(list);
+          next.className = 'shelf-all';
+          sec.querySelector('h2')?.append(next);
+        });
         host.append(sec);
       };
       const pdLeads = PublicDomainDay.isSeason() || /[?&]pdseason\b/.test(location.search);
@@ -2082,6 +2135,13 @@
       $('browse-type-chips').hidden = !!f.collection;
       title.textContent = f.pd ? 'Public Domain Day' : 'Browse';
       blurb.textContent = f.pd ? PublicDomainDay.sentence(Number(f.pd)) : '';
+      if (f.pd) {
+        Arriving.load().then(list => {
+          if (list && !Arriving.open(list) && blurb.textContent === PublicDomainDay.sentence(Number(f.pd))) {
+            blurb.append(' ', Arriving.link(list));
+          }
+        });
+      }
       blurb.hidden = !f.pd;
       if (!f.collection) return;
       title.textContent = '';
@@ -2297,7 +2357,7 @@
         $('search-count').textContent = '';
         const f = $('search-filters');
         if (f) { f.hidden = true; f.replaceChildren(); }
-        grid.replaceChildren(this.doors()); this.renderEpisodes([]); return;
+        grid.replaceChildren(this.doors()); this.renderEpisodes([]); this.renderArriving(null, Arriving.find(null, [])); return;
       }
       // A pasted archive.org link opens what it points at (ArchiveAddress) —
       // only as it is pasted. Forwarding from the URL too made Back land on
@@ -2346,11 +2406,13 @@
       grid.replaceChildren();
       do this.more(); while (this.shown < Math.min(want, this.filtered.length));
       this.renderEpisodes([]);
+      this.renderArriving(null, Arriving.find(null, []));
       this.renderFilters();
       this.watchEnd();
 
       if (!People.map && !People.failed) status.textContent = 'Searching cast…';
-      const [castIDs] = await Promise.all([People.filmIDs(terms), Data.episodesReady]);
+      const [castIDs, , arriving] = await Promise.all(
+        [People.filmIDs(terms), Data.episodesReady, Arriving.load()]);
       if (serial !== this._serial) return;
       status.textContent = '';
       if (castIDs.size) {
@@ -2371,10 +2433,12 @@
         if (terms.every(t => hay.includes(t))) { ehits.push(e); if (ehits.length >= 60) break; }
       }
       this.renderEpisodes(ehits);
+      const coming = Arriving.find(arriving, terms);
+      this.renderArriving(arriving, coming);
 
       // A filter from the address that nothing matches is dropped, not obeyed.
       if ((this.fType || this.fDecade) && !this.filtered.length) this.applyFilters();
-      if (!hits.length && !ehits.length) {
+      if (!hits.length && !ehits.length && !coming.films.length) {
         const p = document.createElement('p');
         p.className = 'muted';
         p.textContent = `Nothing matches “${qs}”.`;
@@ -2450,6 +2514,31 @@
       this.more();
       this.writeHash($('search-input').value.trim());
       this.renderFilters();          // repaint pressed states
+    },
+
+    /** Films that are not here yet, apart from the ones that play, under a heading
+        that says when (§3.2b). Each opens its own page. A film searched for by name
+        stands above the grid: "Dracula" has a hundred others under it. */
+    renderArriving(list, { heading, films, named }) {
+      let sec = document.getElementById('search-arriving');
+      if (!sec) { sec = document.createElement('div'); sec.id = 'search-arriving'; }
+      // Below means past the sentinel, so the grid still draws its next sixty.
+      if (named) $('search-grid').before(sec); else $('search-sentinel').after(sec);
+      sec.replaceChildren();
+      if (!films.length) return;
+      const h = document.createElement('h2'); h.textContent = heading;
+      const grid = document.createElement('div'); grid.className = 'grid';
+      const cards = fs => fs.map(f => Arriving.card(list, f));
+      const first = named ? 3 : 12;
+      grid.append(...cards(films.slice(0, first)));
+      sec.append(h, grid);
+      if (films.length > first) {
+        const more = document.createElement('button');
+        more.className = 'btn-ghost';
+        more.textContent = `Show all ${films.length} films`;
+        more.onclick = () => { grid.append(...cards(films.slice(first))); more.remove(); };
+        sec.append(more);
+      }
     },
 
     // The "Episodes" section above the film grid. Each row opens the episode's

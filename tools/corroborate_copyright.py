@@ -79,6 +79,9 @@ CHECKED_BUCKETS = {"presumed_pd", "renewal_zone", "renewal_zone_bw", "unknown_ye
                    "safe_archive_license", "safe_cc", "commercial_keep"}
 YEARLESS_HIDES = {"no_evidence", "unknown_year", "modern_noyear_risk"}
 USCO_FIRST_YEAR = 1950     # renewals of earlier works were filed before 1978: not online
+# A 1950 work was renewed in 1977 (in print only) or 1978 (online only), so it is
+# asked both; a 1951 upload of a 1950 registration is too.
+PRINTED_LAST_YEAR = 1951
 COPYRIGHTED, PUBLIC_DOMAIN = "Q50423863", "Q19652"
 US, WORLDWIDE = "Q30", "Q13780930"
 
@@ -109,7 +112,10 @@ def norm_title(t):
 _CCE = None
 # Bumped with the Catalog of Copyright Entries table (2026-09-29): every
 # pre-1950 title checked under an older rule is asked again, once.
-CCE_RULE = 8
+# 9: descriptions stuck to titles trimmed, and hand-read entries added.
+# 10: 1950 and 1951 titles are asked of print too, and the unconfirmed
+# candidates were read and recorded by hand.
+CCE_RULE = 10
 
 
 def cce_renewal(title, year, minutes=None, kind=None):
@@ -121,7 +127,11 @@ def cce_renewal(title, year, minutes=None, kind=None):
     if _CCE is None:
         _CCE = {}
         try:
-            for r in json.loads((REPO / "shared/editorial/cce_renewals.json").read_text()):
+            editorial = REPO / "shared/editorial"
+            # Entries the OCR damaged, read on the page (the fetch cannot).
+            by_hand = json.loads((editorial / "cce_renewals_by_hand.json").read_text())["rows"]
+            # A row a person read answers before the OCR's reading of the same entry.
+            for r in by_hand + json.loads((editorial / "cce_renewals.json").read_text()):
                 # A chapter's own name says nothing about a film of that name:
                 # Overland with Kit Carson's "The fight for life" is not Pare
                 # Lorentz's. A chapter answers for its series, here, and for
@@ -141,10 +151,32 @@ def cce_renewal(title, year, minutes=None, kind=None):
             continue
         if abs(r["y"] - year) <= 1 and same_length(r.get("rl"), minutes, kind):
             return {"source": f"https://archive.org/details/{r['vol']}",
-                    "via": f"Catalog of Copyright Entries: renewal {r['r']} of {r['reg']} ({r['y']})"
+                    "via": f"Catalog of Copyright Entries: {cited(r)} ({r['y']})"
                            + (f", {r['s']}" if r.get("s") else ""),
-                    "claimant": r.get("c", "")}
+                    "claimant": r.get("c", ""), "year": term_year(r)}
     return None
+
+
+def cited(row):
+    """The renewal, and the registration where the entry's number could be read."""
+    return f"renewal {row['r']}" + (f" of {row['reg']}" if row["reg"] else "")
+
+
+def tidy_claims(items):
+    """Claims stored before an empty registration was left out read "of  (year)"."""
+    n = 0
+    for it in items:
+        ev = it.get("copyrightClaimEvidence") or {}
+        if " of  (" in (ev.get("via") or ""):
+            ev["via"] = ev["via"].replace(" of  (", " (")
+            n += 1
+    return n
+
+
+def term_year(row):
+    """The year the 95-year term runs from: the entry's publication year, or the
+    earlier one a person recorded as `term`."""
+    return row.get("term") or row["y"]
 
 
 def same_length(reels, minutes, kind=None):
@@ -181,9 +213,9 @@ def cce_chapter(series, chapter, number, year):
                 (not name or norm_title(r["t"]) == want)
             if same or numbered:
                 return {"source": f"https://archive.org/details/{r['vol']}",
-                        "via": f"Catalog of Copyright Entries: renewal {r['r']} of {r['reg']} ({r['y']}), "
+                        "via": f"Catalog of Copyright Entries: {cited(r)} ({r['y']}), "
                                f"chapter of {r['s']}",
-                        "claimant": r.get("c", "")}
+                        "claimant": r.get("c", ""), "year": term_year(r)}
     return None
 
 
@@ -486,7 +518,7 @@ def targets(items, today):
         # corrected the title or year: ask again rather than wait 90 days.
         if not asked and "agent-reviewed" in (it.get("titleSource"), it.get("yearSource")):
             seen = None
-        if y < USCO_FIRST_YEAR and (it.get("copyrightRule") or 1) < CCE_RULE:
+        if y <= PRINTED_LAST_YEAR and (it.get("copyrightRule") or 1) < CCE_RULE:
             seen = None
         if seen and (it.get("copyrightRule") or 1) >= RULE:
             try:
@@ -514,6 +546,7 @@ def main():
         print("::warning::the Copyright Office could not be asked; nothing recorded")
         return 0
     cat = json.loads(CATALOG.read_text(encoding="utf-8"))
+    n_tidy = tidy_claims(cat["items"])
     todo = targets(cat["items"], today)
     if limit:
         todo = todo[:limit]
@@ -525,14 +558,15 @@ def main():
     usco_todo = []
     for it in todo:
         e = wd.get(("item", it.get("wikidataQID"))) or wd.get(("ia", it["archiveID"]))
+        printed = None if e or film_year(it) > PRINTED_LAST_YEAR else cce_renewal_any(it)
         if e:
             it["copyrightClaimEvidence"] = {**e, "at": now}
             n_wd += 1
+        elif printed:
+            it["copyrightClaimEvidence"] = {**printed, "at": now}
+            n_cce += 1
         elif film_year(it) >= USCO_FIRST_YEAR:
             usco_todo.append(it)
-        elif cce_renewal_any(it):
-            it["copyrightClaimEvidence"] = {**cce_renewal_any(it), "at": now}
-            n_cce += 1
         else:
             it["copyrightChecked"] = now
             it["copyrightRule"] = CCE_RULE
@@ -555,12 +589,12 @@ def main():
                     n_usco += 1
                 else:
                     it["copyrightChecked"] = now
-                    it["copyrightRule"] = RULE
+                    it["copyrightRule"] = CCE_RULE if film_year(it) <= PRINTED_LAST_YEAR else RULE
                     it["copyrightCheckedFor"] = _asked(it)
                     n_none += 1
             elif state == "error":
                 n_err += 1
-    if (n_usco or n_wd or n_cce or n_none) and not dry:
+    if (n_tidy or n_usco or n_wd or n_cce or n_none) and not dry:
         CATALOG.write_text(json.dumps(cat, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"[copyright] {len(todo):,} kept titles checked: {n_usco} renewed (Copyright Office), "
           f"{n_wd} copyrighted (Wikidata), {n_cce} renewed (Catalog of Copyright Entries), {n_none} no claim found, {n_err} could not be checked"

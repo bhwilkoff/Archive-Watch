@@ -52,11 +52,14 @@ from pathlib import Path
 
 import requests
 
+from us_date import us_today
+
 REPO = Path(__file__).resolve().parent.parent
 FULL_CATALOG = REPO / "catalog.json"
 SEED_CATALOG = REPO / "ArchiveWatch" / "ArchiveWatch" / "catalog.json"
 CANDIDATES = REPO / "shared" / "editorial" / "discovery_candidates.json"
 REPORT = REPO / "shared" / "editorial" / "wants_report.csv"
+ARRIVING = REPO / "shared" / "editorial" / "arriving.json"
 
 UA = "ArchiveWatch-Discovery/1.0 (https://github.com/bhwilkoff/Archive-Watch; support@archivewatch.org)"
 WIKIPEDIA_API = "https://en.wikipedia.org/w/api.php"
@@ -66,7 +69,7 @@ TMDB = "https://api.themoviedb.org/3"
 
 # Rolling US PD-by-age cutoff: works published before (current year - 95)
 # are PD on age alone (1930 films entered PD on 2026-01-01).
-PD_YEAR_CUTOFF = dt.date.today().year - 95
+PD_YEAR_CUTOFF = us_today().year - 95
 
 # Curated list pages. Each is a wikitable whose rows lead with the film
 # link, then year, director, studio, and the reason copyright lapsed.
@@ -318,6 +321,46 @@ def feed_wikidata_age(s, limit):
     return wants
 
 
+# ---------------------------------------------------------------- feed A ---
+
+ASK_AGAIN_DAYS = 30
+
+
+def feed_arriving(queue, today=None, listed=None, catalog=None):
+    """The films of archivewatch.org/<year>/ (shared/editorial/arriving.json) that
+    still have no copy, from January 1 and never a day before. A film whose only
+    upload is hidden is asked for too, which is why this does not go through
+    load_have. archive.org gets new copies all year, so a film it did not have is
+    asked for again after 30 days, until the next year's list replaces this one."""
+    today = today or us_today()
+    if listed is None:
+        listed = json.loads(ARRIVING.read_text(encoding="utf-8")) if ARRIVING.exists() else {}
+    if not listed or today.isoformat() < listed["opens"]:
+        return []
+    if catalog is None:
+        catalog = json.loads(FULL_CATALOG.read_text(encoding="utf-8"))["items"] if FULL_CATALOG.exists() else []
+    playing = [it for it in catalog if not it.get("excluded")]
+    ids = {it.get("tmdbID") for it in playing} | {it.get("imdbID") for it in playing}
+    names = {title_year_key(it.get("title"), it.get("year")) for it in playing}
+    asked = {c.get("tmdbID"): c for c in queue.get("candidates", []) if c.get("source") == "arriving"}
+    wants, again = [], 0
+    for f in listed["films"]:
+        if f.get("ready") or f["tmdb"] in ids or f.get("imdb") in ids - {None} \
+                or title_year_key(f["title"], listed["class"]) in names:
+            continue
+        c = asked.get(f["tmdb"])
+        if c is None:
+            wants.append({"title": f["title"], "year": listed["class"], "imdbID": f.get("imdb"),
+                          "tmdbID": f["tmdb"], "wikidataQID": None, "source": "arriving",
+                          "pdEvidence": f"published in {listed['class']}, public domain {listed['opens']}"})
+        elif c.get("status") == "unresolved" \
+                and (today - dt.date.fromisoformat(c["discovered_at"][:10])).days >= ASK_AGAIN_DAYS:
+            c["status"], c["discovered_at"] = "new", today.isoformat()
+            again += 1
+    print(f"[wants] arriving: {len(wants)} new, {again} asked again", flush=True)
+    return wants
+
+
 # ------------------------------------------------------------------ merge ---
 
 def load_have():
@@ -372,6 +415,8 @@ def main():
     if "wikidata_age" not in args.skip:
         wants += feed_wikidata_age(s, args.age_limit)
 
+    wants = feed_arriving(queue) + wants
+
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     added, report_rows = [], []
     for w in wants:
@@ -382,9 +427,10 @@ def main():
         if re.fullmatch(r"Q\d+", w["title"]):
             continue
         ty = title_year_key(w["title"], w.get("year"))
-        if (w.get("imdbID") and w["imdbID"] in have_imdb) \
-           or (w.get("wikidataQID") and w["wikidataQID"] in have_qid) \
-           or ty in have_ty:
+        if w["source"] != "arriving" and (
+                (w.get("imdbID") and w["imdbID"] in have_imdb)
+                or (w.get("wikidataQID") and w["wikidataQID"] in have_qid)
+                or ty in have_ty):
             continue
         # TMDb wants: resolve the IMDb id ONLY for titles that survive dedup
         # (keeps the external_ids call count proportional to NEW finds).
