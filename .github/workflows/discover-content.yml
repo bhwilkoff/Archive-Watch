@@ -22,6 +22,9 @@ on:
     # with IMDb IDs can be rich-enriched the same night, and at an odd
     # minute to dodge the cron-wave.
     - cron: '42 3 * * *'
+    # Public Domain Day: once January 1 has come across the US, look for the new
+    # class's films, archivewatch.org/<year>/'s first (discover_pd_wants feed_arriving).
+    - cron: '25 8 1 1 *'
   workflow_dispatch:
     inputs:
       wants_tmdb_pages:

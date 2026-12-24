@@ -78,6 +78,7 @@ macOS) since they share the Swift Core.
 | Continue Watching | ✅ | ✅ | ✅ progress + widget + Home shelf | ✅ | ✅ | progress store (§6) |
 | Modes row | ✅ | ➖ removed (Channels tab; modes via Surprise grid) | ➖ (Cartoon via Modes; Channels/Surprise are sidebar) | ➖ removed, as on iOS/macOS — Channels is top-level nav and the modes live on Surprise (Cartoon Mode, Party Play) | ➖ as on the others — the modes open from Surprise (Cartoons on phone and TV, Party Play on TV), 2026-09-29 | links to §5 |
 | Public Domain Day section | 🚧 class of year − 96 (Decision 137; it showed year − 95, 1931 in 2026), recommendable titles only — fixed 2026-10-28, not yet seen on device | 🚧 same | 🚧 Home shelf + Surprise ▸ Public Domain Day explorer, same fix | ✅ Home row with See All, the page by year (`#/browse?pd=`) and Surprise, seen 2026-12-17 | 🚧 Home row, same fix | seasonal, shared; Roku ✅ the row, and since 2026-12-17 the page, from Surprise and See All |
+| Films arriving next January 1 (`/1931/`, each with a page; in Search as "Arriving January 1") | 🚫 a web page to link to; the apps show what plays | 🚫 same | 🚫 same | ✅ WEB-DESIGN §3.2b, 2026-12-24 | 🚫 same | Decision 200; Roku 🚫 same |
 
 ## 3. Discover — Movies / TV / Collections / Search
 

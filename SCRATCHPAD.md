@@ -783,6 +783,16 @@ keep serving it.
 
 ## Session Log
 
+### 2026-12-24 — A page for the films arriving January 1
+
+- Owner: *"make an archive Watch Page on the site that highlights all of the incoming movies and lets you click through
+  them to see their details with messaging that the movies will come available on the first"*.
+- `archivewatch.org/1931/`: 432 films, each with a page, searchable there and in the viewer's Search. 50 have a copy
+  both playback checks have passed; nothing links to a copy before January 1 (WEB-DESIGN §3.2b, Decision 200).
+- The age line in the pipeline turned over on UTC, which would have opened 1931 on the evening of December 31. It
+  follows US time now, and `publish-db` and `discover-content` each run once just after midnight Pacific on January 1.
+- **On January 1**: check that `/1931/frankenstein/` has Watch now and that it plays.
+
 ### 2026-12-21 — Social ledger commit, account deletion page, and the wrangler cache
 
 Asked to fix four documented defects (the fleet's list). Found: the social ledger commit put the film title into
@@ -795,18 +805,5 @@ the shell script, the fleet listed no deletion page, and `.wrangler/cache` was t
 - `docs/app-store-rights-evidence.html` keeps its address: it is the evidence submitted to App Review
   (Decision 197 keeps those as written).
 **Next**: the fleet's manifest needs a `delete_account` page and `deletion.page` once this is live.
-
-### 2026-12-17 — The Roku and web audits (E1, E2 of the design audit)
-
-Owner: "let's make sure all of these design, interface, and database updates are making an impact on the Roku
-app as well ... After the Roku audit should come a full web app audit." Log: `docs/DESIGN-AUDIT-2026-12.md`.
-- Roku 1.0.83 is uploaded and passes both analyses; the Schedule dialog (release notes in) waits for the owner's
-  three certifications and Submit. Roku's holiday blackout: the earliest publish is January 5, 2027, 5 PM PT.
-- The web is live with the audit: filters with counts, A to Z, collections, a show's Play, Public Domain Day by
-  year, Cartoon Mode's children's rule, another copy when one fails, and `web-tests.yml`.
-- Data, all apps: 139 modern uploads under an old film's date hidden (two Nazi clips, one pornographic), 62 wrong
-  matches cleared, thirty hateful archive.org reviews refused by `comment_fit._HATE`, casts in TMDb's billing.
-- Apple approved 1.52.23 on iPhone, iPad and Apple TV; the Mac was still waiting.
-**Next**: the owner's Submit on Roku; January 1 below. support.html covers every platform since 2026-12-17.
 
 Older entries: `docs/SESSION-LOG.md` (verbatim, back to 2026-04-17).

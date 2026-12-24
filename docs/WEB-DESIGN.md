@@ -160,6 +160,35 @@ separate tool with its own conventions (CLAUDE.md) — these rules govern the
     points to `/`. Those rows are the site working. Validation is started only
     on a row a change has actually fixed.
 
+- **§3.2b Public Domain Day has a page of its own, `/1931/`** (owner,
+  2026-12-24: *"make an archive Watch Page on the site that highlights all of
+  the incoming movies and lets you click through them to see their details with
+  messaging that the movies will come available on the first"*). `/<class>/`
+  lists every film that enters the US public domain next January 1 and
+  `/<class>/<slug>/` is each one's page, built at deploy by
+  `tools/build_arriving_pages.py` from `shared/editorial/arriving.json`
+  (Decision 200). They follow §3.2a, with these differences:
+  - **Nothing plays before the day.** No Watch now, no link to archive.org, no
+    upload's address anywhere in the page or in `arriving.json`, even when the
+    catalog holds a copy. Only a build on or after January 1, in US time
+    (`tools/us_date.py`), adds **Watch now**, and only for a film the catalog
+    shows at that film's length.
+  - **Two promises, never one.** "Plays here January 1, 2027" is said only of a
+    film with a copy that both playback checks have passed. Every other film
+    says that we do not have a good copy yet.
+  - **One script** (`/arriving.js`), the exception to §3.2a: it searches,
+    narrows, and sorts the list (`?q=`, `?kind=`, `?sort=`), and on January 1
+    on the reader's calendar it swaps each date sentence for its `data-after`.
+    It never adds a way to play. Without it the whole list is still there.
+  - **`arriving.css` is on top of `share.css`**, for these pages only. Films
+    with a copy in hand lead, as stills; the full list is posters with the
+    director as the second line, since every year on the page is the same.
+  - **The TMDb notice (§8.1) is in the footer of every one.**
+  - **Search finds them (§4.3)** under their own heading, "Arriving January 1":
+    above the results when the search names the film, below them otherwise.
+    Home's Public Domain Day row and `#/browse?pd=` link to the page until the
+    day.
+
 - **§3.3 One router.** `route()` reads the hash, `showView(name)` toggles
   `<section hidden>`. Per-view `IntersectionObserver`s are disconnected on
   every view switch.

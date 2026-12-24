@@ -383,8 +383,9 @@ def main():
                       if c.get("status") == "new" and not c.get("iaid")
                       and c.get("title")
                       and (args.include_low_confidence or c.get("rightsConfidence") == "high")]
-        # Prefer older (more likely genuinely PD) titles first.
-        unresolved.sort(key=lambda c: (c.get("year") or 9999))
+        # The films people were told are coming, then older (more likely genuinely
+        # PD) titles first: by age alone the newest class would be asked for last.
+        unresolved.sort(key=lambda c: (c.get("source") != "arriving", c.get("year") or 9999))
         batch = unresolved[:args.resolve_limit]
         resolved_n = miss_n = 0
 

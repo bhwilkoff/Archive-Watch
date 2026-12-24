@@ -10,7 +10,7 @@
    existing install permanently, because nothing ever re-fetched the asset.
    Serving from cache while refreshing in the background keeps the instant open
    and makes the next load correct without depending on a version bump. */
-const SHELL = 'aw-root-shell-v125';
+const SHELL = 'aw-root-shell-v127';
 const DATA = 'aw-root-data-v1';
 const SHELL_URLS = [
   './', 'index.html', 'watch.css', 'watch.js', 'tv.css', 'tv.js', 'cast-sender.js',
@@ -45,6 +45,8 @@ self.addEventListener('fetch', e => {
 
   const isData = url.pathname.endsWith('catalog-index.json')
     || url.pathname.endsWith('featured.json')
+    || url.pathname.endsWith('/arriving.json')
+    || /^\/\d{4}\//.test(url.pathname)     // the films arriving January 1: that day's page, not last week's
     || url.pathname.endsWith('channel-pools.json')
     || url.pathname.endsWith('channel-schedule.json')
     || url.pathname.includes('/details/')
