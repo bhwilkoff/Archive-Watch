@@ -1257,7 +1257,7 @@ function glance(d, list) {
       ]) },
       series: { label: "stars", agg: "mean", points: histPoints(d, "stars") },
       detail: (h.issues || []).map((i) => drow(`#${i.number} ${i.title}`, i.external ? "from outside" : "ours",
-        { note: `${i.author} · ${ago(i.updated)}`, href: i.url })),
+        { note: ago(i.updated), href: i.url })),
       href: g.url,
     });
   }

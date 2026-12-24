@@ -1411,7 +1411,7 @@ def github(state):
     issues = gh(["api", f"repos/{GH_REPO}/issues?state=open&per_page=20&sort=updated"], []) or []
     state["health"]["issues"] = [{
         "number": i.get("number"), "title": clamp(i.get("title"), 140),
-        "author": (i.get("user") or {}).get("login"), "url": i.get("html_url"),
+        "url": i.get("html_url"),
         "updated": i.get("updated_at"), "labels": [l["name"] for l in i.get("labels", [])],
         "external": (i.get("user") or {}).get("login") not in ("bhwilkoff", "github-actions[bot]"),
     } for i in issues if "pull_request" not in i]
@@ -3011,6 +3011,9 @@ def publishable(state: dict) -> dict:
             m = re.search(r"/(?:crashes|anrs|errors)/([0-9a-f]+)", c.get("url") or "", re.I)
             rows.append({**c, **({"id": m.group(1)} if m else {})})
         health["playCrashes"] = rows
+    if health.get("issues"):
+        # Who opened an issue stays on the issue. A list carried from an older reading still names them.
+        health["issues"] = [{k: v for k, v in i.items() if k != "author"} for i in health["issues"]]
     out["health"] = health
     out["sources"] = {k: {**v, "note": EMAIL_ADDRESS.sub("[address removed]", v["note"])}
                       if isinstance(v.get("note"), str) else v

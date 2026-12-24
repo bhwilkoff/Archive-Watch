@@ -401,13 +401,14 @@ _pub = P.publishable({
                  "url": "https://play.google.com/console/developers/app/com.example/user-feedback"}],
     "asks": [{"kind": "review", "who": "Pat Example", "text": "add subtitles"}],
     "loves": [{"kind": "mention", "who": "someone.bsky.social", "url": "https://bsky.app/profile/someone.bsky.social/post/1"}],
-    "health": {"playCrashes": [{"cause": "a.b.c", "url": _console}]},
+    "health": {"playCrashes": [{"cause": "a.b.c", "url": _console}],
+               "issues": [{"number": 1, "title": "Sound drops", "author": "opener-login", "url": "https://github.com/o/r/issues/1"}]},
     "stores": [{"store": "App Store", "url": "https://appstoreconnect.apple.com/apps/1/distribution"}],
     "sources": {"play_reports": {"ok": False, "note": "403 gs://pubsite_prod_rev_01234567890123456789/stats for bot@x.iam.gserviceaccount.com"}},
 })
 _text = json.dumps(_pub)
 for _secret in ("Pat Example", "a32", '"DE"', "1234567890123456789", "01234567890123456789", "gserviceaccount",
-                "play.google.com/console", "appstoreconnect"):
+                "play.google.com/console", "appstoreconnect", "opener-login"):
     check(f"{_secret} is not published", _secret in _text, False)
 check("a cluster keeps the id the page routes by", _pub["health"]["playCrashes"][0]["id"], "abc123def")
 check("the review's words stay", _pub["reviews"][0]["body"], "Lovely")
