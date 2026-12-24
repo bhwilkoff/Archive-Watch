@@ -136,10 +136,12 @@
         const plays = (prior?.plays || 1) + (prior && now - prior.at > 6 * 3600_000 ? 1 : 0);
         const everDone = !!(prior?.everDone
           || (duration > 0 && position / duration >= 0.95));
+        // No flag until there is something to say: a `false` is read by the
+        // sync as "marked not watched", which would undo another device's mark.
         return tx('progress', 'readwrite',
           s => s.put({ id, position, duration, title, at: now,
                        firstAt: prior?.firstAt || prior?.at || now,
-                       plays, everDone }));
+                       plays, ...(everDone || prior?.everDone === false ? { everDone } : {}) }));
       },
       playlists: () => getAll('playlists'),
       userChannels: () => getAll('channels'),
@@ -996,8 +998,9 @@
     // follower kept polling, kept telling the host "I'm here", and steered
     // the next film played in the same <video>.
     if (name !== 'together') TogetherView.stop();
-    showView(name);
+    const shown = showView(name);
     updateSmartBanner(name, seg);
+    shown.then(() => arrive(name, path));
 
     if (name === 'home') Home.render();
     if (name === 'browse') Browse.render(q);
@@ -1022,6 +1025,33 @@
     if (name === 'about') renderCategoryPrefs();
     if (name === 'feeds') FeedsView.render();
     if (name === 'details') ArchiveAddress.render(decodeURIComponent(seg[1] || ''));
+  }
+
+  /** A new screen says where you are: the tab, history and a screen reader all
+   *  get its heading (WCAG 2.4.2, 2.4.3). A heading filled after a fetch is
+   *  followed. The first load leaves focus alone, and the TV layer manages its
+   *  own. */
+  const SITE_TITLE = document.title;
+  let lastPath = null, titleWatch = null;
+  function arrive(name, path) {
+    if (titleWatch) { titleWatch.disconnect(); titleWatch = null; }
+    const view = $(`view-${name}`);
+    const h1 = view.querySelector('h1');
+    const retitle = () => {
+      const text = h1?.textContent.trim();
+      document.title = text && name !== 'home' ? `${text} — Archive Watch` : SITE_TITLE;
+    };
+    retitle();
+    if (h1) {
+      titleWatch = new MutationObserver(retitle);
+      titleWatch.observe(h1, { childList: true, characterData: true, subtree: true });
+    }
+    const moved = lastPath !== null && lastPath !== path;
+    lastPath = path;
+    if (!moved || !h1 || view.contains(document.activeElement) || $('player').open ||
+        document.documentElement.classList.contains('tv')) return;
+    h1.tabIndex = -1;
+    h1.focus({ preventScroll: true });
   }
 
   /* ---------------------------------------------------------------- *
@@ -1340,13 +1370,15 @@
     if (!document.startViewTransition ||
         matchMedia('(prefers-reduced-motion: reduce)').matches) {
       swap();
-      return;
+      return Promise.resolve();
     }
     // A second navigation before the animation starts skips this one: `ready`
     // rejects, and nothing is wrong, because swap has still run.
-    document.startViewTransition(swap).ready.catch(e => {
+    const transition = document.startViewTransition(swap);
+    transition.ready.catch(e => {
       if (e.name !== 'AbortError') throw e;
     });
+    return transition.updateCallbackDone || Promise.resolve();
   }
 
   /* ---------------------------------------------------------------- *
@@ -1694,9 +1726,8 @@
 
       dots.replaceChildren(...pool.map((row, i) => {
         const b = document.createElement('button');
-        b.setAttribute('role', 'tab');
         b.setAttribute('aria-label', `Show featured film ${i + 1}: ${row[1]}`);
-        b.setAttribute('aria-selected', String(i === 0));
+        b.setAttribute('aria-current', String(i === 0));
         b.onclick = e => {
           e.stopPropagation();
           rail.scrollTo({ left: i * rail.clientWidth, behavior: 'smooth' });
@@ -1707,7 +1738,7 @@
       const current = () => Math.round(rail.scrollLeft / Math.max(1, rail.clientWidth));
       const sync = () => {
         const c = current();
-        [...dots.children].forEach((d, i) => d.setAttribute('aria-selected', String(i === c)));
+        [...dots.children].forEach((d, i) => d.setAttribute('aria-current', String(i === c)));
       };
       rail.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
       // A resized window keeps the slide it was on: the offset is in pixels, so a wider
@@ -3356,10 +3387,10 @@
       const hint = document.getElementById('channels-hint');
       if (hint) {
         const mine = guideChannels.some(c => c.user);
-        hint.textContent = tv
-          ? (mine ? "Select a channel's name to move or delete it." : "Select a channel's name to move it.")
-          : 'Select a channel you created to delete it.';
-        hint.hidden = !tv && !mine;
+        // On a television only: elsewhere a channel's own delete button shows it.
+        hint.textContent = mine ? "Select a channel's name to move or delete it."
+                                : "Select a channel's name to move it.";
+        hint.hidden = !tv;
       }
       const until = now.getTime() + 26 * 3600e3;
       this.guide = [];
@@ -3386,23 +3417,20 @@
           rail.tabIndex = 0;
           rail.onclick = () => this.channelOptions(ch);
         } else if (ch.user) {
-          rail.style.cursor = 'pointer';
-          rail.title = 'Select to delete this channel';
-          rail.tabIndex = 0;               // a remote reaches it on a TV
-          rail.onclick = async () => {
-            const drop = async () => {
-              await DB.deleteUserChannel(ch.id.slice(5)).catch(() => {});
-              this.built = false;
-              this.render();
-            };
-            // The TV sheet on a television, the platform's own modal elsewhere.
-            if (window.AWTV?.confirm && document.documentElement.classList.contains('tv')) {
-              window.AWTV.confirm(`Delete the channel “${ch.title}”?`, 'Delete', drop);
-              return;
-            }
+          // Its own button: a click on the channel's name did this, and no key could.
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.className = 'epg-delete';
+          remove.textContent = '×';
+          remove.setAttribute('aria-label', `Delete channel ${ch.title}`);
+          remove.onclick = async () => {
             if (!confirm(`Delete the channel “${ch.title}”?`)) return;
-            await drop();
+            await DB.deleteUserChannel(ch.id.slice(5)).catch(() => {});
+            syncNudge();
+            this.built = false;
+            this.render();
           };
+          rail.append(remove);
         }
         const strip = document.createElement('div');
         strip.className = 'epg-strip';
