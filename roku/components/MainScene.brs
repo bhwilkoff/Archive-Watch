@@ -3484,8 +3484,7 @@ sub closePlayer()
     m.player.muted = false
     m.player.roomCode = ""
     m.player.lineupPlace = ""
-    ' Cleared because `playUrl` only fires on a CHANGE: pressing Play on the
-    ' same film again would otherwise start nothing.
+    ' The player holds no film once closed. An empty address starts nothing.
     m.player.playUrl = ""
     m.pendingEpisode = invalid
     m.pendingNotice = ""

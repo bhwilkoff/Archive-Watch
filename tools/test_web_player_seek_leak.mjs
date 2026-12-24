@@ -42,7 +42,7 @@ try {
   let n = 0; const pending = new Map(); const errors = [];
   let details = {};
   // What the network does: a file that never answers, and one the server refuses.
-  const held = new Set(), dead = new Set();
+  const held = new Set(), dead = new Set(), waiting = [];
   const cors = [{ name: "Access-Control-Allow-Origin", value: "*" }];
   const answer = (id, url, headers = {}) => {
     const json = (o) => cdp("Fetch.fulfillRequest", { requestId: id, responseCode: 200,
@@ -52,7 +52,7 @@ try {
     const file = /archive\.org\/download\/([^/]+)\//.exec(url);
     if (file) {
       const item = decodeURIComponent(file[1]);
-      if (held.has(item)) return;                       // never answered
+      if (held.has(item)) return void waiting.push([id, url, headers]);   // not answered yet
       if (dead.has(item)) return cdp("Fetch.fulfillRequest", { requestId: id, responseCode: 404, responseHeaders: cors, body: "" });
       // Byte ranges, as archive.org serves them: without them a browser cannot
       // seek, and a resume would land at 0 whatever the player asked for.
@@ -150,6 +150,21 @@ try {
   check("the title after a refused one plays", await playing(title[B]), await nowTitle());
   t = await now();
   check("it starts at its beginning too", t < 6, `at ${t?.toFixed?.(1)} s`);
+  await closePlayer();
+
+  // --- a film slower than the stall timer: the player nudges it, then resets it,
+  // all before any metadata. The place it was left at has to survive both.
+  await leftAt12();
+  await open("slow");
+  waiting.length = 0;
+  await play();
+  await sleep(11000);
+  check("a slow film is reset while it waits", waiting.length >= 2, `${waiting.length} request(s)`);
+  held.delete(A);
+  for (const w of waiting.splice(0)) answer(...w);      // the abandoned request's answer goes nowhere
+  check("the slow film plays at last", await playing(title[A]), await nowTitle());
+  t = await now();
+  check("and resumes where it was left", t >= 12, `at ${t?.toFixed?.(1)} s`);
   await closePlayer();
 
   // CloudKit refuses this origin's token on any local run; it has nothing to do with playing.

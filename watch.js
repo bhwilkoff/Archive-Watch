@@ -5164,8 +5164,9 @@
       // and onerror is recover('error') — a reset must not trigger a reset.
       if (Date.now() < (this.recoveringUntil || 0)) return;
       this.recoveringUntil = Date.now() + 10000;   // its own emptied/waiting are not stalls
-      // A reset that never got its metadata still owes the film its place.
-      const t = video.currentTime || this.seekAt || 0;
+      // A seek still waiting for metadata is the film's place: onStall's nudge
+      // leaves currentTime at 0.1 on an element that has loaded nothing.
+      const t = this.seekAt || video.currentTime || 0;
       this.persist();
       const src = video.src;
       // A FULL reload, and the seek waits for metadata (seekWhenLoaded).
@@ -5305,7 +5306,8 @@
       const det = await Details.get(c.id).catch(() => null);
       const url = Versions.preferred(c.id, det?.downloadURL);
       if (!url) return;
-      Player.start({ id: c.id, title: c.title, url, startAt: $('video').currentTime || 0,
+      Player.start({ id: c.id, title: c.title, url,
+                     startAt: Player.seekAt || $('video').currentTime || 0,
                      persist: c.persist, queue: c.queue, queueIndex: c.queueIndex, list: c.list });
     },
     get autoplay() { return Prefs.autoplay; },
