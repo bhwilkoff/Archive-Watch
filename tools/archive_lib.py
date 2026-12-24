@@ -205,12 +205,13 @@ def _year_of(doc):
     return int(m.group(1)) if m else None
 
 
-def resolve_title(title, year, session, *, year_tol=2, min_downloads=0):
+def resolve_title(title, year, session, *, year_tol=2, min_downloads=0, skip=()):
     """Find the best playable Archive item for a film title + year.
 
     Returns (identifier, score, doc) or (None, 0, None). Scoring rewards a
     tight title match and a close year, and penalizes clip/trailer-looking
-    titles. The CALLER must still fetch metadata + pick_video to confirm
+    titles. `skip` holds ids already asked about, so the next best can answer.
+    The CALLER must still fetch metadata + pick_video to confirm
     the match is actually playable — this only narrows the field.
     """
     if not title or len(title) < 2:
@@ -229,6 +230,8 @@ def resolve_title(title, year, session, *, year_tol=2, min_downloads=0):
     best = None
     best_score = 0
     for d in docs:
+        if d.get("identifier") in skip:
+            continue
         cand_title = d.get("title") or ""
         cand_norm = _norm(cand_title)
         if not cand_norm:

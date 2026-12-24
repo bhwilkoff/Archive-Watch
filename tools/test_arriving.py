@@ -6,6 +6,7 @@ If a case here fails: a film would be linked to playable video while it is still
 under copyright, or a visitor would be told something untrue about when it plays."""
 import datetime as dt
 import json
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -102,6 +103,21 @@ check("the film as released stands before a colorized copy", "/#/item/it-as-rele
 check("a 5-minute copy of a 6-minute short is the short", L.same_length(5, 6))
 check("a 17-minute chapter is not the serial", not L.same_length(17, 217))
 
+twin = {**face, "title": "The Village Barber"}      # TMDb gives two Iwerks cartoons one poster
+borrowed = [*row(twin, "another-film")[:4], f"https://image.tmdb.org/t/p/w500{face['poster']}", *row(twin, "x")[5:]]
+_, day, _ = built(OPENS, [borrowed, row(face, "the-film")])
+check("a shared poster never beats the title", "/#/item/the-film" in day[url])
+_, day, _ = built(OPENS, [[*borrowed[:2], YEAR - 1, *borrowed[3:]]])
+check("last year's film with the same poster is not the film", "Watch now" not in day[url])
+_, day, _ = built(OPENS, [[*row(face, "no-length")[:17], None]])
+check("an upload of unknown length is not vouched for", "Watch now" not in day[url])
+_, day, _ = built(OPENS, json.loads((REPO / "catalog-index.json").read_text())["items"])
+if us_date.us_today() < OPENS:
+    check("today's catalog plays none of them", not any("Watch now" in h for h in day.values()))
+turned = re.sub(r'data-after="([^"]*)">[^<]*', r'>\1', eve[urls[0]])
+check("read after the day, the list says nothing is still to come",
+      not re.search(r"that day|Playing January|enter the US", turned.split("<main>")[1]))
+
 # --- January 1 is the United States' ---
 utc = dt.timezone.utc
 check("the runner's new year is still December 31 here",
@@ -112,6 +128,14 @@ for name in ("audit_rights", "remediate_catalog", "social_select", "discover_pd_
     text = (REPO / "tools" / f"{name}.py").read_text()
     check(f"{name} draws the age line in US time",
           "date.today().year - 9" not in text and "us_today().year - 9" in text)
+import takedown_check  # noqa: E402
+import takedown_lib  # noqa: E402
+new_year = dt.datetime(YEAR + 96, 1, 1, 4, 30, tzinfo=utc)       # the nightly publish, still December 31 here
+takedown_lib.us_today = takedown_check.us_today = lambda: us_date.us_today(new_year)
+check("a claim until the new year holds through December 31",
+      len(takedown_lib.load()) == sum(not k.startswith("_") and v.get("until", YEAR + 96) >= YEAR + 96
+          for k, v in json.loads(takedown_lib.path().read_text()).items()))
+check("and age is judged on the same day", not takedown_check.public_domain_by_age(YEAR))
 
 # --- asking archive.org for the rest ---
 catalog = [{"title": other["title"], "year": YEAR, "tmdbID": other["tmdb"], "excluded": True}]
@@ -128,6 +152,13 @@ W.feed_arriving(queue, OPENS + dt.timedelta(days=29), DATA, [])
 check("a miss waits 30 days", c["status"] == "unresolved")
 W.feed_arriving(queue, OPENS + dt.timedelta(days=30), DATA, [])
 check("then is asked again", c["status"] == "new")
+
+# A film whose first answer is the hidden copy already here gets the next one.
+import archive_lib as A  # noqa: E402
+A.adv_search = lambda *a, **k: [{"identifier": i, "title": "Graft", "year": YEAR, "downloads": n}
+                                for i, n in (("have-it", 9000), ("another", 10))]
+check("the next copy answers", A.resolve_title("Graft", YEAR, None, skip={"have-it"})[0] == "another")
+check("and nothing else changes", A.resolve_title("Graft", YEAR, None)[0] == "have-it")
 
 print(f"arriving: {len(FILMS)} films, {'FAILED ' + str(len(failed)) if failed else 'all checks passed'}")
 sys.exit(bool(failed))

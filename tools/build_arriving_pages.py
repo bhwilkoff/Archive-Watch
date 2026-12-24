@@ -51,20 +51,22 @@ def picture(path, width):
 
 
 def playing(film, year, rows):
-    """The catalog's row for this film, or None: the same poster, or the same title in
-    the same year, and always the same length. A colorized copy answers only when
-    there is no other."""
+    """The catalog's row for this film, or None: a film of that year and that length
+    with the same title, or, failing a title, the same poster. TMDb gives two of Ub
+    Iwerks's cartoons one poster, so a poster alone never beats a title. A colorized
+    copy answers only when there is no other."""
     names = {B.title_key(film["title"]), B.title_key(film.get("original") or ""), *film.get("called", [])} - {""}
     found = []
     for r in rows:
-        rid, title, ry = str(B.at(r, B.I_ID) or ""), str(B.at(r, B.I_TITLE) or ""), B.at(r, B.I_YEAR)
-        if rid.startswith("series:") or not ry or abs(ry - year) > 1:
+        rid, title, minutes = str(B.at(r, B.I_ID) or ""), str(B.at(r, B.I_TITLE) or ""), B.at(r, 17)
+        if rid.startswith("series:") or B.at(r, B.I_YEAR) != year or not minutes \
+                or not same_length(minutes, film.get("minutes")):
             continue
-        art = film.get("poster") and str(B.at(r, B.I_POSTER) or "").endswith(film["poster"])
-        if (art or (ry == year and names & upload_keys(title))) and same_length(B.at(r, 17), film.get("minutes")):
-            found.append(r)
+        named = bool(names & upload_keys(title))
+        if named or (film.get("poster") and str(B.at(r, B.I_POSTER) or "").endswith(film["poster"])):
+            found.append((not named, bool(re.search(r"colou?ri[sz]", f"{rid} {title}", re.I)), r))
     # The index is in order of popularity, and min keeps the first of equals.
-    return min(found, key=lambda r: bool(re.search(r"colou?ri[sz]", f"{r[0]} {r[1]}", re.I)), default=None)
+    return min(found, key=lambda t: t[:2], default=(0, 0, None))[2]
 
 
 def when(before, after, opened, tag="p", cls=""):
@@ -125,7 +127,8 @@ def haystack(f):
 def evidence_line(f, year, sources):
     renewal = next((e for e in f["evidence"] if "renewal" in e), None)
     if renewal:
-        return esc(f"{year}, renewed as {renewal['renewal']} (Catalog of Copyright Entries)")
+        return esc(f"{year}, renewed as {renewal['renewal']} (Catalog of Copyright Entries)" if "registered" not in renewal
+                   else f"{year}, registered as {renewal['registered']} and renewed (Catalog of Copyright Entries)")
     links = [f'<a href="{B.e(sources[x["list"]]["url"])}" rel="noopener">{esc(sources[x["list"]]["name"])}</a>'
              for x in f["evidence"]]
     return f"{year}, listed by " + " and ".join(links)
@@ -216,16 +219,18 @@ def list_page(data, films, rows, opened):
     n = len(films)
     have = [f for f in films if (rows.get(f["slug"]) if opened else f.get("ready"))]
     plays = "Playing Now" if opened else f"Playing {short}"
-    follow = (f"We have good copies of {len(have)} so far, and they play here now." if opened
-              else f"We have good copies of {len(have)} so far, and they start playing here that day.")
+    # Read on the day but built before it: a copy in hand is still only promised.
+    copies, rest = f"We have good copies of {len(have)} so far, and they", "The rest will follow as we find good copies."
+    soon = "" if opened else ' data-after="Playing Soon"'
     out = ['<div class="ar wall">', f"<h1>{name}</h1>",
            when(f"On {day}, these {n} films from {year} enter the US public domain, free for anyone to watch and share.",
                 f"These {n} films from {year} entered the US public domain on {day}, free for anyone to watch and share.",
                 opened, cls="lede"),
-           f'<p class="lede">{follow} The rest will follow as we find good copies.</p>']
+           when(f"{copies} start playing here that day. {rest}",
+                f"{copies} {'play here now' if opened else 'will play here soon'}. {rest}", opened, cls="lede")]
     lead = [f for f in have if f.get("backdrop")][:LEAD]
     if lead:
-        out.append(f'<h2>{plays}</h2><ul class="stills">' + "".join(
+        out.append(f'<h2{soon}>{plays}</h2><ul class="stills">' + "".join(
             f'<li><a href="/{year}/{f["slug"]}/"><img src="{picture(f["backdrop"], 780)}" alt="" width="780" height="439" '
             f'loading="{"eager" if i < 2 else "lazy"}" decoding="async"><span>{esc(f["title"])}</span></a></li>'
             for i, f in enumerate(lead)) + "</ul>")
@@ -238,7 +243,7 @@ def list_page(data, films, rows, opened):
         '<select name="sort" aria-label="Sort"><option value="">Best Known</option><option value="title">Title</option>'
         f'<option value="date">{year} Release Date</option></select>'
         '<div class="chips">' + "".join(
-            f'<button type="button" data-kind="{k}" aria-pressed="{"true" if not k else "false"}">{esc(label)}</button>'
+            f'<button type="button" data-kind="{k}" aria-pressed="{"true" if not k else "false"}"{soon if k == "ready" else ""}>{esc(label)}</button>'
             for k, label in kinds) + '</div></form>'
         f'<p class="m count" role="status"></p>')
     cards = []
@@ -253,7 +258,7 @@ def list_page(data, films, rows, opened):
     src = [f'<a href="{B.e(s["url"])}" rel="noopener">{esc(s["name"])}</a>' for s in data["sources"].values()]
     out.append(
         f'<h2>How We Made This List</h2><p class="syn">Every film here was released in {year}. Either its US copyright was '
-        f'renewed, and the renewal number is on its page, or it is on the list from {" or ".join(src)}. '
+        f'renewed, and the record is on its page, or it is on the list from {" or ".join(src)}. '
         f'Films from {year} that already play on Archive Watch are not repeated here.</p></div>\n')
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": name, "url": url,
           "mainEntity": {"@type": "ItemList", "numberOfItems": n, "itemListElement": [
@@ -276,8 +281,8 @@ def build(out: Path, index_rows, today: date | None = None, source: Path = LIST)
     opened = (today or us_today()).isoformat() >= data["opens"]
     rows = {}
     if opened:
-        near = [r for r in index_rows if B.at(r, B.I_YEAR) and abs(B.at(r, B.I_YEAR) - year) <= 1]
-        rows = {f["slug"]: r for f in films if (r := playing(f, year, near))}
+        same = [r for r in index_rows if B.at(r, B.I_YEAR) == year]
+        rows = {f["slug"]: r for f in films if (r := playing(f, year, same))}
     pages = [list_page(data, films, rows, opened)]
     pages += [film_page(f, data, films, rows.get(f["slug"]), opened) for f in films]
     for url, text in pages:

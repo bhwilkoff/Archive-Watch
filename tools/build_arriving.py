@@ -3,8 +3,7 @@
 
 Writes shared/editorial/arriving.json, the list behind archivewatch.org/<year>/
 (WEB-DESIGN 3.2b). Run by hand once a year, read, and committed; nothing here runs
-in CI. The pages come from build_arriving_pages.py and what can be played from
-arriving_state.py.
+in CI. The pages come from build_arriving_pages.py.
 
 A film is on the list only when two records agree on the year:
   1. TMDb releases it in that year, AND
@@ -25,7 +24,7 @@ import json
 import re
 import sys
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -239,7 +238,7 @@ def main():
         for t in (m["title"], m["original_title"]):
             by_key[title_key(t)][m["id"]] = m
 
-    details, evidence, reels, left = {}, defaultdict(list), {}, []
+    details, evidence, reels, registered, left = {}, defaultdict(list), {}, {}, []
 
     def detail(i):
         if i not in details:
@@ -266,10 +265,18 @@ def main():
         reels[i] = r.get("rl")
         if r.get("r") and not any(e.get("renewal") for e in evidence[i]):
             evidence[i].append({"renewal": r["r"], "volume": r["vol"]})
+            registered[i] = r["reg"]
     for i, by in named.items():
         if detail(i)["release_date"][:4] != str(args.year):
             sys.exit(f"{detail(i)['title']} ({i}) is on a list, but TMDb dates it {detail(i)['release_date']}")
         evidence[i] += [{"list": b} for b in by]
+
+    # A number the scan gives two works is misread on one of them: cite the registration.
+    cited = Counter(x["renewal"] for ev in evidence.values() for x in ev if "renewal" in x)
+    for i, ev in evidence.items():
+        for x in ev:
+            if cited[x.get("renewal")] > 1:
+                x["registered"] = registered[i]
 
     index = json.loads((REPO / "catalog-index.json").read_text())["items"]
     here_tmdb, here_imdb, copies = visible_films(args.catalog, {r[0] for r in index}, args.year)

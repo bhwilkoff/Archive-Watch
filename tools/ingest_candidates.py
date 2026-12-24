@@ -393,7 +393,10 @@ def main():
 
         def resolve_one(cand):
             try:
-                iaid, score, _ = A.resolve_title(cand["title"], cand.get("year"), sess())
+                # An arriving film may have a copy here that is hidden for good; the
+                # question is whether archive.org has another.
+                iaid, score, _ = A.resolve_title(cand["title"], cand.get("year"), sess(),
+                                                 skip=have if cand.get("source") == "arriving" else ())
                 return (cand, iaid, score)
             except Exception:  # noqa: BLE001
                 # archive.org did not answer: not a miss, so not "unresolved"
