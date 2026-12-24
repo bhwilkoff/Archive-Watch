@@ -335,7 +335,12 @@ fun LoadingBox(modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun EmptyState(message: String, modifier: Modifier = Modifier, onRetry: (() -> Unit)? = null) {
+fun EmptyState(
+    message: String,
+    modifier: Modifier = Modifier,
+    onRetry: (() -> Unit)? = null,
+    actionLabel: String = "Try again",
+) {
     Box(modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
@@ -348,7 +353,7 @@ fun EmptyState(message: String, modifier: Modifier = Modifier, onRetry: (() -> U
                 androidx.compose.material3.TextButton(
                     onClick = onRetry,
                     modifier = Modifier.padding(top = 8.dp),
-                ) { Text("Try again") }
+                ) { Text(actionLabel) }
             }
         }
     }
