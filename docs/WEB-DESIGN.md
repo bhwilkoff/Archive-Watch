@@ -82,7 +82,10 @@ separate tool with its own conventions (CLAUDE.md) — these rules govern the
 - **§3.1 Hash routes**: `#/`, `#/browse`, `#/search`, `#/library`,
   `#/item/{id}`, `#/about`. Filters live in the hash query
   (`#/browse?type=animation&decade=1930&sort=az`) so every filtered view is a
-  shareable URL.
+  shareable URL. **Back returns to the place left**: each history entry keeps its
+  scroll, how many cards were drawn and the card opened (`Place`); a new visit
+  starts at the top. **The player has one entry of its own**, so Back closes it
+  and stays on the page; closing it any other way takes the entry with it.
 - **§3.2 Canonical share URLs are paths**, `/item/{id}` — the
   exact URLs the iOS/tvOS Share buttons emit. `404.html` forwards them into
   the hash router. Never change this shape; shipped apps depend on it.
@@ -200,7 +203,12 @@ separate tool with its own conventions (CLAUDE.md) — these rules govern the
 - **§4.2a** **Length** (2026-09-26, from the Orphaned Films research): Browse filters by how long the upload runs — *Any length · Under 60 minutes · 60 to 90 minutes · Over 90 minutes* — the same bands on every platform (Apple/Android `RuntimeBand`, web `LENGTHS`, index column 17 `minutes`). Bands were chosen from the catalog (~12% / ~60% / ~28% of features); an unknown runtime never matches. Words, never abbreviations.
 - **§4.3 Search** is client-side over the index (all terms must match the
   title OR the `search` column — keywords/AKA/writer/studio per Decision 046,
-  §2.6), debounced 180ms, capped at 200 results, query mirrored to the URL.
+  §2.6), debounced 180ms, query and filters mirrored to the URL
+  (`#/search?q=war&decade=1940`). Every match is kept and ranked, the filters
+  work over all of them, the count is shown, and sixty are drawn at a time with
+  Browse's sentinel (never capped: a filter over a cut list missed films).
+  Titles and directors draw at once; cast matches join at the end when
+  `people.json` lands, under **Searching cast…**.
 - **§4.4 Detail** renders instantly from the index row, then hydrates
   synopsis/cast/runtime/playability from its detail shard (§2.4; metadata
   API fallback). When present it also surfaces the tagline (under the title)
@@ -300,7 +308,9 @@ separate tool with its own conventions (CLAUDE.md) — these rules govern the
      — a button beside the card's link, never inside it.
   3. An empty section is ONE compact `.lib-empty` panel directly under its
      heading — no empty grid above it, so no dead gap.
-  4. **Sync** closes the page, in one `.lib-card`: the Google and Apple
+  4. **Preferences** sit above Sync (a television keeps them under Settings).
+     A switch carries its label and no caption.
+  5. **Sync** closes the page, in one `.lib-card`: the Google and Apple
      buttons side by side at 40px, BOTH in their providers' light theme
      (Google's light spec #FFFFFF / #747775 / #1F1F1F, Apple's CloudKit
      `white`), so two brands read as one row. No caption under a button:
@@ -484,6 +494,12 @@ separate tool with its own conventions (CLAUDE.md) — these rules govern the
   archive.org items — never request `services/img/series:*` (it returns that
   generic placeholder); a poster-less series card goes straight to the
   typographic card.
+
+- **§6.4 A button answers the pointer and the press**: pointer cursor, a lighter
+  fill on hover (only where a pointer hovers), a darker fill and 0.97 scale when
+  pressed (no scale under reduced motion). The television keeps its focus states.
+- **§6.5 A failure offers Try Again** (`showFailure`): one plain sentence and the
+  button; the technical message goes to the console.
 
 ## §7 PWA + offline
 

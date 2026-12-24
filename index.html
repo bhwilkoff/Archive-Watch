@@ -74,7 +74,10 @@
     </section>
 
     <section id="view-browse" hidden>
-      <h1 id="browse-title">Browse</h1>
+      <div class="page-head">
+        <h1 id="browse-title">Browse</h1>
+        <a class="btn-ghost" href="#/collections">Collections</a>
+      </div>
       <p id="browse-blurb" class="muted" hidden></p>
       <div class="chips" id="browse-type-chips" role="group" aria-label="Type"></div>
       <div class="browse-controls">
@@ -92,9 +95,8 @@
           <option value="new">Newest</option>
           <option value="old">Oldest</option>
         </select>
-        <span id="browse-count" class="muted"></span>
-        <a class="btn-ghost" href="#/collections">Collections</a>
       </div>
+      <p id="browse-count" class="muted"></p>
       <p id="browse-empty" class="muted browse-empty" hidden>No titles match these filters. <a id="browse-clear" href="#/browse">Clear Filters</a></p>
       <div id="browse-grid" class="grid"></div>
       <div id="browse-sentinel" class="sentinel" aria-hidden="true"></div>
@@ -105,7 +107,10 @@
       <input id="search-input" type="search" placeholder="Title, cast or director — e.g. Boris Karloff"
              autocomplete="off" autocapitalize="none">
       <div id="search-filters" class="search-filters" hidden></div>
+      <p id="search-count" class="muted"></p>
+      <p id="search-status" class="muted" role="status"></p>
       <div id="search-grid" class="grid"></div>
+      <div id="search-sentinel" class="sentinel" aria-hidden="true"></div>
     </section>
 
     <section id="view-library" hidden>
@@ -140,6 +145,31 @@
         <div id="library-history" class="shelf-row"></div>
         <p id="library-history-empty" class="lib-empty" hidden>Everything you watch shows up here.</p>
       </div>
+      <section id="prefs" class="lib-card">
+        <h2>Preferences</h2>
+        <label class="pref-row">
+          <input type="checkbox" id="pref-hide-watched">
+          <span>
+            <strong>Hide films I've finished</strong>
+          </span>
+        </label>
+        <label class="pref-row">
+          <input type="checkbox" id="pref-commercials" checked>
+          <span>
+            <strong>Vintage commercials on Channels</strong>
+          </span>
+        </label>
+        <label class="pref-row">
+          <input type="checkbox" id="pref-autoplay">
+          <span>
+            <strong>Play the next film after a countdown</strong>
+          </span>
+        </label>
+        <div class="pref-cats">
+          <strong class="pref-cats-head">Show these categories</strong>
+          <div id="pref-categories" class="pref-cats-list"></div>
+        </div>
+      </section>
       <div id="library-sync-card" class="lib-card" hidden>
         <h2>Sync</h2>
         <div class="lib-sync-row">
@@ -152,11 +182,12 @@
     <section id="view-channels" hidden>
       <div class="surprise-head">
         <h1>Channels</h1>
-        <button id="channels-arrange" class="btn-ghost">Arrange</button>
+        <button id="channels-arrange" class="btn-ghost" disabled>Arrange</button>
         <button id="channels-create" class="btn-ghost">＋ Create Channel</button>
       </div>
       <p id="channels-hint" class="muted" hidden></p>
-      <p id="channels-error" class="error" hidden></p>
+      <p id="channels-loading" class="muted" role="status" hidden>Loading the guide…</p>
+      <p id="channels-error" class="error" role="alert" hidden></p>
       <div id="epg" class="epg"></div>
     </section>
 
@@ -170,6 +201,7 @@
         <button id="party-start" class="btn-ghost">Party Play</button>
         <a class="btn-ghost" href="#/cartoons">Cartoon Mode</a>
       </div>
+      <p id="party-error" class="error" role="alert" hidden></p>
       <div id="surprise-grid" class="grid"></div>
     </section>
 
@@ -248,10 +280,12 @@
         <input id="together-code" type="text" inputmode="text" maxlength="9"
                autocomplete="off" autocapitalize="characters" spellcheck="false"
                placeholder="····">
-        <button class="btn-primary" type="submit">Join</button>
+        <p id="together-refusal" class="error" role="alert" hidden></p>
+        <button id="together-submit" class="btn-primary" type="submit">Join</button>
       </form>
       <p id="together-note" class="muted"></p>
       <p id="together-error" class="muted" hidden></p>
+      <button id="together-rejoin" class="btn-primary" type="button" hidden>Rejoin</button>
     </section>
 
     <section id="view-item" hidden>
@@ -355,38 +389,6 @@
              donations.</p>
           <a class="btn-primary about-donate" href="https://archive.org/donate"
              target="_blank" rel="noopener">Donate to the Internet Archive ↗</a>
-        </section>
-
-        <section class="about-card">
-          <h2>Preferences</h2>
-          <label class="pref-row">
-            <input type="checkbox" id="pref-hide-watched">
-            <span>
-              <strong>Hide films I've finished</strong>
-              <small>Keeps Home and the shelves to what you haven't seen. Your
-                     Library still has everything.</small>
-            </span>
-          </label>
-          <label class="pref-row">
-            <input type="checkbox" id="pref-commercials" checked>
-            <span>
-              <strong>Vintage commercials between programs</strong>
-              <small>On Channels only. They are period ads from the archive,
-                     not advertising — turn them off for an unbroken run.</small>
-            </span>
-          </label>
-          <label class="pref-row">
-            <input type="checkbox" id="pref-autoplay">
-            <span>
-              <strong>Play the next film automatically</strong>
-              <small>Off by default: when a film ends you get a choice of what
-                     to watch next. Turn this on for a countdown instead.</small>
-            </span>
-          </label>
-          <div class="pref-cats">
-            <strong class="pref-cats-head">Show these categories</strong>
-            <div id="pref-categories" class="pref-cats-list"></div>
-          </div>
         </section>
 
         <section class="about-card">
@@ -562,31 +564,11 @@
       <select id="channelnew-source"></select>
     </label>
     <div id="channelnew-filters">
-      <label class="channel-field">Kind
-        <select id="channelnew-type">
-          <option value="">Any kind</option>
-          <option value="feature-film">Feature films</option>
-          <option value="silent-film">Silent films</option>
-          <option value="animation">Animation</option>
-          <option value="short-film">Short films</option>
-          <option value="newsreel">Newsreels</option>
-          <option value="tv-special">TV specials</option>
-        </select>
+      <label class="channel-field">Type
+        <select id="channelnew-type"></select>
       </label>
-      <label class="channel-field">Era
-        <select id="channelnew-decade">
-          <option value="">Any era</option>
-          <option value="1900">1900s</option>
-          <option value="1910">1910s</option>
-          <option value="1920">1920s</option>
-          <option value="1930">1930s</option>
-          <option value="1940">1940s</option>
-          <option value="1950">1950s</option>
-          <option value="1960">1960s</option>
-          <option value="1970">1970s</option>
-          <option value="1980">1980s</option>
-          <option value="1990">1990s</option>
-        </select>
+      <label class="channel-field">Decade
+        <select id="channelnew-decade"></select>
       </label>
     </div>
     <label class="channel-field">Name
@@ -598,7 +580,7 @@
   </dialog>
 
   <dialog id="versionmenu" class="sharemenu">
-    <h2 class="dlg-title">Version</h2>
+    <h2 class="dlg-title">Choose Version</h2>
     <div id="versionmenu-list"></div>
     <button id="versionmenu-cancel" class="btn-ghost">Cancel</button>
   </dialog>
