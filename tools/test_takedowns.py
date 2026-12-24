@@ -70,6 +70,15 @@ check("CONTROL: a show that keeps episodes keeps its card", "excluded" not in by
 check("CONTROL: an unrelated show is untouched", (tmp / "series/untouched.json").exists()
       and "excluded" not in by["series:untouched"])
 
+# check_liveness and verify_playback_strict clear `excluded` when a file they once
+# marked dead answers again, and leave `excludedReason` as it was.
+by["asked-to-remove"]["excluded"] = False
+again = Counter()
+R.exclude_takedowns(items, again)
+check("a listed film another tool showed again is hidden at the next build",
+      by["asked-to-remove"].get("excluded") is True)
+check("CONTROL: a film that stayed hidden is not counted twice", again["takedown_excluded"] == 1)
+
 spine("gone-show", [ep("gone-1")])
 spine("mixed", [ep("bundle@s1e02", "bundle"), ep("kept-episode")])
 r = T.strip_spines(repo=tmp)

@@ -71,9 +71,11 @@ person's.
 
 Removal reaches the catalog, DB, search, share pages, sitemap, channels, feeds and
 every app at the next publish. A viewer's own download on a phone stays until they
-delete it. Two kinds of content are not in that list and go by hand: a poster or
-image (`image_rejects.json`) and a subtitle file (`subtitle_denylist.json`). A
-social post already published is removed on its platform.
+delete it. Its subtitle folder leaves the site at the next deploy, with those of
+every title the rights audit hides and the spine of a show hidden under a claim
+(`tools/drop_hidden_site_files.py`); the files stay in the subtitle release, so a
+restored title has them back. A poster or image goes by hand (`image_rejects.json`).
+A social post already published is removed on its platform.
 
 To restore something, delete its line and republish; a stripped episode comes
 back at the next tv-canonical rebuild, a stripped spine the same way.
