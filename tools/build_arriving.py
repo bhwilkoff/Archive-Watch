@@ -106,6 +106,22 @@ def renewals(rows, year):
     return out
 
 
+def later_entry(film, rows, year):
+    """The printed entry that dates a listed film to the year after, when no renewal
+    of the class year covers it: a named list does not outrank the print."""
+    if any("renewal" in e for e in film["evidence"]):
+        return None
+    names = {title_key(film["title"]), title_key(film.get("original") or "")} - {""}
+    for r in rows:
+        if r.get("tmdb"):
+            if r["tmdb"] == film.get("tmdb") and term_year(r) > year:
+                return r
+        elif (term_year(r) == year + 1 and not r.get("ch") and title_key(record_title(r["t"])) in names
+              and fits_reels(r.get("rl"), film.get("minutes"))):
+            return r
+    return None
+
+
 # What keeps an upload hidden whatever its copyright (audit_rights' FOREIGN markers).
 BROKEN = ("livenessReason", "livenessDead", "duplicateOf", "duplicateMergedInto", "excludedReason",
           "codecUnsupported", "playbackDead", "strictFail", "needsReSource")
@@ -339,6 +355,10 @@ def main():
         playing = (i in here_tmdb or (d["external_ids"].get("imdb_id") in here_imdb)
                    or by_title(d))
         f = film(d, ev, reels.get(i))
+        late = later_entry(f, rows, args.year)
+        if late:
+            left.append((d["title"], f"the printed entry is {term_year(late)}", late["r"]))
+            continue
         good = in_hand(f, [i] + [e["renewal"] for e in ev if "renewal" in e])
         if good:
             f["ready"] = True

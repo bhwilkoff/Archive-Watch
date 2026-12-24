@@ -56,6 +56,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import functools
 import json
 import re
 import sys
@@ -253,6 +254,30 @@ def claim_runs(it, yi):
         m = _PRINTED_YEAR.search(ev.get("via") or "")
         year = max(yi, int(m.group(1))) if m and isinstance(yi, int) else yi
     return isinstance(year, int) and year >= PD_BY_AGE
+
+
+_READ_ENTRIES = REPO / "shared/editorial/cce_renewals_by_hand.json"
+
+
+@functools.lru_cache(maxsize=1)
+def _named_entries():
+    return tuple(r for r in json.loads(_READ_ENTRIES.read_text())["rows"] if r.get("tmdb"))
+
+
+def read_entry_runs(it, yi):
+    """A film whose printed entry a person read and named (a "tmdb" row of
+    cce_renewals_by_hand.json) is held for that entry's term. It cannot wait for
+    copyrightClaimEvidence: corroborate_copyright asks only about titles past the
+    age line, so a 1931 upload of a 1932 registration added after January 1
+    would never be asked."""
+    for r in _named_entries():
+        if (r.get("term") or r["y"]) < PD_BY_AGE:
+            continue
+        if it.get("tmdbID") == r["tmdb"] or (
+                isinstance(yi, int) and r["y"] - 1 <= yi <= r["y"]
+                and _core((it.get("title") or "").replace("&", " and ")) == _core(r["t"])):
+            return True
+    return False
 
 
 def colls(it):
@@ -519,6 +544,9 @@ def bucket(it):
     # MGM's Escape (1940), Castle's News Parade of 1945 and Monogram's Junior
     # Prom are all in "prelinger" and all renewed (2026-09-30). A government
     # work cannot be copyrighted, so a government collection stays first.
+    if (read_entry_runs(it, yi) and not (cl & (GOV - CURATED_PD))
+            and it.get("archiveID") not in copyright_overrides()):
+        return "copyright_claim_evidence", "hide"
     if (cl & GOV and not (cl & (GOV - CURATED_PD)) and it.get("copyrightClaimEvidence")
             and claim_runs(it, yi)
             and it.get("archiveID") not in copyright_overrides()):
