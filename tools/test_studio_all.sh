@@ -867,8 +867,14 @@ fi
 RESULT=PASS
 RC=0
 if [ "$SKIP" -gt 0 ]; then RESULT="PASS (with skips)"; fi
-if [ "$STRICT" = "1" ] && [ "$SKIP" -gt 0 ]; then
-  RESULT="FAIL (--strict: $SKIP skip(s) count as failures)"
+# AW_ALLOWED_SKIPS names, by case number, the cases this machine cannot run.
+allowed=0
+for r in "${ROWS[@]}"; do
+  IFS='|' read -r name verdict _ <<<"$r"
+  [ "$verdict" = SKIP ] && case " ${AW_ALLOWED_SKIPS:-} " in *" ${name%% *} "*) allowed=$((allowed+1)) ;; esac
+done
+if [ "$STRICT" = "1" ] && [ "$SKIP" -gt "$allowed" ]; then
+  RESULT="FAIL (--strict: $((SKIP - allowed)) skip(s) count as failures)"
   RC=1
 fi
 if [ "$FAIL" -gt 0 ]; then RESULT=FAIL; RC=1; fi

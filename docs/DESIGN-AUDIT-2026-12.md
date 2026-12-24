@@ -400,7 +400,8 @@ when a person could use every control on it.
   Fire TV (Home, Collections, Browse, Detail). **Not seen**: Series, Party Play, Share, a
   shared list, Join a room, the filter panel and the era row at the new sizes.
 - The suite is a fixed list: `nasa_titles` and `genre_names` were not in it and now are
-  (86/86 in a clean checkout). App checks: **run `tools/run_app_checks.sh` before every push.**
+  (86/86 in a clean checkout). App checks now run with
+  `bash tools/run_all_tests.sh py`.
 
 ### Tick 11, 2026-12-16: the Channels guide (1.49.13)
 - TVs: the focused program is named over the grid with its channel, times and year
@@ -963,8 +964,8 @@ when a person could use every control on it.
 ### Tick 69, 2026-12-17: the web's Library, and its tests in a workflow (W12, W17, W18 begun)
 - A playlist's page (one orange Play, Shuffle, sort, Edit) and a shared list opened from its own link read
   right. **Seen** in Chrome with a list written straight into the local copy's storage, then removed.
-- `tools/run_web_tests.sh` runs the 17 checks that need no browser plus names, US English and the TV floor;
-  `web-tests.yml` runs it on every push that touches the site. Run in a clean checkout it found one more check
+- A web runner script (since replaced by `tools/run_all_tests.sh`) ran the 17 checks that need no browser plus names, US English and the TV floor;
+  `tests.yml` runs its successor on every push. Run in a clean checkout it found one more check
   my copy-plan change had left pointing at the wrong function (the behavior was intact).
 - The site names a playlist with the browser's own prompt() and confirms a delete with confirm(): plain, native,
   left as they are.
