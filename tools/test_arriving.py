@@ -13,6 +13,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
+import audit_rights as A_R  # noqa: E402
 import build_arriving as L  # noqa: E402
 import build_arriving_pages as P  # noqa: E402
 import discover_pd_wants as W  # noqa: E402
@@ -41,7 +42,7 @@ named = {f["tmdb"] for f in lists["films"]}
 pinned = {r["tmdb"] for r in by_hand if r.get("tmdb")}      # copyrighted that year, released the next
 for f in FILMS:
     check("released in the class year", f["date"].startswith(str(YEAR))
-          or (f.get("tmdb") in pinned and f["date"].startswith(str(YEAR + 1))), f["title"])
+          or (f.get("tmdb") in pinned and f["date"][:4] in (str(YEAR - 1), str(YEAR + 1))), f["title"])
     check("a renewal of that year or a named list", f["evidence"] and all(
         e["renewal"] in renewed if "renewal" in e else f.get("tmdb") in named for e in f["evidence"]), f["title"])
 # A film hidden for its renewal comes back on January 1, so the list has to say so.
@@ -78,6 +79,37 @@ if YEAR == 1931:
     check("Frankenstein and Dracula", {3035, 138} <= {f.get("tmdb") for f in FILMS})
     # Duke: Cimarron's copyright is 1930. M already plays here.
     check("no Cimarron, no M", not {"Cimarron", "M"} & {f["title"] for f in FILMS})
+# Printed 5, 14, and 16 January 1932 and renewed in 1959 (L2738, L2758, L2812): protected
+# through 2027, whatever a list or an upload's year says.
+later = {3019: "Dr. Jekyll and Mr. Hyde", 35545: "Mata Hari", 84298: "Arrowsmith"}
+if YEAR == 1931:
+    for tmdb, name in later.items():
+        check("a film whose entry is 1932 is not promised for 2027", tmdb not in {f.get("tmdb") for f in FILMS}, name)
+    listed = {"tmdb": 1, "title": "Mata Hari", "minutes": 89, "evidence": [{"list": "x"}]}
+    entry = {"t": "MATA HARI", "y": 1932, "rl": 10, "r": "R1", "reg": "L1"}
+    check("a named list does not outrank a printed 1932", L.later_entry(listed, [entry], 1931) == entry)
+    check("this year's renewal stands before a later namesake",
+          not L.later_entry({**listed, "evidence": [{"renewal": "R2"}]}, [entry], 1931))
+    read = {**entry, "tmdb": 1}
+    check("a person's 1932 reading stands before a same-title renewal the scan attached",
+          L.later_entry({**listed, "evidence": [{"renewal": "R2"}]}, [read], 1931) == read)
+    check("a 1941 remake's entry says nothing", not L.later_entry(listed, [{**entry, "y": 1941}], 1931))
+    line = A_R.PD_BY_AGE
+    for tmdb, name in later.items():
+        upload = {"archiveID": f"new-upload-{tmdb}", "title": name, "year": 1931, "contentType": "feature-film",
+                  "collections": ["feature_films"]}
+        for how, it in (("by its TMDb id", {**upload, "tmdbID": tmdb, "title": "x"}), ("by its title", upload),
+                        ("in a government collection", {**upload, "collections": ["prelinger"]})):
+            A_R.PD_BY_AGE = 1932
+            check(f"hidden on January 1, 2027, {how}", A_R.bucket(it)[1] == "hide", name)
+            A_R.PD_BY_AGE = 1933
+            check(f"released on January 1, 2028, {how}", A_R.bucket(it)[1] == "keep", name)
+    A_R.PD_BY_AGE = 1932
+    why = A_R.evidence_for({"archiveID": "u", "title": "Mata Hari", "year": 1931}, "copyright_claim_evidence")
+    check("the manifest names the entry that holds it", "R229201" in why and "1932" in why, why)
+    check("the 1920 film of the name is not held", A_R.bucket(
+        {"archiveID": "silent", "title": "Dr. Jekyll and Mr. Hyde", "year": 1920, "tmdbID": 3016})[1] == "keep")
+    A_R.PD_BY_AGE = line
 check("a 62-minute film is not a 3-reel short", not L.fits_reels(3, 62))
 check("a 7-reel feature of 71 minutes fits", L.fits_reels(7, 71))
 

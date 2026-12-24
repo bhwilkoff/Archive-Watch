@@ -701,3 +701,20 @@ its `via` can only extend it.
 - A wrong match goes in `copyright_evidence_overrides.json`.
 - UTC New Year is 4 p.m. Pacific. `tools/us_date.py` holds the line.
 
+
+---
+
+## 202 — A named list does not outrank the printed entry, and a read entry holds its film
+*Date: 2026-12-24*
+
+Arrowsmith, Dr. Jekyll and Mr. Hyde, and Mata Hari left `/1931/`. Their printed entries are 16, 5, and 14 January 1932,
+renewed in 1959, so they are held through 2027. `build_arriving.py` drops a list-only film whose renewal entry is the
+year after the class, and `audit_rights` holds any film a person's row names (`"tmdb"` in `cce_renewals_by_hand.json`)
+for that entry's term, with or without stored claim evidence.
+
+**Why**: the lists date a film by its premiere, and all three opened in December 1931. The claim evidence alone would not
+hold a new upload: `corroborate_copyright` asks only about titles past the age line, so a 1931 upload added after January 1
+is never asked.
+
+**How to apply**: when a film's own entry gives a later year than its release, read it on the page and add a row with
+`tmdb`. Do not delete the film from the named lists; they record what those pages say.

@@ -1,5 +1,5 @@
 {
- "_how": "Renewals read by a person in the printed entry itself, which this file records so the build does not rest on the OCR parser alone; tools/fetch_cce_renewals.py never writes it. Same fields as cce_renewals.json, plus 'printed' (the entry's title where the upload's differs), 'tmdb' (the film, where TMDb dates its release the year after the entry) and 'term' (the year the 95-year term runs from, where the entry's notice or a foreign first release is earlier than its date). The first nine (1931) were read on the page image on 2026-12-24; Lawyer's Secret is printed 'P224162', a broken R. The rest were confirmed on 2026-12-24 by title, year and claimant: read in the volume's text, and on the page image wherever that text damaged the date or the number. Chinatown Squad's number is broken on the page (R?06311).",
+ "_how": "Renewals read by a person in the printed entry itself, which this file records so the build does not rest on the OCR parser alone; tools/fetch_cce_renewals.py never writes it. Same fields as cce_renewals.json, plus 'printed' (the entry's title where the upload's differs), 'tmdb' (the film, where TMDb dates its release the year after the entry) and 'term' (the year the 95-year term runs from, where the entry's notice or a foreign first release is earlier than its date). The first nine (1931) were read on the page image on 2026-12-24; Lawyer's Secret is printed 'P224162', a broken R. The rest were confirmed on 2026-12-24 by title, year and claimant: read in the volume's text, and on the page image wherever that text damaged the date or the number. Chinatown Squad's number is broken on the page (R?06311). Arrowsmith, Dr. Jekyll and Mr. Hyde, and Mata Hari are 1932 entries (16, 5, and 14 January), read on the page images of the 1959 renewal volume and the 1912-1939 cumulative catalog: they are held through 2027.",
  "rows": [
   {
    "t": "A CONNECTICUT YANKEE",
@@ -1752,6 +1752,36 @@
    "r": "R638187",
    "c": "Paramount Pictures Corporation (PWH)",
    "vol": "1976motionpictur3301213libr"
+  },
+  {
+   "t": "ARROWSMITH",
+   "y": 1932,
+   "reg": "L2812",
+   "r": "R235356",
+   "c": "Howard Productions, Inc. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "rl": 11,
+   "tmdb": 84298
+  },
+  {
+   "t": "DR. JEKYLL AND MR. HYDE",
+   "y": 1932,
+   "reg": "L2738",
+   "r": "R228894",
+   "c": "Loew's, Inc. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "rl": 11,
+   "tmdb": 3019
+  },
+  {
+   "t": "MATA HARI",
+   "y": 1932,
+   "reg": "L2758",
+   "r": "R229201",
+   "c": "Loew's, Inc. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "rl": 10,
+   "tmdb": 35545
   }
  ]
 }
