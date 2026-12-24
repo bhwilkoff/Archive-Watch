@@ -102,9 +102,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
+      # The Mac's own python3: these tests use the standard library only.
       - run: command -v ffmpeg >/dev/null || brew install ffmpeg
       - run: bash tools/run_all_tests.sh mac
         env:
