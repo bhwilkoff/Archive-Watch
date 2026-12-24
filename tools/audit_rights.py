@@ -56,7 +56,6 @@ from __future__ import annotations
 
 import argparse
 import collections
-import datetime as _dt
 import json
 import re
 import sys
@@ -68,6 +67,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from us_date import us_today  # noqa: E402
 import remediate_catalog as R  # noqa: E402  (_GOV_PD_COLLECTIONS, _clear_wrong_artwork, decade_of)
 
 REPO = Path(__file__).resolve().parent.parent
@@ -79,7 +79,8 @@ CATALOG = REPO / "catalog.json"
 # from 2024 and kept 1,691 items from 1929-30 in presumed_pd (the ERA
 # assumption) when they are PD by AGE. It follows the calendar now; the Studio
 # clients compute the same line (StudioRights.lastPublicDomainYear).
-PD_BY_AGE = _dt.date.today().year - 95
+# January 1 is January 1 in the United States, not on the runner's UTC clock.
+PD_BY_AGE = us_today().year - 95
 RENEWAL_ZONE_START = 1964
 MODERN = 1978
 EARLIEST_MOTION_YEAR = 1874

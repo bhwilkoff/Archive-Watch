@@ -1,0 +1,86 @@
+{
+ "_how": "Renewals read by a person on the scanned page, where the OCR text damaged a date or a number and tools/fetch_cce_renewals.py could not read the entry. Same fields as cce_renewals.json; the fetch never writes this file. Each row was checked against the page image on 2026-12-24. Lawyer's Secret is printed 'P224162', a broken R.",
+ "rows": [
+  {
+   "t": "A CONNECTICUT YANKEE",
+   "y": 1931,
+   "reg": "L2048",
+   "r": "R210360",
+   "c": "Twentieth Century-Fox Film Corp. (PWH)",
+   "vol": "catalogofcopyrig3121213li",
+   "rl": 11
+  },
+  {
+   "t": "BORDER LAW",
+   "y": 1931,
+   "reg": "LP2409",
+   "r": "R220912",
+   "c": "Gail Pictures International Corp. (PWH)",
+   "vol": "catalogofcopyrig3121213li",
+   "rl": 6
+  },
+  {
+   "t": "DISHONORED",
+   "y": 1931,
+   "reg": "L2125",
+   "r": "R223832",
+   "c": "Emka, Ltd. (PWH)",
+   "vol": "catalogofcopyrig3121213li",
+   "rl": 10
+  },
+  {
+   "t": "HASH HOUSE BLUES",
+   "y": 1931,
+   "reg": "MP2910",
+   "r": "R226646",
+   "c": "Samba Pictures, Inc. (PWH)",
+   "vol": "catalogofcopyrig3121213li",
+   "rl": 1
+  },
+  {
+   "t": "LAWYER'S SECRET",
+   "y": 1931,
+   "reg": "L2275",
+   "r": "R224162",
+   "c": "Emka, Ltd. (PWH)",
+   "vol": "catalogofcopyrig3121213li",
+   "rl": 7
+  },
+  {
+   "t": "SODA POPPA",
+   "y": 1931,
+   "reg": "MP2624",
+   "r": "R216960",
+   "c": "Samba Pictures, Inc. (PWH)",
+   "vol": "catalogofcopyrig3121213li",
+   "rl": 1
+  },
+  {
+   "t": "TRADER HOUND",
+   "y": 1931,
+   "reg": "L2656",
+   "r": "R225483",
+   "c": "Loew's, Inc. (PWH)",
+   "vol": "catalogofcopyrig3121213li",
+   "rl": 2
+  },
+  {
+   "t": "AMBASSADOR BILL",
+   "y": 1931,
+   "reg": "L2591",
+   "r": "R229210",
+   "c": "Twentieth Century-Fox Film Corp. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "rl": 8
+  },
+  {
+   "t": "JAZZ MAD",
+   "y": 1931,
+   "reg": "L2565",
+   "r": "R238759",
+   "c": "CBS Films, Inc. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "rl": 1
+  }
+ ]
+}

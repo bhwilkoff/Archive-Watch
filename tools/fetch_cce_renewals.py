@@ -76,6 +76,12 @@ RENEW = re.compile(r"(?<![A-Za-z0-9])R\s?(?=[0-9A-Za-z¥#]*\d[0-9A-Za-z¥#]*\d)[
 KIND = re.compile(r"[,.]?\s+(?:a|an|4|@|a&,?)\s+(?:(?:\w+[- ]){0,3}?)(?:p?photoplays?|motion\s*pictures?|series|serial|"
                   r"film|cartoon|newsreel)\b", re.I)
 SERIES = re.compile(r"(?:^|[,.]\s+)(?:a|an|4|@)\s+(?:\w+\s+)?(?:series|serial)\b", re.I)
+# A description still stuck to a title: OCR's "a" is as often "2", "a2" or "&",
+# which KIND does not read, or the kind word itself is unreadable and only the
+# running length is left. Trimmed from a finished title only.
+STUCK = re.compile(r"(?:[,.;]\s*(?:\S{1,3}\s*)?(?:p?photo\s?-?p[l1]\w*|motion[\s-]*pictures?)\b"
+                   r"|,(?=[^,]{0,25}?\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|"
+                   r"fourteen|fifteen|\d{1,2})\s+reels?\b)).*$", re.I)
 # Where it stops otherwise: ". By Columbia", ". No.1151", or a period.
 TITLE_END = re.compile(r",\s+(?:a|an)\s|\.\s+(?:By|No\.|A\s+motion|A\s+photoplay)\b|(?<![A-Z])(?<!Mr)(?<!Mrs)(?<!Dr)(?<!St)"
                        r"(?<!Mt)(?<!Jr)\.\s|,\s+(?:by|in)\s")
@@ -331,6 +337,7 @@ def parse(text, vol):
             if part and title:
                 title, sname = "", title
             claim = ""
+        title, sname = STUCK.sub("", title or ""), sname and STUCK.sub("", sname)
         name = title or sname or ""
         if not (3 <= len(name) <= 120) or not re.search(r"[A-Za-z]{3}", name):
             continue
