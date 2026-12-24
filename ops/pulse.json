@@ -6187,16 +6187,14 @@
    {
     "number": 63,
     "title": "CI: a run is failing",
-    "author": "github-actions[bot]",
     "url": "https://github.com/bhwilkoff/Archive-Watch/issues/63",
-    "updated": "2026-12-24T21:50:23Z",
+    "updated": "2026-12-24T22:24:29Z",
     "labels": [],
     "external": false
    },
    {
     "number": 9,
     "title": "Removal case TD-X3SK08EX",
-    "author": "github-actions[bot]",
     "url": "https://github.com/bhwilkoff/Archive-Watch/issues/9",
     "updated": "2026-11-04T16:28:55Z",
     "labels": [],
@@ -6205,7 +6203,6 @@
    {
     "number": 8,
     "title": "Film problem:",
-    "author": "ashleybmua",
     "url": "https://github.com/bhwilkoff/Archive-Watch/issues/8",
     "updated": "2026-10-20T19:53:07Z",
     "labels": [
@@ -6216,7 +6213,6 @@
    {
     "number": 7,
     "title": "Film problem:",
-    "author": "djpeter84",
     "url": "https://github.com/bhwilkoff/Archive-Watch/issues/7",
     "updated": "2026-10-04T19:48:19Z",
     "labels": [
@@ -12224,7 +12220,7 @@
   "stars": 2,
   "forks": 0,
   "watchers": 0,
-  "openIssues": 9,
+  "openIssues": 8,
   "views14d": null,
   "uniques14d": null,
   "clones14d": null,
@@ -12459,7 +12455,7 @@
   "github": {
    "ok": true,
    "note": "2 star(s), 4 open issue(s), 2 from outside",
-   "at": "2026-12-24T21:58:30+00:00"
+   "at": "2026-12-24T23:41:22+00:00"
   },
   "workflows": {
    "ok": true,
@@ -14421,7 +14417,7 @@
    "urgent": 0
   }
  ],
- "generatedAt": "2026-12-24T22:02:15+00:00",
+ "generatedAt": "2026-12-24T23:41:22+00:00",
  "repoVersion": "1.52.27",
  "repoBuild": "2254",
  "_": "Written by tools/pulse_collect.py. `history` is the series and is append-only per day; everything else is the latest reading. A source that could not answer says so in `sources` — never assume a zero."
