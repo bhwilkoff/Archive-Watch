@@ -718,3 +718,20 @@ is never asked.
 
 **How to apply**: when a film's own entry gives a later year than its release, read it on the page and add a row with
 `tmdb`. Do not delete the film from the named lists; they record what those pages say.
+
+---
+
+## 203 — A title one year below the age line is asked too, and a title card's earlier year wins
+*Date: 2026-12-24*
+
+`corroborate_copyright` also asks titles dated one year below the age line (`renewal_below_line`), of print alone. One is
+held only when its whole title matches an entry on or after the line, the running time fits, and no same-titled entry
+reads earlier. The Royal Family of Broadway and Laughing Gravy (dated 1930, title cards MCMXXXI) are held through 2026.
+Nine more dated 1930 stay: registered in 1931, but released in 1930 with MCMXXX cards (Flying Fists' print crops the
+line; it has Fiddlesticks' card). Murder! is Hitchcock's, registered in 1930; its match was Murder by the Clock.
+
+**Why**: an upload's year is often one early, so after January 1 a 1931 upload of a 1932 registration was never asked.
+A registration date alone would have hidden public-domain films: a notice that gives an earlier year starts the term.
+
+**How to apply**: when an entry holds a film whose title card reads earlier, add its row to
+`cce_renewals_by_hand.json` with `term`. Read the card on the upload itself.

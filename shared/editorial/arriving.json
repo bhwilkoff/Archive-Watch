@@ -2057,6 +2057,68 @@
    "slug": "the-champ"
   },
   {
+   "tmdb": 50830,
+   "imdb": "tt0022058",
+   "title": "Laughing Gravy",
+   "date": "1931-04-04",
+   "minutes": 30,
+   "kind": "short",
+   "director": "James W. Horne",
+   "cast": [
+    [
+     "Stan Laurel",
+     "Stan",
+     "/xQBTne5JZnaDMblsFnsFFNzOut.jpg"
+    ],
+    [
+     "Oliver Hardy",
+     "Ollie",
+     "/byzeG5z2HRMajhI7ML2zbcSyuvv.jpg"
+    ],
+    [
+     "Harry Bernard",
+     "Policeman (uncredited)",
+     "/zhm9akZNho4IEeC8jnwWyc5EhzC.jpg"
+    ],
+    [
+     "Charles Dorety",
+     "Drunk (uncredited)",
+     "/iOuMFXWTg867OvR1z2Z2lR0q7jT.jpg"
+    ],
+    [
+     "Laughing Gravy",
+     "Laughing Gravy - the Dog (uncredited)",
+     "/wXwjuqeQln0q5vu4vhjZsQspXkv.jpg"
+    ],
+    [
+     "Charlie Hall",
+     "Landlord (uncredited)",
+     "/huLPhEhh8pO9v0gSJb7HVB76GRZ.jpg"
+    ]
+   ],
+   "genres": [
+    "Comedy"
+   ],
+   "studios": [
+    "Hal Roach Studios"
+   ],
+   "synopsis": "Stan and Ollie try to hide their pet dog Laughing Gravy from their exasperated, mean tempered landlord, who has a \"No Pets\" policy.",
+   "poster": "/mm90GzLY7gzmRLfhgTlRAdjh47z.jpg",
+   "backdrop": "/gtbXtITiXS7U3Xr6P3rg5j7jL0k.jpg",
+   "votes": 65,
+   "evidence": [
+    {
+     "renewal": "R221671",
+     "volume": "catalogofcopyrig3121213li"
+    },
+    {
+     "list": "copyrightlately"
+    }
+   ],
+   "ready": true,
+   "slug": "laughing-gravy"
+  },
+  {
    "tmdb": 50865,
    "imdb": "tt0021738",
    "title": "Chickens Come Home",
@@ -7855,6 +7917,101 @@
     }
    ],
    "slug": "laughing-sinners"
+  },
+  {
+   "tmdb": 104209,
+   "imdb": "tt0021322",
+   "title": "The Royal Family of Broadway",
+   "date": "1930-12-22",
+   "minutes": 82,
+   "kind": "feature",
+   "director": "George Cukor, Cyril Gardner",
+   "writer": "Gertrude Purcell",
+   "cast": [
+    [
+     "Ina Claire",
+     "Julie Cavendish",
+     "/uQXZ0Blms7JDX1HqGlqsGEXxi0d.jpg"
+    ],
+    [
+     "Fredric March",
+     "Tony Cavendish",
+     "/285cjPToJMXn0ALimtQoqofgM2G.jpg"
+    ],
+    [
+     "Mary Brian",
+     "Gwen Cavendish",
+     "/tRYVBCNSl4e3RQyUwYWptNkqs5Z.jpg"
+    ],
+    [
+     "Henrietta Crosman",
+     "Fanny Cavendish",
+     "/jvAIPhWipil11RvLVrulIUteNdF.jpg"
+    ],
+    [
+     "Charles Starrett",
+     "Perry",
+     "/7DhidPyO8Z3regVeobzhRcbqlZT.jpg"
+    ],
+    [
+     "Arnold Korff",
+     "Oscar Wolfe",
+     "/droYE1mJ1xgfIDvnYYnbHUEw614.jpg"
+    ],
+    [
+     "Frank Conroy",
+     "Gilmore Marshall",
+     "/1804HlLeJKLjmijwtJ8B76nZ2gq.jpg"
+    ],
+    [
+     "Royal C. Stout",
+     "Joe",
+     null
+    ],
+    [
+     "Elsie Esmond",
+     "Della",
+     null
+    ],
+    [
+     "Murray Alper",
+     "McDermott",
+     "/a6rLo8K41TpAHip1zSLsy58nRov.jpg"
+    ],
+    [
+     "Wesley Stark",
+     "Hall Boy",
+     null
+    ],
+    [
+     "Herschel Mayall",
+     "Doctor",
+     "/r4dM7lkjleHm2TsTaIGwkZoSEB6.jpg"
+    ],
+    [
+     "Lucile Watson",
+     "Actress Backstage",
+     "/wNBcS1nGUNvKta1jHrnoSdxDUUZ.jpg"
+    ]
+   ],
+   "genres": [
+    "Comedy"
+   ],
+   "studios": [
+    "Paramount Pictures"
+   ],
+   "synopsis": "Julie Cavendish comes from a family of great Broadway actors. Her mother Fanny staunchly continues acting. Her boisterous brother Tony is fleeing a breach of promise suit in Hollywood. Her daughter Gwen must decide between going on stage, or settling down in a conventional marriage. Julie is just thinking that it would be nice to retire and get married, when who should turn up but her old beau, Gilmore Marshall, the platinum magnate from South America.",
+   "poster": "/9pQK0meFVbnuH39PDl99CG1ozDD.jpg",
+   "backdrop": "/29NxgDZk1wbrniCM7o0ebKaWKkF.jpg",
+   "votes": 14,
+   "evidence": [
+    {
+     "renewal": "R224165",
+     "volume": "catalogofcopyrig3121213li"
+    }
+   ],
+   "ready": true,
+   "slug": "the-royal-family-of-broadway"
   },
   {
    "tmdb": 95004,
