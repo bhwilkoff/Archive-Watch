@@ -275,7 +275,7 @@ def main():
     cited = Counter(x["renewal"] for ev in evidence.values() for x in ev if "renewal" in x)
     for i, ev in evidence.items():
         for x in ev:
-            if cited[x.get("renewal")] > 1:
+            if cited[x.get("renewal")] > 1 and registered[i]:
                 x["registered"] = registered[i]
 
     index = json.loads((REPO / "catalog-index.json").read_text())["items"]

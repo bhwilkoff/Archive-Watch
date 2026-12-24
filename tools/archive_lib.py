@@ -205,12 +205,14 @@ def _year_of(doc):
     return int(m.group(1)) if m else None
 
 
-def resolve_title(title, year, session, *, year_tol=2, min_downloads=0, skip=()):
+def resolve_title(title, year, session, *, year_tol=2, min_downloads=0, skip=(), same_year=False):
     """Find the best playable Archive item for a film title + year.
 
     Returns (identifier, score, doc) or (None, 0, None). Scoring rewards a
     tight title match and a close year, and penalizes clip/trailer-looking
-    titles. `skip` holds ids already asked about, so the next best can answer.
+    titles. `skip` holds ids already asked about, so the next best can answer;
+    `same_year` refuses an upload that gives a year outside `year_tol`, the remake or
+    namesake that is left once the film's own copy is skipped.
     The CALLER must still fetch metadata + pick_video to confirm
     the match is actually playable — this only narrows the field.
     """
@@ -257,6 +259,8 @@ def resolve_title(title, year, session, *, year_tol=2, min_downloads=0, skip=())
         stray = [w for w in cand_words if w not in want_words and not _BENIGN_WORD.match(w)]
         cy = _year_of(d)
         year_agrees = bool(year and cy and abs(cy - year) <= year_tol)
+        if same_year and year and cy and not year_agrees:
+            continue
         if year_agrees:
             score -= 3 * len(stray)      # "New Moon 1930 Grace Moore Lawrence Tibbett"
         else:

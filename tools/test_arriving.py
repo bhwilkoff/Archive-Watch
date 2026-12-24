@@ -158,6 +158,9 @@ import archive_lib as A  # noqa: E402
 A.adv_search = lambda *a, **k: [{"identifier": i, "title": "Graft", "year": YEAR, "downloads": n}
                                 for i, n in (("have-it", 9000), ("another", 10))]
 check("the next copy answers", A.resolve_title("Graft", YEAR, None, skip={"have-it"})[0] == "another")
+A.adv_search = lambda *a, **k: [{"identifier": "have-it", "title": "Graft", "year": YEAR},
+                                {"identifier": "namesake", "title": "Graft", "year": 1987}]
+check("a namesake from another year does not", A.resolve_title("Graft", YEAR, None, skip={"have-it"}, same_year=True)[0] is None)
 check("and nothing else changes", A.resolve_title("Graft", YEAR, None)[0] == "have-it")
 
 print(f"arriving: {len(FILMS)} films, {'FAILED ' + str(len(failed)) if failed else 'all checks passed'}")

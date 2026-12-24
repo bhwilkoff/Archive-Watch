@@ -395,8 +395,9 @@ def main():
             try:
                 # An arriving film may have a copy here that is hidden for good; the
                 # question is whether archive.org has another.
+                coming = cand.get("source") == "arriving"
                 iaid, score, _ = A.resolve_title(cand["title"], cand.get("year"), sess(),
-                                                 skip=have if cand.get("source") == "arriving" else ())
+                                                 skip=have if coming else (), same_year=coming)
                 return (cand, iaid, score)
             except Exception:  # noqa: BLE001
                 # archive.org did not answer: not a miss, so not "unresolved"
