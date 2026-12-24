@@ -8,12 +8,17 @@ in CI. The pages come from build_arriving_pages.py.
 A film is on the list only when two records agree on the year:
   1. TMDb releases it in that year, AND
   2. its US copyright was renewed, by the Catalog of Copyright Entries
-     (cce_renewals.json), under an original date in that year; or a named list in
+     (cce_renewals.json, or a person's reading in cce_renewals_by_hand.json), under
+     an original date in that year; or a named list in
      shared/editorial/arriving_lists.json gives it (Duke Law's, Copyright Lately's).
 A renewal and a film are the same work when the title key is equal and the running
 time fits the reels printed in the record. Anything that matches two films, or
 none, is left out and printed. A film the site already plays is left out too: it is
 not arriving.
+
+Two exceptions a person writes down. A renewal row may name its film ("tmdb") when
+TMDb dates the release the year after the copyright. A film TMDb has no record of
+is listed from arriving_lists.json "not_on_tmdb" when a copy of it is in hand.
 
   python3 tools/build_arriving.py --year 1931 --catalog catalog.json.gz
 """
@@ -61,11 +66,16 @@ def registration(r):
     return (m[1], int(m[2])) if m else None
 
 
+def term_year(row):
+    """The year the 95-year term runs from (cce_renewals_by_hand.json 'term')."""
+    return row.get("term") or row.get("y")
+
+
 def renewals(rows, year):
     """This year's renewals, one row per work. A date OCR could not read ("yr") is
     accepted when its registration number falls among the numbers of that year; a
     serial's renewed chapters answer for the serial."""
-    mine = [r for r in rows if r.get("y") == year]
+    mine = [r for r in rows if term_year(r) == year]
     ranges = {}
     for letter in "LM":
         n = sorted(registration(r)[1] for r in mine
@@ -112,8 +122,8 @@ def opens_with(it, year):
 
 def visible_films(catalog, index_ids, year):
     """(tmdb ids, imdb ids) of what the site plays now, and tmdb id -> (title, minutes)
-    of the copies that open with the year. The file is 300 MB, so it is read
-    an item at a time."""
+    of the copies that open with the year; a copy with no TMDb id is kept under the
+    renewal number that hides it. The file is 300 MB, so it is read an item at a time."""
     tmdb, imdb, ready = set(), set(), defaultdict(list)
     opener = gzip.open if str(catalog).endswith(".gz") else open
     dec = json.JSONDecoder()
@@ -136,9 +146,12 @@ def visible_films(catalog, index_ids, year):
             if it.get("archiveID") in index_ids:
                 tmdb.add(it.get("tmdbID"))
                 imdb.add(it.get("imdbID"))
-            elif it.get("tmdbID") and it.get("excluded") and opens_with(it, year):
-                ready[it["tmdbID"]].append((
-                    it.get("title") or "", (it.get("fileRuntimeSeconds") or it.get("runtimeSeconds") or 0) / 60))
+            elif it.get("excluded") and opens_with(it, year):
+                cited = re.search(r"renewal (R\w+)", (it.get("copyrightClaimEvidence") or {}).get("via") or "")
+                key = it.get("tmdbID") or (cited and cited[1])
+                if key:
+                    ready[key].append((
+                        it.get("title") or "", (it.get("fileRuntimeSeconds") or it.get("runtimeSeconds") or 0) / 60))
     return tmdb - {None}, imdb - {None}, ready
 
 
@@ -210,14 +223,15 @@ def slugs(films):
     """Each film's address. Once published an address is kept, so the previous list's
     slugs are carried by TMDb id."""
     import unicodedata
-    old = {f["tmdb"]: f["slug"] for f in json.loads(OUT.read_text())["films"]} if OUT.exists() else {}
+    old = {f.get("tmdb") or f["title"]: f["slug"] for f in json.loads(OUT.read_text())["films"]} if OUT.exists() else {}
     taken = set(old.values())
     for f in films:
         s = "".join(c for c in unicodedata.normalize("NFD", f["title"].lower()) if not unicodedata.combining(c))
-        s = re.sub(r"[^a-z0-9]+", "-", re.sub(r"['’]", "", s)).strip("-") or str(f["tmdb"])
-        if f["tmdb"] not in old and s in taken:
-            s = f"{s}-{f['tmdb']}"
-        f["slug"] = old.get(f["tmdb"], s)
+        key = f.get("tmdb") or f["title"]
+        s = re.sub(r"[^a-z0-9]+", "-", re.sub(r"['’]", "", s)).strip("-") or str(key)
+        if key not in old and s in taken:
+            s = f"{s}-{f.get('tmdb') or f['date'][:4]}"
+        f["slug"] = old.get(key, s)
         taken.add(f["slug"])
 
 
@@ -239,16 +253,26 @@ def main():
             by_key[title_key(t)][m["id"]] = m
 
     details, evidence, reels, registered, left = {}, defaultdict(list), {}, {}, []
+    pinned, mine = set(), {}
 
     def detail(i):
         if i not in details:
             details[i] = api.get(f"/movie/{i}", append_to_response="credits,external_ids")
         return details[i]
 
-    for r in renewals(json.loads((EDITORIAL / "cce_renewals.json").read_text()), args.year):
+    # A row a person read answers before the OCR's reading of the same entry.
+    rows = json.loads((EDITORIAL / "cce_renewals_by_hand.json").read_text())["rows"]
+    rows += json.loads((EDITORIAL / "cce_renewals.json").read_text())
+    for r in renewals(rows, args.year):
+        mine.setdefault(r["r"], r)
         t = lists["title_fixes"].get(r["t"]) or record_title(r["t"])
-        hits = [i for i in by_key.get(title_key(t), {}) if i not in reject]
+        # A person's row also gives the entry's title where the upload's differs.
+        keys = [title_key(x) for x in (t, r.get("printed")) if x]
+        hits = [i for i in dict.fromkeys(i for k in keys for i in by_key.get(k, {})) if i not in reject]
         fit = [i for i in hits if fits_reels(r.get("rl"), detail(i).get("runtime")) or i in named]
+        if r.get("tmdb"):
+            pinned.add(r["tmdb"])
+            fit = [r["tmdb"]]
         # Two films of one name: the longer record is the longer film only when a
         # single one fits, and a person's list settles the rest.
         if len(fit) > 1:
@@ -275,7 +299,7 @@ def main():
     cited = Counter(x["renewal"] for ev in evidence.values() for x in ev if "renewal" in x)
     for i, ev in evidence.items():
         for x in ev:
-            if cited[x.get("renewal")] > 1 and registered[i]:
+            if cited[x.get("renewal")] > 1 and registered.get(i):
                 x["registered"] = registered[i]
 
     index = json.loads((REPO / "catalog-index.json").read_text())["items"]
@@ -292,14 +316,22 @@ def main():
         a = d.get("runtime")
         return any(not a or not b or 0.6 < b / a < 1.7
                    for t in (d["title"], d["original_title"]) for b in here_titles.get(title_key(t), []))
+    def in_hand(f, keys):
+        """The copies that open with the year and are this film: as long as it, and
+        for one known only by its renewal number, under its title."""
+        names = {title_key(f["title"]), title_key(f.get("original") or "")} - {""}
+        found = [c for k in keys for c in copies.get(k, [])
+                 if isinstance(k, int) or names & upload_keys(c[0])]
+        return [t for t, minutes in found if minutes and same_length(minutes, f.get("minutes"))]
+
     films, here = [], []
     for i, ev in evidence.items():
         d = detail(i)
-        assert d["release_date"][:4] == str(args.year), d["title"]
+        assert d["release_date"][:4] == str(args.year) or i in pinned, d["title"]
         playing = (i in here_tmdb or (d["external_ids"].get("imdb_id") in here_imdb)
                    or by_title(d))
         f = film(d, ev, reels.get(i))
-        good = [t for t, minutes in copies.get(i, []) if minutes and same_length(minutes, d.get("runtime"))]
+        good = in_hand(f, [i] + [e["renewal"] for e in ev if "renewal" in e])
         if good:
             f["ready"] = True
             # The upload's own name for it ("Swiss Movement"), so the page finds it.
@@ -309,6 +341,14 @@ def main():
         elif i in copies:
             left.append((d["title"], "copy is the wrong length", [round(m, 1) for _, m in copies[i]], d.get("runtime")))
         (here if playing else films).append(f)
+    for x in lists["not_on_tmdb"]:
+        r = mine[x["renewal"]]
+        f = {"title": x["title"], "date": str(args.year), "minutes": x["minutes"], "kind": "short", "votes": 0,
+             "evidence": [{"renewal": r["r"], "volume": r["vol"]}]}
+        if in_hand(f, [r["r"]]):
+            films.append({**f, "ready": True})
+        else:
+            left.append((x["title"], "not on TMDb, and no copy opens with the year"))
     films.sort(key=lambda f: (-f["votes"], title_key(f["title"])))
     slugs(films)
     OUT.write_text(json.dumps({

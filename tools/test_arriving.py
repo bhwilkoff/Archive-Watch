@@ -34,16 +34,44 @@ EVE = OPENS - dt.timedelta(days=1)
 
 # --- the list ---
 lists = json.loads((L.EDITORIAL / "arriving_lists.json").read_text())
-renewed = {r["r"] for r in json.loads((L.EDITORIAL / "cce_renewals.json").read_text()) if r.get("y") == YEAR}
+by_hand = [r for r in json.loads((L.EDITORIAL / "cce_renewals_by_hand.json").read_text())["rows"]
+           if L.term_year(r) == YEAR]
+renewed = {r["r"] for r in by_hand + json.loads((L.EDITORIAL / "cce_renewals.json").read_text()) if L.term_year(r) == YEAR}
 named = {f["tmdb"] for f in lists["films"]}
+pinned = {r["tmdb"] for r in by_hand if r.get("tmdb")}      # copyrighted that year, released the next
 for f in FILMS:
-    check("released in the class year", f["date"].startswith(str(YEAR)), f["title"])
+    check("released in the class year", f["date"].startswith(str(YEAR))
+          or (f.get("tmdb") in pinned and f["date"].startswith(str(YEAR + 1))), f["title"])
     check("a renewal of that year or a named list", f["evidence"] and all(
-        e["renewal"] in renewed if "renewal" in e else f["tmdb"] in named for e in f["evidence"]), f["title"])
-check("no film a person refused", not {f["tmdb"] for f in FILMS} & {r["tmdb"] for r in lists["reject"]})
-check("one page per film", len({f["slug"] for f in FILMS}) == len({f["tmdb"] for f in FILMS}) == len(FILMS))
+        e["renewal"] in renewed if "renewal" in e else f.get("tmdb") in named for e in f["evidence"]), f["title"])
+# A film hidden for its renewal comes back on January 1, so the list has to say so.
+cited = {e.get("renewal") for f in FILMS for e in f["evidence"]}
+for r in by_hand:
+    check("a renewal a person read is on the list", r["r"] in cited, r["t"])
 if YEAR == 1931:
-    check("Frankenstein and Dracula", {3035, 138} <= {f["tmdb"] for f in FILMS})
+    ready = {f.get("tmdb") for f in FILMS if f.get("ready")}
+    titles = {f["title"] for f in FILMS if f.get("ready")}
+    # The Spider's copy has no TMDb id; TMDb has no record of the other three at all.
+    for name in ("The Spider", "Plant Growth", "Plant Traps", "Tiny Water Animals"):
+        check("a copy TMDb does not know is promised too", name in titles, name)
+    for tmdb, name in ((110781, "A Connecticut Yankee"), (108875, "Ambassador Bill"), (156417, "Border Law"),
+                       (247776, "Business and Pleasure"), (73420, "Dishonored"), (327390, "Dude Ranch"),
+                       (766877, "Hash House Blues"), (187882, "Jazz Mad"), (239190, "Lawyer's Secret"),
+                       (322416, "Soda Poppa"), (184245, "Trader Hound"), (162572, "Up for Murder")):
+        check("hidden until the day, promised for it", tmdb in ready, name)
+term = [{"t": "A", "y": 1932, "term": 1931, "r": "R1", "reg": ""}, {"t": "B", "y": 1931, "term": 1930, "r": "R2", "reg": ""}]
+check("the term's year decides, not the entry's date", [r["t"] for r in L.renewals(term, 1931)] == ["A"])
+with tempfile.TemporaryDirectory() as td:
+    copy = {"archiveID": "untagged", "title": "The Spider", "year": YEAR, "excluded": True, "playbackVerified": True,
+            "strictVerified": True, "fileRuntimeSeconds": 3564, "contentType": "feature-film",
+            "copyrightClaimEvidence": {"year": YEAR, "via": f"Catalog of Copyright Entries: renewal R1 of L1 ({YEAR})"}}
+    (Path(td) / "c.json").write_text(json.dumps({"items": [copy]}))
+    check("a hidden copy with no TMDb id is known by its renewal",
+          L.visible_films(Path(td) / "c.json", set(), YEAR)[2].get("R1") == [("The Spider", 59.4)])
+check("no film a person refused", not {f.get("tmdb") for f in FILMS} & {r["tmdb"] for r in lists["reject"]})
+check("one page per film", len({f["slug"] for f in FILMS}) == len({f.get("tmdb") or f["title"] for f in FILMS}) == len(FILMS))
+if YEAR == 1931:
+    check("Frankenstein and Dracula", {3035, 138} <= {f.get("tmdb") for f in FILMS})
     # Duke: Cimarron's copyright is 1930. M already plays here.
     check("no Cimarron, no M", not {"Cimarron", "M"} & {f["title"] for f in FILMS})
 check("a 62-minute film is not a 3-reel short", not L.fits_reels(3, 62))
@@ -117,6 +145,21 @@ if us_date.us_today() < OPENS:
 turned = re.sub(r'data-after="([^"]*)">[^<]*', r'>\1', eve[urls[0]])
 check("read after the day, the list says nothing is still to come",
       not re.search(r"that day|Playing January|enter the US", turned.split("<main>")[1]))
+
+late = next((f for f in FILMS if f.get("ready") and not f["date"].startswith(str(YEAR))), None)
+check("a film copyrighted in the year and released the next is listed", late is not None)
+if late:
+    r = row(late, "released-late")
+    r[2] = int(late["date"][:4])
+    _, day, _ = built(OPENS, [r])
+    check("and plays on the day", "/#/item/released-late" in day[f"{P.B.SITE}/{YEAR}/{late['slug']}/"])
+bare = next((f for f in FILMS if not f.get("tmdb")), None)
+if bare:
+    page = eve[f"{P.B.SITE}/{YEAR}/{bare['slug']}/"]
+    check("a film TMDb does not know cites nothing of TMDb's",
+          "themoviedb.org/movie" not in page and "Synopsis from TMDb" not in page and "Plays here January 1" in page)
+    _, day, _ = built(OPENS, [row(bare, "bare-copy")])
+    check("and plays on the day", "/#/item/bare-copy" in day[f"{P.B.SITE}/{YEAR}/{bare['slug']}/"])
 
 # --- January 1 is the United States' ---
 utc = dt.timezone.utc

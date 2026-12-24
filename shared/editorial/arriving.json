@@ -360,7 +360,7 @@
    "minutes": 84,
    "kind": "feature",
    "director": "William A. Wellman",
-   "writer": "Kubec Glasmon, John Bright",
+   "writer": "John Bright, Kubec Glasmon",
    "cast": [
     [
      "James Cagney",
@@ -449,7 +449,7 @@
    "synopsis": "Two young Chicago hoodlums, Tom Powers and Matt Doyle, rise up from their poverty-stricken slum life to become petty thieves, bootleggers and cold-blooded killers. But with street notoriety and newfound wealth, the duo feels the heat from the cops and rival gangsters both. Despite his ruthless criminal reputation, Tom tries to remain connected to his family, however, gang warfare and the need for revenge eventually pull him away.",
    "poster": "/vVxdaRMprQO2DM4AFyJ6C4qZSFO.jpg",
    "backdrop": "/oXLaGV0VOqQhXdUmQpm6KGsSpu1.jpg",
-   "votes": 414,
+   "votes": 415,
    "evidence": [
     {
      "renewal": "R215569",
@@ -472,7 +472,7 @@
    "minutes": 96,
    "kind": "feature",
    "director": "Rouben Mamoulian",
-   "writer": "Samuel Hoffenstein, Percy Heath",
+   "writer": "Percy Heath, Samuel Hoffenstein",
    "cast": [
     [
      "Fredric March",
@@ -1769,6 +1769,116 @@
    "slug": "le-million"
   },
   {
+   "tmdb": 73420,
+   "imdb": "tt0021800",
+   "title": "Dishonored",
+   "date": "1931-04-04",
+   "minutes": 91,
+   "kind": "feature",
+   "director": "Josef von Sternberg",
+   "writer": "Josef von Sternberg, Daniel Nathan Rubin",
+   "cast": [
+    [
+     "Marlene Dietrich",
+     "Magda / X27",
+     "/9AxXKUr9CLfy5Lcg3JaNRbWD6Be.jpg"
+    ],
+    [
+     "Victor McLaglen",
+     "Colonel Kranau",
+     "/vYj8mVtT8CgQOHH8eRNMl7pA7F1.jpg"
+    ],
+    [
+     "Gustav von Seyffertitz",
+     "Austrian Secret Service Chief",
+     "/849KvertinEPsW09lOgXAza44F2.jpg"
+    ],
+    [
+     "Warner Oland",
+     "Colonel von Hindau",
+     "/1WZmRVQsfjK8hwzbnaIy6WK41fr.jpg"
+    ],
+    [
+     "Lew Cody",
+     "Colonel Kovrin",
+     "/mDq8vt8e6PZ1aX7KC8Xbs0ujr2I.jpg"
+    ],
+    [
+     "Barry Norton",
+     "Young Lieutenant - Firing Squad",
+     "/nguhCb1NDANgok4uFmv4gjw1X0c.jpg"
+    ],
+    [
+     "Max Barwyn",
+     "Colonel Kranau's Aide",
+     "/abLngRpcFK3S3zJmt6sgZCqIvEP.jpg"
+    ],
+    [
+     "B.F. Blinn",
+     "Gambler with Glasses",
+     "/k0zbhIWJw7wGCKFgYKgLWbsxWfF.jpg"
+    ],
+    [
+     "Allan Cavan",
+     null,
+     "/dssXf5W9S5GbvMVN6tkhL24Rcki.jpg"
+    ],
+    [
+     "Davison Clark",
+     null,
+     "/1adtliSNRtlVqwhXxihp7tEBJzW.jpg"
+    ],
+    [
+     "Alexis Davidoff",
+     null,
+     null
+    ],
+    [
+     "William B. Davidson",
+     null,
+     "/20RHbZvvujZFlR2B96i7oQaJ6w.jpg"
+    ],
+    [
+     "Walter Downing",
+     null,
+     null
+    ],
+    [
+     "Geraldine Dvorak",
+     null,
+     "/5FuiDTD2rSiRrdfo4s9al0DmSjT.jpg"
+    ],
+    [
+     "Adolph Faylauer",
+     null,
+     "/UsFTfNPUh2raMPRxUk9t3E7drc.jpg"
+    ]
+   ],
+   "genres": [
+    "Drama",
+    "War",
+    "Romance"
+   ],
+   "studios": [
+    "Paramount Pictures"
+   ],
+   "synopsis": "The Austrian Secret Service sends its most seductive agent to spy on the Russians.",
+   "poster": "/g3Q4WgQdJgLdt4EVMqLQqKsDcFv.jpg",
+   "backdrop": "/pzV5QZHhAsG5ODCPmgAezkfUdas.jpg",
+   "votes": 88,
+   "evidence": [
+    {
+     "renewal": "R223832",
+     "volume": "catalogofcopyrig3121213li"
+    },
+    {
+     "list": "copyrightlately"
+    }
+   ],
+   "ready": true,
+   "slug": "dishonored"
+  },
+  {
    "tmdb": 48755,
    "imdb": "tt0021646",
    "title": "Beau Hunks",
@@ -2039,7 +2149,7 @@
    "synopsis": "A broken-down alcoholic prizefighter struggles to keep custody of his adoring son.",
    "poster": "/5miye3zystUco0k4WtN5cKoKJB.jpg",
    "backdrop": "/vT5TmlYo9Y16KGMx86bD3KLMIbL.jpg",
-   "votes": 67,
+   "votes": 68,
    "evidence": [
     {
      "renewal": "R225168",
@@ -3628,7 +3738,7 @@
    "minutes": 93,
    "kind": "feature",
    "director": "G.W. Pabst",
-   "writer": "Karl Otten, Herbert Rappaport, Ladislaus Vajda, Anna Gmeyner",
+   "writer": "Peter Martin Lampel, Karl Otten, Herbert Rappaport, Ladislaus Vajda",
    "cast": [
     [
      "Alexander Granach",
@@ -4911,7 +5021,7 @@
    "minutes": 85,
    "kind": "feature",
    "director": "Norman Taurog",
-   "writer": "Joseph L. Mankiewicz, Don Marquis, Norman Z. McLeod, Sam Mintz",
+   "writer": "Joseph L. Mankiewicz, Norman Z. McLeod, Don Marquis, Sam Mintz",
    "cast": [
     [
      "Jackie Cooper",
@@ -5483,7 +5593,7 @@
    "minutes": 75,
    "kind": "feature",
    "director": "Gerhard Lamprecht",
-   "writer": "Erich Kästner, Emeric Pressburger, Billy Wilder",
+   "writer": "Erich Kästner, Billy Wilder, Emeric Pressburger",
    "cast": [
     [
      "Rolf Wenkhaus",
@@ -5903,7 +6013,7 @@
    "minutes": 90,
    "kind": "feature",
    "director": "Phil Jutzi",
-   "writer": "Alfred Döblin, Karlheinz Martin, Hans Wilhelm",
+   "writer": "Hans Wilhelm, Alfred Döblin, Karlheinz Martin",
    "cast": [
     [
      "Heinrich George",
@@ -10554,6 +10664,91 @@
    "slug": "the-christmas-party"
   },
   {
+   "tmdb": 110781,
+   "imdb": "tt0021759",
+   "title": "A Connecticut Yankee",
+   "date": "1931-04-06",
+   "minutes": 95,
+   "kind": "feature",
+   "director": "David Butler",
+   "writer": "William M. Conselman, Owen Davis",
+   "cast": [
+    [
+     "Will Rogers",
+     "Hank Martin",
+     "/zzJ0FkSjISPUQ1QPskFaKwPJPr7.jpg"
+    ],
+    [
+     "William Farnum",
+     "King Arthur / Inventor",
+     "/a2N7jJoXYLHaUFBDMGMuIgqja60.jpg"
+    ],
+    [
+     "Frank Albertson",
+     "Emile le Poulet / Clarence",
+     "/sT9JZ8GgHgunZS4PWIDX6wMoIS7.jpg"
+    ],
+    [
+     "Maureen O'Sullivan",
+     "Alisande / Woman in Mansion",
+     "/zWovLel1yHMSpWpoAUbfhs7uw9j.jpg"
+    ],
+    [
+     "Brandon Hurst",
+     "Merlin / Doctor in Mansion",
+     "/jU1SqbZ6de4cMQJo3rpsdkNJqD9.jpg"
+    ],
+    [
+     "Myrna Loy",
+     "Queen Morgan le Fay / Evil Sister in Mansion",
+     "/rNzjcOeTmJkyE8LMHdF3iYUCkPz.jpg"
+    ],
+    [
+     "Mitchell Harris",
+     "Sagramor / Butler in Mansion",
+     "/99uqVVxid42BoXohpEfNwfyHtg0.jpg"
+    ],
+    [
+     "Stanley Blystone",
+     "King's Knight (uncredited)",
+     "/9kYGxCZeyYJWTJuvpt7YFrZOx3Y.jpg"
+    ],
+    [
+     "Heinie Conklin",
+     "Sneezing Man at Radio Station (uncredited)",
+     "/37E72Hv6GpN4FbjIeMZgSToifsl.jpg"
+    ],
+    [
+     "Louise Emmons",
+     "Old Hag in Dungeon (uncredited)",
+     "/fAwxoUe9voAmcWivc8z647nRGcw.jpg"
+    ]
+   ],
+   "genres": [
+    "Comedy",
+    "Fantasy",
+    "Romance"
+   ],
+   "studios": [
+    "Fox Film Corporation"
+   ],
+   "synopsis": "Making a delivery to a mysterious mansion in a rainstorm, radio salesman Hank Martin is knocked out when a suit of armor topples on him. Upon awakening, Hank finds himself in the time of King Arthur. At Camelot Castle, Hank uses a cigarette lighter and his skill with a lasso to save himself from being executed as a demon. Hank so impresses Arthur that the king orders him to joust with one of his knights to save the life of Princess Alisande.",
+   "poster": "/qJm9Fimq3cMylo72eH4S7ECZ7Su.jpg",
+   "backdrop": "/a1RbKsDTtemooSElkLOPpNRsmpz.jpg",
+   "votes": 9,
+   "evidence": [
+    {
+     "renewal": "R210360",
+     "volume": "catalogofcopyrig3121213li"
+    },
+    {
+     "list": "copyrightlately"
+    }
+   ],
+   "ready": true,
+   "slug": "a-connecticut-yankee"
+  },
+  {
    "tmdb": 144827,
    "imdb": "tt0021806",
    "title": "Dogs Is Dogs",
@@ -11035,7 +11230,7 @@
    "minutes": 70,
    "kind": "feature",
    "director": "John G. Adolfi",
-   "writer": "Mary Hamlin, George Arliss",
+   "writer": "George Arliss, Mary Hamlin",
    "cast": [
     [
      "George Arliss",
@@ -14778,6 +14973,112 @@
    "slug": "just-a-gigolo"
   },
   {
+   "tmdb": 239190,
+   "imdb": "tt0022063",
+   "title": "The Lawyer's Secret",
+   "date": "1931-06-06",
+   "minutes": 70,
+   "kind": "feature",
+   "director": "Max Marcin, Louis J. Gasnier",
+   "writer": "Lloyd Corrigan, Max Marcin",
+   "cast": [
+    [
+     "Clive Brook",
+     "Drake Norris",
+     "/sXJNPN7SXA0cgSuACDSlLfbIMCJ.jpg"
+    ],
+    [
+     "Charles 'Buddy' Rogers",
+     "Laurie Roberts",
+     "/gE4DZo9Z4FXxsC4bt1ixXztBkUj.jpg"
+    ],
+    [
+     "Richard Arlen",
+     "Joe Hart",
+     "/dDr230NdMlxt4BC0OxwG0pJZV7t.jpg"
+    ],
+    [
+     "Fay Wray",
+     "Kay Roberts",
+     "/zE36ekZdFQ53Bvk5JauwIeOeKlR.jpg"
+    ],
+    [
+     "Jean Arthur",
+     "Beatrice Stevens",
+     "/h46KhIQOOMPUMIdGNSN3A4zwcGQ.jpg"
+    ],
+    [
+     "Francis McDonald",
+     "The Weasel",
+     "/5sIApbjJvZx0KvEDEk7BWKUuAeg.jpg"
+    ],
+    [
+     "Harold Goodwin",
+     "'Madame X'",
+     "/iBjhsEdnsSs9Ll14rgKrSl33iff.jpg"
+    ],
+    [
+     "Syd Saylor",
+     "Red",
+     "/2PS6KPHdoM8wF8gDFMYtb02iq4T.jpg"
+    ],
+    [
+     "Lawrence LaMarr",
+     "Tom",
+     null
+    ],
+    [
+     "Sheila Bromley",
+     "Madge - Madame X's Girlfriend (uncredited)",
+     "/jTikc3JRMYwG8pl9x5OlpLmi6Bl.jpg"
+    ],
+    [
+     "G. Pat Collins",
+     "Motorcycle Officer (uncredited)",
+     "/8FdHCmyhpB9qVHWpr7rZe1vHCJ1.jpg"
+    ],
+    [
+     "Gordon De Main",
+     "Detective (uncredited)",
+     "/99B8IX2Evs7QJCueWHkVweJQCgz.jpg"
+    ],
+    [
+     "Claire Dodd",
+     "Party Guest (uncredited)",
+     "/fYAPGJMWoojzoy7BEZPTF2lrngA.jpg"
+    ],
+    [
+     "Robert Homans",
+     "Chief of Police (uncredited)",
+     "/4milvzRXMyVrDsVNdZ70pQwyPx.jpg"
+    ],
+    [
+     "Payne B. Johnson",
+     "Baby (uncredited)",
+     null
+    ]
+   ],
+   "genres": [
+    "Crime",
+    "Drama"
+   ],
+   "studios": [
+    "Paramount Pictures"
+   ],
+   "synopsis": "Sailor Joe Hart, who is spending his shore leave at a gambling joint, sells his gun to young Laurie Roberts after losing terribly. After Hart again loses his last dime, he leaves the joint and steals a car in order to return to his ship. Later that night, a tough gambler named \"The Weasel\" convinces Laurie, who also lost badly, that Baldy, the joint's owner, is crooked, and they both return to the joint to break open the safe. During the holdup, The Weasel kills Baldy with Joe's gun and, after being picked up for speeding, Joe is arrested for murder.",
+   "poster": "/pbZQRVoXnuWaLAzHc1t6kECsEBI.jpg",
+   "backdrop": "/3gGwsrip74pXJUdf4qbIMceMFAC.jpg",
+   "votes": 6,
+   "evidence": [
+    {
+     "renewal": "R224162",
+     "volume": "catalogofcopyrig3121213li"
+    }
+   ],
+   "ready": true,
+   "slug": "the-lawyers-secret"
+  },
+  {
    "tmdb": 72194,
    "imdb": "tt0022199",
    "title": "The New Car",
@@ -15628,6 +15929,111 @@
    "slug": "air-tight"
   },
   {
+   "tmdb": 108875,
+   "imdb": "tt0021606",
+   "title": "Ambassador Bill",
+   "date": "1931-11-13",
+   "minutes": 69,
+   "kind": "feature",
+   "director": "Sam Taylor",
+   "writer": "Guy Bolton",
+   "cast": [
+    [
+     "Will Rogers",
+     "Bill Harper",
+     "/zzJ0FkSjISPUQ1QPskFaKwPJPr7.jpg"
+    ],
+    [
+     "Marguerite Churchill",
+     "Queen Vanya",
+     "/cqSFLhUPSLfLD0hyBSgJFOGPy5V.jpg"
+    ],
+    [
+     "Greta Nissen",
+     "Countess Ilka",
+     "/rPmObBgAHiLQBeWKvtsglnDKieG.jpg"
+    ],
+    [
+     "Tad Alexander",
+     "King Paul",
+     "/bpMqd4wc0S2Uu5wVhPTfkkzeRCg.jpg"
+    ],
+    [
+     "Ray Milland",
+     "King Lothar",
+     "/nqZGSLa9jS92hYlmkacFXxYwB2Y.jpg"
+    ],
+    [
+     "Gustav von Seyffertitz",
+     "Prince de Polikoff",
+     "/849KvertinEPsW09lOgXAza44F2.jpg"
+    ],
+    [
+     "Arnold Korff",
+     "The General",
+     "/droYE1mJ1xgfIDvnYYnbHUEw614.jpg"
+    ],
+    [
+     "Ferdinand Munier",
+     "Senator Pillsbury",
+     "/t9GQCsuGANRBLNiGRgmKgEy55mw.jpg"
+    ],
+    [
+     "Edwin Maxwell",
+     "Monte",
+     "/k31nSbkIkSqWelDQyWvn5zF1g9q.jpg"
+    ],
+    [
+     "Frank Atkinson",
+     "American Embassy Valet",
+     "/tauKb1y2XiDlS1DlfBndgY3h7hG.jpg"
+    ],
+    [
+     "Herbert Bunston",
+     "British Ambassador",
+     "/whHeDLpLArkSgxHzZyVbGEfcJNK.jpg"
+    ],
+    [
+     "Georgia Caine",
+     "Monte's Wife",
+     "/AooGGbP6uyzvIKnC23UmcJrjlAc.jpg"
+    ],
+    [
+     "Carrie Daumery",
+     "Dinner Guest",
+     "/hTzdrhUniVCkoPbqEcrcfAREWUQ.jpg"
+    ],
+    [
+     "Theodore Lodi",
+     "French Ambassador",
+     null
+    ],
+    [
+     "Michael Mark",
+     "Republican Revolutionary Sniper",
+     "/pyaRTg34fJqoqpr3UmJYla0HUGx.jpg"
+    ]
+   ],
+   "genres": [
+    "Comedy"
+   ],
+   "studios": [
+    "Fox Film Corporation"
+   ],
+   "synopsis": "An American ambassador arrives in a small country that is being convulsed by political intrigue and civil unrest. He befriends the young boy who is to be the country's king, to ensure that the boy is prepared to take on the role and also to see that he lives long enough to assume the crown.",
+   "poster": "/zaA4xB3aSRNx2GFmYHUGOIrL0YI.jpg",
+   "backdrop": "/bgv7otQ1s7sT92JOGHVS1Uv1xTB.jpg",
+   "votes": 5,
+   "evidence": [
+    {
+     "renewal": "R229210",
+     "volume": "catalogofcopyrig3131213li"
+    }
+   ],
+   "ready": true,
+   "slug": "ambassador-bill"
+  },
+  {
    "tmdb": 305597,
    "imdb": "tt0021630",
    "title": "The Avenger",
@@ -15830,7 +16236,7 @@
    "minutes": 68,
    "kind": "feature",
    "director": "William A. Seiter",
-   "writer": "Ralph Spence, Douglas MacLean",
+   "writer": "Douglas MacLean, Ralph Spence",
    "cast": [
     [
      "Bert Wheeler",
@@ -16007,7 +16413,7 @@
    "minutes": 81,
    "kind": "feature",
    "director": "Robert Milton",
-   "writer": "Graham John, Horace Jackson",
+   "writer": "Horace Jackson, Graham John",
    "cast": [
     [
      "Ann Harding",
@@ -16104,6 +16510,103 @@
     }
    ],
    "slug": "devotion"
+  },
+  {
+   "tmdb": 327390,
+   "imdb": "tt0021821",
+   "title": "Dude Ranch",
+   "date": "1931-05-16",
+   "minutes": 71,
+   "kind": "feature",
+   "director": "Frank Tuttle",
+   "writer": "Percy Heath, Grover Jones, Lloyd Corrigan",
+   "cast": [
+    [
+     "Jack Oakie",
+     "Jennifer",
+     "/9oWdEicbTjfpfiCtvvYuxi0UseU.jpg"
+    ],
+    [
+     "Stuart Erwin",
+     "Chester Carr",
+     "/yO5OCvQmwUsi0WS7kbDUvYCMHQi.jpg"
+    ],
+    [
+     "Eugene Pallette",
+     "Judd",
+     "/y3n1c9qjmJzGeZWihwm0QWlmDoR.jpg"
+    ],
+    [
+     "Mitzi Green",
+     "Alice Merridew",
+     "/8tYxrt3TcbmdzBNdJvGRWPKRV2l.jpg"
+    ],
+    [
+     "June Collyer",
+     "Susan Meadows",
+     "/inKXLZrReLuJdZy2hzMPewW2pxi.jpg"
+    ],
+    [
+     "George Webb",
+     "Burson",
+     "/6LBbIGJGPZbA8nCW0LNvGRem7zV.jpg"
+    ],
+    [
+     "Charles Sellon",
+     "Spruce Meadows",
+     "/afTnl6HF8CV5SPjVniFDUMG8MtR.jpg"
+    ],
+    [
+     "James Crane",
+     "Blaze Denton",
+     "/rOXwwIN895QenCUtEZFssrIqoYO.jpg"
+    ],
+    [
+     "Cecil Weston",
+     "Mrs. Milicent Merridew (uncredited)",
+     null
+    ],
+    [
+     "Guy Oliver",
+     "Simonson (uncredited)",
+     "/tLe4A808lGBfSenS42k1ZeAdZEO.jpg"
+    ],
+    [
+     "Joe Bonomo",
+     "Gangster (uncredited)",
+     "/9iUlrtqxErFBCUVxnRhIoJYNE37.jpg"
+    ],
+    [
+     "Julia Griffith",
+     "Dude Ranch Guest (uncredited)",
+     null
+    ],
+    [
+     "Frank Marlowe",
+     "Gangster (uncredited)",
+     "/jABdzIeNqFF72mwNxw8yUtOLZRj.jpg"
+    ]
+   ],
+   "genres": [
+    "Comedy",
+    "Western"
+   ],
+   "studios": [
+    "Paramount Pictures",
+    "Paramount Publix Corp."
+   ],
+   "synopsis": "Chester Carr, owner of a dude ranch in the Rockies, caters to guests seeking the thrill of the Wild West. Among his guests are the wealthy Spruce Meadows and his daughter Susan. But the West isn't wild anymore and most of Carr's guests are bored and about to leave. He is in despair when a caravan carrying a broke-down-and-out troupe of actors---Jennifer, Judd, Mrs. Merridew and her daughter, Alice---crashes down the hill and wrecks the hotel sign.",
+   "poster": "/slPj7D5pNFU5GO3kfRjCUzwCn4.jpg",
+   "backdrop": "/2j9SCVuUPHJiTl5fL0L75lAFZbS.jpg",
+   "votes": 5,
+   "evidence": [
+    {
+     "renewal": "R221061",
+     "volume": "catalogofcopyrig3121213li"
+    }
+   ],
+   "ready": true,
+   "slug": "dude-ranch"
   },
   {
    "tmdb": 150488,
@@ -16325,7 +16828,7 @@
    "minutes": 68,
    "kind": "feature",
    "director": "Benjamin Stoloff",
-   "writer": "Gene Towne, Paul Perez",
+   "writer": "Paul Perez, Gene Towne",
    "cast": [
     [
      "Jean Harlow",
@@ -17671,6 +18174,71 @@
    "slug": "side-show"
   },
   {
+   "tmdb": 162572,
+   "imdb": "tt0021868",
+   "title": "Up for Murder",
+   "date": "1931-05-26",
+   "minutes": 68,
+   "kind": "feature",
+   "director": "Monta Bell",
+   "writer": "Monta Bell",
+   "cast": [
+    [
+     "Lew Ayres",
+     "Robert Marshall",
+     "/nNinKMWvSxrhiNMnMkbpUd4HEZO.jpg"
+    ],
+    [
+     "Genevieve Tobin",
+     "Myra Deane",
+     "/hQsXALJakpFOOvd6T7inVJLs2Lo.jpg"
+    ],
+    [
+     "Purnell Pratt",
+     "William Winter",
+     "/vU3WeeWZuVAXrOPaCLaupPt5QzI.jpg"
+    ],
+    [
+     "Richard Tucker",
+     "Cyril Herk",
+     "/hMHZdVgcSOyhONnAbXNVSKHDwhh.jpg"
+    ],
+    [
+     "Frank McHugh",
+     "Collins",
+     "/yxr2eRkScZWPQOtm2vzz38hALHD.jpg"
+    ],
+    [
+     "Frederick Burt",
+     "City Editor",
+     null
+    ],
+    [
+     "Dorothy Peterson",
+     "Mrs. Marshall",
+     "/9XS1zFsS5vayMWDjsxm7ZuNCH4Z.jpg"
+    ]
+   ],
+   "genres": [
+    "Drama"
+   ],
+   "studios": [
+    "Universal Pictures"
+   ],
+   "synopsis": "Young reporter accidentially kills his newspaper's editor in a fight over the publisher's mistress, who is also the paper's society editor.",
+   "poster": "/eHW9HjkdkKV9AxvlY8lJZEBZA3b.jpg",
+   "backdrop": "/8hlzzNqIhsgZNF4TC9tdTydlxEi.jpg",
+   "votes": 5,
+   "evidence": [
+    {
+     "renewal": "R236907",
+     "volume": "catalogofcopyrig3131213li"
+    }
+   ],
+   "ready": true,
+   "slug": "up-for-murder"
+  },
+  {
    "tmdb": 212291,
    "imdb": "tt0022572",
    "title": "A Woman of Experience",
@@ -18131,6 +18699,79 @@
    "slug": "body-and-soul"
   },
   {
+   "tmdb": 156417,
+   "imdb": "tt0021683",
+   "title": "Border Law",
+   "date": "1931-10-12",
+   "minutes": 63,
+   "kind": "feature",
+   "director": "Louis King",
+   "writer": "Stuart Anthony",
+   "cast": [
+    [
+     "Buck Jones",
+     "Jim Houston - Texas Ranger",
+     "/mO2WCdlygUVNr3yg8AiOCvcNHOC.jpg"
+    ],
+    [
+     "Lupita Tovar",
+     "Tonita",
+     "/5sn4AkKvX1UNcMPcxFIrV9YHrEF.jpg"
+    ],
+    [
+     "James Mason",
+     "Shag Smith (as James Mason)",
+     "/vlEMxRzF9lySYDEpDpSpn5oFvOw.jpg"
+    ],
+    [
+     "Frank Rice",
+     "Thunder Rogers",
+     "/4oPeFDgKMiM9e8C37izgx62HHSu.jpg"
+    ],
+    [
+     "F.R. Smith",
+     "Captain John Wilkes",
+     null
+    ],
+    [
+     "Don Chapman",
+     "Bob Houston",
+     null
+    ],
+    [
+     "Lou Hicks",
+     "Dave (as Louis Hickus)",
+     null
+    ],
+    [
+     "John Wallace",
+     "Pegleg",
+     null
+    ]
+   ],
+   "genres": [
+    "Comedy",
+    "Western",
+    "Romance",
+    "Drama"
+   ],
+   "studios": [
+    "Columbia Pictures"
+   ],
+   "synopsis": "When Shag Smith kills Jim's brother Bob, Jim and Thunder quit the rangers so they can cross the border and join Smith's gang. Jim's plan is to get the gang to cross back over the border where the rangers will be waiting.",
+   "poster": "/mtldo3CNhMlQptMj2OEipS8SoYM.jpg",
+   "backdrop": "/bnIrsQZPuhosM0F7GA2Nd6nPeCE.jpg",
+   "votes": 4,
+   "evidence": [
+    {
+     "renewal": "R220912",
+     "volume": "catalogofcopyrig3121213li"
+    }
+   ],
+   "ready": true,
+   "slug": "border-law"
+  },
+  {
    "tmdb": 162622,
    "imdb": "tt0021698",
    "title": "A Broadway Romeo",
@@ -18440,7 +19081,7 @@
    "date": "1931-02-04",
    "minutes": 78,
    "kind": "feature",
-   "director": "Norman Taurog, Norman Z. McLeod",
+   "director": "Norman Z. McLeod, Norman Taurog",
    "writer": "Joseph L. Mankiewicz",
    "cast": [
     [
@@ -20521,6 +21162,76 @@
    "slug": "the-african-dodger"
   },
   {
+   "tmdb": 247776,
+   "imdb": "tt0021702",
+   "title": "Business and Pleasure",
+   "date": "1932-02-24",
+   "minutes": 78,
+   "kind": "feature",
+   "director": "David Butler",
+   "writer": "Gene Towne, William M. Conselman",
+   "cast": [
+    [
+     "Will Rogers",
+     "Earl Tinker",
+     "/zzJ0FkSjISPUQ1QPskFaKwPJPr7.jpg"
+    ],
+    [
+     "Jetta Goudal",
+     "Madame Momora",
+     "/vv0YcKmd7WjCCza2A1jDjXYX15F.jpg"
+    ],
+    [
+     "Joel McCrea",
+     "Lawrence Ogle",
+     "/k2DhZdrEKtauhnauAuivYO84Vee.jpg"
+    ],
+    [
+     "Dorothy Peterson",
+     "Mrs. Jane Olsen Tinker",
+     "/9XS1zFsS5vayMWDjsxm7ZuNCH4Z.jpg"
+    ],
+    [
+     "Peggy Ross",
+     "Olivia Tinker",
+     "/1aFOqzNBhK6bZCrCOTsY2niNRyO.jpg"
+    ],
+    [
+     "Cyril Ring",
+     "Arthur Jones",
+     "/jvkpDwzI52YiaqqGM1ts4Ct5RvQ.jpg"
+    ],
+    [
+     "Jed Prouty",
+     "Ben Wackstle",
+     "/cRB15sXHs5HETFBn7WWK6dSyhXa.jpg"
+    ],
+    [
+     "Boris Karloff",
+     "Sheik Ali-Ben Joseph",
+     "/fVi0QkiziavXB8HnWk5NzRcnCO1.jpg"
+    ]
+   ],
+   "genres": [
+    "Comedy"
+   ],
+   "studios": [
+    "Fox Film Corporation"
+   ],
+   "synopsis": "On a Mediterranean cruise, Earl Tinker, a manufacturer of razor blades, is the target of a femme fatale in the pay of a business rival, and he becomes embroiled in a feud between two Arab tribes.",
+   "poster": "/9J7IsQpNixJPmAsaAg3WrZJLu5P.jpg",
+   "backdrop": "/aDCGHg9wmQFQMUYKQ8iGt70suWH.jpg",
+   "votes": 3,
+   "evidence": [
+    {
+     "renewal": "R229214",
+     "volume": "catalogofcopyrig3131213li"
+    }
+   ],
+   "ready": true,
+   "slug": "business-and-pleasure"
+  },
+  {
    "tmdb": 247763,
    "imdb": "tt0020739",
    "title": "Captain Applejack",
@@ -22426,7 +23137,7 @@
    "minutes": 59,
    "kind": "feature",
    "director": "Kenneth MacKenna, William Cameron Menzies",
-   "writer": "Philip Klein, Barry Conners",
+   "writer": "Barry Conners, Philip Klein",
    "cast": [
     [
      "Edmund Lowe",
@@ -22521,6 +23232,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "the-spider"
   },
   {
@@ -22929,6 +23641,45 @@
     }
    ],
    "slug": "too-many-cooks"
+  },
+  {
+   "tmdb": 184245,
+   "imdb": "tt0166849",
+   "title": "Trader Hound",
+   "date": "1931-04-08",
+   "minutes": 15,
+   "kind": "short",
+   "director": "Jules White, Zion Myers",
+   "writer": "Zion Myers",
+   "cast": [
+    [
+     "Billy Bletcher",
+     "Trader Hound / Native King (voice) (uncredited)",
+     "/ncapDtCeDsMJxEKFXocJTFfnpau.jpg"
+    ],
+    [
+     "Pete Smith",
+     "Narrator (voice) (uncredited)",
+     "/tAQg6tRf0h6xlYl1o74EqgUqRpr.jpg"
+    ]
+   ],
+   "genres": [
+    "Comedy"
+   ],
+   "studios": [
+    "Metro-Goldwyn-Mayer"
+   ],
+   "synopsis": "Trader Hound, a dog who walks upright, wears human clothes, and speaks English, is in darkest Africa with a young sheik who is looking for adventure. With their native guides, they are searching for a lost princess, Nina T-Bone. After sleepless mosquito-filled nights, clothes lost to a mischievous monkey, and a battle royal between a lion and a gorilla, they make their way to Izorgi Village, where the fierce Afri-Curs live and where Nina T-Bone may be a prisoner. Trader Hound and his party are taken captive, and the Afri-Curs prepare a pot to boil them. Can they make their escape?",
+   "poster": "/dSPX7DFcvP94aK90foF58gcXW8K.jpg",
+   "votes": 3,
+   "evidence": [
+    {
+     "renewal": "R225483",
+     "volume": "catalogofcopyrig3121213li"
+    }
+   ],
+   "ready": true,
+   "slug": "trader-hound"
   },
   {
    "tmdb": 261930,
@@ -23532,7 +24283,7 @@
    "date": "1931-05-04",
    "minutes": 7,
    "kind": "cartoon",
-   "director": "Walter Lantz, William Nolan",
+   "director": "William Nolan, Walter Lantz",
    "genres": [
     "Animation"
    ],
@@ -23851,7 +24602,7 @@
    "date": "1931-04-05",
    "minutes": 7,
    "kind": "cartoon",
-   "director": "William Nolan, Walter Lantz",
+   "director": "Walter Lantz, William Nolan",
    "genres": [
     "Animation"
    ],
@@ -25639,7 +26390,7 @@
    "minutes": 82,
    "kind": "feature",
    "director": "William James Craft",
-   "writer": "Zandah Owen, Alfred Jackson, Barney A. Sarecky",
+   "writer": "Barney A. Sarecky, Zandah Owen, Alfred Jackson",
    "cast": [
     [
      "Geoffrey Kerr",
@@ -27021,7 +27772,7 @@
    "date": "1931-04-05",
    "minutes": 6,
    "kind": "cartoon",
-   "director": "Frank Moser, Paul Terry",
+   "director": "Paul Terry, Frank Moser",
    "genres": [
     "Animation"
    ],
@@ -27536,7 +28287,7 @@
    "minutes": 76,
    "kind": "feature",
    "director": "Vin Moore",
-   "writer": "John Emerson, Anita Loos",
+   "writer": "Anita Loos, John Emerson",
    "cast": [
     [
      "Robert Armstrong",
@@ -28261,6 +29012,27 @@
    "slug": "go-west-big-boy"
   },
   {
+   "tmdb": 766877,
+   "imdb": "tt0150850",
+   "title": "Hash House Blues",
+   "date": "1931-11-02",
+   "minutes": 6,
+   "kind": "cartoon",
+   "genres": [
+    "Animation"
+   ],
+   "synopsis": "Krazy Kat is the waiter of a fancy restaurant.",
+   "votes": 1,
+   "evidence": [
+    {
+     "renewal": "R226646",
+     "volume": "catalogofcopyrig3121213li"
+    }
+   ],
+   "ready": true,
+   "slug": "hash-house-blues"
+  },
+  {
    "tmdb": 1140823,
    "imdb": "tt0021946",
    "title": "Heartbreak",
@@ -28594,7 +29366,7 @@
    "minutes": 71,
    "kind": "feature",
    "director": "William James Craft",
-   "writer": "Eddie Dowling, Jack Jevne, Barney A. Sarecky",
+   "writer": "Jack Jevne, Eddie Dowling, Barney A. Sarecky",
    "cast": [
     [
      "Eddie Dowling",
@@ -28865,6 +29637,28 @@
    "slug": "husbands-holiday"
   },
   {
+   "tmdb": 187882,
+   "imdb": "tt0151114",
+   "title": "Jazz Mad",
+   "date": "1931-08-08",
+   "minutes": 6,
+   "kind": "cartoon",
+   "director": "Frank Moser",
+   "genres": [
+    "Animation"
+   ],
+   "synopsis": "In this one, we go from street musicians to dog races (with a silent slo-mo scene of the dogs chasing a bicycling hare that makes no sense) to a very bizarre, and funny, scene of chicken carcasses dancing at butcher Farmer Alfalfa's shop.",
+   "votes": 1,
+   "evidence": [
+    {
+     "renewal": "R238759",
+     "volume": "catalogofcopyrig3131213li"
+    }
+   ],
+   "ready": true,
+   "slug": "jazz-mad"
+  },
+  {
    "tmdb": 351009,
    "imdb": "tt0151129",
    "title": "Jesse and James",
@@ -28915,7 +29709,7 @@
    "minutes": 79,
    "kind": "feature",
    "director": "A. Edward Sutherland",
-   "writer": "Keene Thompson, Joseph L. Mankiewicz",
+   "writer": "Joseph L. Mankiewicz, Keene Thompson",
    "cast": [
     [
      "Jack Oakie",
@@ -29402,7 +30196,7 @@
    "minutes": 64,
    "kind": "feature",
    "director": "Vin Moore",
-   "writer": "Robert Riskin, Edith Fitzgerald, Gladys Unger",
+   "writer": "Edith Fitzgerald, Gladys Unger, Robert Riskin",
    "cast": [
     [
      "Joan Bennett",
@@ -30365,7 +31159,7 @@
    "minutes": 79,
    "kind": "feature",
    "director": "Thornton Freeland",
-   "writer": "Norman Houston, William M. Conselman",
+   "writer": "William M. Conselman, Norman Houston",
    "cast": [
     [
      "Spencer Tracy",
@@ -30628,6 +31422,34 @@
     }
    ],
    "slug": "sob-sister"
+  },
+  {
+   "tmdb": 322416,
+   "imdb": "tt0152506",
+   "title": "Soda Poppa",
+   "date": "1931-05-28",
+   "minutes": 7,
+   "kind": "cartoon",
+   "director": "Manny Gould, Ben Harrison",
+   "writer": "Ben Harrison",
+   "genres": [
+    "Animation"
+   ],
+   "studios": [
+    "Charles Mintz Productions"
+   ],
+   "synopsis": "Kitty is seduced into leaving the ice cream shop with a sneaky fox until she discovers his true intentions. Krazy Kat is called to the rescue.",
+   "poster": "/vrQ1aayVar0DIM13MtlOzGKzlwr.jpg",
+   "backdrop": "/tPCYtHnYsrBR7J35515da2Lx1Oc.jpg",
+   "votes": 1,
+   "evidence": [
+    {
+     "renewal": "R216960",
+     "volume": "catalogofcopyrig3121213li"
+    }
+   ],
+   "ready": true,
+   "slug": "soda-poppa"
   },
   {
    "tmdb": 794368,
@@ -31211,7 +32033,7 @@
    "minutes": 70,
    "kind": "feature",
    "director": "Benjamin Stoloff",
-   "writer": "Dudley Nichols, William M. Conselman",
+   "writer": "William M. Conselman, Dudley Nichols",
    "cast": [
     [
      "Victor McLaglen",
@@ -32146,6 +32968,36 @@
    "slug": "the-last-ride"
   },
   {
+   "title": "Plant Growth",
+   "date": "1931",
+   "minutes": 9,
+   "kind": "short",
+   "votes": 0,
+   "evidence": [
+    {
+     "renewal": "R225629",
+     "volume": "catalogofcopyrig3121213li"
+    }
+   ],
+   "ready": true,
+   "slug": "plant-growth"
+  },
+  {
+   "title": "Plant Traps",
+   "date": "1931",
+   "minutes": 10,
+   "kind": "short",
+   "votes": 0,
+   "evidence": [
+    {
+     "renewal": "R240855",
+     "volume": "catalogofcopyrig3131213li"
+    }
+   ],
+   "ready": true,
+   "slug": "plant-traps"
+  },
+  {
    "tmdb": 1387237,
    "imdb": "tt6085408",
    "title": "Studio Sap",
@@ -32180,6 +33032,21 @@
     }
    ],
    "slug": "studio-sap"
+  },
+  {
+   "title": "Tiny Water Animals",
+   "date": "1931",
+   "minutes": 10,
+   "kind": "short",
+   "votes": 0,
+   "evidence": [
+    {
+     "renewal": "R240838",
+     "volume": "catalogofcopyrig3131213li"
+    }
+   ],
+   "ready": true,
+   "slug": "tiny-water-animals"
   }
  ]
 }

@@ -673,6 +673,10 @@ would have released the whole class while it was still under copyright.
 - On January 1 nothing needs a hand: `publish-db` runs at 12:10 AM Pacific, the rights audit lifts the claims
   (Decision 151), the deploy after it adds Watch now, and `discover-content` asks archive.org for the films without a
   copy, once each and again every 30 days. Rehearsed on 2026-12-24 with the clock moved: all 50 films with a copy opened.
+- A hidden film leaves the site, so build the list after a rights pass, not before one: the first list left out the films
+  still playing that day. It reads `cce_renewals_by_hand.json` too. Two exceptions are written by hand: a renewal row
+  names its `tmdb` film when TMDb dates the release the year after the copyright, and `not_on_tmdb` lists a film TMDb has
+  no record of when a copy is in hand. Rehearsed again the same day: all 66 films with a copy opened.
 
 ---
 
