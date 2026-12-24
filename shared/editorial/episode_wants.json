@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-23T11:06:41Z",
+  "updated_at": "2026-12-24T11:20:57Z",
   "description": "Missing-episode queue: canonical episodes (from OMDb) that we don't yet have on Archive. Drained by tools/backfill_tv_episodes.py.",
   "stats": {
-    "total": 19714,
-    "wanted": 19443,
+    "total": 19719,
+    "wanted": 19448,
     "fulfilled": 271,
     "series_with_gaps": 403
   },
@@ -32716,6 +32716,16 @@
       "seriesID": "dark-shadows-1966",
       "seriesTitle": "Dark Shadows",
       "season": 1,
+      "episode": 15,
+      "title": "Episode #1.15",
+      "episodeImdbID": "tt0853420",
+      "status": "wanted",
+      "added_at": "2026-12-24T11:20:57Z"
+    },
+    {
+      "seriesID": "dark-shadows-1966",
+      "seriesTitle": "Dark Shadows",
+      "season": 1,
       "episode": 16,
       "title": "Episode #1.16",
       "episodeImdbID": "tt0853421",
@@ -32731,6 +32741,16 @@
       "episodeImdbID": "tt0853422",
       "status": "wanted",
       "added_at": "2026-06-05T16:31:07Z"
+    },
+    {
+      "seriesID": "dark-shadows-1966",
+      "seriesTitle": "Dark Shadows",
+      "season": 1,
+      "episode": 18,
+      "title": "Episode #1.18",
+      "episodeImdbID": "tt0853423",
+      "status": "wanted",
+      "added_at": "2026-12-24T11:20:57Z"
     },
     {
       "seriesID": "dark-shadows-1966",
@@ -32826,6 +32846,16 @@
       "seriesID": "dark-shadows-1966",
       "seriesTitle": "Dark Shadows",
       "season": 1,
+      "episode": 28,
+      "title": "Episode #1.28",
+      "episodeImdbID": "tt0853433",
+      "status": "wanted",
+      "added_at": "2026-12-24T11:20:57Z"
+    },
+    {
+      "seriesID": "dark-shadows-1966",
+      "seriesTitle": "Dark Shadows",
+      "season": 1,
       "episode": 29,
       "title": "Episode #1.29",
       "episodeImdbID": "tt0853434",
@@ -32906,11 +32936,31 @@
       "seriesID": "dark-shadows-1966",
       "seriesTitle": "Dark Shadows",
       "season": 1,
+      "episode": 38,
+      "title": "Episode #1.38",
+      "episodeImdbID": "tt0855373",
+      "status": "wanted",
+      "added_at": "2026-12-24T11:20:57Z"
+    },
+    {
+      "seriesID": "dark-shadows-1966",
+      "seriesTitle": "Dark Shadows",
+      "season": 1,
       "episode": 39,
       "title": "Episode #1.39",
       "episodeImdbID": "tt0855374",
       "status": "wanted",
       "added_at": "2026-06-05T16:31:07Z"
+    },
+    {
+      "seriesID": "dark-shadows-1966",
+      "seriesTitle": "Dark Shadows",
+      "season": 1,
+      "episode": 40,
+      "title": "Episode #1.40",
+      "episodeImdbID": "tt0855375",
+      "status": "wanted",
+      "added_at": "2026-12-24T11:20:57Z"
     },
     {
       "seriesID": "dark-shadows-1966",

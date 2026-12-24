@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-23T11:06:18Z",
+  "updated_at": "2026-12-24T11:20:38Z",
   "description": "Public-domain film candidates discovered via Wikidata (P724 Internet Archive ID + P6216 public-domain flag), not yet in our catalogs. Drained by tools/ingest_candidates.py.",
   "stats": {
-    "total": 77693,
-    "new_this_run": 122,
-    "awaiting_ingest": 1136,
-    "with_archive_id": 69366
+    "total": 77737,
+    "new_this_run": 43,
+    "awaiting_ingest": 1057,
+    "with_archive_id": 69411
   },
   "candidates": [
     {
@@ -9598,6 +9598,21 @@
       "archiveCollection": "feature_films",
       "status": "held_modern_license",
       "discovered_at": "2026-12-23T10:58:42Z"
+    },
+    {
+      "iaid": "hotel-seville-1970s-nyc-commercial",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Hotel Seville 1970s NYC Commercial",
+      "year": 2026,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-23T11:05:10Z",
+      "ingested_at": "2026-12-23T11:06:18Z"
     },
     {
       "iaid": "drunken-master-1-and-2-geekjuicemedia",
@@ -26702,6 +26717,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-23T10:58:42Z",
       "ingested_at": "2026-12-23T11:06:18Z"
+    },
+    {
+      "iaid": "where-the-action-is-october-19-1966",
+      "title": "Where The Action Is (October 19, 1966)",
+      "year": 2022,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "classic_tv",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
     },
     {
       "iaid": "noozles-complete",
@@ -108546,6 +108575,21 @@
       "ingested_at": "2026-12-20T10:00:33Z"
     },
     {
+      "iaid": "disney-junior-commercial-break-2012_202612",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Disney Junior Commercial Break (2012)",
+      "year": 2012,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-23T11:05:10Z",
+      "ingested_at": "2026-12-23T11:06:18Z"
+    },
+    {
       "iaid": "CompilationOfClassicTvFootage",
       "title": "Compilation of Classic TV Footage - Episode 1",
       "year": 2011,
@@ -132314,6 +132358,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-23T10:58:42Z",
       "ingested_at": "2026-12-23T11:06:18Z"
+    },
+    {
+      "iaid": "wheels-checks-in-kicks-off-nasa-partnership-with-foursquare-zgHhyhB6yUE",
+      "title": "Wheels 'Checks In,' Kicks Off NASA Partnership with Foursquare",
+      "year": 2010,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "nasa",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
     },
     {
       "iaid": "Closing_Credits",
@@ -238388,6 +238446,20 @@
       "ingested_at": "2026-12-22T11:12:35Z"
     },
     {
+      "iaid": "upside-down-australia",
+      "title": "Upside Down Australia Unsold Pilot",
+      "year": 1996,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "classic_tv",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
       "iaid": "whisper.of.the.-heart.-1995.1080p.-bdrip.-dual.-audio.-aac-5.1.10bits.x-265-rapta",
       "title": "Whisper of the Heart",
       "year": 1995,
@@ -255150,6 +255222,20 @@
       "ingested_at": "2026-12-23T11:06:18Z"
     },
     {
+      "iaid": "vecino-mojando-a-grupo-de-ninos-con-una-manguera-sevilla",
+      "title": "Vecino mojando a un grupo de niños con una manguera. 1991. Sevilla (España).",
+      "year": 1991,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "culturalandacademicfilms",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
       "iaid": "MuchBetter",
       "title": "Much Better",
       "year": 1990,
@@ -270070,6 +270156,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-22T11:05:44Z",
       "ingested_at": "2026-12-22T11:12:35Z"
+    },
+    {
+      "iaid": "video-electoral-de-la-candidatura-unitaria-de-trabajadores-1987-los-corrales-sevilla-espana",
+      "title": "Vídeo electoral de la Candidatura Unitaria de Trabajadores para las elecciones municipales de 1987 en Los Corrales (Sevilla, España).",
+      "year": 1987,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "culturalandacademicfilms",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
     },
     {
       "iaid": "laputa.-castle.in.the.-sky.-1986.1080p.-bdrip.-dual.-audio.-10bits.x-265-rapta",
@@ -289764,6 +289864,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-12T19:12:18Z",
       "ingested_at": "2026-12-12T19:18:35Z"
+    },
+    {
+      "iaid": "vincent-1982",
+      "title": "Vincent (1982)",
+      "year": 1982,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "short_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
     },
     {
       "iaid": "vts-01-1_20200929",
@@ -317358,6 +317472,19 @@
       "ingested_at": "2026-12-21T11:27:11Z"
     },
     {
+      "iaid": "uncommon-ephemera-filmstrip-3073-recovering-the-indian-past-visual-education-consultants-inc-1976",
+      "title": "Pre-Sound Filmstrip: \"Recovering the Indian Past\"",
+      "year": 1976,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "no_video",
+      "discovered_at": "2026-12-24T11:12:15Z"
+    },
+    {
       "wikidataQID": "Q111370017",
       "title": "200",
       "year": 1975,
@@ -332950,6 +333077,33 @@
       "discovered_at": "2026-12-12T19:12:18Z"
     },
     {
+      "iaid": "un-uomo-dalla-pelle-dura-1972",
+      "title": "Un uomo dalla pelle dura (1972)",
+      "year": 1972,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "uncommon-ephemera-filmstrip-vec-news-lesson-volume-xxii-number-6-october-16-1972-copy-1-visual-educa",
+      "title": "Pre-Sound Filmstrip: \"VEC News Lesson Volume XXII Number 6 October 16, 1972 (Copy 1)\"",
+      "year": 1972,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "no_video",
+      "discovered_at": "2026-12-24T11:12:15Z"
+    },
+    {
       "iaid": "EvelKnievel",
       "title": "Evel Knievel",
       "year": 1971,
@@ -341552,6 +341706,19 @@
       "status": "ingested",
       "discovered_at": "2026-12-19T09:48:08Z",
       "ingested_at": "2026-12-19T09:54:13Z"
+    },
+    {
+      "iaid": "uncommon-ephemera-filmstrip-f3659-the-cat-who-went-to-heaven-parts-3-4-miller-brody-productions-1970",
+      "title": "Filmstrip Missing Soundtrack: \"The Cat Who Went to Heaven Parts 3 & 4\"",
+      "year": 1970,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "no_video",
+      "discovered_at": "2026-12-24T11:12:15Z"
     },
     {
       "iaid": "Gamera_Tai_Daiakuju_Giron_dubbed_pan_and_scan",
@@ -356100,6 +356267,33 @@
       "status": "ingested",
       "discovered_at": "2026-12-23T10:58:42Z",
       "ingested_at": "2026-12-23T11:06:18Z"
+    },
+    {
+      "iaid": "vedreba-1967-georgian",
+      "title": "The Plea (1967)",
+      "year": 1967,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "uncommon-ephemera-filmstrip-2-60362-7-how-much-government-houghton-mifflin",
+      "title": "Filmstrip: \"How Much Government\"",
+      "year": 1967,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "no_video",
+      "discovered_at": "2026-12-24T11:12:15Z"
     },
     {
       "iaid": "PontiacGto1966CarCommercialTvAd",
@@ -373066,6 +373260,19 @@
       "status": "ingested",
       "discovered_at": "2026-12-23T10:58:42Z",
       "ingested_at": "2026-12-23T11:06:18Z"
+    },
+    {
+      "iaid": "uncommon-ephemera-filmstrip-me-1802-the-fish-part-2-brain-and-digestive-system-museum-extension-serv",
+      "title": "Filmstrip Missing Soundtrack: \"The Fish Part 2: Brain and Digestive System\"",
+      "year": 1963,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "no_video",
+      "discovered_at": "2026-12-24T11:12:15Z"
     },
     {
       "iaid": "PublicDomainMetheusFilmandMedalllionPicturesCaesartheConqueror",
@@ -399025,6 +399232,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-22T11:05:44Z",
       "ingested_at": "2026-12-22T11:12:35Z"
+    },
+    {
+      "iaid": "un-un-v31-53",
+      "title": "Universal Newsreel Volume 31, Release 53",
+      "year": 1958,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "FedFlix",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
     },
     {
       "iaid": "HellshipMutiny_246",
@@ -434564,6 +434785,33 @@
       "status": "ingested",
       "discovered_at": "2026-12-09T17:38:43Z",
       "ingested_at": "2026-12-09T17:47:38Z"
+    },
+    {
+      "iaid": "un-un-v25-r532-s1-4",
+      "title": "Universal Newsreel Volume 25, Release 532",
+      "year": 1952,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "FedFlix",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "uncommon-ephemera-filmstrip-our-president-popular-science-publishing-company-inc-1952",
+      "title": "Pre-Sound Filmstrip: \"Our President\"",
+      "year": 1952,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "no_video",
+      "discovered_at": "2026-12-24T11:12:15Z"
     },
     {
       "iaid": "hometown_story",
@@ -496667,6 +496915,20 @@
       "ingested_at": "2026-12-23T11:06:18Z"
     },
     {
+      "iaid": "van-beuren-aesops-fables-cartoon-the-office-boy-1930-480p",
+      "title": "the office boy - aesop's fables (1930)",
+      "year": 1930,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "public_domain_day",
+      "archiveCollection": null,
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
       "wikidataQID": "Q1603098",
       "title": "Prapancha Pash",
       "year": 1929,
@@ -514066,6 +514328,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-23T10:58:42Z",
       "ingested_at": "2026-12-23T11:06:18Z"
+    },
+    {
+      "iaid": "why-girls-love-sailors",
+      "title": "Why Girls Love Sailors",
+      "year": 1927,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "pd_age_backfill",
+      "archiveCollection": null,
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
     },
     {
       "wikidataQID": "Q1628480",
@@ -543997,6 +544273,20 @@
       "ingested_at": "2026-12-21T11:27:11Z"
     },
     {
+      "iaid": "turner_video_12667",
+      "title": "Blood and Sand",
+      "year": 1922,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "pd_age_backfill",
+      "archiveCollection": null,
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
       "wikidataQID": "Q10467385",
       "title": "The Exiles",
       "year": 1921,
@@ -554670,6 +554960,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-23T10:58:42Z",
       "ingested_at": "2026-12-23T11:06:18Z"
+    },
+    {
+      "iaid": "way-down-east-1920-tmdb31509",
+      "title": "Way Down East",
+      "year": 1920,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "pd_age_backfill",
+      "archiveCollection": null,
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
     },
     {
       "wikidataQID": "Q7087893",
@@ -583489,6 +583793,20 @@
       "ingested_at": "2026-12-16T00:18:14Z"
     },
     {
+      "iaid": "ver-0-039-joel-c-hunter-sworn-in-for-the-defendant-39th-to-testify",
+      "title": "Joel C Hunter Sworn In For The Defendant 39th To Testify",
+      "year": 1913,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "pd_age_backfill",
+      "archiveCollection": null,
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
       "wikidataQID": "Q16679573",
       "title": "The Fugitive",
       "year": 1912,
@@ -586813,6 +587131,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-22T11:05:44Z",
       "ingested_at": "2026-12-22T11:12:35Z"
+    },
+    {
+      "iaid": "vengeance-des-esprits-la-emile-cohl-fra-1911",
+      "title": "A vingança dos espíritos (Emile Cohl, FRA, 1911)",
+      "year": 1911,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "pd_age_backfill",
+      "archiveCollection": null,
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
     },
     {
       "wikidataQID": "Q3761343",
@@ -960545,6 +960877,298 @@
       "ingested_at": "2026-12-23T11:06:18Z"
     },
     {
+      "iaid": "vater-aller-dinge-kurt-eggers",
+      "title": "Vater Aller Dinge ( Kurt Eggers)",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "v-4_20251116",
+      "title": "Forever mine Ray Liotta",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "umrao-jaan-2006-dv-drip-x-264-aac-5.1...-hon-3y",
+      "title": "Umrao Jaan 2006 Dv DRip X 264 AAC 5.1... Hon 3y",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "un-un-v28-r691-s1-3",
+      "title": "Universal Newsreel Volume 28, Release 691",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "FedFlix",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "un-un-v32-22",
+      "title": "Universal Newsreel Volume 32, Release 22",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "FedFlix",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "un-un-v22-r309-s1-3_lcl",
+      "title": "Universal Newsreel Volume 22, Release 309",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "FedFlix",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "un-un-v37-r84-s1-3",
+      "title": "Universal Newsreel Volume 37, Release 84",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "FedFlix",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "un-un-v30-r66",
+      "title": "Universal Newsreel Volume 30, Release 66",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "FedFlix",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "uncommon-ephemera-vhs-V1910-1",
+      "title": "Comedy Central Commercials from Season One \"South Park\" Episodes, 1997-98, Local Richmond, VA Inserts",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "uncommon-ephemera-filmstrip-uh-1005-the-wanderings-of-ulysses-unicorn-head-visual-aids-ltd",
+      "title": "Filmstrip Missing Soundtrack: \"The Wanderings of Ulysses\"",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "no_video",
+      "discovered_at": "2026-12-24T11:12:15Z"
+    },
+    {
+      "iaid": "u6p2gOLrmlRNuXTU3xAovABB9sKYTR",
+      "title": "\" THIS LAND OF OURS CONNECTICUT \" 1947 EDUCATIONAL TRAVELOGUE FILM NEW HAVEN HARTFORD XD7262",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "xd-49454-military-exercise-home-movie-r-2-mos-vwr",
+      "title": "ARMY UNIT PARADE & 5TH MARINE DIVISION EMBARKS FOR THE PACIFIC FRONT WWII 1944 HOME MOVIE XD49454",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "yDopTxBpZpvjlh0asEqe9GCoKQyAbm",
+      "title": "“ A RENDEZVOUS WITH EUROPE ” 1960s JET AGE LUFTHANSA AIRLINES TRAVEL AGENT PROMO FILM XD4579",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "wvnQVKYTfyIFJqLnIa32kaKtUhhMbt",
+      "title": "\" TOBACCOLAND USA \" TOBACCO CULTIVATION & MANUFACTURING OF CIGARETTES IN AMERICAN SOUTH EAST XD4486",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "uncommon-ephemera-filmstrip-72106-curious-george-flies-a-kite-part-2-nyt-educational-enrichment-mate",
+      "title": "Filmstrip: \"Curious George Flies a Kite Part 2\"",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "no_video",
+      "discovered_at": "2026-12-24T11:12:15Z"
+    },
+    {
+      "iaid": "uncommon-ephemera-vhs-V2058",
+      "title": "Based on the book \"Dear Mr. Henshaw\" by Beverly Cleary Random House Video Storybook",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "xd-12834-sentinel-in-the-sky-vwr",
+      "title": "1955 PAN AM AIRLINES IN-FLIGHT RADAR PROMO FILM \" SENTINEL IN THE SKY \" XD12834",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "xd-39264-under-your-bonnet-vwr-1",
+      "title": "\"UNDER YOUR BONNET” 1950s EXIDE LEAD ACID BATTERIES MANUFACTURING PROMO FILM UNITED KINGDOM XD39264",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "xd-10114-look-to-lockheed-for-leadership-short-vwr",
+      "title": "\"LOOK TO LOCKHEED FOR LEADERSHIP\" 1940s LOCKHEED AIRCRAFT CO. PROMO FILM (SHORT VERSION) XD10114",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "xd-10284-castle-film-news-parade-of-1957-vwr",
+      "title": "CASTLE FILMS NEWS PARADE OF 1957 QUEEN ELIZABETH IN USA NASSER & MIDDLE EAST XD10284",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "xd-37684-through-the-tv-tube-vwr",
+      "title": "\"THROUGH THE TV TUBE\" HOW TO TEACH REMOTELY ON TELEVISION 1960s TEACHER INSTRUCTIONAL FILM XD37684",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:12:15Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
       "iaid": null,
       "title": "The Three from the Filling Station",
       "year": 1930,
@@ -1065406,34 +1066030,19 @@
       "discovered_at": "2026-06-01T03:38:14Z"
     },
     {
-      "iaid": "hotel-seville-1970s-nyc-commercial",
+      "iaid": "vhs-recording-circa-1994-oklahoman-channels",
       "imdbID": null,
       "wikidataQID": null,
-      "title": "Hotel Seville 1970s NYC Commercial",
-      "year": 2026,
+      "title": "Oklahoman VHS recording circa October 1994",
+      "year": 1994,
       "source": "commercials",
       "archiveCollection": "aw_commercials",
       "contentTypeHint": "commercial",
       "pdFlagged": true,
       "rightsConfidence": "high",
       "status": "ingested",
-      "discovered_at": "2026-12-23T11:05:10Z",
-      "ingested_at": "2026-12-23T11:06:18Z"
-    },
-    {
-      "iaid": "disney-junior-commercial-break-2012_202612",
-      "imdbID": null,
-      "wikidataQID": null,
-      "title": "Disney Junior Commercial Break (2012)",
-      "year": 2012,
-      "source": "commercials",
-      "archiveCollection": "aw_commercials",
-      "contentTypeHint": "commercial",
-      "pdFlagged": true,
-      "rightsConfidence": "high",
-      "status": "ingested",
-      "discovered_at": "2026-12-23T11:05:10Z",
-      "ingested_at": "2026-12-23T11:06:18Z"
+      "discovered_at": "2026-12-24T11:19:38Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
     }
   ]
 }
