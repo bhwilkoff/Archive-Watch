@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "OMDb lookup results keyed by IMDb ID. Positive = poster_url; negative = null (so we don't burn daily quota retrying items OMDb doesn't have). Populated by the scheduled omdb-backfill GitHub Action + local runs of tools/omdb_backfill.py. The exporter overlays this cache over DB rows at export time.",
-  "updated_at": "2026-12-23T08:51:06Z",
+  "updated_at": "2026-12-24T08:58:15Z",
   "entries": {
     "tt0007613": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BYzUwNTY4NWUtNGRhMy00YjVmLWEyNmQtYTQyNWQyNDZhNjFmXkEyXkFqcGc@._V1_SX300.jpg",
@@ -33844,11 +33844,11 @@
     },
     "nm0101038": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm0101038\" to type \\'Double\\''",
-      "last_tried": "2026-12-23T08:51:06Z"
+      "last_tried": "2026-12-24T08:58:15Z"
     },
     "nm1947784": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm1947784\" to type \\'Double\\''",
-      "last_tried": "2026-12-23T08:51:06Z"
+      "last_tried": "2026-12-24T08:58:15Z"
     },
     "tt0000046": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BZWM2N2MzMGMtNzNkNi00OTc2LTg5NDQtNWViNTA2MGIwNmFhXkEyXkFqcGdeQXVyNTI2NTY2MDI@._V1_SX300.jpg",
@@ -418137,6 +418137,331 @@
       ],
       "critics": null,
       "fetched_at": "2026-12-23T08:51:06Z",
+      "schema": 4
+    },
+    "tt0000537": {
+      "poster_url": null,
+      "imdb_rating": 4.4,
+      "imdb_votes": 94,
+      "content_rating": null,
+      "plot": "Immigrants and boats departing and arriving at Ellis Island.",
+      "runtime_min": 4,
+      "director": null,
+      "actors": [],
+      "genres": [
+        "Documentary",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-24T08:58:15Z",
+      "schema": 4
+    },
+    "tt0029314": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTI5MzUxMDEzNV5BMl5BanBnXkFtZTcwNDgwNTgyMQ@@._V1_SX300.jpg",
+      "imdb_rating": 7.6,
+      "imdb_votes": 2343,
+      "content_rating": null,
+      "plot": "The lives of two slum neighbors, one of a happy-go-lucky gambler and the other of a poor ronin, converge when the two get involved with the affairs of a powerful samurai official and his gangsters.",
+      "runtime_min": 86,
+      "director": "Sadao Yamanaka",
+      "actors": [
+        "Chôjûrô Kawarasaki",
+        "Kan'emon Nakamura",
+        "Tsuruzô Nakamura"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-24T08:58:15Z",
+      "schema": 4
+    },
+    "tt0031493": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYzk0OWZjYjQtNzFlZi00ZDJhLTlmNDEtYWJjNTk3NzIxNmE2XkEyXkFqcGdeQXVyMDI2NDg0NQ@@._V1_SX300.jpg",
+      "imdb_rating": 6.3,
+      "imdb_votes": 173,
+      "content_rating": "Approved",
+      "plot": "Trainer Pop Hardy thinks his heavyweight boxer 'King' Cole could be champ...some day; he wants to sell a half interest in Cole to his rich friend Wayne. Wayne's daughter Eleanor is disdainful, but brash Cole manages to get under her skin. Can a society dame and a mug find happiness together? And can she wait for his slow rise to fame?",
+      "runtime_min": 97,
+      "director": "Wesley Ruggles",
+      "actors": [
+        "Irene Dunne",
+        "Fred MacMurray",
+        "Charles Ruggles"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-24T08:58:15Z",
+      "schema": 4
+    },
+    "tt0050805": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNjczYTg2MDEtNmVjNy00NjEzLWI2MjItNjU5NGY4ZTQ0ODg4XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.5,
+      "imdb_votes": 1321,
+      "content_rating": "Approved",
+      "plot": "Private Hogan must raise his ability to scheme and plot to a new level to put on a madcap dance to celebrate the closing of an Army surgical hospital in post WWII France while evading the stickler-for-details Captain Lock - and win the heart to the beautiful nurse Lieutenant Betty Bixby.",
+      "runtime_min": 105,
+      "director": "Richard Quine",
+      "actors": [
+        "Jack Lemmon",
+        "Ernie Kovacs",
+        "Kathryn Grant"
+      ],
+      "genres": [
+        "Comedy",
+        "War"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-24T08:58:15Z",
+      "schema": 4
+    },
+    "tt0054098": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNWE0M2M0NTQtMTNkMS00ODgyLTg4MDMtODEwZjZjOTE1MDhjXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 8.1,
+      "imdb_votes": 9053,
+      "content_rating": "Not Rated",
+      "plot": "Set in the 16th century AD, the movie brings to life the tale of the doomed love affair between the Mughal Crown Prince Saleem and the beautiful, ill-fated court dancer, whose fervor and intensity perpetrates a war between the prince and his father the great Mughal Emperor Akbar, and threatens to bring an empire to its knees.",
+      "runtime_min": 197,
+      "director": "K. Asif",
+      "actors": [
+        "Prithviraj Kapoor",
+        "Madhubala",
+        "Dilip Kumar"
+      ],
+      "genres": [
+        "Drama",
+        "Romance",
+        "War"
+      ],
+      "critics": {
+        "rt": 92
+      },
+      "fetched_at": "2026-12-24T08:58:15Z",
+      "schema": 4
+    },
+    "tt0063268": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNmY0OGE3Y2UtNzIwZS00MDdmLTg3MGUtNzEzYzU0MWQ5Mzc0XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.3,
+      "imdb_votes": 1574,
+      "content_rating": "Not Rated",
+      "plot": "A money order from a relative in Paris throws the life of a Senegalese family man out of order. He deals with corruption, greed, problematic family members, the locals and the changing from his traditional way of living to a more modern one.",
+      "runtime_min": 92,
+      "director": "Ousmane Sembene",
+      "actors": [
+        "Makhouredia Gueye",
+        "Ynousse N'Diaye",
+        "Isseu Niang"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "critics": {
+        "rt": 100,
+        "mc": 73
+      },
+      "fetched_at": "2026-12-24T08:58:15Z",
+      "schema": 4
+    },
+    "tt0074166": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNmI5NzU5ZmMtY2FiMS00YjAzLTg3NDItZGEyZjNjMWQ0ZGQ4XkEyXkFqcGdeQXVyMDMyNzk2Mg@@._V1_SX300.jpg",
+      "imdb_rating": 4.4,
+      "imdb_votes": 25,
+      "content_rating": null,
+      "plot": "As every movie in which appeared Victor Bo, or his father, Armando Bo, this is a bad one. Bauleo tried to imitate Russ Meyer (this is a supposition) with no talent for doing that. I rescue the beauty of some of the argentine girls and actresses on the film. Just that",
+      "runtime_min": 85,
+      "director": "Ricardo Bauleo, Orestes Trucco",
+      "actors": [
+        "Ricardo Bauleo",
+        "Victor Bo",
+        "Julio De Grazia"
+      ],
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-24T08:58:15Z",
+      "schema": 4
+    },
+    "tt0116748": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTc4NTQyMDk4N15BMl5BanBnXkFtZTcwOTI2ODgzMQ@@._V1_SX300.jpg",
+      "imdb_rating": 3.8,
+      "imdb_votes": 288,
+      "content_rating": null,
+      "plot": "Wealthy Rajiv Sinha and middle-classed Amar Saxena are two childhood friends, with similar likes, and tastes. Their similar habits lead them to being in love with the same woman - Seema, who loves Amar, and is willing to marry him no matter what. Rajiv attempts to offer money to Sapna's guardian so that he can marry her, in vain though. When Rajiv attempts to convince Amar that Sapna is being brought up by a prostitute by the name of Ratnabai, Amar is adamant, and marries Sapna, and takes her home to his brother and his family, where they are not welcomed, and asked to leave. Rajiv and Amar stop seeing each other, and regard each other as bitter enemies. Amar and Seema manage to exist, with Amar going on to become a successful prosecution attorney. Then they get the news that Rajiv has been charged with killing a young woman named Neelam Mehta. Amar is delighted for he will be given a chance to teach Rajiv a lesson, and possibly sentence him to death. During the trial, Rajiv's only defense is that he was with another woman when this murder was committed, but refuses to name this woman. While the judge is pronouncing the sentence, the court proceedings are interrupted when Rajiv's defense lawyer produces the woman who was with Rajiv that entire night - Mrs. Seema Saxena.",
+      "runtime_min": 180,
+      "director": "Rakesh Roshan",
+      "actors": [
+        "Juhi Chawla",
+        "Anil Kapoor",
+        "Rishi Kapoor"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-24T08:58:15Z",
+      "schema": 4
+    },
+    "tt0148529": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNjQ2MjIyYWMtODI1NS00ZDBjLTg1ZTMtNjY5ZmRkODU0Yzg1XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 4.9,
+      "imdb_votes": 12,
+      "content_rating": null,
+      "plot": "Japanese mouse Hashimoto and his American friend G.I. Joe went out to the night out, but end up getting chased by cat, and people throwing plates at them.",
+      "runtime_min": 5,
+      "director": "Mannie Davis",
+      "actors": [
+        "John Myhers"
+      ],
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-24T08:58:15Z",
+      "schema": 4
+    },
+    "tt0178260": {
+      "poster_url": null,
+      "imdb_rating": 3.5,
+      "imdb_votes": 78,
+      "content_rating": null,
+      "plot": "Extensive research suggests that this film was shot outside the store of Rothschild &amp; Co on New York's 14th Street in April 1905 on a day that was set aside especially for 'bargains'. It's an event that is known as a sale, something that can still be found to this day if one is prepared to carry out some investigation to uncover when and where they are taking place. Rumour has it that such furniture outlets as DFS are known to have such 'sales' on very rare occasions (only once a year, although it usually last for 365 days).The film looks as if it was shot from the top of the building across the street. The size of the crowd milling around outside the shop is quite incredible, and one can only imagine what thoughts were running through the minds of the sales assistants as they prepared to unlock the doors.",
+      "runtime_min": 2,
+      "director": null,
+      "actors": [],
+      "genres": [
+        "Documentary",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-24T08:58:15Z",
+      "schema": 4
+    },
+    "tt0230614": {
+      "poster_url": null,
+      "imdb_rating": 5.4,
+      "imdb_votes": 82,
+      "content_rating": null,
+      "plot": "This panoramic scene is taken from a Seine steamboat and gives a rapid view of the banks of the river. The launch steams under six bridges and past the Street of Nations. The United States Building is a prominent white domed structure, gay with national flags. The picture ends at the famous three million dollar bridge, the Pont Alexander III.",
+      "runtime_min": 6,
+      "director": "James H. White",
+      "actors": [],
+      "genres": [
+        "Documentary",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-24T08:58:15Z",
+      "schema": 4
+    },
+    "tt0280581": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYjljNzA2YjAtNzNkOS00ZDM5LWI4ZDctNjZmZGEzZGM3MTZkXkEyXkFqcGdeQXVyMjQ0NzgwNzY@._V1_SX300.jpg",
+      "imdb_rating": 5.4,
+      "imdb_votes": 8,
+      "content_rating": null,
+      "plot": "Two truckers and a woman steal money from a company.",
+      "runtime_min": null,
+      "director": "René Cardona Jr.",
+      "actors": [
+        "Libertad Leblanc",
+        "Juan Carlos Barbieri",
+        "Raúl del Valle"
+      ],
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-24T08:58:15Z",
+      "schema": 4
+    },
+    "tt0286752": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZjE5MzJkZTAtNGViNS00M2RjLWE1MTMtMjVlMTM1NTVjZGRjXkEyXkFqcGdeQXVyODE5NzE3OTE@._V1_SX300.jpg",
+      "imdb_rating": 5.5,
+      "imdb_votes": 1275,
+      "content_rating": null,
+      "plot": "Ajay and Dev are two small-time crooks. One day they accidentally killed a man named Mohan Tripathi. With a good and pleasant mind they find out the address of the decreased and pays a visit to his village. Only to see the young man's family eagerly waiting for his return from abroad, seeing the family's plight they decides to lie about the young man and told the family that he is alive but was delayed because of some urgent work. Days and months passed and Mohan did not showed up towards his family and both young men continues to lie to them. The question remain what will be the outcome of Ajay and Dev when the family learns that there son is no longer alive and that both are his killers?",
+      "runtime_min": 162,
+      "director": "Sameer Malkan",
+      "actors": [
+        "Akshay Kumar",
+        "Raveena Tandon",
+        "Saif Ali Khan"
+      ],
+      "genres": [
+        "Action",
+        "Comedy",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-24T08:58:15Z",
+      "schema": 4
+    },
+    "tt0309863": {
+      "poster_url": null,
+      "imdb_rating": 3.3,
+      "imdb_votes": 55,
+      "content_rating": null,
+      "plot": "Mining Operations, Pennsylvania Coal Fields (1904)** (out of 4)This Edison film, as the title suggests, takes us to a coal field in Pennsylvania where we see a few things that are mildly interesting today. We basically see a small explosion and then get a few more shots of some of the jokes that are being done including rock removal. That's pretty much what happens throughout the three minute running time and while the film isn't boring there's no question that there's just not too much here. The biggest problem is the fact that the camera is so far back that more times than not you can't get a good look at anything happening. Obviously this is understandable during the explosion but during the others things a better look certainly would have helped.",
+      "runtime_min": 2,
+      "director": null,
+      "actors": [],
+      "genres": [
+        "Documentary",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-24T08:58:15Z",
+      "schema": 4
+    },
+    "tt0396782": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjA2MTE3NjcyN15BMl5BanBnXkFtZTcwMDgxNjUyMQ@@._V1_SX300.jpg",
+      "imdb_rating": 4.3,
+      "imdb_votes": 173,
+      "content_rating": "Not Rated",
+      "plot": "After a chance encounter at a club the struggling actress Baby decides to move in with Maria, a withdrawn divorcee who is having financial troubles and run-ins with the maffia. By accident the two women overhear a conversation in which a man confesses committing a robbery to his girlfriend. The two women decide to blackmail him for a piece of the action. Unfortunately the robbers have no intention of just rolling over...",
+      "runtime_min": 139,
+      "director": "Srinivas Bhashyam",
+      "actors": [
+        "Manisha Koirala",
+        "Sushmita Sen",
+        "Sushant Singh"
+      ],
+      "genres": [
+        "Action",
+        "Comedy",
+        "Crime"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-24T08:58:15Z",
+      "schema": 4
+    },
+    "tt12886676": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZGUwMjdmMGMtOTQ1ZS00NDFjLWE5YmMtMjYxYzc3N2I2NWNkXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "Some young people engaging in Internet fraud to make a living until trouble came calling. They will have to decide whether to abandon that \"hustling\" or just carry on no matter what.",
+      "runtime_min": null,
+      "director": "Joe Hawk, Michael Chineme Ike",
+      "actors": [
+        "Enemmuo Adanne",
+        "Yan Baba",
+        "Nwokohuo Blessing"
+      ],
+      "genres": [
+        "Thriller"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-24T08:58:15Z",
       "schema": 4
     }
   },
