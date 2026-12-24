@@ -2,13 +2,19 @@
 # Every Python or Node test in tools/, found by name, so a new one is run without
 # anybody adding it to a list. A test that nothing runs does not count.
 #   bash tools/run_all_tests.sh py|node
+# CI splits py: `mac` is the tests that run xcrun (tools/mac_tests.py), `linux` the rest.
 # No test at all is a failure, and so is a test that hangs.
 set -u
 cd "$(dirname "$0")/.."
 case "${1:-}" in
-  py)   files=(tools/test_*.py);  run=python3 ;;
-  node) files=(tools/test_*.mjs); run=node ;;
-  *) echo "usage: $0 py|node"; exit 2 ;;
+  py)    files=(tools/test_*.py);  run=(python3) ;;
+  linux) mac=$(python3 tools/mac_tests.py list) || exit 1
+         files=(); run=(python3)
+         for t in tools/test_*.py; do grep -qxF "$t" <<<"$mac" || files+=("$t"); done ;;
+  mac)   mac=$(python3 tools/mac_tests.py list) || exit 1
+         files=($mac); run=(python3 tools/mac_tests.py trace) ;;
+  node)  files=(tools/test_*.mjs); run=(node) ;;
+  *) echo "usage: $0 py|linux|mac|node"; exit 2 ;;
 esac
 # The web job does not stage the TV packages or fetch the catalog.
 known_skips='SKIP +(webos|tizen) (not staged|staged before)|SKIP +50-title size check'
@@ -20,7 +26,7 @@ for t in "${files[@]}"; do
   # archive.org's network. tools/test_studio_all.sh (case 8.66) runs it.
   [ "$t" = tools/test_web_room_playback.mjs ] && continue
   n=$((n + 1))
-  if out=$($limit "$run" "$t" 2>&1 </dev/null); then
+  if out=$($limit "${run[@]}" "$t" 2>&1 </dev/null); then
     echo "ok   $t"
     # A skip inside a passing test is printed, and only the known ones pass.
     skips=$(grep -E '^ *SKIP' <<<"$out")
