@@ -707,6 +707,8 @@ def play_reports(state):
         "readVia": ", ".join(sorted(how)),
         "staleDays": stale_days,
         "monthsFound": sorted(found_months),
+        # The export's own column names: the only way to tell a column of zeros from a missing one.
+        "columns": sorted({str(k) for r in got.get("overview", []) for k in r}),
     }
     # PLAY'S INSTALL DATA LAGS ~6 DAYS. That is normal and is NOT staleness.
     #
