@@ -89,21 +89,19 @@ jobs:
             echo "mac=true" >> "$GITHUB_OUTPUT"
           fi
 
-  runner:
-    uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-apple-runner.yml@main
-
   once:
     uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-apple-once.yml@main
 
-  # The tests that compile Swift.
+  # The tests that compile Swift. They build no app, so they do not wait for the fleet's Xcode 27
+  # runner: on December 24, 2026 GitHub left those unassigned for 40 minutes, and all six passed
+  # on macos-latest, which was assigned in 3.
   mac:
-    needs: [changes, runner, once]
-    if: ${{ !cancelled() && needs.changes.outputs.mac != 'false' && needs.runner.result == 'success' && needs.once.outputs.build != 'false' }}
-    runs-on: ${{ needs.runner.outputs.label }}
+    needs: [changes, once]
+    if: ${{ !cancelled() && needs.changes.outputs.mac != 'false' && needs.once.outputs.build != 'false' }}
+    runs-on: macos-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - uses: bhwilkoff/UniversalAppTemplate/.github/actions/select-xcode@main
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
