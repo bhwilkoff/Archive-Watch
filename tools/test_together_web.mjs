@@ -177,5 +177,31 @@ check("a quiet room backs off", near(T.pollInterval(120), T.POLL_IDLE));
   s2.stop();
 }
 
+// ---- a JOINING guest under 2 s behind is seeked in, not nudged for a minute
+{
+  class V extends EventTarget {
+    constructor() { super(); this._t = 98.8; this.paused = false; this.playbackRate = 1; this.readyState = 4; this.sets = []; }
+    get currentTime() { return this._t; }
+    set currentTime(v) { this._t = v; this.sets.push(v); }
+    pause() { this.paused = true; } play() { this.paused = false; return Promise.resolve(); }
+  }
+  const now = () => Date.now() / 1000;
+  let at = now();
+  const client = {
+    async poll() { return { filmID: "x", position: 100, atServerTime: at, rate: 1, paused: false, generation: 1 }; },
+    serverNow: () => at, nextPollDelay: () => 0.02, sayHere() {},
+  };
+  const v = new V();
+  const session = T.follow(v, client, null, null);
+  await new Promise(r => setTimeout(r, 30));
+  check("1.2 s behind on joining is seeked to the host", v.sets[0] === 100, `seeked to ${v.sets[0]}`);
+  await new Promise(r => setTimeout(r, 50));      // it reads in step: settled
+  v._t = 98.8; v.sets = [];
+  await new Promise(r => setTimeout(r, 50));
+  check("CONTROL: once settled, the same gap is nudged, not seeked",
+        v.sets.length === 0 && v.playbackRate === T.NUDGE_FAST, `seeks=${v.sets.length} rate=${v.playbackRate}`);
+  session.stop();
+}
+
 console.log(failures === 0 ? "=== §8.32 OK ===" : `=== §8.32 ${failures} FAILURES ===`);
 process.exit(failures === 0 ? 0 : 1);
