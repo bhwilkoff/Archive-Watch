@@ -753,7 +753,8 @@ input[type="search"] {
   min-width: 24px; min-height: 24px; padding: 0; border: 0; cursor: pointer;
   background: transparent; color: var(--text-dim); font: inherit; font-size: 1rem;
 }
-.epg-delete:hover, .epg-delete:focus-visible { color: var(--text); }
+.epg-delete:hover { color: var(--text); }
+.epg-delete:focus-visible { color: var(--text); }  /* own rule: Chromium 85 */
 /* A screen's heading takes focus on arrival; it is not a control to outline. */
 h1[tabindex="-1"]:focus { outline: none; }
 .epg-dot {
