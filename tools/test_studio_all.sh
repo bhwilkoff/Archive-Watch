@@ -363,7 +363,7 @@ else
   row "8.32 web room client" FAIL "node exit $?"; FAIL=$((FAIL+1))
 fi
 
-printf '\n=== %s\n' "8.66 a browser guest PLAYS in step (live site, headless, muted)"
+printf '\n=== %s\n' "8.66 a browser guest PLAYS in step (this checkout, headless, muted)"
 if [ -x "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" ]; then
   if node tools/test_web_room_playback.mjs; then
     row "8.66 web room playback" PASS ""; PASS=$((PASS+1))
@@ -867,8 +867,14 @@ fi
 RESULT=PASS
 RC=0
 if [ "$SKIP" -gt 0 ]; then RESULT="PASS (with skips)"; fi
-if [ "$STRICT" = "1" ] && [ "$SKIP" -gt 0 ]; then
-  RESULT="FAIL (--strict: $SKIP skip(s) count as failures)"
+# AW_ALLOWED_SKIPS names, by case number, the cases this machine cannot run.
+allowed=0
+for r in "${ROWS[@]}"; do
+  IFS='|' read -r name verdict _ <<<"$r"
+  [ "$verdict" = SKIP ] && case " ${AW_ALLOWED_SKIPS:-} " in *" ${name%% *} "*) allowed=$((allowed+1)) ;; esac
+done
+if [ "$STRICT" = "1" ] && [ "$SKIP" -gt "$allowed" ]; then
+  RESULT="FAIL (--strict: $((SKIP - allowed)) skip(s) count as failures)"
   RC=1
 fi
 if [ "$FAIL" -gt 0 ]; then RESULT=FAIL; RC=1; fi

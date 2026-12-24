@@ -114,9 +114,10 @@ jobs:
           for _ in $(seq 1 30); do curl -s --max-time 1 http://127.0.0.1:9997/v3/paths/list >/dev/null && break; sleep 1; done
           curl -s --max-time 1 http://127.0.0.1:9997/v3/paths/list >/dev/null || { cat "$RUNNER_TEMP/mtx.log"; exit 1; }
           bash tools/ci_local_worker.sh
-      - name: Unit tests
+      # The Fire TV flavor has its own sources; a release was the first to compile them.
+      - name: Unit tests, and the Fire TV flavor compiles
         working-directory: android
-        run: ./gradlew --no-daemon testGoogleDebugUnitTest
+        run: ./gradlew --no-daemon testGoogleDebugUnitTest compileAmazonDebugKotlin
       - name: A skipped or missing test is not a pass
         if: always()
         run: |

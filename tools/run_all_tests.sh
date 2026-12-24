@@ -10,6 +10,8 @@ case "${1:-}" in
   node) files=(tools/test_*.mjs); run=node ;;
   *) echo "usage: $0 py|node"; exit 2 ;;
 esac
+# The web job does not stage the TV packages or fetch the catalog.
+known_skips='SKIP +(webos|tizen) (not staged|staged before)|SKIP +50-title size check'
 limit=""; command -v timeout >/dev/null && limit="timeout 300"
 fail=0; n=0
 for t in "${files[@]}"; do
@@ -20,6 +22,14 @@ for t in "${files[@]}"; do
   n=$((n + 1))
   if out=$($limit "$run" "$t" 2>&1 </dev/null); then
     echo "ok   $t"
+    # A skip inside a passing test is printed, and only the known ones pass.
+    skips=$(grep -E '^ *SKIP' <<<"$out")
+    if [ -n "$skips" ]; then
+      echo "$skips"
+      if grep -qvE "$known_skips" <<<"$skips"; then
+        fail=$((fail + 1)); echo "::error file=$t::$t skipped a check that is not on the known list"
+      fi
+    fi
   else
     rc=$?; fail=$((fail + 1)); echo "::error file=$t::$t failed (exit $rc)"; echo "$out" | tail -25
   fi

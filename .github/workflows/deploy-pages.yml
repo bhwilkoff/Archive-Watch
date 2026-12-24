@@ -77,7 +77,8 @@ jobs:
             # subtitle-less one, and deploys run many times a day, so a
             # refusal self-heals on the next trigger.
             bash tools/gh_retry.sh gh release download subtitle-assets -p 'subs.tar.gz' -O subs.tar.gz
-            tar xzf subs.tar.gz && rm -f subs.tar.gz
+            tar xzf subs.tar.gz
+            rm -f subs.tar.gz
           fi
           echo "subs files: $(find subs -type f | wc -l)"
 
@@ -180,7 +181,8 @@ jobs:
           mkdir -p _site/roku-search/covers
           if gh release view roku-covers >/dev/null 2>&1; then
             bash tools/gh_retry.sh gh release download roku-covers -p 'roku-covers.tar.gz' -O roku-covers.tar.gz
-            tar xzf roku-covers.tar.gz -C _site/roku-search/covers && rm -f roku-covers.tar.gz
+            tar xzf roku-covers.tar.gz -C _site/roku-search/covers
+            rm -f roku-covers.tar.gz
           fi
           echo "roku covers: $(find _site/roku-search/covers -type f | wc -l)"
 
@@ -195,6 +197,10 @@ jobs:
           # site tree does not carry, so fetch it AFTER the rsync above —
           # 143 MB that must never land in the artifact.
           python3 tools/catalog_release.py fetch
+          # The rsync and the subtitle release bring every file ever made; the
+          # site keeps only those of titles the catalog shows. Fatal: a deploy
+          # that could not ask must not publish them.
+          python3 tools/drop_hidden_site_files.py --site _site
           # Guaranteed rights (pre-1930 by age — the one test nobody can
           # argue) and designed posters only — the owner's bar for what is
           # advertised to Roku (2026-09-10). ~3,000 films; floor well under.
