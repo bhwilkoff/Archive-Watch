@@ -239,6 +239,22 @@ def pd_renewal_allowed(it):
     return False
 
 
+_PRINTED_YEAR = re.compile(r"Catalog of Copyright Entries: renewal \S+ of \S* \((\d{4})\)")
+
+
+def claim_runs(it, yi):
+    """Whether the claimed work is still within its term. The record's own year
+    decides where it gives one: an upload's year can be a year off the entry's."""
+    ev = it.get("copyrightClaimEvidence") or {}
+    year = ev.get("year")
+    if not isinstance(year, int):
+        # Stored before evidence carried its year: a printed claim names it in
+        # `via`. Those rows were not read by a person, so it only ever extends.
+        m = _PRINTED_YEAR.search(ev.get("via") or "")
+        year = max(yi, int(m.group(1))) if m and isinstance(yi, int) else yi
+    return isinstance(year, int) and year >= PD_BY_AGE
+
+
 def colls(it):
     return {str(c).lower() for c in (it.get("collections") or [])}
 
@@ -504,7 +520,7 @@ def bucket(it):
     # Prom are all in "prelinger" and all renewed (2026-09-30). A government
     # work cannot be copyrighted, so a government collection stays first.
     if (cl & GOV and not (cl & (GOV - CURATED_PD)) and it.get("copyrightClaimEvidence")
-            and isinstance(yi, int) and yi >= PD_BY_AGE
+            and claim_runs(it, yi)
             and it.get("archiveID") not in copyright_overrides()):
         return "copyright_claim_evidence", "hide"
     if cl & GOV:
@@ -529,7 +545,7 @@ def bucket(it):
     # the database. If we truly don't know about the copyright status, then
     # they can stay." Past the age line the claim has expired, so the hide
     # lifts on its own; a person can clear a wrong match by listing it.
-    if (it.get("copyrightClaimEvidence") and isinstance(yi, int) and yi >= PD_BY_AGE
+    if (it.get("copyrightClaimEvidence") and claim_runs(it, yi)
             and it.get("archiveID") not in copyright_overrides()):
         return "copyright_claim_evidence", "hide"
     # 1964-77 with a real commercial footprint = a renewed studio film (copyright), NOT public
