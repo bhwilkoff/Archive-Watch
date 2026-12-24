@@ -2224,6 +2224,34 @@ def counter_titles(days=90):
         after = d["next"]
 
 
+def title_names() -> dict:
+    """{catalog id: title}, from the catalog this repository publishes. Empty when it cannot be read:
+    a row then keeps its id and no name."""
+    try:
+        cat = json.loads((REPO / "catalog-index.json").read_text())
+        i, t = cat["fields"].index("id"), cat["fields"].index("title")
+        names = {r[i]: r[t] for r in cat["items"]}
+    except (OSError, ValueError, KeyError, IndexError):
+        names = {}
+    try:                                               # episodes have ids of their own
+        eps = json.loads((REPO / "episodes-index.json").read_text())
+        f = {k: n for n, k in enumerate(eps["fields"])}
+        names.update({r[f["archiveID"]]: f"{r[f['series']]}: {r[f['title']]}" for r in eps["episodes"]})
+    except (OSError, ValueError, KeyError, IndexError):
+        pass
+    return names
+
+
+def title_name(names: dict, tid: str) -> str | None:
+    """An episode is counted as `series@s1e02`: the series' title and the episode."""
+    if tid in names:
+        return names[tid]
+    base, _, episode = tid.partition("@")
+    name = names.get(base)
+    m = re.fullmatch(r"s(\d+)e(\d+)", episode)
+    return f"{name}, season {int(m[1])} episode {int(m[2])}" if name and m else name
+
+
 def web_titles(state):
     """WHICH FILMS the website's visitors opened and played.
 
@@ -2264,8 +2292,10 @@ def web_titles(state):
         daily.setdefault(r.get("day") or "", {})
         daily[r["day"]][kind] = daily[r["day"]].get(kind, 0) + n
 
+    names = title_names()
+
     def rank(kind, n=25):
-        return [{"id": k, "count": v} for k, v in
+        return [{"id": k, "count": v, **({"name": title_name(names, k)} if title_name(names, k) else {})} for k, v in
                 sorted(per_kind.get(kind, {}).items(), key=lambda kv: -kv[1])[:n]]
 
     state["health"]["webTitles"] = {

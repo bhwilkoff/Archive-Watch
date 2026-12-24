@@ -427,5 +427,9 @@ check("installs are summed", _pi["installs28d"], 10)
 check("missing uninstalls are unknown", _pi["uninstalls28d"], None)
 check("and unknown each day", [d["uninstalls"] for d in _pi["daily"]], [None, None, None])
 
+print("\na watched title is named from the catalog")
+check("an episode names its series and number", P.title_name({"tz": "The Twilight Zone"}, "tz@s1e02"), "The Twilight Zone, season 1 episode 2")
+check("an unknown id gets no name", P.title_name({}, "suddenly"), None)
+
 print(f"\n{PASS} passed, {FAIL} failed")
 sys.exit(1 if FAIL else 0)
