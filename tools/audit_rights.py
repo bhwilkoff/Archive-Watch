@@ -239,11 +239,19 @@ def pd_renewal_allowed(it):
     return False
 
 
+_PRINTED_YEAR = re.compile(r"Catalog of Copyright Entries: renewal \S+ of \S* \((\d{4})\)")
+
+
 def claim_runs(it, yi):
     """Whether the claimed work is still within its term. The record's own year
     decides where it gives one: an upload's year can be a year off the entry's."""
-    year = (it.get("copyrightClaimEvidence") or {}).get("year")
-    year = year if isinstance(year, int) else yi
+    ev = it.get("copyrightClaimEvidence") or {}
+    year = ev.get("year")
+    if not isinstance(year, int):
+        # Stored before evidence carried its year: a printed claim names it in
+        # `via`. Those rows were not read by a person, so it only ever extends.
+        m = _PRINTED_YEAR.search(ev.get("via") or "")
+        year = max(yi, int(m.group(1))) if m and isinstance(yi, int) else yi
     return isinstance(year, int) and year >= PD_BY_AGE
 
 

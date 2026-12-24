@@ -686,7 +686,8 @@ in `tools/renewal_candidates.csv` with the reason.
 
 **Why**: the online records begin with renewals filed in 1978, and many 1950 films were renewed in 1977, so they read
 as free. An upload's year is often one off the entry's: Ride Him, Bosko is dated 1932 and was published in 1933, so the
-upload's year would have released it a year early.
+upload's year would have released it a year early. A claim stored before this carries no year field; the one printed in
+its `via` can only extend it.
 
 **How to apply**:
 - A candidate is confirmed only when the entry's title, year, and claimant are that film. Read the page image where the

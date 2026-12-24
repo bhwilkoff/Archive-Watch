@@ -288,6 +288,16 @@ for i in ("65944-breakthrough-vwr", "campeon-a-la-fuerza-1950", "0812_County_Fai
     if i not in A.copyright_overrides():
         bad.append(f"a wrong match is not cleared: {i}")
 
+# A claim stored before evidence carried a year prints it in `via`. It may hold
+# longer than the upload's year, never shorter: singapore-sue-1931 is (1932).
+for entry_year, upload_year, age_line, hidden in ((1932, 1931, 2027 - 95, True), (1932, 1931, 2028 - 95, False),
+                                                  (1931, 1932, 2027 - 95, True)):
+    A.PD_BY_AGE = age_line
+    it = {"archiveID": "x", "title": "T", "year": upload_year, "contentType": "animation",
+          "copyrightClaimEvidence": {"via": f"Catalog of Copyright Entries: renewal R1 of LP1 ({entry_year})"}}
+    if (A.bucket(it)[1] == "hide") != hidden:
+        bad.append(f"stored claim {entry_year}, upload {upload_year}, age line {age_line}: want hidden={hidden}")
+
 for b in bad:
     print("FAIL", b)
 print(f"{'PASS' if not bad else 'FAIL'}: {len(RENEWED)} renewals, {len(CANON)} canon controls, {len(SEEN)} printed entries, "
