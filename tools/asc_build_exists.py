@@ -58,7 +58,7 @@ def main() -> int:
                                f"&filter[preReleaseVersion.platform]={PLATFORMS[p]}&limit=1")
             if res.get("data"):
                 taken.append(p)
-    except Exception as e:
+    except (Exception, SystemExit) as e:     # asc_certs exits on an HTTP error
         print(f"[asc] could not reach App Store Connect ({e}); skipping the check")
         return 0
 

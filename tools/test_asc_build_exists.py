@@ -47,5 +47,23 @@ for args, want, what in [
     print(f"{'ok  ' if ok else 'FAIL'} {what}" + ("" if ok else f": exit {got}, {out.getvalue().strip()}"))
     assert ok or not os.environ.get("TESTPROOF"), what
 
-print(f"{6 - failed}/6 passed")
+
+
+def down(method, path):
+    raise SystemExit("ASC 503")          # what asc_certs.api does with an HTTP error
+
+
+asc_build_exists.C.api = down
+sys.argv = ["asc_build_exists.py", "1.0.48", "49", "ios"]
+with contextlib.redirect_stdout(io.StringIO()):
+    try:
+        got = asc_build_exists.main()
+    except SystemExit as e:
+        got = e.code
+ok = got == 0
+failed += not ok
+print(f"{'ok  ' if ok else 'FAIL'} an App Store Connect error does not stop the build")
+assert ok or not os.environ.get("TESTPROOF"), "an ASC error stopped the build"
+
+print(f"{7 - failed}/7 passed")
 sys.exit(1 if failed else 0)
