@@ -19,6 +19,10 @@ on:
       - series/**
   schedule:
     - cron: '30 4 * * *'   # after discover-content (03:42) republishes catalog
+    # Public Domain Day: 12:10 AM Pacific on January 1. The nightly run's UTC new
+    # year is still December 31 in the US and opens nothing (tools/us_date.py), so
+    # without this the new class would wait a day.
+    - cron: '10 8 1 1 *'
   workflow_dispatch:
 
 concurrency:

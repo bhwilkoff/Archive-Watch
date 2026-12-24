@@ -29,6 +29,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
 import takedown_lib as T
+from us_date import us_today
 
 FRAMES = 24
 WIDTH = 320
@@ -275,7 +276,7 @@ def name_fit(claimed: str, title: str) -> str:
 
 def public_domain_by_age(year, today=None) -> bool:
     """Decision 137: published 95 full years ago, by the calendar."""
-    today = today or datetime.date.today()
+    today = today or us_today()
     return isinstance(year, int) and 1880 < year <= today.year - 96
 
 

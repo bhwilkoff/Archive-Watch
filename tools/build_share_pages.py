@@ -264,7 +264,7 @@ def as_list(v):
 
 
 def build_page(*, url, app_arg, title_tag, og_title, desc, image, wide, og_type,
-               body, ld) -> str:
+               body, ld, foot=None) -> str:
     image_tags = ""
     if image:
         image_tags = (f'\n<meta property="og:image" content="{e(image)}">'
@@ -277,7 +277,7 @@ def build_page(*, url, app_arg, title_tag, og_title, desc, image, wide, og_type,
         image_tags=image_tags, ld=ld_json,
         # A tall poster inside a wide card is letterboxed by every platform,
         # so a film with only a 2:3 poster gets the SMALL card (Decision 097).
-        tw_card="summary_large_image" if wide else "summary") + body + FOOT
+        tw_card="summary_large_image" if wide else "summary") + body + (foot or FOOT)
 
 
 def page_body(*, h1, aka, meta, tagline, genres, viewer, source_url, poster,
@@ -804,6 +804,8 @@ def main() -> int:
     forwarded = write_alias_redirects(out, Path(args.aliases), pages)
     ep_forwarded = write_episode_redirects(out, Path(args.episodes), pages)
     urls += write_directory(out, directory)
+    import build_arriving_pages      # it imports this module
+    urls += build_arriving_pages.build(out, index["items"])
     dates = {}
     if args.state_url:
         import datetime

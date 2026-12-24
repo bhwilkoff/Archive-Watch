@@ -383,8 +383,9 @@ def main():
                       if c.get("status") == "new" and not c.get("iaid")
                       and c.get("title")
                       and (args.include_low_confidence or c.get("rightsConfidence") == "high")]
-        # Prefer older (more likely genuinely PD) titles first.
-        unresolved.sort(key=lambda c: (c.get("year") or 9999))
+        # The films people were told are coming, then older (more likely genuinely
+        # PD) titles first: by age alone the newest class would be asked for last.
+        unresolved.sort(key=lambda c: (c.get("source") != "arriving", c.get("year") or 9999))
         batch = unresolved[:args.resolve_limit]
         resolved_n = miss_n = 0
 
@@ -392,7 +393,11 @@ def main():
 
         def resolve_one(cand):
             try:
-                iaid, score, _ = A.resolve_title(cand["title"], cand.get("year"), sess())
+                # An arriving film may have a copy here that is hidden for good; the
+                # question is whether archive.org has another.
+                coming = cand.get("source") == "arriving"
+                iaid, score, _ = A.resolve_title(cand["title"], cand.get("year"), sess(),
+                                                 skip=have if coming else (), same_year=coming)
                 return (cand, iaid, score)
             except Exception:  # noqa: BLE001
                 # archive.org did not answer: not a miss, so not "unresolved"

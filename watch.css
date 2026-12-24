@@ -1187,6 +1187,7 @@ a.person:focus-visible { outline: 2px solid var(--color-primary); outline-offset
 .series-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .series-actions [hidden] { display: none; }
 #search-episodes .btn-ghost { margin-top: 8px; }
+#search-arriving .btn-ghost { margin: 12px var(--pad) 0; }
 
 .shelf h2 .shelf-all { margin-left: 12px; font-size: 0.85rem; font-weight: 600; color: var(--text-dim); text-decoration: none; }
 .shelf h2 .shelf-all:hover, .shelf h2 .shelf-all:focus { color: var(--text); text-decoration: underline; }

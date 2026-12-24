@@ -24,6 +24,9 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from us_date import us_today  # noqa: E402
+
 REPO = Path(__file__).resolve().parent.parent
 SEP = "@"
 
@@ -35,7 +38,7 @@ def path(repo=None) -> Path:
 def load(repo=None) -> dict:
     p = path(repo)
     table = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
-    year = dt.date.today().year
+    year = us_today().year
     return {k: v for k, v in table.items() if not k.startswith("_") and v.get("until", year + 1) > year}
 
 
