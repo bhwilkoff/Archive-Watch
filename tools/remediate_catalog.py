@@ -3052,7 +3052,9 @@ def exclude_takedowns(items, stats):
         aid = it.get("archiveID")
         gone = (takedown_lib.blocked(aid, table, it.get("sourceID"))
                 or (str(aid).startswith("series:") and it.get("seriesID") in emptied))
-        if gone and it.get("excludedReason") != "takedown":
+        # Asked of `excluded` too: the playback checks clear it when a file answers
+        # again and leave the marker, and a marker alone hides nothing.
+        if gone and not (it.get("excluded") is True and it.get("excludedReason") == "takedown"):
             it["excluded"] = True
             it["excludedReason"] = "takedown"
             stats["takedown_excluded"] += 1
