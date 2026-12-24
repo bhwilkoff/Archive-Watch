@@ -7,7 +7,7 @@ from pathlib import Path
 import mac_tests as M
 
 ROOT = Path(__file__).resolve().parent.parent
-tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
+tracked = subprocess.run(["git", "-c", "core.quotePath=false", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
 tests = M.mac_tests()
 assert {"tools/test_swift_rules.py", "tools/test_copy_plan.py"} <= set(tests), tests
 
@@ -35,5 +35,7 @@ assert M.needs_mac([]), "an unreadable change must build"
 # The workflow asks this file, and anything but a plain "false" builds.
 wf = (ROOT / ".github/workflows/tests.yml").read_text()
 assert "python3 tools/mac_tests.py changed" in wf and "needs.changes.outputs.mac != 'false'" in wf
+# git quotes a non-ASCII name unless told not to, and a quoted name matches nothing.
+assert "git -c core.quotePath=false diff" in wf and "git diff" not in wf
 assert "run_all_tests.sh linux" in wf and "run_all_tests.sh mac" in wf
 print(f"PASS: {len(must)} guarded files boot the Mac; {len(web)} web and other files do not")

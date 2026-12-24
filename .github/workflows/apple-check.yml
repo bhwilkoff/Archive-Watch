@@ -57,8 +57,9 @@ jobs:
             push) git fetch -q --depth=1 origin "$BEFORE" && base="$BEFORE" || true ;;
           esac
           app=true
-          if [ -n "$base" ] && changed=$(git diff --name-only --no-renames "$base" HEAD) && [ -n "$changed" ]; then
-            grep -qE '^(ArchiveWatch/|AppVersion\.xcconfig$|\.github/workflows/apple-check\.yml$)' <<<"$changed" || app=false
+          # The last three are bundled by the project from outside ArchiveWatch/.
+          if [ -n "$base" ] && changed=$(git -c core.quotePath=false diff --name-only --no-renames "$base" HEAD) && [ -n "$changed" ]; then
+            grep -qE '^(ArchiveWatch/|AppVersion\.xcconfig$|\.github/workflows/apple-check\.yml$|featured\.json$|docs/taxonomy/collections\.json$|shared/editorial/collection_metadata\.json$)' <<<"$changed" || app=false
           fi
           echo "app=$app" >> "$GITHUB_OUTPUT"
 
