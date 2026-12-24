@@ -1,5 +1,4 @@
 import Foundation
-import Compression
 
 // Downloads the prebuilt SQLite catalog DB and caches it for the app to query
 // on disk (Decision 017/019, docs/architecture/catalog-delivery.md). The DB is
@@ -207,7 +206,7 @@ actor CatalogRefreshService {
             let destination = newGenerationURL()
             let staging = destination.appendingPathExtension("inflating")
             try? FileManager.default.removeItem(at: staging)
-            let unpacked = Result { try Self.inflate(src: tmp, dst: staging) }
+            let unpacked = Result { try RawInflate.inflate(src: tmp, dst: staging) }
             checked()   // a damaged release too: not 44 MB again at every opening
             try unpacked.get()
 
@@ -226,57 +225,5 @@ actor CatalogRefreshService {
         } catch {
             return unchanged()
         }
-    }
-
-    // MARK: - Streaming raw-DEFLATE inflate (Apple Compression framework)
-
-    /// Inflate a raw-DEFLATE file to `dst`, streaming in ~64 KB chunks so peak
-    /// memory stays small. The Compression framework advances `src_ptr`/
-    /// `src_size` through a STABLE source buffer as it consumes input; we only
-    /// refill once a chunk is fully consumed. (Re-binding the source every
-    /// iteration silently corrupts well-compressing data — verified against the
-    /// real 96 MB DB: byte-identical + PRAGMA integrity_check ok.)
-    static func inflate(src: URL, dst: URL) throws {
-        let input = try FileHandle(forReadingFrom: src)
-        FileManager.default.createFile(atPath: dst.path, contents: nil)
-        let output = try FileHandle(forWritingTo: dst)
-        defer { try? input.close(); try? output.close() }
-
-        var stream = compression_stream(
-            dst_ptr: UnsafeMutablePointer<UInt8>(bitPattern: -1)!, dst_size: 0,
-            src_ptr: UnsafePointer<UInt8>(bitPattern: -1)!, src_size: 0, state: nil)
-        guard compression_stream_init(&stream, COMPRESSION_STREAM_DECODE, COMPRESSION_ZLIB)
-                == COMPRESSION_STATUS_OK else {
-            throw CocoaError(.fileReadCorruptFile)
-        }
-        defer { compression_stream_destroy(&stream) }
-
-        let cap = 65_536
-        let srcBuf = UnsafeMutablePointer<UInt8>.allocate(capacity: cap)
-        let dstBuf = UnsafeMutablePointer<UInt8>.allocate(capacity: cap)
-        defer { srcBuf.deallocate(); dstBuf.deallocate() }
-
-        stream.src_size = 0
-        var atEOF = false
-        var status = COMPRESSION_STATUS_OK
-        repeat {
-            if stream.src_size == 0 && !atEOF {
-                let chunk = input.readData(ofLength: cap)
-                if chunk.isEmpty {
-                    atEOF = true
-                } else {
-                    chunk.copyBytes(to: srcBuf, count: chunk.count)
-                    stream.src_ptr = UnsafePointer(srcBuf)
-                    stream.src_size = chunk.count
-                }
-            }
-            stream.dst_ptr = dstBuf
-            stream.dst_size = cap
-            status = compression_stream_process(&stream, atEOF ? Int32(COMPRESSION_STREAM_FINALIZE.rawValue) : 0)
-            let produced = cap - stream.dst_size
-            if produced > 0 { output.write(Data(bytes: dstBuf, count: produced)) }
-            if status == COMPRESSION_STATUS_END { break }
-            guard status == COMPRESSION_STATUS_OK else { throw CocoaError(.fileReadCorruptFile) }
-        } while true
     }
 }

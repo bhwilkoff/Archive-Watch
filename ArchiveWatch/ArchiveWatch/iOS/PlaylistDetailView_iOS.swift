@@ -88,7 +88,7 @@ struct PlaylistDetailView: View {
                         }
                     }.padding()
                 }
-                .environment(\.removeFromPlaylist, remove)
+                .environment(\.removeFromPlaylist, PlaylistRemoval(playlistID: playlist.id, run: remove))
             }
         }
         .navigationTitle($playlist.name)
@@ -246,9 +246,17 @@ struct PlaylistDetailView: View {
     }
 }
 
+/// Equatable, so the environment does not mark every reader as changed each
+/// time the grid is drawn (a bare closure is never equal to itself).
+struct PlaylistRemoval: Equatable {
+    let playlistID: String
+    let run: (String) -> Void
+    static func == (a: PlaylistRemoval, b: PlaylistRemoval) -> Bool { a.playlistID == b.playlistID }
+}
+
 extension EnvironmentValues {
     /// Set by a playlist's grid: the film context menu then offers
     /// Remove from Playlist (IPadPlaces_iOS.swift, FilmContextMenu).
-    @Entry var removeFromPlaylist: ((String) -> Void)? = nil
+    @Entry var removeFromPlaylist: PlaylistRemoval? = nil
 }
 #endif

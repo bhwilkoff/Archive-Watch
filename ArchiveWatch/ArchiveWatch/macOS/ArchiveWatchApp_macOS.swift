@@ -79,6 +79,7 @@ struct ArchiveWatchMacApp: App {
         // windows drove one `nowPlaying`.
         Window("Archive Watch", id: "library") {
             RootView()
+                .modifier(LibraryStoreWarning())
                 .environment(store)
                 .environment(router)
                 .environment(account)
@@ -266,9 +267,7 @@ struct ArchiveWatchMacApp: App {
                              UserChannel.self, ChannelArrangement.self, Tombstone.self, VideoClip.self,
                              LibraryClip.self, DownloadedFilm.self])
         let config = ModelConfiguration(schema: schema, cloudKitDatabase: .none)
-        if let c = try? ModelContainer(for: schema, configurations: config) { return c }
-        let mem = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
-        return try! ModelContainer(for: schema, configurations: mem)
+        return LibraryStore.open(schema, [config])
     }
 }
 #endif

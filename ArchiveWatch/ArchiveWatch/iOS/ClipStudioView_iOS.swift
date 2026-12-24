@@ -514,8 +514,10 @@ struct ClipStudioView: View {
                         Picker("Background", selection: $model.captionStyle.background) {
                             ForEach(CaptionBackground.allCases) { Text($0.label).tag($0) }
                         }.pickerStyle(.segmented)
-                        Text("Drag the caption on the preview to place it (on the video or in the bars).")
-                            .font(.caption2).foregroundStyle(.tertiary)
+                        // The same placement as dragging it, without the drag (WCAG 2.5.7).
+                        Picker("Position", selection: captionHeight) {
+                            Text("Top").tag(0.14); Text("Middle").tag(0.5); Text("Bottom").tag(0.82)
+                        }.pickerStyle(.segmented)
                     }
                 }
                 Button { model.pause(); Task { await model.export(into: ctx) } } label: {
@@ -562,6 +564,11 @@ struct ClipStudioView: View {
     // Tap to play/pause the selection; a play glyph shows when paused. The
     // caption renders LIVE in the chosen style and is DRAGGABLE to position it
     // (matches the burn-in because the preview box shares the export aspect).
+    private var captionHeight: Binding<Double> {
+        Binding(get: { model.captionStyle.position.y },
+                set: { model.captionStyle.position = CGPoint(x: 0.5, y: $0) })
+    }
+
     private var preview: some View {
         GeometryReader { geo in
             let W = geo.size.width, H = geo.size.height
@@ -582,11 +589,19 @@ struct ClipStudioView: View {
                                 y: min(0.97, max(0.03, v.location.y / H)))
                         })
                 }
-                if !model.isPlaying {
-                    Image(systemName: "play.circle.fill").font(.system(size: 50))
+                // A real button, so playback does not depend on finding the tap:
+                // large over a paused frame, small in the corner while playing.
+                Button { model.togglePlay() } label: {
+                    Image(systemName: model.isPlaying ? "pause.circle.fill" : "play.circle.fill")
+                        .font(.system(size: model.isPlaying ? 28 : 50))
                         .symbolRenderingMode(.palette).foregroundStyle(.white, .black.opacity(0.35))
-                        .shadow(radius: 6).allowsHitTesting(false)
+                        .shadow(radius: 6)
+                        .frame(minWidth: 44, minHeight: 44)
                 }
+                .buttonStyle(.plain)
+                .accessibilityLabel(model.isPlaying ? "Pause" : "Play")
+                .frame(maxWidth: .infinity, maxHeight: .infinity,
+                       alignment: model.isPlaying ? .bottomLeading : .center)
             }
             .frame(width: W, height: H)
             .background(Color.black)
@@ -656,8 +671,6 @@ struct ClipStudioView: View {
                 }.secondaryButton()
                 .keyboardShortcut("o", modifiers: [])
             }
-            Text("Drag the filmstrip to scrub · pinch to zoom · mark Set Start/End at the playhead, or drag the handles.")
-                .font(.caption2).foregroundStyle(.tertiary).multilineTextAlignment(.center)
         }
     }
 

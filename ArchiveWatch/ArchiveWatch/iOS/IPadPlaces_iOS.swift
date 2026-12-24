@@ -80,7 +80,7 @@ private struct FilmContextMenu: ViewModifier {
             }
             if let removeFromPlaylist {
                 Divider()
-                Button(role: .destructive) { removeFromPlaylist(archiveID) } label: {
+                Button(role: .destructive) { removeFromPlaylist.run(archiveID) } label: {
                     Label("Remove from Playlist", systemImage: "minus.circle")
                 }
             }

@@ -179,7 +179,7 @@ enum StockIndexBuilder {
         try? FileManager.default.removeItem(at: zz)
         guard (try? FileManager.default.moveItem(at: tmp, to: zz)) != nil else { return false }
         defer { try? FileManager.default.removeItem(at: zz) }
-        do { try CatalogRefreshService.inflate(src: zz, dst: dst); return true } catch { return false }
+        do { try RawInflate.inflate(src: zz, dst: dst); return true } catch { return false }
     }
 
     /// Build the sample clips.sqlite from the catalog if it doesn't exist yet. Each clippable

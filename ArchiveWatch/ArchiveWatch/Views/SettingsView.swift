@@ -25,6 +25,11 @@ struct SettingsView: View {
     @Environment(AccountStore.self) private var account
     @Environment(\.modelContext) private var modelContext
     @State private var showDeleteAccount = false
+    @State private var deletionError: String?
+
+    private func deleteAccount() {
+        Task { deletionError = await account.deleteAccount() }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -129,14 +134,12 @@ struct SettingsView: View {
                 .alert("Delete Account?", isPresented: $showDeleteAccount) {
                     Button("Cancel", role: .cancel) { }
                     Button("Delete Account", role: .destructive) {
-                        Task {
-                            _ = await CloudKitSyncService.shared.deleteAllCloudData()
-                            account.signOut()
-                        }
+                        deleteAccount()
                     }
                 } message: {
                     Text("This permanently deletes your synced favorites, playlists, and watch progress from iCloud and signs you out. Titles saved on this Apple TV stay on this device.")
                 }
+                .modifier(AccountDeletionFailed(message: $deletionError, retry: deleteAccount))
             } else {
                 // Custom button driving our own ASAuthorizationController
                 // (SwiftUI's SignInWithAppleButton does nothing on tvOS — see

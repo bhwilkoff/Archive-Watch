@@ -101,20 +101,25 @@ final class ClipProjectDocument: ReferenceFileDocument, @unchecked Sendable {
         timeline.preferredFilename = Self.timelineFileName
 
         var children: [String: FileWrapper] = [Self.timelineFileName: timeline]
-        if let media = Self.mediaWrapper(for: snapshot) { children[Self.mediaDirName] = media }
+        // The saved copy stands in for a file the cache has lost (macOS may
+        // purge Library/Caches while the project is open).
+        let existing = configuration.existingFile.flatMap { $0.isDirectory ? $0.fileWrappers : nil }
+        let saved = existing?[Self.mediaDirName]?.fileWrappers
+        if let media = Self.mediaWrapper(for: snapshot, saved: saved) { children[Self.mediaDirName] = media }
         return FileWrapper(directoryWithFileWrappers: children)
     }
 
     /// A fresh `media/` directory wrapper holding the project's referenced media (music /
     /// voiceover), copied by value from the working cache so the edit travels with the project.
     /// `Set` dedups names so a music==voiceover filename can't collide on `preferredFilename`.
-    nonisolated private static func mediaWrapper(for project: ClipProject) -> FileWrapper? {
+    nonisolated private static func mediaWrapper(for project: ClipProject,
+                                                 saved: [String: FileWrapper]?) -> FileWrapper? {
         let names = Set(project.timeline.audioClips.map(\.fileName))
         guard !names.isEmpty else { return nil }
         var children: [String: FileWrapper] = [:]
         for name in names {
             let url = ProjectMediaCache.directory.appendingPathComponent(name)
-            if let bytes = try? Data(contentsOf: url) {
+            if let bytes = (try? Data(contentsOf: url)) ?? saved?[name]?.regularFileContents {
                 let fw = FileWrapper(regularFileWithContents: bytes)
                 fw.preferredFilename = name
                 children[name] = fw

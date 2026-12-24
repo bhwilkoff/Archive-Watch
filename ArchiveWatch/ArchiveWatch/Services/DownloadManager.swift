@@ -143,7 +143,9 @@ final class DownloadManager {
         // migration, a removal that got half-way) is invisible in the UI and
         // counts against the viewer's storage forever — the one kind of leak
         // nobody can find and clear themselves.
-        if let dir = OfflineLibrary.directory,
+        // A temporary library has no rows, which would make every file an orphan.
+        if !LibraryStore.isTemporary,
+           let dir = OfflineLibrary.directory,
            let names = try? FileManager.default.contentsOfDirectory(atPath: dir.path) {
             let known = Set(rows.map { OfflineLibrary.safeName($0.archiveID) })
             for name in names {

@@ -2,7 +2,7 @@
 """Offline checks of shipped Swift that had no runner: each compiles the app's own
 file with its harness and runs it. If one fails, a viewer gets a dead AirPlay or
 archive.org link, a playlist link a browser cannot open, a wrong subtitle or rights
-verdict, a frozen Top Shelf, a garbled chat line, a filter count that does not match
+verdict, erased iCloud data, a crash on a full disk, a frozen Top Shelf, a garbled chat line, a filter count that does not match
 its grid, or sound out of step after the remux. Fix the Swift.
 
     python3 tools/test_swift_rules.py
@@ -22,6 +22,8 @@ STUDIO = [f"{APP}/Studio/{n}.swift" for n in
           ("RTMPPublisher", "StudioEngine", "StudioRecorder", "StudioChatFilter", "StudioOutputSettings",
            "StudioAudio", "StudioOverlayRenderer", "StudioChatTwitch", "StudioChatYouTube")]
 CASES = {
+    "sync_payload": ([f"{APP}/Services/SyncPayload.swift"], []),
+    "raw_inflate": ([f"{APP}/Services/RawInflate.swift"], []),
     "airplay_routing": ([f"{APP}/Networking/AirPlayRouting.swift"], ["/no-live-check"]),
     "archive_link": ([f"{APP}/Services/ArchiveLink.swift"], []),
     "playlist_share_roundtrip": ([f"{APP}/Services/PlaylistShare.swift"], []),

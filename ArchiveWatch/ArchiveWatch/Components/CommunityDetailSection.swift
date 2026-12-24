@@ -151,16 +151,20 @@ private struct ReviewCard: View {
             FullTextReader(title: review.title ?? review.displayName, text: review.body ?? "")
         }
         #else
-        cardContent
+        let card = cardContent
             .padding(12)
             .background(.quaternary.opacity(0.4), in: RoundedRectangle(cornerRadius: 10))
             // The whole card is the target — on a phone the text is what a
             // thumb lands on.
             .contentShape(.rect)
-            .onTapGesture {
-                guard maybeTruncated else { return }
+        if maybeTruncated {
+            Button {
                 withAnimation(.easeInOut(duration: 0.2)) { expanded.toggle() }
-            }
+            } label: { card }
+            .buttonStyle(.plain)
+        } else {
+            card
+        }
         #endif
     }
 }
