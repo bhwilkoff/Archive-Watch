@@ -28,8 +28,8 @@ workflows audited daily by `workflow-health.yml`; their discipline is
 Decisions 057/066/089/093/094/107. `catalog.json` + `catalog.sqlite` live
 on a GitHub Release, never in git.
 
-**Reading how it is doing**: <https://archivewatch.org/pulse/> — seven
-audience views, every store read by the route it actually offers, refreshed
+**Reading how it is doing**: <https://fleet.humanshaped.org/#/app/archive-watch>,
+ every store read by the route it actually offers, refreshed
 daily ~07:00 MT — cron 08:17 UTC, because GitHub runs this repo's schedules 4–5 h late (Decisions 108/109/123, `docs/PULSE-ANALYTICS.md`). The
 social program posts daily to five platforms (`docs/SOCIAL-PROGRAM.md`,
 Decision 120).
