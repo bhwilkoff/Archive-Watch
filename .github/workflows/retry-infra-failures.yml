@@ -38,3 +38,16 @@ jobs:
       lookback_hours: ${{ github.event.inputs.lookback_hours || '12' }}
       dry_run: ${{ github.event.inputs.dry_run || '0' }}
       run_id: ${{ format('{0}', github.event.workflow_run.id) }}
+
+  # One issue for what is failing now, after every sweep, so failure email can be off.
+  failures:
+    needs: sweep
+    if: ${{ !cancelled() }}
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+      pull-requests: read
+    uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-failure-issue.yml@main
+    with:
+      dry_run: ${{ github.event.inputs.dry_run || '0' }}
