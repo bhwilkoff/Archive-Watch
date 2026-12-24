@@ -8,7 +8,10 @@
      transient-error tolerance, and the stagnation watchdog below. -->
 <component name="PlayerScreen" extends="Group">
   <interface>
-    <field id="playUrl" type="string" onChange="onUrl" />
+    <!-- Every write starts a film, the same address twice included: a break
+         can draw one commercial twice, and a write that changed nothing told
+         nobody, so the channel sat on a black screen (2026-12-23). -->
+    <field id="playUrl" type="string" onChange="onUrl" alwaysNotify="true" />
     <field id="playTitle" type="string" />
     <field id="playMeta" type="string" />
     <!-- The series an episode belongs to, so Continue Watching can borrow the
