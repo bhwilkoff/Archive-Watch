@@ -171,12 +171,14 @@ jobs:
       # the version bump, and rebuilt an already-uploaded 946.
       - name: Refuse to rebuild an already-uploaded build number
         working-directory: tools
+        env:
+          PLATFORM: ${{ inputs.platform }}
         run: |
           BUILD=$(grep -oE 'CURRENT_PROJECT_VERSION = [0-9]+' ../AppVersion.xcconfig | grep -oE '[0-9]+')
           VER=$(grep -oE 'MARKETING_VERSION = [0-9.]+' ../AppVersion.xcconfig | grep -oE '[0-9.]+')
           echo "## Building $VER ($BUILD) — $(git -C .. log --oneline -1)" >> "$GITHUB_STEP_SUMMARY"
           set -a; . ./asc-credentials.env; set +a
-          python3 asc_build_exists.py "$VER" "$BUILD"
+          python3 asc_build_exists.py "$VER" "$BUILD" "$PLATFORM"
 
       # Decision 148: tvOS 27 dropped the Apple TV HD and 4K 1st gen; a floor
       # of 27 would silently stop shipping to them.

@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""test_arriving.py: the Public Domain Day pages promise nothing early and list no
+film whose year cannot be shown (WEB-DESIGN 3.2b, Decision 200).
+
+If a case here fails: a film would be linked to playable video while it is still
+under copyright, or a visitor would be told something untrue about when it plays."""
+import datetime as dt
+import json
+import re
+import sys
+import tempfile
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "tools"))
+import build_arriving as L  # noqa: E402
+import build_arriving_pages as P  # noqa: E402
+import discover_pd_wants as W  # noqa: E402
+import us_date  # noqa: E402
+
+failed = []
+
+
+def check(name, ok, detail=""):
+    if not ok:
+        failed.append(name)
+        print(f"FAIL {name} {detail}")
+
+
+DATA = json.loads(P.LIST.read_text())
+FILMS, YEAR = DATA["films"], DATA["class"]
+OPENS = dt.date.fromisoformat(DATA["opens"])
+EVE = OPENS - dt.timedelta(days=1)
+
+# --- the list ---
+lists = json.loads((L.EDITORIAL / "arriving_lists.json").read_text())
+renewed = {r["r"] for r in json.loads((L.EDITORIAL / "cce_renewals.json").read_text()) if r.get("y") == YEAR}
+named = {f["tmdb"] for f in lists["films"]}
+for f in FILMS:
+    check("released in the class year", f["date"].startswith(str(YEAR)), f["title"])
+    check("a renewal of that year or a named list", f["evidence"] and all(
+        e["renewal"] in renewed if "renewal" in e else f["tmdb"] in named for e in f["evidence"]), f["title"])
+check("no film a person refused", not {f["tmdb"] for f in FILMS} & {r["tmdb"] for r in lists["reject"]})
+check("one page per film", len({f["slug"] for f in FILMS}) == len({f["tmdb"] for f in FILMS}) == len(FILMS))
+if YEAR == 1931:
+    check("Frankenstein and Dracula", {3035, 138} <= {f["tmdb"] for f in FILMS})
+    # Duke: Cimarron's copyright is 1930. M already plays here.
+    check("no Cimarron, no M", not {"Cimarron", "M"} & {f["title"] for f in FILMS})
+check("a 62-minute film is not a 3-reel short", not L.fits_reels(3, 62))
+check("a 7-reel feature of 71 minutes fits", L.fits_reels(7, 71))
+
+# --- the pages ---
+face = next(f for f in FILMS if f.get("ready") and f.get("minutes"))
+other = next(f for f in FILMS if not f.get("ready"))
+
+
+def row(film, aid, minutes=None):
+    r = [aid, film["title"], YEAR, "feature-film", None] + [None] * 13
+    r[17] = minutes or film["minutes"]
+    return r
+
+
+def built(day, rows):
+    with tempfile.TemporaryDirectory() as td:
+        urls = P.build(Path(td), rows, today=day)
+        text = {u: (Path(td) / u[len(P.B.SITE) + 1:] / "index.html").read_text() for u in urls}
+        return urls, text, (Path(td) / "arriving.json").read_text()
+
+
+here = [row(face, "a-copy-of-it")]
+url = f"{P.B.SITE}/{YEAR}/{face['slug']}/"
+missing = f"{P.B.SITE}/{YEAR}/{other['slug']}/"
+urls, eve, feed = built(EVE, here)
+check("a page for the list and each film", len(urls) == len(FILMS) + 1)
+for u, h in eve.items():
+    for bad in ("archive.org/", "/#/item/", "Watch now", "Free to watch", "WatchAction", "isAccessibleForFree",
+                ".mp4", "<video", "a-copy-of-it"):
+        check(f"before the day, no {bad}", bad not in h, u)
+    for good in ('property="og:title"', 'property="og:description"', f'<link rel="canonical" href="{u}">',
+                 "This product uses the TMDB API but is not endorsed or certified by TMDB."):
+        check(f"every page has {good[:30]}", good in h, u)
+    check("no em dash in our words", "—" not in h.split('<div class="day">')[-1].split("</div>")[0], u)
+check("the list has a picture to preview", 'property="og:image"' in eve[urls[0]])
+check("the list links every film", all(f'href="/{YEAR}/{f["slug"]}/"' in eve[urls[0]] for f in FILMS))
+check("the feed carries no upload's address", "archive.org" not in feed and "a-copy-of-it" not in feed)
+check("a copy in hand is promised", "Plays here January 1" in eve[url])
+check("no copy, no promise", "Plays here" not in eve[missing] and "don’t have a good copy yet" in eve[missing])
+check("the words for after the day are on the page", f'data-after="In the US public domain since' in eve[missing])
+
+_, day, feed = built(OPENS, here)
+check("on the day a film in the catalog plays", f'{P.B.SITE}/#/item/a-copy-of-it">Watch now' in day[url])
+check("a film with no copy still has no link", "Watch now" not in day[missing])
+check("nothing on the day says it is still coming",
+      not any("Enters the US public domain" in h or "Plays here January" in h or "data-after" in h for h in day.values()))
+check("a film that plays leaves the arriving search", json.dumps(face["slug"]) not in feed)
+_, day, _ = built(OPENS, [row(face, "a-trailer", minutes=2)])
+check("a trailer is not the film", "Watch now" not in day[url])
+_, day, _ = built(OPENS, [[*row(face, "remake")[:2], YEAR + 20, *row(face, "remake")[3:]]])
+check("a remake is not the film", "Watch now" not in day[url])
+
+_, day, _ = built(OPENS, [row(face, "it-colorized"), row(face, "it-as-released")])
+check("the film as released stands before a colorized copy", "/#/item/it-as-released" in day[url])
+check("a 5-minute copy of a 6-minute short is the short", L.same_length(5, 6))
+check("a 17-minute chapter is not the serial", not L.same_length(17, 217))
+
+twin = {**face, "title": "The Village Barber"}      # TMDb gives two Iwerks cartoons one poster
+borrowed = [*row(twin, "another-film")[:4], f"https://image.tmdb.org/t/p/w500{face['poster']}", *row(twin, "x")[5:]]
+_, day, _ = built(OPENS, [borrowed, row(face, "the-film")])
+check("a shared poster never beats the title", "/#/item/the-film" in day[url])
+_, day, _ = built(OPENS, [[*borrowed[:2], YEAR - 1, *borrowed[3:]]])
+check("last year's film with the same poster is not the film", "Watch now" not in day[url])
+_, day, _ = built(OPENS, [[*row(face, "no-length")[:17], None]])
+check("an upload of unknown length is not vouched for", "Watch now" not in day[url])
+_, day, _ = built(OPENS, json.loads((REPO / "catalog-index.json").read_text())["items"])
+if us_date.us_today() < OPENS:
+    check("today's catalog plays none of them", not any("Watch now" in h for h in day.values()))
+turned = re.sub(r'data-after="([^"]*)">[^<]*', r'>\1', eve[urls[0]])
+check("read after the day, the list says nothing is still to come",
+      not re.search(r"that day|Playing January|enter the US", turned.split("<main>")[1]))
+
+# --- January 1 is the United States' ---
+utc = dt.timezone.utc
+check("the runner's new year is still December 31 here",
+      us_date.us_today(dt.datetime(YEAR + 96, 1, 1, 7, 59, tzinfo=utc)) == EVE)
+check("and then it is not", us_date.us_today(dt.datetime(YEAR + 96, 1, 1, 8, 0, tzinfo=utc)) == OPENS)
+for name in ("audit_rights", "remediate_catalog", "social_select", "discover_pd_wants",
+             "discover_archive_collections", "build_catalog_index"):
+    text = (REPO / "tools" / f"{name}.py").read_text()
+    check(f"{name} draws the age line in US time",
+          "date.today().year - 9" not in text and "us_today().year - 9" in text)
+import takedown_check  # noqa: E402
+import takedown_lib  # noqa: E402
+new_year = dt.datetime(YEAR + 96, 1, 1, 4, 30, tzinfo=utc)       # the nightly publish, still December 31 here
+takedown_lib.us_today = takedown_check.us_today = lambda: us_date.us_today(new_year)
+check("a claim until the new year holds through December 31",
+      len(takedown_lib.load()) == sum(not k.startswith("_") and v.get("until", YEAR + 96) >= YEAR + 96
+          for k, v in json.loads(takedown_lib.path().read_text()).items()))
+check("and age is judged on the same day", not takedown_check.public_domain_by_age(YEAR))
+
+# --- asking archive.org for the rest ---
+catalog = [{"title": other["title"], "year": YEAR, "tmdbID": other["tmdb"], "excluded": True}]
+queue = {"candidates": []}
+check("nothing is asked for before the day", W.feed_arriving(queue, EVE, DATA, catalog) == [])
+asked = {w["tmdbID"] for w in W.feed_arriving(queue, OPENS, DATA, catalog)}
+check("a film whose only copy is hidden is asked for", other["tmdb"] in asked)
+check("a film with a copy in hand is not", face["tmdb"] not in asked)
+catalog[0].pop("excluded")
+check("nor one that plays", other["tmdb"] not in {w["tmdbID"] for w in W.feed_arriving(queue, OPENS, DATA, catalog)})
+c = {"source": "arriving", "tmdbID": other["tmdb"], "status": "unresolved", "discovered_at": f"{OPENS}T09:00:00Z"}
+queue["candidates"] = [c]
+W.feed_arriving(queue, OPENS + dt.timedelta(days=29), DATA, [])
+check("a miss waits 30 days", c["status"] == "unresolved")
+W.feed_arriving(queue, OPENS + dt.timedelta(days=30), DATA, [])
+check("then is asked again", c["status"] == "new")
+
+# A film whose first answer is the hidden copy already here gets the next one.
+import archive_lib as A  # noqa: E402
+A.adv_search = lambda *a, **k: [{"identifier": i, "title": "Graft", "year": YEAR, "downloads": n}
+                                for i, n in (("have-it", 9000), ("another", 10))]
+check("the next copy answers", A.resolve_title("Graft", YEAR, None, skip={"have-it"})[0] == "another")
+A.adv_search = lambda *a, **k: [{"identifier": "have-it", "title": "Graft", "year": YEAR},
+                                {"identifier": "namesake", "title": "Graft", "year": 1987}]
+check("a namesake from another year does not", A.resolve_title("Graft", YEAR, None, skip={"have-it"}, same_year=True)[0] is None)
+check("and nothing else changes", A.resolve_title("Graft", YEAR, None)[0] == "have-it")
+
+print(f"arriving: {len(FILMS)} films, {'FAILED ' + str(len(failed)) if failed else 'all checks passed'}")
+sys.exit(bool(failed))

@@ -17,6 +17,7 @@ on:
       - 'android/**'
       - 'roku/**'
       - 'ArchiveWatch/**'
+      - 'topshelf.json'
       - '.github/workflows/**'
   workflow_dispatch:
 
@@ -35,34 +36,25 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  runner:
-    uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-apple-runner.yml@main
-
-  once:
-    uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-apple-once.yml@main
-
+  # Everything that does not need a Mac, which is every Python test that never runs xcrun.
   python:
-    # macOS: several of these compile a Swift rule or need the Mac's stat.
-    needs: [runner, once]
-    if: ${{ !cancelled() && needs.runner.result == 'success' && needs.once.outputs.build != 'false' }}
-    runs-on: ${{ needs.runner.outputs.label }}
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - uses: bhwilkoff/UniversalAppTemplate/.github/actions/select-xcode@main
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
-      - run: brew install ffmpeg
+      - run: bash tools/ci_apt.sh ffmpeg
       - run: pip install --quiet requests numpy Pillow pyyaml
       - name: The built catalog (test_film_feeds reads it)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 tools/catalog_release.py fetch
-      - run: bash tools/run_all_tests.sh py
+      - run: bash tools/run_all_tests.sh linux
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: The scripts still parse
@@ -70,6 +62,51 @@ jobs:
           for f in watch.js tv.js sw.js cast-sender.js js/*.js; do node --check "$f"; done
           # A truncated append drops every CSS rule after it without an error.
           python3 -c "s=open('watch.css').read(); assert s.count('{')==s.count('}'), 'watch.css braces'"
+
+  # Did this change touch anything the Mac tests read (tools/mac_tests.py)? Any doubt says yes.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      mac: ${{ steps.diff.outputs.mac }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2     # a pull request's merge commit and its base
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base=""
+          case "$EVENT" in
+            pull_request) base='HEAD^1' ;;
+            push) git fetch -q --depth=1 origin "$BEFORE" && base="$BEFORE" || true ;;
+          esac
+          if [ -n "$base" ] && git -c core.quotePath=false diff --name-only --no-renames "$base" HEAD > "$RUNNER_TEMP/changed"; then
+            python3 tools/mac_tests.py changed < "$RUNNER_TEMP/changed" >> "$GITHUB_OUTPUT"
+          else
+            echo "mac=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  once:
+    uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-apple-once.yml@main
+
+  # The tests that compile Swift. They build no app, so they do not wait for the fleet's Xcode 27
+  # runner: on December 24, 2026 GitHub left those unassigned for 40 minutes, and all six passed
+  # on macos-latest, which was assigned in 3.
+  mac:
+    needs: [changes, once]
+    if: ${{ !cancelled() && needs.changes.outputs.mac != 'false' && needs.once.outputs.build != 'false' }}
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      # The Mac's own python3: these tests use the standard library only.
+      - run: command -v ffmpeg >/dev/null || brew install ffmpeg
+      - run: bash tools/run_all_tests.sh mac
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   web:
     runs-on: ubuntu-latest

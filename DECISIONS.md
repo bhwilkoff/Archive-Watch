@@ -649,3 +649,27 @@ launch push over Home; here a cold `archivewatch://item/` left Home's anchor foc
 12.3 s. Every launch route (`IntentInbox`, `AW_START_ITEM`/`TAB`/`MODE`, `AW_OPEN_COLLECTION`) now waits for
 `shellReady`, set by the host's `viewDidAppear`, and Detail has its own anchor (Play at 3.6 to 3.8 s). The host still
 forwards the whole environment: the push was the cause, and the app's SwiftData container and objects ride in it.
+
+---
+
+## 200 — Films arriving on January 1 are listed from copyright records, and open on US time
+*Date: 2026-12-24*
+
+`archivewatch.org/1931/` lists the films that enter the US public domain on January 1, 2027 (WEB-DESIGN 3.2b). A film is
+on it only when TMDb releases it in 1931 **and** its US copyright renewal gives 1931, or Duke Law's or Copyright Lately's
+published list names it. The age line in every pipeline tool now turns over at midnight Pacific (`tools/us_date.py`),
+not on the runner's UTC clock.
+
+**Why**: TMDb alone dates 1,936 films to 1931, most of them foreign or undocumented, and its year is sometimes the wrong
+one (Cimarron is © 1930, The Right of Way opened in 1932). The renewal is a US government record of the year, so a reader
+who doubts a film can look it up. And in UTC the new year starts at 5 p.m. Pacific on December 31: a publish that evening
+would have released the whole class while it was still under copyright.
+
+**How to apply**:
+- Next year, in December: write `shared/editorial/arriving_lists.json` for the new class, run
+  `tools/build_arriving.py --year <class> --catalog <fresh catalog>`, and read what it leaves out. Nothing in CI builds it.
+- Never put an upload's id in `arriving.json`; it is public. `ready` says only that a copy exists.
+- `date.today().year - 95` is wrong in any rights rule. Use `us_today()`.
+- On January 1 nothing needs a hand: `publish-db` runs at 12:10 AM Pacific, the rights audit lifts the claims
+  (Decision 151), the deploy after it adds Watch now, and `discover-content` asks archive.org for the films without a
+  copy, once each and again every 30 days. Rehearsed on 2026-12-24 with the clock moved: all 50 films with a copy opened.

@@ -47,6 +47,7 @@ import content_type as _content_type  # noqa: E402
 import genre_names as _genre_names  # noqa: E402
 import nasa_titles as _nasa_titles  # noqa: E402
 import uploader_titles as _uploader_titles  # noqa: E402
+from us_date import us_today  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 CATALOG = REPO / "catalog.json"
@@ -1033,7 +1034,7 @@ _GOV_PD_COLLECTIONS = {
     "fedflix", "nasa", "nasaeclips", "jsc-pao-video-collection", "usgovfilms",
     "prelinger", "prelingerhomemovies", "nationalarchives", "dl-archive",
 }
-_PD_BY_AGE = __import__("datetime").date.today().year - 95  # first year NOT yet PD by age (audit_rights.PD_BY_AGE)
+_PD_BY_AGE = us_today().year - 95  # first year NOT yet PD by age (audit_rights.PD_BY_AGE)
 
 
 def infer_rights(it):
@@ -1092,7 +1093,7 @@ def _is_vintage(it):
 # Miracle of the White Stallions (1963) as a 1919 film, Vengeance Is Mine (1979,
 # a YTS rip) as 1917 — all public domain by age, all silent. Decision 114's id
 # check only fired for ids of 1978+, so 1931-77 passed.
-_AGE_LINE = _dt.date.today().year - 95
+_AGE_LINE = us_today().year - 95
 _REISSUE_MARK = re.compile(r"restor|remaster|re-?issue|re-?release|riedizione|anniversary|"
                            r"\bedition\b|criterion|\bkino\b", re.I)
 _CAMERA_ID = re.compile(r"^(img|dsc|mvi|vid|pxl|gopr)[-_]?\d", re.I)
@@ -3188,7 +3189,7 @@ def uraa_restored(it):
     """-> a short reason when the item is a foreign work URAA restored, else None."""
     y = it.get("year")
     import datetime as _dt
-    if not isinstance(y, int) or y <= _dt.date.today().year - 96:
+    if not isinstance(y, int) or y <= us_today().year - 96:
         return None
     if it.get("rightsCorroborated") or set(it.get("collections") or []) & _GOV_PD_COLLECTIONS:
         return None

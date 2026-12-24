@@ -1,0 +1,59 @@
+/* The Public Domain Day pages, /1931/ and its films (WEB-DESIGN 3.2b).
+   On top of share.css; mobile-first, every media query is min-width. */
+.ar h2 { font-size: 1.25rem; color: var(--text); text-transform: none; letter-spacing: 0; margin: 36px 0 12px; }
+.ar a:focus-visible, .ar button:focus-visible, .ar input:focus-visible, .ar select:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px;
+}
+.back { margin: 0 0 16px; }
+.syn { max-width: 68ch; }
+.ar .hero .ph { width: 180px; height: 270px; }
+
+/* The day: the one thing a film's page has to say. */
+.day { border-top: 1px solid var(--line); padding-top: 14px; }
+.day p { margin: 0 0 4px; color: var(--muted); }
+.day .on { color: var(--text); font-size: 1.25rem; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.day .acts { margin: 12px 0 0; }
+.still { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; margin: 28px 0 0; border-radius: 10px; background: var(--panel); }
+
+/* The list */
+main:has(.wall) { max-width: 1200px; }
+.wall h1 { font-size: 2.1rem; letter-spacing: -.02em; margin: 8px 0 12px; }
+.lede { font-size: 1.1rem; max-width: 60ch; margin: 0 0 8px; }
+.stills { display: grid; grid-auto-flow: column; grid-auto-columns: 82%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; margin: 0 -16px; padding: 4px 16px; scroll-padding: 16px; }
+.stills::-webkit-scrollbar { display: none; }
+.stills li { scroll-snap-align: start; }
+.stills a, .films a { display: block; color: var(--text); text-decoration: none; }
+.stills img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; background: var(--panel); }
+.stills span { display: block; margin-top: 6px; font-weight: 600; }
+
+.find { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr) auto; }
+.find[hidden] { display: none; }
+.find input, .find select { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 44px; min-width: 0; }
+.find input { width: 100%; }
+.find select { max-width: 40vw; }
+.find .chips { grid-column: 1 / -1; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 4px 16px; }
+.find .chips::-webkit-scrollbar { display: none; }
+.find button { flex: none; font: inherit; font-size: .9rem; font-weight: 600; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.find button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--bg); }
+.count { min-height: 1.5em; margin: 14px 0 10px; }
+
+.films { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 12px; list-style: none; margin: 0; padding: 0; }
+.films li[hidden] { display: none; }
+.films .month { grid-column: 1 / -1; margin: 14px 0 0; font-size: 1.25rem; font-weight: 700; }
+.films img, .ph { display: block; width: 100%; height: auto; aspect-ratio: 2/3; object-fit: cover; border-radius: 8px; background: var(--panel); }
+.ph { display: flex; align-items: flex-end; flex: none; padding: 10px; overflow: hidden; border: 1px solid var(--line); }
+.ph b { color: var(--muted); font-size: .95rem; line-height: 1.25; overflow-wrap: anywhere; }
+.films .t { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 6px; font-size: .9rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.films .y { display: block; color: var(--muted); font-size: .8rem; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (min-width: 640px) {
+  .wall h1 { font-size: 3rem; }
+  .ar .hero .ph { width: 220px; height: 330px; }
+  .films { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px 16px; }
+  .find { grid-template-columns: minmax(0, 420px) auto; justify-content: start; }
+  .find .chips { flex-wrap: wrap; margin: 0; padding: 0; }
+  .stills { grid-auto-columns: 46%; }
+}
+@media (min-width: 960px) {
+  .stills { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 16px; overflow: visible; margin: 0; padding: 0; }
+}

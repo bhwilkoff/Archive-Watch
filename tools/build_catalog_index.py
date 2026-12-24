@@ -680,10 +680,10 @@ def write_topshelf_feed() -> None:
     if not CATALOG_DB.exists():
         print("[topshelf] no catalog.sqlite yet — skipped", flush=True)
         return
-    import datetime
     import sqlite3
+    from us_date import us_today
     db = sqlite3.connect(CATALOG_DB)
-    pd_year = datetime.date.today().year - 96   # the newest public-domain class
+    pd_year = us_today().year - 96   # the newest public-domain class
 
     seen_ids: set[str] = set()
     seen_imdb: set[str] = set()

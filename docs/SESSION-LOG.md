@@ -1,5 +1,18 @@
 # Archive Watch — Session Log (archive)
 
+### 2026-12-17 — The Roku and web audits (E1, E2 of the design audit)
+
+Owner: "let's make sure all of these design, interface, and database updates are making an impact on the Roku
+app as well ... After the Roku audit should come a full web app audit." Log: `docs/DESIGN-AUDIT-2026-12.md`.
+- Roku 1.0.83 is uploaded and passes both analyses; the Schedule dialog (release notes in) waits for the owner's
+  three certifications and Submit. Roku's holiday blackout: the earliest publish is January 5, 2027, 5 PM PT.
+- The web is live with the audit: filters with counts, A to Z, collections, a show's Play, Public Domain Day by
+  year, Cartoon Mode's children's rule, another copy when one fails, and `web-tests.yml`.
+- Data, all apps: 139 modern uploads under an old film's date hidden (two Nazi clips, one pornographic), 62 wrong
+  matches cleared, thirty hateful archive.org reviews refused by `comment_fit._HATE`, casts in TMDb's billing.
+- Apple approved 1.52.23 on iPhone, iPad and Apple TV; the Mac was still waiting.
+**Next**: the owner's Submit on Roku; January 1 below. support.html covers every platform since 2026-12-17.
+
 ### 2026-12-17 — The design audit of Apple TV, iPhone, iPad, Mac and Android, submitted as 1.52.23
 
 Owner: "a full design audit of the surfaces on the Apple TV, iPhone/iPad, and Android app versions", then

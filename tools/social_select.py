@@ -38,6 +38,8 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from us_date import us_today
+
 REPO = Path(__file__).resolve().parent.parent
 SOCIAL = REPO / "social"
 LEDGER = SOCIAL / "posted.json"
@@ -418,7 +420,7 @@ def pick_line(film_id: str, captions, runtime, seed_key: str) -> dict | None:
 # government or CC basis — is NOT posted. Those are exactly the items
 # Decision 027 left visible-but-unverifiable, and an unverifiable film is one
 # we must not stand behind in public.
-PD_BY_AGE = __import__("datetime").date.today().year - 95  # audit_rights.PD_BY_AGE
+PD_BY_AGE = us_today().year - 95  # audit_rights.PD_BY_AGE
 GOV_COLLECTIONS = {"prelinger", "nasa", "usgovfilms", "nationalarchives",
                    "fedflix", "newsandpublicaffairs"}
 
