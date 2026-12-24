@@ -71,7 +71,7 @@ def main(wrapper=os.path.join(HERE, "with_signing.sh")):
     # 1. the wrapper: keystore bytes, mode, env, removal, no output of values
     w = world(props=False)
     probe = os.path.join(w, "probe")
-    cmd = ('p="$ORG_GRADLE_PROJECT_UPLOAD_KEYSTORE_PATH"; echo "$p" > %s; stat -f %%Lp "$p" >> %s; cmp -s "$p" %s && echo same >> %s; '
+    cmd = ('p="$ORG_GRADLE_PROJECT_UPLOAD_KEYSTORE_PATH"; echo "$p" > %s; { stat -c %%a "$p" 2>/dev/null || stat -f %%Lp "$p"; } >> %s; cmp -s "$p" %s && echo same >> %s; '
            'echo "$ORG_GRADLE_PROJECT_UPLOAD_KEYSTORE_PASSWORD $ORG_GRADLE_PROJECT_UPLOAD_KEY_PASSWORD $ORG_GRADLE_PROJECT_UPLOAD_KEY_ALIAS" >> %s'
            % tuple(shlex.quote(x) for x in (probe, probe, os.path.join(w, "jks.bin"), probe, probe)))
     open(os.path.join(w, "jks.bin"), "wb").write(JKS)

@@ -9651,6 +9651,68 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n4xq7lf7iu2a",
+   "platform": "bluesky",
+   "id": "the-broadway-melody-1929-by-harry-beaumont",
+   "slot": "one-line",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-18T19:30:26.183664+00:00",
+   "sampled": "2026-12-24T20:34:37.244470+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117808971943369455",
+   "platform": "mastodon",
+   "id": "the-broadway-melody-1929-by-harry-beaumont",
+   "slot": "one-line",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-18T19:30:26.183664+00:00",
+   "sampled": "2026-12-24T20:34:37.244470+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5efs7hhea2b",
+   "platform": "bluesky",
+   "id": "secret-agent-1943",
+   "slot": "double-bill",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-23T20:28:37.680212+00:00",
+   "sampled": "2026-12-24T20:34:37.244470+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117837512050403069",
+   "platform": "mastodon",
+   "id": "secret-agent-1943",
+   "slot": "double-bill",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-23T20:28:37.680212+00:00",
+   "sampled": "2026-12-24T20:34:37.244470+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
   }
  ]
 }
