@@ -44,7 +44,10 @@ const poster = readFileSync(join(tmp, "poster.png")).toString("base64");
 const server = spawn("python3", [join(HERE, "tools/devserve.py"), String(HTTP)], { stdio: "ignore", cwd: ROOT });
 const chrome = spawn(CHROME, ["--headless=new", ...(process.env.CHROME ? ["--no-sandbox"] : []), "--disable-gpu",
   `--remote-debugging-port=${PORT}`, "--mute-audio", "--no-first-run",
-  "--autoplay-policy=no-user-gesture-required", `--user-data-dir=${join(tmp, "profile")}`, "about:blank"],
+  "--autoplay-policy=no-user-gesture-required",
+  // A mouse: a headless Linux runner reports no pointer, so hover rules stay off.
+  "--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4",
+  `--user-data-dir=${join(tmp, "profile")}`, "about:blank"],
   { stdio: "ignore" });
 const hardStop = setTimeout(() => { console.log("FAIL the run passed its 280 s deadline"); cleanup(); process.exit(1); }, 280000);
 function cleanup() {
