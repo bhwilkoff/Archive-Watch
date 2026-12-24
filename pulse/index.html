@@ -4,121 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Pulse — Archive Watch</title>
-<meta name="description" content="Every store, every review, every mention, in one place.">
-<link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="pulse.css">
+<title>Pulse, Archive Watch</title>
+<noscript><meta http-equiv="refresh" content="0; url=https://fleet.humanshaped.org/#/app/archive-watch"></noscript>
+<script>
+  // Pulse moved to the fleet page. An old address keeps its place there.
+  (function () {
+    var parts = location.hash.replace(/^#\/?/, "").split("/");
+    var pages = { health: "stability", voice: "reviews", search: "search", reach: "downloads", engagement: "use", program: "program", ops: "workflows" };
+    var page = pages.hasOwnProperty(parts[0]) ? pages[parts[0]] : /^s-/.test(parts[0]) ? "program" : "";
+    if (parts[1] === "crash" && /^[0-9a-f]+$/.test(parts[2] || "")) page = "crash/" + parts[2];
+    location.replace("https://fleet.humanshaped.org/#/app/archive-watch" + (page ? "/" + page : ""));
+  })();
+</script>
 </head>
 <body>
-
-<header class="top">
-  <h1><span class="mark">Archive Watch</span> Pulse</h1>
-  <span class="when" id="when">reading…</span>
-</header>
-
-<nav class="tabs" id="tabs" aria-label="Pulse views"></nav>
-
-<p class="load-error" id="status" role="alert" hidden></p>
-
-<main>
-  <div id="sec-overview">
-  <!-- docs/PULSE.md "Needs attention / Going well": two columns built from the
-       RULES table in pulse.js; they stack on a phone with Needs first. -->
-  <section class="board">
-    <div class="col">
-      <h2>Needs attention <span class="count" id="needs-n"></span></h2>
-      <ol id="needs" class="items"></ol>
-    </div>
-    <div class="col">
-      <h2>Going well <span class="count" id="well-n"></span></h2>
-      <ol id="well" class="items"></ol>
-    </div>
-  </section>
-
-  <section>
-    <h2>At a glance</h2>
-    <div id="tiles" class="panels"></div>
-  </section>
-
-  <section>
-    <h2>Where we are shipping <span class="count" id="stores-n"></span></h2>
-    <div id="stores" class="rows"></div>
-  </section>
-
-  <section>
-    <h2>Over time</h2>
-    <div id="trend"></div>
-  </section>
-  </div>
-
-  <!-- One view per QUESTION (docs/PULSE-ANALYTICS.md §1). The program is its
-       own view: "Social Media should not be combined with usage metrics"
-       (owner, 2026-09-14). -->
-  <section id="sec-reach" hidden>
-    <p class="lede">Store-side counts only; the apps collect nothing.</p>
-    <div id="tiles-reach" class="panels"></div>
-  </section>
-
-  <section id="sec-engagement" hidden>
-    <p class="lede">The website is the only surface that reports what was watched.</p>
-    <div id="tiles-engagement" class="panels"></div>
-  </section>
-
-  <section id="sec-health" hidden>
-    <div id="tiles-health" class="panels"></div>
-  </section>
-
-  <section id="sec-voice" hidden>
-    <div id="tiles-voice" class="panels"></div>
-    <h2 class="sub-h">What people said <span class="count" id="said-n"></span></h2>
-    <div class="chips" id="said-chips"></div>
-    <div id="said" class="rows said"></div>
-  </section>
-
-  <section id="sec-search" hidden>
-    <div id="tiles-search" class="panels"></div>
-  </section>
-
-  <section id="sec-ops" hidden>
-    <div id="tiles-ops" class="panels"></div>
-    <h2 class="sub-h">Where this came from <span class="count" id="src-n"></span></h2>
-    <div id="sources" class="rows sources"></div>
-  </section>
-
-  <section id="sec-program" hidden>
-    <div id="tiles-program" class="panels"></div>
-    <h2 class="sub-h">The program <span class="count" id="social-n"></span></h2>
-    <div id="social"></div>
-  </section>
-
-  <section id="sec-platform" hidden>
-    <p class="lede" id="platform-lede"></p>
-    <div id="platform-panels" class="panels"></div>
-    <h2 id="platform-h2" class="sub-h">Detail</h2>
-    <div id="platform-rows" class="rows"></div>
-  </section>
-
-</main>
-
-<!-- docs/PULSE.md rule 8: the ONE drill-down. Routed by the hash
-     (#<view>/<drawer>), so every drawer is linkable. -->
-<dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
-  <div class="dr-in">
-    <div class="dr-head">
-      <h2 id="drawer-title"></h2>
-      <button type="button" class="dr-x" id="drawer-x" aria-label="Close">×</button>
-    </div>
-    <div class="dr-body" id="drawer-body"></div>
-  </div>
-</dialog>
-
-<footer>
-  Built by <code>tools/pulse_collect.py</code>, twice a day and after every release. Unlisted — not linked
-  from the site and excluded from search. Reviews and ratings are Apple's and
-  Google's own; mentions are public posts.
-</footer>
-
-<script src="charts.js"></script>
-<script src="pulse.js"></script>
+<p><a href="https://fleet.humanshaped.org/#/app/archive-watch">Archive Watch on the fleet page</a></p>
 </body>
 </html>
