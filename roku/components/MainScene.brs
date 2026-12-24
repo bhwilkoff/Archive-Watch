@@ -922,7 +922,11 @@ sub onChannelDecadePicked(pick as String)
         ' reporting a match count for a channel that does not exist.
         print "AWCH channel limit reached"
         refocus(m.channels)
-        m.channels.callFunc("sayNoMatch", "You have the most channels Roku can keep. Delete one to make another.")
+        if awUserChannels().Count() >= awMaxUserChannels()
+            m.channels.callFunc("sayNoMatch", "You have the most channels Roku can keep. Delete one to make another.")
+        else
+            m.channels.callFunc("sayNoMatch", "Your library is full. Remove something in Library first.")
+        end if
         return
     end if
     reloadChannels()
@@ -1548,12 +1552,18 @@ sub onNamerButton()
             if m.plFrom = "series"
                 print "AWSER playlist limit reached"
             else
-                m.detail.toast = "You have the maximum number of playlists. Delete one in Library first."
+                if awPlaylists().Count() >= awMaxPlaylists()
+                    m.detail.toast = "You have the maximum number of playlists. Delete one in Library first."
+                else
+                    m.detail.toast = "Your library is full. Remove something in Library first."
+                end if
             end if
         else
-            awAddToPlaylist(id, tid)
+            added = awAddToPlaylist(id, tid)
             if m.plFrom = "series"
-                print "AWSER created playlist and added the series"
+                print "AWSER created playlist; added the series "; added
+            else if not added
+                m.detail.toast = "Your library is full. Remove something in Library first."
             else
                 m.detail.toast = "Added to " + awSanitizeName(k.text) + "."
             end if
@@ -1708,7 +1718,7 @@ sub onPlaylistPicked(pick as String)
         if ok
             m.detail.toast = "Added to your playlist."
         else
-            m.detail.toast = "That playlist is full."
+            m.detail.toast = "Not added. The playlist or your library is full."
         end if
     end if
     refocus(m.detail)
