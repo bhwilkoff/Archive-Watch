@@ -127,9 +127,10 @@ jobs:
 
       - name: Fail only if the backstop fired AND nothing was produced
         if: always() && steps.gen.outcome == 'failure'
+        # The manifest is written cover by cover, so a killed batch still has it; the
+        # catalog delta is only written when the batch finishes.
         run: |
-          EMPTY=$(python3 -c "import json;d=json.load(open('aw-deltas.json'));print('yes' if not d.get('changes') and not d.get('removals') else 'no')" 2>/dev/null || echo yes)
-          if [ "$EMPTY" = "no" ]; then
+          if grep -qE '"status": ?"ok"' tools/covers_out/manifest.jsonl 2>/dev/null; then
             echo "::warning::Cover generation hit its backstop timeout, but its covers go on to the upload — not failing the run (Decision 093)."
           else
             echo "::error::Cover generation was killed by its backstop timeout and produced NOTHING."
