@@ -151,10 +151,26 @@ def cce_renewal(title, year, minutes=None, kind=None):
             continue
         if abs(r["y"] - year) <= 1 and same_length(r.get("rl"), minutes, kind):
             return {"source": f"https://archive.org/details/{r['vol']}",
-                    "via": f"Catalog of Copyright Entries: renewal {r['r']} of {r['reg']} ({r['y']})"
+                    "via": f"Catalog of Copyright Entries: {cited(r)} ({r['y']})"
                            + (f", {r['s']}" if r.get("s") else ""),
                     "claimant": r.get("c", ""), "year": term_year(r)}
     return None
+
+
+def cited(row):
+    """The renewal, and the registration where the entry's number could be read."""
+    return f"renewal {row['r']}" + (f" of {row['reg']}" if row["reg"] else "")
+
+
+def tidy_claims(items):
+    """Claims stored before an empty registration was left out read "of  (year)"."""
+    n = 0
+    for it in items:
+        ev = it.get("copyrightClaimEvidence") or {}
+        if " of  (" in (ev.get("via") or ""):
+            ev["via"] = ev["via"].replace(" of  (", " (")
+            n += 1
+    return n
 
 
 def term_year(row):
@@ -197,7 +213,7 @@ def cce_chapter(series, chapter, number, year):
                 (not name or norm_title(r["t"]) == want)
             if same or numbered:
                 return {"source": f"https://archive.org/details/{r['vol']}",
-                        "via": f"Catalog of Copyright Entries: renewal {r['r']} of {r['reg']} ({r['y']}), "
+                        "via": f"Catalog of Copyright Entries: {cited(r)} ({r['y']}), "
                                f"chapter of {r['s']}",
                         "claimant": r.get("c", ""), "year": term_year(r)}
     return None
@@ -530,6 +546,7 @@ def main():
         print("::warning::the Copyright Office could not be asked; nothing recorded")
         return 0
     cat = json.loads(CATALOG.read_text(encoding="utf-8"))
+    n_tidy = tidy_claims(cat["items"])
     todo = targets(cat["items"], today)
     if limit:
         todo = todo[:limit]
@@ -577,7 +594,7 @@ def main():
                     n_none += 1
             elif state == "error":
                 n_err += 1
-    if (n_usco or n_wd or n_cce or n_none) and not dry:
+    if (n_tidy or n_usco or n_wd or n_cce or n_none) and not dry:
         CATALOG.write_text(json.dumps(cat, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"[copyright] {len(todo):,} kept titles checked: {n_usco} renewed (Copyright Office), "
           f"{n_wd} copyrighted (Wikidata), {n_cce} renewed (Catalog of Copyright Entries), {n_none} no claim found, {n_err} could not be checked"

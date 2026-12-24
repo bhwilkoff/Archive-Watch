@@ -167,7 +167,8 @@ separate tool with its own conventions (CLAUDE.md) — these rules govern the
   lists every film that enters the US public domain next January 1 and
   `/<class>/<slug>/` is each one's page, built at deploy by
   `tools/build_arriving_pages.py` from `shared/editorial/arriving.json`
-  (Decision 200). They follow §3.2a, with these differences:
+  (Decision 200). A film copyrighted that year and released the next is on it,
+  and shows its release year. They follow §3.2a, with these differences:
   - **Nothing plays before the day.** No Watch now, no link to archive.org, no
     upload's address anywhere in the page or in `arriving.json`, even when the
     catalog holds a copy. Only a build on or after January 1, in US time

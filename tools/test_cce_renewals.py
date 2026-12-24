@@ -3,6 +3,7 @@
 found; the public-domain canon (never renewed) is not; the parser reads both
 the 1950s section format and the 1970s interleaved one."""
 import datetime as dt
+import re
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -297,6 +298,17 @@ for entry_year, upload_year, age_line, hidden in ((1932, 1931, 2027 - 95, True),
           "copyrightClaimEvidence": {"via": f"Catalog of Copyright Entries: renewal R1 of LP1 ({entry_year})"}}
     if (A.bucket(it)[1] == "hide") != hidden:
         bad.append(f"stored claim {entry_year}, upload {upload_year}, age line {age_line}: want hidden={hidden}")
+
+# An entry with no readable registration number cites the renewal alone, and a
+# claim stored as "of  (year)" is rewritten the same way.
+for t, y in (("Hic-Cups The Champ", 1932), ("All's Well That Ends Well", 1940), ("The Inheritance", 1947)):
+    via = (C.cce_renewal(t, y) or {}).get("via", "")
+    if re.search(r"renewal \S+ of", via) or not A._PRINTED_YEAR.search(via):
+        bad.append(f"evidence line for {t}: {via!r}")
+stored = [{"copyrightClaimEvidence": {"via": "Catalog of Copyright Entries: renewal R239387 of  (1932)"}}, {}]
+if C.tidy_claims(stored) != 1 or C.tidy_claims(stored) or \
+        stored[0]["copyrightClaimEvidence"]["via"] != "Catalog of Copyright Entries: renewal R239387 (1932)":
+    bad.append(f"a stored line is not tidied once: {stored[0]}")
 
 for b in bad:
     print("FAIL", b)

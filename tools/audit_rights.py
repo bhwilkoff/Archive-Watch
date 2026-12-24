@@ -239,7 +239,7 @@ def pd_renewal_allowed(it):
     return False
 
 
-_PRINTED_YEAR = re.compile(r"Catalog of Copyright Entries: renewal \S+ of \S* \((\d{4})\)")
+_PRINTED_YEAR = re.compile(r"Catalog of Copyright Entries: renewal \S+(?: of \S*)? \((\d{4})\)")
 
 
 def claim_runs(it, yi):

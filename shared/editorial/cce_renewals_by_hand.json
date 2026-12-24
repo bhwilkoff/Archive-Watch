@@ -1,5 +1,5 @@
 {
- "_how": "Renewals read by a person in the printed entry itself, which this file records so the build does not rest on the OCR parser alone; tools/fetch_cce_renewals.py never writes it. Same fields as cce_renewals.json, plus 'printed' (the entry's title where the upload's differs) and 'term' (the year the 95-year term runs from, where the entry's notice or a foreign first release is earlier than its date). The first nine (1931) were read on the page image on 2026-12-24; Lawyer's Secret is printed 'P224162', a broken R. The rest were confirmed on 2026-12-24 by title, year and claimant: read in the volume's text, and on the page image wherever that text damaged the date or the number. Chinatown Squad's number is broken on the page (R?06311).",
+ "_how": "Renewals read by a person in the printed entry itself, which this file records so the build does not rest on the OCR parser alone; tools/fetch_cce_renewals.py never writes it. Same fields as cce_renewals.json, plus 'printed' (the entry's title where the upload's differs), 'tmdb' (the film, where TMDb dates its release the year after the entry) and 'term' (the year the 95-year term runs from, where the entry's notice or a foreign first release is earlier than its date). The first nine (1931) were read on the page image on 2026-12-24; Lawyer's Secret is printed 'P224162', a broken R. The rest were confirmed on 2026-12-24 by title, year and claimant: read in the volume's text, and on the page image wherever that text damaged the date or the number. Chinatown Squad's number is broken on the page (R?06311).",
  "rows": [
   {
    "t": "A CONNECTICUT YANKEE",
@@ -93,6 +93,7 @@
   },
   {
    "t": "BUSINESS AND PLEASURE",
+   "tmdb": 247776,
    "y": 1931,
    "reg": "L2829",
    "r": "R229214",

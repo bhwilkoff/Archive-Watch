@@ -42,6 +42,8 @@ def esc(s):
 
 
 def long_date(iso):
+    if len(iso) == 4:           # a film TMDb does not know: the year is what we have
+        return iso
     y, m, d = iso.split("-")
     return f"{MONTHS[int(m) - 1]} {int(d)}, {y}"
 
@@ -59,7 +61,7 @@ def playing(film, year, rows):
     found = []
     for r in rows:
         rid, title, minutes = str(B.at(r, B.I_ID) or ""), str(B.at(r, B.I_TITLE) or ""), B.at(r, 17)
-        if rid.startswith("series:") or B.at(r, B.I_YEAR) != year or not minutes \
+        if rid.startswith("series:") or B.at(r, B.I_YEAR) not in (year, int(film["date"][:4])) or not minutes \
                 or not same_length(minutes, film.get("minutes")):
             continue
         named = bool(names & upload_keys(title))
@@ -139,7 +141,7 @@ def film_page(f, data, films, row, opened):
     url = f"{B.SITE}/{year}/{f['slug']}/"
     day = long_date(opens)
     kind = KINDS[f["kind"]]
-    bits = [str(year), kind] + ([f"{f['minutes']} min"] if f.get("minutes") else [])
+    bits = [f["date"][:4], kind] + ([f"{f['minutes']} min"] if f.get("minutes") else [])
     bits += [f"dir. {f['director']}"] if f.get("director") else []
     out = ['<article class="ar">',
            f'<p class="back"><a href="/{year}/">Public Domain Day {opens[:4]}</a></p>', '<section class="hero">']
@@ -192,7 +194,9 @@ def film_page(f, data, films, row, opened):
              else f"Enters the US public domain {day}.")
     desc = (B.clip(f["synopsis"], 180).rstrip() + " " if f.get("synopsis") else "") + state
     ld = {"@context": "https://schema.org", "@type": "Movie", "name": f["title"], "url": url,
-          "datePublished": f["date"], "sameAs": f"https://www.themoviedb.org/movie/{f['tmdb']}"}
+          "datePublished": f["date"]}
+    if f.get("tmdb"):
+        ld["sameAs"] = f"https://www.themoviedb.org/movie/{f['tmdb']}"
     if row:
         ld["isAccessibleForFree"] = True
         ld["potentialAction"] = {"@type": "WatchAction", "target": f"{B.SITE}/#/item/{row[0]}"}
@@ -204,7 +208,7 @@ def film_page(f, data, films, row, opened):
         ld["director"] = [{"@type": "Person", "name": n} for n in f["director"].split(", ")]
     if f.get("cast"):
         ld["actor"] = [{"@type": "Person", "name": c[0]} for c in f["cast"]]
-    headline = f"{f['title']} ({year})"
+    headline = f"{f['title']} ({f['date'][:4]})"
     image = picture(f.get("backdrop"), 1280) or picture(f.get("poster"), 500)
     return url, head(build_one(
         url=url, title_tag=f"{headline}, public domain {day} | Archive Watch", og_title=headline, desc=desc,
@@ -257,7 +261,7 @@ def list_page(data, films, rows, opened):
     out.append(f'<ul class="films">{"".join(cards)}</ul>')
     src = [f'<a href="{B.e(s["url"])}" rel="noopener">{esc(s["name"])}</a>' for s in data["sources"].values()]
     out.append(
-        f'<h2>How We Made This List</h2><p class="syn">Every film here was released in {year}. Either its US copyright was '
+        f'<h2>How We Made This List</h2><p class="syn">Every film here was released or copyrighted in {year}. Either its US copyright was '
         f'renewed, and the record is on its page, or it is on the list from {" or ".join(src)}. '
         f'Films from {year} that already play on Archive Watch are not repeated here.</p></div>\n')
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": name, "url": url,
@@ -281,7 +285,8 @@ def build(out: Path, index_rows, today: date | None = None, source: Path = LIST)
     opened = (today or us_today()).isoformat() >= data["opens"]
     rows = {}
     if opened:
-        same = [r for r in index_rows if B.at(r, B.I_YEAR) == year]
+        years = {int(f["date"][:4]) for f in films}
+        same = [r for r in index_rows if B.at(r, B.I_YEAR) in years]
         rows = {f["slug"]: r for f in films if (r := playing(f, year, same))}
     pages = [list_page(data, films, rows, opened)]
     pages += [film_page(f, data, films, rows.get(f["slug"]), opened) for f in films]
