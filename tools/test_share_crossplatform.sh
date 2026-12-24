@@ -5,7 +5,8 @@
 # different base64 implementations, and they agree or the feature is broken for
 # every person who receives a link.
 #
-# So: encode with the SHIPPED Swift, decode with the SHIPPED JavaScript.
+# So: the SHIPPED Swift must write the committed link's form (here, on a Mac), and the
+# SHIPPED JavaScript must decode that link (tools/test_share_blob.mjs, on Linux).
 #
 #   bash tools/test_share_crossplatform.sh
 set -euo pipefail
@@ -32,18 +33,15 @@ BLOB="$("$TMP/awshare")"
 [ -n "$BLOB" ] || { echo "FAIL  the Swift encoder produced nothing"; exit 1; }
 echo "  Swift produced ${#BLOB} chars"
 
-node -e '
-const fs = require("fs");
-const src = fs.readFileSync("watch.js", "utf8");
-const body = src.slice(src.indexOf("const ShareList = {"));
-const ShareList = eval("(" + body.slice(0, body.indexOf("\n  };") + 4)
-  .replace(/^const ShareList = /, "") + ")");
-const want = ["the-grapes-of-wrath-1940","hog-wild_1930","TheGeneral720p1926",
-              "los-tallos-amargos-1956","1912GeorgesMeliesALaConqueteDuPole"];
-ShareList.decode(process.argv[1]).then(pl => {
-  const ok = pl.name === "Fordy Things" && JSON.stringify(pl.ids) === JSON.stringify(want);
-  console.log(ok ? "  PASS  a Swift-made link decodes in the browser, exactly"
-                 : "  FAIL  decoded, but the contents differ: " + JSON.stringify(pl));
-  process.exit(ok ? 0 : 1);
-}).catch(e => { console.log("  FAIL  the browser refused it: " + e.message); process.exit(1); });
-' "$BLOB"
+# The same wire form as the committed link: unpadded base64url, raw DEFLATE, the same JSON.
+# tools/test_share_blob.mjs has watch.js decode that link. Key order varies from run to run,
+# so the two are compared as JSON.
+python3 - "$BLOB" tools/fixtures/share_blob.txt <<'PY'
+import base64, json, re, sys, zlib
+def read(b):
+    assert re.fullmatch(r"[A-Za-z0-9_-]+", b) and b[0] != "0", "not an unpadded base64url, compressed link"
+    return json.loads(zlib.decompress(base64.urlsafe_b64decode(b + "=" * (-len(b) % 4)), -15))
+new, kept = read(sys.argv[1]), read(open(sys.argv[2]).read().strip())
+assert new == kept, f"Swift now writes {new}; the committed link holds {kept}"
+print("  PASS  a Swift-made link has the wire form the browser test decodes")
+PY
