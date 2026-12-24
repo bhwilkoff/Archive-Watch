@@ -9,6 +9,9 @@
 //
 //   node tools/test_web_room_playback.mjs [film] [siteRoot] [copy]
 //
+// With no [siteRoot] it serves THIS checkout, so a change is judged by its own
+// code; pass https://archivewatch.org/ to check what is deployed.
+//
 // With [copy] (`<item>/<file>`, 2026-09-26) the room is created carrying the
 // HOST's copy and the guest must play exactly that file — owner: "There should
 // be no way to choose the wrong one via the four digit code."
@@ -20,9 +23,30 @@
 //   4. ending the room says "The host ended the room."
 // and always ends the room. Silent: --mute-audio.
 import { spawn } from "node:child_process";
+import { createReadStream, statSync } from "node:fs";
+import { createServer } from "node:http";
+import { extname, join, normalize, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const FILM = process.argv[2] || "that-certain-thing-1928";
-const SITE = process.argv[3] || "https://archivewatch.org/";
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css",
+                ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png" };
+let server = null;
+async function serveCheckout() {
+  server = createServer((req, res) => {
+    const path = normalize(join(ROOT, decodeURIComponent(new URL(req.url, "http://x").pathname)));
+    const file = path.endsWith(sep) ? path + "index.html" : path;
+    let ok = false;
+    try { ok = file.startsWith(ROOT) && statSync(file).isFile(); } catch { /* 404 */ }
+    if (!ok) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { "content-type": TYPES[extname(file)] || "application/octet-stream" });
+    createReadStream(file).pipe(res);
+  });
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  return `http://127.0.0.1:${server.address().port}/`;
+}
+const SITE = process.argv[3] || await serveCheckout();
 const WORKER = "https://archivewatch-pulse.benwilkoff.workers.dev/together";
 const COPY = process.argv[4] || null;
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -156,6 +180,8 @@ try {
 } finally {
   await host({ end: true }).catch(() => {});
   chrome.kill();
+  server?.closeAllConnections();
+  server?.close();
 }
 console.log(failures === 0 ? "PASS web room playback" : `FAILED (${failures})`);
 process.exit(failures === 0 ? 0 : 1);
