@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import corroborate_copyright as C
 import fetch_cce_renewals as F
 import audit_rights as A
+import takedown_lib as T
 from us_date import us_today
 
 RENEWED = [("Frankenstein", 1931), ("The Invisible Man", 1933), ("Bride of Frankenstein", 1935),
@@ -200,6 +201,12 @@ L13. Loew's Inc. (PWH); 5Jan73; R543210.
 got = {r["t"] for r in F.parse(GARBLED, "x")}
 if got != {"UP FOR MURDER", "DUDE RANCH", "THE SAILOR TAKES A WIFE"}:
     bad.append(f"garbled: got {sorted(got)}")
+# The trim must not cut a title, or give a trailer's renewal to the film.
+for raw, want in (("LIGHTS, ACTION, LUCAS! in one reel b", "LIGHTS, ACTION, LUCAS!"),
+                  ("STARK MAD, announcement trailer in one reel by Warner Bros",
+                   "STARK MAD, announcement trailer in one reel by Warner Bros")):
+    if F.STUCK.sub("", raw) != want:
+        bad.append(f"trim {raw!r}: got {F.STUCK.sub('', raw)!r}")
 C._CCE = None
 # The last nine were read on the scanned page: the OCR text cannot be parsed.
 for t in ("Up for Murder", "Dude Ranch", "A Connecticut Yankee", "Border Law", "Dishonored", "Hash House Blues",
@@ -212,6 +219,12 @@ for when, year in (("2027-01-01T07:59", 2026), ("2027-01-01T08:00", 2027)):
     now = dt.datetime.fromisoformat(when + "+00:00")
     if us_today(now).year != year:
         bad.append(f"us_today at {when}Z: want {year}")
+# The "until" lines (episode takedowns) lapse on the same clock.
+real = T.us_today
+T.us_today = lambda: dt.date(2026, 12, 31)
+if not any(v.get("until") == 2027 for v in T.load().values()):
+    bad.append("a takedown until 2027 must still hold on December 31, 2026 in the US")
+T.us_today = real
 film = {"archiveID": "x", "title": "Dude Ranch", "year": 1931, "contentType": "feature-film",
         "copyrightClaimEvidence": {"via": "renewal"}}
 for age_line, hidden in ((2026 - 95, True), (2027 - 95, False)):

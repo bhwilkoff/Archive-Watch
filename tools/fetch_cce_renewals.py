@@ -79,9 +79,12 @@ SERIES = re.compile(r"(?:^|[,.]\s+)(?:a|an|4|@)\s+(?:\w+\s+)?(?:series|serial)\b
 # A description still stuck to a title: OCR's "a" is as often "2", "a2" or "&",
 # which KIND does not read, or the kind word itself is unreadable and only the
 # running length is left. Trimmed from a finished title only.
+_REELS_N = (r"(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|\d{1,2})"
+            r"\s+reels?\b")
 STUCK = re.compile(r"(?:[,.;]\s*(?:\S{1,3}\s*)?(?:p?photo\s?-?p[l1]\w*|motion[\s-]*pictures?)\b"
-                   r"|,(?=[^,]{0,25}?\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|"
-                   r"fourteen|fifteen|\d{1,2})\s+reels?\b)).*$", re.I)
+                   # A trailer's renewal is not the film's, and "LUCAS!" is title.
+                   r"|,(?![^,]{0,25}?trailer)(?=[^,!?]{0,25}?\b" + _REELS_N + r")"
+                   r"|(?<=[!?])(?=\s+in\s+" + _REELS_N + r")).*$", re.I)
 # Where it stops otherwise: ". By Columbia", ". No.1151", or a period.
 TITLE_END = re.compile(r",\s+(?:a|an)\s|\.\s+(?:By|No\.|A\s+motion|A\s+photoplay)\b|(?<![A-Z])(?<!Mr)(?<!Mrs)(?<!Dr)(?<!St)"
                        r"(?<!Mt)(?<!Jr)\.\s|,\s+(?:by|in)\s")
