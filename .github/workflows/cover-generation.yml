@@ -100,6 +100,77 @@ jobs:
           echo "## Cover generation" >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY; tail -6 covers.log >> $GITHUB_STEP_SUMMARY; echo '```' >> $GITHUB_STEP_SUMMARY
 
+      - name: Extract what changed
+        if: always()
+        run: python tools/catalog_delta.py extract --snapshot /tmp/aw-before.json --out aw-deltas.json
+
+      # Upload whatever was written, including after a timeout — the point of
+      # the split is that a partial run is still worth keeping.
+      - name: Keep the deltas
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cover-attempts
+          path: aw-deltas.json
+          if-no-files-found: ignore
+
+      - name: Keep the covers for the Linux upload
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cover-files
+          path: |
+            tools/covers_out/manifest.jsonl
+            tools/covers_out/posters/
+          if-no-files-found: ignore
+          retention-days: 3
+
+      - name: Fail only if the backstop fired AND nothing was produced
+        if: always() && steps.gen.outcome == 'failure'
+        run: |
+          EMPTY=$(python3 -c "import json;d=json.load(open('aw-deltas.json'));print('yes' if not d.get('changes') and not d.get('removals') else 'no')" 2>/dev/null || echo yes)
+          if [ "$EMPTY" = "no" ]; then
+            echo "::warning::Cover generation hit its backstop timeout, but its covers go on to the upload — not failing the run (Decision 093)."
+          else
+            echo "::error::Cover generation was killed by its backstop timeout and produced NOTHING."
+            exit 1
+          fi
+
+  # The upload is network only, about 50 minutes for a night's covers, so it waits on no Mac.
+  # It holds no catalog lock: `apply` takes that for the few minutes it writes.
+  upload:
+    needs: covers
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install --quiet requests
+
+      # Both paths share tools/covers_out/, so the artifact holds manifest.jsonl and posters/.
+      - uses: actions/download-artifact@v8
+        with:
+          name: cover-files
+          path: tools/covers_out
+        continue-on-error: true
+      - uses: actions/download-artifact@v8
+        with:
+          name: cover-attempts
+        continue-on-error: true
+
+      - name: Fetch catalog
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/catalog_release.py fetch
+
+      - name: Snapshot the catalog, then add the Mac's failed attempts
+        run: |
+          python tools/catalog_delta.py snapshot --out /tmp/aw-before.json
+          if [ -s aw-deltas.json ]; then python tools/catalog_delta.py apply --deltas aw-deltas.json; fi
+
       - name: Upload covers to the archivewatch-covers item (IAS3)
         # always(): a budget-stopped or backstopped batch still made covers,
         # and uploading them is exactly the point of banking partial work.
@@ -132,8 +203,6 @@ jobs:
         if: always()
         run: python tools/catalog_delta.py extract --snapshot /tmp/aw-before.json --out aw-deltas.json
 
-      # Upload whatever was written, including after a timeout — the point of
-      # the split is that a partial run is still worth keeping.
       - name: Keep the deltas
         if: always()
         uses: actions/upload-artifact@v7
@@ -142,22 +211,11 @@ jobs:
           path: aw-deltas.json
           if-no-files-found: ignore
 
-      - name: Fail only if the backstop fired AND nothing was produced
-        if: always() && steps.gen.outcome == 'failure'
-        run: |
-          EMPTY=$(python3 -c "import json;d=json.load(open('aw-deltas.json'));print('yes' if not d.get('changes') and not d.get('removals') else 'no')" 2>/dev/null || echo yes)
-          if [ "$EMPTY" = "no" ]; then
-            echo "::warning::Cover generation hit its backstop timeout, but its covers were wired and shipped — not failing the run (Decision 093)."
-          else
-            echo "::error::Cover generation was killed by its backstop timeout and produced NOTHING."
-            exit 1
-          fi
-
   # The ONLY job holding catalog-writers, for ~2 minutes rather than the whole
   # compute. Merging onto a FRESHLY fetched catalog also preserves whatever
   # another writer published meanwhile.
   apply:
-    needs: covers
+    needs: upload
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 30
