@@ -466,7 +466,7 @@
             const own = this.parse(Data.episodeMeta.get(id)?.url);
             if (!own) return [];
             const files = await this.files(own.item, false);
-            if (!files) { this.cache.delete(id); return []; }
+            if (!files) { this.cache.delete(id); return Object.assign([], { unreached: true }); }
             return files
               .filter(v => v.name === own.name || v.original === own.name)
               .sort((a, b) => (b.height - a.height) || (b.size - a.size));
@@ -478,7 +478,9 @@
           if (got.some(g => g === null)) this.cache.delete(id);
           const all = got.filter(Boolean).flat();
           // Resolution first, size to break ties: bytes measure the encoder.
-          return all.sort((a, b) => (b.height - a.height) || (b.size - a.size));
+          all.sort((a, b) => (b.height - a.height) || (b.size - a.size));
+          // Nobody answered, which is not the same as there being no versions.
+          return Object.assign(all, { unreached: got.every(g => g === null) });
         })());
       }
       return this.cache.get(id);
@@ -922,6 +924,20 @@
     'tv-episode': 'Episode', 'home-movie': 'Home movie',
   };
 
+  /** A sentence and a way to ask again (NAMES.md: Try Again). What went wrong
+   *  is for the console, not the page. */
+  function showFailure(el, sentence, retry) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn-ghost';
+    b.textContent = 'Try Again';
+    b.onclick = retry;
+    el.replaceChildren(document.createTextNode(`${sentence} `), b);
+    el.hidden = false;
+  }
+
+  const titleCount = n => `${n.toLocaleString()} ${n === 1 ? 'title' : 'titles'}`;
+
   /** Decision 013 semantic accents — content meaning only, never chrome. */
   const TYPE_ACCENTS = {
     'feature-film': '#FF5C35', 'tv-series': '#2D5BFF', 'silent-film': '#C9A66B',
@@ -984,7 +1000,57 @@
                  'cartoons', 'list', 'together', 'details', 'feeds'];
   let browseObserver = null;   // disconnected on every view switch
 
+  /* WHERE YOU WERE. Each history entry keeps its own scroll, how many cards
+     were drawn and the card opened, so Back returns there. A new visit has no
+     entry state and starts at the top. */
+  const Place = {
+    hash: null,          // the address of the view on screen
+    timer: null,
+    save(focus) {
+      clearTimeout(this.timer);
+      if (location.hash !== this.hash) return;
+      const state = history.state || {};
+      const shown = location.hash.startsWith('#/search') ? Search.shown : Browse.shown;
+      history.replaceState({ ...state, place: {
+        scroll: $('main').scrollTop, shown,
+        focus: focus === undefined ? state.place?.focus : focus,
+      } }, '');
+    },
+    watch() {
+      $('main').addEventListener('scroll', () => {
+        clearTimeout(this.timer);
+        this.timer = setTimeout(() => this.save(), 200);
+      }, { passive: true });
+      document.addEventListener('click', e => {
+        const a = e.target.closest?.('a[href^="#"]');
+        if (a) this.save(a.closest('main') ? a.getAttribute('href') : null);
+      }, true);
+    },
+    /** After the view has drawn. Content that arrives late is waited for,
+     *  and a viewer who has started scrolling is left alone. */
+    restore(place, view) {
+      const main = $('main');
+      const hash = this.hash;
+      let tries = 0, last = 0;
+      const step = () => {
+        if (hash !== location.hash || Math.abs(main.scrollTop - last) > 2) return;
+        main.scrollTop = place.scroll;
+        last = main.scrollTop;
+        if (Math.abs(last - place.scroll) > 2 && ++tries < 40) { setTimeout(step, 100); return; }
+        const link = place.focus && [...view.querySelectorAll('a[href]')]
+          .find(a => a.getAttribute('href') === place.focus);
+        link?.focus({ preventScroll: true });
+      };
+      step();
+    },
+  };
+
   function route() {
+    clearTimeout(Place.timer);
+    const tv = document.documentElement.classList.contains('tv');   // tv.js keeps its own
+    const place = tv ? null : history.state?.place || null;
+    Place.hash = location.hash;
+    let drawn = null;
     const hash = location.hash.replace(/^#\/?/, '');
     const [path, queryStr] = hash.split('?');
     const q = new URLSearchParams(queryStr || '');
@@ -1000,12 +1066,12 @@
     if (name !== 'together') TogetherView.stop();
     const shown = showView(name);
     updateSmartBanner(name, seg);
-    shown.then(() => arrive(name, path));
+    const arrived = shown.then(() => arrive(name, path));
 
     if (name === 'home') Home.render();
-    if (name === 'browse') Browse.render(q);
-    if (name === 'search') Search.render(q);
-    if (name === 'library') { Library.arranging = false; Library.render(); }
+    if (name === 'browse') Browse.render(q, place);
+    if (name === 'search') drawn = Search.render(q, place);
+    if (name === 'library') { Library.arranging = false; renderCategoryPrefs(); drawn = Library.render(); }
     if (name === 'item') Item.render(decodeURIComponent(seg[1] || ''));
     if (name === 'series') SeriesView.render(decodeURIComponent(seg[1] || ''));
     if (name === 'surprise') Surprise.render();
@@ -1022,9 +1088,13 @@
     if (name === 'collections') Collections.renderList();
     if (name === 'collection') Collections.renderOne(decodeURIComponent(seg[1] || ''));
     if (name === 'cartoons') Cartoons.render();
-    if (name === 'about') renderCategoryPrefs();
+    if (name === 'about') renderCategoryPrefs();     // a television's Settings
     if (name === 'feeds') FeedsView.render();
     if (name === 'details') ArchiveAddress.render(decodeURIComponent(seg[1] || ''));
+    Promise.all([arrived, drawn]).then(() => {
+      if (name === 'browse') Browse.showPressed();
+      if (place) Place.restore(place, $(`view-${name}`));
+    });
   }
 
   /** A new screen says where you are: the tab, history and a screen reader all
@@ -1613,7 +1683,7 @@
         const sub = document.createElement('span');
         sub.textContent = eraLabel(d + 5).toUpperCase();
         const n = document.createElement('em');
-        n.textContent = `${counts[d].toLocaleString()} titles`;
+        n.textContent = titleCount(counts[d]);
         a.append(big, sub, n);
         rail.append(a);
       }
@@ -1780,6 +1850,13 @@
     ['documentary', 'Documentary'], ['ephemeral', 'Ephemera'],
     ['commercial', 'Commercials'],
   ];
+  /** A type's one name (NAMES.md): every filter, link and form reads it here.
+   *  TYPE_LABELS is the singular, for the line above one film's title. */
+  const TYPE_NAMES = { ...Object.fromEntries(TYPES), 'home-movie': 'Home Movies' };
+  const typeName = t => TYPE_NAMES[t] || TYPE_LABELS[t] || t.replace(/-/g, ' ');
+  // What a channel can be made of.
+  const CHANNEL_TYPES = ['feature-film', 'silent-film', 'animation', 'short-film',
+                         'newsreel', 'tv-special'];
   // TV never appears in the "All" film grid (owner directive 2026-06-18) — both
   // series cards and standalone tv-specials are reachable only via their chips.
   const TV_TYPES = new Set(['tv-series', 'tv-special', 'tv-episode']);
@@ -1942,7 +2019,7 @@
     filtered: [],
     shown: 0,
 
-    render(q) {
+    render(q, place) {
       const type = q.get('type') || '';
       const decade = q.get('decade') || '';
       const len = q.get('len') || '';
@@ -1969,7 +2046,7 @@
       this.heading(f);
       this.shown = 0;
       $('browse-grid').replaceChildren();
-      this.more();
+      do this.more(); while (this.shown < Math.min(place?.shown || 0, n));
 
       browseObserver = new IntersectionObserver(es => {
         if (es.some(e => e.isIntersecting)) this.more();
@@ -2046,11 +2123,29 @@
       location.hash = `#/browse?${q.toString()}`;
     },
 
+    /** On a phone the chips scroll sideways; the chosen one is brought into
+     *  view. Not scrollIntoView, which would move the page too. */
+    showPressed() {
+      const host = $('browse-type-chips');
+      const on = host.querySelector('[aria-pressed="true"]');
+      if (!on) return;
+      const box = host.getBoundingClientRect(), chip = on.getBoundingClientRect();
+      if (chip.left < box.left || chip.right > box.right) {
+        host.scrollLeft += chip.left - box.left - (box.width - chip.width) / 2;
+      }
+    },
+
     controls(f, sort) {
       const type = f.type;
+      // The set never changes, so the chips are kept and only marked: redrawing
+      // them threw a keyboard's focus off the page.
       const chips = $('browse-type-chips');
-      chips.replaceChildren(...TYPES.map(([val, label]) => {
-        const b = document.createElement('button');
+      if (!chips.children.length) {
+        chips.append(...TYPES.map(() => document.createElement('button')));
+      }
+      TYPES.forEach(([val, label], i) => {
+        const b = chips.children[i];
+        b.type = 'button';
         b.textContent = label;
         b.setAttribute('aria-pressed', String(val === type));
         // A new kind of grid starts on ITS remembered sort, not this one's.
@@ -2060,8 +2155,7 @@
           if (val) q.set('type', val); else q.delete('type');
           location.hash = `#/browse?${q.toString()}`;
         };
-        return b;
-      }));
+      });
 
       const tally = (rows, each) => {
         const n = new Map();
@@ -2110,7 +2204,9 @@
    * ---------------------------------------------------------------- */
   const Search = {
     wired: false,
-    render(q) {
+    shown: 0,
+    hits: [], filtered: [], fType: '', fDecade: '',
+    render(q, place) {
       const input = $('search-input');
       if (!this.wired) {
         this.wired = true;
@@ -2118,16 +2214,27 @@
         input.addEventListener('input', () => {
           clearTimeout(t);
           t = setTimeout(() => {
-            const qs = input.value.trim();
-            history.replaceState(null, '',
-              qs ? `#/search?q=${encodeURIComponent(qs)}` : '#/search');
-            this.run(qs, true);
+            this.fType = ''; this.fDecade = '';
+            this.writeHash(input.value.trim());
+            this.run(input.value.trim(), true);
           }, 180);
         });
       }
       const initial = q.get('q') || '';
       input.value = initial;
-      this.run(initial);
+      this.fType = q.get('type') || '';
+      this.fDecade = q.get('decade') || '';
+      return this.run(initial, false, place?.shown || 0);
+    },
+    /** The query and its filters live in the address (WEB-DESIGN §3.1). */
+    writeHash(qs) {
+      const q = new URLSearchParams();
+      if (qs) q.set('q', qs);
+      if (qs && this.fType) q.set('type', this.fType);
+      if (qs && this.fDecade) q.set('decade', this.fDecade);
+      const text = q.toString().replace(/\+/g, '%20');
+      history.replaceState(history.state, '', text ? `#/search?${text}` : '#/search');
+      Place.hash = location.hash;
     },
     _serial: 0,
 
@@ -2159,12 +2266,35 @@
       return box;
     },
 
-    async run(qs, fromInput = false) {
+    /** Sixty at a time, as Browse draws. */
+    more() {
+      const next = this.filtered.slice(this.shown, this.shown + PAGE_SIZE);
+      this.shown += next.length;
+      $('search-grid').append(...next.map(card));
+    },
+    /** Every match, narrowed by the chips; the count is of all of them. */
+    narrow() {
+      this.filtered = filterHits(this.hits, this.fType, this.fDecade);
+      const n = this.filtered.length;
+      $('search-count').textContent = n ? titleCount(n) : '';
+    },
+    watchEnd() {
+      if (browseObserver) browseObserver.disconnect();
+      browseObserver = new IntersectionObserver(es => {
+        if (es.some(e => e.isIntersecting)) this.more();
+      });
+      browseObserver.observe($('search-sentinel'));
+    },
+
+    async run(qs, fromInput = false, want = 0) {
       const grid = $('search-grid');
+      const status = $('search-status');
+      status.textContent = '';
       if (!qs) {
         // A run still in flight for the last query must not paint over this.
         this._serial++;
-        this.hits = [];
+        this.hits = []; this.filtered = []; this.shown = 0;
+        $('search-count').textContent = '';
         const f = $('search-filters');
         if (f) { f.hidden = true; f.replaceChildren(); }
         grid.replaceChildren(this.doors()); this.renderEpisodes([]); return;
@@ -2202,32 +2332,36 @@
           hits.push(Data.rows[i]);
         }
       }
-      // Rank ALL matches before capping: stopping at the first 200 in index
-      // order left "metro" leading with a park film (see searchRank).
       const fq = foldText(qs).trim();
       hits.sort((a, b) => searchRank(a, fq) - searchRank(b, fq));
-      hits.length = Math.min(hits.length, 200);
 
-      // People. Cast lives in the per-item detail shards, so it can never be
-      // scanned client-side -- people.json is an inverted index built from
-      // those shards and fetched ONLY here, the first time someone searches.
-      // It is 1.4 MB gzipped, which is why it is not a column on the index
-      // every visitor loads at first paint (the aliases.json shape, D085).
-      // run() became async for this fetch, so a fast typist can have two runs
-      // in flight and the OLDER one resolve last. Serial-number each run and
-      // drop a stale one rather than painting results for a query the viewer
-      // has already moved on from.
+      // Titles and directors are drawn at once. Cast lives in people.json, an
+      // inverted index fetched only here, the first time someone searches; its
+      // matches are added at the end when it lands. A fast typist can have two
+      // runs in flight, so a stale one is dropped by its serial number.
       const serial = ++this._serial;
-      const castIDs = await People.filmIDs(terms);
-      await Data.episodesReady;
+      this.hits = hits;
+      this.narrow();
+      this.shown = 0;
+      grid.replaceChildren();
+      do this.more(); while (this.shown < Math.min(want, this.filtered.length));
+      this.renderEpisodes([]);
+      this.renderFilters();
+      this.watchEnd();
+
+      if (!People.map && !People.failed) status.textContent = 'Searching cast…';
+      const [castIDs] = await Promise.all([People.filmIDs(terms), Data.episodesReady]);
       if (serial !== this._serial) return;
+      status.textContent = '';
       if (castIDs.size) {
         const seen = new Set(hits.map(r => r[0]));
         for (const id of castIDs) {
-          if (hits.length >= 200) break;
           const r = Data.byID.get(id);
           if (r && !seen.has(id) && (adsAsked || r[3] !== 'commercial')) { hits.push(r); seen.add(id); }
         }
+        this.narrow();
+        while (this.shown < Math.min(Math.max(want, PAGE_SIZE), this.filtered.length)) this.more();
+        this.renderFilters();
       }
       // Episode items (Decision 045): match the episode title OR its series name.
       // Row: [archiveID, slug, series, season, episode, title, still, year].
@@ -2238,14 +2372,8 @@
       }
       this.renderEpisodes(ehits);
 
-      // Result filters (the apps' rule: offer only facets PRESENT in the
-      // results, so a chip never leads to an empty grid). Filtering happens
-      // over the hits already in hand -- no re-query, no second scan.
-      this.hits = hits;
-      this.fType = ''; this.fDecade = '';
-      this.renderFilters();
-
-      fillGrid(grid, hits);
+      // A filter from the address that nothing matches is dropped, not obeyed.
+      if ((this.fType || this.fDecade) && !this.filtered.length) this.applyFilters();
       if (!hits.length && !ehits.length) {
         const p = document.createElement('p');
         p.className = 'muted';
@@ -2263,11 +2391,17 @@
       if (!host) return;
       const hits = this.hits || [];
       const { types, decades } = searchFacets(hits, this.fType, this.fDecade);
-      if (hits.length < 2 || (types.length < 2 && decades.length < 2)) {
+      // A chosen filter always keeps its row, so it can be undone.
+      const chosen = this.fType || this.fDecade;
+      if (!chosen && (hits.length < 2 || (types.length < 2 && decades.length < 2))) {
         host.hidden = true; host.replaceChildren(); return;
       }
-      const chip = (label, active, on) => {
+      // The row is rebuilt, so the chip that had focus is found again by key.
+      const held = host.contains(document.activeElement) ? document.activeElement.dataset.key : null;
+      const chip = (label, active, on, key) => {
         const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.key = key;
         b.textContent = label;
         b.setAttribute('aria-pressed', String(active));
         b.onclick = on;
@@ -2282,25 +2416,26 @@
         return d;
       };
       const rows = [];
-      if (types.length > 1) {
-        const kids = [chip('All types', !this.fType, () => { this.fType = ''; this.applyFilters(); })];
+      if (types.length > 1 || this.fType) {
+        const kids = [chip('All types', !this.fType, () => { this.fType = ''; this.applyFilters(); }, 'type:')];
         for (const t of types) {
-          kids.push(chip(TYPE_LABELS[t] || t.replace(/-/g, ' '), this.fType === t,
-            () => { this.fType = t; this.applyFilters(); }));
+          kids.push(chip(typeName(t), this.fType === t,
+            () => { this.fType = t; this.applyFilters(); }, `type:${t}`));
         }
         rows.push(row(kids));
       }
-      if (decades.length > 1) {
+      if (decades.length > 1 || this.fDecade) {
         const kids = [chip('All decades', !this.fDecade,
-          () => { this.fDecade = ''; this.applyFilters(); })];
+          () => { this.fDecade = ''; this.applyFilters(); }, 'decade:')];
         for (const d of decades) {
           kids.push(chip(`${d}s`, this.fDecade === String(d),
-            () => { this.fDecade = String(d); this.applyFilters(); }));
+            () => { this.fDecade = String(d); this.applyFilters(); }, `decade:${d}`));
         }
         rows.push(row(kids));
       }
       host.replaceChildren(...rows);
       host.hidden = false;
+      if (held) host.querySelector(`[data-key="${held}"]`)?.focus({ preventScroll: true });
     },
 
     applyFilters() {
@@ -2309,8 +2444,11 @@
       if (this.fType && !hits.some(r => r[3] === this.fType)) this.fType = '';
       if (this.fDecade && !hits.some(r =>
           r[2] && Math.floor(r[2] / 10) * 10 === Number(this.fDecade))) this.fDecade = '';
-      const rows = filterHits(hits, this.fType, this.fDecade);
-      fillGrid($('search-grid'), rows);
+      this.narrow();
+      this.shown = 0;
+      $('search-grid').replaceChildren();
+      this.more();
+      this.writeHash($('search-input').value.trim());
       this.renderFilters();          // repaint pressed states
     },
 
@@ -2319,7 +2457,7 @@
     renderEpisodes(hits) {
       let sec = document.getElementById('search-episodes');
       // Films and shows first, then episodes (tvOS-DESIGN §3.3b): five, and the rest behind a button.
-      if (!sec) { sec = document.createElement('div'); sec.id = 'search-episodes'; $('search-grid').after(sec); }
+      if (!sec) { sec = document.createElement('div'); sec.id = 'search-episodes'; $('search-sentinel').after(sec); }
       sec.replaceChildren();
       if (!hits.length) return;
       const h = document.createElement('h2'); h.textContent = 'Episodes'; sec.append(h);
@@ -2465,7 +2603,7 @@
         const t = document.createElement('strong');
         t.textContent = pl.name;
         const n = document.createElement('span');
-        n.textContent = `${pl.archiveIDs.length} titles`;
+        n.textContent = titleCount(pl.archiveIDs.length);
         a.append(t, n);
         if (!this.arranging) return a;
         const row = document.createElement('div');
@@ -2951,6 +3089,23 @@
                      lineup: 'party' });
       return true;
     },
+
+    /** The button's press: held while the pools load, and a failure is said. */
+    async press() {
+      const button = $('party-start');
+      const failed = $('party-error');
+      failed.hidden = true;
+      button.disabled = true;
+      let started = false;
+      try {
+        started = await this.start();
+      } catch (err) {
+        console.warn('[party]', err);
+      } finally {
+        button.disabled = false;
+      }
+      if (!started) showFailure(failed, "Party Play couldn't load.", () => this.press());
+    },
   };
 
   /* ---------------------------------------------------------------- *
@@ -2973,7 +3128,7 @@
     failed(which, meta) {
       const e = $(which);
       e.hidden = !!meta;
-      if (!meta) e.textContent = "Collections couldn't load. Check your connection and try again.";
+      if (!meta) showFailure(e, "Collections couldn't load.", () => this.renderList());
       return !meta;
     },
     /** Every member: the index's column 20 holds the places of a title's
@@ -3014,7 +3169,7 @@
           art.append(img);
         }
         const n = document.createElement('em');
-        n.textContent = `${size(m.id).toLocaleString()} titles`;
+        n.textContent = titleCount(size(m.id));
         const t = document.createElement('strong'); t.textContent = m.title;
         const b = document.createElement('span'); b.textContent = m.blurb || '';
         a.append(art, n, t, b);
@@ -3324,20 +3479,27 @@
       return this.data;
     },
 
+    /** One build at a time; a change made while one runs is drawn after it. */
+    building: null,
     async render() {
-      const host = $('epg');
+      while (this.building) await this.building;
       if (this.built) return;
+      this.building = this.build().finally(() => { this.building = null; });
+      return this.building;
+    },
+    async build() {
+      const host = $('epg');
+      $('channels-error').hidden = true;
+      $('channels-loading').hidden = !!host.children.length;
       try {
         await this.loadPools();
       } catch (err) {
-        $('channels-error').textContent =
-          `The channel guide couldn't load (${err.message}).`;
-        $('channels-error').hidden = false;
+        console.warn('[guide]', err);
+        $('channels-loading').hidden = true;
+        showFailure($('channels-error'), "The channel guide couldn't load.", () => this.render());
         return;
       }
-      $('channels-error').hidden = true;     // a retry that worked
-      $('channels-create').onclick = () => this.createDialog();
-      $('channels-arrange').onclick = () => this.arrangeDialog();
+      $('channels-loading').hidden = true;
       this.built = true;
       const now = new Date();
       const anchor = Scheduler.dayAnchor(now);
@@ -3381,15 +3543,16 @@
           return { ...base, playlist: true,
                    programs: pl ? await this.playlistPrograms(pl.archiveIDs) : [] };
         }
-        return { ...base, programs: Data.rows
-          .filter(r => (!uc.type || r[3] === uc.type) &&
-                       (!uc.decade || (r[2] && Math.floor(r[2] / 10) * 10 === uc.decade)))
+        return { ...base, programs: this.matching(uc.type, uc.decade)
           .slice(0, 150)
           .map(r => [r[0], r[1], null, null, r[3]]) };
       }));
       const order = (await DB.channelOrder().catch(() => null))?.ids || [];
+      const playsSomething = c => c.programs.length >= (c.playlist ? 1 : this.FEWEST);
+      // Saved, but with nothing to play: listed in Arrange so it can be deleted.
+      this.empty = userGuide.filter(c => !playsSomething(c));
       const guideChannels = ChannelOrder.arrange([
-        ...userGuide.filter(c => c.programs.length >= (c.playlist ? 1 : 5)),
+        ...userGuide.filter(playsSomething),
         ...this.schedule.channels,
       ], order);
       const tv = document.documentElement.classList.contains('tv');
@@ -3407,7 +3570,7 @@
         const slots = ch.playlist ? Scheduler.loop(ch.programs, now)
           : ch.user ? Scheduler.schedule(ch.id, ch.programs, now)
           : Scheduler.published(this.schedule, ch, anchor.getTime(), until);
-        if (!slots.length) continue;
+        if (!slots.length) { if (ch.user) this.empty.push(ch); continue; }
         this.guide.push({ ch, slots });
         const row = document.createElement('div');
         row.className = 'epg-row';
@@ -3481,6 +3644,7 @@
       line.className = 'epg-now';
       line.style.left = `calc(var(--epg-rail-w) + ${nowX}px)`;
       host.append(line);
+      $('channels-arrange').disabled = false;
       // The guide can render while its view is still hidden, and a scroll
       // written to a box with no size is dropped (measured: 1 run in 3 opened
       // at 6 AM). Wait for the box to have a width.
@@ -3495,6 +3659,26 @@
       });
     },
 
+    FEWEST: 5,           // a channel of titles needs this many
+    matching(type, decade) {
+      return Data.rows.filter(r => (!type || r[3] === type) &&
+        (!decade || (r[2] && Math.floor(r[2] / 10) * 10 === decade)));
+    },
+    /** The types and decades that make a channel together, with how many. */
+    choices(type, decade) {
+      const types = CHANNEL_TYPES
+        .map(t => ({ value: t, label: typeName(t), n: this.matching(t, decade).length }))
+        .filter(o => o.n >= this.FEWEST);
+      const n = new Map();
+      for (const r of this.matching(type, null)) {
+        const d = r[2] && Math.floor(r[2] / 10) * 10;
+        if (d >= 1890 && d <= 2020) n.set(d, (n.get(d) || 0) + 1);
+      }
+      const decades = [...n].filter(([, c]) => c >= this.FEWEST).sort((a, b) => a[0] - b[0])
+        .map(([d, c]) => ({ value: d, label: `${d}s`, n: c }));
+      return { types, decades };
+    },
+
     /** Tune in: lineup from the tapped slot, commercials woven, join live
         slots in progress. Channel playback never persists resume progress
         (the apps' rule). */
@@ -3504,7 +3688,7 @@
       // Vintage commercials between programmes are half the pleasure of a
       // channel and an interruption to some viewers, so it is a preference —
       // parity with the tvOS/iOS toggle. Default ON, which is what a channel
-      // IS; the switch lives in About → Preferences.
+      // IS; the switch lives in Library → Preferences.
       const ads = Prefs.commercials ? shuffle(this.data.commercials || []) : [];
       const queue = [];
       lineup.forEach((s, i) => {
@@ -3610,6 +3794,27 @@
     arrangeDialog() {
       const dlg = $('channelorder');
       const host = $('channelorder-list');
+      const idle = () => (this.empty || []).map(ch => {
+        const row = document.createElement('div');
+        row.className = 'arrange-row';
+        const name = document.createElement('span');
+        name.className = 'channel-order-name';
+        name.textContent = `${ch.title} — nothing to play`;
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'btn-ghost';
+        remove.textContent = 'Delete';
+        remove.setAttribute('aria-label', `Delete channel ${ch.title}`);
+        remove.onclick = async () => {
+          await DB.deleteUserChannel(ch.id.slice(5)).catch(() => {});
+          syncNudge();
+          this.built = false;
+          await this.render();
+          draw();
+        };
+        row.append(name, remove);
+        return row;
+      });
       const draw = () => {
         const chans = (this.guide || []).map(g => g.ch);
         const move = async (from, to) => {
@@ -3626,7 +3831,7 @@
           row.append(name, ...moveButtons(ch.title, i, chans.length, move));
           dragToMove(row, i, move);
           return row;
-        }));
+        }), ...idle());
       };
       $('channelorder-done').onclick = () => dlg.close();
       draw();
@@ -3634,29 +3839,39 @@
     },
 
     /** Create a channel: it plays a playlist, or the titles that match a
-        type and an era (the web index has no genre; the apps' genre
-        channels stay preset-only here). */
+        type and a decade (the web index has no genre; the apps' genre
+        channels stay preset-only here). Only choices that make a channel are
+        offered. */
     async createDialog() {
-      const playlists = SortRules.inMyOrder(await DB.playlists().catch(() => []));
+      // A playlist with nothing a channel can play is not offered.
+      const playlists = SortRules.inMyOrder(await DB.playlists().catch(() => []))
+        .filter(p => (p.archiveIDs || []).some(id => {
+          const row = Data.byID.get(id);
+          return row && row[3] !== 'tv-series';
+        }));
       const save = async ({ type = null, decade = null, playlistID = null, name }) => {
+        const id = Date.now().toString(36);
         await DB.saveUserChannel({
-          id: Date.now().toString(36), name: (name || '').trim() || 'My Channel',
+          id, name: (name || '').trim() || 'My Channel',
           type: type || null, decade: decade || null,
           ...(playlistID ? { playlistID } : {}), createdAt: Date.now(),
         }).catch(() => {});
         syncNudge();
         this.built = false;
-        this.render();
+        await this.render();
+        const made = [...document.querySelectorAll('#epg .epg-rail')]
+          .find(r => r.dataset.ch === `user-${id}`);
+        made?.scrollIntoView({ block: 'nearest' });
       };
       const autoName = (type, decade) =>
-        [decade ? `${decade}s` : '', (type || '').replace(/-/g, ' ')].filter(Boolean).join(' ')
+        [decade ? `${decade}s` : '', type ? typeName(type) : ''].filter(Boolean).join(' ')
         || 'My Channel';
       // A TV chooses from lists (tv.js); a form is the web's.
       if (window.AWTV?.newChannel && document.documentElement.classList.contains('tv')) {
         window.AWTV.newChannel((type, decade, playlistID) => {
           const pl = playlistID && playlists.find(p => p.id === playlistID);
           save(pl ? { playlistID, name: pl.name } : { type, decade, name: autoName(type, decade) });
-        }, playlists.map(p => [p.id, p.name]));
+        }, playlists.map(p => [p.id, p.name]), (type, decade) => this.choices(type, decade));
         return;
       }
       const dlg = $('channelnew');
@@ -3665,9 +3880,22 @@
       const create = $('channelnew-create');
       source.replaceChildren(new Option('Titles that match', ''),
         ...playlists.map(p => new Option(p.name, p.id)));
-      source.value = ''; type.value = ''; decade.value = ''; name.value = '';
+      source.value = ''; name.value = '';
+      const fill = (sel, any, list, value) => {
+        sel.replaceChildren(new Option(any, ''),
+          ...list.map(o => new Option(`${o.label} (${o.n.toLocaleString()})`, o.value)));
+        sel.value = list.some(o => String(o.value) === value) ? value : '';
+      };
+      // Each list is narrowed by the other's choice.
+      const lists = (t, d) => {
+        const { types, decades } = this.choices(t, Number(d) || null);
+        fill(type, 'All types', types, t);
+        fill(decade, 'All decades', decades, d);
+      };
+      lists('', '');
       let named = false;
       const update = () => {
+        lists(type.value, decade.value);
         const pl = playlists.find(p => p.id === source.value);
         $('channelnew-filters').hidden = !!pl;
         if (!named) name.value = pl ? pl.name : autoName(type.value, Number(decade.value));
@@ -4147,29 +4375,39 @@
       const btn = $('item-version');
       btn.hidden = false;
       btn.closest('.detail-actions').classList.add('has-version');
-      btn.onclick = async () => this.versionMenu(id, await Versions.list(id));
+      btn.onclick = () => this.versionMenu(id);
     },
 
-    versionMenu(id, list) {
+    /** Opens at once; the list is read from archive.org and filled in. */
+    async versionMenu(id) {
       const dlg = $('versionmenu');
-      const render = () => {
-        const c = Versions.chosen(id);
-        const row = (text, on, pick) => {
-          const b = document.createElement('button');
-          b.className = 'btn-ghost';
-          b.textContent = `${on ? '✓ ' : ''}${text}`;
-          b.onclick = () => { pick(); dlg.close(); };
-          return b;
-        };
-        $('versionmenu-list').replaceChildren(
-          row('Default Version', !c, () => Versions.choose(id, null)),
-          ...list.map(v => row(Versions.label(v),
-            !!c && c.item === v.item && c.name === v.name,
-            () => Versions.choose(id, v))));
+      const host = $('versionmenu-list');
+      const row = (text, on, pick) => {
+        const b = document.createElement('button');
+        b.className = 'btn-ghost';
+        b.textContent = `${on ? '✓ ' : ''}${text}`;
+        b.onclick = () => { pick(); dlg.close(); };
+        return b;
       };
+      const usual = () => row('Default Version', !Versions.chosen(id), () => Versions.choose(id, null));
+      const note = document.createElement('p');
+      note.className = 'muted';
+      note.setAttribute('role', 'status');
+      note.textContent = 'Loading versions…';
+      host.replaceChildren(usual(), note);
       $('versionmenu-cancel').onclick = () => dlg.close();
-      render();
-      dlg.showModal();
+      if (!dlg.open) dlg.showModal();
+      const run = this.versionRun = {};
+      const list = await Versions.list(id);
+      if (this.versionRun !== run || !dlg.open) return;
+      if (list.unreached) {
+        showFailure(note, "Couldn't reach archive.org.", () => this.versionMenu(id));
+        return;
+      }
+      const c = Versions.chosen(id);
+      host.replaceChildren(usual(), ...list.map(v => row(Versions.label(v),
+        !!c && c.item === v.item && c.name === v.name,
+        () => Versions.choose(id, v))));
     },
 
     /** Add-to-playlist dialog: toggle membership per playlist, create new. */
@@ -4290,9 +4528,8 @@
       } catch (err) {
         if (this.current !== slug) return;
         $('series-loading').hidden = true;
-        const e = $('series-error');
-        e.textContent = `Couldn't load this series (${err.message}). Check your connection and try again.`;
-        e.hidden = false;
+        console.warn('[series]', err);
+        showFailure($('series-error'), "Couldn't load this series.", () => this.render(slug));
         return;
       }
       if (this.current !== slug) return;   // navigated away mid-fetch
@@ -4531,30 +4768,37 @@
    */
   const TogetherView = {
     session: null,
+    seg: '',
+    serial: 0,
 
     async render(seg) {
       this.stop();
+      this.seg = seg;
+      const serial = ++this.serial;
       const note = $('together-note');
       const err = $('together-error');
       const form = $('together-join');
+      const field = $('together-code');
       err.hidden = true;
+      $('together-refusal').hidden = true;
+      $('together-rejoin').hidden = true;
+      this.joining(false);
+      this.bindJoin();
       const raw = decodeURIComponent(seg || '');
       // A bare code is enough: the room names its own film (state.filmID).
       // SHAREPLAY §11.10 — the web joins by typed code as well as by link.
       const bare = raw && !raw.includes('-') ? Together.normalizeCode(raw) : null;
       const parsed = bare ? { code: bare } : Together.parseRoute(raw);
-      form.hidden = !!parsed;
+      form.hidden = false;
+      note.textContent = '';
       if (!parsed) {
-        note.textContent = '';
-        if (raw) {
-          err.hidden = false;
-          err.textContent = 'That room link is incomplete. Ask the host to send it again.';
-        }
-        this.bindJoin();
-        $('together-code').focus();
+        field.value = '';
+        if (raw) this.refuse('That room link is incomplete. Ask the host to send it again.');
+        field.focus();
         return;
       }
-      note.textContent = 'Joining room ' + parsed.code + '…';
+      field.value = parsed.code;
+      this.joining(true);
 
       const client = new Together.Client();   // the Worker's own origin
       client.code = parsed.code;
@@ -4562,13 +4806,20 @@
       try {
         state = await client.poll();
       } catch (e) {
-        note.textContent = '';
-        err.hidden = false;
-        err.textContent = String(e.message).includes('ended')
-          ? 'That room has ended.'
-          : 'No room with that code. It may have ended, or a character may have been misheard.';
+        if (serial !== this.serial) return;
+        this.joining(false);
+        // The Worker answers 404 or 410 for a code it does not hold; anything
+        // else is the connection, not the code.
+        this.refuse(String(e.message).includes('ended')
+          ? 'No room with that code. It may have ended, or a character may have been misheard.'
+          : "Couldn't reach the room. Check your connection.");
+        field.focus();
+        field.select();
         return;
       }
+      if (serial !== this.serial) return;
+      this.joining(false);
+      form.hidden = true;     // only once the room has answered
 
       const id = state.filmID;
       await Data.episodesReady;
@@ -4613,7 +4864,9 @@
       await Player.start({ id, title: row[1], url, persist: false, room: true,
                            startAt: Together.expectedPosition(state, client.serverNow()) });
       const video = $('video');
+      this.live = true;
       if (video) this.session = Together.follow(video, client, () => {
+        this.live = false;
         err.hidden = false;
         err.textContent = 'The host ended the room.';
       }, () => Player.flashNote('The host controls the film.'));
@@ -4625,6 +4878,25 @@
       }
     },
 
+    joining(on) {
+      const b = $('together-submit');
+      b.disabled = on;
+      b.textContent = on ? 'Joining…' : 'Join';
+    },
+    refuse(sentence) {
+      const e = $('together-refusal');
+      e.textContent = sentence;
+      e.hidden = false;
+    },
+    /** The viewer closed a room that is still playing: a way back in. */
+    offerRejoin() {
+      if (!this.live || !location.hash.startsWith('#/together/')) return;
+      $('together-note').textContent = 'You left the room.';
+      const b = $('together-rejoin');
+      b.hidden = false;
+      b.onclick = () => this.render(this.seg);
+    },
+
     bindJoin() {
       const form = $('together-join');
       if (form.dataset.bound) return;
@@ -4632,13 +4904,13 @@
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         const code = Together.normalizeCode($('together-code').value);
-        const err = $('together-error');
         if (!code) {
-          err.hidden = false;
-          err.textContent = 'A room code is four letters or numbers.';
+          this.refuse('A room code is four letters or numbers.');
           return;
         }
-        location.hash = '#/together/' + code;
+        // The same code again is a second try, which the address would not say.
+        if (location.hash === '#/together/' + code) this.render(code);
+        else location.hash = '#/together/' + code;
       });
     },
 
@@ -4892,7 +5164,12 @@
 
       // A queue arrives here with the player already open, and the 2022 Samsung
       // floor (Chromium 85, Decision 162) throws on showing an open dialog.
-      if (!$('player').open) $('player').showModal();
+      if (!$('player').open) {
+        $('player').showModal();
+        // One entry for the player, so Back closes it and stays on the page.
+        // A queue that moves on adds none.
+        if (!history.state?.player) history.pushState({ ...history.state, player: true }, '');
+      }
       // A room plays at the host's rate; a TV whose player cannot change rate
       // (Tizen: AWTV.fixedRate) never has a saved speed applied.
       video.playbackRate = (room || window.AWTV?.fixedRate) ? 1 : savedRate();
@@ -4993,7 +5270,12 @@
       grid.append(...rows.map(card));
       // A card is a link to its Detail page, so the player must get out of the
       // way when one is chosen.
-      grid.addEventListener('click', () => this.close());
+      grid.addEventListener('click', e => {
+        const a = e.target.closest('a');
+        if (!a) return;
+        e.preventDefault();
+        this.close().then(() => { location.hash = a.getAttribute('href'); });
+      });
 
       const again = document.createElement('button');
       again.type = 'button';
@@ -5219,8 +5501,11 @@
       show();
     },
 
+    /** Closes, and takes its history entry with it. Resolves once the entry
+     *  is gone, for a caller that goes somewhere next. */
     close() {
       const video = $('video');
+      const wasRoom = $('player').open && this.ctx?.room;
       this.moving = null;
       this.persist();
       if (this.ctx) syncNudge();
@@ -5237,6 +5522,12 @@
       video.removeAttribute('src');
       video.load();
       $('player').close();
+      if (wasRoom) TogetherView.offerRejoin();
+      if (!history.state?.player) return Promise.resolve();
+      return new Promise(resolve => {
+        addEventListener('popstate', () => resolve(), { once: true });
+        history.back();
+      });
     },
   };
 
@@ -5275,8 +5566,7 @@
     openTitle() {
       const id = Player.ctx?.id;
       if (!id) return;
-      Player.close();
-      location.hash = `#/item/${encodeURIComponent(id)}`;
+      Player.close().then(() => { location.hash = `#/item/${encodeURIComponent(id)}`; });
     },
     versions: id => Versions.list(id),
     copyLabel: v => Versions.label(v),
@@ -5302,6 +5592,18 @@
   async function boot() {
     $('player-close').onclick = () => Player.close();
     $('player').addEventListener('cancel', e => { e.preventDefault(); Player.close(); });
+    // Back with the player open closes it (its entry is the one just left).
+    addEventListener('popstate', () => {
+      if ($('player').open && !history.state?.player) Player.close();
+    });
+    // A reload left the player's mark on this entry and no player.
+    if (history.state?.player) history.replaceState({ ...history.state, player: false }, '');
+    Place.watch();
+    $('party-start').onclick = () => { Player.bless(); Party.press(); };
+    $('channels-create').onclick = () => ChannelsView.createDialog();
+    $('channels-arrange').onclick = () => ChannelsView.arrangeDialog();
+    // iOS Safari shows a pressed state only where something listens for touch.
+    document.addEventListener('touchstart', () => {}, { passive: true });
 
     // Playback speed (persisted) + Picture-in-Picture (Chrome and Safari APIs).
     $('player-rate').onchange = () => {
@@ -5357,7 +5659,7 @@
       };
     }
 
-    // Preferences (About → Preferences). Toggling re-renders Home rather than
+    // Preferences (Library; a television's Settings). Toggling re-renders Home rather than
     // waiting for a reload, so the effect of the switch is immediately visible
     // -- a setting whose result you cannot see is a setting you cannot trust.
     const autoBox = $('pref-autoplay');
@@ -5404,10 +5706,8 @@
       await Data.load();
     } catch (err) {
       $('boot').hidden = true;
-      const e = $('apperror');
-      e.textContent = `The catalog index couldn't load (${err.message}). ` +
-        'Check your connection and reload.';
-      e.hidden = false;
+      console.warn('[catalog]', err);
+      showFailure($('apperror'), "The catalog couldn't load.", () => location.reload());
       document.documentElement.dataset.catalog = 'failed';
       return;
     }

@@ -18,4 +18,10 @@ retired words.
 | Make a channel | **Create Channel**, on the page **Create a Channel** | New Channel |
 | Pick something for me | **Surprise Me** | Surprise me |
 
+## Types (every filter, link and form)
+
+Films, TV Shows, TV Specials, Silent, Animation, Shorts, Newsreels, Documentary, Ephemera,
+Commercials. The line above one film's title may use the singular (Silent film). Home's category
+tiles keep the names in `featured.json`. On the web one table holds them (`TYPES` in watch.js).
+
 "The copy on archive.org may have been removed" keeps its word: there it is the Archive's file.
