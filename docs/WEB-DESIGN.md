@@ -462,11 +462,15 @@ separate tool with its own conventions (CLAUDE.md) — these rules govern the
 
 **§5.9 A copy that fails is answered with another copy of the same film** (Decision 194, 2026-12-17). `CopyPlan` in watch.js is Swift's and Kotlin's rule on the same cases (`tools/test_web_copy_plan.mjs`): a lighter file of the same original, then another upload that runs as long (3%, 20 s at least), then the rest; four at most; never in a room or on a channel, never a reel or a trailer. It answers a film that would not start (the server answered, the file did not) and a picture this browser cannot decode (H.264 copies only). A film that stopped in the middle gets its own copy back first. What worked is kept two weeks (`aw.copyWorked`) and is what Play uses, after the viewer's own choice.
 
+**§5.10 The player's title overlay names the synopsis's source** (Decision 124), channels included: it is how the web answers "what is on". On a television the same two lines sit in the transport while paused.
+
 ## §6 Look
 
 - **§6.1 Dark theater canvas** (`#0A0A0A`), brand chrome per the shared
-  system: `--color-primary #FF5C35` for CTA/chrome only, `--color-accent
-  #0047FF` for links. Semantic category accents are reserved for content
+  system: `--color-primary #FF5C35` for CTA/chrome only, with
+  `--on-primary #0A0A0A` text (white on it is 3.07:1); `--color-accent #0047FF`
+  for fills only; `--color-link #7AA2FF` for links and focus rings (the accent
+  is 3.15:1 as text; `tools/test_web_contrast.py`). Semantic category accents are reserved for content
   meaning (Decision 013) — don't repurpose them as chrome.
 - **§6.2 Density from removing chrome**: cards are poster + two text lines,
   nothing else. System font stack; no webfonts (no build step, no FOUT).

@@ -232,7 +232,7 @@ def cmd_zip(args):
                 man[k.strip()] = v.strip()
     ver = {"version": f"{man.get('major_version','0')}.{man.get('minor_version','0')}.{int(man.get('build_version','0') or 0)}",
            "build_version": man.get("build_version"), "bytes": len(data),
-           "built_at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")}
+           "built_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     with open(os.path.join(os.path.dirname(out) or ".", "version.json"), "w", encoding="utf-8") as fh:
         json.dump(ver, fh, indent=1)
     print(f"wrote {out} ({len(data) // 1024} KB) version {ver['version']}")

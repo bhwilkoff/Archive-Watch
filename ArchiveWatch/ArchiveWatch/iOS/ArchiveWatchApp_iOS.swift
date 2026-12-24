@@ -17,7 +17,7 @@ struct ArchiveWatchApp: App {
     var body: some Scene {
         WindowGroup {
             // Each window owns its navigation (IPAD-DESIGN §9.2).
-            SceneRouterHost { RootView() }
+            SceneRouterHost { RootView().modifier(LibraryStoreWarning()) }
                 .environment(store)
                 .environment(account)
                 .preferredColorScheme(.dark)
@@ -95,9 +95,7 @@ struct ArchiveWatchApp: App {
                              UserChannel.self, ChannelArrangement.self, Tombstone.self, VideoClip.self,
                              DownloadedFilm.self])
         let config = ModelConfiguration(schema: schema, cloudKitDatabase: .none)
-        if let c = try? ModelContainer(for: schema, configurations: config) { return c }
-        let mem = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
-        return try! ModelContainer(for: schema, configurations: mem)
+        return LibraryStore.open(schema, [config])
     }
 }
 

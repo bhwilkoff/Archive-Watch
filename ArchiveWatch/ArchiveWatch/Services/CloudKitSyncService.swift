@@ -62,6 +62,10 @@ final class CloudKitSyncService {
         var recordID: CKRecord.ID { CKRecord.ID(recordName: rawValue) }
     }
 
+    private struct AccountUnavailable: LocalizedError {
+        var errorDescription: String? { "iCloud account unavailable on this device." }
+    }
+
     private var database: CKDatabase? {
         guard CloudSync.entitlementConfigured else { return nil }
         return CKContainer(identifier: CloudSync.containerID).privateCloudDatabase
@@ -144,6 +148,7 @@ final class CloudKitSyncService {
     /// (not signed in, quota, permission) and retrying can't help.
     private static func retryDelay(for error: Error, attempt: Int) -> TimeInterval? {
         let backoff = min(pow(2.0, Double(attempt)), 8)      // 2s, 4s, 8s
+        if error is AccountUnavailable || error is SyncPayload.Unreadable { return nil }
         guard let ck = error as? CKError else { return backoff }
         if let after = ck.retryAfterSeconds { return max(after, backoff) }
         switch ck.code {
@@ -159,43 +164,55 @@ final class CloudKitSyncService {
                              epoch: Int) async throws {
         do {
             let status = try await CKContainer(identifier: CloudSync.containerID).accountStatus()
-            guard status == .available else {
-                lastError = "iCloud account unavailable on this device."
-                return
-            }
+            guard status == .available else { throw AccountUnavailable() }
             var records: [Blob: CKRecord] = [:]
             for blob in Blob.allCases {
                 records[blob] = try await fetchOrNew(database, blob)
             }
+            // Read every record before changing anything: an unreadable one
+            // stops the sync with both copies as they were.
+            let cloudTombs: (entries: [TombstoneEntry], unread: [Any]) = try decode(records[.tombstones]!)
+            let cloudFavs: (entries: [FavoriteEntry], unread: [Any]) = try decode(records[.favorites]!)
+            let cloudLists: (entries: [PlaylistEntry], unread: [Any]) = try decode(records[.playlists]!)
+            let cloudProgress: (entries: [ProgressEntry], unread: [Any]) = try decode(records[.progress]!)
+            let cloudChannels: (entries: [ChannelEntry], unread: [Any]) = try decode(records[.channels]!)
+            let cloudOrder: (entries: [ChannelOrderEntry], unread: [Any]) = try decode(records[.channelOrder]!)
             // 1. Tombstones: merge cloud+local, apply to local data, learn
             //    which were cleared by a newer re-add.
-            var tombs = mergedTombstones(context, decode(records[.tombstones]!))
+            var tombs = mergedTombstones(context, cloudTombs.entries)
             tombs = applyTombstones(context, tombs)
             // 2. Data merges (tombstone-aware), updating local SwiftData.
-            let favs = mergeFavorites(context, decode(records[.favorites]!), tombs)
-            let lists = mergePlaylists(context, decode(records[.playlists]!), tombs)
-            let progress = mergeProgress(context, decode(records[.progress]!), tombs)
-            let channels = mergeChannels(context, decode(records[.channels]!), tombs)
-            let order = mergeChannelOrder(context, decode(records[.channelOrder]!))
+            let favs = mergeFavorites(context, cloudFavs.entries, tombs)
+            let lists = mergePlaylists(context, cloudLists.entries, tombs)
+            let progress = mergeProgress(context, cloudProgress.entries, tombs)
+            let channels = mergeChannels(context, cloudChannels.entries, tombs)
+            let order = mergeChannelOrder(context, cloudOrder.entries)
             try context.save()
             // A purge or a sign-out that landed while this sync was fetching
             // must not be undone by pushing the merged copy back.
             guard epoch == purgeEpoch, AccountStore.hasStoredSignIn else { return }
             // 3. Push the merged truth back.
-            try await save(database, records[.tombstones]!, encode(tombs))
-            try await save(database, records[.favorites]!, encode(favs))
-            try await save(database, records[.playlists]!, encode(lists))
-            try await save(database, records[.progress]!, encode(progress))
-            try await save(database, records[.channels]!, encode(channels))
-            try await save(database, records[.channelOrder]!, encode(order))
+            try await save(database, records[.tombstones]!,
+                           SyncPayload.encode(tombs, keeping: cloudTombs.unread))
+            try await save(database, records[.favorites]!,
+                           SyncPayload.encode(favs, keeping: cloudFavs.unread))
+            try await save(database, records[.playlists]!,
+                           SyncPayload.encode(lists, keeping: cloudLists.unread))
+            try await save(database, records[.progress]!,
+                           SyncPayload.encode(progress, keeping: cloudProgress.unread))
+            try await save(database, records[.channels]!,
+                           SyncPayload.encode(channels, keeping: cloudChannels.unread))
+            try await save(database, records[.channelOrder]!,
+                           SyncPayload.encode(order, keeping: cloudOrder.unread))
         } catch {
             throw error          // the retry loop in sync() decides what's transient
         }
     }
 
     /// Account deletion (App Review 5.1.1(v)): purge this user's sync records
-    /// from the CloudKit private database. Returns true on success — and also
-    /// when CloudKit isn't configured/available (nothing stored). Best-effort.
+    /// from the CloudKit private database. True only when nothing is left there
+    /// (or CloudKit isn't configured); the caller signs out only then, and
+    /// shows `lastError` otherwise.
     func deleteAllCloudData() async -> Bool {
         guard let database else { return true }
         isPurging = true
@@ -209,9 +226,13 @@ final class CloudKitSyncService {
         }
         do {
             let status = try await CKContainer(identifier: CloudSync.containerID).accountStatus()
-            guard status == .available else { return true }
-            _ = try await database.modifyRecords(
+            guard status == .available else { throw AccountUnavailable() }
+            // The call returns even when a record was refused: each result says.
+            let (_, deleted) = try await database.modifyRecords(
                 saving: [], deleting: Blob.allCases.map(\.recordID))
+            for result in deleted.values {
+                do { try result.get() } catch let e as CKError where e.code == .unknownItem { }
+            }
             // Legacy per-item records from the pre-rewrite design (only ever
             // reachable by query, which needs an index that may not exist) —
             // best-effort, never blocks the deletion completing.
@@ -241,23 +262,16 @@ final class CloudKitSyncService {
         }
     }
 
-    private func decode<T: Codable>(_ record: CKRecord) -> [T] {
-        guard let data = record["payload"] as? Data else { return [] }
-        let dec = JSONDecoder()
-        dec.dateDecodingStrategy = .secondsSince1970
-        return (try? dec.decode([T].self, from: data)) ?? []
-    }
-
-    private func encode<T: Codable>(_ entries: [T]) -> Data {
-        let enc = JSONEncoder()
-        enc.dateEncodingStrategy = .secondsSince1970
-        return (try? enc.encode(entries)) ?? Data("[]".utf8)
+    private func decode<T: Decodable>(_ record: CKRecord) throws -> (entries: [T], unread: [Any]) {
+        try SyncPayload.decode(record["payload"] as? Data)
     }
 
     private func save(_ db: CKDatabase, _ record: CKRecord, _ payload: Data) async throws {
         record["payload"] = payload as CKRecordValue
         record["modifiedAt"] = Date() as CKRecordValue
-        _ = try await db.modifyRecords(saving: [record], deleting: [], savePolicy: .allKeys)
+        let (saved, _) = try await db.modifyRecords(saving: [record], deleting: [], savePolicy: .allKeys)
+        // A record refused (a full iCloud, say) is in the results, not thrown.
+        for result in saved.values { _ = try result.get() }
     }
 
     // MARK: - Merges
@@ -400,24 +414,27 @@ final class CloudKitSyncService {
         for e in cloud {
             if let dead = tombByKey["wp:\(e.archiveID)"], dead >= e.lastWatchedAt { continue }
             if let existing = local[e.archiveID] {
+                let mineAt = existing.lastWatchedAt
                 if e.lastWatchedAt > existing.lastWatchedAt {
                     existing.positionSeconds = e.positionSeconds
                     if e.durationSeconds > 0 { existing.durationSeconds = e.durationSeconds }
                     existing.lastWatchedAt = e.lastWatchedAt
                 }
-                // HISTORY is a union, never last-writer-wins: two devices
-                // each know something true about the viewing record, and a
-                // merge must lose neither. Earliest first-watch, highest
-                // play count, completed-anywhere = completed-everywhere.
+                // HISTORY is a union: earliest first-watch, highest play
+                // count. Completed follows the newer record, so an un-mark
+                // made anywhere stays (`SyncPayload.mergedEverDone`).
                 if let cf = e.firstWatchedAt {
                     existing.firstWatchedAt = existing.firstWatchedAt.map { min($0, cf) } ?? cf
                 }
                 if let cp = e.playCount {
                     existing.playCount = max(existing.playCount ?? 0, cp)
                 }
-                if e.everCompleted == true, existing.everCompleted != true {
-                    existing.everCompleted = true
-                    existing.completedAt = e.completedAt ?? existing.completedAt
+                let done = SyncPayload.mergedEverDone(
+                    mine: existing.everCompleted, mineAt: mineAt,
+                    cloud: e.everCompleted, cloudAt: e.lastWatchedAt)
+                if done != existing.everCompleted {
+                    existing.everCompleted = done
+                    existing.completedAt = done == true ? (e.completedAt ?? existing.completedAt) : nil
                 }
                 merged[e.archiveID] = ProgressEntry(
                     archiveID: existing.archiveID, positionSeconds: existing.positionSeconds,

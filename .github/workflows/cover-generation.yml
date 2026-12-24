@@ -42,14 +42,20 @@ defaults:
     shell: bash
 
 jobs:
+  runner:
+    uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-apple-runner.yml@main
+
   covers:
     # Apple silicon: this job needs ffmpeg, and Homebrew has ready-made copies
-    # only there (Decision 193).
-    runs-on: macos-15
+    # only there (Decision 193). The label is the fleet's: hard-coded macos-15
+    # went four attempts without ever being given a runner (2026-12-23).
+    needs: runner
+    runs-on: ${{ needs.runner.outputs.label }}
     # No catalog-writers group: this job never mutates shared state.
     timeout-minutes: 330
     steps:
       - uses: actions/checkout@v5
+      - uses: bhwilkoff/UniversalAppTemplate/.github/actions/select-xcode@main
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'

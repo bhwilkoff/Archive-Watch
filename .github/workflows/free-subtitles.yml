@@ -83,7 +83,8 @@ jobs:
               echo "::error::Continuing would republish a partial set over every accumulated asset."
               exit 1
             fi
-            tar xzf subs.tar.gz && rm -f subs.tar.gz
+            tar xzf subs.tar.gz
+            rm -f subs.tar.gz
           fi
           COUNT=$(find subs -type f | wc -l | tr -d ' ')
           echo "existing subs files: $COUNT"

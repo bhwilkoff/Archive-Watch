@@ -66,13 +66,13 @@ struct SharedListView: View {
         ScrollView(.vertical, showsIndicators: false) {
             VStack(alignment: .leading, spacing: 24) {
                 Text("SHARED PLAYLIST")
-                    .font(.system(size: 20, weight: .heavy))
+                    .scaledFont(TVType.meta, weight: .heavy)
                     .tracking(2)
                     .foregroundStyle(.white.opacity(0.55))
 
                 HStack(spacing: 24) {
                     Text(shared.name)
-                        .font(.system(size: 48, weight: .heavy, design: .serif))
+                        .scaledFont(TVType.title, weight: .heavy, design: .serif)
                         .foregroundStyle(.white)
 
                     if !items.isEmpty {
@@ -97,7 +97,7 @@ struct SharedListView: View {
                         if added || alreadyHave {
                             Label(added ? "Added to your library" : "Already in your library",
                                   systemImage: "checkmark.circle.fill")
-                                .font(.system(size: 22, weight: .semibold))
+                                .scaledFont(TVType.meta, weight: .semibold)
                                 .foregroundStyle(.white.opacity(0.7))
                                 .padding(.horizontal, 24).padding(.vertical, 12)
                         } else {
@@ -121,6 +121,9 @@ struct SharedListView: View {
                 if items.isEmpty {
                     Text("None of these titles are in the catalog any more.")
                         .font(.title3).foregroundStyle(.white.opacity(0.5))
+                    // An empty page still needs somewhere for focus to go (tvOS-DESIGN 2.5).
+                    Button("Browse Movies") { router.tab = .browse }
+                        .primaryButton()
                 } else {
                     LazyVGrid(columns: cols, spacing: 36) {
                         ForEach(items) { item in

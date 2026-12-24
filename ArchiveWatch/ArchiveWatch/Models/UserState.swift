@@ -165,8 +165,8 @@ final class WatchProgress {
     /// abandoned at 92% reads as finished, and one seen elsewhere never
     /// registers at all. Since "watched" is now shown as a badge rather than a
     /// separate list (owner, 2026-08-17), the viewer needs a way to correct it,
-    /// so this is the same durable `everCompleted` flag the sync merges as a
-    /// union — never a second source of truth.
+    /// so this is the same durable `everCompleted` flag the sync carries, the
+    /// newer record winning — never a second source of truth.
     /// The durable watched state for one title (everCompleted OR >=95%).
     static func isWatched(archiveID: String, in ctx: ModelContext) -> Bool {
         let d = FetchDescriptor<WatchProgress>(

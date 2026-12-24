@@ -75,7 +75,7 @@ design doc: `docs/tvos-playbook.md`.
 ```css
 :root {
   --color-primary:    #FF5C35;  /* marquee orange (Feature Film + CTA) */
-  --color-accent:     #0047FF;  /* links, interactive */
+  --color-accent:     #0047FF;  /* fills; links on a dark canvas use --color-link (WEB-DESIGN 6.1) */
   --color-bg:         #FFFFFF;
   --color-text:       #0A0A0A;
   --color-border:     #E0E0E0;

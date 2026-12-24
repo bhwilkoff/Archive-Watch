@@ -348,6 +348,8 @@ html.tv .player-list { display: none; }   /* Player Options carries both; the tr
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
 .tv-tp-desc[hidden] { display: none; }
+.tv-tp-source { margin: 4px 0 0; font-size: var(--tv-caption, 22px); opacity: 0.7; }
+.tv-tp-source[hidden] { display: none; }
 
 /* SUBTITLES WE DRAW (§5.5): ten-foot type in a wide measure inside
  * title-safe, a dark box behind each line, lifted clear of the transport. */

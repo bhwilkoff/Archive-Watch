@@ -29,6 +29,25 @@ def swift(text):
     return out
 
 
+def tvos_only(text):
+    """The text with every line outside `#if os(tvOS)` blanked, so line numbers
+    hold. A file that opens without it can still carry a television view."""
+    out, stack = [], []
+    for line in text.split("\n"):
+        s = line.strip()
+        if s.startswith("#if "):
+            stack.append(s == "#if os(tvOS)")
+        elif s.startswith("#e") and stack:
+            if s == "#endif":
+                stack.pop()
+            else:
+                stack[-1] = s == "#elseif os(tvOS)"
+        out.append(line if any(stack) else "")
+    return "\n".join(out)
+
+
+assert swift(tvos_only("#if os(tvOS)\nText(a).scaledFont(20)\n#endif")) == [2]
+assert not swift(tvos_only("#if os(iOS)\nText(a).scaledFont(20)\n#endif"))
 assert kotlin("Text(a, fontSize = 18.sp)") and not kotlin("Text(a, fontSize = TvType.Body)")
 assert swift("Text(a)\n  .font(.system(size: 19, weight: .bold))") and swift("Text(a).scaledFont(17)")
 assert not swift("Image(systemName: a)\n  .font(.system(size: 30))") and not swift("Text(a).scaledFont(TVType.meta)")
@@ -36,8 +55,12 @@ bad, n = [], 0
 for folder, glob, check in ((KT, "*.kt", kotlin), (SW, "*.swift", swift)):
     for f in sorted(folder.glob(glob)):
         text = f.read_text()
-        if f.name in SKIP or (glob == "*.swift" and "os(tvOS)" not in text.split("\n")[0]):
+        if f.name in SKIP:
             continue
+        if glob == "*.swift":
+            if "os(tvOS)" not in text:
+                continue
+            text = tvos_only(text)
         n += 1
         bad += [f"{f.name}:{i}: {text.splitlines()[i - 1].strip()}" for i in check(text)]
 assert n > 35, f"only {n} files read"

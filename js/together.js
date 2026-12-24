@@ -54,6 +54,10 @@
   const POLL_FAST = 2.0;
   const POLL_IDLE = 10.0;
   const IDLE_AFTER = 60.0;
+  // Just joined: further out than this is seeked, not nudged (at 3% a second
+  // of drift takes half a minute to close).
+  const JOIN_TOLERANCE = 0.5;
+  const JOIN_SEEKS = 2;       // one to time a seek, one aimed ahead by it
 
   /** A PAUSED film does not advance. An elapsed-time formula that forgets to
    *  ask is the single easiest mistake here. */
@@ -182,6 +186,11 @@
     let seekLead = 0;
     let seekStartedAt = 0;
     const OWN_EVENT_MS = 1500;  // a pause/seek this soon after ours is ours
+    // THE JOIN lands behind by however long the film took to load and seek.
+    // Under SEEK_THRESHOLD that was left to the nudge, so a guest ran up to
+    // 2 s late for up to a minute (measured 2026-12-23: 1.1 s, still 0.83
+    // behind 12 s later).
+    let joinSeeks = JOIN_SEEKS;
 
     async function tick() {
       if (stopped) return;
@@ -189,7 +198,14 @@
       try {
         const state = await client.poll();
         hostRate = state.rate || 1;
-        apply(correction(video.currentTime, video.paused, state, client.serverNow()));
+        const now = client.serverNow();
+        let c = correction(video.currentTime, video.paused, state, now);
+        if (joinSeeks && !video.paused && !video.seeking && video.readyState >= 3) {
+          const to = expectedPosition(state, now);
+          if (Math.abs(to - video.currentTime) <= JOIN_TOLERANCE) joinSeeks = 0;
+          else { c = { kind: 'seek', to }; joinSeeks--; }
+        }
+        apply(c);
       } catch (e) {
         if (String(e.message).includes('ended')) { stopped = true; onEnded && onEnded(); return; }
         // A poll that failed is a poll, not a reason to stop a film.

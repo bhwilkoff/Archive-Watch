@@ -16,7 +16,7 @@ import Foundation
 /// produces, because a link made on an Apple TV is opened in someone else's
 /// browser. Raw DEFLATE is the codec precisely because every platform here
 /// already has it: `COMPRESSION_ZLIB` is raw deflate (see
-/// `CatalogRefreshService`, which inflates the catalogue with it) and Android
+/// `RawInflate`, which unpacks the catalogue with it) and Android
 /// has `Deflater(level, nowrap: true)`.
 ///
 /// A `0` PREFIX MEANS UNCOMPRESSED, and it exists for Roku. BrightScript has

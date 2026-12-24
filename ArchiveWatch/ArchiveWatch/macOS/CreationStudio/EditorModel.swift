@@ -78,12 +78,8 @@ final class EditorModel {
         for id in ids {
             switch kindOf(id) {
             case .overlay: project.timeline.textOverlays.removeAll { $0.id == id }
-            case .audio:
-                if let i = audioIndex(id) {
-                    try? FileManager.default.removeItem(at: ProjectMediaCache.directory
-                        .appendingPathComponent(project.timeline.audioClips[i].fileName))
-                    project.timeline.audioClips.remove(at: i)
-                }
+            // The file stays: undo brings the clip back, and it has to play.
+            case .audio: project.timeline.audioClips.removeAll { $0.id == id }
             case .clip: project.timeline.clips.removeAll { $0.id == id }
             case .none: break
             }
@@ -1592,8 +1588,6 @@ final class EditorModel {
     }
     func removeAudio(_ id: UUID) {
         guard let i = audioIndex(id) else { return }
-        let clip = project.timeline.audioClips[i]
-        try? FileManager.default.removeItem(at: ProjectMediaCache.directory.appendingPathComponent(clip.fileName))
         checkpoint("Delete Audio")
         project.timeline.audioClips.remove(at: i)
         if selectedAudioID == id { selection = .none }

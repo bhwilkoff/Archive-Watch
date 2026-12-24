@@ -284,6 +284,8 @@ overlay names the channel above the program. Up no longer opens Player Options
 there, so a held **Select** opens it (the Android TV long-press), as **Menu**
 does everywhere. A channel's options offer no skip and no autoplay: the
 programs keep the one clock (Decision 144).
+The overlay also says what is on: the program's synopsis under its title, then
+the synopsis's source (Decision 124), never the channel's name a second time.
 
 **5.3 Title + description overlay** appears and disappears **with** the transport
 controls, per Decision 037. It is non-interactive and never blocks the controls.

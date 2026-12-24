@@ -72,12 +72,22 @@ window.AWCloudKitSync = (() => {
 
   // --- payload codecs: CloudKit BYTES are base64; the apps write JSON with
   // dates as SECONDS since 1970 (Swift .secondsSince1970).
-  const dec = (rec) => {
+  const raw = (rec) => {
     const b64 = rec?.fields?.payload?.value;
     if (!b64) return [];
-    try { return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0)))); }
-    catch { return []; }
+    let list = null;
+    try { list = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0)))); }
+    catch { /* reported below */ }
+    // Read as empty, the cloud copy would be written over with this browser's.
+    if (!Array.isArray(list)) throw new Error('Some synced data could not be read, so nothing was changed.');
+    return list;
   };
+  // What names an entry. One without it is left out of the merge and written
+  // back as it was found.
+  const KEY = { favorites: 'archiveID', playlists: 'id', channels: 'id',
+                progress: 'archiveID', tombstones: 'key' };
+  const readable = (name) => (e) => !KEY[name] || typeof e?.[KEY[name]] === 'string';
+  const dec = (rec) => (rec ? raw(rec).filter(readable(rec.recordName)) : []);
   // In chunks: spreading a long history into one fromCharCode call passes
   // every byte as an argument, and past the engine's limit it throws.
   const enc = (arr) => {
@@ -117,7 +127,7 @@ window.AWCloudKitSync = (() => {
       progress: dec(by.progress).map(p => ({
         id: p.archiveID, position: p.positionSeconds, duration: p.durationSeconds,
         at: ms(p.lastWatchedAt), firstAt: ms(p.firstWatchedAt), plays: p.playCount || 1,
-        everDone: !!p.everCompleted,
+        ...(typeof p.everCompleted === 'boolean' ? { everDone: p.everCompleted } : {}),
       })),
       // Apple keys are "fav:<id>" / "pl:<id>" / "ch:<id>" / "wp:<id>"; the
       // blob carries kind + id. "wp" is a title removed from history.
@@ -130,11 +140,20 @@ window.AWCloudKitSync = (() => {
 
   function fromBlob(blob, prior) {
     const by = Object.fromEntries(prior.map(r => [r.recordName, r]));
+    // The apps keep fields this page does not (a progress row's series, episode
+    // title and completion date): each entry is written over its cloud copy.
+    const over = (name, arr) => {
+      const was = by[name] ? raw(by[name]) : [];
+      if (!KEY[name]) return arr;
+      const known = new Map(was.filter(readable(name)).map(e => [e[KEY[name]], e]));
+      return [...arr.map(e => ({ ...known.get(e[KEY[name]]), ...e })),
+              ...was.filter(e => !readable(name)(e))];
+    };
     const rec = (name, arr) => ({
       recordName: name,
       recordType: 'AWSync',
       ...(by[name]?.recordChangeTag ? { recordChangeTag: by[name].recordChangeTag } : {}),
-      fields: { payload: { value: enc(arr) }, modifiedAt: { value: Date.now() } },
+      fields: { payload: { value: enc(over(name, arr)) }, modifiedAt: { value: Date.now() } },
     });
     return [
       rec('favorites', blob.favorites.map(f => ({ archiveID: f.id, addedAt: sec(f.addedAt) }))),
@@ -158,7 +177,8 @@ window.AWCloudKitSync = (() => {
       rec('progress', blob.progress.map(p => ({
         archiveID: p.id, positionSeconds: p.position, durationSeconds: p.duration,
         lastWatchedAt: sec(p.at), firstWatchedAt: sec(p.firstAt), playCount: p.plays || 1,
-        everCompleted: !!p.everDone,
+        everCompleted: p.everDone,
+        ...(p.everDone === false ? { completedAt: undefined } : {}),
       }))),
       rec('tombstones', blob.tombstones.map(t => ({ key: t.kind + ':' + t.id, deletedAt: sec(t.at) }))),
     ];

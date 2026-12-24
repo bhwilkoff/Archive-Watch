@@ -835,6 +835,11 @@ idiom §1 says not to port.
   reason); **Controls ▸ Previous / Next Channel ⇧⌘↑ / ⇧⌘↓** carry the same
   verbs, since §B14 keeps bare keys out of the menu bar (the pattern of
   Previous / Next Episode ⇧⌘← / ⇧⌘→).
+- **What's On** (a viewer, 2026-11-14: "a short info description of what is
+  currently playing"): a toolbar `info.circle` button and **Controls ▸ What's On
+  ⌘I** open a popover with the program's title, synopsis, and source
+  (Decision 124). Disabled when the program has no synopsis. The popover hangs
+  from the toolbar, so nothing is drawn over the picture until it is asked for.
 - A change joins the program where it is now (`GuideChannel.surf`, shared
   with iPad and Apple TV). Party Play and Cartoons are not channels: they keep
   their own players and do not surf.

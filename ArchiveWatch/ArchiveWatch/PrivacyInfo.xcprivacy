@@ -2,10 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
   Privacy manifest. Archive Watch has no accounts and no analytics
-  (Decision 009): nothing is collected, nothing is tracked. The only
-  required-reason API in use is UserDefaults, for the local mature-content
-  preference (Decision 012) and watch progress — reason CA92.1, data
-  accessible only to the app itself.
+  (Decision 009): nothing is collected, nothing is tracked. The
+  required-reason APIs, each used on the device only:
+    UserDefaults CA92.1: settings and watch progress, the app's own.
+    Disk space 85F4.1 (shown beside a download) and E174.1 (checked before writing).
+    File timestamp C617.1: the app's own cache files.
+    System boot time 35F9.1: elapsed time in the schedule and live streaming.
 -->
 <plist version="1.0">
 <dict>
@@ -17,6 +19,31 @@
     <array/>
     <key>NSPrivacyAccessedAPITypes</key>
     <array>
+        <dict>
+            <key>NSPrivacyAccessedAPIType</key>
+            <string>NSPrivacyAccessedAPICategoryDiskSpace</string>
+            <key>NSPrivacyAccessedAPITypeReasons</key>
+            <array>
+                <string>85F4.1</string>
+                <string>E174.1</string>
+            </array>
+        </dict>
+        <dict>
+            <key>NSPrivacyAccessedAPIType</key>
+            <string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+            <key>NSPrivacyAccessedAPITypeReasons</key>
+            <array>
+                <string>C617.1</string>
+            </array>
+        </dict>
+        <dict>
+            <key>NSPrivacyAccessedAPIType</key>
+            <string>NSPrivacyAccessedAPICategorySystemBootTime</string>
+            <key>NSPrivacyAccessedAPITypeReasons</key>
+            <array>
+                <string>35F9.1</string>
+            </array>
+        </dict>
         <dict>
             <key>NSPrivacyAccessedAPIType</key>
             <string>NSPrivacyAccessedAPICategoryUserDefaults</string>

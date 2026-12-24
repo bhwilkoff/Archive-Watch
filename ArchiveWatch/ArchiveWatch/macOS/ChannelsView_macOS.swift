@@ -417,7 +417,8 @@ struct ChannelWindowPlayer: View {
     let weave: ([Catalog.Item]) -> [Catalog.Item]
     @State private var index: Int
     @State private var lineup: ChannelLineup
-    @State private var program = ""
+    @State private var program: Catalog.Item?
+    @State private var showInfo = false
 
     init(tune: ChannelTuneIn) {
         channels = tune.channels
@@ -429,10 +430,10 @@ struct ChannelWindowPlayer: View {
     var body: some View {
         NavigationStack {
             ChannelPlayer(lineup: lineup.items, startOffset: lineup.startOffset,
-                          ownChrome: false, onNowTitle: { program = $0 })
+                          ownChrome: false, onNow: { program = $0 })
                 .id(lineup.id)
                 .navigationTitle(channels[index].title)
-                .navigationSubtitle(program)
+                .navigationSubtitle(program?.title ?? "")
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { router.nowPlayingChannel = nil } label: { Image(systemName: "xmark") }
@@ -450,11 +451,19 @@ struct ChannelWindowPlayer: View {
                             .help("Next Channel (↓)")
                         }
                     }
+                    ToolbarItem {
+                        Button { showInfo.toggle() } label: { Label("What's On", systemImage: "info.circle") }
+                            .help("What's On (⌘I)")
+                            .disabled(program?.displaySynopsis == nil)
+                            .popover(isPresented: $showInfo, arrowEdge: .bottom) { whatsOn }
+                    }
                 }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(ArrowKeyMonitor { surf($0) })
-        .focusedSceneValue(\.channelSurfing, ChannelSurfing(previous: { surf(-1) }, next: { surf(1) }))
+        .focusedSceneValue(\.channelSurfing, ChannelSurfing(
+            previous: { surf(-1) }, next: { surf(1) },
+            whatsOn: program?.displaySynopsis == nil ? nil : { showInfo.toggle() }))
         #if DEBUG
         .task {
             let n = Int(ProcessInfo.processInfo.environment["AW_SURF"] ?? "") ?? 0
@@ -466,10 +475,29 @@ struct ChannelWindowPlayer: View {
         #endif
     }
 
+    /// What is on (§B8b): the program's synopsis and where it came from.
+    @ViewBuilder private var whatsOn: some View {
+        if let program, let text = program.displaySynopsis {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(program.title).font(.headline)
+                ScrollView {
+                    Text(text).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .frame(maxHeight: 220)
+                .fixedSize(horizontal: false, vertical: true)
+                if let source = program.synopsisProvenance {
+                    Text(source).font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            .padding()
+            .frame(width: 340)
+        }
+    }
+
     private func surf(_ step: Int) {
         guard let hop = GuideChannel.surf(channels, from: index, step: step) else { return }
         index = hop.index
-        program = hop.programs.first?.title ?? ""
+        program = hop.programs.first
         lineup = ChannelLineup(items: weave(hop.programs), startOffset: hop.offset,
                                channelID: channels[hop.index].id)
     }

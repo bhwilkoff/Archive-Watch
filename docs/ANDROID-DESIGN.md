@@ -171,6 +171,11 @@ year has turned. Measured on a Google TV with a release build: 8.6 s to Home bef
 **"Something wrong with this film?"** (2026-09-26, from the Orphaned Films research): a quiet way to report a wrong match, synopsis, a film that will not play, or a rights question. It opens a pre-filled GitHub issue form (`.github/ISSUE_TEMPLATE/film-problem.yml`) carrying only the film id and where it was seen — nothing is sent until the viewer submits it, and it needs no server. Phones, tablets, Mac and web open the form; a television shows it as a QR code for the phone. Never a primary control: a menu item or a closing link.
 
 
+- **§4.6j What is on, from a channel's player** (iOS-DESIGN §2.5d): on a phone
+  a tap on the channel name in the ▲/▼ capsule shows the program's synopsis and
+  its source (Decision 124) under it, holds the controls 15 seconds, and closes
+  with them or with a tap on the card. A program with no synopsis leaves the
+  name inert. A television shows both in the title overlay (TV-DESIGN §5.2a).
 - **§4.6 Channels is a proportional EPG grid** (2026-06-12): sticky ruler
   (LazyColumn stickyHeader), fixed rail, custom Layout placing blocks by
   minute offset × px-per-minute on a 120/180-min window (compact/expanded),
