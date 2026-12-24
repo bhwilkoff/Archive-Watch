@@ -61,6 +61,10 @@ if YEAR == 1931:
         check("hidden until the day, promised for it", tmdb in ready, name)
 term = [{"t": "A", "y": 1932, "term": 1931, "r": "R1", "reg": ""}, {"t": "B", "y": 1931, "term": 1930, "r": "R2", "reg": ""}]
 check("the term's year decides, not the entry's date", [r["t"] for r in L.renewals(term, 1931)] == ["A"])
+# A person who corrects an entry's year must not be outvoted by the scan's reading of it.
+scan = [{"t": "A", "y": 1931, "r": "R1", "reg": "L1"}, {"t": "B", "y": 1931, "r": "R1", "reg": "L2"}]
+read = [{"t": "A", "y": 1932, "r": "R1", "reg": "L1"}]
+check("a read row replaces the scan's row", [r["t"] for r in L.renewals(L.merged(read, scan), 1931)] == ["B"])
 with tempfile.TemporaryDirectory() as td:
     copy = {"archiveID": "untagged", "title": "The Spider", "year": YEAR, "excluded": True, "playbackVerified": True,
             "strictVerified": True, "fileRuntimeSeconds": 3564, "contentType": "feature-film",

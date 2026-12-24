@@ -71,6 +71,15 @@ def term_year(row):
     return row.get("term") or row.get("y")
 
 
+def merged(read, scanned):
+    """Both tables, without the scan's row for an entry a person read: the reading
+    may give it another year."""
+    def entry(r):
+        return r["r"], title_key(r["t"])
+    done = {entry(r) for r in read}
+    return read + [r for r in scanned if entry(r) not in done]
+
+
 def renewals(rows, year):
     """This year's renewals, one row per work. A date OCR could not read ("yr") is
     accepted when its registration number falls among the numbers of that year; a
@@ -260,9 +269,8 @@ def main():
             details[i] = api.get(f"/movie/{i}", append_to_response="credits,external_ids")
         return details[i]
 
-    # A row a person read answers before the OCR's reading of the same entry.
-    rows = json.loads((EDITORIAL / "cce_renewals_by_hand.json").read_text())["rows"]
-    rows += json.loads((EDITORIAL / "cce_renewals.json").read_text())
+    rows = merged(json.loads((EDITORIAL / "cce_renewals_by_hand.json").read_text())["rows"],
+                  json.loads((EDITORIAL / "cce_renewals.json").read_text()))
     for r in renewals(rows, args.year):
         mine.setdefault(r["r"], r)
         t = lists["title_fixes"].get(r["t"]) or record_title(r["t"])
