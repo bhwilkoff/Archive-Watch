@@ -3799,7 +3799,7 @@
         row.className = 'arrange-row';
         const name = document.createElement('span');
         name.className = 'channel-order-name';
-        name.textContent = `${ch.title} — nothing to play`;
+        name.textContent = `${ch.title} (nothing to play)`;
         const remove = document.createElement('button');
         remove.type = 'button';
         remove.className = 'btn-ghost';

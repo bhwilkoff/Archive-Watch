@@ -151,7 +151,7 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
         if (failed) {
             // Asking again cannot bring back a title the catalog does not hold.
             TvMessage(
-                "This title isn't in the catalog anymore — it may have moved.",
+                "This title isn't in the catalog anymore. It may have moved.",
                 actionLabel = "Search",
             ) { nav.stack.clear(); nav.tab = Tab.Search }
         } else {
