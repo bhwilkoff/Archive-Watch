@@ -25,5 +25,11 @@ for f in ("index.html", "watch.js", "tv.js"):
     for n, l in enumerate((ROOT / f).read_text(errors="replace").splitlines(), 1):
         if not l.strip().startswith(("//", "*", "/*")):
             bad += [f"{f}:{n} {m.group(1)}" for m in WEB.finditer(l)]
+# A switch shows whether it is off; and "copy" for a version, inside a longer sentence.
+UNSAID = re.compile(r'"[^"\n]*(Off by default|only copy|chooses the copy|other copies|different copy|change the copy|No copy of)[^"\n]*"')
+assert UNSAID.search('Text("Off by default — adult")') and not UNSAID.search('// Off by default so it never ships')
+bad += [f"{p.relative_to(ROOT)}:{n} {m.group(1)}" for d, g in (("ArchiveWatch/ArchiveWatch", "*.swift"), ("roku/components", "*.brs"))
+        for p in (ROOT / d).rglob(g) for n, l in enumerate(p.read_text(errors="replace").splitlines(), 1)
+        if not l.strip().startswith(("//", "*", "/*", "'")) for m in UNSAID.finditer(l)]
 print("\n".join("FAIL " + b for b in bad) or "names: PASS")
 sys.exit(bool(bad))

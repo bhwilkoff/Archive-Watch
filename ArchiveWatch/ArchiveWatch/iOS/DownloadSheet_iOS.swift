@@ -174,7 +174,7 @@ struct DownloadSheet: View {
                     Button { start(nil) } label: {
                         Label("Download the Default Version", systemImage: "arrow.down.circle")
                     }
-                    Text("The list of other copies could not be loaded.")
+                    Text("The list of other versions could not be loaded.")
                         .font(.caption).foregroundStyle(.secondary)
                 } else {
                     Label("This title has no downloadable file.",

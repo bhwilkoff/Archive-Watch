@@ -2629,7 +2629,7 @@ struct StudioDestinationSection: View {
                     }
                     if let chosen = chosenScheduled, let copy = chosen.copy,
                        let playing = studio.surfaceCopyPath, playing != copy {
-                        Text("The Studio is playing a different copy of this film from the one scheduled.")
+                        Text("The Studio is playing a different version of this film from the one scheduled.")
                             .font(.caption2).foregroundStyle(.orange)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -2959,7 +2959,7 @@ struct StudioVersionMenu: View {
         .menuStyle(.borderlessButton)
         .fixedSize()
         .disabled(studio.isLive)
-        .help(studio.isLive ? "End the preview to change the copy" : "")
+        .help(studio.isLive ? "End the preview to change the version" : "")
         .task(id: film.archiveID) {
             chosenName = ArchiveVersions.chosenName(for: film.archiveID)
             loading = true

@@ -329,7 +329,7 @@ end sub
 sub giveUp()
     print "AWCOPY nothing left after "; m.tried.Count()
     m.src = ""
-    m.top.failed = "No copy of this film on archive.org would play. Try again later."
+    m.top.failed = "No version of this film on archive.org would play. Try again later."
 end sub
 
 sub dropRescue()
