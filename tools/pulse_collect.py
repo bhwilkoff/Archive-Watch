@@ -362,7 +362,7 @@ def play_vitals(state):
         state["health"]["playVitalsNote"] = "; ".join(notes)
     if errs and not got:
         raise RuntimeError("; ".join(errs))
-    return (", ".join(f"{k}={v}" for k, v in got.items() if not k.endswith("Days"))
+    return (", ".join(f"{k}={v}" for k, v in got.items() if not k.endswith(("Days", "ByBuild")))
             or "; ".join(notes) or "no data yet")
 
 
@@ -501,7 +501,9 @@ def our_line(text):
     An ANR report carries every thread, and only the MAIN one is what stopped
     answering. Read across all of them, a network thread's interceptor was
     published as the cause of ANRs whose main thread was idle."""
-    main = re.search(r'^"main".*?(?=\n[ \t]*\n|\Z)', text, re.M | re.S)
+    # The first thread listed is the main one, and it is not always called "main":
+    # some reports name it by the tail of the package, "rchivewatch.app".
+    main = re.search(r'^"[^\n]*?" [^\n]*tid=.*?(?=\n[ \t]*\n|\Z)', text, re.M | re.S)
     lines = (main.group(0) if main else text).splitlines()
     head = next((ln.strip() for ln in lines if ln.strip().startswith("Exception ")), None)
     mine = next((ln.strip() for ln in lines if "app.archivewatch" in ln), None)

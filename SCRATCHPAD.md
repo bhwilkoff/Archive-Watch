@@ -791,7 +791,7 @@ keep serving it.
 - Fixed, ships with the next Android version: TV Home no longer recomposes whole on each remote step
   (Decision 202). Fixed now: Pulse names a cluster from the main thread and publishes the rate per build.
 - Open: the largest cluster's main thread is idle. Catalog download and inflate can still run under a viewer
-  (in 4 sampled reports, builds 70 and 73). `pairip` license check (1 report) is Play's automatic protection.
+  (in 4 sampled reports, all build 73). `pairip` license check (1 report) is Play's automatic protection.
 
 ### 2026-12-24 — A page for the films arriving January 1
 

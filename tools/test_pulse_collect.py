@@ -436,6 +436,8 @@ print("\nan ANR cluster is named from the thread that stopped answering")
 _anr = ('"main" tid=1 Native\n  at android.os.MessageQueue.nativePollOnce (Native method)\n\n'
         '"DefaultDispatcher-worker-2" tid=19\n  at app.archivewatch.android.app.AppContainer.intercept (AppContainer.java:1399)\n')
 check("an idle main thread names none of our code", P.our_line(_anr), "")
+check("a main thread under another name is still the one read",
+      P.our_line(_anr.replace('"main"', '"rchivewatch.app"')), "")
 check("a busy one names its own frame", P.our_line('"main" tid=1\n  at app.archivewatch.android.MainActivity.onCreate (MainActivity.kt:34)\n'),
       "at app.archivewatch.android.MainActivity.onCreate (MainActivity.kt:34)")
 check("a crash's plain stack still reads", P.our_line("Exception java.lang.IllegalStateException:\n  at app.archivewatch.android.ui.Nav.push (Nav.kt:1)"),
