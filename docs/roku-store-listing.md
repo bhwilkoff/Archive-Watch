@@ -121,7 +121,27 @@ python3 tools/roku.py shot store_1_home        # after arrowing into the shelves
 # (memory: app_icon_photographic_only — that still IS the icon)
 ```
 
-## Release notes (1.0.83, packaged 2026-12-17, not uploaded)
+## Release notes (1.0.84, packaged 2026-12-25, not uploaded)
+
+Replaces 1.0.83. Paste these into the Schedule publishing dialog; they cover everything since 1.0.82, the published version.
+
+- Fixes a crash when pressing Favorite on a title that did not load.
+- Fixes crashes while rows of posters were loading.
+- Filters and sorting on Movies, TV, collections and Search.
+- Movies and TV now hold every title.
+- A show's page leads with Play, at your episode.
+- If a film will not play, another version of it is tried.
+- Channels now show what the current program is about.
+- The same film twice in a row now plays twice.
+- The app no longer says something was saved when it was not.
+- Cartoon Mode has every character and a Play All button.
+- A new Public Domain Day page.
+- With no network, each page says so and fills in when it returns.
+- Fixes a crash when leaving a cartoon.
+
+Test parameters are unchanged: `contentId=TheGeneral720p1926`, `mediaType=movie`.
+
+## Release notes (1.0.83, scheduled for January 5, 2027; lacks the 1.0.82 crash fixes)
 
 What changed, for Roku's reviewers and the store's "What's new":
 
