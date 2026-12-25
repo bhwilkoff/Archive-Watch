@@ -4945,15 +4945,20 @@
           } catch { /* said below */ }
         }
       }
+      if (serial !== this.serial) return;      // left while the film was looked up
       if (!url) {
         err.hidden = false;
         err.textContent = 'That film has no playable copy on this site.';
         return;
       }
+      // Live before the player opens: its close offers Rejoin, and it can be
+      // closed while play() is still waiting on the file.
+      this.live = true;
       await Player.start({ id, title: row[1], url, persist: false, room: true,
                            startAt: Together.expectedPosition(state, client.serverNow()) });
+      // Left (or left and rejoined) while it started: nothing to follow.
+      if (serial !== this.serial || !$('player').open) return;
       const video = $('video');
-      this.live = true;
       if (video) this.session = Together.follow(video, client, () => {
         this.live = false;
         err.hidden = false;
@@ -5004,6 +5009,7 @@
     },
 
     stop() {
+      this.serial++;      // a join still on its way is abandoned too
       if (this.session) { this.session.stop(); this.session = null; }
     },
   };
@@ -5279,28 +5285,8 @@
       // (Tizen: AWTV.fixedRate) never has a saved speed applied.
       video.playbackRate = (room || window.AWTV?.fixedRate) ? 1 : savedRate();
       if (!$('player-rate').hidden) $('player-rate').value = String(video.playbackRate);
-      try { await video.play(); } catch { /* user gesture rules; controls remain */ }
-
-      // Lock-screen / media-key controls (the MediaSession parity row).
-      if ('mediaSession' in navigator) {
-        navigator.mediaSession.metadata = new MediaMetadata({
-          title, artist: 'Archive Watch',
-        });
-        navigator.mediaSession.setActionHandler('play', () => video.play());
-        navigator.mediaSession.setActionHandler('pause', () => video.pause());
-        navigator.mediaSession.setActionHandler('seekbackward',
-          () => { video.currentTime = Math.max(0, video.currentTime - 10); });
-        navigator.mediaSession.setActionHandler('seekforward',
-          () => { video.currentTime += 10; });
-        // The hardware next/previous keys take the SAME verbs as the TV's
-        // remote: a lineup stays muted and stays a lineup, a channel changes
-        // channel rather than skipping its own schedule.
-        const stepper = d => (channel ? () => ChannelsView.surf(d)
-          : (window.AWPlayer.canStep(d) ? () => window.AWPlayer.step(d) : null));
-        navigator.mediaSession.setActionHandler('nexttrack', stepper(1));
-        navigator.mediaSession.setActionHandler('previoustrack', stepper(-1));
-      }
-
+      // Armed BEFORE play(): on a file that never loads, play() never settles, and
+      // the first film of a visit then had nothing to reset it.
       clearInterval(this.saveTimer);
       this.saveTimer = setInterval(() => this.persist(), 10000);
       // A WEDGED ELEMENT FIRES NOTHING. Recovery used to run only on `waiting`,
@@ -5310,6 +5296,9 @@
       clearInterval(this.watchdog);
       this.lastMovedAt = Date.now();
       this.lastSeen = -1;
+      // Each reset of a film waits twice as long as the last (12, 24, 48 s), so
+      // a slow storage node gets to answer instead of being restarted for ever.
+      let patience = 12000;
       this.watchdog = setInterval(() => {
         if (!this.ctx || video.paused || video.ended || !$('player').open) return;
         if (video.currentTime !== this.lastSeen) {
@@ -5317,8 +5306,9 @@
           this.lastMovedAt = Date.now();
           return;
         }
-        if (Date.now() - this.lastMovedAt > 12000 && video.readyState < 3) {
+        if (Date.now() - this.lastMovedAt > patience && video.readyState < 3) {
           this.lastMovedAt = Date.now();
+          patience = Math.min(patience * 2, 48000);
           this.recover('stall');
         }
       }, 3000);
@@ -5349,6 +5339,28 @@
         // the player asks instead of deciding (CLAUDE.md's four-question test).
         if (!this.showEndCard()) this.close();
       };
+      try { await video.play(); } catch { /* user gesture rules; controls remain */ }
+
+      // Lock-screen / media-key controls (the MediaSession parity row).
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title, artist: 'Archive Watch',
+        });
+        navigator.mediaSession.setActionHandler('play', () => video.play());
+        navigator.mediaSession.setActionHandler('pause', () => video.pause());
+        navigator.mediaSession.setActionHandler('seekbackward',
+          () => { video.currentTime = Math.max(0, video.currentTime - 10); });
+        navigator.mediaSession.setActionHandler('seekforward',
+          () => { video.currentTime += 10; });
+        // The hardware next/previous keys take the SAME verbs as the TV's
+        // remote: a lineup stays muted and stays a lineup, a channel changes
+        // channel rather than skipping its own schedule.
+        const stepper = d => (channel ? () => ChannelsView.surf(d)
+          : (window.AWPlayer.canStep(d) ? () => window.AWPlayer.step(d) : null));
+        navigator.mediaSession.setActionHandler('nexttrack', stepper(1));
+        navigator.mediaSession.setActionHandler('previoustrack', stepper(-1));
+      }
+
     },
 
 
@@ -5546,7 +5558,8 @@
       video.src = src;
       video.load();
       this.seekWhenLoaded(t);
-      video.play().catch(() => {
+      video.play().catch((err) => {
+        if (err.name === 'AbortError') return;      // another load replaced this one
         const e = $('player-error');
         e.textContent = `Playback ${kind === 'stall' ? 'stalled' : 'failed'} — ` +
           'tap play to retry, or try again in a moment.';

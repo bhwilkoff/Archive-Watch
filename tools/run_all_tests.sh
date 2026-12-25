@@ -38,6 +38,13 @@ for t in "${files[@]}"; do
     fi
   else
     rc=$?; fail=$((fail + 1)); echo "::error file=$t::$t failed (exit $rc)"; echo "$out" | tail -25
+    # The checks that failed, by name, however far above the last lines they were.
+    named=$(grep -E '^ *(FAIL|ERROR)' <<<"$out")
+    if [ -n "$named" ]; then
+      echo "Failed checks in $t:"; echo "$named"
+      # One annotation a file: GitHub shows only ten a step.
+      echo "::error file=$t::$(head -10 <<<"$named" | tr '\n' ';')"
+    fi
   fi
 done
 echo "$1 tests: $((n - fail))/$n passed"

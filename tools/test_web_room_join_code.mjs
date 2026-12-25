@@ -14,13 +14,23 @@
 // Library -> "Join a room" -> the code field; a MISHEARD, lower-case code
 // ("cal1"-style) must still join and play; a wrong-length code is refused
 // with a sentence; control: a bare #/together/<code> link also joins.
-// Always ends the room. Silent: --mute-audio.
-import { spawn } from "node:child_process";
-const FILM = process.argv[2] || "that-certain-thing-1928";
-const SITE = process.argv[3] || "https://archivewatch.org/";
-const WORKER = "https://archivewatch-pulse.benwilkoff.workers.dev/together";
+// Silent: --mute-audio.
+//
+// The site under test is this checkout, served with its service worker. The
+// room Worker is answered inside the page and the film is a generated clip:
+// driving archivewatch.org tested the deployed site, so a change passed its
+// pull request and failed on main (#73). The Worker itself is held by
+// test_together_worker.mjs and test_together_live.mjs.
+//
+//   node tools/test_web_room_join_code.mjs
+import { spawn, execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+const FILM = "that-certain-thing-1928";
+const SITE_PORT = 18793, PORT = 9334;
+const SITE = `http://127.0.0.1:${SITE_PORT}/`;
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const PORT = 9334;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failures = 0;
 const check = (label, ok, detail = "") => {
@@ -34,27 +44,31 @@ try {
   process.exit(1);
 } catch { /* free */ }
 
-const room = await fetch(`${WORKER}/new`, {
-  method: "POST", headers: { "content-type": "application/json" },
-  body: JSON.stringify({ filmID: FILM, position: 300, rate: 1, paused: false }),
-}).then((r) => r.json());
-if (!room.code) { console.log("FAIL could not create a room", room); process.exit(1); }
-const host = (body) => fetch(`${WORKER}/${room.code}`, {
-  method: "POST",
-  headers: { "content-type": "application/json", "x-aw-host-key": room.hostKey },
-  body: JSON.stringify(body),
-}).then((r) => r.json());
-const expected = async () => {
-  const s = await fetch(`${WORKER}/${room.code}`).then((r) => r.json());
-  return s.paused ? s.position : s.position + (s.serverTime - s.atServerTime) * s.rate;
-};
-console.log(`room ${room.code} on ${FILM}`);
+// Past the room's position (5:00).
+const tmp = mkdtempSync(join(tmpdir(), "aw-room-"));
+const clipPath = join(tmp, "clip.webm");
+execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "testsrc=size=160x90:rate=1:duration=600",
+  "-c:v", "libvpx", "-b:v", "20k", "-g", "5", clipPath]);
+const clip = readFileSync(clipPath);
+// A code with a 1 and a 0 in it, so the typed one has an "l" and an "o".
+const room = { code: "CA10" };
+// The host pressed play at 5:00 when this run began, and has not stopped.
+const began = Date.now() / 1000;
+const hostAt = () => 300 + (Date.now() / 1000 - began);
 
-const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${PORT}`,
+const server = spawn("python3", ["tools/devserve.py", String(SITE_PORT)],
+  { stdio: "ignore", cwd: new URL("..", import.meta.url).pathname, env: { ...process.env, AW_SW: "1" } });
+// Waited for, not slept: a loaded machine can take longer than any fixed wait.
+for (let i = 0; i < 100; i++) {
+  if (await fetch(SITE, { method: "HEAD" }).then((r) => r.ok, () => false)) break;
+  await sleep(100);
+}
+const engine = process.env.CHROME ? ["--headless", "--no-sandbox", "--disable-gpu"] : ["--headless=new"];
+const chrome = spawn(CHROME, [...engine, `--remote-debugging-port=${PORT}`,
   "--mute-audio", "--autoplay-policy=no-user-gesture-required",
   "--window-size=1280,800", "--no-first-run",
-  `--user-data-dir=/tmp/aw-room-${process.pid}`, "about:blank"],
-  { stdio: ["ignore", "ignore", "pipe"] });
+  `--user-data-dir=${join(tmp, "profile")}`, "about:blank"], { stdio: "ignore" });
+const deadline = setTimeout(() => { console.log("FAIL the run took over four minutes"); chrome.kill("SIGKILL"); server.kill(); process.exit(1); }, 240000);
 
 try {
   let target;
@@ -69,8 +83,20 @@ try {
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
   let id = 0; const pending = new Map();
+  const answer = ({ requestId, request: { url, headers } }) => {
+    const cors = [{ name: "Access-Control-Allow-Origin", value: "*" }];
+    if (!/archive\.org\/download\//.test(url)) return cdp("Fetch.failRequest", { requestId, errorReason: "BlockedByClient" });
+    const want = /bytes=(\d+)-(\d*)/.exec(headers.Range || headers.range || "");
+    const from = want ? Number(want[1]) : 0;
+    const to = want && want[2] ? Math.min(Number(want[2]), clip.length - 1) : clip.length - 1;
+    return cdp("Fetch.fulfillRequest", { requestId, responseCode: want ? 206 : 200,
+      responseHeaders: [...cors, { name: "Content-Type", value: "video/webm" }, { name: "Accept-Ranges", value: "bytes" },
+        ...(want ? [{ name: "Content-Range", value: `bytes ${from}-${to}/${clip.length}` }] : [])],
+      body: clip.subarray(from, to + 1).toString("base64") });
+  };
   ws.onmessage = (e) => {
     const m = JSON.parse(e.data);
+    if (m.method === "Fetch.requestPaused") answer(m.params);
     if (m.id && pending.has(m.id)) { pending.get(m.id)(m.result); pending.delete(m.id); }
   };
   const cdp = (method, params = {}) => new Promise((res) => {
@@ -86,6 +112,22 @@ try {
     return false;
   };
 
+  // The Worker, in the page: the page's service worker would take a
+  // cross-origin request out of this harness's reach.
+  await cdp("Page.enable");
+  await cdp("Page.addScriptToEvaluateOnNewDocument", { source: `(() => {
+    const real = window.fetch.bind(window);
+    navigator.sendBeacon = () => true;
+    window.fetch = (u, o) => {
+      const url = String(u.url || u);
+      if (!url.includes('workers.dev')) return real(u, o);
+      if (!url.includes('/together/${room.code}')) return Promise.resolve(new Response('{}', { status: 404 }));
+      const now = Date.now() / 1000;
+      return Promise.resolve(new Response(JSON.stringify({ filmID: '${FILM}', position: 300, atServerTime: ${began},
+        rate: 1, paused: false, generation: 1, serverTime: now })));
+    };
+  })()` });
+  await cdp("Fetch.enable", { patterns: [{ urlPattern: "*archive.org/*" }] });
   await cdp("Page.navigate", { url: `${SITE}#/library` });
   // The Join link is static markup, on the page before the app has loaded its
   // catalog and bound its router. Acting on it then failed this test whenever
@@ -105,9 +147,10 @@ try {
   // page reloaded on it — wiping a half-typed code (found 2026-09-25, when
   // this harness's refusal check read an empty error after a reload).
   await evaluate(`document.getElementById('together-code').value = 'zz'`);
-  await sleep(6000);
+  const controlled = await waitFor(`!!navigator.serviceWorker.controller`, 30000);
+  await sleep(2000);      // a reload would follow the takeover at once
   check("a first visit is not reloaded under the guest",
-        (await evaluate(`performance.getEntriesByType('navigation')[0].type`)) !== "reload"
+        controlled && (await evaluate(`performance.getEntriesByType('navigation')[0].type`)) !== "reload"
           && (await evaluate(`document.getElementById('together-code').value`)) === "zz",
         JSON.stringify(await evaluate(`({ nav: performance.getEntriesByType('navigation')[0].type,
           typed: document.getElementById('together-code')?.value, sw: !!navigator.serviceWorker?.controller })`)));
@@ -140,6 +183,11 @@ try {
   check("and the film plays", playing,
         JSON.stringify(await evaluate(`(() => { const v = document.querySelector('video'); return v && {rs: v.readyState, t: v.currentTime, p: v.paused}; })()`)));
 
+  const off = async () => Math.abs((await evaluate(`document.querySelector('video').currentTime`)) - hostAt());
+  let gap = await off();
+  for (let i = 0; i < 60 && gap > 5; i++) { await sleep(250); gap = await off(); }
+  check("at the host's place in it", gap <= 5, `${gap.toFixed(1)} s from the host`);
+
   // Control: a bare-code LINK reaches the same room without the form.
   await cdp("Page.navigate", { url: `${SITE}#/home` });
   await sleep(1000);
@@ -154,8 +202,11 @@ try {
 } catch (e) {
   console.log("FAIL", e.message); failures++;
 } finally {
-  await host({ end: true }).catch(() => {});
-  chrome.kill();
+  clearTimeout(deadline);
+  chrome.kill("SIGKILL");
+  server.kill();
+  await sleep(300);
+  rmSync(tmp, { recursive: true, force: true });
 }
 console.log(failures === 0 ? "PASS web room join by code" : `FAILED (${failures})`);
 process.exit(failures === 0 ? 0 : 1);
