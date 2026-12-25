@@ -116,11 +116,11 @@ try {
   await evaluate(`document.getElementById('together-code').value = 'ab1';
     document.getElementById('together-join').requestSubmit()`);
   // SHAREPLAY §11.10: refused means a visible message and no room joined.
-  const refused = await waitFor(`(() => { const e = document.getElementById('together-error');
+  const refused = await waitFor(`(() => { const e = document.getElementById('together-refusal');
     return !e.hidden && e.textContent.trim() !== '' && location.hash === '#/together'; })()`, 3000);
   check("a short code is refused with a sentence", refused,
-        JSON.stringify(await evaluate(`({ hash: location.hash, err: document.getElementById('together-error').textContent,
-          errHidden: document.getElementById('together-error').hidden, bound: document.getElementById('together-join').dataset.bound || null,
+        JSON.stringify(await evaluate(`({ hash: location.hash, err: document.getElementById('together-refusal').textContent,
+          errHidden: document.getElementById('together-refusal').hidden, bound: document.getElementById('together-join').dataset.bound || null,
           sw: !!navigator.serviceWorker?.controller })`)));
 
   // The code as a guest would type what they heard: lower case, with a
@@ -129,7 +129,8 @@ try {
   await evaluate(`document.getElementById('together-code').value = '${heard}';
     document.getElementById('together-join').requestSubmit()`);
   const inRoom = `location.hash === '#/together/${room.code}' && document.getElementById('together-join').hidden
-    && document.getElementById('together-error').hidden && document.getElementById('player').open
+    && document.getElementById('together-error').hidden && document.getElementById('together-refusal').hidden
+    && document.getElementById('player').open
     && !!document.querySelector('video')?.hasAttribute('src') && document.querySelector('video').readyState >= 1`;
   const joined = await waitFor(inRoom, 45000);
   check(`typing "${heard}" joins room ${room.code}`, joined, await text("together-note") || await text("together-error"));

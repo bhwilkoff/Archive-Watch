@@ -158,7 +158,8 @@ try {
   await open("slow");
   waiting.length = 0;
   await play();
-  await sleep(11000);
+  // Waited for, not slept: the stall timers take 8 s at best and 14 s after a recent seek.
+  for (let i = 0; i < 240 && waiting.length < 2; i++) await sleep(125);
   check("a slow film is reset while it waits", waiting.length >= 2, `${waiting.length} request(s)`);
   held.delete(A);
   for (const w of waiting.splice(0)) answer(...w);      // the abandoned request's answer goes nowhere
