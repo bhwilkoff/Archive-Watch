@@ -8,13 +8,17 @@ posters where no word of the title can be read and TMDb has no votes or no langu
 were right, so it never removes one: look, and put a wrong one in image_rejects.json.
 It cannot judge a backdrop, which has no words. Look at those by eye.
 
-  python3 tools/check_poster_titles.py
+With --catalog it lists every picture that different visible films share, on any machine.
+On 2026-12-25 that was 31: mostly box sets' covers, and some honest series posters.
+
+  python3 tools/check_poster_titles.py [--catalog catalog.json]
 """
 import concurrent.futures as cf
 import difflib
 import json
 import re
 import subprocess
+import sys
 import tempfile
 import unicodedata
 from pathlib import Path
@@ -45,7 +49,23 @@ def doubtful(text, titles, language, votes):
     return not names_film(text, titles) and (not language or not votes)
 
 
+def shared(items):
+    """{picture: [one item per film]} where different visible films carry the same poster."""
+    by = {}
+    for it in items:
+        url, film = it.get("posterURL") or "", it.get("imdbID") or it.get("tmdbID")
+        if (film and url and not it.get("excluded") and "archive.org" not in url
+                and not str(it.get("contentType")).startswith("tv")):
+            by.setdefault(url.rsplit("/", 1)[-1], {}).setdefault(film, it)
+    return {k: list(v.values()) for k, v in by.items() if len(v) > 1}
+
+
 def main():
+    if sys.argv[1:2] == ["--catalog"]:
+        found = shared(json.loads(Path(sys.argv[2]).read_text())["items"])
+        for v in sorted(found.values(), key=len, reverse=True):
+            print(f"{len(v)}  {v[0]['posterURL']}  " + "; ".join(f"{x['title']} ({x.get('year')})" for x in v[:6]))
+        return print(f"{len(found)} pictures shared by different films")
     import requests
     from build_arriving import OUT, TMDb
     api = TMDb()
