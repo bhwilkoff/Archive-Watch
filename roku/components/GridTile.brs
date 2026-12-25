@@ -24,6 +24,8 @@ sub init()
     m.tileLabel.maxLines = 5
     m.tileLabel.lineSpacing = 2
     setSize(192, 288)
+    ' Only now may an observer draw (see PosterTile).
+    m.ready = true
     onFocusChanged()
     if m.top.itemContent <> invalid then onContent()
 end sub
@@ -56,11 +58,9 @@ sub setSize(w as Integer, h as Integer)
 end sub
 
 sub onContent()
+    if m.ready <> true then return
     c = m.top.itemContent
     if c = invalid then return
-    ' itemContent can arrive before init() has found the nodes (1.0.77,
-    ' GridTile.brs(60)); init() replays it at its end.
-    if m.plate = invalid or m.art = invalid or m.caption = invalid or m.tileLabel = invalid then return
     m.plate.visible = true
     m.plate.color = "0x1C1C22FF"
     ' Clear FIRST: a recycled tile keeps the previous film's bitmap until the
@@ -81,9 +81,7 @@ sub onContent()
 end sub
 
 sub onFocusChanged()
-    ' Before init() the nodes do not exist (1.0.75: GridTile.brs(40), setSize
-    ' on an invalid plate). init() calls this once at its end.
-    if m.t = invalid or m.plate = invalid then return
+    if m.ready <> true then return
     ' §13.3 — one lit thing at a time. A tile that stays ringed after focus
     ' moves to the chips above it is a second lit thing; MarkupGrid keeps
     ' itemHasFocus on the last item, so the grid's OWN focus must gate it.

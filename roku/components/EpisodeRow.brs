@@ -47,6 +47,8 @@ sub init()
     m.edge = m.top.FindNode("edge")
     m.edge.width = 1020 : m.edge.height = 141
     m.rowFrame = AWFrameBuild(m.top.FindNode("rowFrame"))
+    ' Only now may an observer draw (see PosterTile).
+    m.ready = true
     if m.top.itemContent <> invalid then onContent()
     onFocus()
 end sub
@@ -56,9 +58,9 @@ sub onStillLoaded()
 end sub
 
 sub onContent()
+    if m.ready <> true then return
     c = m.top.itemContent
     if c = invalid then return
-    if m.still = invalid or m.card = invalid or m.cardText = invalid or m.bar = invalid or m.blurb = invalid then return
     art = fmt(c.HDPOSTERURL)
     m.still.uri = art
     ' Most spines here publish no episode stills. Rather than leave a hole,
@@ -95,7 +97,7 @@ end sub
 ' The row draws its own ring, at its own size (§13.3): the list's reached into the
 ' row below.
 sub onFocus()
-    if m.rowFrame = invalid then return
+    if m.ready <> true then return
     lit = (m.top.focusPercent > 0.5 and m.top.listHasFocus)
     ' The legacy tier draws no rings (AWFrameBuild), so there the row lights.
     if AWIsLegacy()

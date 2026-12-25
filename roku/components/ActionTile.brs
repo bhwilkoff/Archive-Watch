@@ -21,14 +21,16 @@ sub init()
     m.label.translation = [30, 78] : m.label.width = 489
     m.label.maxLines = 1 : m.label.ellipsizeOnBoundary = true
 
+    ' Only now may an observer draw (see PosterTile).
+    m.ready = true
     if m.top.itemContent <> invalid then onContent()
     onFocus()
 end sub
 
 sub onContent()
+    if m.ready <> true then return
     c = m.top.itemContent
     if c = invalid then return
-    if m.label = invalid or m.rule = invalid then return
     m.label.text = c.title
     if c.SHORTDESCRIPTIONLINE2 <> invalid and c.SHORTDESCRIPTIONLINE2 <> ""
         m.rule.color = AccentFor(c.SHORTDESCRIPTIONLINE2)
@@ -36,7 +38,7 @@ sub onContent()
 end sub
 
 sub onFocus()
-    if m.plate = invalid or m.frame = invalid then return
+    if m.ready <> true then return
     lit = (m.top.focusPercent > 0.5 and m.top.gridHasFocus)
     if lit then m.plate.color = "0x26262EFF" else m.plate.color = "0x1C1C22FF"
     AWFramePlace(m.frame, m.plate, lit)

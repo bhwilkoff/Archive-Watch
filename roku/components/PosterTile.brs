@@ -55,11 +55,6 @@ sub init()
     m.tileLabel.wrap = true
     m.tileLabel.maxLines = 3
 
-    ' If itemContent arrived before init() ran, its observer returned without
-    ' drawing anything. Now that the nodes exist, apply it — otherwise that
-    ' tile stays blank for the life of the component.
-    if m.top.itemContent <> invalid then onContent()
-
     ' Initialised explicitly: positionRing() runs from the art's load callback,
     ' which fires BEFORE the first focus change, and `not invalid` is a Type
     ' Mismatch that takes the whole tile's render path down — every poster in
@@ -67,6 +62,11 @@ sub init()
     m.focused = false
     m.isTile = false
     setSize(m.t.posterW, m.t.posterH)
+    ' Only now may an observer draw. One can run while init() is part way
+    ' through (1.0.82: m.meta not yet set), so each refuses until this line,
+    ' and what arrived early is applied here.
+    m.ready = true
+    if m.top.itemContent <> invalid then onContent()
     onFocusChanged()
 end sub
 
@@ -95,15 +95,9 @@ sub setSize(w as Integer, h as Integer)
 end sub
 
 sub onContent()
+    if m.ready <> true then return
     c = m.top.itemContent
     if c = invalid then return
-    ' `itemContent` carries onChange="onContent" in the XML interface, and an
-    ' interface observer can fire while the component is still being built —
-    ' BEFORE init() has run and assigned these node references. When that
-    ' race lands, every m.<node> here is invalid and the first assignment
-    ' crashes the channel (PosterTile.brs:104, seen once on the store,
-    ' 2026-09-11). init() re-runs onContent, so returning loses nothing.
-    if m.tileRule = invalid or m.art = invalid or m.plate = invalid then return
     m.isTile = (Left(fmt(c.id), 7) = "browse:" or AWIsListTile(fmt(c.id)))
     if m.isTile
         m.art.uri = ""
@@ -197,12 +191,7 @@ sub positionRing()
 end sub
 
 sub onFocusChanged()
-    ' A focus field can change BEFORE init() has run (RowList sets them as it
-    ' builds the tile — the same race as itemContent above), and m.t, m.plate
-    ' and m.caption do not exist yet: 1.0.75's most common crash, lines 197
-    ' and 214 of this function (Roku App Health, 2026-09-19..25). init() calls
-    ' this once at its end, so the early change is applied, not lost.
-    if m.t = invalid or m.caption = invalid then return
+    if m.ready <> true then return
     ' §13.3 — same gate as GridTile: RowList keeps itemHasFocus on the
     ' last item after focus leaves the row, so the ROW's focus gates the ring.
     ' rowHasFocus stays true on the current row after the LIST loses focus

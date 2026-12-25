@@ -6,19 +6,21 @@ sub init()
     m.label.font = m.t.uItem
     m.label.translation = [30, 0] : m.label.width = 222 : m.label.height = 60
     m.label.vertAlign = "center" : m.label.maxLines = 1
+    ' Only now may an observer draw (see PosterTile).
+    m.ready = true
     if m.top.itemContent <> invalid then onContent()
     onFocus()
 end sub
 
 sub onContent()
-    if m.label = invalid or m.top.itemContent = invalid then return
+    if m.ready <> true or m.top.itemContent = invalid then return
     m.label.text = m.top.itemContent.title
 end sub
 
 ' Solid while the list has focus; a quiet pill on the season being shown after it
 ' has moved to the episodes.
 sub onFocus()
-    if m.pill = invalid or m.label = invalid then return
+    if m.ready <> true then return
     here = (m.top.focusPercent > 0.5)
     AWPillVisible(m.pill, here)
     if here and m.top.listHasFocus
