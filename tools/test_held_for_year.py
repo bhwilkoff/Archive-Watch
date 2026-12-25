@@ -58,6 +58,31 @@ before = published(it, 1931)
 check("still hidden by a publish in 2026", before.get("excluded"), True)
 after = published(before, 1932)
 check("open once the year turns", after.get("excluded"), None)
+
+# "Copyrighted in 1931, but no renewal registration was filed" hid two held Westerns past January 1.
+import remediate_catalog as RC  # noqa: E402
+for words, claim in (("This film was copyrighted in 1931, but no renewal registration was filed.", None),
+                     ("This film is protected by copyright.", True)):
+    said = {"archiveID": "x-2", "title": "A Film", "year": 1931, "synopsis": words, "synopsisSource": "archive"}
+    RC.sanitize_synopsis(said)
+    check(f"a claim in {words!r}", said.get("descriptionClaimsCopyright"), claim)
+
+
+# TMDb's popularity order shifts between pages: 66 of 1931's films were lost without a word.
+class Short(L.TMDb):
+    def __init__(self, given):
+        self.given = given
+
+    def get(self, path, **params):
+        return {"total_pages": 1, "total_results": 3, "results": [{"id": n} for n in range(self.given)]}
+
+
+check("a whole year is taken", len(Short(3).pool(1931)), 3)
+try:
+    Short(2).pool(1931)
+    check("a year with films missing stops the build", "built", "stopped")
+except SystemExit:
+    pass
 dated = {**ingest({**CAND, "iaid": "2022-11-07-a-film"}), "archiveID": "2022-11-07-a-film"}
 check("an upload date in the id does not keep it hidden", published(dated, 1932).get("excluded"), None)
 # Without the hold the same film is shown at once, which is what the hold is for.

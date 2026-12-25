@@ -34,6 +34,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
+import image_rejects as IR  # noqa: E402
 from build_share_pages import title_key  # noqa: E402
 
 EDITORIAL = REPO / "shared" / "editorial"
@@ -150,7 +151,7 @@ def opens_with(it, year):
 def visible_films(catalog, index_ids, year):
     """(tmdb ids, imdb ids) of what the site plays now, and tmdb id -> (title, minutes)
     of the copies that open with the year; a copy with no TMDb id is kept under the
-    renewal number that hides it. The file is 300 MB, so it is read an item at a time."""
+    IMDb id it was checked as (heldForYear), else the renewal number that hides it. The file is 300 MB, so it is read an item at a time."""
     tmdb, imdb, ready = set(), set(), defaultdict(list)
     opener = gzip.open if str(catalog).endswith(".gz") else open
     dec = json.JSONDecoder()
@@ -175,7 +176,7 @@ def visible_films(catalog, index_ids, year):
                 imdb.add(it.get("imdbID"))
             elif it.get("excluded") and opens_with(it, year):
                 cited = re.search(r"renewal (R\w+)", (it.get("copyrightClaimEvidence") or {}).get("via") or "")
-                key = it.get("tmdbID") or (cited and cited[1])
+                key = it.get("tmdbID") or (it.get("heldForYear") and it.get("imdbID")) or (cited and cited[1])
                 if key:
                     ready[key].append((
                         it.get("title") or "", (it.get("fileRuntimeSeconds") or it.get("runtimeSeconds") or 0) / 60))
@@ -210,13 +211,17 @@ class TMDb:
         raise RuntimeError(f"TMDb kept refusing {path}")
 
     def pool(self, year):
+        """Every film TMDb dates to the year. Sorted by date: popularity shifts between
+        pages, and lost 66 of 1931's 1,953 films in one run."""
         out, page, pages = {}, 1, 1
         while page <= pages:
             j = self.get("/discover/movie", primary_release_year=year, page=page,
-                         include_adult="false", sort_by="popularity.desc")
+                         include_adult="false", sort_by="primary_release_date.asc")
             pages = min(j["total_pages"], 500)
             out.update({m["id"]: m for m in j["results"]})
             page += 1
+        if len(out) < j["total_results"]:
+            sys.exit(f"TMDb gave {len(out)} of {j['total_results']} films for {year}: run it again")
         return out
 
 
@@ -241,7 +246,8 @@ def film(d, evidence, reels):
         "genres": [g["name"] for g in d.get("genres") or []],
         "studios": [c["name"] for c in d.get("production_companies") or []][:3],
         "synopsis": (d.get("overview") or "").strip() or None,
-        "poster": d.get("poster_path"), "backdrop": d.get("backdrop_path"),
+        "poster": IR.allowed(IR.load(), d.get("poster_path"), tmdb_id=d["id"]),
+        "backdrop": IR.allowed(IR.load(), d.get("backdrop_path"), tmdb_id=d["id"]),
         "votes": d.get("vote_count") or 0, "evidence": evidence,
     }.items() if v not in (None, [], "")}
 
@@ -347,7 +353,7 @@ def main():
         for one known only by its renewal number, under its title."""
         names = {title_key(f["title"]), title_key(f.get("original") or "")} - {""}
         found = [c for k in keys for c in copies.get(k, [])
-                 if isinstance(k, int) or names & upload_keys(c[0])]
+                 if isinstance(k, int) or k == f.get("imdb") or names & upload_keys(c[0])]
         return [t for t, minutes in found if minutes and same_length(minutes, f.get("minutes"))]
 
     films, here = [], []
@@ -361,7 +367,7 @@ def main():
         if late:
             left.append((d["title"], f"the printed entry is {term_year(late)}", late["r"]))
             continue
-        good = in_hand(f, [i] + [e["renewal"] for e in ev if "renewal" in e])
+        good = in_hand(f, [i, f.get("imdb")] + [e["renewal"] for e in ev if "renewal" in e])
         if good:
             f["ready"] = True
             # The upload's own name for it ("Swiss Movement"), so the page finds it.

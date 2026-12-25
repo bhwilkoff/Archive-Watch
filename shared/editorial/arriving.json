@@ -1,7 +1,7 @@
 {
  "class": 1931,
  "opens": "2027-01-01",
- "builtAt": "2026-12-24",
+ "builtAt": "2026-12-25",
  "sources": {
   "duke": {
    "name": "Duke Law, Public Domain Day 2027",
@@ -21,7 +21,7 @@
    "minutes": 87,
    "kind": "feature",
    "director": "Charlie Chaplin",
-   "writer": "Harry Crocker, Charlie Chaplin, Harry Carr",
+   "writer": "Charlie Chaplin, Harry Crocker, Harry Carr",
    "cast": [
     [
      "Charlie Chaplin",
@@ -110,7 +110,7 @@
    "synopsis": "A tramp falls in love with a beautiful blind flower girl. His on-and-off friendship with a wealthy man allows him to be the girl's benefactor and suitor.",
    "poster": "/bXNvzjULc9jrOVhGfjcc64uKZmZ.jpg",
    "backdrop": "/Ma7mQsldFCaQpsZbm8zolgLfmV.jpg",
-   "votes": 2632,
+   "votes": 2633,
    "evidence": [
     {
      "renewal": "R217556",
@@ -123,6 +123,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "city-lights"
   },
   {
@@ -133,7 +134,7 @@
    "minutes": 70,
    "kind": "feature",
    "director": "James Whale",
-   "writer": "Francis Edward Faragoh, Garrett Fort",
+   "writer": "Garrett Fort, Francis Edward Faragoh",
    "cast": [
     [
      "Colin Clive",
@@ -222,7 +223,7 @@
    "synopsis": "Obsessed scientist Dr. Henry Frankenstein attempts to create life by assembling a creature from deceased body parts. Aided by his loyal misshapen assistant, Fritz, Frankenstein succeeds in animating his monster, but it flees into the countryside and begins to wreak havoc.",
    "poster": "/mu6wHwH0IwCCaEYtpqujuPJYat1.jpg",
    "backdrop": "/wFbPbJ9uRDpjY7micBTeolgkOA4.jpg",
-   "votes": 1918,
+   "votes": 1919,
    "evidence": [
     {
      "renewal": "R243591",
@@ -336,7 +337,7 @@
    "synopsis": "A British estate agent travels to Transylvania to meet with the mysterious Count Dracula, who is interested in leasing a London castle. After Dracula enslaves and drives the agent to insanity, the pair return to London together, where Dracula, a secret bloodsucker, begins preying on socialites.",
    "poster": "/ueVSPt7vAba0XScHWTDWS5tNxYX.jpg",
    "backdrop": "/cemjdP7HrUyJAry85vRT19Hidbi.jpg",
-   "votes": 1465,
+   "votes": 1466,
    "evidence": [
     {
      "renewal": "R227698",
@@ -360,7 +361,7 @@
    "minutes": 84,
    "kind": "feature",
    "director": "William A. Wellman",
-   "writer": "John Bright, Kubec Glasmon",
+   "writer": "Kubec Glasmon, John Bright",
    "cast": [
     [
      "James Cagney",
@@ -462,6 +463,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "the-public-enemy"
   },
   {
@@ -472,7 +474,7 @@
    "minutes": 77,
    "kind": "feature",
    "director": "Norman Z. McLeod",
-   "writer": "Will B. Johnstone, S.J. Perelman",
+   "writer": "S.J. Perelman, Will B. Johnstone",
    "cast": [
     [
      "Groucho Marx",
@@ -582,7 +584,7 @@
    "minutes": 86,
    "kind": "feature",
    "director": "F. W. Murnau",
-   "writer": "F. W. Murnau, Edgar G. Ulmer, Robert Flaherty",
+   "writer": "F. W. Murnau, Robert Flaherty, Edgar G. Ulmer",
    "cast": [
     [
      "Matahi",
@@ -622,7 +624,7 @@
    "synopsis": "On the South Pacific island of Bora Bora, a young couple's love is threatened when the tribal chief declares the girl a sacred virgin.",
    "poster": "/c4zfawkB8Jsp5lhWl62QCzczR3M.jpg",
    "backdrop": "/jLtiBuYhQoqAEACLyyhO3mo4JHx.jpg",
-   "votes": 196,
+   "votes": 197,
    "evidence": [
     {
      "list": "duke"
@@ -1845,7 +1847,7 @@
    "minutes": 89,
    "kind": "feature",
    "director": "Ernst Lubitsch",
-   "writer": "Ernest Vajda, Samson Raphaelson, Ernst Lubitsch",
+   "writer": "Samson Raphaelson, Ernest Vajda, Ernst Lubitsch",
    "cast": [
     [
      "Maurice Chevalier",
@@ -2336,7 +2338,7 @@
    "minutes": 20,
    "kind": "short",
    "director": "James W. Horne",
-   "writer": "Charlie Hall, Oliver Hardy, James Parrott, Charley Rogers",
+   "writer": "Charlie Hall, Oliver Hardy, Charley Rogers, James Parrott",
    "cast": [
     [
      "Stan Laurel",
@@ -2404,6 +2406,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "come-clean"
   },
   {
@@ -2502,6 +2505,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "the-maltese-falcon"
   },
   {
@@ -2609,6 +2613,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "the-miracle-woman"
   },
   {
@@ -2685,7 +2690,7 @@
    ],
    "synopsis": "At Christmas time, Mickey Mouse, Minnie and Pluto are beset by an enormous litter of bratty orphan cats.",
    "poster": "/qhjAVzvWg1sDOaJvIcYvue2KlMw.jpg",
-   "backdrop": "/akgwgY79G3zC5wqhzwldBdP5ARl.jpg",
+   "backdrop": "/ufDntsC7vJjnRnzgnTQGiL9yPV4.jpg",
    "votes": 53,
    "evidence": [
     {
@@ -2869,6 +2874,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "five-star-final"
   },
   {
@@ -3197,7 +3203,101 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "safe-in-hell"
+  },
+  {
+   "tmdb": 29745,
+   "imdb": "tt0021750",
+   "title": "City Streets",
+   "date": "1931-04-18",
+   "minutes": 83,
+   "kind": "feature",
+   "director": "Rouben Mamoulian",
+   "writer": "Oliver H.P. Garrett",
+   "cast": [
+    [
+     "Gary Cooper",
+     "The Kid",
+     "/9qVldt5g8g3lQBu81nd05Hg2MNP.jpg"
+    ],
+    [
+     "Sylvia Sidney",
+     "Nan Cooley",
+     "/2ahFUatfOEqqY6p7XnSAPlIZU2e.jpg"
+    ],
+    [
+     "Paul Lukas",
+     "Big Fellow Maskal",
+     "/uPN8hpMtacoFylb0Ez9j800bilZ.jpg"
+    ],
+    [
+     "William 'Stage' Boyd",
+     "McCoy",
+     "/zS3F4RNqZAsVUm1VsTEq5fA4uf7.jpg"
+    ],
+    [
+     "Wynne Gibson",
+     "Agnes",
+     "/jVRHrNfZZZuoAGOgGPetkgfLtLo.jpg"
+    ],
+    [
+     "Guy Kibbee",
+     "Pop Cooley",
+     "/dYPlMilU91vyesTKvsZE6l9dlL1.jpg"
+    ],
+    [
+     "Stanley Fields",
+     "Blackie",
+     "/tSPmFJbUooLXafkhmUkuqozHBT7.jpg"
+    ],
+    [
+     "Betty Sinclair",
+     "Pansy",
+     "/5r35Pev0LTXMzDPoMdUChnbNZWQ.jpg"
+    ],
+    [
+     "Robert Homans",
+     "Police inspector",
+     "/4milvzRXMyVrDsVNdZ70pQwyPx.jpg"
+    ],
+    [
+     "Barbara Leonard",
+     "Esther March",
+     "/410Byc6G9DaIaFAuO3xAE6iQd2M.jpg"
+    ],
+    [
+     "Paulette Goddard",
+     "Nightclub Patron (uncredited)",
+     "/7fMtXuVbJMbsFB4U3CsgDdivizP.jpg"
+    ]
+   ],
+   "genres": [
+    "Crime",
+    "Drama",
+    "Romance"
+   ],
+   "studios": [
+    "Paramount Pictures"
+   ],
+   "synopsis": "A mobster's daughter leads her boyfriend from the circus into bootlegging.",
+   "poster": "/1P2FKo5AgmdIA7ifosxTo8UosED.jpg",
+   "backdrop": "/eB9u5szYI4XEQdGiqqhtdfvFGpV.jpg",
+   "votes": 48,
+   "evidence": [
+    {
+     "renewal": "R223833",
+     "volume": "catalogofcopyrig3121213li"
+    },
+    {
+     "list": "copyrightlately"
+    }
+   ],
+   "ready": true,
+   "called": [
+    "citystreetslascallesdelaciudad"
+   ],
+   "slug": "city-streets"
   },
   {
    "tmdb": 48905,
@@ -3576,6 +3676,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "possessed"
   },
   {
@@ -3673,7 +3774,7 @@
     "Nero-Film AG"
    ],
    "synopsis": "At a mine on the shared edge of France and Germany, an underground explosion leads to the entrapment of a group of French miners. In an effort to save the trapped Frenchmen, German miners Wittkopp and Kasper take it upon themselves to traverse a crumbling war tunnel leading down into the mines. Yet, though the workers harbor no political biases against one another, their callous, less tolerant bosses hope to halt this cross-cultural rescue mission.",
-   "poster": "/fzzAJplZGLzhBGdcHTObyCbkYS2.jpg",
+   "poster": "/dSGMzPqWQz2IvjvVx0WDD3z7zBF.jpg",
    "backdrop": "/x8Ta8xVfffyyGA9k8sdGf3VCFo2.jpg",
    "votes": 42,
    "evidence": [
@@ -3681,6 +3782,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "comradeship"
   },
   {
@@ -3789,6 +3891,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "the-black-camel"
   },
   {
@@ -3969,6 +4072,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "egyptian-melodies"
   },
   {
@@ -4001,6 +4105,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "the-castaway"
   },
   {
@@ -4120,6 +4225,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "mother-goose-melodies"
   },
   {
@@ -4130,7 +4236,7 @@
    "minutes": 81,
    "kind": "feature",
    "director": "Alfred E. Green",
-   "writer": "Kubec Glasmon, John Bright, Lucien Hubbard, Joseph Jackson",
+   "writer": "Lucien Hubbard, John Bright, Joseph Jackson, Kubec Glasmon",
    "cast": [
     [
      "Edward G. Robinson",
@@ -4388,6 +4494,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "mary"
   },
   {
@@ -4461,6 +4568,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "the-busy-beavers"
   },
   {
@@ -4766,7 +4874,7 @@
    "minutes": 85,
    "kind": "feature",
    "director": "Norman Taurog",
-   "writer": "Joseph L. Mankiewicz, Norman Z. McLeod, Don Marquis, Sam Mintz",
+   "writer": "Joseph L. Mankiewicz, Norman Z. McLeod, Sam Mintz, Don Marquis",
    "cast": [
     [
      "Jackie Cooper",
@@ -5338,7 +5446,7 @@
    "minutes": 75,
    "kind": "feature",
    "director": "Gerhard Lamprecht",
-   "writer": "Erich Kästner, Billy Wilder, Emeric Pressburger",
+   "writer": "Emeric Pressburger, Erich Kästner, Billy Wilder",
    "cast": [
     [
      "Rolf Wenkhaus",
@@ -5411,7 +5519,7 @@
    ],
    "synopsis": "When a suspicious man bribes Emil with chocolate in return for a bundle of cash, the young lad thinks of a plan to catch him.",
    "poster": "/lPp6CLxZTWNfCGhoNXIoYsiFlkJ.jpg",
-   "backdrop": "/aYCsMbigeBsTRTI7jADzwiMDVTC.jpg",
+   "backdrop": "/y6JnjwJCMsk2vyMOWAmNf3yP6NE.jpg",
    "votes": 24,
    "evidence": [
     {
@@ -5538,7 +5646,7 @@
    "minutes": 81,
    "kind": "feature",
    "director": "Michael Curtiz",
-   "writer": "J. Grubb Alexander, Harvey F. Thew",
+   "writer": "Harvey F. Thew, J. Grubb Alexander",
    "cast": [
     [
      "John Barrymore",
@@ -6017,6 +6125,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "man-of-the-world"
   },
   {
@@ -6699,6 +6808,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "an-american-tragedy"
   },
   {
@@ -6925,7 +7035,7 @@
    "minutes": 84,
    "kind": "feature",
    "director": "Sidney Franklin",
-   "writer": "Hanns Kräly, Richard Schayer",
+   "writer": "Richard Schayer, Hanns Kräly",
    "cast": [
     [
      "Norma Shearer",
@@ -7207,6 +7317,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "guilty-hands"
   },
   {
@@ -7811,6 +7922,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "the-last-flight"
   },
   {
@@ -7919,13 +8031,59 @@
    "slug": "laughing-sinners"
   },
   {
+   "tmdb": 161643,
+   "imdb": "tt0022152",
+   "title": "Minding the Baby",
+   "date": "1931-09-26",
+   "minutes": 7,
+   "kind": "cartoon",
+   "director": "Dave Fleischer",
+   "cast": [
+    [
+     "Billy Murray",
+     "Bimbo / Aloysius (voice) (uncredited)",
+     "/1bcQW4eMHroDLrth10J1uhdGr5X.jpg"
+    ],
+    [
+     "Mae Questel",
+     "Betty Boop (voice) (uncredited)",
+     "/zfp1CPl6YSY8gQIv1syr1mn8UMM.jpg"
+    ]
+   ],
+   "genres": [
+    "Comedy",
+    "Animation"
+   ],
+   "studios": [
+    "Fleischer Studios"
+   ],
+   "synopsis": "Bimbo's minding his baby brother, but neighbor Betty Boop (with dog's ears) wants him to come over and play.",
+   "poster": "/dazrsoMla8jcIHoXtRcxbqjid2T.jpg",
+   "backdrop": "/dudZ5ash2pXwcDlindk0ArIsrad.jpg",
+   "votes": 14,
+   "evidence": [
+    {
+     "renewal": "R227468",
+     "volume": "catalogofcopyrig3121213li"
+    },
+    {
+     "list": "copyrightlately"
+    }
+   ],
+   "ready": true,
+   "called": [
+    "bettyboopmindingthebaby"
+   ],
+   "slug": "minding-the-baby"
+  },
+  {
    "tmdb": 104209,
    "imdb": "tt0021322",
    "title": "The Royal Family of Broadway",
    "date": "1930-12-22",
    "minutes": 82,
    "kind": "feature",
-   "director": "George Cukor, Cyril Gardner",
+   "director": "Cyril Gardner, George Cukor",
    "writer": "Gertrude Purcell",
    "cast": [
     [
@@ -8014,6 +8172,49 @@
    "slug": "the-royal-family-of-broadway"
   },
   {
+   "tmdb": 162738,
+   "imdb": "tt0021701",
+   "title": "The Bum Bandit",
+   "date": "1931-04-03",
+   "minutes": 6,
+   "kind": "cartoon",
+   "director": "Dave Fleischer",
+   "cast": [
+    [
+     "Harriet Lee",
+     "Betty Boop (voice)",
+     null
+    ]
+   ],
+   "genres": [
+    "Comedy",
+    "Animation",
+    "Music",
+    "Crime"
+   ],
+   "studios": [
+    "Fleischer Studios"
+   ],
+   "synopsis": "Masked bandit Bimbo holds up a train carrying someone tougher… Betty Boop (with dog's ears), played by a different, deeper-voiced actress.",
+   "poster": "/nm3mAx9nMXcmuy6MUM2qCBLuocb.jpg",
+   "backdrop": "/d1dyvUdyBkWTSwoRy8MD39sc8c9.jpg",
+   "votes": 13,
+   "evidence": [
+    {
+     "renewal": "R219226",
+     "volume": "catalogofcopyrig3121213li"
+    },
+    {
+     "list": "copyrightlately"
+    }
+   ],
+   "ready": true,
+   "called": [
+    "bettyboopthebumbandit"
+   ],
+   "slug": "the-bum-bandit"
+  },
+  {
    "tmdb": 95004,
    "imdb": "tt0021931",
    "title": "The Guardsman",
@@ -8094,7 +8295,57 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "the-guardsman"
+  },
+  {
+   "tmdb": 162581,
+   "imdb": "tt0022385",
+   "title": "Silly Scandals",
+   "date": "1931-05-22",
+   "minutes": 6,
+   "kind": "cartoon",
+   "director": "Dave Fleischer",
+   "cast": [
+    [
+     "Billy Murray",
+     "Bimbo (voice)",
+     "/1bcQW4eMHroDLrth10J1uhdGr5X.jpg"
+    ],
+    [
+     "Mae Questel",
+     "Betty Boop (voice)",
+     "/zfp1CPl6YSY8gQIv1syr1mn8UMM.jpg"
+    ],
+    [
+     "Gus Wicke",
+     "Magician / Hippo (voice)",
+     null
+    ]
+   ],
+   "genres": [
+    "Animation"
+   ],
+   "studios": [
+    "Fleischer Studios"
+   ],
+   "synopsis": "In a vaudeville act, Betty Boop (with dog's ears) sings \"You're Drivin' Me Crazy;\" Bimbo sneaks into the show and runs afoul of a stage hypnotist.",
+   "poster": "/lQNngDwFUiuP9gteKB0UQpfNkDO.jpg",
+   "votes": 13,
+   "evidence": [
+    {
+     "renewal": "R219234",
+     "volume": "catalogofcopyrig3121213li"
+    },
+    {
+     "list": "copyrightlately"
+    }
+   ],
+   "ready": true,
+   "called": [
+    "bettyboopsillyscandals"
+   ],
+   "slug": "silly-scandals"
   },
   {
    "tmdb": 199030,
@@ -8353,6 +8604,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "arizona"
   },
   {
@@ -8512,6 +8764,51 @@
    "slug": "little-daddy"
   },
   {
+   "tmdb": 162730,
+   "imdb": "tt0022127",
+   "title": "Mask-A-Raid",
+   "date": "1931-11-06",
+   "minutes": 7,
+   "kind": "cartoon",
+   "director": "Dave Fleischer",
+   "cast": [
+    [
+     "Ann Little",
+     "Betty Boop (voice)",
+     "/3hhDoxLfyLkz3k1hVfhvGtTYsZv.jpg"
+    ],
+    [
+     "Billy Murray",
+     "Bimbo (voice)",
+     "/1bcQW4eMHroDLrth10J1uhdGr5X.jpg"
+    ]
+   ],
+   "genres": [
+    "Animation"
+   ],
+   "studios": [
+    "Fleischer Studios"
+   ],
+   "synopsis": "Betty Boop is queen of the Masquerade Ball where, among other antics, Bimbo and a lecherous old man vie for her affections.",
+   "poster": "/fLxwGPKwQaTl6akuevnT3VGaP5Y.jpg",
+   "backdrop": "/b9sXpvXDJ7uOf39gjWSZxs1tjfB.jpg",
+   "votes": 12,
+   "evidence": [
+    {
+     "renewal": "R227474",
+     "volume": "catalogofcopyrig3121213li"
+    },
+    {
+     "list": "copyrightlately"
+    }
+   ],
+   "ready": true,
+   "called": [
+    "bettyboopmaskaraid"
+   ],
+   "slug": "mask-a-raid"
+  },
+  {
    "tmdb": 222459,
    "imdb": "tt0022321",
    "title": "The Road to Singapore",
@@ -8614,6 +8911,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "the-road-to-singapore"
   },
   {
@@ -8624,7 +8922,7 @@
    "minutes": 107,
    "kind": "feature",
    "director": "Cecil B. DeMille",
-   "writer": "Lucien Hubbard, Lenore J. Coffee",
+   "writer": "Lenore J. Coffee, Lucien Hubbard",
    "cast": [
     [
      "Warner Baxter",
@@ -8725,6 +9023,48 @@
    "slug": "the-squaw-man"
   },
   {
+   "tmdb": 162564,
+   "imdb": "tt0021663",
+   "title": "Bimbo's Express",
+   "date": "1931-08-21",
+   "minutes": 6,
+   "kind": "cartoon",
+   "director": "Dave Fleischer",
+   "cast": [
+    [
+     "Billy Murray",
+     "Bimbo (voice) (uncredited)",
+     "/1bcQW4eMHroDLrth10J1uhdGr5X.jpg"
+    ],
+    [
+     "Mae Questel",
+     "Betty Boop (voice) (uncredited)",
+     "/zfp1CPl6YSY8gQIv1syr1mn8UMM.jpg"
+    ]
+   ],
+   "genres": [
+    "Comedy",
+    "Animation"
+   ],
+   "studios": [
+    "Fleischer Studios"
+   ],
+   "synopsis": "Betty Boop (with dog's ears) is moving; Bimbo comes with his moving van and is smitten with her. Songs: \"Moving Day,\" \"Hello Beautiful.\"",
+   "poster": "/72lEJnluYAHMtFTA0jOqZPpNEl7.jpg",
+   "votes": 11,
+   "evidence": [
+    {
+     "renewal": "R227463",
+     "volume": "catalogofcopyrig3121213li"
+    }
+   ],
+   "ready": true,
+   "called": [
+    "bettyboopbimbosexpress"
+   ],
+   "slug": "bimbos-express"
+  },
+  {
    "tmdb": 136109,
    "imdb": "tt0021761",
    "title": "Consolation Marriage",
@@ -8732,7 +9072,7 @@
    "minutes": 81,
    "kind": "feature",
    "director": "Paul Sloane",
-   "writer": "Humphrey Pearson, Bill Cunningham",
+   "writer": "Bill Cunningham, Humphrey Pearson",
    "cast": [
     [
      "Irene Dunne",
@@ -8936,6 +9276,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "dirigible"
   },
   {
@@ -9440,6 +9781,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "strangers-may-kiss"
   },
   {
@@ -9543,6 +9885,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "the-struggle"
   },
   {
@@ -9877,6 +10220,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "my-sin"
   },
   {
@@ -9986,6 +10330,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "seas-beneath"
   },
   {
@@ -9995,7 +10340,7 @@
    "date": "1931-09-26",
    "minutes": 74,
    "kind": "feature",
-   "director": "Zion Myers, Jules White",
+   "director": "Jules White, Zion Myers",
    "cast": [
     [
      "Buster Keaton",
@@ -10069,6 +10414,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "sidewalks-of-new-york"
   },
   {
@@ -10273,6 +10619,7 @@
      "volume": "catalogofcopyrig3131213li"
     }
    ],
+   "ready": true,
    "slug": "working-girls"
   },
   {
@@ -10501,6 +10848,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "the-christmas-party"
   },
   {
@@ -10985,6 +11333,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "palmy-days"
   },
   {
@@ -11060,6 +11409,7 @@
      "volume": "catalogofcopyrig3131213li"
     }
    ],
+   "ready": true,
    "slug": "smart-woman"
   },
   {
@@ -11346,7 +11696,7 @@
    "minutes": 86,
    "kind": "feature",
    "director": "W.S. Van Dyke",
-   "writer": "C. Gardner Sullivan, Bess Meredyth",
+   "writer": "Bess Meredyth, C. Gardner Sullivan",
    "cast": [
     [
      "Lawrence Tibbett",
@@ -11792,7 +12142,7 @@
     "Celebrity Productions"
    ],
    "synopsis": "Flip the Frog, who is basically a walking, talking, white glove, bow- tie & short-pants wearing little black frog. In this outing, Flip is introduced to us as he is reading up on how to become a movie director, which essentially comes down to dressing up like Charlie Chaplin!",
-   "poster": "/peNmVLlhQtyzzulpE32QIrNBtWN.jpg",
+   "poster": "/ArEt3nm37EMOW8pVXZEchkYxBGN.jpg",
    "backdrop": "/eSv5kH43SjEmy1Z2X77R2SVJnVP.jpg",
    "votes": 8,
    "evidence": [
@@ -11985,6 +12335,7 @@
      "volume": "catalogofcopyrig3131213li"
     }
    ],
+   "ready": true,
    "slug": "rebound"
   },
   {
@@ -12720,6 +13071,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "chances"
   },
   {
@@ -12827,6 +13179,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "the-cisco-kid"
   },
   {
@@ -13203,6 +13556,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "gentlemans-fate"
   },
   {
@@ -13308,6 +13662,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "his-woman"
   },
   {
@@ -13564,7 +13919,7 @@
    "minutes": 89,
    "kind": "feature",
    "director": "Henry King",
-   "writer": "Tom Barry, Jules Furthman",
+   "writer": "Jules Furthman, Tom Barry",
    "cast": [
     [
      "Mae Marsh",
@@ -13658,6 +14013,7 @@
      "volume": "catalogofcopyrig3131213li"
     }
    ],
+   "ready": true,
    "slug": "over-the-hill"
   },
   {
@@ -13783,6 +14139,7 @@
      "volume": "catalogofcopyrig3131213li"
     }
    ],
+   "ready": true,
    "slug": "way-back-home"
   },
   {
@@ -14532,6 +14889,7 @@
      "volume": "catalogofcopyrig3131213li"
     }
    ],
+   "ready": true,
    "slug": "the-gay-diplomat"
   },
   {
@@ -14819,7 +15177,7 @@
    "date": "1931-06-06",
    "minutes": 70,
    "kind": "feature",
-   "director": "Max Marcin, Louis J. Gasnier",
+   "director": "Louis J. Gasnier, Max Marcin",
    "writer": "Lloyd Corrigan, Max Marcin",
    "cast": [
     [
@@ -15127,6 +15485,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "rich-mans-folly"
   },
   {
@@ -15137,7 +15496,7 @@
    "minutes": 65,
    "kind": "feature",
    "director": "Louis Wolheim",
-   "writer": "Keene Thompson, F. Hugh Herbert, Agnes Brand Leahy",
+   "writer": "Keene Thompson, Agnes Brand Leahy, F. Hugh Herbert",
    "cast": [
     [
      "Louis Wolheim",
@@ -15407,6 +15766,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "tarnished-lady"
   },
   {
@@ -15510,6 +15870,7 @@
      "volume": "catalogofcopyrig3131213li"
     }
    ],
+   "ready": true,
    "slug": "three-who-loved"
   },
   {
@@ -16003,6 +16364,7 @@
      "volume": "catalogofcopyrig3131213li"
     }
    ],
+   "ready": true,
    "slug": "the-bandmaster"
   },
   {
@@ -16349,6 +16711,7 @@
      "volume": "catalogofcopyrig3131213li"
     }
    ],
+   "ready": true,
    "slug": "devotion"
   },
   {
@@ -16658,6 +17021,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "flying-high"
   },
   {
@@ -16668,7 +17032,7 @@
    "minutes": 68,
    "kind": "feature",
    "director": "Benjamin Stoloff",
-   "writer": "Paul Perez, Gene Towne",
+   "writer": "Gene Towne, Paul Perez",
    "cast": [
     [
      "Jean Harlow",
@@ -16752,7 +17116,7 @@
    "minutes": 71,
    "kind": "feature",
    "director": "Harry Beaumont",
-   "writer": "Gene Markey, Edgar Allan Woolf",
+   "writer": "Edgar Allan Woolf, Gene Markey",
    "cast": [
     [
      "Adolphe Menjou",
@@ -16919,6 +17283,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "the-hot-heiress"
   },
   {
@@ -18656,6 +19021,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "a-broadway-romeo"
   },
   {
@@ -19119,6 +19485,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "the-good-bad-girl"
   },
   {
@@ -19129,7 +19496,7 @@
    "minutes": 67,
    "kind": "feature",
    "director": "Kenneth MacKenna",
-   "writer": "William Hurlbut, Howard Lindsay, Bertrand Robinson, Charles Vidor",
+   "writer": "William Hurlbut, Howard Lindsay, Charles Vidor, Neal O'Hara",
    "cast": [
     [
      "Linda Watkins",
@@ -19504,6 +19871,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "a-house-divided"
   },
   {
@@ -19612,6 +19980,7 @@
      "list": "copyrightlately"
     }
    ],
+   "ready": true,
    "slug": "huckleberry-finn"
   },
   {
@@ -20863,7 +21232,7 @@
    "minutes": 57,
    "kind": "feature",
    "director": "Allan Dwan",
-   "writer": "Kenyon Nicholson, Kathryn Scola",
+   "writer": "Kathryn Scola, Kenyon Nicholson",
    "cast": [
     [
      "Elissa Landi",
@@ -21149,6 +21518,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "captain-applejack"
   },
   {
@@ -21904,6 +22274,35 @@
    "slug": "hot-sands"
   },
   {
+   "tmdb": 162668,
+   "imdb": "tt0021990",
+   "title": "I'd Climb the Highest Mountain",
+   "date": "1931-03-06",
+   "minutes": 7,
+   "kind": "cartoon",
+   "director": "Dave Fleischer",
+   "genres": [
+    "Animation",
+    "Music"
+   ],
+   "studios": [
+    "Fleischer Studios"
+   ],
+   "synopsis": "After some slapstick mountain climbing, the title song is sung with the Bouncing Ball, then spoofed with humorous images. All animated.",
+   "votes": 3,
+   "evidence": [
+    {
+     "renewal": "R219223",
+     "volume": "catalogofcopyrig3121213li"
+    }
+   ],
+   "ready": true,
+   "called": [
+    "fleischerscreensongidclimbthehighestmountain"
+   ],
+   "slug": "id-climb-the-highest-mountain"
+  },
+  {
    "tmdb": 423823,
    "imdb": "tt0021989",
    "title": "I Wonder Who's Kissing Her Now",
@@ -22030,6 +22429,7 @@
      "volume": "catalogofcopyrig3131213li"
     }
    ],
+   "ready": true,
    "slug": "ladies-of-the-big-house"
   },
   {
@@ -22193,6 +22593,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "the-male-man"
   },
   {
@@ -22575,6 +22976,37 @@
    "slug": "the-pajama-party"
   },
   {
+   "tmdb": 423812,
+   "imdb": "tt0022270",
+   "title": "Please Go 'Way and Let Me Sleep",
+   "date": "1931-01-10",
+   "minutes": 6,
+   "kind": "cartoon",
+   "director": "Dave Fleischer",
+   "genres": [
+    "Animation",
+    "Music",
+    "Comedy"
+   ],
+   "studios": [
+    "Fleischer Studios"
+   ],
+   "synopsis": "Fleischer Studios giving \"Please Go 'Way and Let Me Sleep\" the 'Screen Song' bouncing ball treatment.",
+   "poster": "/87PV7uP8YracasUtuWinGIZb3CL.jpg",
+   "votes": 3,
+   "evidence": [
+    {
+     "renewal": "R219215",
+     "volume": "catalogofcopyrig3121213li"
+    }
+   ],
+   "ready": true,
+   "called": [
+    "fleischerscreensongpleasegowayandletmesleep"
+   ],
+   "slug": "please-go-way-and-let-me-sleep"
+  },
+  {
    "tmdb": 422665,
    "imdb": "tt0022288",
    "title": "Pulling a Bone",
@@ -22623,7 +23055,7 @@
    "date": "1931-07-26",
    "minutes": 6,
    "kind": "cartoon",
-   "director": "Walter Lantz, William Nolan",
+   "director": "William Nolan, Walter Lantz",
    "cast": [
     [
      "Mickey Rooney",
@@ -22977,7 +23409,7 @@
    "minutes": 59,
    "kind": "feature",
    "director": "Kenneth MacKenna, William Cameron Menzies",
-   "writer": "Barry Conners, Philip Klein",
+   "writer": "Philip Klein, Barry Conners",
    "cast": [
     [
      "Edmund Lowe",
@@ -23272,6 +23704,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "stolen-heaven"
   },
   {
@@ -23489,7 +23922,7 @@
    "date": "1931-04-08",
    "minutes": 15,
    "kind": "short",
-   "director": "Jules White, Zion Myers",
+   "director": "Zion Myers, Jules White",
    "writer": "Zion Myers",
    "cast": [
     [
@@ -23758,6 +24191,35 @@
    "slug": "alexanders-ragtime-band"
   },
   {
+   "tmdb": 423824,
+   "imdb": "tt0021608",
+   "title": "And the Green Grass Grew All Around",
+   "date": "1931-05-29",
+   "minutes": 6,
+   "kind": "cartoon",
+   "director": "Dave Fleischer",
+   "genres": [
+    "Animation"
+   ],
+   "studios": [
+    "Fleischer Studios"
+   ],
+   "synopsis": "It's a shotgun wedding, a big boy fly to a little girl fly, with her bearded dad holding the shotgun. A wedding party ensues, with an energetic hoe-down involving lots of dancing and playing insects. The preacher-bug gorges himself on cake. The ball bounces over a live field of tall grass. A boy and girl bug smooch in the middle of a sunflower.",
+   "poster": "/6BE0fPM5pyW99xYMeCZvUtVssv8.jpg",
+   "votes": 2,
+   "evidence": [
+    {
+     "renewal": "R219235",
+     "volume": "catalogofcopyrig3121213li"
+    }
+   ],
+   "ready": true,
+   "called": [
+    "fleischerscreensongandthegreengrassgrewallaround"
+   ],
+   "slug": "and-the-green-grass-grew-all-around"
+  },
+  {
    "tmdb": 162720,
    "imdb": "tt0021611",
    "title": "The Antique Shop",
@@ -24009,6 +24471,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "college"
   },
   {
@@ -24442,7 +24905,7 @@
    "date": "1931-04-05",
    "minutes": 7,
    "kind": "cartoon",
-   "director": "Walter Lantz, William Nolan",
+   "director": "William Nolan, Walter Lantz",
    "genres": [
     "Animation"
    ],
@@ -24466,7 +24929,7 @@
    "date": "1931-12-07",
    "minutes": 8,
    "kind": "cartoon",
-   "director": "Walter Lantz, William Nolan",
+   "director": "William Nolan, Walter Lantz",
    "cast": [
     [
      "Mickey Rooney",
@@ -24763,7 +25226,7 @@
     "Terrytoons"
    ],
    "synopsis": "Farmer Alfalfa's hen lays her first egg, only to have it stolen by a flock of vultures.",
-   "poster": "/f68pJ4Fosy6Ram0QBMAQFWSHv1G.jpg",
+   "poster": "/vlJIQM3qMK69tviEMmkMTDWBsXp.jpg",
    "backdrop": "/Af73wXhCVPIAn7Zrwmuagzer6yz.jpg",
    "votes": 2,
    "evidence": [
@@ -25029,7 +25492,6 @@
     "Action"
    ],
    "synopsis": "Gangsters kidnap the team's football coach in order to throw the game; Grady and Mickey try to win the game.",
-   "poster": "/oBc509JlnVRdpcAaHLyoXIegAwC.jpg",
    "votes": 2,
    "evidence": [
     {
@@ -25047,7 +25509,7 @@
    "minutes": 75,
    "kind": "feature",
    "director": "William A. Seiter",
-   "writer": "Paul Perez, Julien Josephson",
+   "writer": "Julien Josephson, Paul Perez",
    "cast": [
     [
      "Bernice Claire",
@@ -25515,7 +25977,7 @@
    "date": "1931-05-31",
    "minutes": 6,
    "kind": "cartoon",
-   "director": "William Nolan, Walter Lantz",
+   "director": "Walter Lantz, William Nolan",
    "genres": [
     "Animation"
    ],
@@ -26416,6 +26878,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "scandal-sheet"
   },
   {
@@ -26665,6 +27128,35 @@
    "slug": "svengarlic"
   },
   {
+   "tmdb": 162701,
+   "imdb": "tt0022475",
+   "title": "That Old Gang of Mine",
+   "date": "1931-06-10",
+   "minutes": 7,
+   "kind": "cartoon",
+   "director": "Dave Fleischer",
+   "genres": [
+    "Animation"
+   ],
+   "studios": [
+    "Fleischer Studios"
+   ],
+   "synopsis": "An alley cat pining for her tom is cheered up by a friendly mouse; the title song is presented with a Bouncing Ball. All-animated.",
+   "poster": "/6D0QShW6a6rayUnmZlSfOUEhJM1.jpg",
+   "votes": 2,
+   "evidence": [
+    {
+     "renewal": "R219240",
+     "volume": "catalogofcopyrig3121213li"
+    }
+   ],
+   "ready": true,
+   "called": [
+    "fleischerscreensongthatoldgangofmine"
+   ],
+   "slug": "that-old-gang-of-mine"
+  },
+  {
    "tmdb": 385444,
    "imdb": "tt0022476",
    "title": "Their Mad Moment",
@@ -26672,7 +27164,7 @@
    "minutes": 55,
    "kind": "feature",
    "director": "Chandler Sprague, Hamilton MacFadden",
-   "writer": "Paul Perez, Lajos Biró, Lynn Starling, John Farrow",
+   "writer": "Paul Perez, Lynn Starling, John Farrow, Lajos Biró",
    "cast": [
     [
      "Warner Baxter",
@@ -26762,6 +27254,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "tree-saps"
   },
   {
@@ -26945,7 +27438,7 @@
    "date": "1931-05-24",
    "minutes": 62,
    "kind": "feature",
-   "director": "Kenneth MacKenna, William Cameron Menzies",
+   "director": "William Cameron Menzies, Kenneth MacKenna",
    "writer": "Kate L. McLaurin, Lynn Starling",
    "cast": [
     [
@@ -27104,7 +27597,7 @@
    "minutes": 68,
    "kind": "feature",
    "director": "Robert Milton",
-   "writer": "Philip Barry, Robert Presnell Sr.",
+   "writer": "Robert Presnell Sr., Philip Barry",
    "cast": [
     [
      "Lewis Stone",
@@ -28077,7 +28570,7 @@
    "date": "1931-04-26",
    "minutes": 9,
    "kind": "cartoon",
-   "director": "Ben Harrison, Manny Gould",
+   "director": "Manny Gould, Ben Harrison",
    "genres": [
     "Animation"
    ],
@@ -29527,7 +30020,7 @@
    "date": "1931-10-18",
    "minutes": 6,
    "kind": "cartoon",
-   "director": "Frank Moser, Paul Terry",
+   "director": "Paul Terry, Frank Moser",
    "genres": [
     "Animation"
    ],
@@ -29549,7 +30042,7 @@
    "minutes": 79,
    "kind": "feature",
    "director": "A. Edward Sutherland",
-   "writer": "Joseph L. Mankiewicz, Keene Thompson",
+   "writer": "Keene Thompson, Joseph L. Mankiewicz",
    "cast": [
     [
      "Jack Oakie",
@@ -30026,6 +30519,7 @@
      "volume": "catalogofcopyrig3131213li"
     }
    ],
+   "ready": true,
    "slug": "maker-of-men"
   },
   {
@@ -30036,7 +30530,7 @@
    "minutes": 64,
    "kind": "feature",
    "director": "Vin Moore",
-   "writer": "Edith Fitzgerald, Gladys Unger, Robert Riskin",
+   "writer": "Gladys Unger, Edith Fitzgerald, Robert Riskin",
    "cast": [
     [
      "Joan Bennett",
@@ -30676,7 +31170,7 @@
    "date": "1931-03-08",
    "minutes": 6,
    "kind": "cartoon",
-   "director": "Paul Terry, Frank Moser",
+   "director": "Frank Moser, Paul Terry",
    "genres": [
     "Animation"
    ],
@@ -30966,6 +31460,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "shotgun-pass"
   },
   {
@@ -31083,7 +31578,7 @@
    "minutes": 68,
    "kind": "feature",
    "director": "Sam Taylor",
-   "writer": "William Anthony McGuire, Dudley Nichols, Kenyon Nicholson, Rowland Brown",
+   "writer": "Rowland Brown, William Anthony McGuire, Dudley Nichols, Kenyon Nicholson",
    "cast": [
     [
      "Thomas Meighan",
@@ -31270,7 +31765,7 @@
    "date": "1931-05-28",
    "minutes": 7,
    "kind": "cartoon",
-   "director": "Manny Gould, Ben Harrison",
+   "director": "Ben Harrison, Manny Gould",
    "writer": "Ben Harrison",
    "genres": [
     "Animation"
@@ -31873,7 +32368,7 @@
    "minutes": 70,
    "kind": "feature",
    "director": "Benjamin Stoloff",
-   "writer": "William M. Conselman, Dudley Nichols",
+   "writer": "Dudley Nichols, William M. Conselman",
    "cast": [
     [
      "Victor McLaglen",
@@ -32226,7 +32721,7 @@
    "minutes": 80,
    "kind": "feature",
    "director": "Melville W. Brown",
-   "writer": "Jane Murfin, J. Walter Ruben",
+   "writer": "J. Walter Ruben, Jane Murfin",
    "cast": [
     [
      "Mary Astor",
@@ -32619,7 +33114,6 @@
     "Drama"
    ],
    "synopsis": "When a crook decides to go straight, his jealous cast off moll exposes him to the police.",
-   "poster": "/Az3Cc2ZuSj6q9PhqD3d2HWjgDS.jpg",
    "votes": 0,
    "evidence": [
     {
@@ -32749,6 +33243,7 @@
      "volume": "catalogofcopyrig3121213li"
     }
    ],
+   "ready": true,
    "slug": "the-happiness-remedy"
   },
   {

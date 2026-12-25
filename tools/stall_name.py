@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read the thread name StallWitness leaves in a Play ANR report (Decision 206).
+"""Read the thread name StallWitness leaves in a Play ANR report (Decision 207).
 
     python3 tools/stall_name.py "AW m31c5q1f42 l0 android/graphics/HardwareRenderer/nSetStopped:-2" [mapping.txt]
 

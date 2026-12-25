@@ -159,7 +159,7 @@ jobs:
         run: ./gradlew --no-daemon bundleGoogleRelease
 
       # Play retraces stacks, not thread names, and an ANR's cause is in one
-      # (Decision 206): tools/stall_name.py reads it with this build's mapping.
+      # (Decision 207): tools/stall_name.py reads it with this build's mapping.
       - name: Keep the R8 mapping
         if: ${{ inputs.promote == '' }}
         uses: actions/upload-artifact@v7

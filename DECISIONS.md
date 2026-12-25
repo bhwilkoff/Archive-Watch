@@ -778,7 +778,25 @@ with a new score, a trailer, or a film whose own entry gives a later year is nev
 
 ---
 
-## 206 — The Android app names its own stall in the ANR report Google already makes
+## 206 — A wrong picture is named once for the film, and a poster that does not say the title is looked at
+*Date: 2026-12-25*
+
+`image_rejects.json` takes `tmdb:<id>` as well as an upload: it covers every upload of the film and its page under
+archivewatch.org/<year>/, and `use` may name the right image. `image:<file>` takes a box set's cover off every film. `tools/image_rejects.py` applies it in `remediate_catalog`
+(every publish), `fill_backdrops_tmdb`, and `build_arriving`. TMDb's own record is left alone.
+
+**Why**: a viewer saw Netflix's Daredevil on The Kick-Off! (1931). TMDb's match was right and its only image was wrong,
+and that film had no upload here to name. All 398 posters and 304 backdrops on the page, and the art of every 1931
+upload, were looked at: 11 were wrong. Three were covers of DVD sets, one was a still from a remake.
+
+**How to apply**: after `build_arriving.py`, run `tools/check_poster_titles.py`. It lists the posters where no word of
+the title can be read and TMDb has no votes or language: 21 of 398, with all three wrong ones among them. It removes
+nothing, because 18 were right. With `--catalog` it
+lists pictures that different films share, which finds box sets. A backdrop has no words, so look at those by eye.
+
+---
+
+## 207 — The Android app names its own stall in the ANR report Google already makes
 *Date: 2026-12-25*
 
 While the app is on screen, and for a process's first 30 seconds, `StallWitness` asks the main thread for an answer once a second. After 2 seconds without

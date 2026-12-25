@@ -788,11 +788,15 @@ keep serving it.
 Asked to get as many 1931 films as possible for January 1, 2027. Decision 205.
 - A reference list of 4,143 films (IMDb, TMDb, Wikidata, Wikipedia, US renewals) was searched on archive.org by title,
   other-language title, year, and director. Frames of about 1,040 uploads were read for the title card, cast, length,
-  color, and later cards. 149 films were queued with `heldForYear: 1931`: hidden now, open on January 1.
+  color, and later cards. 137 films are queued with `heldForYear: 1931`: hidden now, open on January 1.
 - Eleven renewed 1931 films were playing because their titles carry a series name or a second language;
   `corroborate_copyright` now reads the film's name inside them (57 across the catalog).
 - Wrong files and matches cleared: a serial chapter filed as The Front Page, a Frankenstein digest, a disc of shorts
   filed as The Stolen Jools, and matches on Svengali, Air Tight, and The Threepenny Opera.
+- A viewer saw a Daredevil poster on The Kick-Off!. Every 1931 picture was looked at and 11 fixed (Decision 206). Thirteen
+  queued copies came out: channel marks, or a modern logo or restoration notice at the start or end that the first reading missed.
+- The page lists 456 films, 139 with a copy that opens on January 1 (it had 446 and 68). `build_arriving` had asked TMDb for
+  films by popularity, which loses some between pages; it now asks by date and stops if any are missing.
 - Tables: `~/.humanshaped/research/1931-films/` (reference list, every decision with its reason, still missing).
 **Next**: after January 1 at 1 AM Mountain, check that the held films play. Uncertain copies are in `uncertain.csv`.
 
@@ -800,7 +804,7 @@ Asked to get as many 1931 films as possible for January 1, 2027. Decision 205.
 
 - Asked: *"research the crashes and anr rate on Android"*. Play, 28 days to Dec 23: ANR 1.25% (limit 0.47%), crashes
   0.13% (limit 1.09%). 39 issues, 53 reports read; one ANR was on a phone (Lenovo K13 Note, build 74), the rest on TVs.
-- Ships with the next Android version (above 75): `StallWitness` (Decision 206). Decision 204's Home change waits there too.
+- Ships with the next Android version (above 75): `StallWitness` (Decision 207). Decision 204's Home change waits there too.
 - Tried on the Google TV and left out, no gain: rows built ahead, and Home built off the main thread.
 - Open: why the main thread is gone in cluster a6de15e9. Read the thread named `AW m...` in the first reports of that
   build with `tools/stall_name.py` and the run's `r8-mapping` artifact.

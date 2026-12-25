@@ -73,6 +73,10 @@ with tempfile.TemporaryDirectory() as td:
     (Path(td) / "c.json").write_text(json.dumps({"items": [copy]}))
     check("a hidden copy with no TMDb id is known by its renewal",
           L.visible_films(Path(td) / "c.json", set(), YEAR)[2].get("R1") == [("The Spider", 59.4)])
+    held = {k: v for k, v in copy.items() if k not in ("copyrightClaimEvidence", "strictVerified")}
+    (Path(td) / "c.json").write_text(json.dumps({"items": [{**held, "heldForYear": YEAR, "imdbID": "tt1"}]}))
+    check("a held copy with no TMDb id is known by the IMDb id it was checked as",
+          L.visible_films(Path(td) / "c.json", set(), YEAR)[2].get("tt1") == [("The Spider", 59.4)])
 check("no film a person refused", not {f.get("tmdb") for f in FILMS} & {r["tmdb"] for r in lists["reject"]})
 check("one page per film", len({f["slug"] for f in FILMS}) == len({f.get("tmdb") or f["title"] for f in FILMS}) == len(FILMS))
 if YEAR == 1931:
