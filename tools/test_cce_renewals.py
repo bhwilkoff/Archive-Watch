@@ -321,7 +321,7 @@ def run(uploads, age_line):
     with tempfile.TemporaryDirectory() as tmp:
         C.CATALOG = Path(tmp) / "catalog.json"
         C.CATALOG.write_text(json.dumps({"items": [
-            {"archiveID": i, "title": t, "year": y, "contentType": k, "runtimeSeconds": m * 60}
+            {"archiveID": i, "title": t, "year": y, "contentType": k, "fileRuntimeSeconds": m * 60, "runtimeSeconds": m * 60}
             for i, t, y, k, m in uploads]}))
         C.usco_search = lambda t: []
         C.wikidata_claims = lambda q, i: {}
@@ -329,7 +329,8 @@ def run(uploads, age_line):
         A.PD_BY_AGE = age_line
         C.main()
         items = json.loads(C.CATALOG.read_text())["items"]
-        hidden = {i["archiveID"] for i in items if A.bucket(i)[1] == "hide"}
+        siblings = A.copyright_siblings(items)   # as --apply judges them
+        hidden = {i["archiveID"] for i in items if A.bucket_in(i, siblings)[1] == "hide"}
     C.CATALOG, C.usco_search, C.wikidata_claims, C.office_answers_as_expected, A.PD_BY_AGE = keep
     return hidden
 
@@ -356,7 +357,8 @@ NEXT = [("sue", "Singapore Sue", 1931, "short-film", 9), ("rio", "Girl of the Ri
         ("spooks", "Spooks", 1931, "animation", 8)]
 # Public domain that day: a 1931 film with its own 1931 renewal, and any 1930 upload.
 THEN_FREE = [("ranch", "Dude Ranch", 1931, "feature-film", 70), ("oswald", "Spooks", 1930, "animation", 6),
-             ("sue30", "Singapore Sue", 1930, "short-film", 9)]
+             ("sue30", "Singapore Sue", 1930, "short-film", 9),
+             ("long", "Spooks", 1931, "feature-film", 70)]     # not the one-reel cartoon
 got = run(NEXT + THEN_FREE, 2027 - 95)
 if got != {"sue", "rio", "spooks"}:
     bad.append(f"1931 uploads, 2027: hidden {sorted(got)}, want ['rio', 'spooks', 'sue']")

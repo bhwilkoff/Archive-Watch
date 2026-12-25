@@ -726,7 +726,8 @@ is never asked.
 
 `corroborate_copyright` also asks titles dated one year below the age line (`renewal_below_line`), of print alone. One is
 held only when its whole title matches an entry on or after the line, the running time fits, and no same-titled entry
-reads earlier. The Royal Family of Broadway and Laughing Gravy (dated 1930, title cards MCMXXXI) are held through 2026.
+reads earlier. A title-only copy match no longer reaches an upload two
+years under the line, so that upload's claim cannot take the 1930 film of the same name. The Royal Family of Broadway and Laughing Gravy (dated 1930, title cards MCMXXXI) are held through 2026.
 Nine more dated 1930 stay: registered in 1931, but released in 1930 with MCMXXX cards (Flying Fists' print crops the
 line; it has Fiddlesticks' card). Murder! is Hitchcock's, registered in 1930; its match was Murder by the Clock.
 
