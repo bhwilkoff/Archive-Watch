@@ -783,6 +783,16 @@ keep serving it.
 
 ## Session Log
 
+### 2026-12-25 — Viewer reports 7 and 8
+
+- Asked: find what is wrong with Roku reports 7 (Coke_Commercial) and 8 (TheManFromSnowyRiver_201708) and fix
+  the cause for every title.
+- 8: the upload is the 1982 film, matched by title to the lost 1920 one. Hidden, with 120 other modern or wrong
+  uploads; 4 re-dated; title matches now need a stated year (Decision 208). The 30-minute stop was not reproduced.
+- 7: the file plays to its end on Roku 1.0.77 (Kitchen 2 XD). It had no runtime, so its channel slot was 50
+  minutes and a late join finished at once. Fixed in the pool builder. Which of these the viewer met is unknown.
+- Open: neither issue has a reply. Silent-era uploads matched by other routes were judged by one frame each.
+
 ### 2026-12-25 — 1931 films for Public Domain Day
 
 Asked to get as many 1931 films as possible for January 1, 2027. Decision 205.
@@ -818,3 +828,4 @@ Asked to get as many 1931 films as possible for January 1, 2027. Decision 205.
   (Decision 204). Fixed now: Pulse names a cluster from the main thread and publishes the rate per build.
 - Open: the largest cluster's main thread is idle. Catalog download and inflate can still run under a viewer
   (in 4 sampled reports, all build 73). `pairip` license check (1 report) is Play's automatic protection.
+Older entries: `docs/SESSION-LOG.md` (verbatim, back to 2026-04-17).

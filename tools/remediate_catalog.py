@@ -4181,9 +4181,11 @@ def remediate(items):
             _clear_wrong_artwork(it, None)
             it["matchVerdict"] = "cleared_editorial"
             it["matchVerified"] = True
-            # Judged modern as well (likely_modern.json): the year it wore was
-            # the film's. Other entries may be old shorts with a year of their own.
-            if it.get("archiveID") in _load_likely_modern():
+            # Judged modern as well (likely_modern.json), or re-dated by hand
+            # (year_corrections.json): the match was another film, so its year,
+            # director, cast and QID go too. Other entries may be old shorts
+            # with a year of their own.
+            if it.get("archiveID") in _load_likely_modern() or it.get("archiveID") in year_fixes:
                 strip_named_wrong_film(it)
             strip_unanchored_tmdb_residue(it)
             stats["editorial_match_cleared"] += 1

@@ -23,8 +23,9 @@ NEWMOON = {"identifier": "new-moon-1930", "title": "New Moon 1930 Grace Moore La
 LEATHERNECK = {"identifier": "the-leatherneck-1929",
                "title": "The Leatherneck (1929) Reels Two & Five (Restored Sound From Vitaphone Discs)",
                "year": "1929", "downloads": 50}
-LONGWANT_NOYEAR = {"identifier": "the-cabinet-of-dr-caligari", "title": "The Cabinet of Dr. Caligari",
-                   "downloads": 9000}
+# Issue 8: the 1982 film, uploaded with no year, taken for the lost 1920 one.
+SNOWY = {"identifier": "TheManFromSnowyRiver_201708", "title": "The Man From Snowy River", "downloads": 29000}
+TITLEYEAR = {"identifier": "caligari", "title": "The Cabinet of Dr. Caligari (1920)", "downloads": 9000}
 
 GALLERY_DATED = dict(GALLERY, year="1922")   # even wearing the right year, a gallery is not the film
 
@@ -37,7 +38,8 @@ CASES = [
     ("New Moon", 1930, [DURAN], None),                                  # two-word want, pop video
     ("New Moon", 1930, [DURAN, NEWMOON], NEWMOON["identifier"]),        # the film with cast names + year
     ("The Leatherneck", 1929, [LEATHERNECK], LEATHERNECK["identifier"]),  # extras but its year agrees
-    ("The Cabinet of Dr. Caligari", 1920, [LONGWANT_NOYEAR], LONGWANT_NOYEAR["identifier"]),  # long want, no year: still fine
+    ("The Man from Snowy River", 1920, [SNOWY], None),                  # exact long title, no year: refused
+    ("The Cabinet of Dr. Caligari", 1920, [TITLEYEAR], TITLEYEAR["identifier"]),  # control: a year in the title
 ]
 
 

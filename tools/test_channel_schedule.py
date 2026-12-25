@@ -109,5 +109,16 @@ def airings(sched):
 check("a film on one channel is hours away from itself on another", not airings(two))
 check("a channel with nothing else to show still airs", S.fill_day("x", TODAY, S.day_start(TODAY), both[:1], None, {"f0": [(0, 9e12)]})["slots"])
 
+import build_channel_pools as P  # noqa: E402
+from check_liveness import apply_file_runtime  # noqa: E402
+ad = {"archiveID": "Coke_Commercial", "_fileRuntime": 56}
+apply_file_runtime(ad, {"runtime_filled": 0, "runtime_corrected": 0})
+check("a 56 s file's own length fills a missing runtime", ad.get("runtimeSeconds") == 56)
+film = {"runtimeSeconds": 5000, "_fileRuntime": 56}
+apply_file_runtime(film, {"runtime_filled": 0, "runtime_corrected": 0})
+check("control: a file under a minute does not overrule a known length", film["runtimeSeconds"] == 5000)
+check("a program of unknown length is not put on a channel", not P.timed({"runtimeSeconds": None}))
+check("control: a known short one is", P.timed(ad))
+
 print(f"\n{fails} failure(s)")
 sys.exit(1 if fails else 0)

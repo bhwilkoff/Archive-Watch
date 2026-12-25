@@ -24,6 +24,9 @@ import random
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_channel_schedule import MIN_KNOWN  # noqa: E402
+
 REPO = Path(__file__).resolve().parent.parent
 CATALOG = REPO / "catalog.json"
 INDEX = REPO / "catalog-index.json"
@@ -78,6 +81,13 @@ def matches(it, preset):
     return True
 
 
+def timed(it):
+    """A channel runs on one clock, so a program needs its own length. Without
+    one the schedule reserves its type's default, and a viewer who joins late is
+    sent past the end of the file."""
+    return (it.get("runtimeSeconds") or 0) >= MIN_KNOWN
+
+
 def bw_or_silent(it):
     if it.get("colorMode") == "color":
         return False
@@ -125,7 +135,7 @@ def main():
 
     channels = []
     for preset in PRESETS:
-        matched = [i for i in pool_src if matches(i, preset)]
+        matched = [i for i in pool_src if matches(i, preset) and timed(i)]
         if preset.get("type") == "animation":
             # Color leads; B&W/silent capped at ~10% (Decision 025).
             color = [i for i in matched if not bw_or_silent(i)]

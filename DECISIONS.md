@@ -819,3 +819,21 @@ telemetry the privacy page rules out. `setProcessStateSummary` is read only by t
   main-thread time per launch with it, 621 without). Do not add them again without a new measurement.
 - Measure with nothing else running on the box. A `dumpsys` loop and uncompiled code gave ANRs that compiled code,
   held the same way, did not give.
+
+---
+
+## 208 — An upload with no year of its own is not given a film's by its title, and a channel program has a length
+*Date: 2026-12-25*
+
+`resolve_title` refuses a candidate that states no year, in its `year` field or its title, when a year is asked. A
+program of unknown length is not put on a channel, and the file's own length fills a missing runtime however short.
+121 visible uploads found modern or another film were added to `false_dates.json`, 4 re-dated.
+
+**Why**: viewer reports. Issue 8's "Man from Snowy River (1920)" was the 1982 film, uploaded with no year. Looking at
+the pictures of the 130 visible uploads matched that way showed most were something else, one of them Islamic State
+propaganda shown as a 1913 film. Issue 7's 56-second commercial stood on a channel for 50 minutes, and a Roku joining
+it late finished at once.
+
+**How to apply**:
+- An exact title is not an identity. A silent film uploaded with no year now waits for a source that names the file.
+- `early_date_watch.py` cannot see a match that explains the upload's name. Judge those by the picture.
