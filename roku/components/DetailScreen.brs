@@ -1038,6 +1038,9 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         return false
     else if key = "OK"
         if m.inLike = true then return false
+        ' A page that says the title is missing hides its buttons; they must
+        ' not act either.
+        if not m.btns.visible then return true
         b = m.buttons[m.focusIndex]
         if b.id = "play"
             if m.playUrl <> invalid and m.playUrl <> ""
@@ -1046,6 +1049,12 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
                 m.top.toast = "This title cannot be played right now. Try again later."
             end if
         else if b.id = "save"
+            ' No film on the page yet, or none was found: there is no id to
+            ' save. 1.0.82's commonest crash, the same rule More follows.
+            if m.top.item = invalid
+                m.top.toast = "This title could not be loaded."
+                return true
+            end if
             r = awToggleFavorite(m.archiveID)
             if r = invalid
                 ' §7.2 — the 32 KB budget is real, and a full library says so

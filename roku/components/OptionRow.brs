@@ -32,14 +32,16 @@ sub init()
     m.check.width = 27 : m.check.height = 27
     m.check.translation = [27, 16]
     m.check.visible = false
+    ' Only now may an observer draw (see PosterTile).
+    m.ready = true
     if m.top.itemContent <> invalid then onContent()
     onFocus()
 end sub
 
 sub onContent()
+    if m.ready <> true then return
     c = m.top.itemContent
     if c = invalid then return
-    if m.label = invalid then return
     m.label.text = c.title
     marks = false
     if c.HasField("awMarks")
@@ -58,7 +60,7 @@ sub onContent()
 end sub
 
 sub onFocus()
-    if m.pill = invalid or m.label = invalid then return
+    if m.ready <> true then return
     lit = (m.top.focusPercent > 0.5 and m.top.listHasFocus)
     if lit
         m.pill.opacity = 1
