@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "OMDb lookup results keyed by IMDb ID. Positive = poster_url; negative = null (so we don't burn daily quota retrying items OMDb doesn't have). Populated by the scheduled omdb-backfill GitHub Action + local runs of tools/omdb_backfill.py. The exporter overlays this cache over DB rows at export time.",
-  "updated_at": "2026-12-24T08:58:15Z",
+  "updated_at": "2026-12-25T09:05:08Z",
   "entries": {
     "tt0007613": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BYzUwNTY4NWUtNGRhMy00YjVmLWEyNmQtYTQyNWQyNDZhNjFmXkEyXkFqcGc@._V1_SX300.jpg",
@@ -33844,11 +33844,11 @@
     },
     "nm0101038": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm0101038\" to type \\'Double\\''",
-      "last_tried": "2026-12-24T08:58:15Z"
+      "last_tried": "2026-12-25T09:05:08Z"
     },
     "nm1947784": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm1947784\" to type \\'Double\\''",
-      "last_tried": "2026-12-24T08:58:15Z"
+      "last_tried": "2026-12-25T09:05:08Z"
     },
     "tt0000046": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BZWM2N2MzMGMtNzNkNi00OTc2LTg5NDQtNWViNTA2MGIwNmFhXkEyXkFqcGdeQXVyNTI2NTY2MDI@._V1_SX300.jpg",
@@ -418462,6 +418462,222 @@
       ],
       "critics": null,
       "fetched_at": "2026-12-24T08:58:15Z",
+      "schema": 4
+    },
+    "tt0062245": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZjdlMmNiNTItMmIxMy00YTkyLWJhYmQtNGU1ODQyYzdlOWM3XkEyXkFqcGdeQXVyMzQzNDc4NTQ@._V1_SX300.jpg",
+      "imdb_rating": 7.5,
+      "imdb_votes": 550,
+      "content_rating": null,
+      "plot": "The film is set in St. Petersburg, Russia after the Russian revolution of 1917. Based on the eponymous book by Boris Lavrenev. Maj. General Yevgeni Pavlovich Adamov (Popov) was a lawyer in the Tzar's Army and a professor of law at the Military Academy before the Russian Revolution. In the fall of 1918 he was arrested on false accusations and suffered the loss of all his property and honors. During the turbulent times of Revolution he managed to use all his experience and professionalism to prove his innocence. He was released from prison and all charges against him were dropped. He became a free man, but the reality is changed, and his adaptation to the post-revolutionary life was not easy.",
+      "runtime_min": 89,
+      "director": "Grigoriy Aronov, Aleksey German",
+      "actors": [
+        "Andrei Popov",
+        "Aleksandr Anisimov",
+        "Georgiy Shtil"
+      ],
+      "genres": [
+        "Drama",
+        "War"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-25T09:05:08Z",
+      "schema": 4
+    },
+    "tt0144935": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BODJlYjY5YTgtZTZhZi00N2YyLWJiYmUtYTgzNDcwYzMzYjI3XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.6,
+      "imdb_votes": 504,
+      "content_rating": null,
+      "plot": "West of Thebes, Lake Copais, in Boeotia, Greece. As sweet wine and vile passions numb his deep-seated emotional pain, Dimitros Kanalis, a despotic landowner and failed paterfamilias, returns home after yet another night of debauchery. In anticipation of the wheat harvest and the arrival of Anna, his sophisticated daughter from his second marriage, Dimitros goes about his demanding daily activities in the fields, unbeknownst to him that unappeasable carnal desires paired with pent-up sexual frustration have clouded the mind of his social outcast son, Anestis. And, suddenly, timid Chrysa, Dimitros' foster daughter and religious deaf-mute, goes missing. Now, as shocking secrets come to light and liberating truth remains hidden behind closed doors, a monster is on the loose. But, fear is a ferocious, untameable beast gnawing at sinners day and night. Where is Chrysa? Does anyone know what has happened to the poor girl?",
+      "runtime_min": 102,
+      "director": "Kostas Manoussakis",
+      "actors": [
+        "Elli Fotiou",
+        "Anestis Vlahos",
+        "Spyros Fokas"
+      ],
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-25T09:05:08Z",
+      "schema": 4
+    },
+    "tt0183898": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYTI0ZDAxYWItMGFjYS00NWJiLThhYTYtNGE5MmE4YTA3MGEwXkEyXkFqcGdeQXVyMjQ0NzgwNzY@._V1_SX300.jpg",
+      "imdb_rating": 7.9,
+      "imdb_votes": 76,
+      "content_rating": null,
+      "plot": "The life, loves, and fantasies of Daniel, a young man from Buenos Aires.",
+      "runtime_min": 101,
+      "director": "Ricardo Becher",
+      "actors": [
+        "Sergio Mulet",
+        "Franca Tosato",
+        "Roberto Plate"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-25T09:05:08Z",
+      "schema": 4
+    },
+    "tt0185494": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "The lives of the people of Malta and their endurance under the trials of the Second World War are displayed in this documentary short film.",
+      "runtime_min": 10,
+      "director": null,
+      "actors": [],
+      "genres": [
+        "Documentary",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-25T09:05:08Z",
+      "schema": 4
+    },
+    "tt0219560": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYTUwODRmYzMtMjRlYi00MjY0LWE5ODgtYjc1OTBmMTI2NTQxXkEyXkFqcGdeQXVyNDk0MDg4NDk@._V1_SX300.jpg",
+      "imdb_rating": 5.8,
+      "imdb_votes": 1405,
+      "content_rating": "Not Rated",
+      "plot": "An epic struggle for power, glory and redemption. Two magnificent cats battle in the squared circle for the heavyweight championship of the world. Millions of Lolcats have followed in their wake, but these two combatants can always claim the title of the FIRST Lolcats!",
+      "runtime_min": 1,
+      "director": "William K.L. Dickson, William Heise",
+      "actors": [
+        "Henry Welton"
+      ],
+      "genres": [
+        "Short",
+        "Action",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-25T09:05:08Z",
+      "schema": 4
+    },
+    "tt1233302": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMzgwNDMwZGQtZWQyZS00NWVlLTlkZTgtOWNiN2Q2NWNjNTg2XkEyXkFqcGdeQXVyODUyNDY4Mjk@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "A doll fetches a nurse when children elope.",
+      "runtime_min": null,
+      "director": "Percy Stow",
+      "actors": [],
+      "genres": [
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-25T09:05:08Z",
+      "schema": 4
+    },
+    "tt1415290": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMzM2MTA0NDA1N15BMl5BanBnXkFtZTcwNjQ2MjUwNA@@._V1_SX300.jpg",
+      "imdb_rating": 7.2,
+      "imdb_votes": 1552,
+      "content_rating": "Not Rated",
+      "plot": "A willful young boy follows his just as obstinate grandmother in a journey across Iraq, determined to discover the fate of her missing son, Ahmed's father, who never returned from war.",
+      "runtime_min": 100,
+      "director": "Mohamed Al Daradji",
+      "actors": [
+        "Shazada Hussein",
+        "Yasser Talib",
+        "Bashir Al Majid"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": {
+        "rt": 100
+      },
+      "fetched_at": "2026-12-25T09:05:08Z",
+      "schema": 4
+    },
+    "tt2662398": {
+      "poster_url": null,
+      "imdb_rating": 4.6,
+      "imdb_votes": 6,
+      "content_rating": null,
+      "plot": "Mr. White runs a dry goods and grocery store that is busy enough to have two clerks and a cashier, yet his business is struggling. His main problem is the sloppy record keeping, incompetent service and even petty thievery by his staff. It leaves White frustrated and exhausted after trying to put his books in order, long after the store closes each night. Then one day (Apparently 24 July 1917), he has reorganized the look of his shop, and has installed a huge National Cash Register, and account filing desk. Now all the cash in and out, credit amounts, even number of customers served is recorded on a roll of tape, and information-packed receipts are printed out. Now all his previous problems are over and White's store hums along easily and profitably.",
+      "runtime_min": 34,
+      "director": null,
+      "actors": [
+        "Ralph Graves"
+      ],
+      "genres": [
+        "Short",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-25T09:05:08Z",
+      "schema": 4
+    },
+    "tt3501492": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjE2NjMzNDQzMF5BMl5BanBnXkFtZTgwNjU4ODg1NTE@._V1_QL75_UY562_CR21,0,380,562_.jpg",
+      "imdb_rating": 2.6,
+      "imdb_votes": 796,
+      "content_rating": null,
+      "plot": "In the midst of a terrorist-induced crisis the United States has declared martial law. Privatized defense forces and a state-of-the-art drone patrol system now monitor citizens and locate any new terrorist activities. Patterson Endcott, a computer scientist and drone pilot, is put on a hit list due to his religious beliefs and increasing doubt in the morality of his job. He and his sister, Samantha Endcott, are forced to find a place of safety beyond the watchful eyes of the surveillance drones. Considered a top level security threat by the government, the two are pursued by super soldiers, called Erasers, to capture them dead or alive.",
+      "runtime_min": 92,
+      "director": "Iain Carson",
+      "actors": [
+        "Ethan McDowell",
+        "Morgan Obenreder",
+        "Josh Marble"
+      ],
+      "genres": [
+        "Action",
+        "Sci-Fi"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-25T09:05:08Z",
+      "schema": 4
+    },
+    "tt38580968": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZmExMWI4MTUtZTg0Yi00ZjJlLTgyMTQtMjQxMTYwZDQwOGQ5XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.9,
+      "imdb_votes": 62,
+      "content_rating": null,
+      "plot": "Lucifer's daughter runs a hotel to rehabilitate demons, offering them redemption as a peaceful solution to Hell's overcrowding.",
+      "runtime_min": 99,
+      "director": "Vivienne Medrano",
+      "actors": [],
+      "genres": [
+        "Animation",
+        "Music"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-25T09:05:08Z",
+      "schema": 4
+    },
+    "tt8341186": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "Public safety short about the dangers to children who accept rides from strangers",
+      "runtime_min": 15,
+      "director": "Joseph S. Cozzolino",
+      "actors": [
+        "Tolie Cozzolino",
+        "Danny Knight",
+        "Rennie Knight"
+      ],
+      "genres": [
+        "Short",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-25T09:05:08Z",
       "schema": 4
     }
   },
