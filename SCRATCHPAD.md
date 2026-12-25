@@ -783,6 +783,19 @@ keep serving it.
 
 ## Session Log
 
+### 2026-12-25 — 1931 films for Public Domain Day
+
+Asked to get as many 1931 films as possible for January 1, 2027. Decision 205.
+- A reference list of 4,143 films (IMDb, TMDb, Wikidata, Wikipedia, US renewals) was searched on archive.org by title,
+  other-language title, year, and director. Frames of about 1,040 uploads were read for the title card, cast, length,
+  color, and later cards. 149 films were queued with `heldForYear: 1931`: hidden now, open on January 1.
+- Eleven renewed 1931 films were playing because their titles carry a series name or a second language;
+  `corroborate_copyright` now reads the film's name inside them (57 across the catalog).
+- Wrong files and matches cleared: a serial chapter filed as The Front Page, a Frankenstein digest, a disc of shorts
+  filed as The Stolen Jools, and matches on Svengali, Air Tight, and The Threepenny Opera.
+- Tables: `~/.humanshaped/research/1931-films/` (reference list, every decision with its reason, still missing).
+**Next**: after January 1 at 1 AM Mountain, check that the held films play. Uncertain copies are in `uncertain.csv`.
+
 ### 2026-12-24 — Android TV ANRs
 
 - Asked: find the real causes of the 1.3% user-perceived ANR rate and fix them. Data: Play's 35 ANR clusters,
@@ -792,15 +805,3 @@ keep serving it.
   (Decision 204). Fixed now: Pulse names a cluster from the main thread and publishes the rate per build.
 - Open: the largest cluster's main thread is idle. Catalog download and inflate can still run under a viewer
   (in 4 sampled reports, all build 73). `pairip` license check (1 report) is Play's automatic protection.
-
-### 2026-12-24 — A page for the films arriving January 1
-
-- Owner: *"make an archive Watch Page on the site that highlights all of the incoming movies and lets you click through
-  them to see their details with messaging that the movies will come available on the first"*.
-- `archivewatch.org/1931/`: 432 films, each with a page, searchable there and in the viewer's Search. 50 have a copy
-  both playback checks have passed; nothing links to a copy before January 1 (WEB-DESIGN §3.2b, Decision 200).
-- The age line in the pipeline turned over on UTC, which would have opened 1931 on the evening of December 31. It
-  follows US time now, and `publish-db` and `discover-content` each run once just after midnight Pacific on January 1.
-- **On January 1**: check that `/1931/frankenstein/` has Watch now and that it plays.
-
-Older entries: `docs/SESSION-LOG.md` (verbatim, back to 2026-04-17).

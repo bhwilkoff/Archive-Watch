@@ -61,6 +61,36 @@ cases = [
      verdict(Reply(body=GOOD), Reply(200, head=b"<html>", ctype="text/html")), "unplayable"),
     ("503 on the file says nothing about it", verdict(Reply(body=GOOD), Reply(503)), "alive"),
 ]
+
+
+def probed(item, file):
+    """The stored item after check_liveness.py --ids, the check every new film gets."""
+    import json
+    import tempfile
+    old = L.CATALOG, L.requests.Session, sys.argv
+    with tempfile.TemporaryDirectory() as d:
+        L.CATALOG, ids = Path(d) / "catalog.json", Path(d) / "ids"
+        L.CATALOG.write_text(json.dumps({"items": [item]}))
+        ids.write_text(item["archiveID"])
+        L.requests.Session = lambda: Session(Reply(body=GOOD), file)
+        sys.argv = ["check_liveness.py", "--ids", str(ids)]
+        try:
+            L.main()
+            return json.loads(L.CATALOG.read_text())["items"][0]
+        finally:
+            L.CATALOG, L.requests.Session, sys.argv = old
+
+
+HELD = {**ITEM, "excluded": True, "heldForYear": 1931}
+good = probed(HELD, Reply(206, head=MP4))
+broken = probed(HELD, Reply(404))
+mended = probed(broken, Reply(206, head=MP4))
+cases += [
+    ("a film held for its January 1 is checked", good.get("playbackVerified"), True),
+    ("and the check does not open it", good.get("excluded"), True),
+    ("a held film that will not play is marked", broken.get("playbackDead"), True),
+    ("a mended held film is still held", (mended.get("playbackDead"), mended.get("excluded")), (None, True)),
+]
 failed = 0
 for name, got, want in cases:
     print("PASS" if got == want else "FAIL", name, "" if got == want else f"(got {got})")

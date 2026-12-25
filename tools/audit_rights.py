@@ -280,6 +280,14 @@ def read_entry_runs(it, yi):
     return None
 
 
+def held_for_year(it):
+    """A film a person confirmed for the next class, added before its January 1
+    (Decision 205). Its term ends with that year whether or not a renewal is on
+    record: a foreign film's copyright was restored without one (Decision 156)."""
+    y = it.get("heldForYear")
+    return isinstance(y, int) and y >= PD_BY_AGE
+
+
 def colls(it):
     return {str(c).lower() for c in (it.get("collections") or [])}
 
@@ -306,6 +314,8 @@ def year_contradicted(it, yi):
     left is a modern upload wearing an old film's identity — measured
     2026-09-10: a 2022 Tinder Swindler rip as The Swindler (1919), a Harry
     Potter clip as The Prisoner (1923), a 2024 concert as a 1921 film."""
+    if isinstance(it.get("heldForYear"), int):    # its frames were read (Decision 205)
+        return False
     aid = it.get("archiveID") or ""
     iy = _id_year(aid)
     if not iy or iy < MODERN or iy <= yi + 2:
@@ -1205,7 +1215,8 @@ def main():
         # 2026-09-29 both were shown between builds: correcting borrowed
         # silent-era years moved Sybil (2007) and Silas Marner (1988) from a
         # hide bucket to "unconfirmed", and the next publish served them.
-        pending = b == "modern_copyright_unconfirmed" or (b in NEED_CONFIRM and it.get("excluded"))
+        pending = (b == "modern_copyright_unconfirmed" or (b in NEED_CONFIRM and it.get("excluded"))
+                   or held_for_year(it))
         claim = sibling_claim(it, siblings) if b in COPYRIGHT_CLASS and bucket(it)[1] != "hide" else None
         if claim:
             it["copyrightClaimFrom"] = claim[1]

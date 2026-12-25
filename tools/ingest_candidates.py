@@ -126,7 +126,12 @@ def build_item(cand, meta, session, omdb_key, omdb_cache, now):
     if md.get("mediatype") not in (None, "movies", "video"):
         return None, "not_video_mediatype"
 
-    _t = md.get("title")
+    # A film a person identified on the upload itself (Decision 205): its name,
+    # year and file are theirs, not the uploader's.
+    read = isinstance(cand.get("heldForYear"), int)
+    _t = cand["title"] if read else md.get("title")
+    if read and cand.get("file"):
+        files = [f for f in files if f.get("name") == cand["file"]]
     vf = pick_video(files, _t[0] if isinstance(_t, list) and _t else _t if isinstance(_t, str) else None)
     if not vf:
         return None, "no_video"
@@ -136,7 +141,7 @@ def build_item(cand, meta, session, omdb_key, omdb_cache, now):
         return None, "adult_collection"
 
     subjects = as_list(md.get("subject"))
-    title = md.get("title") or cand.get("title") or iaid
+    title = (cand["title"] if read else md.get("title")) or cand.get("title") or iaid
     # archive.org sometimes returns a LIST for title; one such item at the
     # head of the oldest-first queue crashed a whole night's ingest
     # (2026-09-25, run 36093064909: TypeError in the year regex, 0 ingested).
@@ -150,7 +155,7 @@ def build_item(cand, meta, session, omdb_key, omdb_cache, now):
     # remediate_catalog.py is the safety net for anything that still slips.
     year = None
     title_yr = re.search(r"\b(18[7-9]\d|19\d\d|20[0-2]\d)\b", title or "")
-    for src in (md.get("year"), cand.get("year"),
+    for src in (cand["heldForYear"] if read else None, md.get("year"), cand.get("year"),
                 title_yr.group(1) if title_yr else None):
         if src:
             m = re.search(r"(\d{4})", str(src))
@@ -226,6 +231,11 @@ def build_item(cand, meta, session, omdb_key, omdb_cache, now):
         "isSilentFilm": (year is not None and year < 1928),
         "discoverySource": cand.get("source") or "wikidata",
     }
+
+    if read:
+        # Hidden from the first write; audit_rights lifts it on January 1.
+        item.update(heldForYear=cand["heldForYear"], excluded=True,
+                    yearSource="agent-reviewed", titleSource="agent-reviewed")
 
     # CONFIRMED AT INGEST. The rights audit hides a modern (1978+) title only
     # once `rightsConfirmed` says its archive licence and date were read; until
