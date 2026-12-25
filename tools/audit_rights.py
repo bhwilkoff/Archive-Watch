@@ -544,7 +544,8 @@ def bucket(it):
     # Museum, and are not in the public domain" — 30 items, 2026-09-16).
     # remediate records the claim before the sentence is stripped; a real
     # archive.org licence (CC/PD mark) on the item outranks the prose.
-    if it.get("descriptionClaimsCopyright") and not license_rescues(it.get("archiveLicense"), it.get("year"), it.get("imdbVotes")):
+    if (it.get("descriptionClaimsCopyright") and it.get("archiveID") not in copyright_overrides()
+            and not license_rescues(it.get("archiveLicense"), it.get("year"), it.get("imdbVotes"))):
         return "uploader_copyright_claim", "hide"
 
     # ---- always-safe ----

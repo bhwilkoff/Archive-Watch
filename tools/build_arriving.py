@@ -211,13 +211,17 @@ class TMDb:
         raise RuntimeError(f"TMDb kept refusing {path}")
 
     def pool(self, year):
+        """Every film TMDb dates to the year. Sorted by date: popularity shifts between
+        pages, and lost 66 of 1931's 1,953 films in one run."""
         out, page, pages = {}, 1, 1
         while page <= pages:
             j = self.get("/discover/movie", primary_release_year=year, page=page,
-                         include_adult="false", sort_by="popularity.desc")
+                         include_adult="false", sort_by="primary_release_date.asc")
             pages = min(j["total_pages"], 500)
             out.update({m["id"]: m for m in j["results"]})
             page += 1
+        if len(out) < j["total_results"]:
+            sys.exit(f"TMDb gave {len(out)} of {j['total_results']} films for {year}: run it again")
         return out
 
 
