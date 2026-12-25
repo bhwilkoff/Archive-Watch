@@ -452,6 +452,8 @@ check("its name reads back in seconds", SN.parse(_stall),
        "code": ["android.graphics.HardwareRenderer.nSetStopped(SourceFile:-2)"]})
 check("a name cut at 15 characters drops the number it was cut in", SN.parse("AW m106c28q68f8"),
       {"gone": 10.6, "ran": 2.8, "queued": 6.8, "code": []})
+check("a stall with no code still says how late the watcher was", SN.parse("AW m31c5q1f42 l40"),
+      {"gone": 3.1, "ran": 0.5, "queued": 0.1, "faults": 42, "late": 4.0, "code": []})
 check("cut inside the queue time, that time is unknown", SN.parse("AW m106c128q681"), {"gone": 10.6, "ran": 12.8})
 
 print("\nPlay's rate is the newest day's, per build")

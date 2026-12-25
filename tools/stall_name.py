@@ -35,7 +35,7 @@ def parse(name):
         out.update(ran=int(ran) / 10, queued=int(queued) / 10)
         if late is not None:
             out["faults"] = int(faults)
-    if late is not None and code is not None:
+    if late is not None and (code is not None or len(name) != 15):   # 15: perhaps cut inside it
         out["late"] = int(late) / 10
     out["code"] = [frame(c) for c in (code or "").split(" < ") if c]
     return out

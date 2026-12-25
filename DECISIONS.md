@@ -761,11 +761,11 @@ ANRs whose main thread was idle. The biggest cluster's main thread is idle, so i
 ## 205 — The Android app names its own stall in the ANR report Google already makes
 *Date: 2026-12-25*
 
-While the app is on screen, `StallWitness` asks the main thread for an answer once a second. After 2 seconds without
+While the app is on screen, and for a process's first 30 seconds, `StallWitness` asks the main thread for an answer once a second. After 2 seconds without
 one it writes how long the main thread was gone, its processor time, its time queued for one, its page faults, and its
 code location into its own thread's NAME, for 30 seconds. Play's ANR report lists every thread, so the next report of
 an idle main thread can say what it was doing before. The app stores and sends nothing, and `privacy.html` says so.
-`play-release.yml` keeps each build's R8 mapping for 90 days; `tools/stall_name.py` reads a name with it, and Pulse
+`play-release.yml` keeps the Play and Fire TV R8 mappings for 90 days; `tools/stall_name.py` reads a name with it, and Pulse
 shows the name on the cluster.
 
 **Why**: the largest cluster (a6de15e9: 30 users in 60 days, builds 69 to 75) shows a main thread that is idle again.

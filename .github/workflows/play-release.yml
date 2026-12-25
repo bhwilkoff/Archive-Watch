@@ -193,6 +193,15 @@ jobs:
         working-directory: android
         run: ./gradlew --no-daemon assembleAmazonRelease
 
+      - name: Keep the Fire TV R8 mapping
+        if: ${{ inputs.promote == '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: r8-mapping-amazon
+          path: android/app/build/outputs/mapping/amazonRelease/mapping.txt
+          if-no-files-found: error
+          retention-days: 90
+
       - name: Attach the Fire TV APK
         if: ${{ inputs.promote == '' }}
         uses: actions/upload-artifact@v7

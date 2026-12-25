@@ -14,7 +14,7 @@ import kotlin.concurrent.withLock
  *
  * Play's ANR report is taken after the wait, when the main thread has often moved on, so its
  * largest cluster shows an idle one. This thread asks the main thread for an answer once a
- * second while the app is on screen. When none comes for [STALL_MS] it writes what it saw into
+ * second while the app is on screen, and for a process's first 30 seconds. When none comes for [STALL_MS] it writes what it saw into
  * its OWN NAME, because a report lists every thread by name. Nothing is stored or sent: the
  * name holds times and code locations, never a title, a screen's content, or a person.
  */
@@ -35,7 +35,8 @@ internal object StallWitness {
     fun start() {
         val main = Looper.getMainLooper()
         val handler = if (Build.VERSION.SDK_INT >= 28) Handler.createAsync(main) else Handler(main)
-        Thread({ watch(main.thread, handler) }, QUIET).apply { isDaemon = true }.start()
+        // Never the reason the app stops: whatever fails in here only ends the watch.
+        Thread({ runCatching { watch(main.thread, handler) } }, QUIET).apply { isDaemon = true }.start()
     }
 
     fun onScreen(now: Boolean) = lock.withLock { onScreen = now; shown.signalAll() }
@@ -47,7 +48,11 @@ internal object StallWitness {
         var namedAt = 0L
         while (true) {
             lock.withLock {
-                while (!onScreen && SystemClock.uptimeMillis() - began > LAUNCH_MS) shown.await()
+                while (!onScreen && SystemClock.uptimeMillis() - began > LAUNCH_MS) {
+                    // A stall seen on screen must not be named in a report made hours later.
+                    if (namedAt != 0L) { self.name = QUIET; namedAt = 0L }
+                    shown.await()
+                }
             }
             val answered = java.util.concurrent.CountDownLatch(1)
             val asked = SystemClock.uptimeMillis()

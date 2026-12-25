@@ -57,10 +57,11 @@
       downloaded the app, how many crashes there were and where in the app, the
       ratings and reviews people chose to leave, and, for Roku, usage and crash
       totals for the channel. Those come from Apple, Google Play, Amazon, and
-      Roku, not from anything inside the apps. When the Android app stops
-      responding, it writes how long it was stuck, and where in its own code,
-      into the report Android makes for Google Play: never a title or anything
-      about you, and nothing is sent by the app. Google Search
+      Roku; the apps send us none of it. The crash records can include the
+      list of code that was running. When the Android or Fire TV app stops
+      responding, it adds a line to the report the device itself makes: how
+      long it was stuck, how busy the device was, and which code was running.
+      It never holds a title or anything about you. Google Search
       Console likewise tells us how many searches led to archivewatch.org.
     </p>
     <p>
@@ -298,7 +299,7 @@
         release.</li>
       <li><strong>Nothing is logged about you.</strong> Archive Watch has no
         analytics, no crash reporting software of its own and no telemetry, on
-        any platform. The stores report crashes to us as totals, described
+        any platform. The stores report crashes to us, as described
         above. Your channel name, your token and your viewers&rsquo; chat
         messages are never recorded anywhere outside your device.</li>
       <li><strong>The video itself goes straight to the platform.</strong> Your
