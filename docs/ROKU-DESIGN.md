@@ -242,8 +242,11 @@ platform row counter. Shelf subtitles from `featured.json` render at Meta.
 **6.1e** **Tonight** (2026-09-26, WEB-DESIGN §4.1c): the index's `tonight` {date: id} for the device's LOCAL date leads the hero, its kind line reading TONIGHT; the rest of the pool rotates as before. The pipeline only picks films with a backdrop, since the Roku hero is built on one. No `tonight`, or no entry for today, and the hero is exactly what it was.
 
 **6.2 Home gates on `hasProfessionalArtwork`** (Decision 097). A shelf that
-cannot field six professional posters hides rather than padding itself with
-frame grabs. This does NOT apply to the viewer's own Favorites.
+cannot field seven professional posters (one full row) hides rather than padding
+itself with frame grabs. This does NOT apply to the viewer's own Favorites. No
+title appears twice on Home, and a shelf takes its twenty from the films no
+shelf above it has shown, as tvOS's does, so an overlap costs it films and not
+the row.
 
 **6.3 Browse** is a grid under two pills on one focusable row, **Filters** and
 **Sort** (2026-12-17; TV-DESIGN §4.6g, the panel every television app has). Filters

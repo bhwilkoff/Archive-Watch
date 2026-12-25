@@ -14,7 +14,7 @@
 ' Labels are compared to Labels only. Text over a scrim, a plate or a poster is
 ' deliberate everywhere in this app; text over TEXT never is.
 
-function awCollectLabels(node as Object, out as Object) as Object
+function awCollectLabels(node as Object, out as Object, x = 0 as Float, y = 0 as Float, clip = invalid as Dynamic) as Object
     if node = invalid then return out
     if node.HasField("visible")
         if node.visible = false then return out
@@ -24,13 +24,23 @@ function awCollectLabels(node as Object, out as Object) as Object
         if node.HasField("text") then t = node.text
         if t <> ""
             r = node.sceneBoundingRect()
-            if r <> invalid and r.width > 0 and r.height > 0
+            if r <> invalid and r.width > 0 and r.height > 0 and (clip = invalid or awRectsOverlap(r, clip))
                 out.Push({ id: node.id, text: t, r: r })
             end if
         end if
     end if
+    ' A label cut away by a clipping group is not on screen: the channel guide
+    ' holds every row and shows eight.
+    if node.HasField("translation")
+        x = x + node.translation[0]
+        y = y + node.translation[1]
+    end if
+    if node.HasField("clippingRect")
+        c = node.clippingRect
+        if c.width > 0 then clip = { x: x + c.x, y: y + c.y, width: c.width, height: c.height }
+    end if
     for i = 0 to node.GetChildCount() - 1
-        awCollectLabels(node.GetChild(i), out)
+        awCollectLabels(node.GetChild(i), out, x, y, clip)
     end for
     return out
 end function
@@ -117,6 +127,17 @@ function awReportLists(node as Object, out as Object) as Object
             end for
             if names <> "" then out.Push("ROWS[" + names + "]")
         end if
+    end if
+    ' The channel guide is drawn by hand, not by a list: a channel's name cell
+    ' sits at x = 0 and its programs to the right of it.
+    if st = "ChannelsScreen"
+        g = node.FindNode("rows")
+        rails = 0
+        blocks = 0
+        for i = 0 to g.GetChildCount() - 1
+            if g.GetChild(i).translation[0] = 0 then rails = rails + 1 else blocks = blocks + 1
+        end for
+        out.Push("guide=" + fmt(rails) + "/" + fmt(blocks))
     end if
     for i = 0 to node.GetChildCount() - 1
         awReportLists(node.GetChild(i), out)

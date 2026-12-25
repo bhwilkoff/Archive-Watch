@@ -1357,6 +1357,10 @@ end function
 
 sub onVersionsLoaded()
     if m.vtask.status = "loading" then return
+    ' The list is read from archive.org, which can take seconds. A viewer who
+    ' has left the film by then is not handed its panel over another screen.
+    if m.route <> "detail" or m.detail.item = invalid then return
+    if m.detail.item.id <> m.vtask.archiveID then return
     n = 0
     if m.vtask.status = "ready"
         if m.vtask.versions <> invalid then n = m.vtask.versions.Count()

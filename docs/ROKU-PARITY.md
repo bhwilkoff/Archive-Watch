@@ -503,7 +503,7 @@ failure mode is the reusable part:
 | Collection blurb + accent follow focus | ✅ | "Shadows, second thoughts, venetian-blind lighting." |
 | Collection → Detail | ✅ | shared row-select path |
 | Channels: 15-channel guide | ✅ | `v08_channels.jpg` |
-| Schedule matches the other platforms | ✅ | **SCHED selftest PASS (6/6 vectors)** on the device |
+| Schedule matches the other platforms | ✅ | plays the published `channel-schedule.json`; `tools/roku_audit.py` tunes a channel and compares |
 | Times anchored to the viewer's local 6 AM | ✅ | 7:13 PM → 9:18 PM → 10:47 PM, local clock |
 | ON NOW marker + minutes remaining | ✅ | "On now: Meet John Doe · 44 min left" |
 | Tune in JOINS live | ✅ | joined at **4795 s**, ECP position advancing |

@@ -16,7 +16,7 @@ Three oracles, none of them the app's own opinion of itself:
 Run:  python3 tools/roku_audit.py
 Exit status is non-zero if any assertion fails, so it can gate a release.
 """
-import os, re, socket, sys, threading, time
+import datetime, http.client, json, os, re, socket, sys, threading, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import roku  # noqa: E402
@@ -28,12 +28,15 @@ SURFACES = [
     ("home",        "rows", 8, 60),
     ("movies",      "grid", 1, 20),
     ("tv",          "grid", 1, 10),
-    ("collections", "rows", 6, 40),
-    ("surprise",    "grid", 1, 13),
+    ("collections", "grid", 20, 20),
+    ("surprise",    "grid", 9, 9),
     ("search",      None,   0, 0),
     ("library",     None,   0, 0),
-    ("channels",    "chList", 10, 10),
+    ("channels",    "guide", 10, 20),
 ]
+# The rail's name for a surface, where the app's route is another word.
+ROUTES = {"collections": "colcards"}
+SITE = "https://archivewatch.org/"
 
 
 class Console(threading.Thread):
@@ -86,6 +89,62 @@ def link(what):
     roku.curl("-X", "POST", f"{roku.ECP}/input?contentId={what}")
 
 
+def published(name):
+    return json.loads(roku.curl(SITE + name, timeout=60))
+
+
+def latency(con, name):
+    """Milliseconds from sending a press to the channel saying it has it.
+
+    The clock starts when the request goes out on an open connection, and the
+    device's reply to it is read afterwards: starting `curl` and waiting for it
+    to finish were this Mac's time, not the channel's."""
+    web = http.client.HTTPConnection(roku.HOST, 8060, timeout=8)
+    try:
+        web.connect()
+        mark = con.mark()
+        t0 = time.time()
+        web.request("POST", f"/keypress/{name}", body=b"")
+        while time.time() < t0 + 3:
+            if any(l.startswith("AWBROWSE key=") for l in con.since(mark)):
+                return (time.time() - t0) * 1000
+            time.sleep(0.003)
+        return None
+    finally:
+        try:
+            web.getresponse().read()
+        except (OSError, http.client.HTTPException):
+            pass
+        web.close()
+
+
+def on_air(channel, programs, gap, at):
+    """The title the published schedule has on a channel at `at` (UTC seconds)."""
+    for day in sorted(channel["days"]):
+        t = channel["days"][day]["start"]
+        for pid, secs in channel["days"][day]["slots"]:
+            if at < t + secs and pid in programs:
+                return programs[pid][0]
+            t += secs + gap
+    return None
+
+
+def shelves_due():
+    """The named Home shelves, less any the published index cannot fill.
+
+    Home shows professional posters only and hides a shelf under seven
+    (ROKU-DESIGN 6.2), so a name on a fixed list is not always owed a row."""
+    index, featured = published("catalog-index.json"), published("featured.json")
+    art = {r[0] for r in index["items"] if r[5] == 1 and r[4]}
+    titles = {s["id"]: s["title"] for s in featured["shelves"]}
+    due, short = ["Public Domain Day"], []
+    for sid in ("hidden-gems", "community-favorites", "most-discussed", "prelinger", "top-rated"):
+        title = titles.get(sid) or sid.replace("-", " ").title()
+        n = sum(1 for i in index["shelves"].get(sid, [])[:60] if i in art)
+        (due if n >= 7 else short).append(title if n >= 7 else f"{title} ({n} posters)")
+    return due, short
+
+
 def main():
     con = Console()
     con.start()
@@ -135,6 +194,8 @@ def main():
     ready = con.wait_for(m, "AWSVC ready", timeout=90)
     boot = round(time.time() - t0, 1)
     check(f"catalog parses on a cold start ({boot}s)", ready is not None, ready or "")
+    # The house does not hear a test: every player this session is silent.
+    link("selftest%3Amute")
 
     print("\nsurfaces")
     for name, listid, minrows, minitems in SURFACES:
@@ -146,7 +207,8 @@ def main():
         if rep is None:
             check(f"{name}: reports", False, "no report")
             continue
-        route_ok = f"route={name}" in rep or (name in ("movies", "tv") and "route=browse" in rep)
+        route = ROUTES.get(name, "browse" if name in ("movies", "tv") else name)
+        route_ok = f"route={route} " in rep + " "
         detail = rep.replace("AWREPORT ", "")
         if listid:
             mm = re.search(rf"\b{listid}=(\d+)/(\d+)", rep)
@@ -174,28 +236,17 @@ def main():
     time.sleep(9)
     lat = []
     for i in range(10):
-        mk = con.mark()
-        t0 = time.time()
-        roku.curl("-X", "POST", f"{roku.ECP}/keypress/{'Right' if i % 2 == 0 else 'Left'}")
-        deadline = t0 + 3
-        while time.time() < deadline:
-            hit = None
-            for l in con.since(mk):
-                if l.startswith("AWBROWSE key="):
-                    hit = (time.time() - t0) * 1000
-                    break
-            if hit is not None:
-                lat.append(hit)
-                break
-            time.sleep(0.005)
+        ms = latency(con, "Right" if i % 2 == 0 else "Left")
+        if ms is not None:
+            lat.append(ms)
         time.sleep(0.6)
     if lat:
         lat.sort()
         worst = lat[-1]
         med = lat[len(lat) // 2]
-        # The ECP POST alone is ~99ms of this, so the bar is met with room.
+        # The network is in this number too, so a pass has the channel inside it.
         check(f"remote response (median {med:.0f} ms, worst {worst:.0f} ms)", worst < 250,
-              "Roku requires under 250 ms; the ECP round trip is ~99 ms of the measurement")
+              "Roku requires under 250 ms, measured here with the network included")
     else:
         check("remote response", False, "no key traces observed")
 
@@ -243,13 +294,24 @@ def main():
     panel = con.wait_for(m, "AWPANEL open more", timeout=10)
     check("Select on More opens the menu", bool(panel), panel or "More is inert")
 
-    # ... and its actions reach the screen.
-    m = con.mark()
-    for _ in range(4):
-        key("down", settle=0.6)
-    key("select")
-    tst = con.wait_for(m, "AWTOAST", timeout=10)
-    check("a More action reports back", bool(tst), tst or "no toast rendered")
+    # ... and its actions reach the screen. The menu's first rows depend on the
+    # film, so Favorites is found from the bottom: it is five up from Done.
+    # Chosen twice, which puts the film back as it was.
+    said = []
+    for turn in range(2):
+        if turn:          # a pick leaves focus on Play
+            key("right"); key("right"); key("select")
+        for _ in range(10):
+            key("down", settle=0.3)
+        for _ in range(5):
+            key("up", settle=0.3)
+        m = con.mark()
+        key("select")
+        t = con.wait_for(m, "AWTOAST", timeout=10) or ""
+        said.append(t.replace("AWTOAST ", ""))
+    check("a More action reports back",
+          sorted(said) == ["Added to Favorites.", "Removed from Favorites."],
+          " / ".join(x or "no toast" for x in said))
     key("back", settle=1.2)
 
     # Browse -> TV must reach SERIES SPINES, not standalone TV uploads.
@@ -294,9 +356,10 @@ def main():
     for ch in "kane":
         roku.press("Lit_" + ch, settle=0.35)
     time.sleep(3)
-    q = con.wait_for(m, "AWSVC query", timeout=10)
-    check("search queries the catalog", bool(q) and "hits=" in q and " 0 in " not in q,
-          q or "typing produced no query")
+    q = con.wait_for(m, "AWSVC query text='kane'", timeout=10)
+    hits = re.search(r"hits=\s*(\d+)", q or "")
+    check("search queries the catalog", bool(hits) and int(hits.group(1)) > 0,
+          q or "the typed word was never queried")
 
     # Detail must open on Play EVERY time. `focusIndex` was set once in init()
     # and survived for the life of the channel, so a viewer who had opened the
@@ -336,11 +399,11 @@ def main():
     time.sleep(3)
     link("selftest%3Areport")
     rep = con.wait_for(m, "AWREPORT route=home", timeout=12) or ""
-    want = ["Hidden Gems", "Community Favorites", "Most Discussed",
-            "The Prelinger Archive", "Top Rated", "Public Domain Day"]
+    want, short = shelves_due()
     missing = [w for w in want if w not in rep]
     check("every shelf the index can fill is on Home", not missing,
-          "missing: " + ", ".join(missing) if missing else f"{len(want)} named shelves present")
+          "missing: " + ", ".join(missing) if missing else
+          f"{len(want)} named shelves present" + (f"; too few to show: {', '.join(short)}" if short else ""))
 
     # Previous and next episode inside a queue. 26 Men season 1 carries nine
     # episodes, so both directions have somewhere to go — Adam-12's seasons
@@ -348,7 +411,7 @@ def main():
     m = con.mark()
     link("series%3A26-men-1957")
     time.sleep(6)
-    key("right"); key("select")
+    key("select")          # the page opens on Play
     con.wait_for(m, "AWPLAY state=playing", timeout=30)
     m = con.mark()
     key("down", settle=4.0)
@@ -368,14 +431,37 @@ def main():
     st = con.wait_for(m, "AWPL selftest", timeout=20)
     check("registry round trip", bool(st) and "PASS" in st, st or "")
 
+    # Every platform reads one published schedule, so tuning the first channel
+    # must play what that file has on it now. The viewer's own channels lead the
+    # guide, so step past any.
+    sched = published("channel-schedule.json")
+    first, gap = sched["channels"][0], sched.get("gap", 120)
+    link("go%3Ahome")
+    time.sleep(3)
     m = con.mark()
     link("go%3Achannels")
     time.sleep(9)
-    sch = None
-    for l in con.since(0):
-        if l.startswith("SCHED selftest"):
-            sch = l
-    check("channel schedule matches the other platforms", bool(sch) and "PASS" in sch, sch or "not run")
+    link("selftest%3Areport")
+    guide = re.search(r"guide=(\d+)/", con.wait_for(m, "AWREPORT route=channels", timeout=15) or "")
+    own = max(0, int(guide.group(1)) - len(sched["channels"])) if guide else 0
+    for _ in range(own):
+        key("down", settle=0.6)
+    m = con.mark()
+    before = on_air(first, sched["programs"], gap, time.time())
+    key("select")
+    con.wait_for(m, "AWCH play ", timeout=20)          # print pads its numbers
+    play = next((l for l in con.since(m) if re.match(r"AWCH play\s+1/", l)), "")
+    after = on_air(first, sched["programs"], gap, time.time())
+    shown = play.split("ad=false ", 1)[-1]
+    check("channel schedule matches the other platforms",
+          bool(play) and shown in {before, after},
+          f"{first['title']}: playing '{shown or 'nothing'}', published '{after}'")
+    key("back", settle=2.0)
+
+    # Take back the bookmarks this run wrote.
+    for film in ("el-candidato-1959", "26Men-TheRecruit", "26Men-TroubleAtPinnaclePeak"):
+        link(f"selftest%3Aforget%3D{film}")
+        time.sleep(0.5)
 
     roku.curl("-X", "POST", f"{roku.ECP}/keypress/Home")
     con.stop = True

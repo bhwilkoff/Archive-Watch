@@ -236,12 +236,17 @@ sub run()
     m.extraRows = 0
     rowCount = 0
 
+    ' A shelf takes its films from those no shelf above has shown, as tvOS's
+    ' does. Capping at 20 first and removing repeats afterwards emptied shelves
+    ' that had dozens of other films to give: Community Favorites had 60 and was
+    ' left with 5, so it was never on Home.
+    shown = {}
     for each p in plan
         kids = []
         for each aid in p.ids
             if kids.Count() >= MAX_PER_ROW then exit for
             r = found[aid]
-            if r <> invalid
+            if r <> invalid and not shown.DoesExist(aid)
                 ' ROKU-DESIGN §6.2 — Home shows professional posters only
                 ' (Decision 097). A shelf that cannot field six hides rather
                 ' than padding itself with frame grabs. The cap is applied to
@@ -258,6 +263,7 @@ sub run()
             rowNode.title = titles[p.id]
             if subtitles[p.id] <> invalid then rowNode.SHORTDESCRIPTIONLINE2 = subtitles[p.id]
             for each r in kids
+                shown[r[0]] = true
                 it = rowNode.CreateChild("ContentNode")
                 fillItem(it, r)
             end for
@@ -325,7 +331,8 @@ sub run()
     }
     ' Top Rated and Public Domain Day, both from the same single pass.
     topRated.SortBy("s", "r")
-    addRankedRow(root, "Top Rated", topRated, 20)
+    ' An index with its own Top Rated shelf has it on the page already.
+    if index.shelves["top-rated"] = invalid then addRankedRow(root, "Top Rated", topRated, 20)
     addPlainRow(root, "Public Domain Day", pdDay)
     if pdDay.Count() >= 6
         pdRow = root.GetChild(root.GetChildCount() - 1)
