@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-24T11:20:57Z",
+  "updated_at": "2026-12-25T11:31:09Z",
   "description": "Missing-episode queue: canonical episodes (from OMDb) that we don't yet have on Archive. Drained by tools/backfill_tv_episodes.py.",
   "stats": {
-    "total": 19719,
-    "wanted": 19448,
+    "total": 19720,
+    "wanted": 19449,
     "fulfilled": 271,
     "series_with_gaps": 403
   },
@@ -141715,6 +141715,16 @@
       "status": "fulfilled",
       "added_at": "2026-06-21T08:38:20Z",
       "fulfilled_at": "2026-09-26T09:24:55Z"
+    },
+    {
+      "seriesID": "the-amazing-spider-man-1977",
+      "seriesTitle": "The Amazing Spider-Man",
+      "season": 1,
+      "episode": 2,
+      "title": "The Deadly Dust: Part 1",
+      "episodeImdbID": "tt0511084",
+      "status": "wanted",
+      "added_at": "2026-12-25T11:31:09Z"
     },
     {
       "seriesID": "the-amazing-spider-man-1977",

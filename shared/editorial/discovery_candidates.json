@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-24T11:20:38Z",
+  "updated_at": "2026-12-25T11:30:57Z",
   "description": "Public-domain film candidates discovered via Wikidata (P724 Internet Archive ID + P6216 public-domain flag), not yet in our catalogs. Drained by tools/ingest_candidates.py.",
   "stats": {
-    "total": 77737,
-    "new_this_run": 43,
-    "awaiting_ingest": 1057,
-    "with_archive_id": 69411
+    "total": 77753,
+    "new_this_run": 14,
+    "awaiting_ingest": 1028,
+    "with_archive_id": 69426
   },
   "candidates": [
     {
@@ -173334,6 +173334,20 @@
       "ingested_at": "2026-12-20T10:00:33Z"
     },
     {
+      "iaid": "soosdon_sunday_break",
+      "title": "Sunday Break: A My Burning Valentine Tribute",
+      "year": 2007,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "animationandcartoons",
+      "status": "ingested",
+      "discovered_at": "2026-12-25T11:22:24Z",
+      "ingested_at": "2026-12-25T11:30:57Z"
+    },
+    {
       "iaid": "Text200306",
       "title": "text 2003 06, Lutz Mommartz",
       "year": 2006,
@@ -245317,6 +245331,21 @@
       "status": "ingested",
       "discovered_at": "2026-12-22T11:05:44Z",
       "ingested_at": "2026-12-22T11:12:35Z"
+    },
+    {
+      "iaid": "vhs-recording-circa-1994-oklahoman-channels",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Oklahoman VHS recording circa October 1994",
+      "year": 1994,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-24T11:19:38Z",
+      "ingested_at": "2026-12-24T11:20:38Z"
     },
     {
       "iaid": "star-trek-ds9-1993-s01-eng-cc1-captions",
@@ -317485,6 +317514,34 @@
       "discovered_at": "2026-12-24T11:12:15Z"
     },
     {
+      "iaid": "destinationamerica6aplaceinthesunreel1",
+      "title": "Destination America: 6--A Place in the Sun",
+      "year": 1976,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "ingested",
+      "discovered_at": "2026-12-25T11:22:24Z",
+      "ingested_at": "2026-12-25T11:30:57Z"
+    },
+    {
+      "iaid": "ForcibleEntry-ExcuseTrickery-Part2",
+      "title": "Forcible Entry - Excuse And Trickery",
+      "year": 1976,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "ingested",
+      "discovered_at": "2026-12-25T11:22:24Z",
+      "ingested_at": "2026-12-25T11:30:57Z"
+    },
+    {
       "wikidataQID": "Q111370017",
       "title": "200",
       "year": 1975,
@@ -333104,6 +333161,20 @@
       "discovered_at": "2026-12-24T11:12:15Z"
     },
     {
+      "iaid": "zbigniew-rybczynski-1972-take-five",
+      "title": "Take Five (1972)",
+      "year": 1972,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "short_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-25T11:22:24Z",
+      "ingested_at": "2026-12-25T11:30:57Z"
+    },
+    {
       "iaid": "EvelKnievel",
       "title": "Evel Knievel",
       "year": 1971,
@@ -346495,6 +346566,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-23T10:58:42Z",
       "ingested_at": "2026-12-23T11:06:18Z"
+    },
+    {
+      "iaid": "zert-cze",
+      "title": "The Joke (1969)",
+      "year": 1969,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-25T11:22:24Z",
+      "ingested_at": "2026-12-25T11:30:57Z"
     },
     {
       "iaid": "night-of-the-living-dead_1968",
@@ -360421,6 +360506,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-23T10:58:42Z",
       "ingested_at": "2026-12-23T11:06:18Z"
+    },
+    {
+      "iaid": "thewargamereel2",
+      "title": "The War Game",
+      "year": 1966,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "ephemera",
+      "status": "ingested",
+      "discovered_at": "2026-12-25T11:22:24Z",
+      "ingested_at": "2026-12-25T11:30:57Z"
     },
     {
       "iaid": "kwaidan_202103",
@@ -388972,6 +389071,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-22T11:05:44Z",
       "ingested_at": "2026-12-22T11:12:35Z"
+    },
+    {
+      "iaid": "last_woman_on_earth1960",
+      "title": "Last Woman On Earth",
+      "year": 1960,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-25T11:22:24Z",
+      "ingested_at": "2026-12-25T11:30:57Z"
     },
     {
       "iaid": "theManster1959OriginaltonMitDeutschenUntertiteln2.Versuch",
@@ -423942,6 +424055,20 @@
       "ingested_at": "2026-12-23T11:06:18Z"
     },
     {
+      "iaid": "1954circus",
+      "title": "1954 Episode of the TV series \"Super Circus\"",
+      "year": 1954,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "classic_tv",
+      "status": "ingested",
+      "discovered_at": "2026-12-25T11:22:24Z",
+      "ingested_at": "2026-12-25T11:30:57Z"
+    },
+    {
       "wikidataQID": "Q1129503",
       "title": "Glen or Glenda",
       "year": 1953,
@@ -451062,6 +451189,20 @@
       "archiveCollection": "ephemera",
       "status": "no_video",
       "discovered_at": "2026-12-12T19:12:18Z"
+    },
+    {
+      "iaid": "doa_1949",
+      "title": "D.O.A.",
+      "year": 1949,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-25T11:22:24Z",
+      "ingested_at": "2026-12-25T11:30:57Z"
     },
     {
       "iaid": "million_dollar_weekend",
@@ -480512,6 +480653,20 @@
       "status": "ingested",
       "discovered_at": "2026-12-21T11:21:39Z",
       "ingested_at": "2026-12-21T11:27:11Z"
+    },
+    {
+      "iaid": "mr_motos_last_warning",
+      "title": "Mr. Moto's Last Warning",
+      "year": 1939,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-25T11:22:24Z",
+      "ingested_at": "2026-12-25T11:30:57Z"
     },
     {
       "iaid": "heres_flash_casey_1938",
@@ -961169,6 +961324,62 @@
       "ingested_at": "2026-12-24T11:20:38Z"
     },
     {
+      "iaid": "SPIDERBABY1964_0",
+      "title": "SPIDER BABY 1964",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-25T11:22:24Z",
+      "ingested_at": "2026-12-25T11:30:57Z"
+    },
+    {
+      "iaid": "AssortedSilentComedyShorts5",
+      "title": "Assorted Silent Comedy Shorts 5",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-25T11:22:24Z",
+      "ingested_at": "2026-12-25T11:30:57Z"
+    },
+    {
+      "iaid": "yuva-2004-dv-drip-x-264-dd-5.1-e-subs-ddr",
+      "title": "Yuva 2004 Dv DRip X 264 DD 5.1 E Subs [ DDR]",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "feature_films",
+      "status": "ingested",
+      "discovered_at": "2026-12-25T11:22:24Z",
+      "ingested_at": "2026-12-25T11:30:57Z"
+    },
+    {
+      "iaid": "TheAdventuresOfOzzieHarriet_125",
+      "title": "The Adventures of Ozzie & Harriet",
+      "year": null,
+      "imdbID": null,
+      "wikidataQID": null,
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "source": "archive_collection",
+      "archiveCollection": "classic_tv",
+      "status": "ingested",
+      "discovered_at": "2026-12-25T11:22:24Z",
+      "ingested_at": "2026-12-25T11:30:57Z"
+    },
+    {
       "iaid": null,
       "title": "The Three from the Filling Station",
       "year": 1930,
@@ -1066030,19 +1066241,34 @@
       "discovered_at": "2026-06-01T03:38:14Z"
     },
     {
-      "iaid": "vhs-recording-circa-1994-oklahoman-channels",
+      "iaid": "rhino-home-video-an-ode-to-rhino-catalog-commercial-promo-1997-480p",
       "imdbID": null,
       "wikidataQID": null,
-      "title": "Oklahoman VHS recording circa October 1994",
-      "year": 1994,
+      "title": "Rhino Home Video - An Ode To Rhino Catalog Commercial Promo (1997) (480p)",
+      "year": 1997,
       "source": "commercials",
       "archiveCollection": "aw_commercials",
       "contentTypeHint": "commercial",
       "pdFlagged": true,
       "rightsConfidence": "high",
       "status": "ingested",
-      "discovered_at": "2026-12-24T11:19:38Z",
-      "ingested_at": "2026-12-24T11:20:38Z"
+      "discovered_at": "2026-12-25T11:29:50Z",
+      "ingested_at": "2026-12-25T11:30:57Z"
+    },
+    {
+      "iaid": "rhino-home-video-catalog-commercial-promo-1998-vhs-480p",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Rhino Home Video Catalog Commercial Promo (1998) VHS (480p)",
+      "year": 1998,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-25T11:29:50Z",
+      "ingested_at": "2026-12-25T11:30:57Z"
     }
   ]
 }
