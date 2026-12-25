@@ -764,6 +764,7 @@ ANRs whose main thread was idle. The biggest cluster's main thread is idle, so i
 A discovery candidate with `heldForYear` is a film identified on the upload itself: its title card, its length, and its
 year. `ingest_candidates` takes its name, year, and `file` from the candidate, not the uploader, and writes the item
 `excluded`. `audit_rights --apply` keeps it hidden while that year is under copyright and shows it on the January 1 after.
+`check_liveness` probes a held film but never opens it, so it is known to play before its day.
 `corroborate_copyright` also reads a film's name inside a cartoon series title ("Betty Boop: Bimbo's Express") or beside a
 second name after a dash ("City Streets - Las calles de la ciudad"), when the file is as long as the whole film.
 

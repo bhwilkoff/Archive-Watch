@@ -788,7 +788,7 @@ keep serving it.
 Asked to get as many 1931 films as possible for January 1, 2027. Decision 205.
 - A reference list of 4,143 films (IMDb, TMDb, Wikidata, Wikipedia, US renewals) was searched on archive.org by title,
   other-language title, year, and director. Frames of about 1,040 uploads were read for the title card, cast, length,
-  color, and later cards. 150 films were queued with `heldForYear: 1931`: hidden now, open on January 1.
+  color, and later cards. 149 films were queued with `heldForYear: 1931`: hidden now, open on January 1.
 - Eleven renewed 1931 films were playing because their titles carry a series name or a second language;
   `corroborate_copyright` now reads the film's name inside them (57 across the catalog).
 - Wrong files and matches cleared: a serial chapter filed as The Front Page, a Frankenstein digest, a disc of shorts

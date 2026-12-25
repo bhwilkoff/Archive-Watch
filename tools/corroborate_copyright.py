@@ -395,7 +395,8 @@ _SERIES_WRAP = re.compile(r"^(?:betty boop|fleischer screen song|screen song|tal
 
 def wrapped_names(title):
     """The film names inside an upload's title. The rest of the title has to be a
-    cartoon series, or the same film's name in a second language after a dash."""
+    cartoon series, or a second name after a dash. Nothing proves that second name is
+    a translation, so cce_renewal also has to agree on the year and the full length."""
     t = (title or "").strip()
     m = _SERIES_WRAP.match(t)
     if m:
