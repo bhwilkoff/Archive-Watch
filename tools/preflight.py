@@ -11,6 +11,8 @@
 
 tools/preflight.json names each check once. A check's paths come from its workflow file, so the
 two cannot drift. What passed is remembered, so a check runs again only when its files change.
+On a Mac that set up mac-runner, app builds (checks marked "heavy") run only while it is on. While it
+is off they are named, left to GitHub, and never recorded as passed.
 A top-level "pip" list in the manifest is installed into one virtual environment kept beside that
 record, and `python3` in a check is that one.
 Exit 0: all passed or nothing to do. 1: something failed. 75: the computer stayed busy.
@@ -750,6 +752,25 @@ def not_here(check, venv=None) -> str:
     return ", ".join(filter(None, (missing(n, venv) for n in check.get("needs", []))))
 
 
+def runner_off() -> bool:
+    """Whether this Mac set up mac-runner and has it switched off (`mac-runner off`). A computer
+    that never set it up is not "off"."""
+    home = Path(os.environ.get("MAC_RUNNER_REAL_HOME") or Path.home())
+    root = Path(os.environ.get("MAC_RUNNER_ROOT") or home / ".mac-runner")
+    return (root / "config.json").is_file() and not (root / "on").exists()
+
+
+def left_to_github(check) -> bool:
+    """An app build that is not run before a push, because the owner switched this Mac's runner off."""
+    return bool(check.get("heavy")) and runner_off()
+
+
+def say_unbuilt(names) -> None:
+    if names:
+        print(f"Not built here, because mac-runner is off: {', '.join(names)}. Nothing is recorded as passed for "
+              "these, and GitHub will find any build error. `mac-runner on` builds here again.", flush=True)
+
+
 # ── for the push guard: reads only ────────────────────────────────────────
 
 def needed(root, commit) -> list:
@@ -764,10 +785,22 @@ def published(project) -> bool:
     return bool(remote) and git(project.root, "merge-base", "--is-ancestor", project.commit, remote) is not None
 
 
-def unrun(project) -> list:
+def waiting_checks(project) -> list:
+    """The checks this commit needs that have not passed and that this computer is able to run."""
     checks, _, since = select(project)
     passed, venv = State(project.root).read()["passed"], Venv(project)
-    return [c["name"] for c in checks if key_of(project, c, since) not in passed and not not_here(c, venv)]
+    return [c for c in checks if key_of(project, c, since) not in passed and not not_here(c, venv)]
+
+
+def unrun(project) -> list:
+    return [c["name"] for c in waiting_checks(project) if not left_to_github(c)]
+
+
+def unbuilt(project) -> list:
+    """Names of the app builds a push of this commit leaves to GitHub."""
+    if published(project):
+        return []
+    return [c["name"] for c in waiting_checks(project) if left_to_github(c)]
 
 
 def unproved(root, commit) -> list:
@@ -939,6 +972,7 @@ def run(root, base=None, everything=False, listing=False) -> int:
     passed = state.read()["passed"]
     failed = busy = 0
     spoiled, venv = [], Venv(project)
+    skipped = []
     if not listing and any(key_of(project, c, since) not in passed for c in checks):
         venv.make()
     if not checks and not only:
@@ -951,6 +985,10 @@ def run(root, base=None, everything=False, listing=False) -> int:
         why = not_here(check, venv)
         if why:
             line(name, f"not here ({why})")
+            continue
+        if left_to_github(check):
+            skipped.append(name)
+            line(name, "skipped (heavy build, and mac-runner is off)")
             continue
         if listing:
             line(name, "would run" + (" (heavy)" if check.get("heavy") else ""))
@@ -994,6 +1032,7 @@ def run(root, base=None, everything=False, listing=False) -> int:
                 print(f"      {text}", flush=True)
     for name, why in only:
         line(name, f"GitHub only ({why})")
+    say_unbuilt(skipped)
     if failed:
         print(f"{failed} failed. Fix, commit, and run this again. Do not push.")
         return 1
@@ -1055,6 +1094,7 @@ def hook(root, lines) -> int:
             continue
         findings, names = verdict(root, commit)
         if not findings and not names:
+            say_unbuilt(unbuilt(project))
             continue
         if commit == resolve(root, "HEAD"):
             code = run(root)

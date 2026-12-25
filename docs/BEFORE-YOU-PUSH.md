@@ -26,7 +26,8 @@ again continues from there.
 GitHub tests your commit merged with main, not your commit alone. If main has moved, bring it in
 first (`git fetch`, then `git merge origin/main`); the command warns you when it has.
 
-Then push. Open the pull request when the work is finished, since nothing on GitHub runs for a
+On a Mac that lends itself to GitHub with `mac-runner`, app builds wait for that switch (the
+next section). Then push. Open the pull request when the work is finished, since nothing on GitHub runs for a
 branch without one.
 
 Two things enforce this, so nobody has to remember it. A Git hook (`.githooks/pre-push`, a small
@@ -36,6 +37,26 @@ plugin's push guard does the same for Claude sessions, even in a copy where the 
 the command yourself before pushing rather than leaving it to the hook, because a connection to
 GitHub can time out while a long build runs inside a push.
 
+## App builds and the Mac runner
+
+If you have set up `mac-runner` (the fleet plugin's way of lending your Mac to your own GitHub
+jobs), its switch also decides whether an app build runs on your Mac before a push. I turn it off
+when I want the computer to myself, and a fifteen-minute Xcode build is not leaving me alone.
+
+| Your computer | App builds before a push (checks marked `heavy`) | Everything else |
+|---|---|---|
+| `mac-runner on` | Run here | Runs here |
+| `mac-runner off` | Skipped by name, and GitHub finds any build error | Runs here |
+| Never set up `mac-runner` | Run here | Runs here |
+
+A skipped build is never written down as passed. It runs if you run the command again with the
+switch on while your branch still differs from main in those files; once merged, only GitHub has
+built it. The
+switch is what you asked for, not whether a job happens to be running. `mac-runner status` says
+which way it is set.
+
+Because a skipped build can fail on GitHub, read that run after you push.
+
 ## What it says, and what to do
 
 | It says | What it means | What to do |
@@ -44,6 +65,7 @@ GitHub can time out while a long build runs inside a push.
 | `already passed` | These files passed before. | Nothing. |
 | `running` | A check has started. | Wait. |
 | `FAIL`, with the last 40 lines | The check failed. | Fix it, commit, and run it again. The fix goes in the same push. |
+| `skipped (heavy build, and mac-runner is off)` | You switched the runner off, so no app is built here. | Push; read that run. `mac-runner on` builds here again. |
 | `not here (no Java)` | This computer lacks something. | Push; GitHub will run it. Install the tool if it happens often. |
 | `GitHub only (...)` | It cannot run on your computer, and why. | Push; read that run. |
 | `not run (fix the light checks first)` | A quick check failed, so no build was started. | Fix the quick one. |
@@ -79,7 +101,8 @@ Add its check in the same change, in `tools/preflight.json`:
 ```
 
 The files that start the check are read from the workflow itself, so there is nothing to keep in
-step. Add `paths` only to narrow it, `heavy` for an app build, `minutes` to change the time limit
+step. Add `paths` only to narrow it, `heavy` for an app build (and only that, because `mac-runner off`
+skips it), `minutes` to change the time limit
 (10, or 25 for a heavy one), and `needs` for what a computer must have: `node`, `java`,
 `android-sdk`, `mac`, `dotnet` or any other command, `python:<module>`, `chrome-for-testing`, or
 `fleet-checkout`. Name a helper script in `run` by its path, so that changing it runs the check,
