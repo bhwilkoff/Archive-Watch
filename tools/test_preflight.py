@@ -489,6 +489,19 @@ class Running(Planted):
         self.tool()
         self.assertEqual(self.runs(), ["ran", "ran"])
 
+    # MEASURES (function): changing the script a check runs starts that check, whatever its paths say
+    # IF RED (2): fix the choice; a broken test file would pass here and first fail on GitHub
+    # SEEN RED: tools/preflight.py: `if touched(project.filters(c)) or any(` -> `if touched(project.filters(c)) or False and any(`
+    # RUN: python3 tools/test_preflight.py Running.test_a_changed_script_starts_its_check
+    def test_a_changed_script_starts_its_check(self):
+        self.project(checks=[self.check(run="sh tools/x.sh", paths=["web/**"])])
+        self.commit({"tools/other.sh": "true\n"})
+        self.tool()
+        self.assertEqual(self.runs(), [])
+        self.commit({"tools/x.sh": "echo ran >> ../runs\n"})
+        self.tool()
+        self.assertEqual(self.runs(), ["ran"])
+
     # MEASURES (function): a browser check runs where the browser is, and is named where it is not
     # IF RED (2): fix the probe; a stranger's first check would fail for a browser they never installed
     # SEEN RED: tools/preflight.py: `return chosen if "/Google Chrome.app/" not in chosen and Path(chosen).exists() else ""` -> `return ""`
@@ -699,15 +712,16 @@ class Pushing(Planted):
         (self.tmp / "bin").mkdir()
         gh = self.tmp / "bin" / "gh"
         path = f"{gh.parent}{os.pathsep}{self.env['PATH']}"
-        for script, said in (("echo '[{\"html_url\": \"u/1\"}]'", "has an open pull request (u/1)"),
+        for script, said in (("echo u/1", "has an open pull request (u/1)"),
                              ("echo no login >&2; exit 4", "gh could not say")):
-            gh.write_text(f'#!/bin/sh\n[ "$1" = api ] || exit 9\n{script}\n')      # `gh pr` is blocked in the cloud
+            # `gh pr` is blocked in the cloud, and only this branch's pull requests count.
+            gh.write_text(f"""#!/bin/sh\ncase "$*" in api*'.head.ref == "work"'*) ;; *) exit 9 ;; esac\n{script}\n""")
             gh.chmod(0o755)
             code, out = self.tool("--park", PATH=path)
             self.assertEqual(code, 1, out)
             self.assertIn(said, out)
             self.assertNotEqual(self.pre_push(head)[0], 0)
-        gh.write_text("#!/bin/sh\necho '[]'\n")
+        gh.write_text("#!/bin/sh\n")
         code, out = self.tool("--park", PATH=path)
         self.assertEqual(code, 0, out)
         self.assertEqual(self.pre_push(head)[0], 0)

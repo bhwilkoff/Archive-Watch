@@ -123,7 +123,7 @@ def main() -> int:
 
     body = ["These are the failures **nothing else alerts for**: a run that was",
             "green but produced nothing, or one cancelled with its publish steps",
-            "skipped. GitHub emails about ordinary failures already.", "",
+            "skipped. Failed runs have their own issue, from the retry sweep.", "",
             "| severity | workflow |", "|---|---|"]
     body += [f"| **{sev}** | {what} |" for sev, what in urgent]
     other = [f for f in found if f not in urgent]
