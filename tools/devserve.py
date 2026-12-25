@@ -11,6 +11,7 @@ sw.js, so a dev session can never be shadowed by a cached shell.
 
     python3 tools/devserve.py [port]      # default 8099
 """
+import os
 import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
@@ -25,7 +26,8 @@ class NoCacheHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         # Never serve the service worker in dev — a registered SW caches the
         # shell and silently shadows every later edit.
-        if self.path.split("?")[0].rstrip("/").endswith("sw.js"):
+        # AW_SW=1: a test of what the service worker does to a page needs it served.
+        if not os.environ.get("AW_SW") and self.path.split("?")[0].rstrip("/").endswith("sw.js"):
             self.send_error(404, "sw.js withheld in dev (tools/devserve.py)")
             return
         super().do_GET()

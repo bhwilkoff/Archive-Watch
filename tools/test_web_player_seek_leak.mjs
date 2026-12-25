@@ -118,6 +118,18 @@ try {
   const now = () => ev("document.getElementById('video').currentTime");
   const closePlayer = async () => { await ev("window.AWPlayer.close()"); await until("!document.getElementById('player').open"); };
 
+  // --- the FIRST film of a visit never answers. No earlier film has left its
+  // handlers on the element, and play() never settles, so the stall watch has to
+  // be armed before it.
+  await open("slow");
+  await ev("document.getElementById('playlist-play').click()");
+  for (let i = 0; i < 240 && waiting.length < 2; i++) await sleep(125);
+  check("a visit's first film is reset while it waits", waiting.length >= 2, `${waiting.length} request(s)`);
+  await ev("window.AWPlayer.close()");
+  await until("!document.getElementById('player').open");
+  waiting.length = 0;
+  await leftAt12();
+
   // --- the fixture can seek: a film left 12 s in resumes there
   await open("loads");
   await play();

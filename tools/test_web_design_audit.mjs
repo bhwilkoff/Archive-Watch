@@ -350,7 +350,7 @@ try {
       for (const [name, how] of [["no-room", { code: 404 }], ["offline", "fail"]]) {
         await open("#/together", { rules: [[/\/together\/[A-Z0-9]{4}/, how]] });
         await ev(submit);
-        await sleep(1500);
+        await until(visible + " && !document.getElementById('together-refusal').hidden", 10000);
         await shot(`room-${name}`);
         check(`${name}: the code field stays, filled and focused`, await ev(visible));
         said.push(await ev(say));
@@ -360,11 +360,22 @@ try {
       await ev(submit);
       check("a room that answers hides the form and plays", !!(await until("document.getElementById('player').open && document.getElementById('together-join').hidden", 8000)));
       await ev("document.getElementById('player-close').click()");
-      await sleep(800);
+      const rejoin = await until("[...document.querySelectorAll('#view-together button')].some(b => b.textContent === 'Rejoin' && !b.hidden && b.getBoundingClientRect().width > 0)", 8000);
       await shot("room-left");
-      check("leaving a live room offers Rejoin", await ev("[...document.querySelectorAll('#view-together button')].some(b => b.textContent === 'Rejoin' && !b.hidden && b.getBoundingClientRect().width > 0)"));
+      check("leaving a live room offers Rejoin", !!rejoin);
       await ev("[...document.querySelectorAll('#view-together button')].find(b => b.textContent === 'Rejoin')?.click()");
       check("…which joins again", !!(await until("document.getElementById('player').open", 8000)));
+      // A slow file: the guest leaves while the film is still starting.
+      let polls = 0;
+      await open("#/together", { rules: [[/archive\.org\/download\//, "hang"], ...net] });
+      await ev(submit);
+      await until("document.getElementById('player').open", 8000);
+      await ev("document.getElementById('player-close').click()");
+      check("leaving while the film is still loading offers Rejoin", !!(await until("(() => { const b = document.getElementById('together-rejoin'); return !b.hidden && b.getBoundingClientRect().width > 0; })()", 5000)));
+      await ev("performance.clearResourceTimings()");
+      await sleep(5000);     // a room still followed asks again within this
+      polls = await ev("performance.getEntriesByType('resource').filter(e => /\\/together\\/QZQZ$/.test(e.name)).length");
+      check("…and stops following the room", polls === 0, `${polls} polls`);
     },
     async player() {
       await open("#/library");
@@ -479,7 +490,8 @@ try {
       const lost = [];
       for (const type of ["", "feature-film", "tv-series", "silent-film", "documentary", "commercial"]) {
         await go(type ? `#/browse?type=${type}` : "#/browse");
-        await sleep(300);
+        // The chip row is brought round after the page's cross-fade, however long that takes.
+        await until(`document.querySelector('#browse-type-chips [aria-pressed=true]')?.textContent && ${inView("#browse-type-chips [aria-pressed=true]")}`, 5000);
         for (const [what, sel] of [["chip", "#browse-type-chips [aria-pressed=true]"], ["count", "#browse-count"], ["Collections", "#view-browse a[href='#/collections']"]]) {
           if (!(await ev(inView(sel)))) lost.push(`${type || "all"}:${what}`);
         }

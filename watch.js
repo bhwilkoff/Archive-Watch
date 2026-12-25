@@ -4950,10 +4950,14 @@
         err.textContent = 'That film has no playable copy on this site.';
         return;
       }
+      // Live before the player opens: its close offers Rejoin, and it can be
+      // closed while play() is still waiting on the file.
+      this.live = true;
       await Player.start({ id, title: row[1], url, persist: false, room: true,
                            startAt: Together.expectedPosition(state, client.serverNow()) });
+      // Left (or left and rejoined) while it started: nothing to follow.
+      if (serial !== this.serial || !$('player').open) return;
       const video = $('video');
-      this.live = true;
       if (video) this.session = Together.follow(video, client, () => {
         this.live = false;
         err.hidden = false;
@@ -5279,28 +5283,8 @@
       // (Tizen: AWTV.fixedRate) never has a saved speed applied.
       video.playbackRate = (room || window.AWTV?.fixedRate) ? 1 : savedRate();
       if (!$('player-rate').hidden) $('player-rate').value = String(video.playbackRate);
-      try { await video.play(); } catch { /* user gesture rules; controls remain */ }
-
-      // Lock-screen / media-key controls (the MediaSession parity row).
-      if ('mediaSession' in navigator) {
-        navigator.mediaSession.metadata = new MediaMetadata({
-          title, artist: 'Archive Watch',
-        });
-        navigator.mediaSession.setActionHandler('play', () => video.play());
-        navigator.mediaSession.setActionHandler('pause', () => video.pause());
-        navigator.mediaSession.setActionHandler('seekbackward',
-          () => { video.currentTime = Math.max(0, video.currentTime - 10); });
-        navigator.mediaSession.setActionHandler('seekforward',
-          () => { video.currentTime += 10; });
-        // The hardware next/previous keys take the SAME verbs as the TV's
-        // remote: a lineup stays muted and stays a lineup, a channel changes
-        // channel rather than skipping its own schedule.
-        const stepper = d => (channel ? () => ChannelsView.surf(d)
-          : (window.AWPlayer.canStep(d) ? () => window.AWPlayer.step(d) : null));
-        navigator.mediaSession.setActionHandler('nexttrack', stepper(1));
-        navigator.mediaSession.setActionHandler('previoustrack', stepper(-1));
-      }
-
+      // Armed BEFORE play(): on a file that never loads, play() never settles, and
+      // the first film of a visit then had nothing to reset it.
       clearInterval(this.saveTimer);
       this.saveTimer = setInterval(() => this.persist(), 10000);
       // A WEDGED ELEMENT FIRES NOTHING. Recovery used to run only on `waiting`,
@@ -5349,6 +5333,28 @@
         // the player asks instead of deciding (CLAUDE.md's four-question test).
         if (!this.showEndCard()) this.close();
       };
+      try { await video.play(); } catch { /* user gesture rules; controls remain */ }
+
+      // Lock-screen / media-key controls (the MediaSession parity row).
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title, artist: 'Archive Watch',
+        });
+        navigator.mediaSession.setActionHandler('play', () => video.play());
+        navigator.mediaSession.setActionHandler('pause', () => video.pause());
+        navigator.mediaSession.setActionHandler('seekbackward',
+          () => { video.currentTime = Math.max(0, video.currentTime - 10); });
+        navigator.mediaSession.setActionHandler('seekforward',
+          () => { video.currentTime += 10; });
+        // The hardware next/previous keys take the SAME verbs as the TV's
+        // remote: a lineup stays muted and stays a lineup, a channel changes
+        // channel rather than skipping its own schedule.
+        const stepper = d => (channel ? () => ChannelsView.surf(d)
+          : (window.AWPlayer.canStep(d) ? () => window.AWPlayer.step(d) : null));
+        navigator.mediaSession.setActionHandler('nexttrack', stepper(1));
+        navigator.mediaSession.setActionHandler('previoustrack', stepper(-1));
+      }
+
     },
 
 

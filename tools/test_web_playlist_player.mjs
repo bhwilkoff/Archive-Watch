@@ -18,12 +18,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failures = 0;
 const check = (l, ok, d = "") => { console.log(`${ok ? "PASS" : "FAIL"} ${l}${d ? ` — ${d}` : ""}`); if (!ok) failures++; };
 
-// VP8, because a Chromium snapshot has no H.264.
+// VP8, because a Chromium snapshot has no H.264. A minute long, and ended by the
+// test (finish): a 3 s clip ran out under a check on a loaded machine, and the
+// list had moved on before the test looked.
 const tmp = mkdtempSync(join(tmpdir(), "aw-playlist-play-"));
 const clipPath = join(tmp, "clip.webm");
-execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "testsrc=size=320x180:rate=10:duration=3",
-  "-c:v", "libvpx", "-b:v", "200k", clipPath]);
-const clip = readFileSync(clipPath).toString("base64");
+execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "testsrc=size=320x180:rate=10:duration=60",
+  "-c:v", "libvpx", "-b:v", "60k", "-g", "5", clipPath]);
+const clip = readFileSync(clipPath);
 
 let server = null;
 if (SITE.startsWith("http://127.0.0.1:18773")) {
@@ -48,7 +50,7 @@ try {
   const dead = new Set(), cutFiles = new Set();
   let metaCut = false, metaFile = null, holdIndexMs = 0;
   const cors = [{ name: "Access-Control-Allow-Origin", value: "*" }];
-  const answer = (id, url) => {
+  const answer = (id, url, headers = {}) => {
     const json = (o) => cdp("Fetch.fulfillRequest", { requestId: id, responseCode: 200,
       responseHeaders: [...cors, { name: "Content-Type", value: "application/json" }],
       body: Buffer.from(JSON.stringify(o)).toString("base64") });
@@ -59,8 +61,14 @@ try {
       const item = decodeURIComponent(file[1]);
       if (cutFiles.has(item)) return cdp("Fetch.failRequest", { requestId: id, errorReason: "ConnectionFailed" });
       if (dead.has(item)) return cdp("Fetch.fulfillRequest", { requestId: id, responseCode: 404, responseHeaders: cors, body: "" });
-      return cdp("Fetch.fulfillRequest", { requestId: id, responseCode: 200,
-        responseHeaders: [...cors, { name: "Content-Type", value: "video/webm" }], body: clip });
+      // Byte ranges, so the end of a film can be sought to.
+      const want = /bytes=(\d+)-(\d*)/.exec(headers.Range || headers.range || "");
+      const from = want ? Number(want[1]) : 0;
+      const to = want && want[2] ? Math.min(Number(want[2]), clip.length - 1) : clip.length - 1;
+      return cdp("Fetch.fulfillRequest", { requestId: id, responseCode: want ? 206 : 200,
+        responseHeaders: [...cors, { name: "Content-Type", value: "video/webm" }, { name: "Accept-Ranges", value: "bytes" },
+          ...(want ? [{ name: "Content-Range", value: `bytes ${from}-${to}/${clip.length}` }] : [])],
+        body: clip.subarray(from, to + 1).toString("base64") });
     }
     if (/archive\.org\/metadata\//.test(url)) {
       if (metaCut) return cdp("Fetch.failRequest", { requestId: id, errorReason: "ConnectionFailed" });
@@ -70,12 +78,12 @@ try {
     return cdp("Fetch.failRequest", { requestId: id, errorReason: "BlockedByClient" });
   };
   ws.onmessage = (e) => { const m = JSON.parse(e.data);
-    if (m.method === "Fetch.requestPaused") answer(m.params.requestId, m.params.request.url);
+    if (m.method === "Fetch.requestPaused") answer(m.params.requestId, m.params.request.url, m.params.request.headers);
     if (m.method === "Runtime.exceptionThrown") errors.push(`${m.params.exceptionDetails?.url || ""} ${m.params.exceptionDetails?.exception?.description || m.params.exceptionDetails?.text}`);
     if (m.id && pending.has(m.id)) { pending.get(m.id)(m.result); pending.delete(m.id); } };
   const cdp = (method, params = {}) => new Promise((res) => { const k = ++n; pending.set(k, res); ws.send(JSON.stringify({ id: k, method, params })); });
   const ev = async (x) => (await cdp("Runtime.evaluate", { expression: x, returnByValue: true, awaitPromise: true }))?.result?.value;
-  const until = async (x, tries = 80) => { let v; for (let i = 0; i < tries; i++) { await sleep(125); v = await ev(x); if (v) return v; } return v; };
+  const until = async (x, tries = 160) => { let v; for (let i = 0; i < tries; i++) { await sleep(125); v = await ev(x); if (v) return v; } return v; };
   const shot = async (name) => { if (!SHOTS) return;
     const r = await cdp("Page.captureScreenshot", { format: "png" });
     writeFileSync(join(SHOTS, `${name}.png`), Buffer.from(r.data, "base64")); };
@@ -133,6 +141,8 @@ try {
   const playing = (t) => until(`(function () { const v = document.getElementById('video');
     return document.getElementById('player').open && document.getElementById('player-title').textContent === ${JSON.stringify(t)}
       && v.currentTime > 0.2 && !v.paused; })()`);
+  // The title on screen runs out: its last half second, so `ended` is the browser's own.
+  const finish = () => ev("(function () { const v = document.getElementById('video'); v.currentTime = v.duration - 0.5; })()");
   const closed = () => until("!document.getElementById('player').open");
   const closePlayer = async () => { await ev("window.AWPlayer.close()"); await closed(); };
 
@@ -172,8 +182,13 @@ try {
 
   // --- titles follow one another with Autoplay off, and the list stops
   check("Autoplay is off here", (await ev("localStorage.getItem('aw_autoplay')")) !== "1");
+  await finish();
   check("the next title follows when one ends", await until(`document.getElementById('player-title').textContent === ${JSON.stringify(title[B])}`, 60), await nowTitle());
+  await playing(title[B]);
+  await finish();
   check("and the next", await until(`document.getElementById('player-title').textContent === ${JSON.stringify(title[C])}`, 60), await nowTitle());
+  await playing(title[C]);
+  await finish();
   check("the list stops: the player closes after the last title", await until("!document.getElementById('player').open", 60));
   check("nothing is offered over the list", await ev("document.getElementById('player-endcard').hidden"));
   const after = await progress();
@@ -220,7 +235,10 @@ try {
   await open("two");
   await ev("document.getElementById('playlist-play').click()");
   check("Autoplay on: the first title plays", await playing(title[C]), await nowTitle());
+  await finish();
   check("the next follows", await until(`document.getElementById('player-title').textContent === ${JSON.stringify(title[D])}`, 60));
+  await playing(title[D]);
+  await finish();
   check("the list stops", await until("!document.getElementById('player').open", 60));
   await sleep(1500);
   check("and nothing starts after it", (await ev("document.getElementById('player').open")) === false && !(await ev("document.getElementById('video').getAttribute('src')")));
@@ -280,6 +298,7 @@ try {
   await open("dead-last");
   await ev("document.getElementById('playlist-play').click()");
   check("a dead last title: the one before plays out", await playing(title[A]), await nowTitle());
+  await finish();
   check("and the list ends there", await until("!document.getElementById('player').open", 80));
   check("with nothing to apologize for", !(await ev(shown("playlist-error"))));
   await cdp("Page.reload");      // a fresh page: the player has never played anything
@@ -360,6 +379,7 @@ try {
   await ev("document.getElementById('item-play').click()");
   check("control: a single film plays", await playing(title[A]), await nowTitle());
   check("control: no Previous, Next or position", await ev("document.getElementById('player-list').hidden"));
+  await finish();
   check("control: a single film ends on the chooser, not a closed player",
     await until("!document.getElementById('player-endcard').hidden", 60) && await ev("document.getElementById('player').open"));
   await closePlayer();
@@ -423,6 +443,8 @@ try {
   check("TV: Next moves on", await playing(title[C]), await nowTitle());
   await until("document.querySelector('.tv-tp-pos').textContent === '3 of 3'");
   check("TV: the position follows", (await ev("document.querySelector('.tv-tp-pos').textContent")) === "3 of 3");
+  await playing(title[C]);
+  await finish();
   check("TV: the list stops at its end", await until("!document.getElementById('player').open", 60));
 
   // CloudKit refuses this origin's token on any local run; it has nothing to do with playing.
