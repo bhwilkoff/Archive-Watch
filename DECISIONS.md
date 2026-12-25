@@ -755,3 +755,29 @@ ANRs whose main thread was idle. The biggest cluster's main thread is idle, so i
 - Measure a TV focus change on the box: hold the D-pad (`/system/bin/hid`) on a compiled release build and compare
   `dumpsys gfxinfo` before and after.
 - A fix is judged by `userPerceivedAnrRateByBuild` for the build that carries it, against 0.47%.
+
+---
+
+## 205 — The Android app names its own stall in the ANR report Google already makes
+*Date: 2026-12-25*
+
+While the app is on screen, `StallWitness` asks the main thread for an answer once a second. After 2 seconds without
+one it writes how long the main thread was gone, its processor time, its time queued for one, its page faults, and its
+code location into its own thread's NAME, for 30 seconds. Play's ANR report lists every thread, so the next report of
+an idle main thread can say what it was doing before. The app stores and sends nothing, and `privacy.html` says so.
+`play-release.yml` keeps each build's R8 mapping for 90 days; `tools/stall_name.py` reads a name with it, and Pulse
+shows the name on the cluster.
+
+**Why**: the largest cluster (a6de15e9: 30 users in 60 days, builds 69 to 75) shows a main thread that is idle again.
+Seen on the Google TV: a real ANR report with an idle main thread carried `AW m31c5q1f42 l0 .../HardwareRenderer/
+nSetStopped`, 3.1 s gone waiting for the RenderThread. A crash library would mean an account, a network call, and
+telemetry the privacy page rules out. `setProcessStateSummary` is read only by the app itself.
+
+**How to apply**:
+- Keep dots and at signs out of the name: the kernel keeps its LAST 15 characters when it has either.
+- Large `q`: the box was starved. Large `f`: it was reading storage. Large `l`: the whole process was held.
+- Two changes were measured on the Google TV and left out, for no gain: a one-screen `LazyLayoutCacheWindow` on TV Home
+  (99th percentile frame 129 to 150 ms with it, 117 to 150 without) and building Home off the main thread (627 ms of
+  main-thread time per launch with it, 621 without). Do not add them again without a new measurement.
+- Measure with nothing else running on the box. A `dumpsys` loop and uncompiled code gave ANRs that compiled code,
+  held the same way, did not give.

@@ -158,6 +158,17 @@ jobs:
         working-directory: android
         run: ./gradlew --no-daemon bundleGoogleRelease
 
+      # Play retraces stacks, not thread names, and an ANR's cause is in one
+      # (Decision 205): tools/stall_name.py reads it with this build's mapping.
+      - name: Keep the R8 mapping
+        if: ${{ inputs.promote == '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: r8-mapping
+          path: android/app/build/outputs/mapping/googleRelease/mapping.txt
+          if-no-files-found: error
+          retention-days: 90
+
       - name: Refuse an unsigned bundle
         if: ${{ inputs.promote == '' }}
         run: |

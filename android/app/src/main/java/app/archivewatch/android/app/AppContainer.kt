@@ -134,11 +134,13 @@ class AppContainer(private val application: Application) {
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) {
                 catalog.onScreen = true
+                StallWitness.onScreen(true)
                 scope.launch { catalog.refreshIfStale(catalogTtl) }
             }
 
             override fun onStop(owner: LifecycleOwner) {
                 catalog.onScreen = false
+                StallWitness.onScreen(false)
                 scope.launch { catalog.applyPending() }
             }
         })

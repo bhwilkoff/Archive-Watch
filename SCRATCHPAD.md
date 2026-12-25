@@ -783,6 +783,15 @@ keep serving it.
 
 ## Session Log
 
+### 2026-12-25 — Android ANRs again: no fix proven, and a witness for the next release
+
+- Asked: *"research the crashes and anr rate on Android"*. Play, 28 days to Dec 23: ANR 1.25% (limit 0.47%), crashes
+  0.13% (limit 1.09%). 39 issues, 53 reports read; one ANR was on a phone (Lenovo K13 Note, build 74), the rest on TVs.
+- Ships with the next Android version (above 75): `StallWitness` (Decision 205). Decision 204's Home change waits there too.
+- Tried on the Google TV and left out, no gain: rows built ahead, and Home built off the main thread.
+- Open: why the main thread is gone in cluster a6de15e9. Read the thread named `AW m...` in the first reports of that
+  build with `tools/stall_name.py` and the run's `r8-mapping` artifact.
+
 ### 2026-12-24 — Android TV ANRs
 
 - Asked: find the real causes of the 1.3% user-perceived ANR rate and fix them. Data: Play's 35 ANR clusters,
@@ -792,15 +801,3 @@ keep serving it.
   (Decision 204). Fixed now: Pulse names a cluster from the main thread and publishes the rate per build.
 - Open: the largest cluster's main thread is idle. Catalog download and inflate can still run under a viewer
   (in 4 sampled reports, all build 73). `pairip` license check (1 report) is Play's automatic protection.
-
-### 2026-12-24 — A page for the films arriving January 1
-
-- Owner: *"make an archive Watch Page on the site that highlights all of the incoming movies and lets you click through
-  them to see their details with messaging that the movies will come available on the first"*.
-- `archivewatch.org/1931/`: 432 films, each with a page, searchable there and in the viewer's Search. 50 have a copy
-  both playback checks have passed; nothing links to a copy before January 1 (WEB-DESIGN §3.2b, Decision 200).
-- The age line in the pipeline turned over on UTC, which would have opened 1931 on the evening of December 31. It
-  follows US time now, and `publish-db` and `discover-content` each run once just after midnight Pacific on January 1.
-- **On January 1**: check that `/1931/frankenstein/` has Watch now and that it plays.
-
-Older entries: `docs/SESSION-LOG.md` (verbatim, back to 2026-04-17).
