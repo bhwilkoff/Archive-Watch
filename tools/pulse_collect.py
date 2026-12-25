@@ -352,13 +352,56 @@ def play_vitals(state):
                     notes.append(f"{name_}: too few users for Play to publish a rate")
         except Exception as e:                       # noqa: BLE001
             errs.append(f"{metric}: {str(e)[:90]}")
+            continue
+        try:
+            got.update(_judged_rate(api, f"apps/{PLAY_PACKAGE}/{mset}", body["timelineSpec"], perceived))
+        except Exception as e:                       # noqa: BLE001 — the plain mean stands
+            notes.append(f"{perceived}: no 28-day figure ({str(e)[:60]})")
     state["health"]["playVitals"] = got
     if notes:
         state["health"]["playVitalsNote"] = "; ".join(notes)
     if errs and not got:
         raise RuntimeError("; ".join(errs))
-    return (", ".join(f"{k}={v}" for k, v in got.items() if not k.endswith("Days"))
+    return (", ".join(f"{k}={v}" for k, v in got.items() if not k.endswith(("Days", "ByBuild")))
             or "; ".join(notes) or "no data yet")
+
+
+def _judged_rate(api, name, timeline, perceived):
+    """The figure Play holds against its bad-behavior line: 28 days, weighted by
+    users, on the newest day. Overall under `perceived`, and per build beside it,
+    so a fix can be seen in the build that carries it."""
+    metric = perceived + "28dUserWeighted"
+
+    def latest(dims):
+        body = {"timelineSpec": timeline, "metrics": [metric]}
+        if dims:
+            body["dimensions"] = dims
+        return latest_by_key(api.query(name=name, body=body).execute().get("rows", []))
+
+    out = {}
+    overall = latest([])
+    if "" in overall:
+        out[perceived] = overall[""]
+    by_build = latest(["versionCode"])
+    if by_build:
+        out[perceived + "ByBuild"] = by_build
+    return out
+
+
+def latest_by_key(rows):
+    """Each dimension value's figure on its newest day ('' when not split)."""
+    newest = {}
+    for r in rows:
+        value = (r.get("metrics") or [{}])[0].get("decimalValue", {}).get("value")
+        if value is None:
+            continue
+        t = r.get("startTime", {})
+        day = (t.get("year", 0), t.get("month", 0), t.get("day", 0))
+        dim = (r.get("dimensions") or [{}])[0]
+        key = str(dim.get("stringValue") or dim.get("int64Value") or "")
+        if key not in newest or day > newest[key][0]:
+            newest[key] = (day, round(float(value), 5))
+    return {k: v for k, (_, v) in newest.items()}
 
 
 def play_crashes(state):
@@ -448,13 +491,23 @@ def _our_frame(svc, issue, iv):
     except Exception:                                # noqa: BLE001
         return None
     for r in rep.get("errorReports", [])[:1]:
-        text = r.get("reportText") or ""
-        head = next((ln.strip() for ln in text.splitlines()
-                     if ln.strip().startswith("Exception ")), None)
-        mine = next((ln.strip() for ln in text.splitlines()
-                     if "app.archivewatch" in ln), None)
-        return clamp(" · ".join(x for x in (head, mine) if x), 300) or None
+        return clamp(our_line(r.get("reportText") or ""), 300) or None
     return None
+
+
+def our_line(text):
+    """The exception and our first frame, from one report's text.
+
+    An ANR report carries every thread, and only the MAIN one is what stopped
+    answering. Read across all of them, a network thread's interceptor was
+    published as the cause of ANRs whose main thread was idle."""
+    # The first thread listed is the main one, and it is not always called "main":
+    # some reports name it by the tail of the package, "rchivewatch.app".
+    main = re.search(r'^"[^\n]*?" [^\n]*tid=.*?(?=\n[ \t]*\n|\Z)', text, re.M | re.S)
+    lines = (main.group(0) if main else text).splitlines()
+    head = next((ln.strip() for ln in lines if ln.strip().startswith("Exception ")), None)
+    mine = next((ln.strip() for ln in lines if "app.archivewatch" in ln), None)
+    return " · ".join(x for x in (head, mine) if x)
 
 
 # Play's dimensions, in the order they are worth reading. Every one of these is

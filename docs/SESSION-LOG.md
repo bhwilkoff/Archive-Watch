@@ -1,5 +1,18 @@
 # Archive Watch — Session Log (archive)
 
+### 2026-12-21 — Social ledger commit, account deletion page, and the wrangler cache
+
+Asked to fix four documented defects (the fleet's list). Found: the social ledger commit put the film title into
+the shell script, the fleet listed no deletion page, and `.wrangler/cache` was tracked. Decision 198.
+- `social-post.yml` reads every expression through `env:`. Reproduced locally: a title with `$()` and backticks
+  ran both under the old form; one with an unbalanced quote exited 2. The only lost entry in the last 100 runs,
+  "The Edge of Night" - 15 August on Bluesky (2026-12-18), is back in `social/posted.json`.
+- `delete-account.html`, linked from Support and Privacy. Sign-in stores the Library only in the person's
+  iCloud or Google Drive; Delete Account on Apple devices purges it, Drive's Manage apps deletes the Android file.
+- `docs/app-store-rights-evidence.html` keeps its address: it is the evidence submitted to App Review
+  (Decision 197 keeps those as written).
+**Next**: the fleet's manifest needs a `delete_account` page and `deletion.page` once this is live.
+
 ### 2026-12-17 — The Roku and web audits (E1, E2 of the design audit)
 
 Owner: "let's make sure all of these design, interface, and database updates are making an impact on the Roku

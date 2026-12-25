@@ -19,6 +19,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -53,6 +55,8 @@ import app.archivewatch.android.ui.screens.CategoryTilesRow
 import app.archivewatch.android.ui.screens.EraTilesRow
 import app.archivewatch.android.ui.screens.rememberHomePayload
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.filterNotNull
 
 /**
  * TV Home (docs/TV-DESIGN.md §4.6 — rows at the root).
@@ -97,19 +101,15 @@ fun TvHomeScreen(container: AppContainer, nav: Nav) {
         return
     }
 
-    // The ambient backdrop follows FOCUS with a debounce: promoting every
-    // focus stop while the viewer skims a row would strobe the whole screen.
-    // 300ms means only a card the viewer RESTS on lights the room.
-    var pendingAmbient by remember { mutableStateOf<CatalogItem?>(null) }
-    var ambient by remember { mutableStateOf<CatalogItem?>(null) }
-    LaunchedEffect(pendingAmbient) {
-        val p = pendingAmbient ?: return@LaunchedEffect
-        delay(300)
-        ambient = p
-    }
-    val onItemFocused: (CatalogItem) -> Unit = {
-        pendingAmbient = it
-        TvHomeReturn.lastFocusedID = it.archiveID
+    // Held here and READ only by AmbientBackdrop. Read in this scope, every step
+    // of the remote recomposed all of Home, rows and hero, on a box whose key
+    // presses already wait on the main thread (Play ANRs, 2026-11/12).
+    val focused = remember { mutableStateOf<CatalogItem?>(null) }
+    val onItemFocused: (CatalogItem) -> Unit = remember {
+        { item: CatalogItem ->
+            focused.value = item
+            TvHomeReturn.lastFocusedID = item.archiveID
+        }
     }
     val focusFor: (String) -> FocusRequester? = { id -> if (id == returnID) returnFocus else null }
     val returning = returnID != null && (
@@ -142,34 +142,7 @@ fun TvHomeScreen(container: AppContainer, nav: Nav) {
     )
 
     Box(Modifier.fillMaxSize()) {
-        // Ambient layer: LOW-ALPHA backdrop of the focused card, under
-        // everything, crossfaded gently. Artwork may cross the overscan line
-        // (§4.2); it carries no information — the shelves stay the content.
-        Crossfade(
-            targetState = ambient,
-            animationSpec = tween(600),
-            label = "ambient",
-        ) { a ->
-            if (a != null) {
-                Box(Modifier.fillMaxSize()) {
-                    BackdropImage(
-                        url = a.backdropURL ?: a.posterURL,
-                        contentDescription = null,
-                        accent = a.accentColor,
-                        modifier = Modifier.fillMaxSize().alpha(0.30f),
-                    )
-                    Box(
-                        Modifier.fillMaxSize().background(
-                            Brush.verticalGradient(
-                                0f to Color(0x99000000),
-                                0.5f to Color(0xCC000000),
-                                1f to Color(0xF2000000),
-                            ),
-                        ),
-                    )
-                }
-            }
-        }
+        AmbientBackdrop(focused)
 
         fun androidx.compose.foundation.lazy.LazyListScope.publicDomain() = shelf(
             "pdday", "Public Domain Day", PublicDomainDay.rowSubtitle(payload.publicDomainYear),
@@ -263,6 +236,49 @@ fun TvHomeScreen(container: AppContainer, nav: Nav) {
                         nav.push(Route.Filtered(title = "" + decade + "s", decade = decade))
                     }
                 }
+            }
+        }
+    }
+}
+
+/**
+ * Ambient layer: LOW-ALPHA backdrop of the focused card, under everything,
+ * crossfaded gently. It follows focus with a debounce, since promoting every
+ * stop while the viewer skims a row would strobe the whole screen: only a card
+ * the viewer RESTS on for 300ms lights the room. Artwork may cross the overscan
+ * line (§4.2); it carries no information.
+ */
+@Composable
+private fun AmbientBackdrop(focused: State<CatalogItem?>) {
+    var ambient by remember { mutableStateOf<CatalogItem?>(null) }
+    LaunchedEffect(focused) {
+        snapshotFlow { focused.value }.filterNotNull().collectLatest {
+            delay(300)
+            ambient = it
+        }
+    }
+    Crossfade(
+        targetState = ambient,
+        animationSpec = tween(600),
+        label = "ambient",
+    ) { a ->
+        if (a != null) {
+            Box(Modifier.fillMaxSize()) {
+                BackdropImage(
+                    url = a.backdropURL ?: a.posterURL,
+                    contentDescription = null,
+                    accent = a.accentColor,
+                    modifier = Modifier.fillMaxSize().alpha(0.30f),
+                )
+                Box(
+                    Modifier.fillMaxSize().background(
+                        Brush.verticalGradient(
+                            0f to Color(0x99000000),
+                            0.5f to Color(0xCC000000),
+                            1f to Color(0xF2000000),
+                        ),
+                    ),
+                )
             }
         }
     }

@@ -783,6 +783,16 @@ keep serving it.
 
 ## Session Log
 
+### 2026-12-24 — Android TV ANRs
+
+- Asked: find the real causes of the 1.3% user-perceived ANR rate and fix them. Data: Play's 35 ANR clusters,
+  48 sampled reports. TV only; most of the window is builds 69 to 73.
+- Play's 28-day rate fell from 1.58% (Dec 17) to 1.25% (Dec 23); build 74 reads 0.63%, build 75 too little data.
+- Fixed, ships with the next Android version: TV Home no longer recomposes whole on each remote step
+  (Decision 204). Fixed now: Pulse names a cluster from the main thread and publishes the rate per build.
+- Open: the largest cluster's main thread is idle. Catalog download and inflate can still run under a viewer
+  (in 4 sampled reports, all build 73). `pairip` license check (1 report) is Play's automatic protection.
+
 ### 2026-12-24 — A page for the films arriving January 1
 
 - Owner: *"make an archive Watch Page on the site that highlights all of the incoming movies and lets you click through
@@ -792,18 +802,5 @@ keep serving it.
 - The age line in the pipeline turned over on UTC, which would have opened 1931 on the evening of December 31. It
   follows US time now, and `publish-db` and `discover-content` each run once just after midnight Pacific on January 1.
 - **On January 1**: check that `/1931/frankenstein/` has Watch now and that it plays.
-
-### 2026-12-21 — Social ledger commit, account deletion page, and the wrangler cache
-
-Asked to fix four documented defects (the fleet's list). Found: the social ledger commit put the film title into
-the shell script, the fleet listed no deletion page, and `.wrangler/cache` was tracked. Decision 198.
-- `social-post.yml` reads every expression through `env:`. Reproduced locally: a title with `$()` and backticks
-  ran both under the old form; one with an unbalanced quote exited 2. The only lost entry in the last 100 runs,
-  "The Edge of Night" - 15 August on Bluesky (2026-12-18), is back in `social/posted.json`.
-- `delete-account.html`, linked from Support and Privacy. Sign-in stores the Library only in the person's
-  iCloud or Google Drive; Delete Account on Apple devices purges it, Drive's Manage apps deletes the Android file.
-- `docs/app-store-rights-evidence.html` keeps its address: it is the evidence submitted to App Review
-  (Decision 197 keeps those as written).
-**Next**: the fleet's manifest needs a `delete_account` page and `deletion.page` once this is live.
 
 Older entries: `docs/SESSION-LOG.md` (verbatim, back to 2026-04-17).
