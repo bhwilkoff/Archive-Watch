@@ -58,6 +58,8 @@ before = published(it, 1931)
 check("still hidden by a publish in 2026", before.get("excluded"), True)
 after = published(before, 1932)
 check("open once the year turns", after.get("excluded"), None)
+dated = {**ingest({**CAND, "iaid": "2022-11-07-a-film"}), "archiveID": "2022-11-07-a-film"}
+check("an upload date in the id does not keep it hidden", published(dated, 1932).get("excluded"), None)
 # Without the hold the same film is shown at once, which is what the hold is for.
 check("the hold is what hides it", published({k: v for k, v in it.items() if k != "heldForYear"}, 1931).get("excluded"), None)
 # A copy that is also broken stays hidden after the day.

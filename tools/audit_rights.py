@@ -314,6 +314,8 @@ def year_contradicted(it, yi):
     left is a modern upload wearing an old film's identity — measured
     2026-09-10: a 2022 Tinder Swindler rip as The Swindler (1919), a Harry
     Potter clip as The Prisoner (1923), a 2024 concert as a 1921 film."""
+    if isinstance(it.get("heldForYear"), int):    # its frames were read (Decision 205)
+        return False
     aid = it.get("archiveID") or ""
     iy = _id_year(aid)
     if not iy or iy < MODERN or iy <= yi + 2:
