@@ -1,5 +1,7 @@
 # Pulse — one place that knows how Archive Watch is doing
 
+Since December 24, 2026, these numbers are on the fleet page, <https://fleet.humanshaped.org/#/app/archive-watch>, and `/pulse/` forwards there. The collector still writes `ops/pulse.json`, which that page reads. What follows about the page files under `pulse/` is history.
+
 **<https://archivewatch.org/pulse/>** — unlisted (robots-disallowed, linked from
 nowhere), refreshed once a day at ~07:00 (cron 08:17 UTC; GitHub runs this repo's schedules 4–5 h late, measured 2026-09-15) America/Denver by `.github/workflows/pulse.yml`.
 
