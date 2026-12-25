@@ -1,5 +1,5 @@
 {
-  "_about": "A wrong IMAGE on a correct match, named by a person: {archiveID: {url, reason}}. remediate_catalog clears the field whose URL ends with the same file name, every build. Name the exact image, so a corrected one later is not blocked.",
+  "_about": "A wrong IMAGE on a correct match, named by a person: {archiveID, \"series:<id>\", or \"tmdb:<id>\": {url, reason, use}}. \"tmdb:\" covers every upload of the film and its arriving page. \"use\" is the right TMDb image, as TMDb writes its path. remediate_catalog applies it every build (tools/image_rejects.py). Name the exact image, so a corrected one later is not blocked.",
   "SelfCons1951": {
     "url": "https://image.tmdb.org/t/p/w1280/5KdJ6tzpPaZ0NppHaQzINIelKKb.jpg",
     "reason": "TMDb backdrop is a modern color photograph (a couple passing an 'ADULTS ONLY' sign), not a frame of this 1951 Coronet guidance film; it led Home's hero (iPad loop, 2026-09-28). The TMDb poster, the film's own title card, is right."
@@ -7,5 +7,55 @@
   "series:flash-gordon-1954": {
     "url": "https://image.tmdb.org/t/p/w500/9kKqbxsXSzW1H6Se46mOcZm7Rhy.jpg",
     "reason": "The 2007 Flash Gordon series' poster, used as the still of 1954 episodes (seen on the Apple TV, 2026-12-16)."
+  },
+  "tmdb:390226": {
+    "url": "https://image.tmdb.org/t/p/original/oBc509JlnVRdpcAaHLyoXIegAwC.jpg",
+    "reason": "The poster of the 2015 Daredevil series, on TMDb's entry for the 1931 short The Kick-Off!; a viewer reported it. (2026-12-25)"
+  },
+  "tmdb:454988": {
+    "url": "https://image.tmdb.org/t/p/original/Az3Cc2ZuSj6q9PhqD3d2HWjgDS.jpg",
+    "reason": "The cover of a DVD set, Vitaphone Varieties Volume Two, not Crimes Square. (2026-12-25)"
+  },
+  "tmdb:162714": {
+    "url": "https://image.tmdb.org/t/p/original/peNmVLlhQtyzzulpE32QIrNBtWN.jpg",
+    "reason": "The cover of a DVD set, Cartoons That Time Forgot, not Movie Mad. (2026-12-25)",
+    "use": "/ArEt3nm37EMOW8pVXZEchkYxBGN.jpg"
+  },
+  "tmdb:4540": {
+    "url": "https://image.tmdb.org/t/p/original/aYCsMbigeBsTRTI7jADzwiMDVTC.jpg",
+    "reason": "A still from the 1935 British remake: TMDb has the same photograph on that film. (2026-12-25)",
+    "use": "/y6JnjwJCMsk2vyMOWAmNf3yP6NE.jpg"
+  },
+  "tmdb:134360": {
+    "url": "https://image.tmdb.org/t/p/original/akgwgY79G3zC5wqhzwldBdP5ARl.jpg",
+    "reason": "A modern color painting; Mickey's Orphans is black and white. (2026-12-25)",
+    "use": "/ufDntsC7vJjnRnzgnTQGiL9yPV4.jpg"
+  },
+  "tmdb:1143590": {
+    "url": "https://image.tmdb.org/t/p/original/f68pJ4Fosy6Ram0QBMAQFWSHv1G.jpg",
+    "reason": "A modern drawing of a hen that is not in the cartoon. (2026-12-25)",
+    "use": "/vlJIQM3qMK69tviEMmkMTDWBsXp.jpg"
+  },
+  "tmdb:42836": {
+    "url": "https://image.tmdb.org/t/p/original/fzzAJplZGLzhBGdcHTObyCbkYS2.jpg",
+    "reason": "The cover of a modern disc, not the 1931 poster. (2026-12-25)",
+    "use": "/dSGMzPqWQz2IvjvVx0WDD3z7zBF.jpg"
+  },
+  "tmdb:156405": {
+    "url": "https://image.tmdb.org/t/p/original/sjzf3qbNkBdinBRaHfrdqzS2EIy.jpg",
+    "reason": "A video channel's title graphic with its logo, not a frame of Grief Street. (2026-12-25)"
+  },
+  "tmdb:130162": {
+    "url": "https://image.tmdb.org/t/p/original/vF8HdzZ9ApdaZ34Z2do7x9qxAt8.jpg",
+    "reason": "A color photograph; Clearing the Range is black and white, and nothing ties the picture to it. (2026-12-25)"
+  },
+  "ALessonInLove1931_665": {
+    "url": "https://m.media-amazon.com/images/M/MV5BMjk3OTQzOTU1OV5BMl5BanBnXkFtZTcwNjkzMTgxMQ@@._V1_SX300.jpg",
+    "reason": "The cover of a DVD set, Hollywood Rhythm Volume 2. (2026-12-25)"
+  },
+  "Lonely_Wives_1931": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo-CurAdvertFromSilverScreen.June1931.jpg?width=600",
+    "reason": "A magazine advertisement for hair products, not a poster of Lonely Wives. (2026-12-25)",
+    "use": "/bNUMJCftRJDnuYBwOGK8t5lFYyw.jpg"
   }
 }

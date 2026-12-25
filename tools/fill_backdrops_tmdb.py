@@ -32,20 +32,13 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import image_rejects as IR                # noqa: E402
 import tmdb_lib as T                      # noqa: E402
 from resource_posters_tmdb import (       # noqa: E402
     CATALOG, SECRETS, FILM_TYPES, load, dump, _now, _item_year, _pop)
 
 REPO = Path(__file__).resolve().parent.parent
 MARK = "tmdbBackdropCheckedAt"
-
-
-def _rejected_urls():
-    p = REPO / "shared/editorial/image_rejects.json"
-    if not p.exists():
-        return {}
-    return {k: (v or {}).get("url") for k, v in json.loads(p.read_text()).items()
-            if not k.startswith("_")}
 
 
 def is_target(it):
@@ -74,10 +67,8 @@ def judge(it, rec, rejects):
     url = rec.get("backdrop_url")
     if not url:
         return None, "no_backdrop"
-    rej = rejects.get(it.get("archiveID"))
-    if rej and (rej == url or url.endswith(rej)):
-        return None, "rejected"
-    return url, "filled"
+    url = IR.allowed(rejects, url, it.get("archiveID"), it.get("tmdbID"))
+    return (url, "filled") if url else (None, "rejected")
 
 
 def main():
@@ -94,7 +85,7 @@ def main():
         return 0
     catalog = load(CATALOG)
     items = catalog["items"] if isinstance(catalog, dict) else catalog
-    rejects = _rejected_urls()
+    rejects = IR.load()
     targets = sorted((it for it in items if is_target(it) and not _recent(it, args.reprobe_days)),
                      key=_pop, reverse=True)
     work = targets[:args.limit] if args.limit else targets

@@ -793,6 +793,8 @@ Asked to get as many 1931 films as possible for January 1, 2027. Decision 205.
   `corroborate_copyright` now reads the film's name inside them (57 across the catalog).
 - Wrong files and matches cleared: a serial chapter filed as The Front Page, a Frankenstein digest, a disc of shorts
   filed as The Stolen Jools, and matches on Svengali, Air Tight, and The Threepenny Opera.
+- A viewer saw a Daredevil poster on The Kick-Off!. Every 1931 picture was looked at and 11 fixed (Decision 206). Nine
+  queued copies came out: channel marks, or a modern logo at the start that the first reading missed.
 - Tables: `~/.humanshaped/research/1931-films/` (reference list, every decision with its reason, still missing).
 **Next**: after January 1 at 1 AM Mountain, check that the held films play. Uncertain copies are in `uncertain.csv`.
 
