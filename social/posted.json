@@ -6925,6 +6925,30 @@
    "kind": "feature-film",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-25T20:25:48.085895+00:00",
+   "id": "ride_ranger_ride",
+   "title": "Ride, Ranger, Ride",
+   "slot": "one-line",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5jgkwmsew2m",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-25T20:25:48.085895+00:00",
+   "id": "ride_ranger_ride",
+   "title": "Ride, Ranger, Ride",
+   "slot": "one-line",
+   "platform": "mastodon",
+   "url": "https://mastodon.social/@archivewatch/117848825347323974",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }
