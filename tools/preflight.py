@@ -33,6 +33,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from urllib.parse import quote
 
 MANIFEST = "tools/preflight.json"
 WORKFLOWS = ".github/workflows/"
@@ -1016,11 +1017,13 @@ def park(root) -> int:
         print(f"Not parked: {branch} is the branch everyone builds from, so only checked work goes there.")
         return 1
     try:
-        r = subprocess.run(["gh", "pr", "list", "--head", branch, "--state", "open", "--json", "url"], cwd=root,
+        # REST, because cloud sessions block the GraphQL that every `gh pr` command uses.
+        asked = f"repos/{{owner}}/{{repo}}/pulls?state=open&head={{owner}}:{quote(branch, safe='')}"
+        r = subprocess.run(["gh", "api", asked], cwd=root,
                            capture_output=True, text=True, timeout=30, stdin=subprocess.DEVNULL, env=clean_env())
         if r.returncode:
             raise ValueError(r.stderr.strip()[:200] or f"exit {r.returncode}")
-        found = [p["url"] for p in json.loads(r.stdout)]
+        found = [p["html_url"] for p in json.loads(r.stdout)]
     except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as err:
         print(f"Not parked: gh could not say whether {branch} has an open pull request ({err}). "
               "Run the checks instead.")

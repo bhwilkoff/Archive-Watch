@@ -699,9 +699,9 @@ class Pushing(Planted):
         (self.tmp / "bin").mkdir()
         gh = self.tmp / "bin" / "gh"
         path = f"{gh.parent}{os.pathsep}{self.env['PATH']}"
-        for script, said in (("echo '[{\"url\": \"u/1\"}]'", "has an open pull request (u/1)"),
+        for script, said in (("echo '[{\"html_url\": \"u/1\"}]'", "has an open pull request (u/1)"),
                              ("echo no login >&2; exit 4", "gh could not say")):
-            gh.write_text(f"#!/bin/sh\n{script}\n")
+            gh.write_text(f'#!/bin/sh\n[ "$1" = api ] || exit 9\n{script}\n')      # `gh pr` is blocked in the cloud
             gh.chmod(0o755)
             code, out = self.tool("--park", PATH=path)
             self.assertEqual(code, 1, out)
@@ -778,7 +778,8 @@ class ThisRepository(unittest.TestCase):
             print("ok: this app has not set up tools/preflight.json yet (docs/BEFORE-YOU-PUSH.md).")
             return
         runs = [c["run"] for c in json.loads((ROOT / "tools/preflight.json").read_text())["checks"]]
-        for left in (name for run in runs for name in re.findall(r"TOOLS_TESTS_LEAVE_OUT=(\S+)", run)):
+        found = [m[1] or m[2] for run in runs for m in re.finditer(r'TOOLS_TESTS_LEAVE_OUT=(?:"([^"]+)"|(\S+))', run)]
+        for left in " ".join(found).split():
             self.assertIn(f"python3 tools/{left}", runs)
 
     # MEASURES (function): every workflow here has a local check or a reason, and keeps the rules

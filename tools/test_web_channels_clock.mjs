@@ -19,6 +19,31 @@ if (SITE.startsWith("http://127.0.0.1:18770")) {
     { stdio: "ignore", cwd: new URL("..", import.meta.url).pathname });
   await sleep(1500);
 }
+const file = JSON.parse(readFileSync(new URL("../channel-schedule.json", import.meta.url)));
+// What the file says is on every channel at time t; a channel between two programs is left out.
+// `margin` is how far t must be from the start and end of each program.
+function airing(t, margin = 0) {
+  const on = {};
+  for (const ch of file.channels) for (const key of Object.keys(ch.days).sort()) {
+    let start = ch.days[key].start * 1000;
+    for (const [id, s] of ch.days[key].slots) {
+      const end = start + s * 1000;
+      if (start + margin <= t && end - margin > t) on[ch.title] = file.programs[id][0];
+      start = end + file.gap * 1000;
+    }
+  }
+  return on;
+}
+// The two viewers load a few seconds apart, and channels rest between programs. Both browsers are set to
+// the next minute when every channel is well inside a program, so a boundary cannot fall between them.
+const real = Date.now();
+const most = Math.max(...Array.from({ length: 360 }, (_, i) => Object.keys(airing(real + i * 60000)).length));
+let shift = 0;
+while (shift < 6 * 3600000 && Object.keys(airing(real + shift, 60000)).length < most) shift += 60000;
+const CLOCK = `(() => { const D = Date, by = ${shift};
+  globalThis.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + by); }
+    static now() { return D.now() + by; } }; })()`;
+
 const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${PORT}`, "--mute-audio",
   "--no-first-run", `--user-data-dir=/tmp/aw-clock-${process.pid}`, "about:blank"], { stdio: "ignore" });
 
@@ -33,6 +58,7 @@ async function onAir(tz) {
   const cdp = (method, params = {}) => new Promise((res) => { const k = ++n; pending.set(k, res); ws.send(JSON.stringify({ id: k, method, params })); });
   const ev = async (x) => (await cdp("Runtime.evaluate", { expression: x, returnByValue: true }))?.result?.value;
   await cdp("Emulation.setTimezoneOverride", { timezoneId: tz });
+  if (!CONTROL) await cdp("Page.enable"), await cdp("Page.addScriptToEvaluateOnNewDocument", { source: CLOCK });
   await cdp("Page.navigate", { url: `${SITE}#/channels` });
   let r;
   for (let i = 0; i < 60; i++) { await sleep(500);
@@ -49,7 +75,7 @@ try {
   const b = await onAir("Pacific/Kiritimati");
   const names = Object.keys(a.air).filter((k) => k in b.air);
   const same = names.filter((k) => a.air[k] === b.air[k]);
-  console.log(`  LA on-air start ${a.tick} · Kiritimati on-air start ${b.tick} · ${names.length} channels`);
+  console.log(`  clock moved ${shift / 60000} min, ${most} channels on · LA on-air start ${a.tick} · Kiritimati on-air start ${b.tick} · ${names.length} channels`);
   if (CONTROL) {
     check("control: the per-device schedule disagrees across zones", same.length < names.length / 2,
       `${same.length}/${names.length} agree`);
@@ -57,14 +83,7 @@ try {
     check("the guide draws the channels", names.length >= 10, `${names.length}`);
     check("every channel airs the same program in both zones", same.length === names.length,
       names.filter((k) => a.air[k] !== b.air[k]).map((k) => `${k}: ${a.air[k]} / ${b.air[k]}`).join("; "));
-    const file = JSON.parse(readFileSync(new URL("../channel-schedule.json", import.meta.url)));
-    const now = Date.now();
-    const want = {};
-    for (const ch of file.channels) {
-      for (const key of Object.keys(ch.days).sort()) { let t = ch.days[key].start * 1000;
-        for (const [id, s] of ch.days[key].slots) { const e = t + s * 1000;
-          if (t <= now && e > now) want[ch.title] = file.programs[id][0]; t = e + file.gap * 1000; } }
-    }
+    const want = airing(Date.now() + shift);
     const match = Object.keys(want).filter((k) => a.air[k] === want[k] || a.air[k] === null && false);
     check("and it is the program channel-schedule.json says is on now",
       match.length === Object.keys(want).filter((k) => k in a.air && a.air[k]).length && match.length >= 10,
