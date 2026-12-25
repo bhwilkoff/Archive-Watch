@@ -783,6 +783,16 @@ keep serving it.
 
 ## Session Log
 
+### 2026-12-25 — Viewer reports 7 and 8
+
+- Asked: find what is wrong with Roku reports 7 (Coke_Commercial) and 8 (TheManFromSnowyRiver_201708) and fix
+  the cause for every title.
+- 8: the upload is the 1982 film, matched by title to the lost 1920 one. Hidden, with 120 other modern or wrong
+  uploads; 4 re-dated; title matches now need a stated year (Decision 208). The 30-minute stop was not reproduced.
+- 7: the file plays to its end on Roku 1.0.77 (Kitchen 2 XD). It had no runtime, so its channel slot was 50
+  minutes and a late join finished at once. Fixed in the pool builder. Which of these the viewer met is unknown.
+- Open: neither issue has a reply. Silent-era uploads matched by other routes were judged by one frame each.
+
 ### 2026-12-25 — 1931 films for Public Domain Day
 
 Asked to get as many 1931 films as possible for January 1, 2027. Decision 205.
@@ -800,6 +810,15 @@ Asked to get as many 1931 films as possible for January 1, 2027. Decision 205.
 - Tables: `~/.humanshaped/research/1931-films/` (reference list, every decision with its reason, still missing).
 **Next**: after January 1 at 1 AM Mountain, check that the held films play. Uncertain copies are in `uncertain.csv`.
 
+### 2026-12-25 — Android ANRs again: no fix proven, and a witness for the next release
+
+- Asked: *"research the crashes and anr rate on Android"*. Play, 28 days to Dec 23: ANR 1.25% (limit 0.47%), crashes
+  0.13% (limit 1.09%). 39 issues, 53 reports read; one ANR was on a phone (Lenovo K13 Note, build 74), the rest on TVs.
+- Ships with the next Android version (above 75): `StallWitness` (Decision 207). Decision 204's Home change waits there too.
+- Tried on the Google TV and left out, no gain: rows built ahead, and Home built off the main thread.
+- Open: why the main thread is gone in cluster a6de15e9. Read the thread named `AW m...` in the first reports of that
+  build with `tools/stall_name.py` and the run's `r8-mapping` artifact.
+
 ### 2026-12-24 — Android TV ANRs
 
 - Asked: find the real causes of the 1.3% user-perceived ANR rate and fix them. Data: Play's 35 ANR clusters,
@@ -809,3 +828,4 @@ Asked to get as many 1931 films as possible for January 1, 2027. Decision 205.
   (Decision 204). Fixed now: Pulse names a cluster from the main thread and publishes the rate per build.
 - Open: the largest cluster's main thread is idle. Catalog download and inflate can still run under a viewer
   (in 4 sampled reports, all build 73). `pairip` license check (1 report) is Play's automatic protection.
+Older entries: `docs/SESSION-LOG.md` (verbatim, back to 2026-04-17).

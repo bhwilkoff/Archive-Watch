@@ -1,5 +1,15 @@
 # Archive Watch — Session Log (archive)
 
+### 2026-12-24 — Android TV ANRs
+
+- Asked: find the real causes of the 1.3% user-perceived ANR rate and fix them. Data: Play's 35 ANR clusters,
+  48 sampled reports. TV only; most of the window is builds 69 to 73.
+- Play's 28-day rate fell from 1.58% (Dec 17) to 1.25% (Dec 23); build 74 reads 0.63%, build 75 too little data.
+- Fixed, ships with the next Android version: TV Home no longer recomposes whole on each remote step
+  (Decision 204). Fixed now: Pulse names a cluster from the main thread and publishes the rate per build.
+- Open: the largest cluster's main thread is idle. Catalog download and inflate can still run under a viewer
+  (in 4 sampled reports, all build 73). `pairip` license check (1 report) is Play's automatic protection.
+
 ### 2026-12-24 — A page for the films arriving January 1
 
 - Owner: *"make an archive Watch Page on the site that highlights all of the incoming movies and lets you click through

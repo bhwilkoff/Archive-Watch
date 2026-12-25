@@ -38,3 +38,12 @@ cut = {"archiveID": "SailingAlong", "title": "Sailing Along", "year": 1938, "imd
 assert W.far_shorter([cut, {**cut, "runtimeSeconds": 4700}, {**cut, "archiveID": "serial_chapter_1"},
                       {**cut, "imdbID": "tt2"}], set()) == [cut]
 print("PASS: a file far shorter than its film is listed, a chapter is not")
+
+# A match re-dated by hand was another film: its director, cast and QID go with it.
+import contextlib, io  # noqa: E402, E401
+redated = {"archiveID": "cyclone-of-the-saddle", "title": "Cyclone Of The Saddle", "year": 1925, "imdbID": "tt0159715",
+           "director": "Richard Thorpe", "wikidataQID": "Q1", "cast": [{"name": "Jay Wilsey"}], "contentType": "feature-film"}
+with contextlib.redirect_stdout(io.StringIO()):
+    W.REM.remediate([redated])
+assert (redated["year"], redated.get("director"), redated.get("wikidataQID"), redated.get("cast")) == (1935, None, None, []), redated
+print("PASS: a re-dated match loses the other film's credits")

@@ -201,7 +201,9 @@ def _norm(s):
 
 
 def _year_of(doc):
-    m = re.search(r"(\d{4})", str(doc.get("year") or ""))
+    """The year the upload states: its `year` field, else one written in its title."""
+    m = (re.search(r"(\d{4})", str(doc.get("year") or ""))
+         or re.search(r"\b(1[89]\d\d|20\d\d)\b", str(doc.get("title") or "")))
     return int(m.group(1)) if m else None
 
 
@@ -258,6 +260,12 @@ def resolve_title(title, year, session, *, year_tol=2, min_downloads=0, skip=(),
         # candidate carrying four or more of them is refused outright.
         stray = [w for w in cand_words if w not in want_words and not _BENIGN_WORD.match(w)]
         cy = _year_of(d)
+        # An exact title is not an identity. The film asked for gives its year
+        # to whatever matches, and an old year reads as public domain: of 130
+        # visible uploads matched this way with no year of their own, most were
+        # other works, the 1982 Man from Snowy River among them (issue 8).
+        if year and not cy:
+            continue
         year_agrees = bool(year and cy and abs(cy - year) <= year_tol)
         if same_year and year and cy and not year_agrees:
             continue
@@ -283,13 +291,6 @@ def resolve_title(title, year, session, *, year_tol=2, min_downloads=0, skip=(),
                 score += 25 - dy * 5
             else:
                 score -= min(dy, 20)           # wrong year is a real penalty
-        elif year and not cy:
-            # A candidate with no year of its own has offered no evidence
-            # that it is the film. That is tolerable when the title is long
-            # enough to be distinctive; a one- or two-word title matched to
-            # a yearless upload is how the gallery got in.
-            score -= 5 if len(want_words) >= 3 else 35
-
         # Clip/trailer penalty.
         if _NOISE.search(cand_title):
             score -= 50

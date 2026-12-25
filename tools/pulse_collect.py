@@ -507,7 +507,9 @@ def our_line(text):
     lines = (main.group(0) if main else text).splitlines()
     head = next((ln.strip() for ln in lines if ln.strip().startswith("Exception ")), None)
     mine = next((ln.strip() for ln in lines if "app.archivewatch" in ln), None)
-    return " · ".join(x for x in (head, mine) if x)
+    # The app's own watcher, when the report holds it (Decision 207, tools/stall_name.py).
+    stall = re.search(r'"(AW m\d[^"\n]*)"', text)
+    return " · ".join(x for x in (head, mine, stall and stall.group(1)) if x)
 
 
 # Play's dimensions, in the order they are worth reading. Every one of these is

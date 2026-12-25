@@ -793,3 +793,47 @@ upload, were looked at: 11 were wrong. Three were covers of DVD sets, one was a 
 the title can be read and TMDb has no votes or language: 21 of 398, with all three wrong ones among them. It removes
 nothing, because 18 were right. With `--catalog` it
 lists pictures that different films share, which finds box sets. A backdrop has no words, so look at those by eye.
+
+---
+
+## 207 — The Android app names its own stall in the ANR report Google already makes
+*Date: 2026-12-25*
+
+While the app is on screen, and for a process's first 30 seconds, `StallWitness` asks the main thread for an answer once a second. After 2 seconds without
+one it writes how long the main thread was gone, its processor time, its time queued for one, its page faults, and its
+code location into its own thread's NAME, for 30 seconds. Play's ANR report lists every thread, so the next report of
+an idle main thread can say what it was doing before. The app stores and sends nothing, and `privacy.html` says so.
+`play-release.yml` keeps the Play and Fire TV R8 mappings for 90 days; `tools/stall_name.py` reads a name with it, and Pulse
+shows the name on the cluster.
+
+**Why**: the largest cluster (a6de15e9: 30 users in 60 days, builds 69 to 75) shows a main thread that is idle again.
+Seen on the Google TV: a real ANR report with an idle main thread carried `AW m31c5q1f42 l0 .../HardwareRenderer/
+nSetStopped`, 3.1 s gone waiting for the RenderThread. A crash library would mean an account, a network call, and
+telemetry the privacy page rules out. `setProcessStateSummary` is read only by the app itself.
+
+**How to apply**:
+- Keep dots and at signs out of the name: the kernel keeps its LAST 15 characters when it has either.
+- Large `q`: the box was starved. Large `f`: it was reading storage. Large `l`: the whole process was held.
+- Two changes were measured on the Google TV and left out, for no gain: a one-screen `LazyLayoutCacheWindow` on TV Home
+  (99th percentile frame 129 to 150 ms with it, 117 to 150 without) and building Home off the main thread (627 ms of
+  main-thread time per launch with it, 621 without). Do not add them again without a new measurement.
+- Measure with nothing else running on the box. A `dumpsys` loop and uncompiled code gave ANRs that compiled code,
+  held the same way, did not give.
+
+---
+
+## 208 — An upload with no year of its own is not given a film's by its title, and a channel program has a length
+*Date: 2026-12-25*
+
+`resolve_title` refuses a candidate that states no year, in its `year` field or its title, when a year is asked. A
+program of unknown length is not put on a channel, and the file's own length fills a missing runtime however short.
+121 visible uploads found modern or another film were added to `false_dates.json`, 4 re-dated.
+
+**Why**: viewer reports. Issue 8's "Man from Snowy River (1920)" was the 1982 film, uploaded with no year. Looking at
+the pictures of the 130 visible uploads matched that way showed most were something else, one of them Islamic State
+propaganda shown as a 1913 film. Issue 7's 56-second commercial stood on a channel for 50 minutes, and a Roku joining
+it late finished at once.
+
+**How to apply**:
+- An exact title is not an identity. A silent film uploaded with no year now waits for a source that names the file.
+- `early_date_watch.py` cannot see a match that explains the upload's name. Judge those by the picture.
