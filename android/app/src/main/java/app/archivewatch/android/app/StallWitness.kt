@@ -10,7 +10,7 @@ import java.util.concurrent.locks.ReentrantLock
 import kotlin.concurrent.withLock
 
 /**
- * Says why the app stopped answering, in the report Google Play already makes (Decision 205).
+ * Says why the app stopped answering, in the report Google Play already makes (Decision 206).
  *
  * Play's ANR report is taken after the wait, when the main thread has often moved on, so its
  * largest cluster shows an idle one. This thread asks the main thread for an answer once a

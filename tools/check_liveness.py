@@ -366,7 +366,8 @@ def main() -> int:
             return False
         # A rights-audit exclusion (no livenessDead flag) is final — skip it; we
         # only ever ADD a liveness exclusion or recover one WE set.
-        if it.get("excluded") and not it.get(DEAD_FLAG):
+        # A film held for its January 1 is probed too, so it opens already checked.
+        if it.get("excluded") and not it.get(DEAD_FLAG) and not it.get("heldForYear"):
             return False
         if args.clusters_only and it.get("archiveID") not in prio:
             return False
@@ -386,7 +387,7 @@ def main() -> int:
         targets = [it for it in items
                    if it.get("archiveID") in wanted
                    and it.get("downloadURL")
-                   and not (it.get("excluded") and not it.get(DEAD_FLAG))]
+                   and not (it.get("excluded") and not it.get(DEAD_FLAG) and not it.get("heldForYear"))]
         print(f"[liveness] --ids: {len(wanted)} requested, {len(targets)} probeable "
               f"in catalog; workers {args.workers}{' DRY-RUN' if args.dry_run else ''}",
               flush=True)
@@ -474,7 +475,7 @@ def main() -> int:
             if it.get(flag):
                 it.pop(flag, None)
                 it.pop(reason_key, None)
-                if it.get("excluded"):
+                if it.get("excluded") and not it.get("heldForYear"):   # audit_rights opens a held film
                     it["excluded"] = False
         if playback is True:
             it["playbackVerified"] = True
