@@ -82,6 +82,7 @@ import app.archivewatch.android.ui.metaGenres
 import app.archivewatch.android.ui.KindEyebrow
 import app.archivewatch.android.ui.Nav
 import app.archivewatch.android.ui.Route
+import app.archivewatch.android.ui.Tab
 import app.archivewatch.android.ui.accentColor
 import kotlinx.coroutines.launch
 
@@ -98,8 +99,7 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
     val dbVersion by container.catalog.dbVersion.collectAsState()
     val scope = rememberCoroutineScope()
 
-    var retry by remember { mutableIntStateOf(0) }
-    val item by produceState<CatalogItem?>(null, archiveID, dbVersion, retry) {
+    val item by produceState<CatalogItem?>(null, archiveID, dbVersion) {
         value = container.catalog.awaitDb().item(archiveID)
     }
     val related by produceState<List<CatalogItem>>(emptyList(), item) {
@@ -144,16 +144,21 @@ fun TvDetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
         // Same 8s timeout as the phone screen: db.item() returns null BOTH while
         // the DB opens and for an id that isn't in the catalog, and without the
         // timeout the second case spins forever.
-        val failed by produceState(false, archiveID, dbVersion, retry) {
+        val failed by produceState(false, archiveID, dbVersion) {
             kotlinx.coroutines.delay(8_000)
             value = true
         }
-        FocusAnchor(anchor)
-        ClaimInitialFocus(anchor)
-        TvMessage(
-            if (failed) "This title isn't in the catalog anymore — it may have moved."
-            else "Loading…",
-        )
+        if (failed) {
+            // Asking again cannot bring back a title the catalog does not hold.
+            TvMessage(
+                "This title isn't in the catalog anymore. It may have moved.",
+                actionLabel = "Search",
+            ) { nav.stack.clear(); nav.tab = Tab.Search }
+        } else {
+            FocusAnchor(anchor)
+            ClaimInitialFocus(anchor)
+            TvMessage("Loading…")
+        }
         return
     }
 
@@ -890,7 +895,7 @@ private fun TvVersionOverlay(
             Text("Choose Version", fontSize = TvType.Heading, fontWeight = FontWeight.Medium, color = Color.White,
                 modifier = Modifier.padding(bottom = 16.dp))
             if (inRoom) Text(
-                "In a Watch Together room, the host chooses the copy.",
+                "In a Watch Together room, the host chooses the version.",
                 fontSize = TvType.Label, color = Color(0xFF9A9A9A), modifier = Modifier.padding(bottom = 16.dp),
             )
             when (val v = versions) {

@@ -37,6 +37,7 @@ import app.archivewatch.android.data.CatalogItem
 import app.archivewatch.android.ui.EmptyState
 import app.archivewatch.android.ui.uniqueBy
 import app.archivewatch.android.ui.Nav
+import app.archivewatch.android.ui.Tab as AppTab
 import app.archivewatch.android.ui.PosterTile
 import app.archivewatch.android.ui.Route
 import androidx.compose.foundation.clickable
@@ -168,7 +169,7 @@ fun LibraryScreen(container: AppContainer, nav: Nav) {
                 LibraryTab("Clips", tabIndex == 4) { tabIndex = 4 }
             }
             if (tabIndex == 4) {
-                ClipsTab(container, clips)
+                ClipsTab(container, nav, clips)
                 return@Column
             }
             if (tabIndex == 2) {
@@ -325,11 +326,15 @@ fun LibraryScreen(container: AppContainer, nav: Nav) {
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun ClipsTab(container: AppContainer, clips: List<VideoClip>) {
+private fun ClipsTab(container: AppContainer, nav: Nav, clips: List<VideoClip>) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     if (clips.isEmpty()) {
-        EmptyState("No clips yet — open any title and tap the scissors.")
+        EmptyState(
+            "No clips yet",
+            actionLabel = "Browse",
+            onRetry = { nav.stack.clear(); nav.tab = AppTab.Browse },
+        )
         return
     }
     // A long press ASKS, and a deleted clip takes its video file with it: it

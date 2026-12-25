@@ -101,7 +101,7 @@ async function driveCases(src) {
     await signInAndSync(env);
     c(!env.log.includes('patch') && !env.log.includes('create'),
       `a file list that failed (500) writes nothing to Drive (requests: ${env.log})`);
-    c(!/Synced/.test(textOf(env.host)) && /Sync failed/.test(textOf(env.host)), '...and says it failed');
+    c(!/Synced/.test(textOf(env.host)) && /Couldn't sync with Google Drive\./.test(textOf(env.host)), '...and says it failed');
   }
   {
     const env = loadDrive(src, { pull: 503 });

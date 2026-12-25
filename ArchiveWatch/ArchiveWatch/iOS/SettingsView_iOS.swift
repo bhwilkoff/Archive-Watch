@@ -27,8 +27,6 @@ struct SettingsView: View {
                 Toggle("Show Mature Collections", isOn: Binding(
                     get: { !store.hideAdultContent },
                     set: { store.hideAdultContent = !$0 }))
-                Text("Off by default — the Internet Archive includes adult-leaning collections.")
-                    .font(.footnote).foregroundStyle(.secondary)
             }
 
             Section {
@@ -89,8 +87,6 @@ struct SettingsView: View {
             Toggle("Download over cellular", isOn: Binding(
                 get: { DownloadManager.shared.allowsCellular },
                 set: { DownloadManager.shared.allowsCellular = $0 }))
-            Text("Off by default — a feature film is often several hundred megabytes.")
-                .font(.footnote).foregroundStyle(.secondary)
             let used = OfflineLibrary.bytesUsed()
             if used > 0 {
                 LabeledContent("Space used", value: OfflineLibrary.byteText(used))

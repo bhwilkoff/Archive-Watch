@@ -14,6 +14,11 @@
   --border:    #2A2A2A;
   --radius: 10px;
   --pad: 16px;
+  /* a button under a pointer, and pressed */
+  --color-primary-hover: #FF7A59;
+  --color-primary-press: #E24C27;
+  --bg-hover: #242424;
+  --bg-press: #0F0F0F;
 }
 
 * { box-sizing: border-box; }
@@ -401,6 +406,15 @@ a { color: var(--color-link); }
   .card-ph::after { content: ""; display: block; flex: none; width: 0; padding-top: 150%; }
 }
 
+/* A hero picture that failed keeps the poster's size; the title is beside it,
+   so the card carries none (§4.7). */
+.hero-slide .card-ph.hero-poster {
+  flex: none;
+  width: clamp(92px, 26vw, 230px);
+  width: clamp(92px, 26cqi, 230px);
+}
+.hero-slide .card-ph.hero-poster span { display: none; }
+
 .sentinel { height: 1px; }
 
 /* ---- chips + controls ---- */
@@ -651,7 +665,14 @@ input[type="search"] {
   padding-right: var(--pad);
 }
 .surprise-head h1 { flex: 1; }
-#view-channels .surprise-head { gap: 8px; }
+/* Arrange and Create Channel share a row under the title on a phone. */
+#view-channels .surprise-head {
+  flex-wrap: wrap; gap: 8px; justify-content: flex-start; padding-left: var(--pad);
+}
+#view-channels .surprise-head h1 { flex-basis: 100%; margin-left: 0; margin-right: 0; }
+@media (min-width: 700px) {
+  #view-channels .surprise-head h1 { flex-basis: auto; }
+}
 #surprise-reroll { border: 0; }
 
 /* ---- playlists ---- */
@@ -1016,7 +1037,7 @@ dialog#player::backdrop { background: rgba(0, 0, 0, 0.85); }
    the copy starts, so text contrast never depends on the artwork.
    No breathe animation here: Home's hero is a slideshow that benefits from
    motion, a detail page is somewhere you READ. */
-#view-item { position: relative; }
+#view-item { position: relative; overflow: hidden; }   /* the scaled wash does not widen the page */
 .detail-ambient {
   position: absolute; top: 0; right: 0; bottom: auto; left: 0; height: min(520px, 60vh);
   background-size: cover; background-position: center 22%;
@@ -1196,3 +1217,31 @@ a.person:focus-visible { outline: 2px solid var(--color-primary); outline-offset
 .surprise-head button, .surprise-head .btn-ghost { white-space: nowrap; flex: none; }
 
 #details-archive { display: inline-block; margin: 4px var(--pad) 16px; }
+
+/* A button answers the pointer and the press (WEB-DESIGN §6.4). The television
+   has its own focus states (tv.css). */
+.btn-primary, .btn-ghost, .chips button, .card, .epg-block { cursor: pointer; }
+.btn-primary:disabled, .btn-ghost:disabled { cursor: default; }
+.btn-ghost:disabled { opacity: 0.45; }
+.join-card .error { margin: 0; }
+#view-library .lib-card .pref-row { margin-bottom: 10px; }
+@media (hover: hover) {
+  html:not(.tv) .btn-primary:hover:not(:disabled),
+  html:not(.tv) .chips button[aria-pressed="true"]:hover { background: var(--color-primary-hover); }
+  html:not(.tv) .btn-ghost:hover:not(:disabled),
+  html:not(.tv) .chips button[aria-pressed="false"]:hover,
+  html:not(.tv) .chips a:hover,
+  html:not(.tv) .epg-block:hover { background: var(--bg-hover); }
+  html:not(.tv) .card:hover img, html:not(.tv) .card:hover .card-ph { filter: brightness(1.15); }
+}
+html:not(.tv) .btn-primary:active:not(:disabled),
+html:not(.tv) .chips button[aria-pressed="true"]:active { background: var(--color-primary-press); }
+html:not(.tv) .btn-ghost:active:not(:disabled),
+html:not(.tv) .chips button[aria-pressed="false"]:active,
+html:not(.tv) .epg-block:active { background: var(--bg-press); }
+html:not(.tv) .card:active img, html:not(.tv) .card:active .card-ph { filter: brightness(0.8); }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.tv) .btn-primary:active:not(:disabled), html:not(.tv) .btn-ghost:active:not(:disabled),
+  html:not(.tv) .chips button:active, html:not(.tv) .card:active,
+  html:not(.tv) .epg-block:active { transform: scale(0.97); }
+}

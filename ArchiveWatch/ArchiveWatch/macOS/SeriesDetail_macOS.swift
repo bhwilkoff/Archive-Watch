@@ -31,6 +31,15 @@ struct SeriesDetailView: View {
                 header
                 if loading {
                     ProgressView().frame(maxWidth: .infinity).padding(.vertical, 30)
+                } else if series == nil {
+                    // Nothing came back, from the network or the cache:
+                    // a failed fetch, not a show without episodes.
+                    ContentUnavailableView {
+                        Label("Couldn't load episodes", systemImage: "wifi.exclamationmark")
+                    } actions: {
+                        Button("Try Again") { Task { await load() } }
+                    }
+                    .frame(maxWidth: .infinity).padding(.vertical, 16)
                 } else if shownEpisodes.isEmpty {
                     ContentUnavailableView(
                         "No episodes yet", systemImage: "tv",
@@ -107,6 +116,7 @@ struct SeriesDetailView: View {
         // JSON lives at /series/<slug>.json. Prefer the clean seriesID; strip the
         // "series:" prefix as a fallback (matches the iOS/tvOS SeriesDetailView).
         let slug = card.seriesID ?? card.archiveID.replacingOccurrences(of: "series:", with: "")
+        loading = true
         series = await SeriesStore.shared.load(seriesID: slug)
         loading = false
         upNext = SeriesUpNext.compute(for: series, in: ctx)

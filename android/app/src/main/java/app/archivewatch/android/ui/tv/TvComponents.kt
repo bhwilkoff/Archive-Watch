@@ -19,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -208,13 +209,32 @@ fun TvSectionTitle(text: String, modifier: Modifier = Modifier) {
     )
 }
 
-/** Loading / empty states sized for ten feet (`universal-feature-states`). */
+/** Loading / empty states sized for ten feet (`universal-feature-states`).
+ *  An [actionLabel] draws the one thing to do about it. It takes focus on
+ *  arrival, unless the message sits beside controls the viewer is moving
+ *  through ([takesFocus] false). */
 @Composable
-fun TvMessage(text: String, modifier: Modifier = Modifier) {
+fun TvMessage(
+    text: String,
+    modifier: Modifier = Modifier,
+    actionLabel: String? = null,
+    takesFocus: Boolean = true,
+    onAction: () -> Unit = {},
+) {
     Box(
         modifier.fillMaxSize().padding(TvDims.OverscanH),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, fontSize = TvType.Body, color = Color(0xFFB0B0B0))
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(20.dp),
+        ) {
+            Text(text, fontSize = TvType.Body, color = Color(0xFFB0B0B0))
+            if (actionLabel != null) {
+                val focus = remember { FocusRequester() }
+                TvActionPill(actionLabel, onClick = onAction, focusRequester = focus, primary = true)
+                if (takesFocus) ClaimInitialFocus(focus)
+            }
+        }
     }
 }

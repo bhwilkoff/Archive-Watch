@@ -227,8 +227,6 @@ struct SettingsView: View {
             }
         } header: {
             Text("Mature Content")
-        } footer: {
-            Text("Off by default — the Internet Archive includes adult-leaning collections.")
         }
     }
 

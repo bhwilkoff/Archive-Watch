@@ -473,11 +473,6 @@
    * web widget this layer exists to replace. Two lists instead, in the
    * picker's own sheet: what kind, then which decade; the name is made from
    * the choices, as the web's default is. */
-  const CHANNEL_KINDS = [
-    ['', 'Any kind'], ['feature-film', 'Feature films'], ['silent-film', 'Silent films'],
-    ['animation', 'Animation'], ['short-film', 'Short films'], ['newsreel', 'Newsreels'],
-    ['tv-special', 'TV specials'],
-  ];
   function chooseFrom(title, choices, owner, onPick) {
     closePicker();
     const sheet = document.createElement('div');
@@ -501,22 +496,22 @@
   /* With playlists, the first list asks what the channel plays: the titles
    * that match (kind, then decade) or one of the viewer's playlists, named
    * after it. `playlists` is [[id, name]]. */
-  function newChannel(onCreate, playlists) {
+  function newChannel(onCreate, playlists, offered) {
     const owner = document.activeElement;
     const done = function (type, decade, playlistID) {
       if (owner && document.contains(owner)) focusEl(owner);
       onCreate(type, decade, playlistID || null);
     };
+    // `offered(type, decade)` is watch.js's own list of what makes a channel.
     const filters = function () {
-      chooseFrom('Create a Channel', CHANNEL_KINDS, owner, function (type) {
-        const eras = [];
-        if (type) eras.push([0, 'Any era']);
-        for (let d = 1900; d <= 1990; d += 10) eras.push([d, d + 's']);
-        chooseFrom('From which decade?', eras, owner, function (decade) {
-          done(type, decade || null, null);
-        });
+      const kinds = [['', 'All types']].concat(offered('', null).types.map(named));
+      chooseFrom('Create a Channel', kinds, owner, function (type) {
+        const eras = type ? [[0, 'All decades']] : [];
+        chooseFrom('From which decade?', eras.concat(offered(type, null).decades.map(named)), owner,
+          function (decade) { done(type, decade || null, null); });
       });
     };
+    const named = function (o) { return [o.value, o.label + ' (' + o.n.toLocaleString() + ')']; };
     if (!playlists || !playlists.length) { filters(); return; }
     chooseFrom('Plays', [['', 'Titles that match']].concat(playlists), owner, function (pid) {
       if (pid) done(null, null, pid); else filters();
@@ -1879,6 +1874,11 @@
       const lib = nav.querySelector('[data-nav="library"]');
       if (lib) lib.after(c); else nav.appendChild(c);
     }
+    // A television keeps its preferences under Settings (the web has them in
+    // Library).
+    const prefs = document.getElementById('prefs');
+    const about = document.querySelector('#view-about .about-card');
+    if (prefs && about) { prefs.className = 'about-card'; about.before(prefs); }
     if (nav.querySelector('[data-nav="about"]')) return;
     const a = document.createElement('a');
     a.href = '#/about';

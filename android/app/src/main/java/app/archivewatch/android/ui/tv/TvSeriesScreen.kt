@@ -96,12 +96,20 @@ fun TvSeriesScreen(container: AppContainer, nav: Nav, slug: String) {
 
     if (current == null) {
         val failed by produceState(false, slug, retry) {
+            value = false   // the state outlives a retry
             kotlinx.coroutines.delay(8_000)
             value = true
         }
-        FocusAnchor(anchor)
-        ClaimInitialFocus(anchor)
-        TvMessage(if (failed) "Couldn't load this series. Check your connection and try again." else "Loading…")
+        if (failed) {
+            TvMessage(
+                "Couldn't load this series. Check your connection and try again.",
+                actionLabel = "Try again",
+            ) { retry++ }
+        } else {
+            FocusAnchor(anchor)
+            ClaimInitialFocus(anchor)
+            TvMessage("Loading…")
+        }
         return
     }
 
