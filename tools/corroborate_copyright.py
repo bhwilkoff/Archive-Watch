@@ -116,14 +116,17 @@ _CCE = None
 # 9: descriptions stuck to titles trimmed, and hand-read entries added.
 # 10: 1950 and 1951 titles are asked of print too, and the unconfirmed
 # candidates were read and recorded by hand.
-CCE_RULE = 10
+# 11: a film's name is read inside a series title or beside a second-language one.
+CCE_RULE = 11
 
 
-def cce_renewal(title, year, minutes=None, kind=None):
+def cce_renewal(title, year, minutes=None, kind=None, full_length=False):
     """A renewal printed in the Catalog of Copyright Entries, 1950-77
     (tools/fetch_cce_renewals.py): the pre-1950 half of the record the Copyright
     Office's online search does not have. Same title rule and year tolerance as
-    renewal_in."""
+    renewal_in. `full_length` asks more of a name found inside a title: the file has
+    to be as long as the whole film, so a serial's chapter "The Wrecker" is not
+    Columbia's feature."""
     global _CCE
     if _CCE is None:
         _CCE = {}
@@ -148,7 +151,9 @@ def cce_renewal(title, year, minutes=None, kind=None):
         return None
     for r in _CCE.get(want, []):
         # A renewed newsreel issue says nothing of the next one; a serial is one work.
-        if r.get("s") and not r.get("sr"):
+        if r.get("s") and (full_length or not r.get("sr")):
+            continue
+        if full_length and not (r.get("rl") and minutes and minutes >= r["rl"] * 5):
             continue
         if abs(r["y"] - year) <= 1 and same_length(r.get("rl"), minutes, kind):
             return {"source": f"https://archive.org/details/{r['vol']}",
@@ -383,6 +388,23 @@ def office_answers_as_expected():
     return None if recs is None else bool(renewal_in(recs, "Kiss Me Deadly", 1955))
 
 
+# How uploaders wrap a film's own name: 'Betty Boop: Mask-a-Raid', 'Fleischer Screen
+# Song "Any Rags"', "City Streets - Las calles de la ciudad".
+_SERIES_WRAP = re.compile(r"^(?:betty boop|fleischer screen song|screen song|talkartoon|popeye)\b(?:\s+the sailor)?\s*(?::|-|\bin\b|(?=[\"“]))\s*(.+)$", re.I)
+
+
+def wrapped_names(title):
+    """The film names inside an upload's title. The rest of the title has to be a
+    cartoon series, or a second name after a dash. Nothing proves that second name is
+    a translation, so cce_renewal also has to agree on the year and the full length."""
+    t = (title or "").strip()
+    m = _SERIES_WRAP.match(t)
+    if m:
+        return [m[1].strip(" \"“”")]
+    a, dash, b = t.partition(" - ")
+    return [x.strip() for x in (a, b) if dash and len(x.split()) >= 2]
+
+
 def cce_renewal_any(it):
     """The renewal under the displayed title, else under another name the item
     carries for the SAME film (its match's canonical, original or also-known-as
@@ -399,6 +421,10 @@ def cce_renewal_any(it):
             hit = cce_renewal(n, y, mins, kind)
             if hit:
                 return {**hit, "via": f"{hit['via']}, under the alternate title \"{n}\""}
+    for n in wrapped_names(it.get("title")):
+        hit = cce_renewal(n, y, mins, kind, full_length=True)
+        if hit:
+            return {**hit, "via": f"{hit['via']}, named in \"{it['title']}\""}
     return None
 
 

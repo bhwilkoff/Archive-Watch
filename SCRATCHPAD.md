@@ -788,19 +788,22 @@ keep serving it.
 - Asked: find what is wrong with Roku reports 7 (Coke_Commercial) and 8 (TheManFromSnowyRiver_201708) and fix
   the cause for every title.
 - 8: the upload is the 1982 film, matched by title to the lost 1920 one. Hidden, with 120 other modern or wrong
-  uploads; 4 re-dated; title matches now need a stated year (Decision 205). The 30-minute stop was not reproduced.
+  uploads; 4 re-dated; title matches now need a stated year (Decision 206). The 30-minute stop was not reproduced.
 - 7: the file plays to its end on Roku 1.0.77 (Kitchen 2 XD). It had no runtime, so its channel slot was 50
   minutes and a late join finished at once. Fixed in the pool builder. Which of these the viewer met is unknown.
 - Open: neither issue has a reply. Silent-era uploads matched by other routes were judged by one frame each.
 
-### 2026-12-24 — Android TV ANRs
+### 2026-12-25 — 1931 films for Public Domain Day
 
-- Asked: find the real causes of the 1.3% user-perceived ANR rate and fix them. Data: Play's 35 ANR clusters,
-  48 sampled reports. TV only; most of the window is builds 69 to 73.
-- Play's 28-day rate fell from 1.58% (Dec 17) to 1.25% (Dec 23); build 74 reads 0.63%, build 75 too little data.
-- Fixed, ships with the next Android version: TV Home no longer recomposes whole on each remote step
-  (Decision 204). Fixed now: Pulse names a cluster from the main thread and publishes the rate per build.
-- Open: the largest cluster's main thread is idle. Catalog download and inflate can still run under a viewer
-  (in 4 sampled reports, all build 73). `pairip` license check (1 report) is Play's automatic protection.
+Asked to get as many 1931 films as possible for January 1, 2027. Decision 205.
+- A reference list of 4,143 films (IMDb, TMDb, Wikidata, Wikipedia, US renewals) was searched on archive.org by title,
+  other-language title, year, and director. Frames of about 1,040 uploads were read for the title card, cast, length,
+  color, and later cards. 149 films were queued with `heldForYear: 1931`: hidden now, open on January 1.
+- Eleven renewed 1931 films were playing because their titles carry a series name or a second language;
+  `corroborate_copyright` now reads the film's name inside them (57 across the catalog).
+- Wrong files and matches cleared: a serial chapter filed as The Front Page, a Frankenstein digest, a disc of shorts
+  filed as The Stolen Jools, and matches on Svengali, Air Tight, and The Threepenny Opera.
+- Tables: `~/.humanshaped/research/1931-films/` (reference list, every decision with its reason, still missing).
+**Next**: after January 1 at 1 AM Mountain, check that the held films play. Uncertain copies are in `uncertain.csv`.
 
 Older entries: `docs/SESSION-LOG.md` (verbatim, back to 2026-04-17).

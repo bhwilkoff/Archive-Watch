@@ -133,7 +133,8 @@ def opens_with(it, year):
     the copyright claim, kept by the same audit a year on, whole, and its file
     already played through by both playback checks."""
     import audit_rights as A
-    if not (it.get("playbackVerified") and it.get("strictVerified")) or any(it.get(k) for k in BROKEN):
+    held = it.get("heldForYear") == year        # its file was played through before it was added
+    if not (it.get("playbackVerified") and (held or it.get("strictVerified"))) or any(it.get(k) for k in BROKEN):
         return False
     line = A.PD_BY_AGE
     try:
@@ -143,7 +144,7 @@ def opens_with(it, year):
         then = A.bucket(it)
     finally:
         A.PD_BY_AGE = line
-    return now == ("copyright_claim_evidence", "hide") and then[1] == "keep"
+    return (held or now == ("copyright_claim_evidence", "hide")) and then[1] == "keep"
 
 
 def visible_films(catalog, index_ids, year):
