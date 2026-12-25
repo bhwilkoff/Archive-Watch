@@ -5323,7 +5323,6 @@
         const card = $('player-endcard');
         if (card && !card.hidden) { card.hidden = true; clearInterval(this.countdown); }
         if (this.ctx) this.ctx.finished = false;
-        $('player-error').hidden = true;      // whatever it said, the film is playing
         if (this.ctx?.list) this.ctx.list.played = true;
       };
       video.onended = async () => {
