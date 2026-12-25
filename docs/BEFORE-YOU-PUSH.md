@@ -82,8 +82,8 @@ The files that start the check are read from the workflow itself, so there is no
 step. Add `paths` only to narrow it, `heavy` for an app build, `minutes` to change the time limit
 (10, or 25 for a heavy one), and `needs` for what a computer must have: `node`, `java`,
 `android-sdk`, `mac`, `dotnet` or any other command, `python:<module>`, `chrome-for-testing`, or
-`fleet-checkout`. Name a helper script in `run` by its path, so that changing it runs the check
-again.
+`fleet-checkout`. Name a helper script in `run` by its path, so that changing it runs the check,
+even when `paths` does not list it.
 Python packages the checks need go in a top-level `"pip"` list, and they are installed into one
 private environment inside `.git`, so that your own Python stays as it is.
 
