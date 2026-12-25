@@ -249,6 +249,12 @@ privacy. The agent writes the notes from the commits since the last package,
 naming only what reaches a device on the package's firmware floor, and leaves the
 dialog open. The owner ticks the boxes and presses Submit.
 
+**While a release is scheduled, any change to the app cancels it** (the
+Dashboard says so on the overview and package pages, 2026-12-25). Replacing a
+scheduled version therefore leaves nothing pending until the new one is
+scheduled, which needs both analyses and then the owner's certifications. Do
+not upload until the owner can finish the Schedule dialog that day.
+
 Everything after the upload — the minimum-firmware combobox, Save, Save & run
 static analysis, Run analysis, Publish — is ordinary DOM and drives fine.
 
