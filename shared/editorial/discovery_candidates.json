@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-25T15:58:16Z",
+  "updated_at": "2026-12-25T18:01:20Z",
   "description": "Public-domain film candidates discovered via Wikidata (P724 Internet Archive ID + P6216 public-domain flag), not yet in our catalogs. Drained by tools/ingest_candidates.py.",
   "stats": {
-    "total": 77897,
+    "total": 77898,
     "new_this_run": 0,
-    "awaiting_ingest": 1158,
-    "with_archive_id": 69574
+    "awaiting_ingest": 1010,
+    "with_archive_id": 69575
   },
   "candidates": [
     {
@@ -494614,10 +494614,11 @@
       "contentTypeHint": null,
       "pdFlagged": false,
       "rightsConfidence": "high",
-      "status": "new",
+      "status": "ingested",
       "discovered_at": "2026-12-25T17:20:00Z",
       "heldForYear": 1931,
-      "file": "Mendelssohn’s Spring Song 1931 Sound Color Cartoon.mp4"
+      "file": "Mendelssohn’s Spring Song 1931 Sound Color Cartoon.mp4",
+      "ingested_at": "2026-12-25T18:01:20Z"
     },
     {
       "iaid": "the-adventures-of-gadi-ben-sussi",
