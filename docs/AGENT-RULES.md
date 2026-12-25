@@ -9,6 +9,7 @@ The shared method. `AGENTS.md` holds what is true of this app alone, and its mor
 3. **Quote the rule, then build.** If no rule fits or one conflicts, fix the doc first, then the feature.
 4. **See it work,** in the environment that ships. Show the command and its output, or a picture.
 5. **Finish in the same change:** `PARITY.md`, the docs, one version bump from `AppVersion.xcconfig`, and a commit that quotes the request.
+6. **Check before you push:** `python3 tools/preflight.py`, then push. Open the pull request when the work is finished; nothing runs on a branch without one. Do not use GitHub as the compiler (`docs/BEFORE-YOU-PUSH.md`).
 
 `feature-shipping-discipline` has the detail. Every round is write, play, publish: values and feedback are written here, the owner plays with it on real devices, and it goes out to others.
 

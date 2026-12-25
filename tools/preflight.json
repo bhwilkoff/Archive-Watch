@@ -1,0 +1,119 @@
+{
+  "pip": [
+    "requests",
+    "numpy",
+    "pillow",
+    "pyyaml"
+  ],
+  "checks": [
+    {
+      "name": "No secrets",
+      "workflow": "secrets-check.yml",
+      "run": "python3 tools/test_no_secrets.py"
+    },
+    {
+      "name": "Press page",
+      "workflow": "press.yml",
+      "run": "python3 tools/test_press_page.py"
+    },
+    {
+      "name": "Every Python test that needs no Mac",
+      "workflow": "tests.yml",
+      "needs": [
+        "node",
+        "ffmpeg",
+        "python:numpy"
+      ],
+      "minutes": 20,
+      "run": "{ [ -s catalog.json ] || python3 tools/catalog_release.py fetch; } && bash tools/run_all_tests.sh linux"
+    },
+    {
+      "name": "The scripts still parse",
+      "workflow": "tests.yml",
+      "needs": [
+        "node"
+      ],
+      "run": "for f in watch.js tv.js sw.js cast-sender.js js/*.js; do node --check $f || exit 1; done; python3 -c \"s=open('watch.css').read(); assert s.count('{')==s.count('}'), 'watch.css braces'\""
+    },
+    {
+      "name": "The Swift rules compile and pass",
+      "workflow": "tests.yml",
+      "paths": [
+        "ArchiveWatch/**",
+        "tools/**",
+        "shared/**",
+        "topshelf.json",
+        "android/app/src/test/java/app/archivewatch/android/data/TitleOrderTest.kt"
+      ],
+      "needs": [
+        "mac",
+        "xcrun"
+      ],
+      "minutes": 15,
+      "run": "bash tools/run_all_tests.sh mac"
+    },
+    {
+      "name": "Browser tests",
+      "workflow": "tests.yml",
+      "paths": [
+        "*.html",
+        "*.js",
+        "*.css",
+        "js/**",
+        "tools/**",
+        "worker/**",
+        "roku/components/QR.brs",
+        "channel-schedule.json",
+        "catalog-index.json",
+        "aliases.json"
+      ],
+      "needs": [
+        "node",
+        "npx",
+        "ffmpeg"
+      ],
+      "minutes": 25,
+      "run": "bash tools/ci_local_worker.sh && bash tools/run_all_tests.sh node"
+    },
+    {
+      "name": "Android passes its tests, and Fire TV compiles",
+      "workflow": "tests.yml",
+      "paths": [
+        "android/**",
+        "shared/**",
+        "AppVersion.xcconfig",
+        "featured.json",
+        "ArchiveWatch/ArchiveWatch/seed.sqlite",
+        "ArchiveWatch/ArchiveWatch/collection_metadata.json"
+      ],
+      "needs": [
+        "java",
+        "android-sdk"
+      ],
+      "heavy": true,
+      "minutes": 35,
+      "run": "cd android && ./gradlew --no-daemon --max-workers=3 --quiet testGoogleDebugUnitTest compileAmazonDebugKotlin"
+    },
+    {
+      "name": "iPhone, Apple TV, and Mac compile",
+      "workflow": "apple-check.yml",
+      "paths": [
+        "ArchiveWatch/**",
+        "AppVersion.xcconfig"
+      ],
+      "needs": [
+        "mac",
+        "xcodebuild"
+      ],
+      "heavy": true,
+      "minutes": 40,
+      "run": "cd ArchiveWatch && for s in 'ArchiveWatch|generic/platform=iOS' 'ArchiveWatch|generic/platform=tvOS' 'Archive Watch Mac|generic/platform=macOS'; do xcodebuild build -project ArchiveWatch.xcodeproj -scheme \"${s%%|*}\" -destination \"${s#*|}\" CODE_SIGNING_ALLOWED=NO -quiet || exit 1; done"
+    }
+  ],
+  "github_only": {
+    "tests.yml": "A few Android tests need a local streaming server that only GitHub starts. The rest run here.",
+    "apple-check.yml": "The live studio tests stream video for several minutes. The app compiles here first.",
+    "deploy-pages.yml": "It publishes the site after a merge. The tests that guard it run here.",
+    "publish-db.yml": "It rebuilds and publishes the film database after a merge."
+  }
+}
