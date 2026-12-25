@@ -4945,6 +4945,7 @@
           } catch { /* said below */ }
         }
       }
+      if (serial !== this.serial) return;      // left while the film was looked up
       if (!url) {
         err.hidden = false;
         err.textContent = 'That film has no playable copy on this site.';
@@ -5008,6 +5009,7 @@
     },
 
     stop() {
+      this.serial++;      // a join still on its way is abandoned too
       if (this.session) { this.session.stop(); this.session = null; }
     },
   };
@@ -5294,6 +5296,9 @@
       clearInterval(this.watchdog);
       this.lastMovedAt = Date.now();
       this.lastSeen = -1;
+      // Each reset of a film waits twice as long as the last (12, 24, 48 s), so
+      // a slow storage node gets to answer instead of being restarted for ever.
+      let patience = 12000;
       this.watchdog = setInterval(() => {
         if (!this.ctx || video.paused || video.ended || !$('player').open) return;
         if (video.currentTime !== this.lastSeen) {
@@ -5301,8 +5306,9 @@
           this.lastMovedAt = Date.now();
           return;
         }
-        if (Date.now() - this.lastMovedAt > 12000 && video.readyState < 3) {
+        if (Date.now() - this.lastMovedAt > patience && video.readyState < 3) {
           this.lastMovedAt = Date.now();
+          patience = Math.min(patience * 2, 48000);
           this.recover('stall');
         }
       }, 3000);
@@ -5317,6 +5323,7 @@
         const card = $('player-endcard');
         if (card && !card.hidden) { card.hidden = true; clearInterval(this.countdown); }
         if (this.ctx) this.ctx.finished = false;
+        $('player-error').hidden = true;      // whatever it said, the film is playing
         if (this.ctx?.list) this.ctx.list.played = true;
       };
       video.onended = async () => {
@@ -5552,7 +5559,8 @@
       video.src = src;
       video.load();
       this.seekWhenLoaded(t);
-      video.play().catch(() => {
+      video.play().catch((err) => {
+        if (err.name === 'AbortError') return;      // another load replaced this one
         const e = $('player-error');
         e.textContent = `Playback ${kind === 'stall' ? 'stalled' : 'failed'} — ` +
           'tap play to retry, or try again in a moment.';

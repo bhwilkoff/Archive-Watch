@@ -32,7 +32,7 @@ const engine = process.env.CHROME ? ["--headless", "--no-sandbox", "--disable-gp
 const chrome = spawn(CHROME, [...engine, `--remote-debugging-port=${PORT}`, "--mute-audio", "--no-first-run",
   "--autoplay-policy=no-user-gesture-required", "--window-size=1280,900",
   `--user-data-dir=${join(tmp, "profile")}`, "about:blank"], { stdio: "ignore" });
-const deadline = setTimeout(() => { console.log("FAIL the run took over four minutes"); chrome.kill("SIGKILL"); server.kill(); process.exit(1); }, 240000);
+const deadline = setTimeout(() => { console.log("FAIL the run took over four minutes"); chrome.kill("SIGKILL"); server.kill(); process.exit(1); }, 280000);
 try {
   let target;
   for (let i = 0; i < 120 && !target; i++) { await sleep(250);
@@ -125,6 +125,11 @@ try {
   await ev("document.getElementById('playlist-play').click()");
   for (let i = 0; i < 240 && waiting.length < 2; i++) await sleep(125);
   check("a visit's first film is reset while it waits", waiting.length >= 2, `${waiting.length} request(s)`);
+  // A slow storage node must get to answer: each reset waits longer than the last.
+  const second = Date.now();
+  for (let i = 0; i < 400 && waiting.length < 3; i++) await sleep(125);
+  const gap = Date.now() - second;
+  check("…and the next reset waits longer", waiting.length >= 3 && gap >= 20000, `${waiting.length} request(s), ${gap} ms`);
   await ev("window.AWPlayer.close()");
   await until("!document.getElementById('player').open");
   waiting.length = 0;

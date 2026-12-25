@@ -52,10 +52,17 @@ execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "testsrc=size=160x90
 const clip = readFileSync(clipPath);
 // A code with a 1 and a 0 in it, so the typed one has an "l" and an "o".
 const room = { code: "CA10" };
+// The host pressed play at 5:00 when this run began, and has not stopped.
+const began = Date.now() / 1000;
+const hostAt = () => 300 + (Date.now() / 1000 - began);
 
 const server = spawn("python3", ["tools/devserve.py", String(SITE_PORT)],
   { stdio: "ignore", cwd: new URL("..", import.meta.url).pathname, env: { ...process.env, AW_SW: "1" } });
-await sleep(1500);
+// Waited for, not slept: a loaded machine can take longer than any fixed wait.
+for (let i = 0; i < 100; i++) {
+  if (await fetch(SITE, { method: "HEAD" }).then((r) => r.ok, () => false)) break;
+  await sleep(100);
+}
 const engine = process.env.CHROME ? ["--headless", "--no-sandbox", "--disable-gpu"] : ["--headless=new"];
 const chrome = spawn(CHROME, [...engine, `--remote-debugging-port=${PORT}`,
   "--mute-audio", "--autoplay-policy=no-user-gesture-required",
@@ -116,7 +123,7 @@ try {
       if (!url.includes('workers.dev')) return real(u, o);
       if (!url.includes('/together/${room.code}')) return Promise.resolve(new Response('{}', { status: 404 }));
       const now = Date.now() / 1000;
-      return Promise.resolve(new Response(JSON.stringify({ filmID: '${FILM}', position: 300, atServerTime: now,
+      return Promise.resolve(new Response(JSON.stringify({ filmID: '${FILM}', position: 300, atServerTime: ${began},
         rate: 1, paused: false, generation: 1, serverTime: now })));
     };
   })()` });
@@ -175,6 +182,11 @@ try {
     return v && v.readyState >= 2 && !v.paused && v.currentTime > 0; })()`, 45000);
   check("and the film plays", playing,
         JSON.stringify(await evaluate(`(() => { const v = document.querySelector('video'); return v && {rs: v.readyState, t: v.currentTime, p: v.paused}; })()`)));
+
+  const off = async () => Math.abs((await evaluate(`document.querySelector('video').currentTime`)) - hostAt());
+  let gap = await off();
+  for (let i = 0; i < 60 && gap > 5; i++) { await sleep(250); gap = await off(); }
+  check("at the host's place in it", gap <= 5, `${gap.toFixed(1)} s from the host`);
 
   // Control: a bare-code LINK reaches the same room without the form.
   await cdp("Page.navigate", { url: `${SITE}#/home` });

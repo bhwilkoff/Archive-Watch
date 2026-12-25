@@ -1,7 +1,7 @@
 // Scenes on web Detail (WEB-DESIGN §4.4e): archive.org's own frames of the
 // copy that will play; a frame starts the film at its second. archive.org is
-// answered here (the file list, the frames, and a generated clip with byte
-// ranges), so the test measures the page and not somebody else's network.
+// answered here (the file list and a generated clip with byte ranges; the frame
+// pictures are refused, only their addresses are read), so the test measures the page and not somebody else's network.
 //   node tools/test_web_scenes.mjs
 import { spawn, execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -23,7 +23,11 @@ const clip = readFileSync(clipPath);
 
 const server = spawn("python3", ["tools/devserve.py", String(SITE_PORT)],
   { stdio: "ignore", cwd: new URL("..", import.meta.url).pathname });
-await sleep(1500);
+// Waited for, not slept: a loaded machine can take longer than any fixed wait.
+for (let i = 0; i < 100; i++) {
+  if (await fetch(SITE, { method: "HEAD" }).then((r) => r.ok, () => false)) break;
+  await sleep(100);
+}
 const engine = process.env.CHROME ? ["--headless", "--no-sandbox", "--disable-gpu"] : ["--headless=new"];
 const chrome = spawn(CHROME, [...engine, `--remote-debugging-port=${PORT}`, "--mute-audio",
   "--autoplay-policy=no-user-gesture-required", "--no-first-run",

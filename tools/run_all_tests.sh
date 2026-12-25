@@ -42,7 +42,8 @@ for t in "${files[@]}"; do
     named=$(grep -E '^ *(FAIL|ERROR)' <<<"$out")
     if [ -n "$named" ]; then
       echo "Failed checks in $t:"; echo "$named"
-      head -10 <<<"$named" | while IFS= read -r line; do echo "::error file=$t::$line"; done
+      # One annotation a file: GitHub shows only ten a step.
+      echo "::error file=$t::$(head -10 <<<"$named" | tr '\n' ';')"
     fi
   fi
 done

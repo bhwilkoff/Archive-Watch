@@ -86,7 +86,7 @@ try {
       const how = rule[1];
       if (how === "fail") return cdp("Fetch.failRequest", { requestId, errorReason: "ConnectionFailed" });
       if (how === "hang") return;
-      if (how.delay) { await sleep(how.delay); return cdp("Fetch.continueRequest", { requestId }); }
+      if (how.delay) { await sleep(how.delay); if (!how.json) return cdp("Fetch.continueRequest", { requestId }); }
       return fulfill(requestId, how.code || 200, "application/json",
         Buffer.from(JSON.stringify(how.json ?? {})).toString("base64"));
     }
@@ -359,6 +359,10 @@ try {
       net = [[/\/together\/[A-Z0-9]{4}\/here/, { json: {} }], [/\/together\/[A-Z0-9]{4}/, { json: { filmID: "his_girl_friday", position: 0, atServerTime: Date.now() / 1000, rate: 1, paused: true, generation: 1, serverTime: Date.now() / 1000 } }]];
       await ev(submit);
       check("a room that answers hides the form and plays", !!(await until("document.getElementById('player').open && document.getElementById('together-join').hidden", 8000)));
+      // The control for "stops following" below: a followed room is seen asking.
+      const asked = "performance.getEntriesByType('resource').filter(e => /\\/together\\/QZQZ$/.test(e.name)).length";
+      await ev("performance.clearResourceTimings()");
+      check("a joined room keeps asking where the host is", !!(await until(asked, 12000)));
       await ev("document.getElementById('player-close').click()");
       const rejoin = await until("[...document.querySelectorAll('#view-together button')].some(b => b.textContent === 'Rejoin' && !b.hidden && b.getBoundingClientRect().width > 0)", 8000);
       await shot("room-left");
@@ -374,8 +378,15 @@ try {
       check("leaving while the film is still loading offers Rejoin", !!(await until("(() => { const b = document.getElementById('together-rejoin'); return !b.hidden && b.getBoundingClientRect().width > 0; })()", 5000)));
       await ev("performance.clearResourceTimings()");
       await sleep(5000);     // a room still followed asks again within this
-      polls = await ev("performance.getEntriesByType('resource').filter(e => /\\/together\\/QZQZ$/.test(e.name)).length");
+      polls = await ev(asked);
       check("…and stops following the room", polls === 0, `${polls} polls`);
+      // Gone to another page while the room is still answering: nothing opens.
+      await open("#/together", { rules: [[/\/together\/QZQZ$/, { delay: 1500, json: { filmID: "his_girl_friday", position: 0, atServerTime: Date.now() / 1000, rate: 1, paused: true, generation: 1, serverTime: Date.now() / 1000 } }]] });
+      await ev(submit);
+      await sleep(300);
+      await go("#/library");
+      await sleep(4000);
+      check("leaving the page while joining opens no player", !(await open_("player")));
     },
     async player() {
       await open("#/library");
@@ -488,10 +499,13 @@ try {
     async phone() {
       await open("#/browse", { width: 375 });
       const lost = [];
+      let last = "";
       for (const type of ["", "feature-film", "tv-series", "silent-film", "documentary", "commercial"]) {
         await go(type ? `#/browse?type=${type}` : "#/browse");
         // The chip row is brought round after the page's cross-fade, however long that takes.
-        await until(`document.querySelector('#browse-type-chips [aria-pressed=true]')?.textContent && ${inView("#browse-type-chips [aria-pressed=true]")}`, 5000);
+        const pressed = "document.querySelector('#browse-type-chips [aria-pressed=true]')?.textContent";
+        await until(`(${pressed} || ${JSON.stringify(last)}) !== ${JSON.stringify(last)} && ${inView("#browse-type-chips [aria-pressed=true]")}`, 5000);
+        last = await ev(pressed);
         for (const [what, sel] of [["chip", "#browse-type-chips [aria-pressed=true]"], ["count", "#browse-count"], ["Collections", "#view-browse a[href='#/collections']"]]) {
           if (!(await ev(inView(sel)))) lost.push(`${type || "all"}:${what}`);
         }
