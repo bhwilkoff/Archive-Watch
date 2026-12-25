@@ -63,7 +63,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -92,6 +91,7 @@ import app.archivewatch.android.ui.BackdropImage
 import app.archivewatch.android.ui.EmptyState
 import app.archivewatch.android.ui.LoadingBox
 import app.archivewatch.android.ui.Nav
+import app.archivewatch.android.ui.Tab
 import app.archivewatch.android.ui.PosterImage
 import app.archivewatch.android.ui.Route
 import app.archivewatch.android.ui.SectionHeader
@@ -110,8 +110,7 @@ fun DetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
 
-    var retry by remember { mutableIntStateOf(0) }
-    val item by produceState<CatalogItem?>(null, archiveID, dbVersion, retry) {
+    val item by produceState<CatalogItem?>(null, archiveID, dbVersion) {
         value = container.catalog.db?.item(archiveID)
     }
     val related by produceState<List<CatalogItem>>(emptyList(), item) {
@@ -137,14 +136,16 @@ fun DetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
         // that isn't in the catalog (e.g. a stale share link to an archive
         // copy the IMDb dedup dropped) — without a timeout that second case
         // spins forever. Same pattern as SeriesDetailScreen.
-        val failed by produceState(false, archiveID, dbVersion, retry) {
+        val failed by produceState(false, archiveID, dbVersion) {
             kotlinx.coroutines.delay(8_000)
             value = true
         }
         if (failed) {
+            // Asking again cannot bring back a title the catalog does not hold.
             EmptyState(
-                "This title isn't in the catalog anymore — it may have moved. Try searching its name.",
-                onRetry = { retry++ },
+                "This title isn't in the catalog anymore. It may have moved.",
+                actionLabel = "Search",
+                onRetry = { nav.stack.clear(); nav.tab = Tab.Search },
             )
         } else LoadingBox()
         return
@@ -780,7 +781,7 @@ private fun VersionSheet(archiveID: String, ownURL: String?, onDone: () -> Unit)
         Column(Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) {
             Text("Choose Version", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(bottom = 8.dp))
             if (inRoom) Text(
-                "In a Watch Together room, the host chooses the copy.",
+                "In a Watch Together room, the host chooses the version.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 2.dp, bottom = 8.dp),

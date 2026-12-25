@@ -782,7 +782,10 @@ def copyright_siblings(items):
 def sibling_claim(it, siblings):
     """(bucket, archiveID) of the copy whose copyright claim this copy carries, or None."""
     claim = (siblings or {}).get(it.get("imdbID") or "")
-    if not claim:
+    # A title alone does not reach a copy two years under the age line: a 1931
+    # upload of Spooks must not take the public-domain Spooks of 1930 with it.
+    y = it.get("year")
+    if not claim and not (isinstance(y, int) and y < PD_BY_AGE - 1):
         src = next((c for c in (siblings or {}).get(f"title:{film_key(it.get('title'))}", ())
                     if same_film(it, c)), None)
         claim = ("copyright_claim_evidence", src.get("archiveID")) if src else None

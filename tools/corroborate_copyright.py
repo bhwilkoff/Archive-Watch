@@ -31,7 +31,8 @@ Measured 2026-09-28 before shipping: 0 of 20 public-domain canon films
 matched source 1, and 3 of 3 known renewals did.
 
 Only titles the audit KEEPS and whose year is past the age line are checked
-(a pre-1930 "copyrighted" on Wikidata is stale: Rival Romeos, 1928). Results
+(a pre-1930 "copyrighted" on Wikidata is stale: Rival Romeos, 1928), and those
+one year below it, of print alone (renewal_below_line). Results
 ride on the catalog: `copyrightClaimEvidence` for a claim, `copyrightChecked`
 (date) for none, so a re-run skips what it checked within RECHECK_DAYS.
 A person can clear a wrong match in
@@ -155,6 +156,32 @@ def cce_renewal(title, year, minutes=None, kind=None):
                            + (f", {r['s']}" if r.get("s") else ""),
                     "claimant": r.get("c", ""), "year": term_year(r)}
     return None
+
+
+def whole_title(t):
+    """norm_title without its cuts: "Murder!" is not "Murder by the Clock"."""
+    t = re.sub(r"^(the|a|an)\s+", "", (t or "").lower().replace("&", " and "))
+    return re.sub(r"[^a-z0-9]", "", t)
+
+
+def renewal_below_line(it, age_line):
+    """The claim on a title dated one year below the age line, which is free by age
+    unless its entry dates it on the line: an upload of Spooks dated 1931 is the
+    film registered in 1932 (Decision 202). The bar is higher than at the line.
+    The whole title must match, and a same-titled entry below the line settles it
+    as free, which is where a person records an earlier title-card notice."""
+    y, title = film_year(it), it.get("title") or ""
+    cce_renewal("", None)
+    rows = [r for r in _CCE.get(norm_title(title), [])
+            if not r.get("s") and abs(r["y"] - y) <= 1
+            and whole_title(r["t"]) == whole_title(title)
+            and same_length(r.get("rl"), _minutes(it), it.get("contentType"))]
+    if not rows or any(term_year(r) < age_line for r in rows):
+        return None
+    r = rows[0]
+    return {"source": f"https://archive.org/details/{r['vol']}",
+            "via": f"Catalog of Copyright Entries: {cited(r)} ({r['y']})",
+            "claimant": r.get("c", ""), "year": term_year(r)}
 
 
 def cited(row):
@@ -498,12 +525,13 @@ def targets(items, today):
                 it.get("excluded") and it.get("rightsAudit") not in YEARLESS_HIDES):
             continue
         y = film_year(it)
-        if not isinstance(y, int) or y < AR.PD_BY_AGE:
+        if not isinstance(y, int) or y < AR.PD_BY_AGE - 1:
             continue
         b = AR.bucket(it)[0]
         cl = set(it.get("collections") or [])
         prelinger_only = b == "safe_gov" and not (cl & (AR.GOV - AR.CURATED_PD))
-        if b not in CHECKED_BUCKETS and not prelinger_only:
+        below_line = y < AR.PD_BY_AGE and b == "safe_pd_age"
+        if b not in CHECKED_BUCKETS and not prelinger_only and not below_line:
             continue
         seen = it.get("copyrightChecked")
         if seen and BLIND_FROM <= seen <= BLIND_TO:
@@ -557,8 +585,11 @@ def main():
                          sorted({it["archiveID"] for it in todo}))
     usco_todo = []
     for it in todo:
-        e = wd.get(("item", it.get("wikidataQID"))) or wd.get(("ia", it["archiveID"]))
-        printed = None if e or film_year(it) > PRINTED_LAST_YEAR else cce_renewal_any(it)
+        below = film_year(it) < AR.PD_BY_AGE
+        # A Wikidata claim carries no year, so it says nothing below the line.
+        e = None if below else wd.get(("item", it.get("wikidataQID"))) or wd.get(("ia", it["archiveID"]))
+        printed = None if e or film_year(it) > PRINTED_LAST_YEAR else \
+            renewal_below_line(it, AR.PD_BY_AGE) if below else cce_renewal_any(it)
         if e:
             it["copyrightClaimEvidence"] = {**e, "at": now}
             n_wd += 1

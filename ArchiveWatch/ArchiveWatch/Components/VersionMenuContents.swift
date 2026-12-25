@@ -12,7 +12,7 @@ struct VersionMenuContents: View {
 
     var body: some View {
         if StudioRoomCopy.isActive(for: archiveID) {
-            Text("In a Watch Together room, the host chooses the copy.")
+            Text("In a Watch Together room, the host chooses the version.")
         } else if versions.isEmpty {
             Text(loading ? "Loading…" : "No other versions")
         } else {

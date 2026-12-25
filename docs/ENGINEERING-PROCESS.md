@@ -66,7 +66,6 @@ Recent examples, with their controls:
 
 ```
 test_pulse_collect      55 cases  — 7 fail with relevant() stubbed to True
-test_pulse_charts       31 cases  — 1-2 fail per broken encoding
 test_sw_bypass           9 cases  — 2 fail with the /pulse bypass removed
 UniqueByTest              5 cases  — 3 fail with uniqueBy stubbed to `this`
 CatalogCorruptionTest     6 cases  — 4 fail matching the bare word "corrupt"

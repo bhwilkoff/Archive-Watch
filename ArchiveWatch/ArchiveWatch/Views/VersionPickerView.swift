@@ -30,7 +30,7 @@ struct VersionPickerView: View {
                 // paragraph explained the control, claimed "more than one
                 // transfer" over a single copy, and was cut to one line.
                 if !isLoading, versions.count == 1 {
-                    Text("This is the only copy on the Internet Archive.")
+                    Text("This is the only version on the Internet Archive.")
                         .scaledFont(TVType.meta)
                         .foregroundStyle(.white.opacity(0.65))
                         .fixedSize(horizontal: false, vertical: true)

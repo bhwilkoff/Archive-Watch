@@ -28,6 +28,8 @@ window.AWCloudKitSync = (() => {
   let lastSync = 0;
   let lastError = null;
   let syncing = false;
+  // The page says this; the technical message goes to the console.
+  const UNREACHED = "Couldn't reach Apple. Sync is unavailable.";
 
   const configured = () => !!TOKEN;
   // Storage can refuse outright (blocked site data); sync then stays off.
@@ -186,7 +188,7 @@ window.AWCloudKitSync = (() => {
 
   async function syncNow() {
     if (!configured() || !DB || syncing) return;
-    const c = await setup().catch(e => { lastError = e.message; render(); return null; });
+    const c = await setup().catch(e => { console.warn('[cksync]', e); lastError = UNREACHED; render(); return null; });
     if (!c) return;
     syncing = true;
     try {
@@ -209,7 +211,7 @@ window.AWCloudKitSync = (() => {
       render();
       window.dispatchEvent(new CustomEvent('aw-sync-done'));
     } catch (e) {
-      lastError = 'iCloud sync failed: ' + (e.message || e);
+      lastError = UNREACHED;
       render();
       console.warn('[cksync]', e);
     } finally {
@@ -239,7 +241,12 @@ window.AWCloudKitSync = (() => {
       const err = document.createElement('span');
       err.className = 'sync-error';
       err.textContent = ' ' + lastError;
-      ui.append(err);
+      const again = document.createElement('button');
+      again.type = 'button';
+      again.className = 'sync-out';
+      again.textContent = 'Try Again';
+      again.onclick = retry;
+      ui.append(err, again);
     }
   }
 
@@ -253,7 +260,14 @@ window.AWCloudKitSync = (() => {
       c.setUpAuth().then(user => { if (user) syncNow(); });
       c.whenUserSignsIn().then(() => syncNow());
       c.whenUserSignsOut().then(() => { flag('remove'); lastSync = 0; render(); });
-    }).catch(e => { lastError = e.message; render(); });
+    }).catch(e => { console.warn('[cksync]', e); activated = false; lastError = UNREACHED; render(); });
+  }
+
+  async function retry() {
+    lastError = null;
+    render();
+    activate();
+    if (flag('get')) await syncNow();
   }
 
   return {

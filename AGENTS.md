@@ -27,7 +27,7 @@ macOS, Android phone + Google TV, Fire TV, Roku, and the web at
 archivewatch.org** (Decisions 028/047), with webOS/Tizen packages built
 and unsubmitted. One catalog, one data plane (`docs/CATALOG-CONTRACT.md`),
 native UI per platform — feature parity, not design consistency
-(`PARITY.md`). Ship state lives in Pulse (`archivewatch.org/pulse/`),
+(`PARITY.md`). Ship state lives on the fleet page (`fleet.humanshaped.org/#/app/archive-watch`),
 not in any doc.
 
 ## Repo map
@@ -42,7 +42,7 @@ android/                              ← Kotlin + Compose M3; flavors `google` 
 roku/                                 ← BrightScript / SceneGraph channel 881015
 index.html watch.js sw.js tv.js       ← web PWA viewer (site root); TV layer for webOS/Tizen
 curate/                               ← the editorial dashboard (featured.json)
-pulse/                                ← the analytics console (reads ops/pulse.json)
+pulse/                                ← forwards to the fleet page, which reads ops/pulse.json
 tools/                                ← ~300 Python/JS pipeline, audit, submission + test scripts
 .github/workflows/                    ← ~48 workflows: catalog enrichment crons, publish-db,
                                          deploy-pages, store builds/submits, pulse, social

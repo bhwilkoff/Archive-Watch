@@ -1,5 +1,5 @@
 {
- "_how": "Renewals read by a person in the printed entry itself, which this file records so the build does not rest on the OCR parser alone; tools/fetch_cce_renewals.py never writes it. Same fields as cce_renewals.json, plus 'printed' (the entry's title where the upload's differs), 'tmdb' (the film, where TMDb dates its release the year after the entry) and 'term' (the year the 95-year term runs from, where the entry's notice or a foreign first release is earlier than its date). The first nine (1931) were read on the page image on 2026-12-24; Lawyer's Secret is printed 'P224162', a broken R. The rest were confirmed on 2026-12-24 by title, year and claimant: read in the volume's text, and on the page image wherever that text damaged the date or the number. Chinatown Squad's number is broken on the page (R?06311). Arrowsmith, Dr. Jekyll and Mr. Hyde, and Mata Hari are 1932 entries (16, 5, and 14 January), read on the page images of the 1959 renewal volume and the 1912-1939 cumulative catalog: they are held through 2027.",
+ "_how": "Renewals read by a person in the printed entry itself, which this file records so the build does not rest on the OCR parser alone; tools/fetch_cce_renewals.py never writes it. Same fields as cce_renewals.json, plus 'printed' (the entry's title where the upload's differs), 'tmdb' (the film, where TMDb dates its release the year after the entry) and 'term' (the year the 95-year term runs from, where the entry's notice or a foreign first release is earlier than its date). The first nine (1931) were read on the page image on 2026-12-24; Lawyer's Secret is printed 'P224162', a broken R. The rest were confirmed on 2026-12-24 by title, year and claimant: read in the volume's text, and on the page image wherever that text damaged the date or the number. Chinatown Squad's number is broken on the page (R?06311). The last eleven rows are releases the uploads date 1930 and the entries 1931: each title card was read on the upload itself on 2026-12-24, and MCMXXX gives 'term' 1930 (Flying Fists' print crops the line; it carries the same Celebrity Productions card as Fiddlesticks). Arrowsmith, Dr. Jekyll and Mr. Hyde, and Mata Hari are 1932 entries (16, 5, and 14 January), read on the page images of the 1959 renewal volume and the 1912-1939 cumulative catalog: they are held through 2027.",
  "rows": [
   {
    "t": "A CONNECTICUT YANKEE",
@@ -1782,6 +1782,116 @@
    "vol": "catalogofcopyrig3131213li",
    "rl": 10,
    "tmdb": 35545
+  },
+  {
+   "t": "THE ROYAL FAMILY OF BROADWAY",
+   "tmdb": 104209,
+   "y": 1931,
+   "reg": "L1941",
+   "r": "R224165",
+   "c": "Emka, Ltd. (PWH)",
+   "vol": "catalogofcopyrig3121213li",
+   "rl": 9
+  },
+  {
+   "t": "LAUGHING GRAVY",
+   "tmdb": 50830,
+   "y": 1931,
+   "reg": "L2141",
+   "r": "R221671",
+   "c": "Hal Roach Studios (PWH)",
+   "vol": "catalogofcopyrig3121213li",
+   "rl": 2
+  },
+  {
+   "t": "THE DEVIL TO PAY",
+   "y": 1931,
+   "reg": "L1888",
+   "r": "R210554",
+   "c": "Howard Productions, Inc. (PCW)",
+   "vol": "catalogofcopyrig3121213li",
+   "rl": 8,
+   "term": 1930
+  },
+  {
+   "t": "THE DEVIL TO PAY",
+   "y": 1931,
+   "reg": "L1888",
+   "r": "R210555",
+   "c": "Howard Productions, Inc. (PWH)",
+   "vol": "catalogofcopyrig3121213li",
+   "rl": 8,
+   "term": 1930
+  },
+  {
+   "t": "PLAYFUL PAN",
+   "y": 1931,
+   "reg": "M2191",
+   "r": "R225427",
+   "c": "Walt Disney Productions (PWH)",
+   "vol": "catalogofcopyrig3121213li",
+   "rl": 1,
+   "term": 1930
+  },
+  {
+   "t": "THE DEVIL'S CABARET",
+   "y": 1931,
+   "reg": "M2561",
+   "r": "R210202",
+   "c": "Loew's, Inc. (PWH)",
+   "vol": "catalogofcopyrig3121213li",
+   "rl": 2,
+   "term": 1930
+  },
+  {
+   "t": "THE BIG DOG HOUSE",
+   "y": 1931,
+   "reg": "L1895",
+   "r": "R207792",
+   "c": "Loew's, Inc.",
+   "vol": "catalogofcopyrig3121213li",
+   "rl": 2,
+   "term": 1930
+  },
+  {
+   "t": "FIDDLESTICKS",
+   "y": 1931,
+   "reg": "M2470",
+   "r": "R233745",
+   "c": "Exclusive Pictures Corp. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "rl": 1,
+   "term": 1930
+  },
+  {
+   "t": "THE VILLAGE BARBER",
+   "y": 1931,
+   "reg": "M2477",
+   "r": "R233743",
+   "c": "Exclusive Pictures Corp. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "rl": 1,
+   "term": 1930
+  },
+  {
+   "t": "THE CUCKOO MURDER CASE",
+   "y": 1931,
+   "reg": "M2476",
+   "r": "R233744",
+   "c": "Exclusive Pictures Corp. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "rl": 1,
+   "term": 1930
+  },
+  {
+   "t": "FLYING FISTS",
+   "y": 1931,
+   "reg": "M2469",
+   "r": "R233746",
+   "c": "Exclusive Pictures Corp. (PWH)",
+   "vol": "catalogofcopyrig3131213li",
+   "rl": 1,
+   "term": 1930
   }
  ]
 }

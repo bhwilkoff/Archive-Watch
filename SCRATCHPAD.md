@@ -28,8 +28,8 @@ workflows audited daily by `workflow-health.yml`; their discipline is
 Decisions 057/066/089/093/094/107. `catalog.json` + `catalog.sqlite` live
 on a GitHub Release, never in git.
 
-**Reading how it is doing**: <https://archivewatch.org/pulse/> — seven
-audience views, every store read by the route it actually offers, refreshed
+**Reading how it is doing**: <https://fleet.humanshaped.org/#/app/archive-watch>,
+ every store read by the route it actually offers, refreshed
 daily ~07:00 MT — cron 08:17 UTC, because GitHub runs this repo's schedules 4–5 h late (Decisions 108/109/123, `docs/PULSE-ANALYTICS.md`). The
 social program posts daily to five platforms (`docs/SOCIAL-PROGRAM.md`,
 Decision 120).
@@ -789,7 +789,7 @@ keep serving it.
   48 sampled reports. TV only; most of the window is builds 69 to 73.
 - Play's 28-day rate fell from 1.58% (Dec 17) to 1.25% (Dec 23); build 74 reads 0.63%, build 75 too little data.
 - Fixed, ships with the next Android version: TV Home no longer recomposes whole on each remote step
-  (Decision 202). Fixed now: Pulse names a cluster from the main thread and publishes the rate per build.
+  (Decision 204). Fixed now: Pulse names a cluster from the main thread and publishes the rate per build.
 - Open: the largest cluster's main thread is idle. Catalog download and inflate can still run under a viewer
   (in 4 sampled reports, all build 73). `pairip` license check (1 report) is Play's automatic protection.
 

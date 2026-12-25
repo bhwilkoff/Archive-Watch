@@ -193,7 +193,9 @@ const Data = new Function('TV_TYPES', 'API', 'shuffle', `return ${objectText(src
   check(c1 === null && Array.isArray(c2) && c2.length === 1,
     'collection titles that failed are asked for again (and the view can say so)');
   const errEl = { hidden: true, textContent: '' };
-  new Function('$', `return ${objectText(src, 'Collections')};`)(() => errEl).failed('collections-error', null);
+  const showFailure = (el, sentence) => { el.textContent = sentence; el.hidden = false; };
+  new Function('$', 'showFailure', `return ${objectText(src, 'Collections')};`)(() => errEl, showFailure)
+    .failed('collections-error', null);
   check(errEl.hidden === false && /couldn't load/.test(errEl.textContent), 'a failure is a visible line');
 }
 
@@ -229,13 +231,13 @@ const Data = new Function('TV_TYPES', 'API', 'shuffle', `return ${objectText(src
   try { await Item.render('kept'); } catch (e) { drew = e === marker; }
   check(drew, 'control: a served id renders its Detail');
 
-  const Series = new Function('Data', 'location', '$', 'fetch', 'PAGES_ROOT', 'wireArt',
+  const Series = new Function('Data', 'location', '$', 'fetch', 'PAGES_ROOT', 'wireArt', 'showFailure',
     `return ${objectText(src, 'SeriesView')};`);
   const els = {};
   const $ = id => (els[id] ||= { hidden: false, textContent: '', removeAttribute() {}, replaceChildren() {} });
   let fetched = 0;
   const sv = Series({ byID: new Map(), episodes: [['ep1', 'served-show']], episodesReady: Promise.resolve() },
-    {}, $, async () => { fetched++; throw new Error('offline'); }, new URL('https://archivewatch.org/'), () => {});
+    {}, $, async () => { fetched++; throw new Error('offline'); }, new URL('https://archivewatch.org/'), () => {}, () => {});
   await sv.render('unknown-show');
   check(els['series-title'].textContent === 'Not in Archive Watch' && fetched === 0 && els['series-share'].hidden,
     'a series with no card and no served episodes is not drawn from its spine');

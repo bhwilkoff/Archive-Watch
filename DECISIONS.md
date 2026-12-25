@@ -721,7 +721,25 @@ is never asked.
 
 ---
 
-## 202 — On a TV, what focus changes is read only where it is drawn, and an ANR is judged from the main thread
+## 203 — A title one year below the age line is asked too, and a title card's earlier year wins
+*Date: 2026-12-24*
+
+`corroborate_copyright` also asks titles dated one year below the age line (`renewal_below_line`), of print alone. One is
+held only when its whole title matches an entry on or after the line, the running time fits, and no same-titled entry
+reads earlier. A title-only copy match no longer reaches an upload two
+years under the line, so that upload's claim cannot take the 1930 film of the same name. The Royal Family of Broadway and Laughing Gravy (dated 1930, title cards MCMXXXI) are held through 2026.
+Nine more dated 1930 stay: registered in 1931, but released in 1930 with MCMXXX cards (Flying Fists' print crops the
+line; it has Fiddlesticks' card). Murder! is Hitchcock's, registered in 1930; its match was Murder by the Clock.
+
+**Why**: an upload's year is often one early, so after January 1 a 1931 upload of a 1932 registration was never asked.
+A registration date alone would have hidden public-domain films: a notice that gives an earlier year starts the term.
+
+**How to apply**: when an entry holds a film whose title card reads earlier, add its row to
+`cce_renewals_by_hand.json` with `term`. Read the card on the upload itself.
+
+---
+
+## 204 — On a TV, what focus changes is read only where it is drawn, and an ANR is judged from the main thread
 *Date: 2026-12-24*
 
 Android's ANRs are on televisions: phones recorded none in 28 days, and the sampled devices are mostly 2 GB boxes.
@@ -737,4 +755,3 @@ ANRs whose main thread was idle. The biggest cluster's main thread is idle, so i
 - Measure a TV focus change on the box: hold the D-pad (`/system/bin/hid`) on a compiled release build and compare
   `dumpsys gfxinfo` before and after.
 - A fix is judged by `userPerceivedAnrRateByBuild` for the build that carries it, against 0.47%.
-

@@ -32,6 +32,8 @@ window.AWDriveSync = (() => {
   let tokenClient = null;
   let lastSync = 0;
   let lastError = null;
+  // The page says this; the technical message goes to the console.
+  const UNREACHED = "Couldn't sync with Google Drive.";
   let pendingResolve = null;
   let ui = null;
 
@@ -67,7 +69,8 @@ window.AWDriveSync = (() => {
         lastError = e?.type === 'popup_failed_to_open'
           ? 'Your browser blocked the Google sign-in window — allow pop-ups for this site and try again.'
           : e?.type === 'popup_closed' ? 'Google sign-in was closed before finishing.'
-          : ('Google sign-in failed: ' + (e?.message || e?.type || 'unknown'));
+          : UNREACHED;
+        if (lastError === UNREACHED) console.warn('[sync] sign-in', e);
         render();
         pendingResolve?.(null); pendingResolve = null;
       },
@@ -80,7 +83,8 @@ window.AWDriveSync = (() => {
           lastError = null;
           flag('set', '1');
         } else if (resp.error) {
-          lastError = 'Google sign-in failed: ' + resp.error;
+          console.warn('[sync] sign-in', resp.error);
+          lastError = UNREACHED;
         }
         pendingResolve = null;
         resolve(resp.access_token || null);
@@ -302,7 +306,7 @@ window.AWDriveSync = (() => {
       if (e.message === 'auth') { token = null; }
       // Never "Synced" over a sync that did not finish.
       lastSync = 0;
-      lastError = e.message === 'auth' ? 'Google Drive access expired — sign in again.' : ('Sync failed: ' + e.message);
+      lastError = e.message === 'auth' ? 'Google Drive access expired — sign in again.' : UNREACHED;
       render();
       console.warn('[sync]', e);
     } finally {
@@ -378,7 +382,12 @@ window.AWDriveSync = (() => {
       const err = document.createElement('span');
       err.className = 'sync-error';
       err.textContent = ' ' + lastError;
-      ui.append(err);
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'sync-out';
+      retry.textContent = 'Try Again';
+      retry.onclick = () => { lastError = null; syncNow(true); };
+      ui.append(err, retry);
     }
   }
 
