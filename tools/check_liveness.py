@@ -249,10 +249,13 @@ def apply_file_runtime(it, tally):
     because it is what the user actually watches.
     """
     fl = it.pop("_fileRuntime", None)
-    if not fl or fl < 60:
+    cur = it.get("runtimeSeconds") or 0
+    # Under a minute the file may only fill a missing length, never overrule one.
+    # A film with no length gets an hour-scale slot on a channel: a 56-second
+    # commercial stood for 50 minutes (issue 7).
+    if not fl or (fl < 60 and cur > 0):
         return
     it["fileRuntimeSeconds"] = fl
-    cur = it.get("runtimeSeconds") or 0
     if cur <= 0:
         it["runtimeSeconds"] = fl
         it["runtimeSource"] = "archive_file"

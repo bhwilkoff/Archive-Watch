@@ -783,6 +783,16 @@ keep serving it.
 
 ## Session Log
 
+### 2026-12-25 — Viewer reports 7 and 8
+
+- Asked: find what is wrong with Roku reports 7 (Coke_Commercial) and 8 (TheManFromSnowyRiver_201708) and fix
+  the cause for every title.
+- 8: the upload is the 1982 film, matched by title to the lost 1920 one. Hidden, with 120 other modern or wrong
+  uploads; 4 re-dated; title matches now need a stated year (Decision 205). The 30-minute stop was not reproduced.
+- 7: the file plays to its end on Roku 1.0.77 (Kitchen 2 XD). It had no runtime, so its channel slot was 50
+  minutes and a late join finished at once. Fixed in the pool builder. Which of these the viewer met is unknown.
+- Open: neither issue has a reply. Silent-era uploads matched by other routes were judged by one frame each.
+
 ### 2026-12-24 — Android TV ANRs
 
 - Asked: find the real causes of the 1.3% user-perceived ANR rate and fix them. Data: Play's 35 ANR clusters,
@@ -792,15 +802,5 @@ keep serving it.
   (Decision 204). Fixed now: Pulse names a cluster from the main thread and publishes the rate per build.
 - Open: the largest cluster's main thread is idle. Catalog download and inflate can still run under a viewer
   (in 4 sampled reports, all build 73). `pairip` license check (1 report) is Play's automatic protection.
-
-### 2026-12-24 — A page for the films arriving January 1
-
-- Owner: *"make an archive Watch Page on the site that highlights all of the incoming movies and lets you click through
-  them to see their details with messaging that the movies will come available on the first"*.
-- `archivewatch.org/1931/`: 432 films, each with a page, searchable there and in the viewer's Search. 50 have a copy
-  both playback checks have passed; nothing links to a copy before January 1 (WEB-DESIGN §3.2b, Decision 200).
-- The age line in the pipeline turned over on UTC, which would have opened 1931 on the evening of December 31. It
-  follows US time now, and `publish-db` and `discover-content` each run once just after midnight Pacific on January 1.
-- **On January 1**: check that `/1931/frankenstein/` has Watch now and that it plays.
 
 Older entries: `docs/SESSION-LOG.md` (verbatim, back to 2026-04-17).

@@ -755,3 +755,21 @@ ANRs whose main thread was idle. The biggest cluster's main thread is idle, so i
 - Measure a TV focus change on the box: hold the D-pad (`/system/bin/hid`) on a compiled release build and compare
   `dumpsys gfxinfo` before and after.
 - A fix is judged by `userPerceivedAnrRateByBuild` for the build that carries it, against 0.47%.
+
+---
+
+## 205 — An upload with no year of its own is not given a film's by its title, and a channel program has a length
+*Date: 2026-12-25*
+
+`resolve_title` refuses a candidate that states no year, in its `year` field or its title, when a year is asked. A
+program of unknown length is not put on a channel, and the file's own length fills a missing runtime however short.
+121 visible uploads found modern or another film were added to `false_dates.json`, 4 re-dated.
+
+**Why**: viewer reports. Issue 8's "Man from Snowy River (1920)" was the 1982 film, uploaded with no year. Looking at
+the pictures of the 130 visible uploads matched that way showed most were something else, one of them Islamic State
+propaganda shown as a 1913 film. Issue 7's 56-second commercial stood on a channel for 50 minutes, and a Roku joining
+it late finished at once.
+
+**How to apply**:
+- An exact title is not an identity. A silent film uploaded with no year now waits for a source that names the file.
+- `early_date_watch.py` cannot see a match that explains the upload's name. Judge those by the picture.
