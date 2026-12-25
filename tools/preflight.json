@@ -41,7 +41,9 @@
       "paths": [
         "ArchiveWatch/**",
         "tools/**",
-        "shared/**"
+        "shared/**",
+        "topshelf.json",
+        "android/app/src/test/java/app/archivewatch/android/data/TitleOrderTest.kt"
       ],
       "needs": [
         "mac",
@@ -59,7 +61,11 @@
         "*.css",
         "js/**",
         "tools/**",
-        "worker/**"
+        "worker/**",
+        "roku/components/QR.brs",
+        "channel-schedule.json",
+        "catalog-index.json",
+        "aliases.json"
       ],
       "needs": [
         "node",
@@ -74,7 +80,11 @@
       "workflow": "tests.yml",
       "paths": [
         "android/**",
-        "shared/**"
+        "shared/**",
+        "AppVersion.xcconfig",
+        "featured.json",
+        "ArchiveWatch/ArchiveWatch/seed.sqlite",
+        "ArchiveWatch/ArchiveWatch/collection_metadata.json"
       ],
       "needs": [
         "java",
