@@ -2267,7 +2267,7 @@ _COPYRIGHT_CLAIM = re.compile(
     r"|\brights are reserved (explicitly )?for\b", re.I)
 _LICENCE_GRANT = re.compile(
     r"creative ?commons|\bcc[- ]?(by|0|zero)\b|public domain mark|dedicated to the public domain|\bno known copyright\b"
-    r"|\b(is )?now (in the )?public domain\b|\b(is|are) in the public domain\b|copyright was not renewed|entered the public domain|\bpublic domain day\b", re.I)
+    r"|\b(is )?now (in the )?public domain\b|\b(is|are) in the public domain\b|copyright was not renewed|\bno renewal registration was filed\b|entered the public domain|\bpublic domain day\b", re.I)
 
 
 # A Wikipedia lead names its film and year: "The Twin Pawns is a 1919
