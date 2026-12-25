@@ -9745,6 +9745,68 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5276onkzp2s",
+   "platform": "bluesky",
+   "id": "Brzdac1921",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-19T19:03:38.591605+00:00",
+   "sampled": "2026-12-25T20:26:07.717164+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117814529080928397",
+   "platform": "mastodon",
+   "id": "Brzdac1921",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-19T19:03:38.591605+00:00",
+   "sampled": "2026-12-25T20:26:07.717164+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5gwl663sw2i",
+   "platform": "bluesky",
+   "id": "Why_Change_Your_Wife",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-24T20:34:17.885924+00:00",
+   "sampled": "2026-12-25T20:26:07.717164+00:00",
+   "metrics": {
+    "likes": 1,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117843196440585543",
+   "platform": "mastodon",
+   "id": "Why_Change_Your_Wife",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-24T20:34:17.885924+00:00",
+   "sampled": "2026-12-25T20:26:07.717164+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
   }
  ]
 }
