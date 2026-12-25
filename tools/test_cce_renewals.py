@@ -310,6 +310,61 @@ if C.tidy_claims(stored) != 1 or C.tidy_claims(stored) or \
         stored[0]["copyrightClaimEvidence"]["via"] != "Catalog of Copyright Entries: renewal R239387 (1932)":
     bad.append(f"a stored line is not tidied once: {stored[0]}")
 
+# A title one year below the age line is asked too, and held only when its printed
+# entry dates it on the line (Decision 203). An upload's year is often one early.
+C._CCE = None
+
+
+def run(uploads, age_line):
+    """What the check and then the audit do with these uploads: the hidden ids."""
+    keep = C.CATALOG, C.usco_search, C.wikidata_claims, C.office_answers_as_expected, A.PD_BY_AGE
+    with tempfile.TemporaryDirectory() as tmp:
+        C.CATALOG = Path(tmp) / "catalog.json"
+        C.CATALOG.write_text(json.dumps({"items": [
+            {"archiveID": i, "title": t, "year": y, "contentType": k, "fileRuntimeSeconds": m * 60, "runtimeSeconds": m * 60}
+            for i, t, y, k, m in uploads]}))
+        C.usco_search = lambda t: []
+        C.wikidata_claims = lambda q, i: {}
+        C.office_answers_as_expected = lambda: True
+        A.PD_BY_AGE = age_line
+        C.main()
+        items = json.loads(C.CATALOG.read_text())["items"]
+        siblings = A.copyright_siblings(items)   # as --apply judges them
+        hidden = {i["archiveID"] for i in items if A.bucket_in(i, siblings)[1] == "hide"}
+    C.CATALOG, C.usco_search, C.wikidata_claims, C.office_answers_as_expected, A.PD_BY_AGE = keep
+    return hidden
+
+
+# Dated 1930 on the upload, and their title cards read MCMXXXI.
+LATE = [("royal", "The Royal Family of Broadway", 1930, "feature-film", 80),
+        ("gravy", "Laughing Gravy", 1930, "short-film", 31)]
+# Registered in 1931, but the title card reads MCMXXX: public domain since 2026.
+# Murder! is Hitchcock's (registered 1930); the 1931 renewal is Murder by the Clock.
+FREE_1930 = [("pay", "The Devil to Pay!", 1930, "feature-film", 72),
+             ("fiddle", "Fiddlesticks", 1930, "animation", 6), ("pan", "Playful Pan", 1930, "animation", 7),
+             ("cabaret", "The Devil's Cabaret", 1930, "short-film", 16),
+             ("dogs", "The Big Dog House", 1930, "short-film", 16),
+             ("barber", "The Village Barber", 1930, "animation", 6),
+             ("cuckoo", "Cuckoo Murder Case", 1930, "animation", 7), ("fists", "Flying Fists", 1930, "animation", 6),
+             ("murder", "Murder!", 1930, "feature-film", 102)]
+got = run(LATE + FREE_1930, 2026 - 95)
+if got != {"royal", "gravy"}:
+    bad.append(f"1930 uploads, 2026: hidden {sorted(got)}, want ['gravy', 'royal']")
+if run(LATE, 2027 - 95):
+    bad.append("a 1931 film is still held after January 1, 2027")
+# Registered in 1932 and uploaded as 1931: still held after January 1, 2027.
+NEXT = [("sue", "Singapore Sue", 1931, "short-film", 9), ("rio", "Girl of the Rio", 1931, "feature-film", 68),
+        ("spooks", "Spooks", 1931, "animation", 8)]
+# Public domain that day: a 1931 film with its own 1931 renewal, and any 1930 upload.
+THEN_FREE = [("ranch", "Dude Ranch", 1931, "feature-film", 70), ("oswald", "Spooks", 1930, "animation", 6),
+             ("sue30", "Singapore Sue", 1930, "short-film", 9),
+             ("long", "Spooks", 1931, "feature-film", 70)]     # not the one-reel cartoon
+got = run(NEXT + THEN_FREE, 2027 - 95)
+if got != {"sue", "rio", "spooks"}:
+    bad.append(f"1931 uploads, 2027: hidden {sorted(got)}, want ['rio', 'spooks', 'sue']")
+if run(NEXT, 2028 - 95):
+    bad.append("a 1932 film is still held after January 1, 2028")
+
 for b in bad:
     print("FAIL", b)
 print(f"{'PASS' if not bad else 'FAIL'}: {len(RENEWED)} renewals, {len(CANON)} canon controls, {len(SEEN)} printed entries, "
