@@ -289,6 +289,21 @@ for i in ("65944-breakthrough-vwr", "campeon-a-la-fuerza-1950", "0812_County_Fai
     if i not in A.copyright_overrides():
         bad.append(f"a wrong match is not cleared: {i}")
 
+# An upload that wraps the film's name in its series, or sets a second-language name
+# beside it, is still that film: eleven renewed 1931 films played on that (2026-12-25).
+def named(title, year, minutes):
+    return C.cce_renewal_any({"title": title, "year": year, "runtimeMinutes": minutes, "contentType": None})
+for t, y, mins in (("Betty Boop: Bimbo's Express", 1931, 6), ("Betty Boop in Kitty From Kansas City", 1931, 7),
+                   ('Fleischer Screen Song "That Old Gang of Mine"', 1931, 7),
+                   ("City Streets - Las calles de la ciudad", 1931, 81), ("The Guilty - John Reinhardt", 1947, 70)):
+    if not named(t, y, mins):
+        bad.append(f"renewed film not seen inside its upload's title: {t}")
+for t, y, mins in (("The Hurricane Express - The Wrecker", 1932, 29),       # a chapter; the renewal is a feature
+                   ("The Life of Riley - Babs and Simon Step Out", 1949, 22),   # television; the renewal is the film
+                   ("City Streets - Las calles de la ciudad", 1931, None)):     # no length to judge by
+    if named(t, y, mins):
+        bad.append(f"wrong renewal read inside a title: {t}")
+
 # A claim stored before evidence carried a year prints it in `via`. It may hold
 # longer than the upload's year, never shorter: singapore-sue-1931 is (1932).
 for entry_year, upload_year, age_line, hidden in ((1932, 1931, 2027 - 95, True), (1932, 1931, 2028 - 95, False),

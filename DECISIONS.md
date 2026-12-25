@@ -755,3 +755,22 @@ ANRs whose main thread was idle. The biggest cluster's main thread is idle, so i
 - Measure a TV focus change on the box: hold the D-pad (`/system/bin/hid`) on a compiled release build and compare
   `dumpsys gfxinfo` before and after.
 - A fix is judged by `userPerceivedAnrRateByBuild` for the build that carries it, against 0.47%.
+
+---
+
+## 205 — A film can be added before its January 1, hidden until then, and a name inside a series title is asked too
+*Date: 2026-12-25*
+
+A discovery candidate with `heldForYear` is a film identified on the upload itself: its title card, its length, and its
+year. `ingest_candidates` takes its name, year, and `file` from the candidate, not the uploader, and writes the item
+`excluded`. `audit_rights --apply` keeps it hidden while that year is under copyright and shows it on the January 1 after.
+`corroborate_copyright` also reads a film's name inside a cartoon series title ("Betty Boop: Bimbo's Express") or beside a
+second name after a dash ("City Streets - Las calles de la ciudad"), when the file is as long as the whole film.
+
+**Why**: "no claim found" shows a title (Decision 151), and a foreign film's restored copyright leaves no renewal to find
+(Decision 156), so a 1931 film added in December would have played at once. Waiting for January 1 to add it leaves no
+time to check the copy. The second rule: eleven renewed 1931 films were playing because their uploads' titles carry more
+than the film's name. Across the catalog it finds 57, all read and right.
+
+**How to apply**: for the next class, queue checked copies with `heldForYear` set to that year. A colorized copy, a copy
+with a new score, a trailer, or a film whose own entry gives a later year is never queued.
