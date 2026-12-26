@@ -82,7 +82,7 @@ echo "Building Android $VN (versionCode $VC) …"
 
 # GOOGLE flavor — Play is this flavor's store. The amazon flavor is the
 # GMS-free Fire TV build and must never be uploaded here (Decision 047 §6.6).
-tools/with_signing.sh sh -c 'cd android && ./gradlew --quiet bundleGoogleRelease'
+python3 tools/devlease.py build -- tools/with_signing.sh sh -c 'cd android && ./gradlew --quiet bundleGoogleRelease'
 AAB="android/app/build/outputs/bundle/googleRelease/app-google-release.aab"
 [ -f "$AAB" ] || { echo "AAB not produced at $AAB"; exit 1; }
 echo "signed AAB: $AAB ($(du -h "$AAB" | cut -f1))"
@@ -138,7 +138,7 @@ PY
     exit 1
   fi
   echo "Smoke-testing the RELEASE build on $SMOKE_SERIAL …"
-  tools/with_signing.sh sh -c 'cd android && ./gradlew --quiet assembleGoogleRelease'
+  python3 tools/devlease.py build -- tools/with_signing.sh sh -c 'cd android && ./gradlew --quiet assembleGoogleRelease'
   APK="android/app/build/outputs/apk/google/release/app-google-release.apk"
   [ -f "$APK" ] || { echo "release APK not produced at $APK"; exit 1; }
   INSTALLED=""

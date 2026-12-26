@@ -82,7 +82,7 @@ rm -rf "$ARCH" build/export
 # Pass the API key to the ARCHIVE step too — on a fresh Xcode with no signed-in Apple ID,
 # -allowProvisioningUpdates needs it to create/download the signing cert + profile (the export
 # step needs it as well, below).
-xcodebuild -project ArchiveWatch/ArchiveWatch.xcodeproj -scheme "Archive Watch Mac" \
+python3 tools/devlease.py build --minutes 60 -- xcodebuild -project ArchiveWatch/ArchiveWatch.xcodeproj -scheme "Archive Watch Mac" \
   -configuration Release -destination 'generic/platform=macOS' \
   -archivePath "$ARCH" archive -allowProvisioningUpdates \
   -authenticationKeyID "$ASC_KEY_ID" \

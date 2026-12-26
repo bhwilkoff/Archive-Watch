@@ -71,7 +71,7 @@ EXPORT="build/${PLATFORM}-export"
 rm -rf "$ARCH" "$EXPORT"
 
 echo "[$PLATFORM] archiving…"
-xcodebuild -project ArchiveWatch/ArchiveWatch.xcodeproj -scheme "$SCHEME" \
+python3 tools/devlease.py build --minutes 60 -- xcodebuild -project ArchiveWatch/ArchiveWatch.xcodeproj -scheme "$SCHEME" \
   -configuration Release -destination "$DEST" -archivePath "$ARCH" archive \
   -allowProvisioningUpdates "${AUTH[@]}"
 

@@ -786,7 +786,7 @@ done
 # is not a pass — so the count is read out of the XML, never from "BUILD
 # SUCCESSFUL".
 printf '\n=== Kotlin studio suites\n'
-if (cd android && ./gradlew :app:testGoogleDebugUnitTest --rerun-tasks -q > "$SCRATCH/kotlin.log" 2>&1); then
+if python3 tools/devlease.py build -- ./android/gradlew -p android :app:testGoogleDebugUnitTest --rerun-tasks -q > "$SCRATCH/kotlin.log" 2>&1; then
   COUNTS="$SCRATCH/kotlin-counts"
   rm -f "$COUNTS"
   python3 - "$REPO/android/app/build/test-results/testGoogleDebugUnitTest" "$COUNTS" <<'KPY'

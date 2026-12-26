@@ -916,6 +916,8 @@ def heavy_turn(root):
         time.sleep(min(15, max(0, deadline - time.monotonic())))
     kept = dict(os.environ)
     os.environ.update(lease.child_env())    # a check that asks for the same lease finds it already held
+    if hasattr(lease, "build_env"):         # an app's older copy has no sizes
+        os.environ.update(lease.build_env())
     try:
         yield ""
     finally:

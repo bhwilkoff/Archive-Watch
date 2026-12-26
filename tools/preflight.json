@@ -107,7 +107,7 @@
       ],
       "heavy": true,
       "minutes": 40,
-      "run": "cd ArchiveWatch && for s in 'ArchiveWatch|generic/platform=iOS' 'ArchiveWatch|generic/platform=tvOS' 'Archive Watch Mac|generic/platform=macOS'; do xcodebuild build -project ArchiveWatch.xcodeproj -scheme \"${s%%|*}\" -destination \"${s#*|}\" CODE_SIGNING_ALLOWED=NO -quiet || exit 1; done"
+      "run": "cd ArchiveWatch && for s in 'ArchiveWatch|generic/platform=iOS' 'ArchiveWatch|generic/platform=tvOS' 'Archive Watch Mac|generic/platform=macOS'; do xcodebuild build ${MAC_BUILD_JOBS:+-jobs $MAC_BUILD_JOBS} -project ArchiveWatch.xcodeproj -scheme \"${s%%|*}\" -destination \"${s#*|}\" CODE_SIGNING_ALLOWED=NO -quiet || exit 1; done"
     }
   ],
   "github_only": {
