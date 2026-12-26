@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-25T18:01:20Z",
+  "updated_at": "2026-12-26T11:04:19Z",
   "description": "Public-domain film candidates discovered via Wikidata (P724 Internet Archive ID + P6216 public-domain flag), not yet in our catalogs. Drained by tools/ingest_candidates.py.",
   "stats": {
     "total": 77898,
     "new_this_run": 0,
-    "awaiting_ingest": 1010,
+    "awaiting_ingest": 1009,
     "with_archive_id": 69575
   },
   "candidates": [
