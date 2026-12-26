@@ -79,10 +79,22 @@ only "expires", hold() stops the run: two sessions on one device is the worse ou
 
     python3 tools/devlease.py              # who holds what
     python3 tools/devlease.py release-all  # release only OUR leases
+
+THE MAC ITSELF HAS LIMITS, and this file is the one place that knows them, because every
+repository, the fleet plugin's guards, and mac-runner already carry it. On December 25, 2026,
+builds nobody was counting took this Mac to a load of 220 with its swap full.
+
+    python3 tools/devlease.py machine              # what this Mac has left
+    python3 tools/devlease.py build -- COMMAND     # one local build: waits for room and for
+                                                   # mac-heavy, sized to this Mac, 30 minutes at most
+    build exits with the command's own code, 75 if the Mac stayed busy, 77 if time ran out.
 """
+import argparse
 import contextlib
 import json
 import os
+import re
+import shutil
 import signal
 import subprocess
 import sys
@@ -266,23 +278,90 @@ def renew(dev, ttl=DEFAULT_TTL):
     return True
 
 
-def mac_busy(max_load=None, min_free=15):
-    """Why this Mac should not be given heavy work now, or "".
+SLOT = "mac-heavy"          # one build at a time on this Mac, whatever repository it is for
+
+
+def shared_mac():
+    """A Mac somebody works on: never a CI machine. MAC_FACTS (the tests') stands in for one."""
+    return bool(os.environ.get("MAC_FACTS")) or (sys.platform == "darwin" and not os.environ.get("CI"))
+
+
+def measure():
+    """What this Mac has now. What cannot be read is left out, and then holds nothing back."""
+    if os.environ.get("MAC_FACTS"):
+        return json.loads(os.environ["MAC_FACTS"])
+    facts = {"cpus": os.cpu_count() or 1}
+    with contextlib.suppress(OSError):
+        facts["load"] = os.getloadavg()[0]
+    with contextlib.suppress(OSError):
+        facts["disk"] = shutil.disk_usage(Path.home()).free / 1e9
+    for key, command, pattern, unit in (
+            ("free", ["memory_pressure", "-Q"], r"free percentage:\s*(\d+)", 1),
+            ("ram", ["sysctl", "-n", "hw.memsize"], r"(\d+)", 2 ** 30),
+            ("swap", ["sysctl", "-n", "vm.swapusage"], r"used = ([\d.]+)M", 1024),
+            ("pressure", ["sysctl", "-n", "kern.memorystatus_vm_pressure_level"], r"(\d)", 1)):
+        with contextlib.suppress(OSError, subprocess.SubprocessError, TypeError, ValueError):
+            out = subprocess.run(command, capture_output=True, text=True, timeout=2).stdout
+            facts[key] = float(re.search(pattern, out)[1]) / unit
+    return facts
+
+
+def limits(facts, work="build"):
+    """The most load and swap, and the least memory (percent) and disk (GB), to start `work` with.
+    A build needs a core and up to 4 GB. An agent is light, so it is refused only when the Mac is
+    in trouble. macOS adds swap files as it goes, so swap is judged against memory, not its total."""
+    cpus, ram = facts.get("cpus") or 1, facts.get("ram") or 0
+    free = min(20, 400 / ram) if ram else 20
+    if work == "agent":
+        return {"load": 2 * cpus, "free": free / 2, "swap": ram, "disk": 5}
+    return {"load": float(os.environ.get("MAC_MAX_LOAD", cpus)), "free": free, "swap": 0.75 * ram, "disk": 20}
+
+
+def short_of(facts, work="build", max_load=None, min_free=None):
+    """What this Mac is short of for `work`, or ""."""
+    most = limits(facts, work)
+    most["load"] = most["load"] if max_load is None else max_load
+    most["free"] = most["free"] if min_free is None else min_free
+    if facts.get("load", 0) > most["load"]:
+        return f"load {facts['load']:.1f} is over {most['load']:g}"
+    if facts.get("pressure", 0) >= 4:
+        return "memory pressure is critical"
+    if facts.get("free", 100) < most["free"]:
+        return f"memory {facts['free']:.0f}% free is under {most['free']:.0f}%"
+    if most["swap"] and facts.get("swap", 0) > most["swap"]:
+        return f"swap holds {facts['swap']:.1f} GB, over {most['swap']:.1f} GB"
+    if facts.get("disk", 1e9) < most["disk"]:
+        return f"disk has {facts['disk']:.0f} GB free, under {most['disk']} GB"
+    return ""
+
+
+def mac_busy(max_load=None, min_free=None, work="build"):
+    """Why this Mac should not be given `work` now, or "".
 
     The owner works on it at the same time. Asked once, before the work starts:
     asked again later it would count our own load against us."""
-    if sys.platform != "darwin" or os.environ.get("CI"):
+    return short_of(measure(), work, max_load, min_free) if shared_mac() else ""
+
+
+def slot_holder():
+    """Who else is building on this Mac, or ""."""
+    held = read(SLOT)
+    return _refusal(held) if held and not _ours(held) else ""
+
+
+def described():
+    """One line: what this Mac has left, beside the limit for starting a build."""
+    if not shared_mac():
         return ""
-    limit = float(os.environ.get("MAC_MAX_LOAD", 8) if max_load is None else max_load)
-    now = os.getloadavg()[0]
-    if now > limit:
-        return f"load {now:.1f} is over {limit:g}"
-    try:
-        out = subprocess.run(["memory_pressure"], capture_output=True, text=True, timeout=10).stdout
-        free = int(out.split("free percentage:")[1].split("%")[0])
-    except (OSError, subprocess.SubprocessError, IndexError, ValueError):
-        return ""
-    return f"memory {free}% free is under {min_free}%" if free < min_free else ""
+    facts, holder = measure(), slot_holder()
+    most, why = limits(facts), short_of(facts)
+    bits = [f"load {facts['load']:.1f} of {most['load']:g}"] if "load" in facts else []
+    bits += [f"memory {facts['free']:.0f}% free (a build needs {most['free']:.0f}%)"] if "free" in facts else []
+    bits += [f"swap {facts['swap']:.1f} of {most['swap']:.1f} GB"] if "swap" in facts and most["swap"] else []
+    bits += [f"disk {facts['disk']:.0f} GB free"] if "disk" in facts else []
+    return (f"This Mac: {', '.join(bits) or 'not measured'}. "
+            + (f"No room for a build: {why}. " if why else "")
+            + (f"Building now: {holder}." if holder else "No build running."))
 
 
 def _stop_the_run():
@@ -360,6 +439,124 @@ def lease(dev, task="", ttl=DEFAULT_TTL, wait=0):
         yield
 
 
+# ---------------------------------------------------------------- one local build
+
+def processes():
+    """{pid: (parent, group, start time)}, without the ones that have already ended."""
+    out = subprocess.run(["ps", "-axo", "pid=,ppid=,pgid=,stat=,lstart="], capture_output=True, text=True,
+                         env={**os.environ, "LC_ALL": "C"}).stdout
+    rows = (line.split(None, 4) for line in out.splitlines())
+    return {int(r[0]): (int(r[1]), int(r[2]), r[4].strip()) for r in rows if len(r) == 5 and r[3][0] != "Z"}
+
+
+class Family:
+    """The job's processes: its group, and every descendant seen while it ran, including
+    ones that left the group or whose parent has since gone."""
+
+    def __init__(self, root, seen=None):
+        self.root, self.seen = root, {int(k): v for k, v in (seen or {}).items()}
+        self.lock = threading.Lock()         # the focus watch asks from its own thread
+
+    def alive(self):
+        with self.lock:
+            return self._alive(processes())
+
+    def _alive(self, table):
+        mine = {p for p, start in self.seen.items() if p in table and table[p][2] == start}
+        # The group is ours while its leader is, or while any member is one we saw.
+        if self.root in mine or any(table[p][1] == self.root for p in mine):
+            mine |= {p for p, row in table.items() if row[1] == self.root}
+        size = -1
+        while size != len(mine):
+            size = len(mine)
+            mine |= {p for p, row in table.items() if row[0] in mine}
+        mine.discard(os.getpid())
+        self.seen = {**self.seen, **{p: table[p][2] for p in mine}}
+        return mine
+
+    def stop(self):
+        for sig, patience in ((signal.SIGTERM, 4), (signal.SIGKILL, 2)):
+            end = time.time() + patience
+            for p in self.alive():
+                with contextlib.suppress(ProcessLookupError, PermissionError):
+                    os.kill(p, sig)
+            while time.time() < end:
+                if not self.alive():
+                    return
+                time.sleep(0.1)
+
+
+def build_env(env=None):
+    """The environment that keeps a build to this Mac's size. gradle.properties is left alone: GitHub
+    uses it too. Kotlin compiles inside Gradle, because its own daemon takes 2 GB more and outlives
+    the build: one spun for over two hours on December 25, 2026. A script hands MAC_BUILD_JOBS to
+    `xcodebuild -jobs`."""
+    env = dict(os.environ if env is None else env)
+    jobs = str(max(1, min(4, (measure().get("cpus") or 1) // 4)))
+    env["MAC_BUILD_JOBS"] = jobs
+    env["GRADLE_OPTS"] = " ".join([env.get("GRADLE_OPTS", ""), "-Dorg.gradle.daemon=false",
+                                   f"-Dorg.gradle.workers.max={jobs}",
+                                   "-Dorg.gradle.project.kotlin.compiler.execution.strategy=in-process"]).strip()
+    return env
+
+
+def _sized(command, jobs):
+    name = [os.path.basename(w) for w in command[:4]]
+    if "-jobs" not in command and (name[0] == "xcodebuild" or (name[0] == "xcrun" and "xcodebuild" in name)):
+        return [*command, "-jobs", jobs]
+    return list(command)
+
+
+def _wait_for_room(wait):
+    """"" once this Mac has room and the slot is ours, else what still stood in the way."""
+    end, said = time.time() + wait, False
+    while True:
+        why = mac_busy()
+        if not why:
+            ok, holder = try_lease(SLOT, "build")
+            if ok:
+                return ""
+            why = f"another build is running: {holder}"
+        if time.time() >= end:
+            return why
+        if not said:
+            print(f"waiting up to {wait:g} s for room to build: {why}", file=sys.stderr, flush=True)
+            said = True
+        time.sleep(min(5, max(0.1, end - time.time())))
+
+
+def build(command, minutes=30, wait=600):
+    """Run one build within this Mac's means; its exit code. Off a shared Mac it only runs it."""
+    if not shared_mac():
+        return subprocess.run(command).returncode
+    if not _ours(read(SLOT)):               # held by whatever started us: it already asked
+        why = _wait_for_room(wait)
+        if why:
+            print(f"NOT RUN: {why}. Try again later, or let GitHub build it.", file=sys.stderr)
+            return 75
+    env = build_env(child_env())
+    polite = [w for tool, words in (("taskpolicy", ["taskpolicy", "-c", "utility"]), ("nice", ["nice", "-n", "10"]))
+              if shutil.which(tool) for w in words]
+    for sig in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(sig, lambda s, _: sys.exit(128 + s))
+    with hold([SLOT], task=" ".join(command)[:80]):
+        job = subprocess.Popen([*polite, *_sized(command, env["MAC_BUILD_JOBS"])], env=env)
+        family, end = Family(job.pid), time.time() + minutes * 60
+        try:
+            started = processes().get(job.pid)
+            family.seen.update({job.pid: started[2]} if started else {})
+            while job.poll() is None:
+                if time.time() > end:
+                    print(f"STOPPED: the build was still running after {minutes:g} minutes", file=sys.stderr)
+                    return 77
+                family.alive()              # remembers what the build starts, so all of it can be stopped
+                with contextlib.suppress(subprocess.TimeoutExpired):
+                    job.wait(2)
+            return job.returncode if job.returncode >= 0 else 128 - job.returncode
+        finally:
+            family.stop()                   # only what this build started: never another daemon
+
+
 def status():
     DIR.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -374,6 +571,20 @@ if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "release-all":
         for dev, _ in status():
             print(f"  released {dev}" if release(dev) else f"  {dev} is not ours")
+    elif sys.argv[1:2] == ["machine"]:
+        print(described() or "Not a shared Mac: nothing is limited here.")
+    elif sys.argv[1:2] == ["build"]:
+        parser = argparse.ArgumentParser(prog="devlease.py build")
+        parser.add_argument("--minutes", type=float, default=30)
+        parser.add_argument("--wait", type=float, default=600, help="seconds to wait for room")
+        parser.add_argument("command", nargs=argparse.REMAINDER)
+        asked = parser.parse_args(sys.argv[2:])
+        words = asked.command[1:] if asked.command[:1] == ["--"] else asked.command
+        if not words:
+            parser.error("no command after --")
+        if "DEVICE_LEASE_OWNER" not in os.environ:
+            OWNER = Path.cwd().name.lower()
+        sys.exit(build(words, asked.minutes, asked.wait))
     else:
         for dev, d in status():
             if d is None:

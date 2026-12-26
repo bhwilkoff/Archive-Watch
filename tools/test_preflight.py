@@ -558,6 +558,17 @@ class Running(Planted):
                 self.assertEqual((why, os.environ.get("PLANTED_HOLDER")), ("", "1"))
         self.assertNotIn("PLANTED_HOLDER", os.environ)
 
+    # MEASURES (function): an app build started by a push check is kept to the Mac's size, like any other
+    # IF RED (2): fix it; the checks before a push would start full-size builds on the owner's Mac
+    # SEEN RED: tools/preflight.py: `os.environ.update(lease.build_env())` -> `pass`
+    # RUN: python3 tools/test_preflight.py Running.test_a_heavy_check_is_sized_to_the_mac
+    def test_a_heavy_check_is_sized_to_the_mac(self):
+        self.write("tools/devlease.py", self.LEASE + "def build_env():\n    return {**os.environ, 'PLANTED_SIZE': '2'}\n")
+        with mock.patch.object(P.sys, "platform", "darwin"):
+            with P.heavy_turn(self.app):
+                self.assertEqual((P.clean_env().get("PLANTED_SIZE"), os.environ.get("PLANTED_HOLDER")), ("2", "1"))
+        self.assertNotIn("PLANTED_SIZE", os.environ)
+
     # MEASURES (function): a check that says the computer is busy is neither passed nor failed
     # IF RED (2): fix the reading of exit 75; a loaded computer would be told its code is broken
     # SEEN RED: tools/preflight.py: `if not ok and what == f"exit {BUSY}":` -> `if False:`

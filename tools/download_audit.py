@@ -58,10 +58,10 @@ def build(destination, derived):
     — a `| tail` once hid a BUILD FAILED and nearly had a fix called verified."""
     scheme = "Archive Watch Mac" if destination == "platform=macOS" else "ArchiveWatch"
     print(f"  building {scheme} for {destination} …")
-    r = run(["xcodebuild", "-project", str(REPO / "ArchiveWatch/ArchiveWatch.xcodeproj"),
+    r = run([sys.executable, str(REPO / "tools/devlease.py"), "build", "--", "xcodebuild", "-project", str(REPO / "ArchiveWatch/ArchiveWatch.xcodeproj"),
              "-scheme", scheme, "-destination", destination,
              "-configuration", "Debug", "-derivedDataPath", derived, "build"],
-            timeout=1800)
+            timeout=2500)      # up to 10 minutes for room, then 30 to build
     log = r.stdout + r.stderr
     if "** BUILD SUCCEEDED **" not in log:
         for line in log.splitlines():
