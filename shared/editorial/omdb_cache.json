@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "OMDb lookup results keyed by IMDb ID. Positive = poster_url; negative = null (so we don't burn daily quota retrying items OMDb doesn't have). Populated by the scheduled omdb-backfill GitHub Action + local runs of tools/omdb_backfill.py. The exporter overlays this cache over DB rows at export time.",
-  "updated_at": "2026-12-25T09:05:08Z",
+  "updated_at": "2026-12-26T08:43:45Z",
   "entries": {
     "tt0007613": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BYzUwNTY4NWUtNGRhMy00YjVmLWEyNmQtYTQyNWQyNDZhNjFmXkEyXkFqcGc@._V1_SX300.jpg",
@@ -33844,11 +33844,11 @@
     },
     "nm0101038": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm0101038\" to type \\'Double\\''",
-      "last_tried": "2026-12-25T09:05:08Z"
+      "last_tried": "2026-12-26T08:43:45Z"
     },
     "nm1947784": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm1947784\" to type \\'Double\\''",
-      "last_tried": "2026-12-25T09:05:08Z"
+      "last_tried": "2026-12-26T08:43:45Z"
     },
     "tt0000046": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BZWM2N2MzMGMtNzNkNi00OTc2LTg5NDQtNWViNTA2MGIwNmFhXkEyXkFqcGdeQXVyNTI2NTY2MDI@._V1_SX300.jpg",
@@ -79489,9 +79489,9 @@
       "schema": 4
     },
     "tt0021749": {
-      "poster_url": "https://m.media-amazon.com/images/M/MV5BM2U4NjgzODUtODkyOC00YTE2LTlhNTItYzFlYmM1NTEzZDA2XkEyXkFqcGc@._V1_SX300.jpg",
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BM2U4NjgzODUtODkyOC00YTE2LTlhNTItYzFlYmM1NTEzZDA2XkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg",
       "imdb_rating": 8.5,
-      "imdb_votes": 215345,
+      "imdb_votes": 218620,
       "content_rating": "G",
       "plot": "A tramp falls in love with a beautiful blind girl. Her family is in financial trouble. The tramp's on-and-off friendship with a wealthy man allows him to be the girl's benefactor and suitor.",
       "runtime_min": 87,
@@ -79506,8 +79506,12 @@
         "Drama",
         "Romance"
       ],
-      "fetched_at": "2026-06-08T07:05:20Z",
-      "schema": 3
+      "critics": {
+        "rt": 95,
+        "mc": 99
+      },
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
     },
     "tt0021785": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BNTM0OTQxMDcyMV5BMl5BanBnXkFtZTgwNTA1MDQ0MjE@._V1_SX300.jpg",
@@ -418678,6 +418682,2862 @@
       ],
       "critics": null,
       "fetched_at": "2026-12-25T09:05:08Z",
+      "schema": 4
+    },
+    "tt0018573": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNWUyZmZjZTctOWQ0Ny00ZWQ2LWJhOTYtZDA2MWZjZmQ4NTZkXkEyXkFqcGdeQXVyNDE5MTU2MDE@._V1_SX300.jpg",
+      "imdb_rating": 6.0,
+      "imdb_votes": 580,
+      "content_rating": "Passed",
+      "plot": "Stan is young sailor whose girl gets kidnapped by rough sea captain. Stan dresses in drag and seduces the captain and the captain's wife catches him. Stan and his girl beat a hasty retreat as the captain's wife fires off a parting shot.",
+      "runtime_min": 20,
+      "director": "Fred Guiol",
+      "actors": [
+        "Stan Laurel",
+        "Oliver Hardy",
+        "Viola Richard"
+      ],
+      "genres": [
+        "Comedy",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0020739": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNDIwZTE1MzEtMmE0My00YzFkLTkzNTEtZTE3MmJiNzM4MjhjXkEyXkFqcGdeQXVyNTk5NzQ5Ng@@._V1_SX300.jpg",
+      "imdb_rating": 5.8,
+      "imdb_votes": 118,
+      "content_rating": "Passed",
+      "plot": "An ordinary man is confronted by gangsters who have reason to believe a treasure is buried somewhere on his property.",
+      "runtime_min": 63,
+      "director": "Hobart Henley",
+      "actors": [
+        "Mary Brian",
+        "John Halliday",
+        "Kay Strozzi"
+      ],
+      "genres": [
+        "Comedy",
+        "Crime",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021079": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZGE3YTI5MzUtZDVhZS00Y2NkLTgwNjYtNjg1YzE3MGE5NDhmXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.2,
+      "imdb_votes": 14828,
+      "content_rating": "Not Rated",
+      "plot": "Rico is a small-time hood who knocks off gas stations for whatever he can take. He heads east and signs up with Sam Vettori's mob. A New Year's Eve robbery at Little Arnie Lorch's casino results in the death of the new crime commissioner Alvin McClure. Rico's good friend Joe Massara, who works at the club as a professional dancer, works as the gang's lookout man and wants out of the gang. Rico is ambitious and eventually takes over Vettori's gang; he then moves up to the next echelon pushing out Diamond Pete Montana. When he orders Joe to dump his girlfriend Olga and re-join the gang, Olga decides there's only one way out for them.",
+      "runtime_min": 79,
+      "director": "Mervyn LeRoy",
+      "actors": [
+        "Edward G. Robinson",
+        "Douglas Fairbanks Jr.",
+        "Glenda Farrell"
+      ],
+      "genres": [
+        "Action",
+        "Crime",
+        "Drama"
+      ],
+      "critics": {
+        "rt": 96
+      },
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021128": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNGZhODZmYmEtMDkzNS00MDc2LWJmZGQtZjlhNWVkYWFhNzE0XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.7,
+      "imdb_votes": 1031,
+      "content_rating": null,
+      "plot": "A juror in a murder trial, after voting to convict, has second thoughts and begins to investigate on his own before the execution.",
+      "runtime_min": 78,
+      "director": "Alfred Hitchcock",
+      "actors": [
+        "Alfred Abel",
+        "Olga Tschechowa",
+        "Paul Graetz"
+      ],
+      "genres": [
+        "Mystery",
+        "Thriller"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021280": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOTgzOGQ4MDEtYmRjNy00NjY5LTgzMzYtMGZlOWRiNzY2ZTU3XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.1,
+      "imdb_votes": 186,
+      "content_rating": null,
+      "plot": "A poor but basically honest flower woman agrees to impersonate a wicked opera star.",
+      "runtime_min": 82,
+      "director": "George Fitzmaurice",
+      "actors": [
+        "John Boles",
+        "Evelyn Laye",
+        "Leon Errol"
+      ],
+      "genres": [
+        "Comedy",
+        "Musical",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021580": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYzU0OWMzNTctMDU4Ni00MTU4LWE3ZmUtZTdmNjhiZDNiNjQ0XkEyXkFqcGdeQXVyMjUxODE0MDY@._V1_SX300.jpg",
+      "imdb_rating": 6.2,
+      "imdb_votes": 354,
+      "content_rating": null,
+      "plot": "A nightclub singer is carrying on an affair with a married man. When she is found murdered, her lover is suspected of the crime.",
+      "runtime_min": 66,
+      "director": "Marion Gering",
+      "actors": [
+        "Clive Brook",
+        "Kay Francis",
+        "Miriam Hopkins"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021592": {
+      "poster_url": null,
+      "imdb_rating": 3.7,
+      "imdb_votes": 37,
+      "content_rating": "Passed",
+      "plot": "The U.S. Air Patrol is fighting alien-smuggling along the USA-Mexico border, and U.S. Army Air Corps buddies Jerry Doyle and Andy Conroy are among the pilots on this assignment. One of them is shot down by the smuggling-gang, and the other goes after the gang with vengeance.",
+      "runtime_min": 64,
+      "director": "Stuart Paton",
+      "actors": [
+        "Kenneth Harlan",
+        "Josephine Dunn",
+        "Richard Cramer"
+      ],
+      "genres": [
+        "Action",
+        "Adventure",
+        "Crime"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021607": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjY4Yzc5YzYtNDgzOS00ZGE2LWE1ZDQtM2E0M2JhYWU4ODQxXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.4,
+      "imdb_votes": 989,
+      "content_rating": "Approved",
+      "plot": "Having just reached adulthood, Clyde Griffiths has always lamented his lot in life, he the only son of poor missionaries. He has gotten a peripheral view of society life, to which he aspires, in his work as a bellhop at an upscale hotel. If being truthful to himself, he would admit that he lacks moral strength, he often taking the easiest but perhaps not the most ethical path to protect himself. Forced to move from place to place out of circumstance, he ends up in Lycurgus, New York working at the Samuel Griffiths Collar and Shirt factory, Samuel Griffiths his paternal uncle. Not knowing his uncle or his family, Clyde only wants a chance to get ahead, not expecting anything else from his wealthy relations. After an apprenticeship, Clyde ends up as the foreman in the stamping department. Despite a company rule forbidding foremen to fraternize with staff, especially those working in the same department, Clyde begins an affair, a clandestine one out of necessity, with Roberta Alden, who works in the stamping department under him. Their love is an obsessive one, made all the more powerful due to its clandestine nature. That changes for Clyde when he meets, through his wealthy relations, society maiden Sondra Finchley, the two who immediately fall in love with each other. The extra draw of Sondra over Bert is Sondra's standing in society. By this time, Bert informs him that she is pregnant with his child, she pressuring him to do right by her in getting married. Wanting to be with Sondra instead, Clyde contemplates murdering Bert by drowning her in a lake, he knowing that she doesn't know how to swim. Although Clyde is ultimately unable to commit this act of murder and will do right in marrying Bert, he, due to that lack of moral strength, nonetheless is caught in a resulting tragic situation for all involved.",
+      "runtime_min": 96,
+      "director": "Josef von Sternberg",
+      "actors": [
+        "Phillips Holmes",
+        "Sylvia Sidney",
+        "Frances Dee"
+      ],
+      "genres": [
+        "Crime",
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021616": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNmZiNmRjZTctMWI1MC00ZjllLWEwNWMtMjJiNWVhZTFjZTJiXkEyXkFqcGdeQXVyMzg1ODEwNQ@@._V1_SX300.jpg",
+      "imdb_rating": 6.7,
+      "imdb_votes": 78,
+      "content_rating": null,
+      "plot": "An innocent Russian student in Paris has her first affair, with a mature man who comes to realize he truly loves her and it is not just one of his brief flings.",
+      "runtime_min": 85,
+      "director": "Paul Czinner",
+      "actors": [
+        "Elisabeth Bergner",
+        "Rudolf Forster",
+        "Annemarie Steinsieck"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021619": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BN2YwMDQyNzgtOTc5Ni00ZDRlLTlhZWEtM2U5ZTE4MDhkNzQwXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.4,
+      "imdb_votes": 31,
+      "content_rating": null,
+      "plot": "General Director von Ulrich is determined to introduce the American working pace at his office. The first to get fired is his secretary; she's replaced by stenographer Sui Sachs. On a business trip to Paris, feelings evolve on both sides.",
+      "runtime_min": 101,
+      "director": "Richard Oswald",
+      "actors": [
+        "Grete Mosheim",
+        "Anton Edthofer",
+        "Hans Thimig"
+      ],
+      "genres": [
+        "Comedy",
+        "Musical",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021653": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjllZDIzYjMtMzVhZi00NTJlLTgyMjAtZDRiMTJmMWJkNmU2XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.8,
+      "imdb_votes": 157,
+      "content_rating": null,
+      "plot": "Shortly before the First World War, an Italian and an Austrian take part in a mountaineering expedition together. Not long afterwards they find themselves fighting on different sides. The plot also features references to the Mines...",
+      "runtime_min": 98,
+      "director": "Karl Hartl, Luis Trenker",
+      "actors": [
+        "Luis Trenker",
+        "Lissy Arna",
+        "Claus Clausen"
+      ],
+      "genres": [
+        "Drama",
+        "War"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021654": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYjM2MTgyOTUtZDk1NS00MWIzLTljMTYtNjgxYjJmZDBjMjZjXkEyXkFqcGdeQXVyMzg1ODEwNQ@@._V1_SX300.jpg",
+      "imdb_rating": 6.6,
+      "imdb_votes": 792,
+      "content_rating": null,
+      "plot": "Franz Biberkopf has served four years in prison. His return to normal life is not successful. The thug Reinhold wants Biberkopf to join his gang. When that fails, Reinhold involves him against his will in a crime. While Franz protest to this, Reinhold pushes him out of the car. Franz is seriously injured and loses an arm. After his recovery, he works voluntarily for Reinhold. For a short time Franz lives a life of luxury.",
+      "runtime_min": 90,
+      "director": "Phil Jutzi",
+      "actors": [
+        "Heinrich George",
+        "Maria Bard",
+        "Margarete Schlegel"
+      ],
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "critics": {
+        "rt": 47
+      },
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021668": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNjdhYjczMTAtOTE4OC00ZTFiLThmZGQtNmViMjQxN2U3NTM0XkEyXkFqcGdeQXVyMzI2MDEwNA@@._V1_SX300.jpg",
+      "imdb_rating": 6.6,
+      "imdb_votes": 1671,
+      "content_rating": "Passed",
+      "plot": "Movie star Sheila Fayne is seeing wealthy Alan Jaynes while filming in Honolulu, Hawaii, but won't marry him without consulting famed psychic Tanaverro first. Tanaverro confronts her about the unsolved murder of fellow film star Denny Mayo three years earlier, and she decides to reject Jaynes' proposal. When Sheila is found shot to death in her beach-front pavilion, Charlie Chan of the Honolulu Police investigates.",
+      "runtime_min": 71,
+      "director": "Hamilton MacFadden",
+      "actors": [
+        "Warner Oland",
+        "Sally Eilers",
+        "Bela Lugosi"
+      ],
+      "genres": [
+        "Crime",
+        "Mystery",
+        "Thriller"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021681": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BY2MyM2ZjYTItMDRjZS00NjYzLThkYjItMWIxZWY5MTUxZGJiXkEyXkFqcGdeQXVyMzg1ODEwNQ@@._V1_SX300.jpg",
+      "imdb_rating": 5.7,
+      "imdb_votes": 154,
+      "content_rating": null,
+      "plot": "The captain of a battleship of a small Balkan country is fed up with following strange orders from the country's queen, who wants to make a cruise to the Med inspite of the fact that the country is broke and the crew didn't get its salary. So he decides to disobey orders and commands his ship to Monte Carlo, but the queen decides to go there too. He loses his money there at the casino, but the queen falls in love with him.",
+      "runtime_min": 111,
+      "director": "Hanns Schwarz",
+      "actors": [
+        "Hans Albers",
+        "Anna Sten",
+        "Heinz Rühmann"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Musical"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021696": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMDY1NWIzYmMtOWI4OC00MjFkLTkxMzItY2IyYzhlMTUxZGRlL2ltYWdlL2ltYWdlXkEyXkFqcGdeQXVyNTE1NDUzNg@@._V1_SX300.jpg",
+      "imdb_rating": 6.2,
+      "imdb_votes": 63,
+      "content_rating": null,
+      "plot": "A small town bank official, entrusted with taking money to Vienna, spends some of it.On his return to admit his guilt he learns that his boss,the director, has run off with even more.",
+      "runtime_min": 78,
+      "director": "Fritz Kortner",
+      "actors": [
+        "Max Pallenberg",
+        "Heinz Rühmann",
+        "Dolly Haas"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021698": {
+      "poster_url": null,
+      "imdb_rating": 5.9,
+      "imdb_votes": 73,
+      "content_rating": null,
+      "plot": "While watching a friend's news stand, Jack meets and woos a lonely out-of-towner. When they read that his girl and her fiance are getting married, they decide to pair up.",
+      "runtime_min": 15,
+      "director": "Mort Blumenstock",
+      "actors": [
+        "Jack Benny",
+        "Estelle Brody",
+        "Tammany Young"
+      ],
+      "genres": [
+        "Comedy",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021701": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZDgyNDdjNzItODJlMS00ZDQwLWI1YmMtN2ViYTk2ZjdmYTJhXkEyXkFqcGdeQXVyODgzNDIwODA@._V1_SX300.jpg",
+      "imdb_rating": 6.2,
+      "imdb_votes": 178,
+      "content_rating": null,
+      "plot": "Masked bandit Bimbo holds up a train carrying someone tougher...Betty Boop (with dog's ears), played by a different, deeper-voiced actress.",
+      "runtime_min": 6,
+      "director": "Dave Fleischer, Willard Bowsky",
+      "actors": [
+        "Harriet Lee"
+      ],
+      "genres": [
+        "Animation",
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021703": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZjdmYWZlZGEtOTJiYy00NmU2LThiNmEtMDRmYTg4M2I3ZGMzXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.2,
+      "imdb_votes": 500,
+      "content_rating": "Approved",
+      "plot": "A group of beavers goes about their dam-building, musically. The rain comes, and washes the dam away.",
+      "runtime_min": 7,
+      "director": "Burt Gillett",
+      "actors": [
+        "Walt Disney"
+      ],
+      "genres": [
+        "Family",
+        "Animation",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021718": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTAwMDQ2MjAtNzczZC00OWE1LWIwMGEtYTYxZGM1ZGJmYjNiXkEyXkFqcGdeQXVyMTY5Nzc4MDY@._V1_SX300.jpg",
+      "imdb_rating": 6.3,
+      "imdb_votes": 502,
+      "content_rating": null,
+      "plot": "Mickey, apparently shipwrecked, is on a raft; he washes up on a tropical island, where a banana tree takes care of his hunger. He then discovers a piano that washed ashore, and begins playing it. The animals come around; a gorilla, after playing a 4-hands piece with his feet, destroys the piano. Mickey runs away and accidentally wakes a lion. The lion chases Mickey to a stream, where he jumps onto a rock that turns out to be right next to a crocodile. The lion lunges for Mickey, misses, and ends up in the croc. The rock Mickey is on turns out to be a giant turtle.",
+      "runtime_min": 7,
+      "director": "Wilfred Jackson, Burt Gillett",
+      "actors": [
+        "Walt Disney"
+      ],
+      "genres": [
+        "Family",
+        "Comedy",
+        "Animation"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021729": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZjczZjk0MDMtNWY2My00NzZhLWE2YzMtN2RiNGEwOWQ2ODZjXkEyXkFqcGdeQXVyNTY4ODAxODI@._V1_SX300.jpg",
+      "imdb_rating": 6.2,
+      "imdb_votes": 27,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 78,
+      "director": "Charles Méré, Jan Nowina-Przybylski",
+      "actors": [
+        "Krystyna Ankwicz",
+        "Mieczyslaw Cybulski",
+        "Irena Carnero"
+      ],
+      "genres": [],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021732": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZGMxOWE0ZDItMTExMy00ZjQ1LWIwNzAtNmY2YjMzZDQwNTI0XkEyXkFqcGdeQXVyMTc4ODU3NzA@._V1_SX300.jpg",
+      "imdb_rating": 6.3,
+      "imdb_votes": 286,
+      "content_rating": "Not Rated",
+      "plot": "Two brothers on leave fall for the same girl in World War I London.",
+      "runtime_min": 72,
+      "director": "Allan Dwan",
+      "actors": [
+        "Douglas Fairbanks Jr.",
+        "Rose Hobart",
+        "Anthony Bushell"
+      ],
+      "genres": [
+        "Drama",
+        "Romance",
+        "War"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021745": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMzMwZjlhZTAtNWEyNC00MGJiLWI5MGYtZjZhMTMwODUxMTZiXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.4,
+      "imdb_votes": 455,
+      "content_rating": "Approved",
+      "plot": "This MGM short film has Jackie Cooper asking his mom to host a Christmas party for the boys on his football team. She agrees, but there are far too many kids to have it in her house, so he gets permission from Louis B. Mayer to hold the party in one of MGM's many sound stages. As an extra added attraction, many MGM stars - including Clark Gable, Lionel Barrymore, and Ramon Novarro to name only a few, serve the children their dinner.",
+      "runtime_min": 9,
+      "director": "Charles Reisner",
+      "actors": [
+        "Lionel Barrymore",
+        "Wallace Beery",
+        "Jackie Cooper"
+      ],
+      "genres": [
+        "Short",
+        "Family"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021746": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYWIwYzQ2OGYtZjM3Yy00MTQ4LTk1YzYtNzE3YWVhZmYzMGNiXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.8,
+      "imdb_votes": 7111,
+      "content_rating": "Approved",
+      "plot": "When the government opens up the Oklahoma territory for settlement, restless Yancey Cravat claims a plot of the free land for himself and moves his family there from Wichita. A newspaperman, lawyer, and just about everything else, Cravat soon becomes a leading citizen of the boom town of Osage. Once the town is established, though, he begins to feel confined again, and heads for the Cherokee Strip, leaving his family behind. During this and other absences, his wife Sabra must learn to take care of herself and soon becomes prominent in her own right.",
+      "runtime_min": 123,
+      "director": "Wesley Ruggles",
+      "actors": [
+        "Richard Dix",
+        "Irene Dunne",
+        "Estelle Taylor"
+      ],
+      "genres": [
+        "Drama",
+        "Western"
+      ],
+      "critics": {
+        "rt": 52,
+        "mc": 70
+      },
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021748": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BODdmNjMzZjUtMGVkMi00OWI1LWExZTEtNDNmYTFjNjgyYTJmXkEyXkFqcGdeQXVyMTY5Nzc4MDY@._V1_SX300.jpg",
+      "imdb_rating": 6.7,
+      "imdb_votes": 105,
+      "content_rating": null,
+      "plot": "Sergeant sets out to capture an infamous outlaw called The Cisco Kid.",
+      "runtime_min": 60,
+      "director": "Irving Cummings",
+      "actors": [
+        "Warner Baxter",
+        "Edmund Lowe",
+        "Conchita Montenegro"
+      ],
+      "genres": [
+        "Western"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021750": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMDRkMzllNGUtNGNjNS00YzA3LTkxZTktNzRiNGY0ZDRkY2FlXkEyXkFqcGc@._V1_QL75_UX380_CR0,9,380,562_.jpg",
+      "imdb_rating": 7.0,
+      "imdb_votes": 2140,
+      "content_rating": "Passed",
+      "plot": "Nan, a racketeer's daughter, is in love with The Kid, a shooting gallery showman. Despite Nan's prodding, The Kid has no ambitions about joining the rackets and making enough money to support Nan in the lifestyle she's accustomed to. Her attitude changes after her father implicates her in a murder and she's sent to prison. During her incarceration, her father convinces The Kid to join the gang in order to help free Nan. When Nan is released, she wants nothing more to do with the mob and tries to get The Kid to quit, but she may be too late.",
+      "runtime_min": 83,
+      "director": "Rouben Mamoulian",
+      "actors": [
+        "Gary Cooper",
+        "Sylvia Sidney",
+        "Paul Lukas"
+      ],
+      "genres": [
+        "Crime",
+        "Drama",
+        "Film-Noir"
+      ],
+      "critics": {
+        "rt": 80
+      },
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021755": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOThhY2RjNDktYWJhMi00MDAyLTlhOTktNmNhN2RjYTEyNmM4XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.2,
+      "imdb_votes": 1404,
+      "content_rating": "Passed",
+      "plot": "The Hardys, hoping to avoid having the Laurels drop in and spoil their quiet evening, pretend not to be home when the couple inevitably call. But their subterfuge is discovered, and to make the best of it, Stanley and Oliver go out to buy ice cream. On the way, they spot Kate, a woman wanted by the police, jump in the river. They save her, only to have her blackmail them into supporting her, or else she'll claim they tried to kill her. Back home, troubles ensue when the boys try to keep their wives from learning what they've brought home instead of ice cream.",
+      "runtime_min": 18,
+      "director": "James W. Horne",
+      "actors": [
+        "Stan Laurel",
+        "Oliver Hardy",
+        "Mae Busch"
+      ],
+      "genres": [
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021758": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNjhlNjMwYmItYTk4Mi00NGViLTg2MDItZjk0N2UxYWRjNjBhXkEyXkFqcGdeQXVyMTcyODY2NDQ@._V1_SX300.jpg",
+      "imdb_rating": 5.6,
+      "imdb_votes": 139,
+      "content_rating": null,
+      "plot": "A young college student gets pregnant by the man she loves, but circumstances prevent their marrying, so she marries a classmate she doesn't love. Soon, however, her lover returns, and she finds herself in a dilemma as to who to choose.",
+      "runtime_min": 75,
+      "director": "David Burton, Dudley Murphy",
+      "actors": [
+        "Sylvia Sidney",
+        "Phillips Holmes",
+        "Norman Foster"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021798": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMzNiZTRlODMtZDZiMi00ZGJiLThmYTItMDliZTBkNWQ4MGI5XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.2,
+      "imdb_votes": 269,
+      "content_rating": "Approved",
+      "plot": "The poor, downtrodden (beautiful, of course) \"dutiful\" daughter of a London society family falls for a barrister, disguises herself, and takes a job as governess to his son. Adapted from the novel, \"A Little Flat in the Temple\"",
+      "runtime_min": 81,
+      "director": "Robert Milton",
+      "actors": [
+        "Ann Harding",
+        "Leslie Howard",
+        "Robert Williams"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021799": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOGQxNzgwYTctOTJjYi00MWNmLWE4NTctOWZjZWIxODZmN2MxXkEyXkFqcGc@._V1_QL75_UX380_CR0,3,380,562_.jpg",
+      "imdb_rating": 6.4,
+      "imdb_votes": 897,
+      "content_rating": "Approved",
+      "plot": "A French explorer enlists the help of the US Navy in an expedition to the South Pole. There is competition between the airship division and fixed wing fliers, resolved in triumph and disasters.",
+      "runtime_min": 100,
+      "director": "Frank Capra",
+      "actors": [
+        "Jack Holt",
+        "Fay Wray",
+        "Ralph Graves"
+      ],
+      "genres": [
+        "Adventure"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021812": {
+      "poster_url": null,
+      "imdb_rating": 5.9,
+      "imdb_votes": 77,
+      "content_rating": null,
+      "plot": "Toby is captain of an old time Mississippi paddle-wheeled steamboat. When he arrives at the dock, a brass band greets him and tickets are sold for the show held inside. Smiling broadly and shaking hands with every customer as they board becomes a strain for Toby so he rigs up a monkey's tail to hold his mouth up in a grin position. The show has Patsy singing a rousing rendition of \"Mississippi Mud\"- so rousing the audience causes the ship to break it's moorings and race down the river with her still inside and Toby to fall overboard. He catches up to the runaway ship, and rearranges the paddles to become propellers, and the ship flies out of danger.",
+      "runtime_min": 6,
+      "director": "Arthur Davis, Dick Huemer, Sid Marcus",
+      "actors": [
+        "Patsy",
+        "Toby the Pup"
+      ],
+      "genres": [
+        "Animation",
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021831": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYWU0NWQyZDItZjc2ZC00ZmQwLWFlZDQtYzA3YjEzNmM2ZTkwXkEyXkFqcGdeQXVyNTE1NjY5Mg@@._V1_SX300.jpg",
+      "imdb_rating": 6.5,
+      "imdb_votes": 663,
+      "content_rating": "Approved",
+      "plot": "A spider descends into the sphinx; we follow behind it in a fairly impressive tracking shot. It reaches the central chamber and the mummies come to life and dance, as do the soldiers and royalty drawn on the wall. This includes a spirited chariot race. All the activity ultimately scares the spider, and it runs out.",
+      "runtime_min": 6,
+      "director": "Wilfred Jackson",
+      "actors": [
+        "Marcellite Garner"
+      ],
+      "genres": [
+        "Animation",
+        "Short",
+        "Family"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021836": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYjZlYjkwYzctYTczZC00NTE2LTg5NzMtY2E2YTRhMzY2NGJjXkEyXkFqcGdeQXVyMTczMjA2Nzk@._V1_SX300.jpg",
+      "imdb_rating": 7.2,
+      "imdb_votes": 700,
+      "content_rating": null,
+      "plot": "Emil goes to Berlin to see his grandmother with a large amount of money and is offered sweets by a strange man that make him sleep. He wakes up at his stop with no money. It is up to him and a group of children to save the day.",
+      "runtime_min": 75,
+      "director": "Gerhard Lamprecht",
+      "actors": [
+        "Rolf Wenkhaus",
+        "Käthe Haack",
+        "Fritz Rasp"
+      ],
+      "genres": [
+        "Adventure",
+        "Family",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021864": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOWZlMzYxOTEtOTRlMy00ZDkzLTk3MzItNDc0MTQ0MzRlZjdmXkEyXkFqcGdeQXVyODU4MzMxNDg@._V1_SX300.jpg",
+      "imdb_rating": 6.0,
+      "imdb_votes": 340,
+      "content_rating": null,
+      "plot": "The two Novalic brothers, Jean and Martial, are in love with the same woman, Genevieve. Jean is an impoverished actor and an idealistic dreamer, who does not want Genevieve to share in his life of suffering. Martial is an internationally-respected astronomer who discovers the return of Lexell's Comet, on a collision course for Earth. Meanwhile, the rich play while the world is arming for war. Martial decides to use the impending threat of world destruction to reorganize and improve global society. But he is opposed by the rich financiers and government officials who stand to lose their power and influence.",
+      "runtime_min": 105,
+      "director": "Abel Gance",
+      "actors": [
+        "Abel Gance",
+        "Colette Darfeuil",
+        "Sylvie Gance"
+      ],
+      "genres": [
+        "Drama",
+        "Sci-Fi"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021873": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNDk2YzM3MzEtMDRiOC00ZTY0LTgwZTUtYjNhNzQ1YjlmOWU5XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.3,
+      "imdb_votes": 2609,
+      "content_rating": "Not Rated",
+      "plot": "Hinchcliffe, the ruthless publisher of a sleazy New York tabloid, is concerned that the ethical journalistic policies of City Editor Randall have caused a drop in circulation. He pressures the newsman to run more sensational stories including resurrecting the twenty year old Vorhees Murder Case. Although the perpetrator's actions were ultimately judged justifiable, and she has been subsequently living an exemplary life in anonymity, Hunchcliffe insists Randall revisit the story. Randall assigns Isopod, an alcoholic degenerate, to dig up anything lurid that he find. The unprincipled reporter fraudulently insinuates himself into the Vorhees' home masquerading as a minister and gets the expose he sought. Yellow journalism triumphs, and a decent woman's name gets dragged through the mud again... with tragic consequences.",
+      "runtime_min": 89,
+      "director": "Mervyn LeRoy",
+      "actors": [
+        "Edward G. Robinson",
+        "Marian Marsh",
+        "H.B. Warner"
+      ],
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "critics": {
+        "rt": 90
+      },
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021879": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZDZmZjIzZTctZjg5Yi00ZjQ4LWE0ZWMtNjM2MmI3MDI4YzBmXkEyXkFqcGdeQXVyMjExNzg1Mg@@._V1_SX300.jpg",
+      "imdb_rating": 5.6,
+      "imdb_votes": 297,
+      "content_rating": "Passed",
+      "plot": "An eccentric inventor and his new flying machine are the focus of this musical comedy.",
+      "runtime_min": 80,
+      "director": "Charles Reisner",
+      "actors": [
+        "Bert Lahr",
+        "Charlotte Greenwood",
+        "Pat O'Brien"
+      ],
+      "genres": [
+        "Comedy",
+        "Musical",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021900": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOTYzMDFmYjMtMjUwZS00YzdlLWE0MjItOTY5YjVmMTMxYTVkXkEyXkFqcGdeQXVyMzExODEzNDA@._V1_SX300.jpg",
+      "imdb_rating": 5.0,
+      "imdb_votes": 185,
+      "content_rating": "Passed",
+      "plot": "Captain Orloff is sent to Bucharest to capture a Mata Hari type of spy, but many different women fit the bill and are attractive enough to make one question one's allegiance.",
+      "runtime_min": 67,
+      "director": "Richard Boleslawski",
+      "actors": [
+        "Genevieve Tobin",
+        "Betty Compson",
+        "Ivan Lebedeff"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021906": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMzg0NDdhMDYtYTk1YS00OWEwLWJlMTAtYmEyMTU5Mzg3OTdjL2ltYWdlL2ltYWdlXkEyXkFqcGdeQXVyMjUxODE0MDY@._V1_SX300.jpg",
+      "imdb_rating": 6.4,
+      "imdb_votes": 835,
+      "content_rating": "Passed",
+      "plot": "Jack lives the high life and wants to make Marjorie his one and only. He then learns that his deceased father is alive but dying of lead poisoning. His father sent him away, twenty years before, to keep him out of the rackets. But now that he is dying, he wants to split the business between Giacomo (Jack) and Frank, his other son. The business includes running booze down from Canada.",
+      "runtime_min": 90,
+      "director": "Mervyn LeRoy",
+      "actors": [
+        "John Gilbert",
+        "Louis Wolheim",
+        "Leila Hyams"
+      ],
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021916": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMmY3ODY3MTEtODg1OC00ZjZiLTgxZTktYTA1NjdlY2FkZDY2XkEyXkFqcGdeQXVyMDMxMjQwMw@@._V1_SX300.jpg",
+      "imdb_rating": 6.2,
+      "imdb_votes": 44,
+      "content_rating": "Passed",
+      "plot": "Tex Malone is sent to the border where Livermore is smuggling guns across. Other government agents are already there, and after Livermore kills one, he captures the Mexican agent and then overhears that his girl friend Rose is an American agent. Tex, attracted to Rose, rescues the Mexican agent only to learn that Livermore has given Rose to a band of Mexican outlaws.",
+      "runtime_min": 59,
+      "director": "John P. McCarthy",
+      "actors": [
+        "Tom Tyler",
+        "Betty Mack",
+        "Al Bridge"
+      ],
+      "genres": [
+        "Western"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021921": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMzRkYzA3YTEtZGI1OC00NmE4LTkyMDMtNzc5ZDJiZmViYWMyXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.6,
+      "imdb_votes": 131,
+      "content_rating": "Passed",
+      "plot": "Marcia Cameron (Mae Clark), a gangster's moll, quits her racketeering boyfriend Dapper Dan Tyler (Robert Ellis) for a respectable rich man, Bob Henderson (Jmaes Hall), but after giving birth to a child), then finds her shady background a liability. Bob is so embarrassed by her former associations that he sues for a divorce. But Dapper Dan is gunned down by a detective and picky Bob forgives all.",
+      "runtime_min": 67,
+      "director": "Roy William Neill",
+      "actors": [
+        "Mae Clarke",
+        "James Hall",
+        "Marie Prevost"
+      ],
+      "genres": [
+        "Crime",
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021931": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BODMxMTAwZjQtZjJjNi00ODkyLTlmYjgtZmE3NWEyZjk3ZGRkXkEyXkFqcGdeQXVyMTYzMTY1MjQ@._V1_SX300.jpg",
+      "imdb_rating": 6.4,
+      "imdb_votes": 575,
+      "content_rating": "Passed",
+      "plot": "A Vienna based acting couple make magic when they perform together on stage. Unknown to the theater going public and despite being married for only six months, that magic seems no longer to translate to their personal life, where they are constantly arguing, even under their breaths during on-stage curtain calls. These arguments stem from the actress' moody behavior, which the actor believes means that she no longer loves him and that she is looking for another man to replace him in her personal life. He believes she even scans the audience for potential suitors, probably being most attracted to the soldier type. Their feuding is at a point where they take pot shots at each other about everything in their lives, even the quality of the other's acting. The actor may have a valid point as the actress has been receiving bouquets of roses of late and a Russian guardsman has been seen hanging around outside their home. The actor knows these things as he is that Russian guardsman (who is also a Russian prince) in disguise, he who is also sending the flowers as the guardsman. He wants to see if this guardsman can indeed woo his wife away from him, and thus show her for who she really is. He concocts a further scheme to pretend to be out of town for a 24 hour period on another acting engagement, during which time he will try and seduce her as the guardsman. But the actress may throw some wrenches into his plan.",
+      "runtime_min": 82,
+      "director": "Sidney Franklin",
+      "actors": [
+        "Alfred Lunt",
+        "Lynn Fontanne",
+        "Roland Young"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021933": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNmRhMjk2YWItODVkMy00ZDIzLTg1OGQtODEyOWU0ZjczN2ZkXkEyXkFqcGdeQXVyMTI2OTM0NzQ@._V1_SX300.jpg",
+      "imdb_rating": 6.9,
+      "imdb_votes": 976,
+      "content_rating": "Passed",
+      "plot": "Richard Grant is a lawyer who believes that murder under certain circumstances is justifiable. Richard's daughter, Barbara, takes her dad to a dinner party hosted by Richard's old friend, wealthy playboy, Gordon Rich. Gordon tells Richard that he and Barbara plan to marry. Richard threatens Gordon's life if he marries Barbara. Richard is unaware that Barbara has no plans to marry Gordon, and she's in love with Tommy Osgood. Richard enraged of the thought of Barbara marrying Gordon goes into Gordon's room, undetected, and kills him...Has Richard committed the perfect crime?",
+      "runtime_min": 69,
+      "director": "W.S. Van Dyke, Lionel Barrymore",
+      "actors": [
+        "Lionel Barrymore",
+        "Kay Francis",
+        "Madge Evans"
+      ],
+      "genres": [
+        "Drama",
+        "Crime"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021938": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZTE2ZDc1YzMtZjAyMi00MmMxLTgwZjEtYTlkN2MyOTdjMzM5XkEyXkFqcGdeQXVyMTU0MjI4NzY@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": "Passed",
+      "plot": null,
+      "runtime_min": 21,
+      "director": "Babe Stafford",
+      "actors": [
+        "Andy Clyde",
+        "Alice Ward",
+        "William B. Davidson"
+      ],
+      "genres": [
+        "Short",
+        "Comedy",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021963": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMGFhMTU0N2ItYzg0MS00NGRhLTgwZmEtMGY1Njk4M2M1ZDUyXkEyXkFqcGdeQXVyNTUyNzA5ODE@._V1_SX300.jpg",
+      "imdb_rating": 5.6,
+      "imdb_votes": 200,
+      "content_rating": "Passed",
+      "plot": "Tough Caribbean freighter Captain Sam Whelan engages Sally Clark, a tramp masquerading as a missionary's daughter, to care for an abandoned baby on board his ship. En route to New York, ships mate Gatson sexually attacks her. The Captain knocks Gatson overboard in an ensuing scuffle. A romance developing between the Captain and Miss Clark is put to the test in New York after an assault investigation uncovers the girl's questionable past.",
+      "runtime_min": 76,
+      "director": "Edward Sloman",
+      "actors": [
+        "Gary Cooper",
+        "Claudette Colbert",
+        "Averell Harris"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021973": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BODIyMTViOWUtNmZlNi00Y2U4LWJhMDYtYWI5OGM4ZWI5OWZjXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.7,
+      "imdb_votes": 239,
+      "content_rating": "TV-G",
+      "plot": "He is one of the best riveters in the union, but he is still a day laborer. She comes from money, but when they saw each other, it was love at first sight. They date, they dance, they fall for each other. First, she had to say no to Clay, which was easy. Then she had to bring Hap to meet her parents, which was not easy. Hap is the wrong type, but he dislikes their lifestyle as much as they do his. But if it is to work, he will be the sole support of Juliette and he cares not for her money.",
+      "runtime_min": 79,
+      "director": "Clarence G. Badger",
+      "actors": [
+        "Ben Lyon",
+        "Ona Munson",
+        "Walter Pidgeon"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Musical"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021978": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMzdkMmI5ZjMtNWEzYi00MDUyLWI3MWItMmFmNTE4YmNjNjk1XkEyXkFqcGdeQXVyMjUxODE0MDY@._V1_SX300.jpg",
+      "imdb_rating": 6.9,
+      "imdb_votes": 238,
+      "content_rating": null,
+      "plot": "In a small Pacific village, a widowed fisherman marries a girl young enough to be his daughter. Complications ensue when the new wife falls in love with her husband's son.",
+      "runtime_min": 70,
+      "director": "William Wyler",
+      "actors": [
+        "Walter Huston",
+        "Douglass Montgomery",
+        "Helen Chandler"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021981": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMzc5ODcyYzEtOTU1ZS00NjBkLTkxYzctZjRhMjk4ZDg2YzhlXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.3,
+      "imdb_votes": 130,
+      "content_rating": null,
+      "plot": "A year after their former exploits, Tom Sawyer's puppy love of Becky Thatcher keeps him home while Huck Finn, chafing under \"civilizing\" influences like school and shoes, plans to run away. His scapegrace, abusive father intervenes; Tom and black Jim help him escape; and (departing from the novel) all three raft down the Mississippi, where they're joined by two likable rogues and meet pretty orphans Ella and Mary Jane. The latter may change Huck's mind about girls...",
+      "runtime_min": 80,
+      "director": "Norman Taurog",
+      "actors": [
+        "Jackie Coogan",
+        "Junior Durkin",
+        "Mitzi Green"
+      ],
+      "genres": [
+        "Comedy",
+        "Family"
+      ],
+      "critics": {
+        "rt": 83
+      },
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021987": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjE0YzI1OTItMzVjYi00YjdhLWIwNDktZmY4Njc0OGZkMjc5XkEyXkFqcGc@._V1_QL75_UY562_CR21,0,380,562_.jpg",
+      "imdb_rating": 5.5,
+      "imdb_votes": 146,
+      "content_rating": "Not Rated",
+      "plot": "A girl, in love with the radio voice of Bing Crosby, is kissed by him in mistake for his sister; she won't believe it's him, and in a slapstick search through hotel corridors for his new flame, Bing runs afoul of a married woman with jealous husband.",
+      "runtime_min": 21,
+      "director": "Mack Sennett",
+      "actors": [
+        "Bing Crosby",
+        "Arthur Stone",
+        "Luis Alberni"
+      ],
+      "genres": [
+        "Comedy",
+        "Musical",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0021988": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BODQ3NzIxZDQtMDQ4NS00MGM5LTkwYTEtMzE3MTRmNTRlYTU1XkEyXkFqcGdeQXVyNTY4NjI2OTA@._V1_SX300.jpg",
+      "imdb_rating": 6.1,
+      "imdb_votes": 218,
+      "content_rating": null,
+      "plot": "A wealthy New York socialite falls for and marries a cowboy while out West. Her father disinherits her, and after trying to make a go of it as a cowboy's wife, they agree to divorce and she returns back east to her family. However, she soon changes her mind and determines to get her husband back.",
+      "runtime_min": 72,
+      "director": "Marion Gering",
+      "actors": [
+        "Gary Cooper",
+        "Carole Lombard",
+        "Helen Ware"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022017": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZTM0ZDRmYzMtNjkzYy00YzRiLWJiOGMtYTJhNTVjY2UyZGY4XkEyXkFqcGc@._V1_QL75_UX380_CR0,15,380,562_.jpg",
+      "imdb_rating": 7.5,
+      "imdb_votes": 2095,
+      "content_rating": "Not Rated",
+      "plot": "An old German mine was split in two after the end of WWI because of where the new border was located. In the French part a fire breaks out; the German miners send a rescue group in, helping their French comrades. Three old German miners, who were not treated friendly at a French inn the night before, start their own private rescue through an old tunnel that separated the two mines. Will the official rescue party realize there are others left behind in time to save them?",
+      "runtime_min": 93,
+      "director": "Georg Wilhelm Pabst",
+      "actors": [
+        "Alexander Granach",
+        "Fritz Kampers",
+        "Ernst Busch"
+      ],
+      "genres": [
+        "Drama",
+        "Thriller"
+      ],
+      "critics": {
+        "rt": 90
+      },
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022032": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYjk0MTI3OWUtOGIwMC00ZWZiLWIwMDMtMjBkNzhmMjI1MzM1L2ltYWdlL2ltYWdlXkEyXkFqcGdeQXVyNjI3OTM4OTA@._V1_SX300.jpg",
+      "imdb_rating": 6.8,
+      "imdb_votes": 125,
+      "content_rating": null,
+      "plot": "In the very oldfashioned town of Ostend suddenly 13 suitcases are delivered to the hotel, with a note, that O.F. will be here soon and needs 6 rooms (the hotel just has five). This event, probably the biggest in 300 years, starts a small wave of modernisation, yet everybody is wondering who O.F. is. Journalist Stix and architect Stark have an idea how to use this event. They proclaim, that O.F. is a former citizen of the town, who became a millionaire abroad. They tell their fellow citizens that the town still needs modernisation, like better hotels, nightclubs, shops, etc. And soon, Ostend is a boomtown, then a capital. The architect, responsible for the new buildings is finaly allowed to marry the mayor's daughter, while Stix marries the cabaret star and the widowed mayor his new secretary. The only problem is, O.F. hasn't shown up, while finance experts from all over the world are trying to solve the depression problem, that is non-existant in Ostend, this soon lets the people forget about O.F.",
+      "runtime_min": 80,
+      "director": "Alexis Granowsky",
+      "actors": [
+        "Alfred Abel",
+        "Peter Lorre",
+        "Harald Paulsen"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022042": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZDk0NmU2MGMtZGJkNi00NTA3LThjMTEtMmY4YmY2MWIzODc4XkEyXkFqcGdeQXVyNjc0MzMzNjA@._V1_SX300.jpg",
+      "imdb_rating": 6.5,
+      "imdb_votes": 146,
+      "content_rating": "Passed",
+      "plot": "On their Wedding day, Kathleen and Standish McNeil are followed home by Kid Athens, (a wanted murderer), and Policeman Martin French (sent to get Kathleen as a witness). Athens shoots French and tosses a gun, engraved with \"with love\" next to French's body. This sets up Kathleen (once a moll for Athen's) and Standish as the murderers. Eager Assistant Attorney John Hartman, who works for Athens, manipulates the jury to a guilty verdict. Standish (Mac) is sent to death row and Kathleen to a violent Woman's Prison. She's befriended by Ivory and Maria, but is viciously treated by inmate, Susie Thompson, a former moll of Athens before Kathleen. Kathleen discovers that her appeal has been denied and decides to escape with pregnant inmate, Maria. Kathleen is allowed a visit with Mac (Standish) and tells him of her plan to escape and tell the world of their innocence. Maria is shot while trying to cut the fence. Kathleen's getaway boat is smashed and she's recaptured...",
+      "runtime_min": 77,
+      "director": "Marion Gering",
+      "actors": [
+        "Sylvia Sidney",
+        "Gene Raymond",
+        "Wynne Gibson"
+      ],
+      "genres": [
+        "Crime",
+        "Drama",
+        "Mystery"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022054": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTEwNzEzZWMtN2U1Ni00ZTM5LTg4MWItNDhmNjVhMDkwZjhiXkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg",
+      "imdb_rating": 6.8,
+      "imdb_votes": 1499,
+      "content_rating": "Passed",
+      "plot": "Cary, Shep, Bill, and Francis are pilots who have only just survived the First World War. They linger in Europe in the aftermath, drinking and ostensibly having fun, but pessimistic and flip about their futures, as each feels himself somehow lost and dead inside as a result of the horrors he's experienced. They encounter beautiful, vivacious Nikki and adopt her as a sort of mascot and light around which they can hover in hopes of regaining the sense of warmth and life. Nikki does her best to reinvigorate her new friends, but despite the seeming lightheartedness of their escapades, the shadow of the war can never be dispelled.",
+      "runtime_min": 76,
+      "director": "William Dieterle",
+      "actors": [
+        "Richard Barthelmess",
+        "David Manners",
+        "Johnny Mack Brown"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022072": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYjllNzkyMmYtYzQxYS00ZTlhLWI1ZDMtZDRmMjAzZjNhMTY1XkEyXkFqcGdeQXVyNzA4ODc3ODU@._V1_SX300.jpg",
+      "imdb_rating": 6.7,
+      "imdb_votes": 17,
+      "content_rating": null,
+      "plot": "During the Austro Hungarian empire, a girl substitutes for her brother in a military academy.",
+      "runtime_min": 101,
+      "director": "Géza von Bolváry",
+      "actors": [
+        "Dolly Haas",
+        "Gustav Fröhlich",
+        "Livio Pavanelli"
+      ],
+      "genres": [
+        "Comedy",
+        "Musical"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022109": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZWEzNjVlNjgtZjk5Zi00ODM2LTg2NTYtMDQ3Yjc2YjU1ZmRiXkEyXkFqcGdeQXVyODUyMTkwOTg@._V1_SX300.jpg",
+      "imdb_rating": 5.1,
+      "imdb_votes": 143,
+      "content_rating": "Passed",
+      "plot": "The son, Bob Dudley (Richard Cromwell) , of a famous football coach, Coach Jack Dudley (Jack Holt), do not see eye-to-eye and the son chooses to play football at a rival college. Bob is injured while scoring the winning touchdown against his father's team...and they are reconciled.",
+      "runtime_min": 71,
+      "director": "Edward Sedgwick",
+      "actors": [
+        "Jack Holt",
+        "Richard Cromwell",
+        "Joan Marsh"
+      ],
+      "genres": [
+        "Drama",
+        "Sport"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022110": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZTQzN2FiMDMtZjAzYi00MWQ0LWIyNDEtNjkwMWQ2OTc4ZDY0XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.6,
+      "imdb_votes": 65,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 6,
+      "director": "Dave Fleischer, Ted Sears",
+      "actors": [],
+      "genres": [
+        "Animation",
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022111": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BODBjNjQ2N2MtOTFhOS00NjNlLTkyYjktYjU1ZTFmNzZkMDY4XkEyXkFqcGc@._V1_QL75_UY562_CR23,0,380,562_.jpg",
+      "imdb_rating": 6.8,
+      "imdb_votes": 3609,
+      "content_rating": "Passed",
+      "plot": "When major womanizer Sam Spade's secretary tells him that the new customer waiting outside his office is a knockout, he wastes no time before seeing her. She's a knockout with money and she wants to spend it on his services as a private detective. Neither he nor his partner Miles Archer believes her story about wanting to protect her sister, but with the money she's paying, who cares? The job proves to be more dangerous than either of them expected. It involves not just the lovely dame with the dangerous lies, but also the sweaty Casper Gutman, the fey Joel Cairo, and the thuggish young Wilmer Cook. Three crooks, all of them looking for the statuette of a black bird they call the Maltese Falcon.",
+      "runtime_min": 80,
+      "director": "Roy Del Ruth",
+      "actors": [
+        "Bebe Daniels",
+        "Ricardo Cortez",
+        "Dudley Digges"
+      ],
+      "genres": [
+        "Crime",
+        "Drama",
+        "Film-Noir"
+      ],
+      "critics": {
+        "rt": 71
+      },
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022115": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOTJhM2EzZjItZDRhMS00NjM2LTliMDAtNGRjYzZmMjQzYjllXkEyXkFqcGdeQXVyNTM3MDMyMDQ@._V1_SX300.jpg",
+      "imdb_rating": 6.5,
+      "imdb_votes": 131,
+      "content_rating": null,
+      "plot": "Family Brandt has lost its fortune in oil speculation, and they have great debts at the local bank. This one is threatened with its own crash due to lack of money. The only hope is Brandt's uncle Thomas Hoffman, an American millionaire, who is coming for a visit. Bank Accountant Schmidt uses his own money to welcome him properly, presenting himself as Brandt's daughter's fiance, but it turns out, that Hoffmann never was a millionaire, in fact he still owns the city of Chicago about $100 for medical treatment. Yet with his existance alone he starts a big scheme to bring back prosperity. Surprisingly it works, yet there are some problems: 1st: Chicago wants the money back, asking at the foreign office in Berlin for help, and 2nd: Hoffmann does not like the sheme at all, and tries to go back to his quiet and peaceful Chicago...",
+      "runtime_min": 92,
+      "director": "Carl Boese",
+      "actors": [
+        "Hedy Lamarr",
+        "Heinz Rühmann",
+        "Hans Moser"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022119": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYjFjNDUxYjctYzU2MC00ZThiLTkwY2YtZTQ2OWFjNGNkYTEwXkEyXkFqcGdeQXVyNTcwNjUwNzk@._V1_SX300.jpg",
+      "imdb_rating": 6.1,
+      "imdb_votes": 1079,
+      "content_rating": "Passed",
+      "plot": "Four years ago, Michael Trevor was a promising newspaper man named Jimmie Powers, but because of a scandalous incident, he is no longer able to make a living in the United States. He now runs a scandal sheet in Paris, living on the money he mulcts out of wealthy Americans who conduct secret rendezvous in Paris, but as a gentleman racketeer, Michael refuses to blackmail women. Michael's latest victim is Harold Taylor, the soft coal baron of Pennsylvania. Posing as a novelist, Michael befriends Taylor by suggesting that he prosecute the editor of a scandal sheet who is about to print a story about him and a blonde. Taylor asks Michael to give the editor $2,000 to keep quiet, and Michael pockets the money. He then meets Taylor's charming niece, Mary Kendall, who is in Paris with her suitor, Frank Thompson, whom she does not love. While Frank is in London on business, Mary and Michael fall in love and he confesses his true identity, but promises to reform, and she accepts his proposal. Michael's ex-girl friend, Irene Harper, who helps him run the scandal sheet, was hoping that Michael would swindle Taylor out of enough money for her to post bail for her kid brother in America. When Michael tells her that he and Mary are going to marry, Irene flies into a jealous rage and convinces Michael he will never be allowed to go straight and that marriage to an ex-con would be unfair to Mary. To convince Mary that he was a crook all along, Michael goes to Taylor with a scandalous story about Mary and Michael visiting a notorious inn, and demands $10,000 to keep quiet. Mary, heartbroken, slaps Michael across the face, but agrees to have her uncle write Michael a check. Irene, meanwhile, has tipped off the police, and they politely ask Michael to leave the country. Irene then confesses that she pawned her jewelry to post bail for her brother after she realized Michael really loved Mary. Frank and Mary then sail home to America while Michael and Irene sail to Capetown, South Africa. On the ship's deck, Michael rips up Taylor's check and throws it overboard.",
+      "runtime_min": 74,
+      "director": "Richard Wallace, Edward Goodman",
+      "actors": [
+        "William Powell",
+        "Carole Lombard",
+        "Wynne Gibson"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022121": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOTQyYmNhNWQtNjNkZC00YTgzLWEwMTItNTNjNzY5NGM4N2JmXkEyXkFqcGdeQXVyNDYzMDk2NDU@._V1_SX300.jpg",
+      "imdb_rating": 6.5,
+      "imdb_votes": 236,
+      "content_rating": null,
+      "plot": "A man in bad sorts hires a burglar to later kill him, then changes his mind when his fortunes turn and must find the contracted murderer before it is too late.",
+      "runtime_min": 97,
+      "director": "Robert Siodmak",
+      "actors": [
+        "Heinz Rühmann",
+        "Lien Deyers",
+        "Raimund Janitschek"
+      ],
+      "genres": [
+        "Comedy",
+        "Film-Noir"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022127": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMGYzYTU1ZDktM2Q0OS00YjhiLWFlMGMtZTVkNjQ4NTRiYzljXkEyXkFqcGdeQXVyODgzNDIwODA@._V1_SX300.jpg",
+      "imdb_rating": 6.7,
+      "imdb_votes": 173,
+      "content_rating": null,
+      "plot": "Betty Boop is queen of the Masquerade Ball where, among other antics, Bimbo and a lecherous old man vie for her affections.",
+      "runtime_min": 7,
+      "director": "Dave Fleischer, Al Eugster",
+      "actors": [
+        "Ann Little",
+        "Billy Murray"
+      ],
+      "genres": [
+        "Animation",
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022134": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYmI4MDUyYWQtYjAxZC00NThkLWI3MmYtMWY4MmU0YmY5NjFhXkEyXkFqcGdeQXVyNDY3MzU2MDM@._V1_SX300.jpg",
+      "imdb_rating": 5.7,
+      "imdb_votes": 351,
+      "content_rating": null,
+      "plot": "While at West Point Denton rebuffs Evelyn Palmer who shows up later as the wife of his commanding officer in Arizona. When he takes a shine to her sister Bonita, Evelyn accuses him of making illicit advances toward her while the Colonel's away. The Colonel asks for Denton's resignation.",
+      "runtime_min": 70,
+      "director": "George B. Seitz",
+      "actors": [
+        "Laura La Plante",
+        "John Wayne",
+        "June Clyde"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022152": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMWVkYTJhZGItZjc0OS00M2Y1LTgxYWItOGMyNDNkNGYyM2JhXkEyXkFqcGdeQXVyODgzNDIwODA@._V1_SX300.jpg",
+      "imdb_rating": 6.3,
+      "imdb_votes": 163,
+      "content_rating": null,
+      "plot": "Bimbo's minding his baby brother, but neighbor Betty Boop (with dog's ears) wants him to come over and play.",
+      "runtime_min": 7,
+      "director": "Dave Fleischer, Shamus Culhane",
+      "actors": [
+        "Billy Murray",
+        "Mae Questel"
+      ],
+      "genres": [
+        "Animation",
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022153": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZDRiMzk2ODItZjc5Mi00YTcxLWExNTItMzczMmNjYmM5NmE3XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.2,
+      "imdb_votes": 2419,
+      "content_rating": "Passed",
+      "plot": "After Florence Fallon's father dies unappreciated in the church where he preached for many years, she becomes embittered and loses faith. She teams up with Horsby, a con man, and performs fake miracles for profit. But the love and trust of a blind man restores her faith in God and her fellow man.",
+      "runtime_min": 90,
+      "director": "Frank Capra",
+      "actors": [
+        "Barbara Stanwyck",
+        "David Manners",
+        "Sam Hardy"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": {
+        "rt": 100
+      },
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022164": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BODZiOTAwYmYtNGIzYS00ZGIyLWFhMjktNjBmZThmNWExZmMzXkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg",
+      "imdb_rating": 6.2,
+      "imdb_votes": 590,
+      "content_rating": "Approved",
+      "plot": "An extremely large Old King Cole sings his story. His \"fiddlers three\" turn out to be the Three Blind Mice. And his book is Mother Goose, which illustrates Little Miss Muffett, Jack and Jill (they meet Simple Simon at the top of the hill), Humpty Dumpty, Little Jack Horner (his pie also contains the four-and-twenty blackbirds), Little Bo Peep, Little Boy Blue (his horn brings the sheep home, one of which falls in black mud and becomes Baa Baa Black Sheep), and Hey Diddle Diddle.",
+      "runtime_min": 8,
+      "director": "Burt Gillett",
+      "actors": [
+        "Marion Darlington",
+        "Walt Disney",
+        "Allan Watson"
+      ],
+      "genres": [
+        "Comedy",
+        "Family",
+        "Musical"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022165": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNTYxNDE1NTA5OV5BMl5BanBnXkFtZTgwMjEyNjE3MzE@._V1_SX300.jpg",
+      "imdb_rating": 4.9,
+      "imdb_votes": 30,
+      "content_rating": null,
+      "plot": "A woman loses all her money in the 1929 stock market crash, and in order to support her family, goes back to her previous occupation--owner of a gambling house--which her son is dead set against.",
+      "runtime_min": 60,
+      "director": "John P. McCarthy",
+      "actors": [
+        "Clara Kimball Young",
+        "Bruce Kimball Warren",
+        "John Elliott"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022178": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYWM4NzJjOTYtYzQ1MS00MzM3LWJjMGYtMmRiMWUwOTFiNGYwXkEyXkFqcGdeQXVyNTUyNzA5ODE@._V1_SX300.jpg",
+      "imdb_rating": 6.4,
+      "imdb_votes": 188,
+      "content_rating": "Passed",
+      "plot": "In Panama, notorious nightclub hostess Carlotta kills a man in self-defense and is arrested for murder. Defending her at her trial is Dick Grady, a lawyer who has wasted his talent on alcohol. When he proves Carlotta's innocence, however, he regains respect and employment. Dick goes to Carlotta's apartment to thank her, and arrives just in time to keep her from committing suicide. He agrees that while the persona of Carlotta must die, the woman inside must go on and start anew. Loaning her his advance money, Carlotta and Dick create a new identity for her as \"Ann Trevor,\" and she moves to New York. Through various letters and repayment checks, Dick learns that Carlotta is happy and successful and falls in love with her. He relocates to New York, where Carlotta is employed as an interior decorator and is engaged to wealthy Larry Gordon. Carlotta is happy to see Dick again, but is dismayed to learn that he is in love with her. Dick believes she is deceiving Larry because she does not intend to tell him of her past. Carlotta is introduced to Larry's family and discovers that Larry's uncle is Roger Metcalf, Dick's employer from Panama. Dick visits at the same time and tells Carlotta's story, but informs them that Carlotta \"killed\" herself. Unable to conceal the truth any longer, Carlotta confesses her past, and although Larry and his mother try to be understanding, the engagement is broken. One year later, Carlotta is assigned to decorate the house that Larry originally bought for their marriage and finds that Dick has purchased it. Carlotta finally admits her love for Dick, and after accepting his marriage proposal, they enter their new home together.",
+      "runtime_min": 80,
+      "director": "George Abbott",
+      "actors": [
+        "Tallulah Bankhead",
+        "Fredric March",
+        "Harry Davenport"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022183": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNzA5NGJjMmItYWNjZC00MTZhLWExMjYtZjk1M2MxMDNlYTY5XkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg",
+      "imdb_rating": 7.5,
+      "imdb_votes": 4447,
+      "content_rating": "Passed",
+      "plot": "German film in which a sensitive girl is sent to an all-girls boarding school and develops a romantic attachment to one of her teachers. One of the earliest narrative films to explicitly portray homosexuality.",
+      "runtime_min": 87,
+      "director": "Carl Froelich, Leontine Sagan",
+      "actors": [
+        "Dorothea Wieck",
+        "Hertha Thiele",
+        "Emilia Unda"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": {
+        "rt": 100
+      },
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022188": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYTBmODBjNGQtNjEwNC00ZTA1LThhOGEtZDVkYjZmNTM2NTEwXkEyXkFqcGdeQXVyNTk5NzQ5Ng@@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": 9,
+      "content_rating": null,
+      "plot": "When Julius Seipold's wife Regine becomes suspicious that he is having an affair after discovering incriminating evidence, Julius manages to convince her that it is his innocuous assistant Max who is having a relationship.",
+      "runtime_min": 87,
+      "director": "Andrew Marton, Franz Wenzler",
+      "actors": [
+        "Sig Arno",
+        "Camilla Horn",
+        "Max Adalbert"
+      ],
+      "genres": [],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022191": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOTM5MWM2MmMtOGIyZS00N2RhLTgwMzgtNzgxNWEyM2MyZDBiXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.7,
+      "imdb_votes": 458,
+      "content_rating": "Not Rated",
+      "plot": "Coquettish socialite Kay Elliott has set her cap for Alan Ward, an associate in her father's law firm. But while pursuing Alan, she must fend off the advances of a greedy fortune-hunter, who is aided and abetted by his equally voracious sister.",
+      "runtime_min": 56,
+      "director": "Edward F. Cline",
+      "actors": [
+        "Alice White",
+        "Paul Page",
+        "Myrna Loy"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022223": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BN2UyYmQ4ZmUtYmNhZi00MWY3LWJhYzEtMTgyZWI1MGE1MzIzXkEyXkFqcGdeQXVyMzg1ODEwNQ@@._V1_SX300.jpg",
+      "imdb_rating": 6.0,
+      "imdb_votes": 515,
+      "content_rating": null,
+      "plot": "A porcelain-maker invites a guest to sell him chamber pots, but family problems cause interruptions.",
+      "runtime_min": 46,
+      "director": "Jean Renoir",
+      "actors": [
+        "Marguerite Pierry",
+        "Jacques Louvigny",
+        "Michel Simon"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022226": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZmRmMWQxM2QtMzhiNy00YzIxLWIzMDQtYTMzMDZjYjM3ZjdjXkEyXkFqcGdeQXVyNjc0MzMzNjA@._V1_SX300.jpg",
+      "imdb_rating": 5.9,
+      "imdb_votes": 52,
+      "content_rating": null,
+      "plot": "Once a Lady is a 1931 American Pre-Code drama film directed by Guthrie McClintic and starring Ruth Chatterton, Ivor Novello and Jill Esmond. The film, produced and distributed by Paramount Pictures, is a remake of the Pola Negri silent film Three Sinners (1928). The film was the final attempt by British matinée idol Novello to establish himself in Hollywood.",
+      "runtime_min": 80,
+      "director": "Guthrie McClintic",
+      "actors": [
+        "Ruth Chatterton",
+        "Ivor Novello",
+        "Jill Esmond"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022236": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNTU0MzA2MWMtNzA5Mi00OTkzLTg2M2ItZjFiZjgzZGI1MDdlXkEyXkFqcGdeQXVyMjUxODE0MDY@._V1_SX300.jpg",
+      "imdb_rating": 6.4,
+      "imdb_votes": 1410,
+      "content_rating": "Passed",
+      "plot": "Railroad fireman Bill White is a carefree ladies' man with an irresponsible streak. His buddy Jack Kulper, an engineer, is more solid and reliable. Bill comes to stay a while with Jack and his wife Lily. Bill and Lily fall in love, but not wishing to hurt Jack, Bill leaves without explanation. When Jack confronts Bill about his suspicions, the two fight and Jack is seriously injured. Bill is consumed with guilt and tries to make good, but Jack has his own ideas about that.",
+      "runtime_min": 71,
+      "director": "William A. Wellman",
+      "actors": [
+        "Grant Withers",
+        "Mary Astor",
+        "Regis Toomey"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022239": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BN2JjMmZlYjItNzNmMy00ZDM3LWFkZDYtN2YyNzQ5MGUyNmY2XkEyXkFqcGdeQXVyNTUyNzA5ODE@._V1_SX300.jpg",
+      "imdb_rating": 6.3,
+      "imdb_votes": 45,
+      "content_rating": null,
+      "plot": "Impoverished aristocrat's daughter Tommy Tucker (Jessie Matthews) is in love with radio announcer Bill Coverdale (Gene Gerrard), but he is engaged to her more glamorous sister Angela (Kay Hammond), who he does not love. Seeking escape from this hopeless situation, and her life of genteel poverty, Tommy flees abroad to Biarritz to become a nightclub singer.",
+      "runtime_min": 88,
+      "director": "Gene Gerrard",
+      "actors": [
+        "Gene Gerrard",
+        "Jessie Matthews",
+        "Kay Hammond"
+      ],
+      "genres": [
+        "Musical"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022241": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNmIxNjg3ODMtODExOS00NTA3LTllYmYtOWRjNTI5ZmU3NjViXkEyXkFqcGdeQXVyMzM4MjM0Nzg@._V1_SX300.jpg",
+      "imdb_rating": 7.1,
+      "imdb_votes": 137,
+      "content_rating": "Passed",
+      "plot": "In their farm house in a New York village, Ma Shelby prepares breakfast for her four children, Isaac, Tommy, Johnny and Susan, and then awakens them. The racket the boys make as they play and fight awakens their father, who spanks the eldest, Isaac. When a visitor chides Pa for not working, Ma sticks up for her husband, saying that he has a weak back and that he is waiting for a promised government job. At school, the teacher finds a drawing on the blackboard of Isaac kissing her. Isaac, who is \"sweet\" on the teacher, blames Johnny, who does not tattle on Tommy, the real culprit, and at home, Johnny receives a whipping from his father, which Ma, in tears, finally stops. Outside, Johnny's friend, Isabelle Potter, comforts him. Ma works late into the night sewing and ironing, and worries about a delinquent grocery bill. Years later, on Christmas Eve, Johnny, who now supports his parents, announces that he and Isabelle have finally become engaged. Susan and her husband, Ben Adams, a butcher, visit from New York City and bring Thomas, whose wife Phyllis has remained in the city. Isaac, now somewhat of a religious fanatic, and his wife Minnie are the last to arrive. After dinner, Pa meets two men for whom he has agreed to help transport some stolen liquor in a car that belongs to the paint company for which Johnny works. After Johnny walks Isabelle home, he hears gunshots and then sees his father drive past; Pa's cohorts have fired at some officers to create a diversion. When the car gets stuck in the snow, Johnny sends Pa home, saying that it would kill Ma if he were caught. The next morning, when Isaac brings his parents the news that Johnny is in jail and that an officer has been shot, Ma becomes hysterical and faints. Johnny, who is sentenced to three years imprisonment, urges Isabelle not to wait for him. After an upsetting dream, Pa plans to tell Ma the truth, but he dies before he can. Sometime later, Ma dreams that her family is still in the house. She is then startled to see Johnny, and he explains he has been released early for good behavior. Because he is ostracized in the small town, Johnny takes a job in Seattle and promises to send for Isabelle and Ma. Before he leaves, he arranges to mail Isaac money every month for Ma. After Isaac convinces Ma that it is best to close up the farm house, she goes to live with Thomas and Phyllis. Although Thomas invites her to stay as long as she likes, Phyllis, who is involved in an affair, objects. When Ma goes up to the roof where Phyllis is sunbathing with her lover to call her to the telephone, Phyllis berates her for snooping. After Phyllis gives her husband an ultimatum to choose between her or Ma, Ma goes to Susan and Ben, but Ben objects to her presence. Isaac, after receiving word that Johnny's engineering party is lost on an expedition to the North Pole, keeps the check sent for Ma for himself. Ma next comes to stay with Isaac, but because of Minnie's nagging, Ma goes to the poor farm, at Isaac's suggestion. When Johnny returns and learns that Ma is in the poorhouse and that Isaac did not give her the money he sent, Johnny fights him. He drags Isaac toward the poorhouse, as a crowd of townsfolk, who dislike Isaac, cheer. Isabelle finally stops Johnny by saying that it would break his mother's heart if she saw them, and Johnny sobs about his mother as Isabelle comforts him. At the poorhouse, Johnny asks a scrub woman about his mother before he realizes that she is Ma. He kicks her bucket away and carries her out, as she half sobs and half laughs. Soon, Johnny, Isabelle and Ma have fixed up the old house for Johnny and Isabelle's upcoming wedding. Although Johnny balks at inviting Isaac, Isabelle stops him from saying anything. Ma asks, \"Isn't life wonderful?\" as Johnny hugs them both.",
+      "runtime_min": 89,
+      "director": "Henry King",
+      "actors": [
+        "James Dunn",
+        "Sally Eilers",
+        "Mae Marsh"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022246": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTg0NDg4Mjg5NF5BMl5BanBnXkFtZTgwMjIyMzQwMjE@._V1_SX300.jpg",
+      "imdb_rating": 6.9,
+      "imdb_votes": 682,
+      "content_rating": "Approved",
+      "plot": "Musical comedy antics in an art deco bakery (motto: \"Glorifying the American Doughnut\") with Eddie Cantor as an assistant to a phoney psychic, who is mistaken for an efficiency expert and placed in charge. Complications ensue when the psychic and his gang attempt to rub the payroll.",
+      "runtime_min": 77,
+      "director": "A. Edward Sutherland",
+      "actors": [
+        "Eddie Cantor",
+        "Charlotte Greenwood",
+        "Barbara Weeks"
+      ],
+      "genres": [
+        "Comedy",
+        "Musical",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022276": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BM2RhOGYyNDAtZDZkNy00NjYyLWFiZTAtNTkyYTgyN2ZiNTg2XkEyXkFqcGdeQXVyNjE5MjUyOTM@._V1_SX300.jpg",
+      "imdb_rating": 6.9,
+      "imdb_votes": 2268,
+      "content_rating": "Passed",
+      "plot": "Marion is a factory worker who hopes to trade the assembly line, for a beautiful penthouse apartment. Mark Whitney, a wealthy and influential lawyer can make her dreams come true, but there is only one problem, he will give her everything but a marriage proposal. Will this affair ever lead to marriage?",
+      "runtime_min": 76,
+      "director": "Clarence Brown",
+      "actors": [
+        "Joan Crawford",
+        "Clark Gable",
+        "Wallace Ford"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022285": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMGNmMWU5MjktZWQwZS00N2QyLWJkN2MtMTQ0Y2Y4N2I3NDYyXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.4,
+      "imdb_votes": 259,
+      "content_rating": "Passed",
+      "plot": "Rich playboy Pike Winslow dons the mantle of 'The Reckoner', a mysterious avenger, when he learns that his lady friend Barbara Gerry's father has been framed in a bank embezzlement scandal. Using meticulous planning and split-second timing, Pike, along with his associates, the erudite 'Professor' and tough-guy scrapper 'Doc', attempt to find proof that will clear Gerry and identify the real culprits.",
+      "runtime_min": 69,
+      "director": "J. Walter Ruben",
+      "actors": [
+        "Richard Dix",
+        "Shirley Grey",
+        "Purnell Pratt"
+      ],
+      "genres": [
+        "Crime",
+        "Drama",
+        "Mystery"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022286": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYThlZDRjZjYtN2FmZS00NTQxLThlY2QtY2I0MGM5OWY1OWYxXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.6,
+      "imdb_votes": 23502,
+      "content_rating": "Passed",
+      "plot": "Tom Powers and Matt Doyle are best friends and fellow gangsters, their lives frowned upon by Tom's straitlaced brother, Mike, and Matt's straitlaced sister, Molly. From their teen-aged years into young adulthood, Tom and Matt have an increasingly lucrative life, bootlegging during the Prohibition era. But Tom in particular becomes more and more brazen in what he is willing to do, and becomes more obstinate and violent against those who either disagree with him or cross him. When one of their colleagues dies in a freak accident, a rival bootlegging faction senses weakness among Tom and Matt's gang, which is led by Paddy Ryan. A gang war ensues, resulting in Paddy suggesting that Tom and Matt lay low. But because of Tom's basic nature, he decides instead to take matters into his own hands.",
+      "runtime_min": 83,
+      "director": "William A. Wellman",
+      "actors": [
+        "James Cagney",
+        "Jean Harlow",
+        "Edward Woods"
+      ],
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "critics": {
+        "rt": 100,
+        "mc": 80
+      },
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022295": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNTZhZDJlMjctM2EyNS00NDc5LWEyYTgtZTY1OTgwMzViZDU4XkEyXkFqcGdeQXVyNTUyMTMyMDg@._V1_SX300.jpg",
+      "imdb_rating": 6.5,
+      "imdb_votes": 76,
+      "content_rating": null,
+      "plot": "A painter working at the Louvre is struck by the Mona Lisa. When he meets a girl who he thinks resembles the painting and she wants him to become famous he has the idea of robbing the painting. Based on the 1911 real robbery.",
+      "runtime_min": 89,
+      "director": "Géza von Bolváry",
+      "actors": [
+        "Willi Forst",
+        "Trude von Molo",
+        "Gustaf Gründgens"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022296": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNmUwYmY1YTItNThhNC00NDUxLTllNTctMjBkN2M2NDUzZDM2XkEyXkFqcGdeQXVyNTUyNzA5ODE@._V1_SX300.jpg",
+      "imdb_rating": 5.7,
+      "imdb_votes": 153,
+      "content_rating": "Passed",
+      "plot": "Story of a girl's unhappiness after her marriage to a man just jilted, and the manner in which she finally wins his affection.",
+      "runtime_min": 89,
+      "director": "Edward H. Griffith",
+      "actors": [
+        "Ina Claire",
+        "Robert Ames",
+        "Myrna Loy"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022309": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOTI0MTliZDktN2JlMi00YWMxLWJkZjItMzQ0YzFhODIyMDgzXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.9,
+      "imdb_votes": 62,
+      "content_rating": "Approved",
+      "plot": "The dream of Paul Dombey, the wealthy owner of the shipping company, is to have a son to continue his business. Tragically, Dombey's wife dies shortly after giving birth to their son.",
+      "runtime_min": 80,
+      "director": "John Cromwell",
+      "actors": [
+        "George Bancroft",
+        "Frances Dee",
+        "Robert Ames"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022321": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNTJlMjU2ZWEtZDhiMS00ZTI3LWI0NzctODY3Yjk1YTNjOWVlXkEyXkFqcGc@._V1_QL75_UY562_CR158,0,380,562_.jpg",
+      "imdb_rating": 6.4,
+      "imdb_votes": 571,
+      "content_rating": "Approved",
+      "plot": "A snobbish doctor in the tropics sends for a former nurse associate from England to marry him. But he is a changed man. He seeks fame through medicine and neglects his wife for his work. A returning plantation owner with a sullied reputation lures the woman away from her husband.",
+      "runtime_min": 69,
+      "director": "Alfred E. Green",
+      "actors": [
+        "William Powell",
+        "Doris Kenyon",
+        "Marian Marsh"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022335": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjI3MDE4Mjk4OV5BMl5BanBnXkFtZTgwMzI5Njc0MjE@._V1_SX300.jpg",
+      "imdb_rating": 6.9,
+      "imdb_votes": 2136,
+      "content_rating": "Passed",
+      "plot": "Sought by the New Orleans police for accidentally killing the man who raped her and forced her into prostitution, a woman flees New Orleans for a Caribbean island. Surrounded by lecherous criminals, she awaits the return of her fiancé and seems to be holding her own until the treachery of the local police chief leaves her but one choice to gain her freedom.",
+      "runtime_min": 73,
+      "director": "William A. Wellman",
+      "actors": [
+        "Dorothy Mackaill",
+        "Donald Cook",
+        "Ralf Harolde"
+      ],
+      "genres": [
+        "Crime",
+        "Drama",
+        "Romance"
+      ],
+      "critics": {
+        "rt": 100,
+        "mc": 57
+      },
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022343": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNmE0MzY1ZGItNWY2My00MTAyLWEwNWEtZGY3MmI5YjE1MWI3XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.7,
+      "imdb_votes": 132,
+      "content_rating": null,
+      "plot": "Scandal Sheet is a 1931 American crime film directed by John Cromwell and written by Oliver H.P. Garrett, Vincent Lawrence and Max Marcin. The film stars George Bancroft, Kay Francis, Clive Brook, Regis Toomey, Lucien Littlefield, Gilbert Emery and Harry Beresford. The film was released on January 31, 1931, by Paramount Pictures.",
+      "runtime_min": 77,
+      "director": "John Cromwell",
+      "actors": [
+        "George Bancroft",
+        "Kay Francis",
+        "Clive Brook"
+      ],
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022353": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTY3ZTA3ZGYtMjdiYS00NDAwLTg5YWMtZWM4YTU4ZDY1YjZkXkEyXkFqcGdeQXVyMTY5Nzc4MDY@._V1_SX300.jpg",
+      "imdb_rating": 5.8,
+      "imdb_votes": 409,
+      "content_rating": "Passed",
+      "plot": "In the waning days of WWI, a U.S. \"Mystery Ship,\" sets sail for the coast of Spain towing a submarine. Their mission is to find and sink a U-boat that has been especially effective in attacking Allied shipping. Posing as a harmless schooner, the mystery ship is in fact fitted with a formidable gun capable of sinking a U-boat. Stopping in the Canary Islands to refuel, the crew interacts with locals involved with Germans, and with Germans themselves, including the sister of the U-Boat commander, who is lurking offshore waiting for the coming battle.",
+      "runtime_min": 90,
+      "director": "John Ford",
+      "actors": [
+        "George O'Brien",
+        "Marion Lessing",
+        "Mona Maris"
+      ],
+      "genres": [
+        "Action",
+        "Drama",
+        "War"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022379": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZmFhZjMzNzMtOTJiMS00NDYyLWE3MzQtYjZlN2IyN2NmNGM0XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 4.9,
+      "imdb_votes": 30,
+      "content_rating": "Passed",
+      "plot": "Tim Walker has rounded up horses for delivery to the Army and needs to drive them through Shotgun pass. The Mitchell brothers are also in the horse business and they have blocked the pass in an attempt to stop him.",
+      "runtime_min": 58,
+      "director": "J.P. McGowan",
+      "actors": [
+        "Tim McCoy",
+        "Virginia Lee Corbin",
+        "Monte Vandergrift"
+      ],
+      "genres": [
+        "Western"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022382": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTY3MjU2MzcwM15BMl5BanBnXkFtZTgwMTA3MzU2MzE@._V1_SX300.jpg",
+      "imdb_rating": 5.6,
+      "imdb_votes": 627,
+      "content_rating": "Passed",
+      "plot": "A dim-witted slumlord tries to reform a gang of urban boys (and impress an attractive young woman) by transforming their rough neighborhood into a more decent place.",
+      "runtime_min": 74,
+      "director": "Zion Myers, Jules White",
+      "actors": [
+        "Buster Keaton",
+        "Anita Page",
+        "Cliff Edwards"
+      ],
+      "genres": [
+        "Action",
+        "Comedy",
+        "Crime"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022385": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZGU2NzNlZGMtMDYzNi00MDYwLWIxYjgtYjM0ZDA2NDJiNDE4XkEyXkFqcGdeQXVyODgzNDIwODA@._V1_SX300.jpg",
+      "imdb_rating": 6.2,
+      "imdb_votes": 189,
+      "content_rating": null,
+      "plot": "In a vaudeville act, Betty Boop (with dog's ears) sings \"You're Drivin' Me Crazy;\" Bimbo sneaks into the show and runs afoul of a stage hypnotist.",
+      "runtime_min": 6,
+      "director": "Dave Fleischer, Grim Natwick",
+      "actors": [
+        "Billy Murray",
+        "Mae Questel",
+        "Gus Wicke"
+      ],
+      "genres": [
+        "Animation",
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022404": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjM2NjRjMDItOTQ0Yy00ZGY0LTlkYWUtZmZlZTE0NWY1NzRjXkEyXkFqcGdeQXVyNTUyNzA5ODE@._V1_SX300.jpg",
+      "imdb_rating": 6.5,
+      "imdb_votes": 478,
+      "content_rating": "Passed",
+      "plot": "After an extended stay in Paris to care for her ailing mother, wealthy Nancy Gibson is happy to be heading back to her Long Island home to be reunited with her husband, Don Gibson, who she dearly loves. Upon her arrival at the house, Don is not there. Nancy learns from husband and wife Billy and Sally Ross - Don's business partner and Don's sister - that Don is with his mistress, Peggy Preston, who he intends to marry if Nancy will grant him a divorce. Apparently, everyone is aware of the situation and most, including Billy and Sally and the household servants, are on Nancy's side. After composing herself following receiving this devastating news, Nancy, who still loves Don and wants to be with him, decides that there are better ways of getting him back than to be the devastated wife. Acting the modern woman, Nancy pretends that she too has fallen in love with another man she met in Europe. As the other man, she uses the unwitting help of Brit, Sir Guy Harrington, a man she met on the transatlantic sailing back to New York, he who is merely an acquaintance but who is often viewed as the most eligible bachelor in all Britain. Beyond setting in motion her plan which includes her modern self inviting Peggy and her mother to spend the weekend at their estate, Nancy has to try and convince Sir Guy to help her, which may not be an easy thing to do since he himself is attracted to her, and thus would like to see her and Don break up.",
+      "runtime_min": 68,
+      "director": "Gregory La Cava",
+      "actors": [
+        "Mary Astor",
+        "Robert Ames",
+        "John Halliday"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022417": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOWQ2ZWUzMTAtZTQ3YS00MTI1LTgwNmItNGZiY2E3MWM5YWVlXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 91,
+      "director": "Georg Jacoby",
+      "actors": [
+        "Betty Bird",
+        "Lizzi Waldmüller",
+        "Fritz Schulz"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022421": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMzRlMWIzN2QtMjcxZS00NjBiLWJjMTktOTMyYTJjZGZhNGM2XkEyXkFqcGdeQXVyMTQ2MjQyNDc@._V1_SX300.jpg",
+      "imdb_rating": 6.1,
+      "imdb_votes": 141,
+      "content_rating": "Passed",
+      "plot": "At the end of his magic show at the Tivoli theater, Chatrand the Great announces over a radio broadcast that he is trying to establish the identity of a victim of amnesia, his assistant who goes by the name of Alexander. Found unconscious with a head wound two years earlier in the streets of Washington, Alexander, now a mind reader in the act, cannot remember anything about his previous life. Beverly Lane, whose brother Paul disappeared two years earlier, listens intently to her radio, but her uncle, financier John Carrington, calls the announcement a cheap publicity stunt. When Beverly insists on going to the theater, Carrington accompanies her. Before his performance, Chatrand, upon seeing Beverly through the stage curtains, recognizes her from a picture in the locket Alexander carries. He has always wanted to meet the woman in the picture. During the act, Chatrand blindfolds Alexander and has him describe objects belonging to members of the audience and answer their questions. When Chatrand asks Alexander to describe Beverly's locket, which is identical to Alexander's, Carrington protests and struggles with Chatrand. Sonya, Chatrand's assistant, pulls a light switch. In the dark, a hand wearing a spider ring fires a gun, and Carrington falls. The police soon arrive and keep the audience from leaving, as a man from the audience, Dr. Blackstone, attends to Carrington. After Inspector Riley finds a gun beside Alexander, who is unconscious, Chatrand removes Alexander's mask. Beverly then embraces him and identifies him as her lost brother. Chatrand brings Alexander out of his trance, and upon seeing Beverly, Alexander exclaims, \"He tried to kill me; I had to do it!\" Treating this as a confession, Riley has Alexander and Beverly taken to the theater manager's office, while he keeps Chatrand under observation. Chatrand, however, escapes into a casket and then through a trap door. Alexander tells Beverly that two years earlier Carrington attempted to steal all their money, and that when Carrington tried to kill him, he fell, precipitating his amnesia. Chatrand then finds out that Carrington had been receiving telephone calls from someone who lost a great deal of money to him. When Riley learns that Carrington has died, he arrests Alexander for first-degree murder. Chatrand, however, convinces Riley to let him conduct a seance before the audience is allowed to leave to try to make the murderer betray himself. During the seance, as Chatrand's image appears before the audience, and Carrington, speaking through Chatrand, threatens to name his murderer, a shot breaks the mirror which is conveying the image. Chatrand next has Alexander, in the guise of a mind reader, attempt to \"find\" the mind of the murderer. After he reveals a number of dark secrets in the minds of some members of the audience, Alexander says that the murderer wears a spider ring, and he names the row in which the murderer is sitting. As he is about to reveal the murderer's seat number, a shot rings out. Dr. Blackstone, who hysterically says that Carrington deserved death for ruining a savings bank and turning his family and thousands of others into paupers, is apprehended. Chatrand, who suffered a wound to his arm, is attended to by Beverly, who has grown fond of him.",
+      "runtime_min": 59,
+      "director": "Kenneth MacKenna, William Cameron Menzies",
+      "actors": [
+        "Edmund Lowe",
+        "Lois Moran",
+        "El Brendel"
+      ],
+      "genres": [
+        "Action",
+        "Crime",
+        "Mystery"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022433": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNjM0NzBkNmQtZDEwMC00Zjk2LTgyNDUtMDhjN2MzYWRhMzlkXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.5,
+      "imdb_votes": 156,
+      "content_rating": null,
+      "plot": "Engineering a $20,000 robbery, Mary and Joe draw up a pact to spend all the money foolishly and then commit suicide.",
+      "runtime_min": 76,
+      "director": "George Abbott",
+      "actors": [
+        "Nancy Carroll",
+        "Phillips Holmes",
+        "Louis Calhern"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022435": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYjAyYmEwYTQtNmEwMC00Y2NjLTgxNTgtZDljOGZmNTZmZTliXkEyXkFqcGdeQXVyNjc0MzMzNjA@._V1_SX300.jpg",
+      "imdb_rating": 5.9,
+      "imdb_votes": 540,
+      "content_rating": "Passed",
+      "plot": "Lisbeth is a modern woman who thinks that marriage is old fashioned. She has two men in her life; Steve, who wants to marry her and Alan, who wants her to travel with him. Despite all the warnings by her friends and family, Lisbeth goes to Mexico with Alan where she is happy until she finds out that he has a wife in Paris and that he is leaving for his next job without her. Devastated, she spends a few years in Europe being the life of the party. While her reputation is well known, her life of gaiety has not made her happy.",
+      "runtime_min": 81,
+      "director": "George Fitzmaurice",
+      "actors": [
+        "Norma Shearer",
+        "Robert Montgomery",
+        "Neil Hamilton"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022440": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTU2MzM0MTg3M15BMl5BanBnXkFtZTgwMjAzODgwMzE@._V1_SX300.jpg",
+      "imdb_rating": 6.0,
+      "imdb_votes": 366,
+      "content_rating": "Passed",
+      "plot": "A young couple's marriage is jeopardized by the husband's descent into alcoholism.",
+      "runtime_min": 87,
+      "director": "D.W. Griffith",
+      "actors": [
+        "Hal Skelly",
+        "Zita Johann",
+        "Charlotte Wynters"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": {
+        "rt": 33
+      },
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022458": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZTI2ZWQzNjAtYjJhZi00MDFmLTliOWItZjRmNTI2Y2U2ZTM2XkEyXkFqcGc@._V1_QL75_UY562_CR3,0,380,562_.jpg",
+      "imdb_rating": 7.3,
+      "imdb_votes": 7000,
+      "content_rating": "TV-PG",
+      "plot": "In his final film, F.W. Murnau presents the tale of two young lovers on the idyllic island of Bora Bora in the South Pacific. Their life is shattered when the old warrior declares the girl to be the Chosen Maid and it is forbidden for any man to even look upon her. Refusing to accept a life apart, they run off to another island, one that is decadent and westernized. The boy works as a pearl diver but not quite understanding the concept of money, is soon in debt. When the old warrior tracks them down they again plan to run away but in a desperate attempt to pay off his debts, the boy dives for pearls in shark-infested waters. The boy is successful but fate seems determined to keep the two lovers apart.",
+      "runtime_min": 86,
+      "director": "F.W. Murnau",
+      "actors": [
+        "Anne Chevalier",
+        "Matahi",
+        "Hitu"
+      ],
+      "genres": [
+        "Adventure",
+        "Drama",
+        "Romance"
+      ],
+      "critics": {
+        "rt": 92
+      },
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022463": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjA1NDg2MDAwM15BMl5BanBnXkFtZTgwMTM1ODg0MjE@._V1_SX300.jpg",
+      "imdb_rating": 6.0,
+      "imdb_votes": 258,
+      "content_rating": "Passed",
+      "plot": "Tarnished Lady is a 1931 Pre-Code American drama film directed by George Cukor. The screenplay by Donald Ogden Stewart is based on his short story, A Story of a New York Lady.",
+      "runtime_min": 83,
+      "director": "George Cukor",
+      "actors": [
+        "Tallulah Bankhead",
+        "Clive Brook",
+        "Phoebe Foster"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022481": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYjk5ZTQ0MWItNWFiNC00ZjI2LTk0Y2QtYjhiZDY4NGQzMDVhXkEyXkFqcGdeQXVyMTcyODY2NDQ@._V1_SX300.jpg",
+      "imdb_rating": 5.6,
+      "imdb_votes": 153,
+      "content_rating": "Approved",
+      "plot": "John Hanson (Conrad Nagel) is a bank teller and invests in stocks. He and his best friend (another bank teller) Phil Wilson (Robert Ames) live at a boarding house run by his Swedish fiance's aunt, Mrs. Larson (Bodil Rosing). While Phil lives to chase girls, John spends all his free time studying for the bar exam. He wants to be a successful lawyer and build a dream home and future for his fiance, Helga Larson (Betty Compson). But all work and no play makes John a dull boy, and Helga delights in Phil taking her out to shows to relieve her boredom. Months pass and John realizes the pal he loved stole the girl he loved! Phil reassures John he is not interested in her. John's stocks dive and threatened with financial ruin, he desperately steals ten grand to pay his broker, from the bank til of Phil's station. Police lieutenant Tom Rooney (Robert Emmett O'Connor) catches Phil leaving town with a one way ticket to Rio, trying to ditch Helga who thinks Phil will marry her. The bank examiner calls in Phil to explain the missing ten grand and John silently watches him take the bum rap and sentence. Revenge is fleeting however, as a marriage, son, home and money can't give him Helga's true love that she keeps for Phil. Five years later Phil escapes from Sing Sing and enters John and Helga's beautiful home, telling her he never intended to marry her. Hurt and double-crossed by the cad, she realizes her John the valiant lover. But is it too late? Guilt ridden, John intends to tell Rooney the truth and incriminate himself to set free Helga's true love so she can finally be happy, and officer Rooney is knocking at the front door...",
+      "runtime_min": 64,
+      "director": "George Archainbaud",
+      "actors": [
+        "Betty Compson",
+        "Conrad Nagel",
+        "Robert Ames"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022505": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYmRmZGRmMmUtMzBjNi00ZjQ5LWI3NTctNzdiY2ZkOWM0M2NhXkEyXkFqcGdeQXVyNzQ1NjM2MDg@._V1_SX300.jpg",
+      "imdb_rating": 7.2,
+      "imdb_votes": 55,
+      "content_rating": null,
+      "plot": "Bimbo is a lumberjack at a camp and must feed a seal co-worker fish in order to keep him working.",
+      "runtime_min": 8,
+      "director": "Dave Fleischer, Grim Natwick",
+      "actors": [
+        "Billy Murray"
+      ],
+      "genres": [
+        "Animation",
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022510": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNTlkNGRjZDEtNTM0Yi00N2RkLWFhODMtNjgzNGExYzk4MGNkXkEyXkFqcGdeQXVyNzQ1NjM2MDg@._V1_SX300.jpg",
+      "imdb_rating": 7.1,
+      "imdb_votes": 58,
+      "content_rating": null,
+      "plot": "Bimbo is out fishing. He encounters the usual problems on the open sea. A gigantic fish pulls him to the bottom where he is made king by the inhabitants. Of course, this makes no sense at all, but as usual, he turns it to his advantage. There's no Betty here and he arrogant little dog gets his way. These cartoons seem to be mass produced. I need to find some information about the milieu that supported them.",
+      "runtime_min": 6,
+      "director": "Dave Fleischer, Willard Bowsky",
+      "actors": [],
+      "genres": [
+        "Animation",
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022551": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNDI5YzRlMWQtMzQyNy00NmFhLWIzZWEtZDdiYjI5Njc4NmVkXkEyXkFqcGdeQXVyNTY4NjI2OTA@._V1_SX300.jpg",
+      "imdb_rating": 5.6,
+      "imdb_votes": 885,
+      "content_rating": "Passed",
+      "plot": "Seth Parker takes in Robbie Turner and protects him from his cruel father Rube. When the father disappears, Seth intends to raise Robbie as his own son. The vindictive father attacks Mary Lucy, a neighbor's daughter who is also trying to help Robbie. Mary's boyfriend David rescues her and Rube runs off with his son. But not for long.",
+      "runtime_min": 81,
+      "director": "William A. Seiter",
+      "actors": [
+        "Phillips Lord",
+        "Effie Palmer",
+        "Frank Albertson"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Music"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022554": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjIwNTg1NjE0Ml5BMl5BanBnXkFtZTgwMDU5NDUzMzE@._V1_SX300.jpg",
+      "imdb_rating": 5.9,
+      "imdb_votes": 31,
+      "content_rating": "Passed",
+      "plot": "With his father accused of murder, Tom heads after the real murderer who lives in a town of outlaws where no one is allowed in or out. To gain entry he poses as an escaping outlaw with his sidekick Banty posing as the pursuing lawman. This lets Tom join the gang but there is trouble later when Banty gets caught and sentenced to die.",
+      "runtime_min": 56,
+      "director": "Harry S. Webb",
+      "actors": [
+        "Tom Tyler",
+        "Josephine Hill",
+        "Harry Woods"
+      ],
+      "genres": [
+        "Drama",
+        "Western"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022565": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNmI3ZmNkOTItNWY5YS00MGY1LTlhYTQtNTgwMjdhM2IyOWM5XkEyXkFqcGdeQXVyMDU4MTQ0Ng@@._V1_SX300.jpg",
+      "imdb_rating": 4.4,
+      "imdb_votes": 274,
+      "content_rating": "Not Rated",
+      "plot": "Arrogant driver Windy Riley is crossing from New York to San Francisco in his car. However a wrong traffic plate in the desert misguides him and her goes to Hollywood instead. Windy loses his car to the bank since he has not paid the last installment, but the Repo Man runs into the car of a Hollywood executive and falsely blames Windy for the accident. The man sends Windy to work in the Publicity Department to pay for the damages in his car. Meanwhile, actress Betty Gray is in trouble with the studio due to bad publicity and the studio will call off her contract if she gets in trouble again. When Windy Riley arrives in the department, he believes that he is expert in publicity and he kidnaps film director Joseph Ross expecting to promote the film and Betty Gray. But snoopy reporter Lane finds that the director is missing and Windy needs to bring the director back in the studio otherwise Betty Gray will be fired.",
+      "runtime_min": 18,
+      "director": "Roscoe 'Fatty' Arbuckle",
+      "actors": [
+        "Louise Brooks",
+        "Jack Shutta",
+        "William B. Davidson"
+      ],
+      "genres": [
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022578": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOWM2YmEwMDEtMzdhNi00MjJiLWE4YTItZjFmYmNjNDg3OTE2XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.4,
+      "imdb_votes": 292,
+      "content_rating": null,
+      "plot": "Two sisters have arrived in New York straight from the country and settle down in one of those boarding houses for single women. May, the older, is a bit naive, while June, the younger, is much more worldly and world-wise. The next day, they go out looking for jobs and June makes sure her older sister gets one, while she snags herself a job and a saxophone playing beau named Pat Kelly. May also finds a beau, Boyd Wheeler, a young lawyer with a degree from Harvard. While June enjoys herself and the presents she gets from Kelly, May falls more and more in love with Boyd and rejects a proposal from her boss, archaeologist Dr. von Schrader, who then fires her. Without a job, May is free to spend even more time with Boyd, despite her sister's warnings. She is heartbroken when she learns that Boyd has gotten engaged to a society girl. June does her best to comfort her sister and decides to ask Dr. von Schrader to hire May again. Since von Schrader has fallen in love with June, he rehires May who asks him to honor his proposal, which he does. A week before the wedding June learns that Boyd's engagement is off and tells him to stay away from her sister. Of course he doesn't listen and May is just as much in love with him as before. She reveals to June that she is pregnant and June decides it's time for a shotgun wedding. Afterwards, when she tells Dr. van Schrader that his wedding with May is off, he reveals that he has been in love with June for a while and they become a couple as well.",
+      "runtime_min": 77,
+      "director": "Dorothy Arzner",
+      "actors": [
+        "Judith Wood",
+        "Dorothy Hall",
+        "Charles 'Buddy' Rogers"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022601": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYTI2NWM2NjctMjcyYi00NWE0LWE0ZTAtMjNkYzI5ZTg4MjIxXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.8,
+      "imdb_votes": 30,
+      "content_rating": null,
+      "plot": "A young man joins the revolutionary movement in 1905, aimed at Tsarist occupiers of Poland. The members of the secret organization conspire to take the life of a noted Russian general.",
+      "runtime_min": 94,
+      "director": "Ryszard Ordynski",
+      "actors": [
+        "Józef Wegrzyn",
+        "Karolina Lubienska",
+        "Adam Brodzisz"
+      ],
+      "genres": [
+        "Action",
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022959": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BY2E0MzhkMzctYTRlZS00NDM4LWE4NGQtMTI0NjBlODI1YmNhXkEyXkFqcGdeQXVyMDU4MTQ0Ng@@._V1_SX300.jpg",
+      "imdb_rating": 5.8,
+      "imdb_votes": 21,
+      "content_rating": null,
+      "plot": "A Masquers' Club spoof short. Newly-weds spend their wedding night in a run-down hotel, watched over by an under-employed house detective. When the bride goes missing, the groom (Horton) is chief suspect number one. Fortunately, t...",
+      "runtime_min": 18,
+      "director": "William Beaudine",
+      "actors": [
+        "Edward Everett Horton",
+        "Patsy Ruth Miller",
+        "Harry Gribbon"
+      ],
+      "genres": [
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0022964": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOGYxMWE5ZDItZTVlNS00ODljLWExNGEtYjVmOTc3YWI5M2M3XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.8,
+      "imdb_votes": 111,
+      "content_rating": null,
+      "plot": "Ten years after the end of World War I, Austrian soldier Franz leaves Russia and returns to his village, where he is reunited with Frieda, a woman who believes he is her long-lost son.",
+      "runtime_min": 76,
+      "director": "Otto Preminger",
+      "actors": [
+        "Hansi Niese",
+        "Attila Hörbiger",
+        "Betty Bird"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0023589": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZmU4N2MyNzAtYjdiZS00NWEwLTk3ZTgtNzQ5MGExYWI5NmQ4XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.5,
+      "imdb_votes": 748,
+      "content_rating": "Passed",
+      "plot": "Cassie has come to New York and goes to work as a model where her friend Gladys works. She falls in love with wealthy young Jerry who is already married. Gladys has the same probelm with her man Phelps.",
+      "runtime_min": 68,
+      "director": "William Beaudine",
+      "actors": [
+        "Jean Harlow",
+        "Mae Clarke",
+        "Walter Byron"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0024076": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOWNjYWU0YjItMDgwYi00OWNmLTljYzMtMDdiNDg0MGMyNzMzXkEyXkFqcGdeQXVyNTU2OTQ2Njk@._V1_SX300.jpg",
+      "imdb_rating": 5.4,
+      "imdb_votes": 86,
+      "content_rating": null,
+      "plot": "Goofy Goat thwarts a road hog in order to make it to the glee club on time and play the accordion in an amateur talent show.",
+      "runtime_min": 7,
+      "director": "Ted Eshbaugh",
+      "actors": [],
+      "genres": [
+        "Animation",
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0064680": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZWI5ODZmMTctYjA5YS00NTNhLWI3MjYtY2Q5ZWExMWJhZjAxXkEyXkFqcGdeQXVyMTEyNjQ2Mjg0._V1_SX300.jpg",
+      "imdb_rating": 7.7,
+      "imdb_votes": 898,
+      "content_rating": null,
+      "plot": "Brave sons of Khevsureti and Kisteti fight against each to protect their homelands. But, they confront faulty domestic traditions to respect enemy's true prowess and find themselves in conflict with own compatriots.",
+      "runtime_min": 77,
+      "director": "Tengiz Abuladze",
+      "actors": [
+        "Spartak Bagashvili",
+        "Rusudan Kiknadze",
+        "Ramaz Chkhikvadze"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0139144": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYzNhYmUwYTctNDQzZS00ODZkLTg4ODctZTMzNzU2YmI3Yzg5XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 4.8,
+      "imdb_votes": 108,
+      "content_rating": null,
+      "plot": "Musical numbers and comedy routines.",
+      "runtime_min": 18,
+      "director": "Oscar Micheaux",
+      "actors": [
+        "Celeste Cole",
+        "Amon Davis",
+        "Donald Heywood"
+      ],
+      "genres": [
+        "Short",
+        "Comedy",
+        "Music"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0139921": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNzIxMzQ5MjYtMGMwZS00NTk4LWI5YjctMThiZWMxMDNiZGMzXkEyXkFqcGdeQXVyMjUxODE0MDY@._V1_SX300.jpg",
+      "imdb_rating": 6.1,
+      "imdb_votes": 36,
+      "content_rating": null,
+      "plot": "Jonny wants to marry Evelyn, who refuses to marry unless her older sister, the hard-to-please Anna, gets married first. Literally by accident he meets bill poster Reggie and tries every trick in the book to couple him with Anna.",
+      "runtime_min": 76,
+      "director": "Edward Brophy",
+      "actors": [
+        "Buster Keaton",
+        "Marion Lessing",
+        "Paul Morgan"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0140388": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOGIzNzI1ZjMtOWNlNi00ZjVlLTk4M2ItMDgxZTU5ZDkyOTgyXkEyXkFqcGdeQXVyNTk5NzQ5Ng@@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": 15,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 108,
+      "director": "Arthur Robison",
+      "actors": [
+        "Nora Gregor",
+        "Egon von Jordan",
+        "Peter Erkelenz"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0142101": {
+      "poster_url": null,
+      "imdb_rating": 5.9,
+      "imdb_votes": 57,
+      "content_rating": null,
+      "plot": "Despite Oswald the Lucky Rabbit and his cartoons being popular and well received at the time, they have been vastly overshadowed over time by succeeding animation characters. It is a shame as, while not cartoon masterpieces, they are fascinating for anybody wanting to see what very old animation looked like.Of the 1931 batch of Walter Lantz Oswald cartoons from 'China' up to this, 'The Bandmaster' as of now has replaced 'The Farmer' as the best so far of that year's batch. That is also saying a lot, as most of the 1931 cartoons up to this point were mediocre, the only above average ones are 'Country School', 'The Farmer' and this.'The Bandmaster' may be a little thin in story, though not as much as a lot of Lantz Oswald cartoons, and the ending is a bit of a cheat.However, Oswald is as likable and fun as he is a vast majority of the time. The animation is some of the smoothest, most detailed and elaborate of all the 1931 batch of Lantz Oswald cartoons, on the same level as 'China' in this regard. The music has a lot of energy and is suitably dynamic, putting one in a good mood.Was really surprised at the quality of the gags. Most of the previous 1931 cartoons were severely lacking in laughs, but the gags in 'The Bandmaster' are not only funny (some of the funniest in a while) but remarkably imaginative and even with a surreal element that doesn't feel out of place at all.Synchronisation is decent and the sound isn't too muffled even if lacking occasionally in resonance.In summary, very good and compares favourably as far as the 1931 Oswald cartoons go. 8/10 Bethany Cox",
+      "runtime_min": 6,
+      "director": "Walter Lantz, William Nolan",
+      "actors": [
+        "Tex Avery",
+        "Pinto Colvig"
+      ],
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0142189": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYjI5YWJiNWUtZjk4Yy00YTJmLTliOTMtZmFhMzY4YjY3MzVlXkEyXkFqcGdeQXVyNzQ1NjM2MDg@._V1_SX300.jpg",
+      "imdb_rating": 3.9,
+      "imdb_votes": 16,
+      "content_rating": null,
+      "plot": "Despite Oswald the Lucky Rabbit and his cartoons being popular and well received at the time, they have been vastly overshadowed over time by succeeding animation characters. It is a shame as, while not cartoon masterpieces, they are fascinating for anybody wanting to see what very old animation looked like.While Walter Lantz was responsible for some good Oswald cartoons, though not all the best of his era were as good as the best of the Disney and Winkler eras, but also some lacklustre at best ones. While far from one of his worst, the second cartoon of the 1931 batch of Lantz's Oswald cartoons 'College' is a lacklustre effort with not much if anything special here.Its best asset is the animation, not as elaborate as his previous cartoon 'China' but smooth and detailed enough and very natural movements, gestures and expressions for Oswald. Not far behind is the energetic music score that is dynamic too with what's going on.Sound and synchronisation is not too sloppy, even if the sound occasionally lacks resonance, and while he has had better material Oswald is fun and likable.Pete however, while working well with Oswald, deserved much better than what he got, he doesn't have much funny or interesting in 'College'.As ever the story is paper thin and doesn't have the energy seen in the animation or heard in the music. 'College' also does nothing new with an idea fairly old in animation, similar concepts have been done to better effect since. If the material was good they may have been a little more forgivable, but there is very little if anything that is funny, let alone inventive, here, too much suffering from being too predictable and drawn out.In conclusion, watchable once but nothing special, nothing to warrant to me more than one watch. 4/10 Bethany Cox",
+      "runtime_min": 10,
+      "director": "Walter Lantz, William Nolan",
+      "actors": [
+        "Pinto Colvig",
+        "Tex Avery"
+      ],
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0146434": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNzAxYTIyNjMtNzllMC00OTllLTk1ZDItMWU4NTc5MDYyOTFkXkEyXkFqcGdeQXVyNzQ1NjM2MDg@._V1_SX300.jpg",
+      "imdb_rating": 4.3,
+      "imdb_votes": 37,
+      "content_rating": null,
+      "plot": "A fair for and by animals with some fun sight gags.",
+      "runtime_min": 8,
+      "director": "Mannie Davis, John Foster",
+      "actors": [],
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0150135": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZWEwNWE0YWUtYmM0MC00ZjVjLWJhOTUtZjhmMTFlNDJmNjBiXkEyXkFqcGc@._V1_QL75_UY562_CR185,0,380,562_.jpg",
+      "imdb_rating": 5.7,
+      "imdb_votes": 23,
+      "content_rating": null,
+      "plot": "Here's Charles Mintz' cartoon factory in early operation. Before he got his contract with Columbia, he had one with RKO, and here Toby the Pup is at the circus, with its side show, its equestrian acts, and its savage lions. Dick Huemer, Sid Marcus and Art Davis are the named talents, and while they would produce some wonderful cartoons in their time, here they are confronted with a short budget. This forces simlpe character designs and a lot of looping. The result is watchable, but not terribly interesting.",
+      "runtime_min": 6,
+      "director": "Arthur Davis, Dick Huemer, Sid Marcus",
+      "actors": [],
+      "genres": [
+        "Animation",
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0150891": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": null,
+      "director": "Frank Moser",
+      "actors": [],
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0153132": {
+      "poster_url": null,
+      "imdb_rating": 6.0,
+      "imdb_votes": 53,
+      "content_rating": null,
+      "plot": "Toby delivers his milk, gets caught in a bad storm, then attends a dance party.",
+      "runtime_min": 7,
+      "director": "Arthur Davis, Dick Huemer, Sid Marcus",
+      "actors": [],
+      "genres": [
+        "Animation",
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0156573": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOTNmN2NmZmItNjM4Ni00NmM3LTljZjEtYzQ0YTU1OWQ2MzJjXkEyXkFqcGdeQXVyMDI3OTIzOA@@._V1_SX300.jpg",
+      "imdb_rating": 7.4,
+      "imdb_votes": 27,
+      "content_rating": null,
+      "plot": "As such was sometimes the case in the early thirties ,there are two versions of the same film:Brigitte Helm is featured in both ,with Gustav FrÖhlich ,her co-star in \"Metropolis\" in the German version,and André Luguet in the French one.This version also features JEan Gabin as a mechanic but he seems to be bored stiff.At a time when the French productions often filmed plays ,this is a a laudable attempt at a story dealing with the sky and the aviators.An aviator is married and has a child :His wife is afraid he may die in those aerobatics ,and she urges him to call it a day;but the wife admires another pilot's feats.Offended ,the humiliated husband is aiming high: Ocean crossing ,no less! Unfortunately,the special effects are rather rough-and -ready ,(it was 1931)and in spite of the radio messages ,it's impossible to believe the aviators are in jeopardy.Director Yvan Noé's best work remains \"La Cavalcade Des Heures\".",
+      "runtime_min": 85,
+      "director": "Hans Behrendt",
+      "actors": [
+        "Brigitte Helm",
+        "André Luguet",
+        "André Roanne"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0192842": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTUyNzM0NTY2M15BMl5BanBnXkFtZTcwMTY4Nzk0MQ@@._V1_SX300.jpg",
+      "imdb_rating": 5.9,
+      "imdb_votes": 78,
+      "content_rating": "Not Rated",
+      "plot": "Bai Le De and Hu Lun tung are military cadets. After graduating, Hu Lin Tung is appointed captain of Guangdong headquarters and goes away. Later, Bae Le De is also appointed to a post at the same place. Hu Lun Ting falls in love with Luo Hua, daughter of the local commander.",
+      "runtime_min": 100,
+      "director": "Wancang Bu",
+      "actors": [
+        "Lingyu Ruan",
+        "Cho-cho Lam",
+        "Cilong Wang"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0194282": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMDZlN2UxODAtYTlkNS00ZmUzLWFmNzYtNDFiNzVkMDY2NTE0XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.3,
+      "imdb_votes": 56,
+      "content_rating": null,
+      "plot": "A narrator introduces this series of golf lessons featuring recent Grand Slam winner, Bobby Jones. The goal is to help players improve and to introduce the game to those who've never played. Bobby's on the course hitting practice shots when Dick Bartelmess invites him to watch two men on the 18th green who compete with each other every day. After Frank Craven misses a short putt to lose a bet with Joe E. Brown, Jones offers Craven a putting lesson. Bobby illustrates his grip, stance, back swing, and stroke. Craven takes a few practice putts and then calls Brown back for double or nothing.",
+      "runtime_min": 14,
+      "director": "George Marshall",
+      "actors": [
+        "Bobby Jones",
+        "O.B. Keeler",
+        "Richard Barthelmess"
+      ],
+      "genres": [
+        "Short",
+        "Sport"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0197678": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZDVmZTdlMGYtOTExZS00MmY2LWIxNzItOWJkNzQ2OWY1ZTIzXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.4,
+      "imdb_votes": 25,
+      "content_rating": null,
+      "plot": "German version of French boulevard farce: A flirtatious Polish relative is brought to a country estate and complicates relations among a recuperating cuckolded banker, his wife, and her painter lover.",
+      "runtime_min": 80,
+      "director": "Carl Boese",
+      "actors": [
+        "Liane Haid",
+        "Tala Birell",
+        "Fritz Schulz"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0212290": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNmNkYzg2ZmEtMTM1ZS00MThiLThlZDgtNmFkMDU1NWU1YmNkXkEyXkFqcGdeQXVyNzYzNjg4MTE@._V1_SX300.jpg",
+      "imdb_rating": 5.8,
+      "imdb_votes": 33,
+      "content_rating": null,
+      "plot": "Juku the Dog wanders around in a forest, finding abandoned weapons and forgotten skeletons.",
+      "runtime_min": 4,
+      "director": "Voldemar Päts",
+      "actors": [],
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0216980": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjEzY2U0YjktMzg0Ni00MzM0LWEyOWEtOTkwYjU4YzNlNmYyXkEyXkFqcGdeQXVyNzA4ODc3ODU@._V1_SX300.jpg",
+      "imdb_rating": 7.0,
+      "imdb_votes": 71,
+      "content_rating": null,
+      "plot": "Spanish-language version of Pardon Us (1931).",
+      "runtime_min": 62,
+      "director": "James Parrott",
+      "actors": [
+        "Stan Laurel",
+        "Oliver Hardy",
+        "Enrique Acosta"
+      ],
+      "genres": [
+        "Comedy",
+        "Musical"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0244046": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjVkNTcxMzItNzcwMC00YjJiLWE3YTEtYjc2YmI4NDVmYjI5XkEyXkFqcGdeQXVyNjc2NjQ2Nzg@._V1_SX300.jpg",
+      "imdb_rating": 6.1,
+      "imdb_votes": 125,
+      "content_rating": "Passed",
+      "plot": "This Dogville short takes place at an outpost in the Dogville Foreign Legion. As the story opens, the soldiers watch a newsreel, which includes the opera singer Galli Cur (a spoof of Amelita Galli-Curci) sing an aria. After the show, they go to the local bar and tell each other the stories behind the reason they joined the legion. All the stories are about how women did them wrong in one way or another. They all agree that they are fed up with women, until a certain visitor shows up.",
+      "runtime_min": 17,
+      "director": "Zion Myers, Jules White",
+      "actors": [
+        "Zion Myers",
+        "Jules White"
+      ],
+      "genres": [
+        "Short",
+        "Comedy",
+        "Family"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0252380": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYTNiYzJiM2ItZDAyYi00OGViLWJjYjQtZDcwY2VhMzYwYzJhXkEyXkFqcGdeQXVyMTk3NTc0MTk@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": 24,
+      "content_rating": null,
+      "plot": "This silent film opens with shots of a hand distributing charity from a silver plate to a waiting crowd and tells of the good king of Magadh's fight with his evil ministers. The king is poisoned by his brother, the evil Kalsen and the infant prince Chandrapratab, smuggled out by the loyal sardar Satyapal, grows up in a forest to become the acrobat Hamir (Hamir) in love with his partner, the beautiful Saranga (Pawar, credited as 'Ambu'). Saranga is kidnapped by Kalsen's son Ramanaraj , described as 'the perfect libertine', but Kalsen takes her away from his son and attempts to seduce Saranga with promises of wealth. The fearless Hamir fights dozens of soldiers, in amateurishly staged fights, trying to liberate her. In the end Saranga, rejected by her lover for having been tempted by Kalsen's promises of wealth, dons a mask and turns into a Zorr-type avenger. Hamir is eventually recognized by the royal tattoo on his shoulder and restored to the throne as well as reunited with Saranga.",
+      "runtime_min": 104,
+      "director": "G.P. Pawar",
+      "actors": [
+        "Lalita Pawar",
+        "Hamir",
+        "Ezak Daniel"
+      ],
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0262518": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNzUyMzc0NDgtOGExYS00NmFjLWEwYWYtNmRlODgxYTA5MDIzXkEyXkFqcGdeQXVyMDM1MzIyMQ@@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": 10,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 96,
+      "director": "Frederic Zelnik",
+      "actors": [
+        "Lya Mara",
+        "Alexander Murski",
+        "Walter Janssen"
+      ],
+      "genres": [],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0326864": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjVlYzUyN2QtNDllZC00MmZjLWJiMzItNjA5MGM4ZjVlZDUwXkEyXkFqcGdeQXVyMTU0MjI4NzY@._V1_SX300.jpg",
+      "imdb_rating": 7.3,
+      "imdb_votes": 27,
+      "content_rating": null,
+      "plot": "In the first RKO Short featuring the comedy team of Clark &amp; McCullough, Clark (Bobby Clark)and Grustark (Paul McCullough)seek refuge in the boarding house owned by Finlayson (James Finlayson)after wrecking the car owned by Morgan (Kewpie Morgan). Finlayson, never without rules, warns them there is no cooking allowed in the rooms and his new roomers proceed to pop corn over the gas heater. A young girl (Josephine Whittell)mistakes their room for the bathroom, which leads to some pre-code complications. The slapstick ending finds Clark and Grustark driving out of the boarding house in Morgan's car with a bed attached to the car.",
+      "runtime_min": 20,
+      "director": "Mark Sandrich",
+      "actors": [
+        "Bobby Clark",
+        "Paul McCullough",
+        "James Finlayson"
+      ],
+      "genres": [
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0350659": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZTZiZDc5NmItM2RmNS00MTJlLThmYTctY2FjZTA4MGU4NThiXkEyXkFqcGdeQXVyNTM3MDMyMDQ@._V1_SX300.jpg",
+      "imdb_rating": 6.4,
+      "imdb_votes": 504,
+      "content_rating": "Not Rated",
+      "plot": "A camera on an elevated train enters the Bronx. We look down at morning activity. Three title cards tell us, \"The Bronx does business ... and the Bronx lives ... on the street.\" We look in store windows, at fruit and vegetables on display, and at a newsstand. We see shops and shoppers, carts and autos. A truck dumps coal; the iceman cometh. Drying clothes hang on lines strung between buildings. Women push prams; children look down from balconies, a woman leans out an open window. The streets are busy. Children play dice, stickball, and hopscotch. An ice-cream pushcart arrives. There are cats, dogs, and pigeons. The camera goes to a rooftop for a panorama.",
+      "runtime_min": 11,
+      "director": "Jay Leyda",
+      "actors": [],
+      "genres": [
+        "Documentary",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt0485522": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BY2E4YjQ3MzQtMzA5ZC00NTgwLTlhMGUtMDQ5OGY3MmY1YzE1XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 5.4,
+      "imdb_votes": 2072,
+      "content_rating": null,
+      "plot": "J.P. Dutta's adaption of the Urdu novel \"Umrao Jan Ada\" by Mirza Haadi Ruswa (1905).",
+      "runtime_min": 188,
+      "director": "J.P. Dutta",
+      "actors": [
+        "Aishwarya Rai Bachchan",
+        "Shabana Azmi",
+        "Suniel Shetty"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt1187031": {
+      "poster_url": null,
+      "imdb_rating": 4.5,
+      "imdb_votes": 34,
+      "content_rating": null,
+      "plot": "In an on-camera interview, Ohio working girl Mary Clowes explains that she is offering her hand in marriage to whoever can provide $10,000 to support her parents, who have since lost their farm and who, following the deaths of her two brothers, rely on her as their lone source of financial support.",
+      "runtime_min": 2,
+      "director": null,
+      "actors": [
+        "Mary Clowes"
+      ],
+      "genres": [
+        "Short",
+        "News"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt13291354": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 10,
+      "director": null,
+      "actors": [
+        "Claude Flemming"
+      ],
+      "genres": [
+        "Documentary",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt1996314": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOTkwODNkNWMtN2E3Yi00ZmRjLTgwNDEtZGYwZGYyNWQ0ZDkwXkEyXkFqcGdeQXVyMTU1ODYxMDEw._V1_SX300.jpg",
+      "imdb_rating": 7.8,
+      "imdb_votes": 15,
+      "content_rating": null,
+      "plot": "Fox Movietone newsreel featuring the first ever sound film footage of 'Mahatma Gandhi' ever recorded.",
+      "runtime_min": 4,
+      "director": null,
+      "actors": [
+        "Mohandas K. Gandhi",
+        "Kasturba Gandhi"
+      ],
+      "genres": [
+        "Documentary",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt3087866": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "An itinerant medicine salesman sells joy in bottles with the aid of his band.",
+      "runtime_min": 8,
+      "director": "Ray Cozine",
+      "actors": [
+        "Ted Lewis",
+        "Red Nichols",
+        "Jack Teagarden"
+      ],
+      "genres": [
+        "Short",
+        "Music"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt4135792": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZDQ4ZDkxOGEtMWUwZi00NzNjLWJiNGMtY2FkMDU4ZjE0NTRmXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.2,
+      "imdb_votes": 33,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 6,
+      "director": "Herman Roessle",
+      "actors": [],
+      "genres": [
+        "Animation",
+        "Short",
+        "Fantasy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt5762774": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZGFjZmM1ZDktZWEyNC00MDQ3LWI4OGItZjIwZDQzMDRjMzkzXkEyXkFqcGdeQXVyMjMyMzI4MzY@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": 7,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 8,
+      "director": "Baruch Agadati",
+      "actors": [],
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
+      "schema": 4
+    },
+    "tt6435840": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 9,
+      "director": "Alfred J. Goulding",
+      "actors": [
+        "Joe Penner",
+        "Ulita Torgenson",
+        "Irene Blair",
+        "Gerald Pion"
+      ],
+      "genres": [
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2026-12-26T08:43:45Z",
       "schema": 4
     }
   },
