@@ -9839,6 +9839,68 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n54pp4v6pz2v",
+   "platform": "bluesky",
+   "id": "williamsburgrestored",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-20T19:04:28.765110+00:00",
+   "sampled": "2026-12-26T19:18:56.335628+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117820195987726074",
+   "platform": "mastodon",
+   "id": "williamsburgrestored",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-20T19:04:28.765110+00:00",
+   "sampled": "2026-12-26T19:18:56.335628+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5jgkwmsew2m",
+   "platform": "bluesky",
+   "id": "ride_ranger_ride",
+   "slot": "one-line",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-25T20:25:48.085895+00:00",
+   "sampled": "2026-12-26T19:18:56.335628+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117848825347323974",
+   "platform": "mastodon",
+   "id": "ride_ranger_ride",
+   "slot": "one-line",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-25T20:25:48.085895+00:00",
+   "sampled": "2026-12-26T19:18:56.335628+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
   }
  ]
 }

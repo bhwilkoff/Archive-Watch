@@ -6961,6 +6961,30 @@
    "kind": "short-film",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-26T19:18:22.217779+00:00",
+   "id": "sparrows-1926-by-william-beaudine",
+   "title": "Sparrows",
+   "slot": "now-showing",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5ltbapxss2q",
+   "format": "video",
+   "kind": "silent-film",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-26T19:18:22.217779+00:00",
+   "id": "sparrows-1926-by-william-beaudine",
+   "title": "Sparrows",
+   "slot": "now-showing",
+   "platform": "mastodon",
+   "url": "https://mastodon.social/@archivewatch/117854223437502079",
+   "format": "video",
+   "kind": "silent-film",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }
