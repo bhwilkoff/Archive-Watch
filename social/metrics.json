@@ -9807,6 +9807,38 @@
     "reposts": 0,
     "replies": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n52vlhlhye2s",
+   "platform": "bluesky",
+   "id": "theswordandtheflute",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-20T01:44:32.826047+00:00",
+   "sampled": "2026-12-26T02:49:13.796036+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5hlxegvhn2f",
+   "platform": "bluesky",
+   "id": "The_Second_Woman_",
+   "slot": "one-line",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-25T02:56:51.522963+00:00",
+   "sampled": "2026-12-26T02:49:13.796036+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
   }
  ]
 }
