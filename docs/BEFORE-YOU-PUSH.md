@@ -57,6 +57,10 @@ which way it is set.
 
 Because a skipped build can fail on GitHub, read that run after you push.
 
+Only one build runs on a Mac at a time, and only when the Mac has room, so an app build here may
+wait its turn. To build by hand, use `python3 tools/devlease.py build -- <command>`
+(`docs/CI-FLEET.md`, "Stay within what this computer and GitHub have").
+
 ## What it says, and what to do
 
 | It says | What it means | What to do |
