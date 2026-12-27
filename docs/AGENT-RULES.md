@@ -5,10 +5,10 @@ The shared method. `AGENTS.md` holds what is true of this app alone, and its mor
 ## The order of a change
 
 1. **Ask what it does for the person.** Run `learning-orientation-design` before any feature. The owner decides what the app does; propose, don't decide.
-2. **Read first:** the design doc, the platform's page in `docs/platforms/` (also `design-system.md` for the look, `shared-data.md` for data two clients read or multiplayer), and the skill whose trigger matches. Invoke a skill by name; don't re-derive it. With no skill mechanism, find it in `.claude/skills/README.md`.
+2. **Read first:** the design doc, the platform's page in `docs/platforms/` (also `design-system.md` for the look, `shared-data.md` for data two clients read or multiplayer), and every skill the work needs. In Claude Code the fleet plugin names them; load each before the first change. Any other agent finds them in `.claude/skills/README.md` or its skill list. Don't re-derive what a skill holds.
 3. **Quote the rule, then build.** If no rule fits or one conflicts, fix the doc first, then the feature.
 4. **See it work,** in the environment that ships. Show the command and its output, or a picture.
-5. **Finish in the same change:** `PARITY.md`, the docs, one version bump from `AppVersion.xcconfig`, and a commit that quotes the request.
+5. **Finish in the same change:** `PARITY.md`, the docs, one version bump from `AppVersion.xcconfig`, and a commit that quotes the request. End the commit message with `Skills: ` and the ones used; the merge step reads it.
 6. **Check before you push:** `python3 tools/preflight.py`, then push. Open the pull request when the work is finished; nothing runs on a branch without one. Do not use GitHub as the compiler, except that with `mac-runner off` app builds are skipped here and GitHub builds them: read that run (`docs/BEFORE-YOU-PUSH.md`).
 
 `feature-shipping-discipline` has the detail. Every round is write, play, publish: values and feedback are written here, the owner plays with it on real devices, and it goes out to others.
@@ -44,6 +44,8 @@ A test counts once it has been seen to fail for the right reason. Say what a per
 
 ## Design
 
+- Work that needs design needs a design skill: `mobile-first-density-design` for any screen, `frontend-design` for a new look, `ten-foot-detail-design` on a TV. Name the one you used. Someone other than the builder opens a picture of each changed screen before the merge; the fleet plugin checks both (`DECISIONS.md` 072 in the template).
+- Before you build or restyle anything on a screen, write its row in `docs/SCREENS.md`: who uses it, what they came to do, and how often. What is rarely used goes below the main thing, in the bar, or off the screen. Newcomers shown the picture must see what the screen is mainly for, and tap the right thing for everything else. A plain name or a standard symbol in its usual place is enough: never add explaining text, or enlarge a lesser control, to pass (`DECISIONS.md` 073 and 074 in the template).
 - Same features on every platform, each in its own idiom. Rebuild every platform that uses a shared file you touched.
 - `PARITY.md` has a row per feature and an honest cell per platform: ⏳ with a note for later, 🚫 with a reason for never, `n/a` when the device cannot. Audit it (`cross-platform-parity-discipline`).
 - Past about five views, a platform gets a binding design doc from `docs/templates/`. Where one doc inverts another on purpose, it says so; don't harmonize them. A rule the owner approves for all goes into every platform's doc the same day.
