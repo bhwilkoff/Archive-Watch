@@ -7,7 +7,7 @@
   "yearStart": 1973,
   "yearEnd": null,
   "overview": "Karate master Kiba (Sonny Chiba) foils a hijacking on his flight home to Japan and announces a bodyguard service. His first client, a secretive woman, draws him into a fight with drug traffickers and the mafia. The US version of Bodyguard Kiba, released in 1976 with added footage.",
-  "posterURL": "https://archive.org/services/img/the-bodyguard1973-widescreen-VIVA-CHIBA",
+  "posterURL": "https://archive.org/download/archivewatch-covers/the-bodyguard1973-widescreen-VIVA-CHIBA.171cc967.jpg",
   "backdropURL": null,
   "genres": [],
   "networks": [],
@@ -102,9 +102,6 @@
   "episodesCount": 4,
   "canonicalEpisodesCount": null,
   "tvdbID": null,
-  "artworkSource": "archive",
-  "cast": [],
-  "seriesImdbID": "tt33312057",
-  "canonicalEpisodeCount": 0,
-  "canonicalSeasons": null
+  "artworkSource": "generated",
+  "cast": []
 }

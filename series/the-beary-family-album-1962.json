@@ -7,7 +7,7 @@
   "yearStart": 1962,
   "yearEnd": null,
   "overview": "A short from The Beary Family, Walter Lantz Studio's theatrical cartoon series (1962-1972) about bumbling father Charlie Beary, his nagging wife Bessie, their teenage son Junior and young daughter Suzy.",
-  "posterURL": "https://archive.org/services/img/the-beary-family-album",
+  "posterURL": "https://archive.org/download/archivewatch-covers/the-beary-family-album.8860c8bf.jpg",
   "backdropURL": null,
   "genres": [],
   "networks": [],
@@ -554,6 +554,6 @@
   "episodesCount": 28,
   "canonicalEpisodesCount": null,
   "tvdbID": null,
-  "artworkSource": "archive",
+  "artworkSource": "generated",
   "cast": []
 }

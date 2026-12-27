@@ -3251,6 +3251,36 @@
    ]
   },
   {
+   "slug": "the-ed-wynn-show-1949",
+   "tvmazeID": 55223,
+   "title": "The Ed Wynn Show",
+   "matched": true,
+   "canonEps": 38,
+   "ourItems": 9,
+   "mappedEps": 0,
+   "extras": 9,
+   "repicked": 0,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 0,
+   "availableEps": 9,
+   "kinds": [
+    "series",
+    "single"
+   ],
+   "mergedFrom": 2,
+   "consumedRefs": [
+    {
+     "kind": "series",
+     "ref": "the-ed-wynn-show-1949"
+    },
+    {
+     "kind": "single",
+     "ref": "TheEdWynnShow1950"
+    }
+   ]
+  },
+  {
    "slug": "the-lawless-years-1959",
    "tvmazeID": 94732,
    "title": "The Lawless Years",
@@ -3438,31 +3468,6 @@
    ]
   },
   {
-   "slug": "the-ed-wynn-show-1949",
-   "tvmazeID": 55223,
-   "title": "The Ed Wynn Show",
-   "matched": true,
-   "canonEps": 38,
-   "ourItems": 9,
-   "mappedEps": 0,
-   "extras": 9,
-   "repicked": 0,
-   "deadItems": 0,
-   "repickSkipped": 0,
-   "bundles": 0,
-   "availableEps": 9,
-   "kinds": [
-    "series"
-   ],
-   "mergedFrom": 1,
-   "consumedRefs": [
-    {
-     "kind": "series",
-     "ref": "the-ed-wynn-show-1949"
-    }
-   ]
-  },
-  {
    "slug": "the-wednesday-play-1969",
    "tvmazeID": 28861,
    "title": "The Wednesday Play",
@@ -3614,6 +3619,36 @@
     {
      "kind": "series",
      "ref": "mackenzie-s-raiders-1958"
+    }
+   ]
+  },
+  {
+   "slug": "man-against-crime-1949",
+   "tvmazeID": 59557,
+   "title": "Man Against Crime",
+   "matched": true,
+   "canonEps": 79,
+   "ourItems": 8,
+   "mappedEps": 6,
+   "extras": 2,
+   "repicked": 1,
+   "deadItems": 0,
+   "repickSkipped": 0,
+   "bundles": 0,
+   "availableEps": 8,
+   "kinds": [
+    "series",
+    "single"
+   ],
+   "mergedFrom": 2,
+   "consumedRefs": [
+    {
+     "kind": "series",
+     "ref": "man-against-crime-1949"
+    },
+    {
+     "kind": "single",
+     "ref": "man-against-crime-tv-show"
     }
    ]
   },
@@ -3789,31 +3824,6 @@
     {
      "kind": "series",
      "ref": "hawkeye-and-the-last-of-the-mohicans-1957"
-    }
-   ]
-  },
-  {
-   "slug": "man-against-crime-1949",
-   "tvmazeID": 59557,
-   "title": "Man Against Crime",
-   "matched": true,
-   "canonEps": 79,
-   "ourItems": 7,
-   "mappedEps": 6,
-   "extras": 1,
-   "repicked": 0,
-   "deadItems": 0,
-   "repickSkipped": 0,
-   "bundles": 0,
-   "availableEps": 7,
-   "kinds": [
-    "series"
-   ],
-   "mergedFrom": 1,
-   "consumedRefs": [
-    {
-     "kind": "series",
-     "ref": "man-against-crime-1949"
     }
    ]
   },
@@ -6431,30 +6441,6 @@
    ]
   },
   {
-   "slug": "the-ed-wynn-show-1958",
-   "tvmazeID": 40536,
-   "title": "The Ed Wynn Show",
-   "matched": true,
-   "canonEps": 16,
-   "ourItems": 1,
-   "mappedEps": 0,
-   "extras": 1,
-   "repicked": 0,
-   "deadItems": 0,
-   "repickSkipped": 0,
-   "bundles": 0,
-   "kinds": [
-    "single"
-   ],
-   "mergedFrom": 1,
-   "consumedRefs": [
-    {
-     "kind": "single",
-     "ref": "TheEdWynnShow1950"
-    }
-   ]
-  },
-  {
    "slug": "re-the-end-of-the-tiny-world-half-a-year-later-2021",
    "tvmazeID": 92773,
    "title": "Re: The End of the Tiny World: Half A Year Later",
@@ -6551,11 +6537,11 @@
    ]
   },
   {
-   "slug": "rescue-the-girl-2025",
-   "tvmazeID": 86485,
-   "title": "Rescue the Girl",
+   "slug": "malibu-rescue-the-series-2019",
+   "tvmazeID": 40171,
+   "title": "Malibu Rescue: The Series",
    "matched": true,
-   "canonEps": 24,
+   "canonEps": 8,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -6702,7 +6688,7 @@
    "tvmazeID": 9539,
    "title": "NBC Nightly News",
    "matched": true,
-   "canonEps": 4924,
+   "canonEps": 4930,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -7038,7 +7024,7 @@
    "tvmazeID": 1129,
    "title": "Dungeons & Dragons",
    "matched": true,
-   "canonEps": 27,
+   "canonEps": 28,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -7086,7 +7072,7 @@
    "tvmazeID": 4735,
    "title": "Bread",
    "matched": true,
-   "canonEps": 72,
+   "canonEps": 71,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -7298,11 +7284,11 @@
    ]
   },
   {
-   "slug": "doctor-in-the-house-2015",
-   "tvmazeID": 27875,
+   "slug": "doctor-in-the-house-1969",
+   "tvmazeID": 8096,
    "title": "Doctor in the House",
    "matched": true,
-   "canonEps": 7,
+   "canonEps": 26,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -7706,11 +7692,11 @@
    ]
   },
   {
-   "slug": "daniel-sloss-live-shows-2018",
-   "tvmazeID": 45198,
-   "title": "Daniel Sloss: Live Shows",
+   "slug": "the-armando-iannucci-shows-2001",
+   "tvmazeID": 2574,
+   "title": "The Armando Iannucci Shows",
    "matched": true,
-   "canonEps": 2,
+   "canonEps": 8,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -9554,11 +9540,11 @@
    ]
   },
   {
-   "slug": "tvf-pitchers-2015",
-   "tvmazeID": 7329,
-   "title": "TVF Pitchers",
+   "slug": "tv-systrar-2021",
+   "tvmazeID": 50970,
+   "title": "Två systrar",
    "matched": true,
-   "canonEps": 10,
+   "canonEps": 8,
    "ourItems": 1,
    "mappedEps": 0,
    "extras": 1,
@@ -10250,9 +10236,9 @@
    ]
   },
   {
-   "slug": "alice-zouroku-2017",
-   "tvmazeID": 25928,
-   "title": "Alice & Zouroku",
+   "slug": "alice-or-alice-2018",
+   "tvmazeID": 35313,
+   "title": "Alice or Alice",
    "matched": true,
    "canonEps": 12,
    "ourItems": 1,
@@ -10538,11 +10524,11 @@
    ]
   },
   {
-   "slug": "227-1985",
-   "tvmazeID": 7602,
-   "title": "227",
+   "slug": "22-7-2020",
+   "tvmazeID": 45672,
+   "title": "22/7",
    "matched": true,
-   "canonEps": 116,
+   "canonEps": 12,
    "ourItems": 0,
    "mappedEps": 0,
    "extras": 0,
@@ -12238,7 +12224,6 @@
   "la-linea-the-complete-series-1-1971",
   "sportinglovedivx",
   "on-the-buses-1969-73",
-  "TheEdWynnShow1950",
   "Tales_Of_Tomorrow_-_World_Of_Water",
   "Tales_Of_Tomorrow_-_Red_Dust",
   "Andy_Griffith_The_Robbery",
@@ -23800,6 +23785,55 @@
    "items": 1,
    "kind": "single",
    "ref": "bob-vila-season-2-episode-14"
+  },
+  {
+   "title": "1954 Episode of the TV series \"Super Circus\"",
+   "year": 1954,
+   "items": 1,
+   "kind": "single",
+   "ref": "1954circus"
+  },
+  {
+   "title": "DVD Transfer 141 (Tiananmen Square Coverage and Odds & Ends)",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "dvd-transfer-141"
+  },
+  {
+   "title": "The A Team Season 1-5 Complete",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "the-a-team-s-01"
+  },
+  {
+   "title": "Portland Wrestling TV Broadcasts ( 1991)",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "portland-wrestling-tv-broadcasts-1991"
+  },
+  {
+   "title": "Lа quе ѕе аvесіnа | Т2 | Rеmаѕtеr MісrоНD-1080 Н265",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "spanish-neighborhood-sitcom-s02-remaster"
+  },
+  {
+   "title": "Father Knows Best (1954) [Complete Series + 1977 Reunion Films]",
+   "year": 1977,
+   "items": 1,
+   "kind": "single",
+   "ref": "father_knows_best_1954"
+  },
+  {
+   "title": "Joking Apart [Complete Series]",
+   "year": null,
+   "items": 1,
+   "kind": "single",
+   "ref": "joking-apart-s-01-e-01-episode-1"
   }
  ]
 }

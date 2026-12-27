@@ -1,127 +1,125 @@
 {
-  "version": 2,
-  "seriesID": "down-to-earth-with-zac-efron-2020",
-  "tvmazeID": 48866,
-  "title": "Down to Earth with Zac Efron",
-  "yearStart": 2020,
-  "yearEnd": null,
-  "overview": "Actor Zac Efron journeys around the world with wellness expert Darin Olien in a travel show that explores healthy, sustainable ways to live.",
-  "posterURL": "https://artworks.thetvdb.com/banners/series/384505/posters/5eff43219daab.jpg",
-  "backdropURL": null,
-  "genres": [
-    "Travel"
-  ],
-  "networks": [
-    "Netflix"
-  ],
-  "creator": null,
-  "seasons": [
+ "version": 2,
+ "seriesID": "down-to-earth-with-zac-efron-2020",
+ "tvmazeID": 48866,
+ "title": "Down to Earth with Zac Efron",
+ "yearStart": 2020,
+ "yearEnd": null,
+ "overview": "Actor Zac Efron journeys around the world with wellness expert Darin Olien in a travel show that explores healthy, sustainable ways to live.",
+ "posterURL": "https://artworks.thetvdb.com/banners/series/384505/posters/5eff43219daab.jpg",
+ "backdropURL": null,
+ "genres": [
+  "Travel"
+ ],
+ "networks": [
+  "Netflix"
+ ],
+ "creator": null,
+ "seasons": [
+  {
+   "seasonNumber": null,
+   "episodes": [
     {
-      "seasonNumber": null,
-      "episodes": [
-        {
-          "archiveID": "jsc2022m000159_Down_to_Earth_S2_E4_Adapt",
-          "seasonNumber": null,
-          "episodeNumber": null,
-          "title": "jsc2022m000159 Down to Earth S2 E4 Adapt-SOCIAL",
-          "overview": null,
-          "stillURL": "https://archive.org/services/img/jsc2022m000159_Down_to_Earth_S2_E4_Adapt",
-          "airDate": null,
-          "year": 2022,
-          "runtimeSeconds": 250,
-          "videoFile": {
-            "name": "jsc2022m000159_Down_to_Earth_S2_E4_Adapt-SOCIAL.ia.mp4",
-            "format": "h.264 IA",
-            "sizeBytes": 24752142,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/jsc2022m000159_Down_to_Earth_S2_E4_Adapt/jsc2022m000159_Down_to_Earth_S2_E4_Adapt-SOCIAL.ia.mp4"
-        },
-        {
-          "archiveID": "jsc2022m000164_Down_to_Earth_S2_E5_A_New_Chapter",
-          "seasonNumber": null,
-          "episodeNumber": null,
-          "title": "jsc2022m000164 Down to Earth S2 E5 A New Chapter-SOCIAL",
-          "overview": null,
-          "stillURL": "https://archive.org/services/img/jsc2022m000164_Down_to_Earth_S2_E5_A_New_Chapter",
-          "airDate": null,
-          "year": 2022,
-          "runtimeSeconds": 357,
-          "videoFile": {
-            "name": "jsc2022m000164_Down_to_Earth_S2_E5_A_New_Chapter-SOCIAL.ia.mp4",
-            "format": "h.264 IA",
-            "sizeBytes": 36181540,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/jsc2022m000164_Down_to_Earth_S2_E5_A_New_Chapter/jsc2022m000164_Down_to_Earth_S2_E5_A_New_Chapter-SOCIAL.ia.mp4"
-        },
-        {
-          "archiveID": "jsc2022m000235_Down_to_Earth_S2_E6_Leaving_Home",
-          "seasonNumber": null,
-          "episodeNumber": null,
-          "title": "jsc2022m000235 Down to Earth S2 E6 Leaving Home-SOCIAL",
-          "overview": null,
-          "stillURL": "https://archive.org/services/img/jsc2022m000235_Down_to_Earth_S2_E6_Leaving_Home",
-          "airDate": null,
-          "year": 2022,
-          "runtimeSeconds": 263,
-          "videoFile": {
-            "name": "jsc2022m000235_Down_to_Earth_S2_E6_Leaving_Home-SOCIAL.ia.mp4",
-            "format": "h.264 IA",
-            "sizeBytes": 26476342,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/jsc2022m000235_Down_to_Earth_S2_E6_Leaving_Home/jsc2022m000235_Down_to_Earth_S2_E6_Leaving_Home-SOCIAL.ia.mp4"
-        },
-        {
-          "archiveID": "jsc2023m000088_Down_to_Earth_S2_E8_Homecoming",
-          "seasonNumber": null,
-          "episodeNumber": null,
-          "title": "jsc2023m000088 Down to Earth S2 E8 Homecoming-SOCIAL",
-          "overview": null,
-          "stillURL": "https://archive.org/services/img/jsc2023m000088_Down_to_Earth_S2_E8_Homecoming",
-          "airDate": null,
-          "year": 2023,
-          "runtimeSeconds": 203,
-          "videoFile": {
-            "name": "jsc2023m000088_Down_to_Earth_S2_E8_Homecoming-SOCIAL.ia.mp4",
-            "format": "h.264 IA",
-            "sizeBytes": 19773012,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/jsc2023m000088_Down_to_Earth_S2_E8_Homecoming/jsc2023m000088_Down_to_Earth_S2_E8_Homecoming-SOCIAL.ia.mp4"
-        }
-      ]
-    }
-  ],
-  "episodesCount": 4,
-  "canonicalEpisodesCount": 16,
-  "tvmazeRating": 6.6,
-  "tvdbID": "384505",
-  "artworkSource": "tvdb",
-  "cast": [
-    {
-      "name": "Dylan Efron",
-      "character": "",
-      "order": 0,
-      "profilePath": null
+     "archiveID": "jsc2022m000159_Down_to_Earth_S2_E4_Adapt",
+     "seasonNumber": null,
+     "episodeNumber": null,
+     "title": "jsc2022m000159 Down to Earth S2 E4 Adapt-SOCIAL",
+     "overview": null,
+     "stillURL": "https://archive.org/services/img/jsc2022m000159_Down_to_Earth_S2_E4_Adapt",
+     "airDate": null,
+     "year": 2022,
+     "runtimeSeconds": 250,
+     "videoFile": {
+      "name": "jsc2022m000159_Down_to_Earth_S2_E4_Adapt-SOCIAL.ia.mp4",
+      "format": "h.264 IA",
+      "sizeBytes": 24752142,
+      "tier": 1
+     },
+     "downloadURL": "https://archive.org/download/jsc2022m000159_Down_to_Earth_S2_E4_Adapt/jsc2022m000159_Down_to_Earth_S2_E4_Adapt-SOCIAL.ia.mp4"
     },
     {
-      "name": "Zac Efron",
-      "character": "Zac Efron",
-      "order": 1,
-      "profilePath": "https://artworks.thetvdb.com/banners/v4/actor/277952/photo/64be3b3b95cc3.jpg"
+     "archiveID": "jsc2022m000164_Down_to_Earth_S2_E5_A_New_Chapter",
+     "seasonNumber": null,
+     "episodeNumber": null,
+     "title": "jsc2022m000164 Down to Earth S2 E5 A New Chapter-SOCIAL",
+     "overview": null,
+     "stillURL": "https://archive.org/services/img/jsc2022m000164_Down_to_Earth_S2_E5_A_New_Chapter",
+     "airDate": null,
+     "year": 2022,
+     "runtimeSeconds": 357,
+     "videoFile": {
+      "name": "jsc2022m000164_Down_to_Earth_S2_E5_A_New_Chapter-SOCIAL.ia.mp4",
+      "format": "h.264 IA",
+      "sizeBytes": 36181540,
+      "tier": 1
+     },
+     "downloadURL": "https://archive.org/download/jsc2022m000164_Down_to_Earth_S2_E5_A_New_Chapter/jsc2022m000164_Down_to_Earth_S2_E5_A_New_Chapter-SOCIAL.ia.mp4"
     },
     {
-      "name": "Darin Olien",
-      "character": "Darin Olien",
-      "order": 2,
-      "profilePath": "https://artworks.thetvdb.com/banners/person/8171858/5f1062b7851d8.jpg"
+     "archiveID": "jsc2022m000235_Down_to_Earth_S2_E6_Leaving_Home",
+     "seasonNumber": null,
+     "episodeNumber": null,
+     "title": "jsc2022m000235 Down to Earth S2 E6 Leaving Home-SOCIAL",
+     "overview": null,
+     "stillURL": "https://archive.org/services/img/jsc2022m000235_Down_to_Earth_S2_E6_Leaving_Home",
+     "airDate": null,
+     "year": 2022,
+     "runtimeSeconds": 263,
+     "videoFile": {
+      "name": "jsc2022m000235_Down_to_Earth_S2_E6_Leaving_Home-SOCIAL.ia.mp4",
+      "format": "h.264 IA",
+      "sizeBytes": 26476342,
+      "tier": 1
+     },
+     "downloadURL": "https://archive.org/download/jsc2022m000235_Down_to_Earth_S2_E6_Leaving_Home/jsc2022m000235_Down_to_Earth_S2_E6_Leaving_Home-SOCIAL.ia.mp4"
+    },
+    {
+     "archiveID": "jsc2023m000088_Down_to_Earth_S2_E8_Homecoming",
+     "seasonNumber": null,
+     "episodeNumber": null,
+     "title": "jsc2023m000088 Down to Earth S2 E8 Homecoming-SOCIAL",
+     "overview": null,
+     "stillURL": "https://archive.org/services/img/jsc2023m000088_Down_to_Earth_S2_E8_Homecoming",
+     "airDate": null,
+     "year": 2023,
+     "runtimeSeconds": 203,
+     "videoFile": {
+      "name": "jsc2023m000088_Down_to_Earth_S2_E8_Homecoming-SOCIAL.ia.mp4",
+      "format": "h.264 IA",
+      "sizeBytes": 19773012,
+      "tier": 1
+     },
+     "downloadURL": "https://archive.org/download/jsc2023m000088_Down_to_Earth_S2_E8_Homecoming/jsc2023m000088_Down_to_Earth_S2_E8_Homecoming-SOCIAL.ia.mp4"
     }
-  ],
-  "seriesImdbID": "tt12585152",
-  "imdbRating": 8.0,
-  "imdbVotes": 8494,
-  "canonicalEpisodeCount": 16,
-  "canonicalSeasons": 2
+   ]
+  }
+ ],
+ "episodesCount": 4,
+ "canonicalEpisodesCount": 16,
+ "tvmazeRating": 6.6,
+ "tvdbID": "384505",
+ "artworkSource": "tvdb",
+ "cast": [
+  {
+   "name": "Dylan Efron",
+   "character": "",
+   "order": 0,
+   "profilePath": null
+  },
+  {
+   "name": "Zac Efron",
+   "character": "Zac Efron",
+   "order": 1,
+   "profilePath": "https://artworks.thetvdb.com/banners/v4/actor/277952/photo/64be3b3b95cc3.jpg"
+  },
+  {
+   "name": "Darin Olien",
+   "character": "Darin Olien",
+   "order": 2,
+   "profilePath": "https://artworks.thetvdb.com/banners/person/8171858/5f1062b7851d8.jpg"
+  }
+ ],
+ "seriesImdbID": "tt12585152",
+ "imdbRating": 8.0,
+ "imdbVotes": 8494
 }
