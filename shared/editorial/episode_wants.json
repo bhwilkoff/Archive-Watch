@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T11:04:33Z",
+  "updated_at": "2026-12-27T11:08:34Z",
   "description": "Missing-episode queue: canonical episodes (from OMDb) that we don't yet have on Archive. Drained by tools/backfill_tv_episodes.py.",
   "stats": {
-    "total": 19720,
-    "wanted": 19449,
+    "total": 19755,
+    "wanted": 19484,
     "fulfilled": 271,
     "series_with_gaps": 403
   },
@@ -46841,6 +46841,16 @@
       "episodeImdbID": "tt0565735",
       "status": "wanted",
       "added_at": "2026-06-13T07:56:51Z"
+    },
+    {
+      "seriesID": "dragnet-1951",
+      "seriesTitle": "Dragnet",
+      "season": 3,
+      "episode": 37,
+      "title": "The Big Threat",
+      "episodeImdbID": "tt0565949",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
     },
     {
       "seriesID": "dragnet-1951",
@@ -154577,6 +154587,16 @@
       "seriesID": "the-colgate-comedy-hour-1950",
       "seriesTitle": "The Colgate Comedy Hour",
       "season": 2,
+      "episode": 1,
+      "title": "Host: Jackie Gleason; Guests: Johnny Johnston, Rose Marie, Esther Junger Dancers, Al Goodman and his Orchestra; cameo by Eddie Cantor",
+      "episodeImdbID": "tt0789901",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-colgate-comedy-hour-1950",
+      "seriesTitle": "The Colgate Comedy Hour",
+      "season": 2,
       "episode": 2,
       "title": "Host: Eddie Cantor; guest star: Cesar Romero",
       "episodeImdbID": "tt0789902",
@@ -170860,6 +170880,16 @@
       "seriesID": "the-lone-ranger-1949",
       "seriesTitle": "The Lone Ranger",
       "season": 3,
+      "episode": 26,
+      "title": "Sinner by Proxy",
+      "episodeImdbID": "tt0635441",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 3,
       "episode": 27,
       "title": "A Stage for Mademoiselle",
       "episodeImdbID": "tt0635322",
@@ -170890,11 +170920,31 @@
       "seriesID": "the-lone-ranger-1949",
       "seriesTitle": "The Lone Ranger",
       "season": 3,
+      "episode": 30,
+      "title": "Trouble in Town",
+      "episodeImdbID": "tt0635526",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 3,
       "episode": 31,
       "title": "Black Gold",
       "episodeImdbID": "tt0635332",
       "status": "wanted",
       "added_at": "2026-06-06T07:00:09Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 3,
+      "episode": 32,
+      "title": "The Durango Kid",
+      "episodeImdbID": "tt0635468",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
     },
     {
       "seriesID": "the-lone-ranger-1949",
@@ -170945,6 +170995,16 @@
       "episodeImdbID": "tt0635533",
       "status": "wanted",
       "added_at": "2026-06-06T07:00:09Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 3,
+      "episode": 39,
+      "title": "Death in the Forest",
+      "episodeImdbID": "tt0635355",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
     },
     {
       "seriesID": "the-lone-ranger-1949",
@@ -171010,6 +171070,16 @@
       "seriesID": "the-lone-ranger-1949",
       "seriesTitle": "The Lone Ranger",
       "season": 3,
+      "episode": 46,
+      "title": "Stage to Estacado",
+      "episodeImdbID": "tt0635449",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 3,
       "episode": 47,
       "title": "The Perfect Crime",
       "episodeImdbID": "tt0635491",
@@ -171035,6 +171105,26 @@
       "episodeImdbID": "tt0635410",
       "status": "wanted",
       "added_at": "2026-06-06T07:00:09Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 3,
+      "episode": 50,
+      "title": "Prisoner in Jeopardy",
+      "episodeImdbID": "tt0635425",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 3,
+      "episode": 51,
+      "title": "Diamond in the Rough",
+      "episodeImdbID": "tt0635361",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
     },
     {
       "seriesID": "the-lone-ranger-1949",
@@ -171090,6 +171180,16 @@
       "seriesID": "the-lone-ranger-1949",
       "seriesTitle": "The Lone Ranger",
       "season": 4,
+      "episode": 5,
+      "title": "Gold Town",
+      "episodeImdbID": "tt0635380",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 4,
       "episode": 6,
       "title": "Six-Gun Sanctuary",
       "episodeImdbID": "tt0635443",
@@ -171100,11 +171200,61 @@
       "seriesID": "the-lone-ranger-1949",
       "seriesTitle": "The Lone Ranger",
       "season": 4,
+      "episode": 7,
+      "title": "Outlaw's Trail",
+      "episodeImdbID": "tt0635420",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 4,
+      "episode": 8,
+      "title": "Stage to Tishomingo",
+      "episodeImdbID": "tt0635450",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 4,
       "episode": 9,
       "title": "Texas Draw",
       "episodeImdbID": "tt0635453",
       "status": "wanted",
       "added_at": "2026-06-06T07:00:09Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 4,
+      "episode": 10,
+      "title": "Rendezvous at Whipsaw",
+      "episodeImdbID": "tt0635429",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 4,
+      "episode": 11,
+      "title": "Dan Reid's Fight for Life",
+      "episodeImdbID": "tt0635348",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 4,
+      "episode": 12,
+      "title": "Tenderfoot",
+      "episodeImdbID": "tt0635452",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
     },
     {
       "seriesID": "the-lone-ranger-1949",
@@ -171135,6 +171285,46 @@
       "episodeImdbID": "tt0635388",
       "status": "wanted",
       "added_at": "2026-06-06T07:00:09Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 4,
+      "episode": 16,
+      "title": "Two for Juan Ringo",
+      "episodeImdbID": "tt0635531",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 4,
+      "episode": 17,
+      "title": "The Globe",
+      "episodeImdbID": "tt0635473",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 4,
+      "episode": 18,
+      "title": "Dan Reid's Sacrifice",
+      "episodeImdbID": "tt0635349",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 4,
+      "episode": 19,
+      "title": "Enfield Rifle",
+      "episodeImdbID": "tt0635366",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
     },
     {
       "seriesID": "the-lone-ranger-1949",
@@ -171180,6 +171370,26 @@
       "seriesID": "the-lone-ranger-1949",
       "seriesTitle": "The Lone Ranger",
       "season": 4,
+      "episode": 24,
+      "title": "Code of the Pioneers",
+      "episodeImdbID": "tt0635343",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 4,
+      "episode": 25,
+      "title": "The Law Lady",
+      "episodeImdbID": "tt0635476",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 4,
       "episode": 26,
       "title": "Uncle Ed",
       "episodeImdbID": "tt0635532",
@@ -171210,6 +171420,36 @@
       "seriesID": "the-lone-ranger-1949",
       "seriesTitle": "The Lone Ranger",
       "season": 4,
+      "episode": 29,
+      "title": "Sawtelle Saga's End",
+      "episodeImdbID": "tt0635435",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 4,
+      "episode": 30,
+      "title": "The Too-Perfect Signature",
+      "episodeImdbID": "tt0635508",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 4,
+      "episode": 31,
+      "title": "Trigger Finger",
+      "episodeImdbID": "tt0635521",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 4,
       "episode": 32,
       "title": "The Tell-Tale Bullet",
       "episodeImdbID": "tt0635506",
@@ -171220,11 +171460,31 @@
       "seriesID": "the-lone-ranger-1949",
       "seriesTitle": "The Lone Ranger",
       "season": 4,
+      "episode": 33,
+      "title": "False Accusations",
+      "episodeImdbID": "tt0635370",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 4,
       "episode": 34,
       "title": "Gold Freight",
       "episodeImdbID": "tt0635379",
       "status": "wanted",
       "added_at": "2026-11-29T12:50:47Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 4,
+      "episode": 35,
+      "title": "Wanted: The Lone Ranger",
+      "episodeImdbID": "tt0635534",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
     },
     {
       "seriesID": "the-lone-ranger-1949",
@@ -171360,6 +171620,16 @@
       "seriesID": "the-lone-ranger-1949",
       "seriesTitle": "The Lone Ranger",
       "season": 4,
+      "episode": 50,
+      "title": "The Sheriff's Wife",
+      "episodeImdbID": "tt0635501",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 4,
       "episode": 51,
       "title": "Counterfeit Redskins",
       "episodeImdbID": "tt0635345",
@@ -171385,6 +171655,16 @@
       "episodeImdbID": "tt0635513",
       "status": "wanted",
       "added_at": "2026-06-06T07:00:09Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 5,
+      "episode": 2,
+      "title": "The Sheriff of Smoke Tree",
+      "episodeImdbID": "tt0635499",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
     },
     {
       "seriesID": "the-lone-ranger-1949",
@@ -171445,6 +171725,16 @@
       "episodeImdbID": "tt0635479",
       "status": "wanted",
       "added_at": "2026-06-06T07:00:09Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 5,
+      "episode": 11,
+      "title": "Hot Spell in Panamint",
+      "episodeImdbID": "tt0635389",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
     },
     {
       "seriesID": "the-lone-ranger-1949",
@@ -171530,11 +171820,31 @@
       "seriesID": "the-lone-ranger-1949",
       "seriesTitle": "The Lone Ranger",
       "season": 5,
+      "episode": 20,
+      "title": "Breaking Point",
+      "episodeImdbID": "tt0635335",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 5,
       "episode": 21,
       "title": "A Harp for Hannah",
       "episodeImdbID": "tt0635320",
       "status": "wanted",
       "added_at": "2026-06-06T07:00:09Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 5,
+      "episode": 22,
+      "title": "Message from Abe",
+      "episodeImdbID": "tt0635401",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
     },
     {
       "seriesID": "the-lone-ranger-1949",
@@ -171575,6 +171885,36 @@
       "episodeImdbID": "tt0635341",
       "status": "wanted",
       "added_at": "2026-06-06T07:00:09Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 5,
+      "episode": 27,
+      "title": "Slim's Boy",
+      "episodeImdbID": "tt0635445",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 5,
+      "episode": 28,
+      "title": "Two Against Two",
+      "episodeImdbID": "tt0635529",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 5,
+      "episode": 29,
+      "title": "Ghost Town Fury",
+      "episodeImdbID": "tt0635377",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
     },
     {
       "seriesID": "the-lone-ranger-1949",
@@ -171635,6 +171975,16 @@
       "episodeImdbID": "tt0635394",
       "status": "wanted",
       "added_at": "2026-06-06T07:00:09Z"
+    },
+    {
+      "seriesID": "the-lone-ranger-1949",
+      "seriesTitle": "The Lone Ranger",
+      "season": 5,
+      "episode": 36,
+      "title": "The Banker's Son",
+      "episodeImdbID": "tt0635457",
+      "status": "wanted",
+      "added_at": "2026-12-27T11:08:34Z"
     },
     {
       "seriesID": "the-lone-ranger-1949",
