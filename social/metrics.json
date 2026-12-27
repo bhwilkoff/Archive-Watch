@@ -9933,6 +9933,37 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5ltbapxss2q",
+   "platform": "bluesky",
+   "id": "sparrows-1926-by-william-beaudine",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-26T19:18:22.217779+00:00",
+   "sampled": "2026-12-27T19:29:27.123887+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117854223437502079",
+   "platform": "mastodon",
+   "id": "sparrows-1926-by-william-beaudine",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-26T19:18:22.217779+00:00",
+   "sampled": "2026-12-27T19:29:27.123887+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
   }
  ]
 }

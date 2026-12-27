@@ -6997,6 +6997,30 @@
    "kind": "ephemeral",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-27T19:28:30.948514+00:00",
+   "id": "upagainstthewallmissamerica",
+   "title": "Up Against the Wall Miss America",
+   "slot": "from-the-vaults",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5oecbpaqi2j",
+   "format": "video",
+   "kind": "ephemeral",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-27T19:28:30.948514+00:00",
+   "id": "upagainstthewallmissamerica",
+   "title": "Up Against the Wall Miss America",
+   "slot": "from-the-vaults",
+   "platform": "mastodon",
+   "url": "https://mastodon.social/@archivewatch/117859927113993754",
+   "format": "video",
+   "kind": "ephemeral",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }
