@@ -783,6 +783,12 @@ keep serving it.
 
 ## Session Log
 
+### 2026-12-28 — A film with a slur in its title, reported by a viewer
+**Found**: a 1904 comedy visible on every platform since at least June 5, never featured, scheduled, or posted. **Done**: taken
+down by `takedowns.json`; `exclude_slur_titles` hides that kind of title on every build (Decision 209,
+`tools/test_slur_titles.py`). Of 50,644 visible titles it was the only one with that word. **Left**: the owner decides
+on one 1921 short held in `slur_titles.json`, and whether Decision 174 should reach live action.
+
 ### 2026-12-25 — Viewer reports 7 and 8
 
 - Asked: find what is wrong with Roku reports 7 (Coke_Commercial) and 8 (TheManFromSnowyRiver_201708) and fix
@@ -818,14 +824,4 @@ Asked to get as many 1931 films as possible for January 1, 2027. Decision 205.
 - Tried on the Google TV and left out, no gain: rows built ahead, and Home built off the main thread.
 - Open: why the main thread is gone in cluster a6de15e9. Read the thread named `AW m...` in the first reports of that
   build with `tools/stall_name.py` and the run's `r8-mapping` artifact.
-
-### 2026-12-24 — Android TV ANRs
-
-- Asked: find the real causes of the 1.3% user-perceived ANR rate and fix them. Data: Play's 35 ANR clusters,
-  48 sampled reports. TV only; most of the window is builds 69 to 73.
-- Play's 28-day rate fell from 1.58% (Dec 17) to 1.25% (Dec 23); build 74 reads 0.63%, build 75 too little data.
-- Fixed, ships with the next Android version: TV Home no longer recomposes whole on each remote step
-  (Decision 204). Fixed now: Pulse names a cluster from the main thread and publishes the rate per build.
-- Open: the largest cluster's main thread is idle. Catalog download and inflate can still run under a viewer
-  (in 4 sampled reports, all build 73). `pairip` license check (1 report) is Play's automatic protection.
 Older entries: `docs/SESSION-LOG.md` (verbatim, back to 2026-04-17).

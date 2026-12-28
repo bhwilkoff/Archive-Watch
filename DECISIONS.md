@@ -837,3 +837,25 @@ it late finished at once.
 **How to apply**:
 - An exact title is not an identity. A silent film uploaded with no year now waits for a source that names the file.
 - `early_date_watch.py` cannot see a match that explains the upload's name. Judge those by the picture.
+
+## 209 — A title that is a racial slur is hidden everywhere, whatever kind of film it is
+*Date: 2026-12-28*
+
+`remediate_catalog.exclude_slur_titles` hides an item (`excludedReason: slur_title`) when its title, its matched or
+original title, or its archive id holds a word from a short list that has no other reading. It runs on every build, so a
+new upload is hidden before it is ever published. `shared/editorial/slur_titles.json` `keep` names a title a person
+looked at and kept. A title the owner takes down goes in `takedowns.json` as `"case": "owner <date>"`.
+
+**Why**: the owner, 2026-12-28, after a viewer on Android reported a 1904 comedy with a slur in its title: *"do a
+thorough search for how this made it through and make sure it doesn't show anywhere."* It had been in the catalog since at
+least 2026-06-05, when the index was first committed. Each filter passed it for its own reason: its age made it public
+domain; its TMDb match was right; the adult and hate-propaganda rules read for other words; and Decision 174 reads
+only cartoons, only for a tag, and this film is live action with none. No rule read a title for a slur.
+
+**How to apply**:
+- The list stays short. Words with an innocent reading in the visible catalog are left out and named beside the pattern:
+  a raccoon hunt, the word of the time on films by and about Black Americans.
+- Alternate titles are not read: a film can have been published abroad under a slur and not be that film's title.
+- Episode titles inside a series are not read. None matched on 2026-12-28.
+- Decision 174 still governs racist caricature without a slur in the title: never recommended, always findable. One 1921
+  short waits in `keep` for the owner.
