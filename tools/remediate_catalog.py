@@ -2930,6 +2930,45 @@ _HATE_MARKERS = re.compile(
     re.I)
 
 
+# A racial slur that has no other reading in an English title (Decision 209). The
+# archive's own id counts too: an uploader's id keeps the word when TMDb's title
+# drops it. NOT here, because the visible catalog holds an innocent one: "coon"
+# (raccoon hunting), "chink", "spic", "spook", "negro" (the word of the time, on
+# films by and about Black Americans). akaTitles are not read: "And Then There
+# Were None" was published in Britain under a slur and is not that film's title.
+_SLUR_TITLE = re.compile(
+    r"(?<![a-z])(?:n[i1]gg(?:er|a|ah|uh|az|let)s?|dark(?:ie|ey|y)s?|darkies"
+    r"|pick?an+inn?(?:y|ie|ies)|jigaboos?|gooks?|kikes?)(?![a-z])", re.I)
+_SLUR_KEEP_PATH = REPO / "shared" / "editorial" / "slur_titles.json"
+
+
+def slur_in_title(it):
+    """The matched word when a title this app would print, or the item's id, is a slur."""
+    for k in ("title", "canonicalTitle", "originalTitle", "archiveID"):
+        s = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", str(it.get(k) or ""))
+        m = _SLUR_TITLE.search(s)
+        if m:
+            return m.group(0).lower()
+    return None
+
+
+def exclude_slur_titles(items, stats, keep=None):
+    """Hidden on every surface, every build, whoever wrote the item and whatever
+    its type. `keep` (slur_titles.json) names the titles a person looked at."""
+    if keep is None:
+        keep = json.loads(_SLUR_KEEP_PATH.read_text(encoding="utf-8")).get("keep") or {}
+    for it in items:
+        hit = it.get("archiveID") not in keep and slur_in_title(it)
+        if hit and not (it.get("excluded") is True and it.get("excludedReason")):
+            it["excluded"] = True
+            it["excludedReason"] = "slur_title"
+            stats["slur_title_excluded"] += 1
+        elif not hit and it.get("excludedReason") == "slur_title":
+            it["excluded"] = False
+            it.pop("excludedReason", None)
+            stats["slur_title_restored"] += 1
+
+
 def stamp_reviewed_provenance(items, stats):
     """A synopsis the agent read and kept, on an item that arrived after the
     provenance pass, carries no source: 16 returnees on 2026-09-17. It is the
@@ -4469,6 +4508,7 @@ def remediate(items):
 
     _drop_stale_year_markers()
     exclude_hate_propaganda(items, stats)
+    exclude_slur_titles(items, stats)
     flag_propaganda(items, stats)
     exclude_not_films(items, stats)
     exclude_audio_tracks(items, stats)
