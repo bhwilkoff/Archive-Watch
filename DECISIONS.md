@@ -856,7 +856,7 @@ only cartoons, only for a tag, and this film is live action with none. No rule r
 - The list stays short. Words with an innocent reading in the visible catalog are left out and named beside the pattern:
   a raccoon hunt, the word of the time on films by and about Black Americans.
 - Alternate titles are not read: a film can have been published abroad under a slur and not be that film's title.
-- Episode titles inside a series are not read. None matched on 2026-12-28.
+- Episode titles are read too, in `takedown_lib.hidden_by_title`. None matched on 2026-12-28.
 - Racist films without a slur in the title are Decision 210's.
 
 ## 210 — A film whose whole premise is racist is hidden everywhere; The Birth of a Nation is found by its title and by nothing else
@@ -879,6 +879,9 @@ pages, the sitemap and the playlists never read it.
   apps already on people's devices obey it with no release. The cost: an Android phone files it under Episodes in
   the results. `searchOnly` in the web index holds its real type.
 - A new surface that lists films must read `searchOnly`. `tools/test_search_only.py` asks each one that exists.
+- An episode is not a catalog item. In a cartoon collection's spine it is judged by the same rule and leaves the spine
+  (`takedown_lib.hidden_by_title`): six Bosko shorts were live as episodes of "Early WB Cartoons".
+- A cartoon is also judged by the name of the file it plays. Four uploads with harmless titles played a hidden short.
 - The Mac Creation Studio reads `clips.sqlite` and `subtitle.sqlite`, not the catalog, and both only grow. A hidden
   film leaves them through `withhold_index_rows.py`, before the publish guard takes its baseline.
 - A weak tag (racism, blackface, ethnic stereotype) still only stops a cartoon being recommended: it also sits on

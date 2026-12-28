@@ -9,12 +9,15 @@ short typed as live action. Controls: a different film under the same title, a
 cartoon with one bad scene (kept, never recommended), a film ABOUT racism, a
 classic with a blackface scene (the owner's choice, not this rule's).
 """
+import json
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import remediate_catalog as R
+import takedown_lib as T
 from drop_hidden_site_files import hidden_for_rights
 
 ok = True
@@ -79,6 +82,29 @@ check("... unless its rights had hidden it already", both["excluded"], True)
 gone = {**film("Jungle Jitters", 1938), "excluded": True, "excludedReason": "takedown"}
 R.exclude_racist_films([gone], Counter(), table={})
 check("a takedown is never undone by this rule", gone["excluded"], True)
+
+for name, title, year, plays, want in [
+        ("a harmless title that plays a hidden cartoon", "A Tale of Two Kitties", 1942, "Jungle Jitters (1938).mp4", True),
+        ("... in a collection", "Restored Looney Tunes", 1930, "02 - Congo Jazz.ia.mp4", True),
+        ("... by the character's name", "Cartoons", 1932, "Bosko_at_the_Zoo.mp4", True),
+        ("control: the file is another film of that name", "All This and Rabbit Stew", 1950,
+         "All This and Rabbit Stew (1950).mp4", False),
+        ("control: a file that says nothing", "A Tale of Two Kitties", 1942, "1942-kitties.mp4", False)]:
+    check(name, hidden(film(title, year, videoFile={"name": plays})), want)
+
+# The same shorts filed as episodes of a "TV" collection were live on 2026-12-28.
+with tempfile.TemporaryDirectory() as d:
+    (Path(d) / "series").mkdir()
+    for slug, genre, titles in [("early-cartoons", "Animation", ["Congo Jazz [9-22-30 LT]", "Smile, Darn Ya, Smile!"]),
+                                ("a-live-show", "Drama", ["Hold Anything", "Congo Jazz"])]:
+        (Path(d) / "series" / f"{slug}.json").write_text(json.dumps({
+            "seriesID": slug, "yearStart": 1930, "genres": [genre], "episodesCount": 2,
+            "seasons": [{"episodes": [{"archiveID": f"{slug}@{i}", "title": t} for i, t in enumerate(titles)]}]}))
+    T.strip_spines({}, Path(d))
+    left = {f.stem: [e["title"] for s in json.loads(f.read_text())["seasons"] for e in s["episodes"]]
+            for f in (Path(d) / "series").glob("*.json")}
+check("the same short filed as an episode is hidden, its neighbor stays", left["early-cartoons"], ["Smile, Darn Ya, Smile!"])
+check("control: a live show's episode that shares the name stays", left["a-live-show"], ["Hold Anything", "Congo Jazz"])
 
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)
