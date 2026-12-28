@@ -2,11 +2,12 @@
 # One emulator, up and trusting the lab's archive.org. start_tv.sh IMAGE PROFILE RAM_MB HEAP_MB DISK CERTS_DIR
 set -euo pipefail
 image=$1 profile=$2 ram=$3 heap=$4 disk=$5 certs=$6
+export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p "$ANDROID_AVD_HOME"
 bin=$ANDROID_HOME/cmdline-tools/latest/bin
-yes | "$bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+{ yes 2>/dev/null || true; } | "$bin/sdkmanager" --licenses >/dev/null 2>&1 || true
 "$bin/sdkmanager" --install emulator platform-tools "$image" >/dev/null
 echo no | "$bin/avdmanager" create avd --force -n lab -k "$image" -d "$profile"
-cfg=$(ls -d "${ANDROID_AVD_HOME:-$HOME/.android/avd}/lab.avd" "$HOME/.config/.android/avd/lab.avd" 2>/dev/null | head -1)/config.ini
+cfg=$ANDROID_AVD_HOME/lab.avd/config.ini
 set_() { sed -i "/^$1 *=/d" "$cfg"; echo "$1=$2" >> "$cfg"; }
 set_ hw.ramSize "$ram"; set_ vm.heapSize "$heap"; set_ disk.dataPartition.size "$disk"
 set_ hw.cpu.ncore 4; set_ hw.keyboard yes; set_ hw.gpu.enabled yes; set_ hw.gpu.mode swiftshader_indirect

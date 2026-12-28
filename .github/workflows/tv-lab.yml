@@ -44,17 +44,29 @@ jobs:
         with:
           ref: ${{ matrix.app == 'before' && (inputs.before || '24ef384b7d96ddde04e3b1fb3608394b6c777f87') || github.sha }}
           path: app
+      - name: Which app this is
+        id: is
+        run: echo "tree=$(git -C app rev-parse HEAD:android)-${{ hashFiles('lab/tools/tv_lab/add_probe.py') }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v5
+        id: built
+        with:
+          path: ${{ runner.temp }}/apps
+          key: tv-lab-apps-${{ steps.is.outputs.tree }}
       - uses: actions/setup-java@v6
+        if: steps.built.outputs.cache-hit != 'true'
         with:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v4
+        if: steps.built.outputs.cache-hit != 'true'
         with:
           packages: platform-tools
       - name: The readout, the same lines in both
+        if: steps.built.outputs.cache-hit != 'true'
         run: python3 lab/tools/tv_lab/add_probe.py app
       # The "timing" build is the store's own, R8 and all, signed with a debug key.
       - name: The Fire TV app and the Google app, as a store builds them
+        if: steps.built.outputs.cache-hit != 'true'
         working-directory: app/android
         run: |
           ./gradlew --no-daemon assembleAmazonTiming assembleGoogleTiming
