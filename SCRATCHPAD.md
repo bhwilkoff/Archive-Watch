@@ -786,8 +786,11 @@ keep serving it.
 ### 2026-12-28 — A viewer's Fire Stick stops every 15 seconds
 **Found**: the Android player kept at most two minutes of film, and less than 10 s of a big one, so a slow stretch at archive.org
 stopped it again and again. **Done**: Decision 212, the film ahead kept on a television's storage, with `FilmBankTest`,
-`PlaybackHttpTest` and `PlaybackBufferTest`. **Left**: see it on the Fire TV 4K Max with a slow network (`AWPLAY` in logcat), then
-release to Amazon and Play at the owner's word, with the starter list recut.
+`PlaybackHttpTest` and `PlaybackBufferTest`. The owner asked for a check on GitHub's
+runners, so `tv-lab.yml` plays whole films on virtual televisions: the live app stopped 24 to 29 times, this one never
+(`docs/TV-LAB.md`). It also showed the live app closing when the storage is full, now fixed. **Left**: see it on a real Fire TV
+(`AWPLAY` in logcat); release to Amazon and Play at the owner's word, with the starter list recut; and a fault it found that is
+older than this and not fixed: on Fire TV, Back takes two presses to close Player Options after a choice in it.
 
 ### 2026-12-28 — The borderline films are hidden too
 **Found**: films with one racist scene, yellow-peril serials, wartime reels and Nazi antisemitic films were left for the

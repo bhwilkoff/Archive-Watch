@@ -933,14 +933,18 @@ longer than that, the picture stops, and after a stop it went on with 5 s in han
 shipped settings, a 0.8 Mbps film on a connection that fell to 0.5 stopped 55 times in 25 minutes, 14 s apart. Two smaller
 faults were in the same code. Thirty seconds of watched film counted against the memory cap, so with a 48 MB cap a 10 Mbps
 film had 8 s ahead. And the player stopped reading for 70 s at a time, archive.org drops an idle connection, and the 60 s
-timeout was longer than the 50 s left. **The cause is worked out from the code, the catalog and Decision 021's
-measurements. It has not been seen on the viewer's stick.**
+timeout was longer than the 50 s left. On a virtual television with a stick's memory, and a line that fell to 0.6 of the
+film's rate for ten minutes, the live app stopped 24 to 29 times, about 20 s apart, and this one never did
+(`docs/TV-LAB.md`). **It has not been seen on the viewer's stick, or on any real one.**
 
 **How to apply**:
 - Never raise the memory cap to buy time: that is the crash of Play cluster c4b5f96e. Time comes from the storage.
 - Memory settings live in `PlaybackBuffer`, and its test runs Media3's own load control. *Check: `PlaybackBufferTest`.*
 - The bank hangs up when it has enough, and never holds an unread connection. A drop resumes from the exact byte, and the
   player hears of it only with nothing left to play. *Check: `FilmBankTest`, which plays the report against a fake archive.org.*
+- The saved film is a head start, not a cure: one that is slow from the first minute still stops in the end (after 13
+  minutes in the lab).
+- Saving the viewer's place never closes the app: with no space left the place is lost and the film goes on.
 - No lower quality on its own, and no giving up on a slow connection: a slow one is better finished.
 - Phones keep their buffer in memory, because they may be on mobile data. They get the 12 s timeout, the shorter tail and
   the 15 s after a stop.
