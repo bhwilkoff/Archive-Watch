@@ -5,7 +5,7 @@
 
 Writes OUT_DIR/result.json (what was measured), probe.log, line.log and pictures.
 """
-import base64, json, re, subprocess, sys, time, traceback, urllib.request
+import json, re, subprocess, sys, time, traceback, urllib.request
 from pathlib import Path
 
 SCENARIO, PKG, OUT = sys.argv[1], sys.argv[2], Path(sys.argv[3])
@@ -43,14 +43,21 @@ def free_mb():
     return int(sh("df -k /data | tail -1").split()[3]) // 1024
 
 
+def disk():
+    """The app's own word on its storage (add_probe.py): saved, left, free, catalog."""
+    log.flush()
+    lines = [l for l in (OUT / "probe.log").read_text(errors="replace").splitlines() if "AWDISK" in l]
+    return dict(re.findall(r"(\w+)=(\S*)", lines[-1])) if lines else {}
+
+
 def saved_mb():
     """The film on the storage: a file the app holds open and has already deleted."""
-    p = pid()
-    if not p:
-        return 0
-    out = sh(f"for f in /proc/{p}/fd/*; do case \"$(readlink $f)\" in *film-ahead*) stat -L -c '%i %b' $f;; esac; done")
-    blocks = {l.split()[0]: int(l.split()[1]) for l in out.splitlines() if len(l.split()) == 2}
-    return sum(blocks.values()) * 512 // 1_000_000
+    return int(disk().get("saved", 0)) // 1_000_000
+
+
+def ask_app(what, **extra):
+    sh(f"am broadcast -a AWLAB -p {PKG} --es do {what} " + " ".join(f"--es {k} {v}" for k, v in extra.items()))
+    time.sleep(1)
 
 
 def words():
@@ -84,7 +91,7 @@ def requests():
 # ── What the player says ─────────────────────────────────────
 log = open(OUT / "probe.log", "wb")
 subprocess.run(["adb", "logcat", "-c"])
-tail = subprocess.Popen(["adb", "logcat", "-v", "epoch", "AWPROBE:I", "AWPLAY:V", "AWTV:I", "AndroidRuntime:E", "*:S"], stdout=log)
+tail = subprocess.Popen(["adb", "logcat", "-v", "epoch", "AWPROBE:I", "AWDISK:I", "AWPLAY:V", "AWTV:I", "AndroidRuntime:E", "*:S"], stdout=log)
 
 
 def said():
@@ -169,11 +176,11 @@ def first_run():
     """The catalog comes as it does for a viewer, then a fresh start reads it."""
     sh(f"am start -W -n {PKG}/app.archivewatch.android.MainActivity")
     for _ in range(90):
-        if "catalog.sqlite" in sh(f"ls /data/data/{PKG}/files").split():
+        if "catalog.sqlite" in disk().get("catalog", "").split(","):
             break
         time.sleep(2)
     time.sleep(15)
-    result["catalog"] = sh(f"ls -l /data/data/{PKG}/files | grep sqlite")
+    result["catalog"] = disk().get("catalog")
     sh(f"am force-stop {PKG}")
 
 
@@ -314,13 +321,8 @@ def behave():
          idle_after=30, cut_every=97, profile=[[0, 60]])
     free_before = free_mb()
     result["free_mb_before"] = free_before
-    sh(f"mkdir -p /data/data/{PKG}/cache/subs")
-    cue = "WEBVTT\n\n" + "\n".join(f"{t // 3600:02d}:{t // 60 % 60:02d}:{t % 60:02d}.000 --> "
-                                   f"{(t + 2) // 3600:02d}:{(t + 2) // 60 % 60:02d}:{(t + 2) % 60:02d}.000\nFETCHED {t}\n" for t in range(0, 1200, 2))
-    sh(f"echo {base64.b64encode(cue.encode()).decode()} | base64 -d > /data/data/{PKG}/cache/subs/{FILM}.vtt")
-    owner = sh(f"stat -c %u /data/data/{PKG}").strip()
-    sh(f"chown -R {owner}:{owner} /data/data/{PKG}/cache/subs; restorecon -R /data/data/{PKG}/cache")
-
+    sh(f"am start -W -n {PKG}/app.archivewatch.android.MainActivity"); time.sleep(5)
+    ask_app("subs", id=FILM)
     check("the film starts", play)
 
     def options():
@@ -389,7 +391,7 @@ def behave():
     check("switching the copy", other_copy)
 
     def cleared():
-        sh(f"rm -rf /data/data/{PKG}/cache/*")
+        ask_app("clear")
         time.sleep(20); playing(20)
         key(*[RIGHT] * 70)
         return f"still playing at {round(playing(60)['pos'] / 1000)} s after a jump"
@@ -422,10 +424,12 @@ def behave():
     def killed():
         play(OTHER_FILM); time.sleep(20)
         held = saved_mb()
-        sh(f"kill -9 {pid()}"); time.sleep(4)
-        left = sh(f"ls /data/data/{PKG}/cache/film-ahead").strip()
-        assert not left, left
-        return f"{held} MB was held; {free_mb()} MB free now"
+        sh(f"am force-stop {PKG}"); time.sleep(4)
+        free = free_mb()
+        sh(f"am start -W -n {PKG}/app.archivewatch.android.MainActivity"); time.sleep(8)
+        left = int(disk()["left"])
+        assert left == 0, f"{left} bytes left behind"
+        return f"{held} MB was held; {free} MB free after"
 
     check("the space comes back when the app is killed", killed)
 

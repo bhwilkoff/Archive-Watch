@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# One emulator, up and trusting the lab's archive.org. start_tv.sh IMAGE PROFILE RAM_MB HEAP_MB DISK CERTS_DIR
+# One emulator, up, that finds the lab where archive.org should be. start_tv.sh IMAGE PROFILE RAM_MB HEAP_MB DISK
 set -euo pipefail
-image=$1 profile=$2 ram=$3 heap=$4 disk=$5 certs=$6
+image=$1 profile=$2 ram=$3 heap=$4 disk=$5
 export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p "$ANDROID_AVD_HOME"
 bin=$ANDROID_HOME/cmdline-tools/latest/bin
 { yes 2>/dev/null || true; } | "$bin/sdkmanager" --licenses >/dev/null 2>&1 || true
@@ -20,9 +20,5 @@ export PATH=$ANDROID_HOME/platform-tools:$PATH
 timeout 120 adb wait-for-device
 for _ in $(seq 150); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done
 [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] || { tail -50 emulator.log; exit 1; }
-adb root; sleep 3; adb wait-for-device
-adb push "$certs"/*.0 /data/local/tmp/ >/dev/null
-adb shell 'set -e; d=/system/etc/security/cacerts; mkdir -p /data/local/tmp/ca; cp $d/* /data/local/tmp/ca/
-  mount -t tmpfs tmpfs $d; cp /data/local/tmp/ca/* /data/local/tmp/*.0 $d/; chown root:root $d/*; chmod 644 $d/*; chcon u:object_r:system_file:s0 $d/*'
 adb shell 'settings put global private_dns_mode off; settings put global window_animation_scale 0; settings put global stay_on_while_plugged_in 7; settings put secure screensaver_enabled 0; settings put system screen_off_timeout 2147483647; input keyevent 224'
 adb shell 'getprop ro.build.version.release; getprop ro.build.characteristics; getprop dalvik.vm.heapsize; getprop dalvik.vm.heapgrowthlimit; getprop ro.product.cpu.abilist; grep MemTotal /proc/meminfo; df -h /data | tail -1; ping -c1 archive.org | head -1' | tee device.txt

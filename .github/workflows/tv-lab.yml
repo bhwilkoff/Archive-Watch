@@ -22,7 +22,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: tv-lab-${{ github.ref }}
+  group: tv-lab-${{ github.sha }}
   cancel-in-progress: true
 
 defaults:
@@ -46,7 +46,7 @@ jobs:
           path: app
       - name: Which app this is
         id: is
-        run: echo "tree=$(git -C app rev-parse HEAD:android)-${{ hashFiles('lab/tools/tv_lab/add_probe.py') }}" >> "$GITHUB_OUTPUT"
+        run: echo "tree=$(git -C app rev-parse HEAD:android)-${{ hashFiles('lab/tools/tv_lab/add_probe.py', 'lab/tools/tv_lab/make_certs.sh') }}" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v5
         id: built
         with:
@@ -61,16 +61,18 @@ jobs:
         if: steps.built.outputs.cache-hit != 'true'
         with:
           packages: platform-tools
-      - name: The readout, the same lines in both
+      - name: The readout and the stand-in's certificate, the same in both
         if: steps.built.outputs.cache-hit != 'true'
-        run: python3 lab/tools/tv_lab/add_probe.py app
+        run: |
+          mkdir -p "$RUNNER_TEMP/apps"
+          lab/tools/tv_lab/make_certs.sh "$RUNNER_TEMP/apps/certs"
+          python3 lab/tools/tv_lab/add_probe.py app "$RUNNER_TEMP/apps/certs/ca.pem"
       # The "timing" build is the store's own, R8 and all, signed with a debug key.
       - name: The Fire TV app and the Google app, as a store builds them
         if: steps.built.outputs.cache-hit != 'true'
         working-directory: app/android
         run: |
           ./gradlew --no-daemon assembleAmazonTiming assembleGoogleTiming
-          mkdir -p "$RUNNER_TEMP/apps"
           find app/build/outputs/apk -name '*.apk' -exec cp -v {} "$RUNNER_TEMP/apps/" \;
       - uses: actions/upload-artifact@v7
         with:
@@ -114,9 +116,8 @@ jobs:
       - name: The films and the stand-in for archive.org
         run: |
           mkdir -p out
-          tools/tv_lab/make_certs.sh "$RUNNER_TEMP/certs"
           tools/tv_lab/make_films.sh "$RUNNER_TEMP/films" ${{ matrix.films }}
-          sudo nohup python3 tools/tv_lab/archive_stand_in.py "$RUNNER_TEMP/certs/site.pem" "$RUNNER_TEMP/certs/site.key" \
+          sudo nohup python3 tools/tv_lab/archive_stand_in.py apps/certs/site.pem apps/certs/site.key \
             "$RUNNER_TEMP/films" > out/line-server.log 2>&1 &
       - name: The device
         env:
@@ -127,7 +128,7 @@ jobs:
             googletv) set -- 'system-images;android-33;android-tv;x86' tv_1080p 2048 192 6G ;;
             phone)    set -- 'system-images;android-33;google_apis;x86_64' pixel_5 4096 256 8G ;;
           esac
-          tools/tv_lab/start_tv.sh "$@" "$RUNNER_TEMP/certs"
+          tools/tv_lab/start_tv.sh "$@"
           mv device.txt emulator.log out/ || true
       - name: Play
         env:
@@ -135,7 +136,6 @@ jobs:
           SCENARIO: ${{ matrix.scenario }}
         run: |
           adb install -g apps/*"$FLAVOR"*.apk
-          adb root && sleep 2 && adb wait-for-device
           python3 -u tools/tv_lab/lab.py "$SCENARIO" com.archivewatch.app.timing out
       - uses: actions/upload-artifact@v7
         if: always()
