@@ -211,6 +211,9 @@
       this.rows = idx.items || [];
       this.shelves = idx.shelves || {};
       this.directorRank = idx.directorRank || [];
+      // Films a title search finds and nothing else does (Decision 210): their rows
+      // are typed as episodes to keep them off every grid; this has the real type.
+      this.searchOnly = idx.searchOnly || {};
       this.collections = idx.collections || {};
       this.collectionIds = idx.collectionIds || [];
       // Tonight (WEB-DESIGN §4.1b): {date: archiveID}, chosen by rule in the
@@ -4047,7 +4050,7 @@
       // real backdrop and falls back to the poster, which is what every native
       // Detail does. It is set as a background-image so the blur can crop it
       // freely -- the POSTER beside it is still never reshaped (Decision 097).
-      const ctype = row[3];
+      const ctype = Data.searchOnly?.[id] || row[3];
       const eyebrow = $('item-eyebrow');
       if (eyebrow) {
         const label = TYPE_LABELS[ctype] || '';

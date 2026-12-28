@@ -264,11 +264,13 @@ def as_list(v):
 
 
 def build_page(*, url, app_arg, title_tag, og_title, desc, image, wide, og_type,
-               body, ld, foot=None) -> str:
+               body, ld, foot=None, listed=True) -> str:
     image_tags = ""
     if image:
         image_tags = (f'\n<meta property="og:image" content="{e(image)}">'
                       f'\n<meta property="og:image:alt" content="{e(og_title)}">')
+    if not listed:
+        image_tags += '\n<meta name="robots" content="noindex">'
     # "</" inside JSON-LD would end the script element early.
     ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return HEAD.format(
@@ -654,6 +656,11 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     (out / "share.css").write_text(SHARE_CSS, encoding="utf-8")
 
+    # Reached by a search for the title and by nothing else (Decision 210). The page
+    # stays, because a link somebody was sent must open, and nothing leads to it: not
+    # the A to Z list, the sitemap, another film's page or a search engine.
+    search_only = index.get("searchOnly") or {}
+
     names = {}
     for r in index["items"]:
         rid, rt, ry = at(r, I_ID), at(r, I_TITLE), at(r, I_YEAR)
@@ -683,7 +690,7 @@ def main() -> int:
         aid = str(at(r, I_ID) or "")
         title = strip_html(str(at(r, I_TITLE) or aid))
         year = at(r, I_YEAR)
-        ctype = at(r, I_TYPE)
+        ctype = search_only.get(aid) or at(r, I_TYPE)
         kind = KIND.get(ctype, "Film")
         d = details.get(aid)
         x = at(d, D_EXTRAS) or {}
@@ -753,7 +760,7 @@ def main() -> int:
         related = []
         for rid in (at(d, D_RELATED) or [])[:12]:
             ru, _ = page_url(str(rid))
-            if ru and str(rid) in names:
+            if ru and str(rid) in names and str(rid) not in search_only:
                 related.append((ru, *names[str(rid)]))
 
         ld = {"@context": "https://schema.org", "@type": ld_type, "name": title,
@@ -795,11 +802,13 @@ def main() -> int:
             url=url, app_arg=app_arg,
             title_tag=(f"{headline} [{aid}]" if twin else headline) + " — free to watch on Archive Watch",
             og_title=headline, desc=desc, image=backdrop or poster, wide=bool(backdrop),
-            og_type=og_type, body=body, ld=ld), encoding="utf-8")
-        urls.append(url)
+            og_type=og_type, body=body, ld=ld, listed=aid not in search_only), encoding="utf-8")
         pages.add(aid)
-        directory.append((title_key(title) or title.lower(), headline, kind, url))
         made += 1
+        if aid in search_only:
+            continue
+        urls.append(url)
+        directory.append((title_key(title) or title.lower(), headline, kind, url))
 
     forwarded = write_alias_redirects(out, Path(args.aliases), pages)
     ep_forwarded = write_episode_redirects(out, Path(args.episodes), pages)

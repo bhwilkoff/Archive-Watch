@@ -125,7 +125,8 @@ def main() -> int:
 
     cat = json.loads(CATALOG.read_text())
     items = [it for it in cat["items"]
-             if it.get("downloadURL") and not it.get("excluded") and human_vtt(it)]
+             if it.get("downloadURL") and not it.get("excluded")
+             and not it.get("searchOnly") and human_vtt(it)]
     items.sort(key=lambda it: it.get("popularityScore") or it.get("downloads") or 0, reverse=True)
 
     db = sqlite3.connect(args.out)

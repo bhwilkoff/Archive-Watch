@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Racist caricature in cartoons is never recommended and always findable
-(Decision 174; owner, 2026-10-28: "make it so that racist cartoons don't
-continually show up on the party play and cartoon features of the surprise
-surface" — "Scrub Me Mama with a Boogie Beat ... has shown up repeatedly").
+"""A film whose whole premise is racist caricature is hidden on every surface
+(Decision 210; owner, 2026-12-28: "You should hide all racist movies from the app").
 
-Cases: the Censored Eleven by the record, a documented title with no tag at all
-(Scrub Me Mama), a character series (Bosko), a cartoon's own racism tag.
-Controls: a documentary ABOUT racism is not a caricature; "banned" alone (the
-Hays Code cut Betty Boop) is not evidence; `not` exempts; the flag sets
-noRecommend with its reason and lifts when the evidence goes.
+Seen by a person: the title is in no search, grid, shelf or page. Cases are what
+the catalog held that day, including the copies the older rule walked past: an
+uploader's longer title, a variant title, a Bosko short without his name in it, a
+short typed as live action. Controls: a different film under the same title, a
+cartoon with one bad scene (kept, never recommended), a film ABOUT racism, a
+classic with a blackface scene (the owner's choice, not this rule's).
 """
 import sys
 from collections import Counter
@@ -16,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import remediate_catalog as R
+from drop_hidden_site_files import hidden_for_rights
 
 ok = True
 
@@ -27,37 +27,58 @@ def check(name, got, want):
     print(f"  {'ok  ' if good else 'FAIL'} {name}" + ("" if good else f"  got={got!r} want={want!r}"))
 
 
-def cartoon(title, year, **kw):
+def film(title, year, kind="animation", **kw):
     return {"archiveID": title.lower().replace(" ", "-"), "title": title, "year": year,
-            "contentType": "animation", **kw}
+            "contentType": kind, **kw}
 
 
-check("Censored Eleven by the record", bool(R.racist_caricature(cartoon("Jungle Jitters", 1938))), True)
-check("... matched without punctuation", bool(R.racist_caricature(cartoon("Goldilocks and the Jivin Bears", 1944))), True)
-check("a documented title with no tag (Scrub Me Mama)",
-      bool(R.racist_caricature(cartoon("Scrub Me Mama with a Boogie Beat", 1941))), True)
-check("a character series (Bosko)", bool(R.racist_caricature(cartoon("Bosko's Holiday", 1931))), True)
-check("a cartoon's own tag", bool(R.racist_caricature(cartoon("The Chinaman", 1920, keywords=["racism"]))), True)
-check("a subject phrase split on ';'",
-      bool(R.racist_caricature(cartoon("X", 1940, subjects=["vintage cartoons; stereotype cartoons"]))), True)
-check("control: a documentary ABOUT racism",
-      R.racist_caricature({"archiveID": "levittown", "title": "Crisis in Levittown", "year": 1957,
-                           "contentType": "short-film", "subjects": ["racism"]}), None)
-check("control: 'banned' alone (Hays Code)",
-      R.racist_caricature(cartoon("Betty Boop Halloween Party", 1933, subjects=["banned cartoons"])), None)
-check("control: a same-titled film in another year",
-      R.racist_caricature(cartoon("Clean Pastures", 1990)), None)
-table = dict(R._racist_table()); table["not"] = {"jungle-jitters": "test"}
-check("control: `not` exempts", R.racist_caricature(cartoon("Jungle Jitters", 1938), table), None)
+def hidden(it):
+    R.exclude_racist_films([it], Counter())
+    return it.get("excludedReason") == "racist_film"
 
-items = [cartoon("Scrub Me Mama with a Boogie Beat", 1941), cartoon("Steamboat Bill", 1928)]
-R.flag_propaganda(items, Counter(), table={})
-check("flagged noRecommend", items[0].get("noRecommend"), True)
-check("... with its reason", (items[0].get("noRecommendReason") or "").startswith("racist caricature"), True)
-check("control: an unflagged cartoon", items[1].get("noRecommend"), None)
-items[0]["title"] = "Something Else"
-R.flag_propaganda(items, Counter(), table={})
-check("the flag lifts when the evidence goes", items[0].get("noRecommend"), None)
+
+for name, it in [
+        ("the record (Censored Eleven)", film("Jungle Jitters", 1938)),
+        ("... without punctuation", film("Goldilocks and the Jivin Bears", 1944)),
+        ("... inside an uploader's longer title",
+         film("Merrie Melodies - Hittin The Trail For Hallelujah Land", 1931)),
+        ("... under its variant title", film("Hittin' The Trail To Hallelujah Land", 1931)),
+        ("a documented title with no tag", film("Scrub Me Mama with a Boogie Beat", 1941)),
+        ("a series by its character's name", film("Bosko's Holiday", 1931)),
+        ("... by its film's title alone", film("Congo Jazz", 1930)),
+        ("... with the article dropped, typed as a short", film("The Dumb Patrol", 1931, "short-film")),
+        ("live action by title and year", film("Revival Day", 1930, "short-film")),
+        ("a cartoon's own clear tag", film("The Chinaman", 1920, keywords=["racist stereotype"])),
+        ("... in a subject phrase split on ';'",
+         film("X", 1940, subjects=["vintage cartoons; Censored Eleven"]))]:
+    check(name, hidden(it), True)
+
+for name, it in [
+        ("another film of the same title (the 1950 vulture cartoon)", film("All This and Rabbit Stew", 1950)),
+        ("a title that only contains a short listed one", film("Bold Anything Goes", 1930)),
+        ("a cartoon with one bad scene", film("Santa's Surprise", 1947, keywords=["ethnic stereotype"])),
+        ("'banned' alone (the Hays Code)", film("Betty Boop Halloween Party", 1933, subjects=["banned cartoons"])),
+        ("a film about racism", film("Crisis in Levittown", 1957, "short-film", subjects=["racism"])),
+        ("a classic with a blackface scene", film("The Jazz Singer", 1927, "silent-film", keywords=["blackface"])),
+        ("a rebuttal to The Birth of a Nation", film("The Birth of a Race", 1918, "silent-film"))]:
+    check("control: " + name, hidden(it), False)
+
+weak = film("Santa's Surprise", 1947, keywords=["ethnic stereotype"])
+R.flag_propaganda([weak], Counter(), table={})
+check("the one with a bad scene is still never recommended (Decision 174)", weak.get("noRecommend"), True)
+
+it = film("Jungle Jitters", 1938)
+hidden(it)
+check("its subtitles leave the site too", hidden_for_rights(it), True)
+R.exclude_racist_films([it], Counter(), table={"not": {it["archiveID"]: "looked at"}})
+check("a title a person keeps comes back", it.get("excluded"), False)
+both = {**film("Bosko in Person", 1933), "excluded": True}
+hidden(both)
+R.exclude_racist_films([both], Counter(), table={})
+check("... unless its rights had hidden it already", both["excluded"], True)
+gone = {**film("Jungle Jitters", 1938), "excluded": True, "excludedReason": "takedown"}
+R.exclude_racist_films([gone], Counter(), table={})
+check("a takedown is never undone by this rule", gone["excluded"], True)
 
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

@@ -857,5 +857,35 @@ only cartoons, only for a tag, and this film is live action with none. No rule r
   a raccoon hunt, the word of the time on films by and about Black Americans.
 - Alternate titles are not read: a film can have been published abroad under a slur and not be that film's title.
 - Episode titles inside a series are not read. None matched on 2026-12-28.
-- Decision 174 still governs racist caricature without a slur in the title: never recommended, always findable. One 1921
-  short waits in `keep` for the owner.
+- Racist films without a slur in the title are Decision 210's.
+
+## 210 — A film whose whole premise is racist is hidden everywhere; The Birth of a Nation is found by its title and by nothing else
+*Date: 2026-12-28*
+
+`remediate_catalog.exclude_racist_films` hides an item (`excludedReason: racist_film`, with its evidence) named in
+`shared/editorial/racist_caricature.json`: a sourced list by title and year, on any kind of film; a character's series;
+or a cartoon's own clear tag. It runs on every build, so the next upload of the same film is hidden before it is
+published, and a line taken out brings its title back. A title under `search_only` gets `searchOnly` and `noRecommend`.
+
+**Why**: the owner, 2026-12-28: *"You should hide all racist movies from the app. Birth of a Nation can continue to be
+searchable (but never recommended or surfaced via anything other than direct search), but none of these others seem to
+be providing even 'historical' value so they should be eliminated from Archive Watch."* This replaces Decision 174's
+"always findable". `noRecommend` was not enough for the second half: Browse, person pages, collections, the A to Z
+pages, the sitemap and the playlists never read it.
+
+**How to apply**:
+- A search-only film is written that way in the DATA (`build_sqlite.search_only_row`): no director, genre, theme,
+  studio, list or name in the search text, and the type `tv-episode`, which no grid shows and a plain search does. The
+  apps already on people's devices obey it with no release. The cost: an Android phone files it under Episodes in
+  the results. `searchOnly` in the web index holds its real type.
+- A new surface that lists films must read `searchOnly`. `tools/test_search_only.py` asks each one that exists.
+- The Mac Creation Studio reads `clips.sqlite` and `subtitle.sqlite`, not the catalog, and both only grow. A hidden
+  film leaves them through `withhold_index_rows.py`, before the publish guard takes its baseline.
+- A weak tag (racism, blackface, ethnic stereotype) still only stops a cartoon being recommended: it also sits on
+  "Santa's Surprise". Live action is never judged by a tag, because the same tags sit on films about racism.
+- Add a title with a source that describes the film, never on its title alone. "All This and Rabbit Stew" is also an
+  unrelated 1950 cartoon.
+- The Bosko shorts are the largest group, and the least settled: his own article calls him among the more balanced
+  portrayals of his day. The owner was told; dropping the `bosko` series restores them.
+- Not decided here: films with one blackface or stereotyped scene, yellow-peril serials, wartime newsreels, and Nazi
+  antisemitic films (Decision 149 keeps those findable).

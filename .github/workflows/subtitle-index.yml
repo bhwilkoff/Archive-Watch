@@ -67,6 +67,8 @@ jobs:
           else
             echo "release does not exist — genuine first run"
           fi
+          # Before the baseline: a film hidden since it was indexed leaves the index.
+          python tools/withhold_index_rows.py subtitle.sqlite
           python tools/sqlite_publish_guard.py snapshot subtitle.sqlite --out .index_baseline.json
 
       - name: Build cue index

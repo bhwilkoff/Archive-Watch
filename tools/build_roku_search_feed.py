@@ -654,6 +654,8 @@ def eligibility(item: dict, index_ids: set, tier: str, art: str = "any") -> str 
     """None when the item belongs in the feed, else the reason it does not."""
     if item.get("excluded"):
         return "excluded"
+    if item.get("searchOnly"):            # Roku's search also suggests (Decision 210)
+        return "search_only"
     if item.get("contentType") in SKIP_TYPES:
         return "tv_or_commercial"
     if item.get("archiveID") not in index_ids:

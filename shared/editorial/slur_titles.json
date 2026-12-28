@@ -1,6 +1,4 @@
 {
  "_": "Titles a person looked at and kept though the title or id matches a slur (tools/remediate_catalog.py exclude_slur_titles, Decision 209): {archiveID: reason, with a date}. Take a line out and the next publish hides the title.",
- "keep": {
-  "THEPICKANINNYSunshineSammyMorrisonAHalRoachComedy": "in the catalog before the rule; the owner decides, 2026-12-28"
- }
+ "keep": {}
 }
