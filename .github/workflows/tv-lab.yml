@@ -1,0 +1,146 @@
+name: TV lab
+
+# Plays whole films on virtual televisions and a phone, over a line this workflow slows and breaks,
+# with the app as it was and the app as it is changed (docs/TV-LAB.md). Never touches archive.org.
+# The project tests on real devices and not emulators; this one check is the owner's, 2026-12-28:
+# "Can you use GitHub runners to make sure that everything runs as it should?" It replaces none of
+# the device tests, blocks no merge, and runs only when asked.
+on:
+  workflow_dispatch:
+    inputs:
+      before:
+        description: "The app to compare with (a commit)"
+        default: "24ef384b7d96ddde04e3b1fb3608394b6c777f87"
+        type: string
+  push:
+    branches: [claude/project-thread-r55j40]
+    paths:
+      - 'tools/tv_lab/**'
+      - '.github/workflows/tv-lab.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tv-lab-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  apps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      matrix:
+        app: [before, after]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: lab
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.app == 'before' && (inputs.before || '24ef384b7d96ddde04e3b1fb3608394b6c777f87') || github.sha }}
+          path: app
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+      - name: The readout, the same lines in both
+        run: python3 lab/tools/tv_lab/add_probe.py app
+      # The "timing" build is the store's own, R8 and all, signed with a debug key.
+      - name: The Fire TV app and the Google app, as a store builds them
+        working-directory: app/android
+        run: |
+          ./gradlew --no-daemon assembleAmazonTiming assembleGoogleTiming
+          mkdir -p "$RUNNER_TEMP/apps"
+          find app/build/outputs/apk -name '*.apk' -exec cp -v {} "$RUNNER_TEMP/apps/" \;
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apps-${{ matrix.app }}
+          path: ${{ runner.temp }}/apps
+          retention-days: 7
+
+  play:
+    needs: apps
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # The stick: Fire TV Stick 4K (2nd gen), Fire OS 8 = Android 11, 2 GB. Amazon does not print the
+        # memory one app may use; 192 MB is Android's usual figure at this size.
+        include:
+          - { name: stick-before-360p, app: before, flavor: amazon, scenario: slow-360p, films: small, device: stick }
+          - { name: stick-after-360p, app: after, flavor: amazon, scenario: slow-360p, films: small, device: stick }
+          - { name: stick-before-high, app: before, flavor: amazon, scenario: slow-high, films: big, device: stick }
+          - { name: stick-after-high, app: after, flavor: amazon, scenario: slow-high, films: big, device: stick }
+          - { name: stick-after-behave, app: after, flavor: amazon, scenario: behave, films: big small, device: stick }
+          - { name: stick-after-queue, app: after, flavor: amazon, scenario: queue, films: short, device: stick }
+          - { name: stick-after-little-room, app: after, flavor: amazon, scenario: little-room, films: small, device: stick }
+          - { name: googletv-before-360p, app: before, flavor: google, scenario: slow-360p, films: small, device: googletv }
+          - { name: googletv-after-360p, app: after, flavor: google, scenario: slow-360p, films: small, device: googletv }
+          - { name: googletv-after-behave, app: after, flavor: google, scenario: behave, films: big small, device: googletv }
+          - { name: googletv-after-queue, app: after, flavor: google, scenario: queue, films: short, device: googletv }
+          - { name: phone-after, app: after, flavor: google, scenario: phone, films: small, device: phone }
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+      - uses: actions/download-artifact@v8
+        with:
+          name: apps-${{ matrix.app }}
+          path: apps
+      - run: bash tools/ci_apt.sh ffmpeg dnsmasq-base
+      - name: The films and the stand-in for archive.org
+        run: |
+          mkdir -p out
+          tools/tv_lab/make_certs.sh "$RUNNER_TEMP/certs"
+          tools/tv_lab/make_films.sh "$RUNNER_TEMP/films" ${{ matrix.films }}
+          sudo nohup python3 tools/tv_lab/archive_stand_in.py "$RUNNER_TEMP/certs/site.pem" "$RUNNER_TEMP/certs/site.key" \
+            "$RUNNER_TEMP/films" > out/line-server.log 2>&1 &
+      - name: The device
+        env:
+          DEVICE: ${{ matrix.device }}
+        run: |
+          case "$DEVICE" in
+            stick)    set -- 'system-images;android-30;android-tv;x86' tv_1080p 2048 192 6G ;;
+            googletv) set -- 'system-images;android-33;android-tv;x86' tv_1080p 2048 192 6G ;;
+            phone)    set -- 'system-images;android-33;google_apis;x86_64' pixel_5 4096 256 8G ;;
+          esac
+          tools/tv_lab/start_tv.sh "$@" "$RUNNER_TEMP/certs"
+          mv device.txt emulator.log out/ || true
+      - name: Play
+        env:
+          FLAVOR: ${{ matrix.flavor }}
+          SCENARIO: ${{ matrix.scenario }}
+        run: |
+          adb install -g apps/*"$FLAVOR"*.apk
+          adb root && sleep 2 && adb wait-for-device
+          python3 -u tools/tv_lab/lab.py "$SCENARIO" com.archivewatch.app.timing out
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: run-${{ matrix.name }}
+          path: out
+          retention-days: 30
+
+  report:
+    needs: play
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: run-*
+          path: runs
+      - run: python3 tools/tv_lab/report.py runs | tee -a "$GITHUB_STEP_SUMMARY"
