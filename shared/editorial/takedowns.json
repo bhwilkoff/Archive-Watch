@@ -1,5 +1,5 @@
 {
-  "_how": "One line per thing removed: \"<item>\", \"<item>@<token>\" or \"series:<slug>\" -> {\"date\": \"YYYY-MM-DD\", \"case\": \"<case number>\"}. The case is a TD- reference, the reference of a notice sent to Google, or the copyright renewal that found it. This file is public: never put a person, company or email here. Delete a line to restore the title. A line with \"rule\" is written by tools/audit_tv_rights.py from the printed renewals, and \"until\" is the year its work leaves copyright.",
+  "_how": "One line per thing removed: \"<item>\", \"<item>@<token>\" or \"series:<slug>\" -> {\"date\": \"YYYY-MM-DD\", \"case\": \"<case number>\"}. The case is a TD- reference, the reference of a notice sent to Google, the copyright renewal that found it, or \"owner <date>\" for a title the owner took down without a notice. This file is public: never put a person, company or email here. Delete a line to restore the title. A line with \"rule\" is written by tools/audit_tv_rights.py from the printed renewals, and \"until\" is the year its work leaves copyright.",
   "BillSpragueCollectionMadameDubarry": {
     "date": "2026-11-04",
     "case": "google-4-3760000042329-0915352292"
@@ -691,5 +691,9 @@
     "case": "renewal R228875",
     "until": 2027,
     "rule": "file"
+  },
+  "silent-a-nigger-in-the-woodpile": {
+    "date": "2026-12-28",
+    "case": "owner 2026-12-28"
   }
 }

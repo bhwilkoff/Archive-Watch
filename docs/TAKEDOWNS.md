@@ -77,6 +77,9 @@ every title the rights audit hides and the spine of a show hidden under a claim
 restored title has them back. A poster or image goes by hand (`image_rejects.json`).
 A social post already published is removed on its platform.
 
+A title the owner takes down without a notice goes in the same file by hand, with
+`"case": "owner <date>"` and no case in D1.
+
 To restore something, delete its line and republish; a stripped episode comes
 back at the next tv-canonical rebuild, a stripped spine the same way.
 
