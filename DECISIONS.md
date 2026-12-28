@@ -885,10 +885,30 @@ pages, the sitemap and the playlists never read it.
 - The Mac Creation Studio reads `clips.sqlite` and `subtitle.sqlite`, not the catalog, and both only grow. A hidden
   film leaves them through `withhold_index_rows.py`, before the publish guard takes its baseline.
 - A weak tag (racism, blackface, ethnic stereotype) still only stops a cartoon being recommended: it also sits on
-  "Santa's Surprise". Live action is never judged by a tag, because the same tags sit on films about racism.
+  cartoons with one bad scene. Live action is never judged by a tag, because the same tags sit on films about racism.
 - Add a title with a source that describes the film, never on its title alone. "All This and Rabbit Stew" is also an
   unrelated 1950 cartoon.
-- The Bosko shorts are the largest group, and the least settled: his own article calls him among the more balanced
-  portrayals of his day. The owner was told; dropping the `bosko` series restores them.
-- Not decided here: films with one blackface or stereotyped scene, yellow-peril serials, wartime newsreels, and Nazi
-  antisemitic films (Decision 149 keeps those findable).
+- Films with one blackface or stereotyped scene, yellow-peril serials, wartime newsreels, Nazi antisemitic films, and
+  the Bosko shorts are Decision 211's.
+
+## 211 — The borderline films are hidden too, by name: the owner's list, not a wider rule
+*Date: 2026-12-28*
+
+The owner was shown every visible film that Decision 210 left open and hid all of them. They are the
+`owner-2026-12-28` list in `racist_caricature.json`: films with a blackface or stereotyped scene (The Jazz Singer, Seven
+Chances, The Play House), the Fu Manchu films and series, Shadow of Chinatown and its chapters, six Nazi propaganda
+films, and cartoons. Wartime reels with a slur in the title are caught by the title rule (Decision 209), which now reads
+two more words. The Bosko series stays hidden.
+
+**Why**: the owner, 2026-12-28: *"You can go ahead and hide all of the borderline films and bosko cartoons. We have plenty
+of great content and we don't need to provide further traction for these racist films."* For the films it names, this
+replaces Decision 149's "always findable".
+
+**How to apply**:
+- The list is names and years. It does not say that every film with such a scene goes: a tag or a scene is not enough,
+  and a borderline film he has not been shown goes to him first.
+- A common title ("Behind the Scenes", "The Late Lamented") is listed by its archive id, so no other film goes with it.
+- "<listed title>: ..." in the same year is a chapter of it. An episode titled with a film's name and year is that film
+  in any show; Our Gang lost two of 84 this way, and Superman one.
+- A series hidden for this reason takes its episodes with it (`takedown_lib.hidden_series_slugs`).
+- "Jap" is read in titles only, and never as "JAP", which uploaders write for the country.

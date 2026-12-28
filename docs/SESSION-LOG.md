@@ -1,5 +1,10 @@
 # Archive Watch — Session Log (archive)
 
+### 2026-12-28 — A film with a slur in its title, reported by a viewer
+**Found**: a 1904 comedy visible on every platform since at least June 5, never featured, scheduled, or posted. **Done**: taken
+down by `takedowns.json`; `exclude_slur_titles` hides that kind of title on every build (Decision 209,
+`tools/test_slur_titles.py`). Of 50,644 visible titles it was the only one with that word. **Left**: nothing; see Decision 210.
+
 ### 2026-12-25 — Viewer reports 7 and 8
 
 - Asked: find what is wrong with Roku reports 7 (Coke_Commercial) and 8 (TheManFromSnowyRiver_201708) and fix

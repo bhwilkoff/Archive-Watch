@@ -783,16 +783,17 @@ keep serving it.
 
 ## Session Log
 
+### 2026-12-28 — The borderline films are hidden too
+**Found**: films with one racist scene, yellow-peril serials, wartime reels and Nazi antisemitic films were left for the
+owner, who hid them all. **Done**: Decision 211, 132 uploads, the 1956 Fu Manchu series, and 4 episodes inside three
+other shows. **Left**: the starter list inside the apps (`seed.sqlite`) was cut 2026-12-17 and still holds some of them;
+recut it with `tools/seed_from_live.py` at the next release.
+
 ### 2026-12-28 — Racist films hidden; The Birth of a Nation by title search only
 **Found**: 66 racist caricature cartoons were still findable (Decision 174), about 50 copies had escaped the rule, and six live-action
 shorts had no rule at all. The Mac clip index still held films the catalog hides. **Done**: Decision 210
 (`exclude_racist_films`, `searchOnly`, `withhold_index_rows.py`), with `test_racist_caricature.py` and
-`test_search_only.py` seen to fail first. **Left**: the owner chooses on films with one racist scene, yellow-peril
-serials, wartime newsreels and Nazi antisemitic films.
-
-### 2026-12-28 — A film with a slur in its title, reported by a viewer
-**Found**: a 1904 comedy visible on every platform since at least June 5, never featured, scheduled, or posted. **Done**: taken
-down by `takedowns.json`; `exclude_slur_titles` hides that kind of title on every build (Decision 209,
-`tools/test_slur_titles.py`). Of 50,644 visible titles it was the only one with that word. **Left**: nothing; see the entry above.
+`test_search_only.py` seen to fail first. **Left**: nothing; the
+borderline films are the entry above.
 
 Older entries: `docs/SESSION-LOG.md` (verbatim, back to 2026-04-17).
