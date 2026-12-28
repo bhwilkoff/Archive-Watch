@@ -1,5 +1,5 @@
 {
-  "_": "Films whose whole premise is racist caricature, hidden from every surface by tools/remediate_catalog.py exclude_racist_films (Decision 210; excludedReason 'racist_film', reversible: take a line out and the next publish restores the title). Evidence only, never a hunch: a list a reader can open, a character's series, or a cartoon's own clear tag. `lists` and a series' `films` match title and year on any kind of film; `pattern` matches titles of cartoons; `add` and `not` are {archiveID: reason with its source}. A cartoon with only a WEAK tag (racism, blackface, ethnic stereotype) is never recommended and stays findable, because that tag also sits on cartoons with one bad scene. `search_only` titles are reached by a search for their title and by nothing else.",
+  "_": "Films whose whole premise is racist caricature, hidden from every surface by tools/remediate_catalog.py exclude_racist_films (Decision 210; excludedReason 'racist_film', reversible: take a line out and the next publish restores the title). Evidence only, never a hunch: a list a reader can open, a character's series, or a cartoon's own clear tag. `lists` and a series' `films` match title and year on any kind of film; `pattern` matches titles of cartoons; `add` and `not` are {archiveID: reason with its source}; an episode's id works in `add` too. The owner's own list (Decision 211) is films he was shown one by one, so its source is his answer. A cartoon with only a WEAK tag (racism, blackface, ethnic stereotype) is never recommended and stays findable, because that tag also sits on cartoons with one bad scene. `search_only` titles are reached by a search for their title and by nothing else.",
   "lists": {
     "censored-eleven": {
       "source": "https://en.wikipedia.org/wiki/Censored_Eleven",
@@ -141,11 +141,270 @@
         "A Colorful Sermon": "https://www.imdb.com/title/tt1893190/",
         "Revival Day": "https://www.imdb.com/title/tt1908549/"
       }
+    },
+    "owner-2026-12-28": {
+      "source": "DECISIONS.md 211",
+      "why": "the owner, 2026-12-28, shown each of these as a borderline case: 'You can go ahead and hide all of the borderline films'",
+      "titles": [
+        [
+          "Check and Double Check",
+          1930
+        ],
+        [
+          "Mammy",
+          1930
+        ],
+        [
+          "Big Boy",
+          1930
+        ],
+        [
+          "Minstrel Man",
+          1944
+        ],
+        [
+          "A Plantation Act",
+          1926
+        ],
+        [
+          "A Plantation Act BD",
+          1926
+        ],
+        [
+          "A Ziegfeld Midnight Frolic",
+          1929
+        ],
+        [
+          "NC Dixie Land Minstrels",
+          1950
+        ],
+        [
+          "The Mysterious Dr. Fu Manchu",
+          1929
+        ],
+        [
+          "The Return of Dr. Fu Manchu",
+          1930
+        ],
+        [
+          "The Adventures of Dr. Fu Manchu",
+          1956
+        ],
+        [
+          "Shadow of Chinatown",
+          1936
+        ],
+        [
+          "Juden ohne Maske",
+          1937
+        ],
+        [
+          "Die Rothschilds",
+          1940
+        ],
+        [
+          "Die Rothschilds - Aktien auf Waterloo",
+          1940
+        ],
+        [
+          "Leinen aus Irland",
+          1939
+        ],
+        [
+          "Robert und Bertram",
+          1939
+        ],
+        [
+          "Vienna 1910",
+          1943
+        ],
+        [
+          "Wien 1910",
+          1943
+        ],
+        [
+          "Carl Peters",
+          1941
+        ],
+        [
+          "Alice Cans the Cannibals",
+          1925
+        ],
+        [
+          "Jungle Jam",
+          1931
+        ],
+        [
+          "Jungle Jazz",
+          1930
+        ],
+        [
+          "Indian Whoopee",
+          1933
+        ],
+        [
+          "Redskin Blues",
+          1932
+        ],
+        [
+          "Uncle Tom's Crabbin",
+          1927
+        ],
+        [
+          "Uncle Tom's Crabbin",
+          1929
+        ],
+        [
+          "Felix Goes West",
+          1924
+        ],
+        [
+          "Santa's Surprise",
+          1947
+        ],
+        [
+          "Santa's Surprise Christmas",
+          1947
+        ],
+        [
+          "Winning the West",
+          1946
+        ],
+        [
+          "Kumo to chûrippu",
+          1943
+        ],
+        [
+          "The Early Worm Gets the Bird",
+          1940
+        ],
+        [
+          "A Few Quick Facts: Japan",
+          1945
+        ],
+        [
+          "Japoteurs",
+          1942
+        ],
+        [
+          "Chinese Jinks",
+          1932
+        ],
+        [
+          "Broncho Billy and the Greaser",
+          1914
+        ],
+        [
+          "The Jazz Singer",
+          1927
+        ],
+        [
+          "Jazz Singer in color",
+          1927
+        ],
+        [
+          "Seven Chances",
+          1925
+        ],
+        [
+          "The Play House",
+          1921
+        ],
+        [
+          "The Playhouse",
+          1921
+        ],
+        [
+          "His Trust",
+          1911
+        ],
+        [
+          "His Trust Fulfilled",
+          1911
+        ],
+        [
+          "Martyrs of the Alamo",
+          1915
+        ],
+        [
+          "A Florida Enchantment",
+          1914
+        ],
+        [
+          "The Man in Grey",
+          1943
+        ],
+        [
+          "Chloe, Love Is Calling You",
+          1934
+        ],
+        [
+          "Happy Days",
+          1929
+        ],
+        [
+          "I Dream of Jeanie",
+          1952
+        ],
+        [
+          "The Fred Waring Show - 8 October",
+          1950
+        ],
+        [
+          "The Matinee Idol",
+          1928
+        ],
+        [
+          "Charleston Parade",
+          1926
+        ],
+        [
+          "School's Out",
+          1930
+        ],
+        [
+          "Boxing Gloves",
+          1929
+        ],
+        [
+          "Africa Screams",
+          1949
+        ],
+        [
+          "Max Baer in «Africa Screams»",
+          1949
+        ],
+        [
+          "Tizoc",
+          1957
+        ],
+        [
+          "Spying the Spy",
+          1918
+        ],
+        [
+          "James P. Johnson's Yamekraw",
+          1930
+        ],
+        [
+          "The Phoney Cannibal",
+          1915
+        ],
+        [
+          "The Happy Hottentots",
+          1930
+        ]
+      ]
     }
   },
   "add": {
     "78534CapnCub": "Cap'n Cub, uploaded with the reel's own number in its title (https://cartoonresearch.com/index.php/ted-eshbaughs-capn-cub-1945-and-momotaros-sea-eagles-1943/)",
-    "s-1930-e-01-sinkin-in-the-bathtub": "Sinkin' in the Bathtub, a Bosko cartoon uploaded as 'Looney Tunes' (https://en.wikipedia.org/wiki/Bosko)"
+    "s-1930-e-01-sinkin-in-the-bathtub": "Sinkin' in the Bathtub, a Bosko cartoon uploaded as 'Looney Tunes' (https://en.wikipedia.org/wiki/Bosko)",
+    "1943-wien-19101h-04m-384x-288-512kb": "Wien 1910, uploaded with its file's size in the title (the owner, 2026-12-28, DECISIONS.md 211)",
+    "AFP-2BZ_No9": "Wilding's 'Behind the Scenes' reel; listed by id because the title is common (the owner, 2026-12-28, DECISIONS.md 211)",
+    "201290_Late_Lamented": "The Late Lamented, 1922; listed by id because the title is common (the owner, 2026-12-28, DECISIONS.md 211)",
+    "70912JapsBombUSA": "the Castle newsreel with a slur in its title, uploaded under a plain one (the owner, 2026-12-28, DECISIONS.md 211)",
+    "SupermanEpisode15JungleDrums@e10": "Japoteurs, an episode of a show with no genre to judge it by (the owner, 2026-12-28, DECISIONS.md 211)"
   },
   "not": {},
   "series": {

@@ -51,7 +51,16 @@ for i in cases:
     check(f"hidden: case {i['archiveID'][:1] if len(i['archiveID']) == 1 else 'id only'} ({i['contentType']})",
           i.get("excludedReason") == "slur_title")
 
-controls = [film("HMCoonHunting98342", "Home Movie: 98342: Coon Hunting"),
+J, W = "J" + "ap", "Wet" + "back"
+for name, title in [("wartime newsreel", f"Rout {J} Naval Force"), ("wartime newsreel, plural", f"B-29s Bomb {J}s"),
+                    ("1954 newsreel", f"{W} Round-up")]:
+    it = film("reel", title, year=1944, contentType="newsreel")
+    R.exclude_slur_titles([it], Counter(), keep={})
+    check(f"hidden: {name} (Decision 211)", it.get("excludedReason") == "slur_title")
+
+controls = [film(f"tokkan-kozo-ozu-{J.lower()}-1929", "A Straightforward Boy"),
+            film("country", f"Tokkan kozo (Yasujiro Ozu, {J.upper()}, 1929)"), film("japan", "Japan at War"),
+            film("HMCoonHunting98342", "Home Movie: 98342: Coon Hunting"),
             film("negrosoldier", "The Negro Soldier"), film("NegroPilots", "Negro Pilots"),
             film("dating", "Stop That Sniggering"), film("niger", "Down the Niger"),
             film("dark", "The Darkening Trail"), film("darkness", "Darkness"),

@@ -21,6 +21,7 @@ an episode back.
 """
 import datetime as dt
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -74,12 +75,18 @@ def blocked(aid, table, source=None) -> bool:
 
 def hidden_by_title(ep, spine) -> bool:
     """An episode hidden for what it is, as a film would be: a slur in its title
-    (Decision 209), or, in a cartoon collection, a racist film (Decision 210). A
-    live show's episode only shares a name with a film, so it is never judged."""
+    (Decision 209), or a racist film (Decision 210): in a cartoon collection, listed
+    by its own id, or titled with a film's name AND year ("Boxing Gloves (1929)").
+    Any other show's episode only shares a name with a film."""
     import remediate_catalog as R
     it = {"archiveID": ep.get("archiveID"), "title": ep.get("title"), "contentType": "animation",
           "year": ep.get("year") or spine.get("yearStart")}
-    return bool(R.slur_in_title(it) or ("Animation" in (spine.get("genres") or []) and R.racist_film(it)))
+    if R.slur_in_title(it) or it["archiveID"] in R._racist_table()["add"]:
+        return True
+    dated = re.fullmatch(r"(.+?)\s*\((1[89]\d\d)\)", ep.get("title") or "")
+    if dated and R.racist_film({**it, "title": dated.group(1), "contentType": "short-film", "year": int(dated.group(2))}):
+        return True
+    return bool("Animation" in (spine.get("genres") or []) and R.racist_film(it))
 
 
 def strip_spines(table=None, repo=None) -> dict:
@@ -122,12 +129,12 @@ def strip_spines(table=None, repo=None) -> dict:
 
 
 def hidden_series_slugs(items) -> set:
-    """Series under a claim a reader can open. Not every hidden card: 32 are hidden
+    """Series under a claim a reader can open, or hidden as racist (Decision 210). Not every hidden card: 32 are hidden
     only for want of a year (`no_evidence`), which says nothing against the show,
     and dropping them took The Iron Claw (1916) and NASA's own series off the air."""
     return {it.get("seriesID") for it in items
             if str(it.get("archiveID") or "").startswith("series:") and it.get("excluded")
-            and it.get("copyrightClaimEvidence")}
+            and (it.get("copyrightClaimEvidence") or it.get("excludedReason") == "racist_film")}
 
 
 def drop_hidden_series(repo=None) -> int:

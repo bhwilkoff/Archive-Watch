@@ -2939,6 +2939,9 @@ _HATE_MARKERS = re.compile(
 _SLUR_TITLE = re.compile(
     r"(?<![a-z])(?:n[i1]gg(?:er|a|ah|uh|az|let)s?|dark(?:ie|ey|y)s?|darkies"
     r"|pick?an+inn?(?:y|ie|ies)|jigaboos?|gooks?|kikes?)(?![a-z])", re.I)
+# Read in titles only, and not as "JAP": that is how uploaders write the country, on
+# Ozu's "A Straightforward Boy" among others. Wartime reels (Decision 211).
+_SLUR_TITLE_ONLY = re.compile(r"(?<![A-Za-z])(?:Jap|J(?:ap|AP)[sS]|[Ww]etbacks?|WETBACKS?)(?![A-Za-z])")
 _SLUR_KEEP_PATH = REPO / "shared" / "editorial" / "slur_titles.json"
 
 
@@ -2946,7 +2949,7 @@ def slur_in_title(it):
     """The matched word when a title this app would print, or the item's id, is a slur."""
     for k in ("title", "canonicalTitle", "originalTitle", "archiveID"):
         s = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", str(it.get(k) or ""))
-        m = _SLUR_TITLE.search(s)
+        m = _SLUR_TITLE.search(s) or (k != "archiveID" and _SLUR_TITLE_ONLY.search(s))
         if m:
             return m.group(0).lower()
     return None
@@ -3277,7 +3280,8 @@ def _title_key(t):
 
 def _titled(it, titles):
     """The listed title this item carries, or None. The year is within one of the
-    list's; without a year only the exact title counts. An uploader's longer title
+    list's; without a year only the exact title counts. "<listed title>: ..." is a
+    chapter of it. An uploader's longer title
     ("Merrie Melodies - ...", "... 1931 Hugh Harman") counts on a cartoon when the
     listed one stands whole in it and is long enough to be nobody else's."""
     key, year = _title_key(it.get("title")), it.get("year")
@@ -3285,7 +3289,8 @@ def _titled(it, titles):
         want = _title_key(t)
         if isinstance(year, int) and abs(year - y) > 1:
             continue
-        if key == want:
+        if key == want or (isinstance(year, int) and ":" in str(it.get("title"))
+                           and _title_key(it["title"].split(":")[0]) == want):
             return t
         if isinstance(year, int) and it.get("contentType") == "animation" \
                 and len(want) >= 10 and f" {want} " in f" {key} ":
