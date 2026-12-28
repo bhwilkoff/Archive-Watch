@@ -5,13 +5,13 @@
 
 Writes OUT_DIR/result.json (what was measured), probe.log, line.log and pictures.
 """
-import json, re, subprocess, sys, time, traceback, urllib.request
+import base64, json, re, subprocess, sys, time, traceback, urllib.request
 from pathlib import Path
 
 SCENARIO, PKG, OUT = sys.argv[1], sys.argv[2], Path(sys.argv[3])
 OUT.mkdir(parents=True, exist_ok=True)
 FILM, OTHER_FILM = "reefer_madness1938", "suddenly"
-TV = "tv" in subprocess.run(["adb", "shell", "getprop", "ro.build.characteristics"], capture_output=True, text=True).stdout
+TV = "leanback" in subprocess.run(["adb", "shell", "pm list features"], capture_output=True, text=True).stdout
 result = {"scenario": SCENARIO, "package": PKG, "checks": [], "samples": []}
 
 
@@ -33,6 +33,31 @@ UP, DOWN, LEFT, RIGHT, OK, BACK, HOME, NEXT = 19, 20, 21, 22, 23, 4, 3, 87
 def picture(name):
     with open(OUT / f"{name}.png", "wb") as f:
         subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f, timeout=60)
+
+
+def show(path, wide=480):
+    """The picture itself, in the run's log: a reader of the log then sees what the lab saw."""
+    jpg = OUT / "shown.jpg"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(path), "-vf", f"scale={wide}:-2", "-q:v", "7", str(jpg)])
+    if jpg.exists():
+        print(f"PICTURE {Path(path).stem} {base64.b64encode(jpg.read_bytes()).decode()}", flush=True)
+        jpg.unlink()
+
+
+def sheet():
+    """Every picture of the run on one, in order."""
+    shots = sorted(OUT.glob("*.png"), key=lambda p: p.stat().st_mtime)
+    if not shots:
+        return
+    tiles = OUT / "tiles"
+    tiles.mkdir(exist_ok=True)
+    for n, p in enumerate(shots[:30]):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(p), "-vf",
+                        "scale=400:226:force_original_aspect_ratio=decrease,pad=400:226:(ow-iw)/2:(oh-ih)/2", str(tiles / f"{n:02d}.png")])
+    rows = (min(len(shots), 30) + 4) // 5
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tiles / "%02d.png"), "-vf", f"tile=5x{rows}", "-frames:v", "1", str(OUT / "sheet.png")])
+    print("pictures, in rows of five: " + ", ".join(p.stem for p in shots[:30]))
+    show(OUT / "sheet.png", 1600)
 
 
 def pid():
@@ -163,7 +188,13 @@ def check(name, fn):
         traceback.print_exc()
     result["checks"].append({"name": name, "ok": ok, "note": str(note or ""), "seconds": round(time.time() - started)})
     print(("ok    " if ok else "FAIL  ") + name + (f": {note}" if note else ""), flush=True)
-    picture(re.sub(r"\W+", "-", name)[:50])
+    shot = re.sub(r"\W+", "-", name)[:50]
+    picture(shot)
+    if not ok:
+        show(OUT / f"{shot}.png")
+        print("on the screen:", [(t, b, "FOCUS" if f else "") for t, b, f in words() if t or f][:40])
+        print("said last:", *(OUT / "probe.log").read_text(errors="replace").splitlines()[-6:], sep="\n  ")
+        print("asked last:", *asked[-6:], sep="\n  ", flush=True)
     return ok
 
 
@@ -511,4 +542,6 @@ if __name__ == "__main__":
         (OUT / "result.json").write_text(json.dumps(result, indent=1))
         tail.terminate()
         picture("last")
+        sheet()
+        print("RESULT " + json.dumps({k: v for k, v in result.items() if k != "samples"}), flush=True)
     sys.exit(code)

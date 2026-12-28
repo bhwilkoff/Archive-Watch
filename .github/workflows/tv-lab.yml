@@ -137,6 +137,9 @@ jobs:
         run: |
           adb install -g apps/*"$FLAVOR"*.apk
           python3 -u tools/tv_lab/lab.py "$SCENARIO" com.archivewatch.app.timing out
+      - name: What the stand-in and the emulator said
+        if: failure()
+        run: tail -n 30 out/line-server.log out/emulator.log emulator.log 2>/dev/null || true
       - uses: actions/upload-artifact@v7
         if: always()
         with:
