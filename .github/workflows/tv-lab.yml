@@ -95,6 +95,8 @@ jobs:
           - { name: stick-before-high, app: before, flavor: amazon, scenario: slow-high, films: big, device: stick }
           - { name: stick-after-high, app: after, flavor: amazon, scenario: slow-high, films: big, device: stick }
           - { name: stick-after-behave, app: after, flavor: amazon, scenario: behave, films: big small, device: stick }
+          - { name: stick-before-behave, app: before, flavor: amazon, scenario: behave, films: big small, device: stick }
+          - { name: stick-after-full, app: after, flavor: amazon, scenario: full, films: big, device: stick }
           - { name: stick-after-queue, app: after, flavor: amazon, scenario: queue, films: short, device: stick }
           - { name: stick-after-little-room, app: after, flavor: amazon, scenario: little-room, films: small, device: stick }
           - { name: googletv-before-360p, app: before, flavor: google, scenario: slow-360p, films: small, device: googletv }
@@ -119,6 +121,8 @@ jobs:
           tools/tv_lab/make_films.sh "$RUNNER_TEMP/films" ${{ matrix.films }}
           sudo nohup python3 tools/tv_lab/archive_stand_in.py apps/certs/site.pem apps/certs/site.key \
             "$RUNNER_TEMP/films" > out/line-server.log 2>&1 &
+          for _ in $(seq 90); do curl -sf http://127.0.0.1:8099/log >/dev/null && ss -ltn | grep -q ':443 ' && exit 0; sleep 1; done
+          cat out/line-server.log; sudo ss -tanp | grep ':443 ' | head; exit 1
       - name: The device
         env:
           DEVICE: ${{ matrix.device }}
@@ -134,6 +138,7 @@ jobs:
         env:
           FLAVOR: ${{ matrix.flavor }}
           SCENARIO: ${{ matrix.scenario }}
+          APP: ${{ matrix.app }}
         run: |
           adb install -g apps/*"$FLAVOR"*.apk
           python3 -u tools/tv_lab/lab.py "$SCENARIO" com.archivewatch.app.timing out

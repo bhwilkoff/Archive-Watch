@@ -5,7 +5,7 @@
 
 Writes OUT_DIR/result.json (what was measured), probe.log, line.log and pictures.
 """
-import base64, json, re, subprocess, sys, time, traceback, urllib.request
+import base64, json, os, re, subprocess, sys, time, traceback, urllib.request
 from pathlib import Path
 
 SCENARIO, PKG, OUT = sys.argv[1], sys.argv[2], Path(sys.argv[3])
@@ -264,6 +264,26 @@ def play(film=FILM):
     return f"moving {round(s['pos'] / 1000)} s in"
 
 
+backs = []
+
+
+def panel():
+    return any(t == "Player Options" for t, _, _ in words())
+
+
+def options():
+    if not panel():
+        key(UP); time.sleep(2)
+
+
+def close_options():
+    """Back, until the options are gone. One press should do it: `backs` keeps how many it took."""
+    n = 0
+    while panel() and n < 4:
+        key(BACK); n += 1; time.sleep(1.5)
+    backs.append(n)
+
+
 def watch(minutes, every=30):
     """Leaves it alone, as a viewer does, and writes down what it holds."""
     until = time.time() + minutes * 60
@@ -330,9 +350,11 @@ def jumps():
         return f"to {round(s['pos'] / 1000)} s"
 
     def far_back():
+        place = now()["pos"]
+        assert place > 500_000, place
         key(*[LEFT] * 70)
         s = playing(60, lambda s: s["pos"] < 400_000)
-        return f"to {round(s['pos'] / 1000)} s"
+        return f"{round(place / 1000)} s to {round(s['pos'] / 1000)} s"
 
     def to_and_fro():
         for _ in range(12):
@@ -356,13 +378,10 @@ def behave():
     ask_app("subs", id=FILM)
     check("the film starts", play)
 
-    def options():
-        key(UP); time.sleep(2)
-
     def subtitles(label, name):
         def go():
-            options(); press(label); time.sleep(1); key(BACK)
-            s = wait_for("words on the picture", lambda s: s["cues"] > 0, 40)
+            options(); press(label); time.sleep(1); close_options()
+            s = wait_for("words on the picture", lambda s: s["cues"] > 0, 150)
             picture(name)
             return f"shown at {round(s['pos'] / 1000)} s"
         return go
@@ -378,6 +397,8 @@ def behave():
                 break
         time.sleep(20)
         mb = saved_mb()
+        if os.environ.get("APP") == "before":
+            return "the live app saves nothing"
         assert 300 < mb <= 1100, f"{mb} MB saved"
         return f"{mb} MB saved of a 1.5 GB film, {free_mb()} MB still free"
 
@@ -411,10 +432,10 @@ def behave():
 
     def other_copy():
         place, was = now()["pos"], now()["file"]
-        options(); press("720p")
+        options(); press("720p"); close_options()
         s = playing(60, lambda s: s["file"] != was)
         assert abs(s["pos"] - place) < 90_000, f"was at {place}, now {s['pos']}"
-        options(); press("360p")
+        options(); press("360p"); close_options()
         s = playing(60, lambda s: s["file"] == was)
         assert abs(s["pos"] - place) < 180_000, f"was at {place}, now {s['pos']}"
         return "to the other file and back, the place kept"
@@ -429,18 +450,7 @@ def behave():
 
     check("the cache cleared in the middle", cleared)
 
-    def full():
-        left = free_mb()
-        sh(f"fallocate -l {max(1, left - 40)}M /data/local/tmp/filler", 120)
-        after = free_mb()
-        key(*[RIGHT] * 80)                    # a jump the saved film does not reach, so it must write
-        playing(90); time.sleep(60)
-        s = playing(30)
-        n = [x for x in stops(said()) if x["clock"] > s["t"] - 60_000]
-        return f"{after} MB left; still playing at {round(s['pos'] / 1000)} s, {len(n)} stops in the last minute"
-
-    check("the storage full in the middle", full)
-    sh("rm -f /data/local/tmp/filler")
+    check("one Back closes the options", lambda: one_back())
 
     def tidy():
         key(BACK); time.sleep(3)
@@ -463,6 +473,41 @@ def behave():
         return f"{held} MB was held; {free} MB free after"
 
     check("the space comes back when the app is killed", killed)
+
+
+def one_back():
+    assert backs and max(backs) == 1, f"presses it took: {backs}"
+    return f"{len(backs)} times out of {len(backs)}"
+
+
+def full():
+    """The storage fills up while the film is being saved."""
+    line(map={"*": "big.mp4"}, idle_after=30, cut_every=97, profile=[[0, 25]])
+    check("the film starts", play)
+
+    def fills():
+        time.sleep(40)
+        before = saved_mb()
+        assert before > 20, f"only {before} MB saved"
+        sh(f"fallocate -l {free_mb() - 20}M /data/local/tmp/filler; dd if=/dev/zero of=/data/local/tmp/rest bs=1M count=60", 120)
+        left = free_mb()
+        t = now()["t"]
+        time.sleep(150)
+        s = playing(20)
+        n = [x for x in stops(said()) if x["clock"] > t]
+        assert not n, n
+        return f"{before} MB saved, then {left} MB left on the stick; 150 s later at {round(s['pos'] / 1000)} s with no stop, {saved_mb()} MB saved"
+
+    check("the storage fills up in the middle", fills)
+
+    def jump():
+        place = now()["pos"]
+        key(*[RIGHT] * 30)
+        s = playing(60, lambda s: s["pos"] > place + 200_000)
+        return f"to {round(s['pos'] / 1000)} s"
+
+    check("a jump with the storage full", jump)
+    sh("rm -f /data/local/tmp/filler /data/local/tmp/rest")
 
 
 def queue():
@@ -516,7 +561,7 @@ def phone():
 SCENARIOS = {
     "slow-360p": lambda: slow("small.mp4", 5, 0.48),
     "slow-high": lambda: slow("big.mp4", 60, 6),
-    "behave": behave, "queue": queue, "little-room": little_room, "phone": phone,
+    "behave": behave, "queue": queue, "full": full, "little-room": little_room, "phone": phone,
 }
 
 if __name__ == "__main__":

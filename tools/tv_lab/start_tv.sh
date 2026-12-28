@@ -32,7 +32,7 @@ up() {
 # A runner's first start of an emulator now and then hangs. One more, then it is broken.
 up || { tail -20 emulator.log; echo "::warning::the device did not start; once more"; kill "$emulator" || true; sleep 5; adb kill-server; up; } || { tail -50 emulator.log; exit 1; }
 sleep 10
-adb shell 'getprop ro.build.version.release; getprop ro.build.characteristics; getprop dalvik.vm.heapsize; getprop dalvik.vm.heapgrowthlimit; getprop ro.product.cpu.abilist; grep MemTotal /proc/meminfo; df -h /data | tail -1; pm list features | grep -i leanback' | tee device.txt
+adb shell 'getprop ro.build.version.release; getprop ro.build.characteristics; getprop dalvik.vm.heapsize; getprop dalvik.vm.heapgrowthlimit; getprop ro.product.cpu.abilist; grep MemTotal /proc/meminfo; df -h /data | tail -1; pm list features | grep -i leanback || true' | tee device.txt
 for _ in $(seq 20); do name=$(adb shell 'ping -c1 -W1 archive.org 2>&1 | head -1'); case $name in *10.0.2.2*) break ;; esac; sleep 3; done
 echo "$name" | tee -a device.txt
 case $name in *10.0.2.2*) ;; *) echo "::error::archive.org is not the lab on this device"; exit 1 ;; esac

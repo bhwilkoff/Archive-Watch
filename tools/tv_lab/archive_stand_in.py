@@ -229,5 +229,13 @@ if __name__ == "__main__":
     tls.load_cert_chain(a.cert, a.key)
     control = ThreadingHTTPServer(("127.0.0.1", a.control), Control)
     threading.Thread(target=control.serve_forever, daemon=True).start()
+    for left in range(60, -1, -1):       # a runner now and then holds the port for its first minute
+        try:
+            line = Server(("0.0.0.0", a.port), Archive, tls)
+            break
+        except OSError:
+            if not left:
+                raise
+            time.sleep(1)
     print("up", flush=True)
-    Server(("0.0.0.0", a.port), Archive, tls).serve_forever()
+    line.serve_forever()
