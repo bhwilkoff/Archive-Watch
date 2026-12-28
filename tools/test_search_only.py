@@ -124,6 +124,22 @@ cat = items + [{"archiveID": "hid", "excluded": True, "excludedReason": "racist_
 W.withhold(clips, {i["archiveID"] for i in cat if W.withheld(i)})
 check("its shots and a hidden film's leave the clip index",
       sorted(r[0] for r in clips.execute("SELECT archiveID FROM shots")), ["dead", OTHER])
+hid = {"excluded": True, "excludedReason": "not_a_film", "contentType": "tv-special", "year": 1932}
+for name, it, want in [("a Bosko reel hidden first as not a film", {**hid, "title": "Every Bosko Cartoon"}, True),
+                       ("control: another reel hidden that way", {**hid, "title": "Every Popeye Cartoon"}, False),
+                       ("control: a live film with a tag about racism",
+                        {**hid, "title": "Trader Hound", "keywords": ["racist stereotype"]}, False),
+                       ("control: a visible film", {"title": "Bosko", "contentType": "animation"}, False)]:
+    check("out of the index: " + name, W.withheld({"archiveID": "x", **it}), want)
+with tempfile.TemporaryDirectory() as d:
+    (Path(d) / "series").mkdir()
+    for slug in ("hidden-show", "claimed-show"):
+        (Path(d) / "series" / f"{slug}.json").write_text(json.dumps(
+            {"seasons": [{"episodes": [{"archiveID": f"{slug}-1"}, {"archiveID": f"{slug}-2@e01"}]}]}))
+    cards = [{"archiveID": "series:hidden-show", "seriesID": "hidden-show", "excluded": True, "excludedReason": "racist_film"},
+             {"archiveID": "series:claimed-show", "seriesID": "claimed-show", "excluded": True, "copyrightClaimEvidence": {"via": "R1"}}]
+    check("a hidden series' episodes leave the index, a claimed one's are not this rule's",
+          W.episodes_of_hidden_series(cards, d), {"hidden-show-1", "hidden-show-2"})
 clips.executemany("INSERT INTO shots VALUES (?,?)", [(str(n), f"f{n}") for n in range(100)])
 try:
     W.withhold(clips, {f"f{n}" for n in range(60)})
