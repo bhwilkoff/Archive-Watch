@@ -910,5 +910,6 @@ replaces Decision 149's "always findable".
 - A common title ("Behind the Scenes", "The Late Lamented") is listed by its archive id, so no other film goes with it.
 - "<listed title>: ..." in the same year is a chapter of it. An episode titled with a film's name and year is that film
   in any show; Our Gang lost two of 84 this way, and Superman one.
-- A series hidden for this reason takes its episodes with it (`takedown_lib.hidden_series_slugs`).
+- A series hidden for this reason takes its episodes with it (`takedown_lib.hidden_series_slugs`), out of the Mac's two
+  indexes too. Those hold every upload, so an item hidden first for another reason is judged again there.
 - "Jap" is read in titles only, and never as "JAP", which uploaders write for the country.
