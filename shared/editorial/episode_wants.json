@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-27T11:08:34Z",
+  "updated_at": "2026-12-28T12:52:02Z",
   "description": "Missing-episode queue: canonical episodes (from OMDb) that we don't yet have on Archive. Drained by tools/backfill_tv_episodes.py.",
   "stats": {
-    "total": 19755,
-    "wanted": 19484,
+    "total": 19758,
+    "wanted": 19487,
     "fulfilled": 271,
     "series_with_gaps": 403
   },
@@ -32311,6 +32311,16 @@
       "episodeImdbID": "tt0553788",
       "status": "wanted",
       "added_at": "2026-06-19T09:23:32Z"
+    },
+    {
+      "seriesID": "danger-man-1960",
+      "seriesTitle": "Danger Man",
+      "season": 1,
+      "episode": 30,
+      "title": "The Leak",
+      "episodeImdbID": "tt0553799",
+      "status": "wanted",
+      "added_at": "2026-12-28T12:52:02Z"
     },
     {
       "seriesID": "danger-man-1960",
@@ -139199,6 +139209,16 @@
       "seriesID": "the-adventures-of-jim-bowie-1956",
       "seriesTitle": "The Adventures of Jim Bowie",
       "season": 2,
+      "episode": 22,
+      "title": "Home Sweet Home",
+      "episodeImdbID": "tt0505909",
+      "status": "wanted",
+      "added_at": "2026-12-28T12:52:02Z"
+    },
+    {
+      "seriesID": "the-adventures-of-jim-bowie-1956",
+      "seriesTitle": "The Adventures of Jim Bowie",
+      "season": 2,
       "episode": 23,
       "title": "Deaf Smith",
       "episodeImdbID": "tt0505903",
@@ -139244,6 +139264,16 @@
       "episodeImdbID": "tt0505910",
       "status": "wanted",
       "added_at": "2026-10-07T10:48:25Z"
+    },
+    {
+      "seriesID": "the-adventures-of-jim-bowie-1956",
+      "seriesTitle": "The Adventures of Jim Bowie",
+      "season": 2,
+      "episode": 32,
+      "title": "Patron of the Art",
+      "episodeImdbID": "tt0505923",
+      "status": "wanted",
+      "added_at": "2026-12-28T12:52:02Z"
     },
     {
       "seriesID": "the-adventures-of-jim-bowie-1956",

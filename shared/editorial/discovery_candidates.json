@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-27T11:08:24Z",
+  "updated_at": "2026-12-28T12:51:51Z",
   "description": "Public-domain film candidates discovered via Wikidata (P724 Internet Archive ID + P6216 public-domain flag), not yet in our catalogs. Drained by tools/ingest_candidates.py.",
   "stats": {
-    "total": 77905,
+    "total": 77912,
     "new_this_run": 0,
     "awaiting_ingest": 1009,
-    "with_archive_id": 69575
+    "with_archive_id": 69582
   },
   "candidates": [
     {
@@ -108590,6 +108590,66 @@
       "ingested_at": "2026-12-23T11:06:18Z"
     },
     {
+      "iaid": "zoo-pals-da-dip-commercial-full-spot-2012-360p",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Zoo Pals - Da Dip Commercial Full Spot (2012) (360p)",
+      "year": 2012,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-27T11:07:38Z",
+      "ingested_at": "2026-12-27T11:08:24Z"
+    },
+    {
+      "iaid": "zoo-pals-da-dip-tv-commercial-2012-15-sec-720p",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Zoo Pals - Da Dip TV Commercial (2012) (15 Sec) (720p)",
+      "year": 2012,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-27T11:07:38Z",
+      "ingested_at": "2026-12-27T11:08:24Z"
+    },
+    {
+      "iaid": "zoo-pals-da-dip-commercial-2012-42-720p",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Zoo Pals - Da Dip Commercial (2012) (_42) (720p)",
+      "year": 2012,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-27T11:07:38Z",
+      "ingested_at": "2026-12-27T11:08:24Z"
+    },
+    {
+      "iaid": "zoo-pals-da-dip-commercial-2012-15-sec-720p",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Zoo Pals - Da Dip Commercial (2012) (15 Sec) (720p)",
+      "year": 2012,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-27T11:07:38Z",
+      "ingested_at": "2026-12-27T11:08:24Z"
+    },
+    {
       "iaid": "CompilationOfClassicTvFootage",
       "title": "Compilation of Classic TV Footage - Episode 1",
       "year": 2011,
@@ -205379,6 +205439,21 @@
       "ingested_at": "2026-12-20T10:00:33Z"
     },
     {
+      "iaid": "zoo-pals-commercial-2003-2006-240p",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Zoo Pals Commercial (2003-2006) (240p)",
+      "year": 2003,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-27T11:07:38Z",
+      "ingested_at": "2026-12-27T11:08:24Z"
+    },
+    {
       "iaid": "tapporalli",
       "title": "Tapporalli 2020",
       "year": 2002,
@@ -231292,6 +231367,21 @@
       "status": "ingested",
       "discovered_at": "2026-12-25T11:29:50Z",
       "ingested_at": "2026-12-25T11:30:57Z"
+    },
+    {
+      "iaid": "rhino-home-video-free-catalog-promo-vhs-commercial-1998",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Rhino Home Video Free Catalog Promo VHS Commercial (1998)",
+      "year": 1998,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-27T11:07:38Z",
+      "ingested_at": "2026-12-27T11:08:24Z"
     },
     {
       "iaid": "cbs-storybreak-17",
@@ -270229,6 +270319,21 @@
       "status": "ingested",
       "discovered_at": "2026-12-24T11:12:15Z",
       "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "rhino-home-video-catalog-vhs-commercial-promo-1987",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Rhino Home Video Catalog VHS Commercial Promo (1987)",
+      "year": 1987,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-27T11:07:38Z",
+      "ingested_at": "2026-12-27T11:08:24Z"
     },
     {
       "iaid": "laputa.-castle.in.the.-sky.-1986.1080p.-bdrip.-dual.-audio.-10bits.x-265-rapta",
@@ -1068766,109 +1068871,109 @@
       "discovered_at": "2026-06-01T03:38:14Z"
     },
     {
-      "iaid": "zoo-pals-da-dip-commercial-full-spot-2012-360p",
+      "iaid": "mountain-dew-7-eleven-commercial",
       "imdbID": null,
       "wikidataQID": null,
-      "title": "Zoo Pals - Da Dip Commercial Full Spot (2012) (360p)",
-      "year": 2012,
+      "title": "Mountain Dew 7 Eleven Commercial",
+      "year": 2014,
       "source": "commercials",
       "archiveCollection": "aw_commercials",
       "contentTypeHint": "commercial",
       "pdFlagged": true,
       "rightsConfidence": "high",
       "status": "ingested",
-      "discovered_at": "2026-12-27T11:07:38Z",
-      "ingested_at": "2026-12-27T11:08:24Z"
+      "discovered_at": "2026-12-28T12:51:03Z",
+      "ingested_at": "2026-12-28T12:51:51Z"
     },
     {
-      "iaid": "rhino-home-video-free-catalog-promo-vhs-commercial-1998",
+      "iaid": "km_20261227-1_1080p_30f_20261227_132447",
       "imdbID": null,
       "wikidataQID": null,
-      "title": "Rhino Home Video Free Catalog Promo VHS Commercial (1998)",
-      "year": 1998,
+      "title": "Mountain Dew Commercial 2007",
+      "year": 2007,
       "source": "commercials",
       "archiveCollection": "aw_commercials",
       "contentTypeHint": "commercial",
       "pdFlagged": true,
       "rightsConfidence": "high",
       "status": "ingested",
-      "discovered_at": "2026-12-27T11:07:38Z",
-      "ingested_at": "2026-12-27T11:08:24Z"
+      "discovered_at": "2026-12-28T12:51:03Z",
+      "ingested_at": "2026-12-28T12:51:51Z"
     },
     {
-      "iaid": "zoo-pals-da-dip-tv-commercial-2012-15-sec-720p",
+      "iaid": "metv-toons-commercial-breaks",
       "imdbID": null,
       "wikidataQID": null,
-      "title": "Zoo Pals - Da Dip TV Commercial (2012) (15 Sec) (720p)",
-      "year": 2012,
+      "title": "MeTV Toons Commercial Breaks",
+      "year": 2026,
       "source": "commercials",
       "archiveCollection": "aw_commercials",
       "contentTypeHint": "commercial",
       "pdFlagged": true,
       "rightsConfidence": "high",
       "status": "ingested",
-      "discovered_at": "2026-12-27T11:07:38Z",
-      "ingested_at": "2026-12-27T11:08:24Z"
+      "discovered_at": "2026-12-28T12:51:03Z",
+      "ingested_at": "2026-12-28T12:51:51Z"
     },
     {
-      "iaid": "zoo-pals-da-dip-commercial-2012-42-720p",
+      "iaid": "km_20261226_1080p_30f_20261226_215449",
       "imdbID": null,
       "wikidataQID": null,
-      "title": "Zoo Pals - Da Dip Commercial (2012) (_42) (720p)",
-      "year": 2012,
+      "title": "Mountain Dew Commercial 2006",
+      "year": 2006,
       "source": "commercials",
       "archiveCollection": "aw_commercials",
       "contentTypeHint": "commercial",
       "pdFlagged": true,
       "rightsConfidence": "high",
       "status": "ingested",
-      "discovered_at": "2026-12-27T11:07:38Z",
-      "ingested_at": "2026-12-27T11:08:24Z"
+      "discovered_at": "2026-12-28T12:51:03Z",
+      "ingested_at": "2026-12-28T12:51:51Z"
     },
     {
-      "iaid": "rhino-home-video-catalog-vhs-commercial-promo-1987",
+      "iaid": "videoplayback-1_20261227_1905",
       "imdbID": null,
       "wikidataQID": null,
-      "title": "Rhino Home Video Catalog VHS Commercial Promo (1987)",
-      "year": 1987,
+      "title": "Mountain Dew (Jump) Commercial",
+      "year": 2011,
       "source": "commercials",
       "archiveCollection": "aw_commercials",
       "contentTypeHint": "commercial",
       "pdFlagged": true,
       "rightsConfidence": "high",
       "status": "ingested",
-      "discovered_at": "2026-12-27T11:07:38Z",
-      "ingested_at": "2026-12-27T11:08:24Z"
+      "discovered_at": "2026-12-28T12:51:03Z",
+      "ingested_at": "2026-12-28T12:51:51Z"
     },
     {
-      "iaid": "zoo-pals-da-dip-commercial-2012-15-sec-720p",
+      "iaid": "2013-mountain-dew-commercial",
       "imdbID": null,
       "wikidataQID": null,
-      "title": "Zoo Pals - Da Dip Commercial (2012) (15 Sec) (720p)",
-      "year": 2012,
+      "title": "2013 Mountain Dew Commercial",
+      "year": 2013,
       "source": "commercials",
       "archiveCollection": "aw_commercials",
       "contentTypeHint": "commercial",
       "pdFlagged": true,
       "rightsConfidence": "high",
       "status": "ingested",
-      "discovered_at": "2026-12-27T11:07:38Z",
-      "ingested_at": "2026-12-27T11:08:24Z"
+      "discovered_at": "2026-12-28T12:51:03Z",
+      "ingested_at": "2026-12-28T12:51:51Z"
     },
     {
-      "iaid": "zoo-pals-commercial-2003-2006-240p",
+      "iaid": "km_20261227_1080p_30f_20261227_125127",
       "imdbID": null,
       "wikidataQID": null,
-      "title": "Zoo Pals Commercial (2003-2006) (240p)",
-      "year": 2003,
+      "title": "Mountain Dew Commercial 2010",
+      "year": 2010,
       "source": "commercials",
       "archiveCollection": "aw_commercials",
       "contentTypeHint": "commercial",
       "pdFlagged": true,
       "rightsConfidence": "high",
       "status": "ingested",
-      "discovered_at": "2026-12-27T11:07:38Z",
-      "ingested_at": "2026-12-27T11:08:24Z"
+      "discovered_at": "2026-12-28T12:51:03Z",
+      "ingested_at": "2026-12-28T12:51:51Z"
     }
   ]
 }
