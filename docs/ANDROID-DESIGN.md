@@ -319,11 +319,14 @@ year has turned. Measured on a Google TV with a release build: 8.6 s to Home bef
   `LoadErrorHandlingPolicy` (more retries, modest capped backoff) so
   Archive's idle-connection resets resume from the byte offset instead of
   failing playback — the Android analog of the tvOS `ResilientStreamLoader`
-  (Decision 021, plan §3). Paired with a time-prioritized `DefaultLoadControl`
-  (min 50s / max 120s, `setPrioritizeTimeOverSizeThresholds(true)`, 30s
-  back-buffer) so a high-bitrate progressive MP4 banks deep TIME headroom to
-  ride out a reset — `DefaultLoadControl`'s default byte cap banks only seconds
-  (cap ~120s avoids the high-bitrate `targetBufferBytes` OOM path). We add
+  (Decision 021, plan §3). Silence for 12 s is a dropped connection; the first
+  byte gets 30 s (`PlaybackHttp`). How much is held (Decision 212): on a
+  television `FilmBank` keeps the film ahead on the storage, up to 1 GB, and
+  memory holds 50 to 120 s; with no room there, memory holds all it is allowed.
+  Memory is always capped at a quarter of the heap with
+  `setPrioritizeTimeOverSizeThresholds(false)`, and what was watched counts
+  against that cap, so only 10 s of it is kept. After a stop, 15 s are loaded
+  before the picture moves. We add
   overlays only; never a parallel transport.
 - **§5.2 Never a bitrate ceiling.** `downloadURL` is the highest-quality
   derivative, baked in at build time — no runtime derivative selection.

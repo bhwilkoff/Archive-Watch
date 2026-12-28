@@ -78,7 +78,6 @@ import androidx.media3.common.MimeTypes
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.okhttp.OkHttpDataSource
-import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaSession
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
@@ -174,9 +173,26 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
     // Audio Sync (ANDROID-DESIGN §5.4): per playback session, never saved.
     val audioSync = remember(spec.url) { app.archivewatch.android.player.AudioSyncOffset() }
 
-    val player = remember(spec.url) {
-        val httpFactory = OkHttpDataSource.Factory(container.okHttp)
+    // On a television the film ahead is kept on its storage (Decision 212): an app gets little
+    // memory there, and archive.org can be slower than the film for longer than memory lasts.
+    val isTv = LocalIsTelevision.current
+    val room = remember(spec.url) {
+        if (isTv) app.archivewatch.android.player.FilmBank.room(context.cacheDir.usableSpace) else 0L
+    }
+    val filmData = remember(spec.url) {
+        val http = OkHttpDataSource.Factory(app.archivewatch.android.player.PlaybackHttp.client(container.okHttp))
             .setUserAgent("ArchiveWatch-Android/1.0")
+        // `DefaultDataSource.Factory` resolves file:// itself and hands http(s) to the same OkHttp
+        // upstream. The subtitles a viewer fetched with Get Subtitles are a FILE in the cache, and
+        // an HTTP-only factory fails a file:// URI with "Source error", which reads exactly like a
+        // network problem (as `aw_play_url`'s local sync clip showed, §9.fff).
+        app.archivewatch.android.player.FilmBanks(
+            java.io.File(context.cacheDir, "film-ahead"), room, http,
+            androidx.media3.datasource.DefaultDataSource.Factory(context, http),
+        )
+    }
+
+    val player = remember(spec.url) {
         val policy = object : DefaultLoadErrorHandlingPolicy() {
             override fun getRetryDelayMsFor(
                 loadErrorInfo: LoadErrorHandlingPolicy.LoadErrorInfo,
@@ -193,29 +209,9 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
 
             override fun getMinimumLoadableRetryCount(dataType: Int): Int = 8
         }
-        // Deep TIME headroom, because the Archive resets idle connections and
-        // a few seconds of buffer cannot ride one out (the tvOS
-        // ResilientStreamLoader pins 300s; this is the Android analog) — but
-        // under a BYTE ceiling, because ExoPlayer's buffer is Java heap.
-        // This used setPrioritizeTimeOverSizeThresholds(true), which is what
-        // DISABLES the byte cap: 120 s ahead + 30 s back of a 15 Mbps 1080p
-        // upload is ~280 MB against a 256 MB heap. Play cluster c4b5f96e
-        // (OutOfMemoryError inside MediaCodec.getInputBuffer, build 60) is
-        // that. A quarter of the heap still buys the full 120 s at the 2-4
-        // Mbps most of the catalog runs at, and ~30 s at 15 Mbps.
-        val heapQuarter = (Runtime.getRuntime().maxMemory() / 4)
-            .coerceIn(16L * 1024 * 1024, 128L * 1024 * 1024).toInt()
-        val loadControl = DefaultLoadControl.Builder()
-            .setBufferDurationsMs(
-                50_000,   // minBufferMs
-                120_000,  // maxBufferMs
-                2_500,    // bufferForPlaybackMs
-                5_000,    // bufferForPlaybackAfterRebufferMs
-            )
-            .setTargetBufferBytes(heapQuarter)
-            .setPrioritizeTimeOverSizeThresholds(false)
-            .setBackBuffer(30_000, true)                // cheap re-seek without refetch
-            .build()
+        val loadControl = app.archivewatch.android.player.PlaybackBuffer.of(
+            heapBytes = Runtime.getRuntime().maxMemory(), memoryOnly = isTv && room == 0L,
+        ).loadControl()
         ExoPlayer.Builder(context)
             .setRenderersFactory(
                 app.archivewatch.android.player.AudioSyncRenderersFactory(
@@ -224,15 +220,7 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
                 ),
             )
             .setMediaSourceFactory(
-                // `DefaultDataSource.Factory` resolves file:// itself and hands
-                // http(s) to the same OkHttp upstream. The subtitles a viewer
-                // fetched with Get Subtitles are a FILE in the cache, and an
-                // HTTP-only factory fails a file:// URI with "Source error",
-                // which reads exactly like a network problem (as `aw_play_url`'s
-                // local sync clip showed, §9.fff).
-                DefaultMediaSourceFactory(
-                    androidx.media3.datasource.DefaultDataSource.Factory(context, httpFactory)
-                ).setLoadErrorHandlingPolicy(policy),
+                DefaultMediaSourceFactory(filmData).setLoadErrorHandlingPolicy(policy),
             )
             .setLoadControl(loadControl)
             // Media3's Previous rewinds the title past 3 s. In a list of films
@@ -307,7 +295,6 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
     // controls on TV, and must pause when the user switches away. So the
     // MediaSession is phone/tablet ONLY — on TV it is a quality-review failure,
     // not a feature (docs/TV-DESIGN.md §5.4, Decision 047).
-    val isTv = LocalIsTelevision.current
     // Android 17 hands Cast devices on the LAN to an app only once it holds
     // ACCESS_LOCAL_NETWORK; without it the Cast button never appears. Asked
     // once, from the player (where casting happens), on a phone with Cast; a
@@ -344,7 +331,8 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
         val lifecycleOwner = LocalLifecycleOwner.current
         DisposableEffect(lifecycleOwner, player) {
             val observer = LifecycleEventObserver { _, event ->
-                if (event == Lifecycle.Event.ON_STOP) player.pause()
+                if (event == Lifecycle.Event.ON_STOP) { player.pause(); filmData.hold(true) }
+                if (event == Lifecycle.Event.ON_START) filmData.hold(false)
             }
             lifecycleOwner.lifecycle.addObserver(observer)
             onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
@@ -486,6 +474,7 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
             val endedTitle = player.currentMediaItem?.mediaMetadata?.title?.toString() ?: spec.title
             android.util.Log.i("AWTV", "player dispose id=$id pos=$position dur=$duration persist=${spec.persistProgress}")
             player.release()
+            filmData.release()
             if (duration > 0 && spec.persistProgress && !playURLOverride) {
                 // container.scope, NOT the composable's rememberCoroutineScope:
                 // this runs in onDispose, when the composition scope is being
@@ -667,6 +656,11 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
             }
 
             override fun onPlaybackStateChanged(state: Int) {
+                // A stop in the middle of a film, or a seek: the numbers a viewer's report lacks.
+                if (state == Player.STATE_BUFFERING && began) {
+                    android.util.Log.i("AWPLAY", "waiting at ${player.currentPosition}, " +
+                        "${player.totalBufferedDuration} ms in memory, ${filmData.ahead / 1_000_000} MB on storage")
+                }
                 if (state == Player.STATE_READY && !began) {
                     began = true
                     watch?.cancel()

@@ -315,7 +315,8 @@ exactly why the bug hid.
 
 **5.6 Playback resilience is per-platform, and it is not optional.** Archive.org
 resets idle connections (Decisions 021 / 031 / 034). Android TV inherits the
-phone build's Media3 `LoadErrorHandlingPolicy`; web-TV inherits the web viewer's
+phone build's Media3 `LoadErrorHandlingPolicy`, and keeps the film ahead on its
+storage, because a stick's memory holds only a couple of minutes (Decision 212); web-TV inherits the web viewer's
 nudge-reconnect. A platform whose player owns networking and cannot be made
 resilient (Roku) must have that regression recorded before work starts.
 

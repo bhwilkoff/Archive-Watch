@@ -122,7 +122,7 @@ macOS) since they share the Swift Core.
 | Now Playing / media controls | ✅ externalMetadata | ✅ AVKit (lock screen + Control Center) | ✅ AVPlayerView (system media keys) | ✅ MediaSession | ✅ Media3 MediaSession | |
 | Title+description in player | ✅ native Info tab | ✅ native externalMetadata | ✅ window title bar "Title (Year)" — macOS AVPlayerItem has NO `externalMetadata`; do NOT use the composition metadata-override (it blanks video, macOS-DESIGN §B5) | ✅ overlay mirrors controls | ✅ Media3 visibility listener | Decision 037 |
 | Video playback | ✅ AVPlayerVC | ✅ AVPlayerVC | ✅ AVPlayerView (AppKit) | ✅ `<video>` in `<dialog>` | ✅ Media3 | |
-| Resilient streaming | ✅ `ResilientStreamLoader` | ✅ reuse | ✅ reuse (resume-on-reset + node failover) | ✅ range + reconnect | ✅ OkHttp + patient policy | Decision 021/031/034 |
+| Resilient streaming | ✅ `ResilientStreamLoader` | ✅ reuse | ✅ reuse (resume-on-reset + node failover) | ✅ range + reconnect | ✅ OkHttp + patient policy; a television also keeps the film ahead on its storage (no node failover) | Decision 021/031/034/212. Roku and browsers own their buffer |
 | Resume across launches | ✅ | ✅ | ✅ `WatchProgress` | ✅ IndexedDB | ✅ user.sqlite | progress store (§6) |
 | A copy that fails is answered with another copy of the same film | ✅ films + episodes | ✅ | ✅ built, not yet run with the network | ✅ `CopyPlan` in watch.js, 2026-12-17: seen answering a missing file | ✅ phone + TV | Decision 194, 2026-12-16. Roku ✅ `CopyPlan.brs`, seen 2026-12-17 |
 | The player says where you are (paused or playing, time, bar, length) | ✅ AVKit | ✅ AVKit | ✅ AVKit | ✅ | ✅ phone: Media3's controller; TV: `TvTransportReadout`, 2026-12-16, after having none | TV-DESIGN §5.1a |
