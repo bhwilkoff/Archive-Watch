@@ -80,6 +80,19 @@ def saved_mb():
     return int(disk().get("saved", 0)) // 1_000_000
 
 
+def fill(leave):
+    """Writes real bytes until [leave] MB are free. (toybox's fallocate refuses here, and says nothing.)"""
+    for n in range(4):
+        more = free_mb() - leave
+        if more <= 0:
+            break
+        sh(f"dd if=/dev/zero of=/data/local/tmp/filler{n} bs=1048576 count={more}", 400)
+        sh("sync", 120)
+    left = free_mb()
+    assert left <= leave + 60, f"wanted {leave} MB free, got {left}"
+    return left
+
+
 def ask_app(what, **extra):
     sh(f"am broadcast -a AWLAB -p {PKG} --es do {what} " + " ".join(f"--es {k} {v}" for k, v in extra.items()))
     time.sleep(1)
@@ -489,8 +502,7 @@ def full():
         time.sleep(40)
         before = saved_mb()
         assert before > 20, f"only {before} MB saved"
-        sh(f"fallocate -l {free_mb() - 20}M /data/local/tmp/filler; dd if=/dev/zero of=/data/local/tmp/rest bs=1M count=60", 120)
-        left = free_mb()
+        left = fill(0)
         t = now()["t"]
         time.sleep(150)
         s = playing(20)
@@ -507,7 +519,7 @@ def full():
         return f"to {round(s['pos'] / 1000)} s"
 
     check("a jump with the storage full", jump)
-    sh("rm -f /data/local/tmp/filler /data/local/tmp/rest")
+    sh("rm -f /data/local/tmp/filler*")
 
 
 def queue():
@@ -541,8 +553,7 @@ def queue():
 
 def little_room():
     """Too little space to save anything: memory only, as on a stick that is nearly full."""
-    sh(f"fallocate -l {max(1, free_mb() - 700)}M /data/local/tmp/filler", 120)
-    result["free_mb_before"] = free_mb()
+    result["free_mb_before"] = fill(660)
     slow("small.mp4", 5, 0.48, (2, 7, 1))
     result["checks"].append({"name": "nothing is saved", "ok": all(x["saved_mb"] == 0 for x in result["samples"]), "note": ""})
 
