@@ -69,6 +69,9 @@ for name, it in [
         ("a film about racism", film("Crisis in Levittown", 1957, "short-film", subjects=["racism"])),
         ("a classic with a blackface scene he was not shown",
          film("Swing Time", 1936, "feature-film", keywords=["blackface"])),
+        ("a classic he was shown and kept (Decision 211)", film("Broken Blossoms", 1919, "silent-film")),
+        ("... an Our Gang short he kept", film("The Kid from Borneo", 1933, "short-film")),
+        ("... another he kept", film("Washee-Ironee", 1934, "short-film")),
         ("a later film of a listed title", film("The Jazz Singer", 1952, "feature-film")),
         ("a listed title inside another film's", film("Big Boy Rides Again", 1931, "feature-film")),
         ("another show's episode of a listed name",
@@ -107,7 +110,8 @@ with tempfile.TemporaryDirectory() as d:
     (Path(d) / "series").mkdir()
     for slug, genre, titles in [("early-cartoons", "Animation", ["Congo Jazz [9-22-30 LT]", "Smile, Darn Ya, Smile!"]),
                                 ("a-live-show", "Drama", ["Hold Anything", "Congo Jazz"]),
-                                ("shorts-by-name-and-year", "Comedy", ["Boxing Gloves (1929)", "Bear Shooters (1930)"]),
+                                ("shorts-by-name-and-year", "Comedy", ["Boxing Gloves (1929)", "Bear Shooters (1930)",
+                                                                        "The Kid from Borneo (1933)", "Washee-Ironee (1934)"]),
                                 ("a-genreless-show", None, ["Japoteurs", "Volcano"])]:
         (Path(d) / "series" / f"{slug}.json").write_text(json.dumps({
             "seriesID": slug, "yearStart": 1930, "genres": [genre] if genre else [], "episodesCount": 2,
@@ -117,7 +121,8 @@ with tempfile.TemporaryDirectory() as d:
     left = {f.stem: [e["title"] for s in json.loads(f.read_text())["seasons"] for e in s["episodes"]]
             for f in (Path(d) / "series").glob("*.json")}
 check("the same short filed as an episode is hidden, its neighbor stays", left["early-cartoons"], ["Smile, Darn Ya, Smile!"])
-check("a short filed under its own name and year is hidden in any show", left["shorts-by-name-and-year"], ["Bear Shooters (1930)"])
+check("a short filed under its own name and year is hidden in any show, and the two he kept stay",
+      left["shorts-by-name-and-year"], ["Bear Shooters (1930)", "The Kid from Borneo (1933)", "Washee-Ironee (1934)"])
 check("an episode listed by its id is hidden in any show", left["a-genreless-show"], ["Volcano"])
 check("control: a live show's episode that shares the name stays", left["a-live-show"], ["Hold Anything", "Congo Jazz"])
 card = {**film("The Adventures of Dr. Fu Manchu", 1956, "tv-series"), "archiveID": "series:fu", "seriesID": "fu"}

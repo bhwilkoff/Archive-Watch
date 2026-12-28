@@ -787,7 +787,8 @@ keep serving it.
 **Found**: films with one racist scene, yellow-peril serials, wartime reels and Nazi antisemitic films were left for the
 owner, who hid them all. **Done**: Decision 211, 132 uploads, the 1956 Fu Manchu series, and 4 episodes inside three
 other shows. **Left**: the starter list inside the apps (`seed.sqlite`) was cut 2026-12-17 and still holds some of them;
-recut it with `tools/seed_from_live.py` at the next release.
+recut it with `tools/seed_from_live.py` at the next release. Three more films he was shown afterward stay
+visible at his word (Decision 211).
 
 ### 2026-12-28 — Racist films hidden; The Birth of a Nation by title search only
 **Found**: 66 racist caricature cartoons were still findable (Decision 174), about 50 copies had escaped the rule, and six live-action
