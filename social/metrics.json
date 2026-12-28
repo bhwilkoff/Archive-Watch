@@ -9964,6 +9964,53 @@
     "reposts": 0,
     "replies": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n57leylcew2p",
+   "platform": "bluesky",
+   "id": "OneWeek1920",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-21T22:25:21.469031+00:00",
+   "sampled": "2026-12-28T02:45:42.788761+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117826647151804906",
+   "platform": "mastodon",
+   "id": "OneWeek1920",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-21T22:25:21.469031+00:00",
+   "sampled": "2026-12-28T02:45:42.788761+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5mkuh7o622i",
+   "platform": "bluesky",
+   "id": "rppeopleandparticles",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-27T02:20:42.673219+00:00",
+   "sampled": "2026-12-28T02:45:42.788761+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
   }
  ]
 }

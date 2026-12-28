@@ -7021,6 +7021,18 @@
    "kind": "ephemeral",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-28T02:45:30.695937+00:00",
+   "id": "silent-the-daughter-of-dawn",
+   "title": "The Daughter of Dawn",
+   "slot": "now-showing",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5p4ppuf2q2n",
+   "format": "video",
+   "kind": "silent-film",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }
