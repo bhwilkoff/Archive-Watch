@@ -195,26 +195,6 @@
           "yearSource": "film"
         },
         {
-          "archiveID": "SupermanEpisode15JungleDrums@e10",
-          "sourceID": "SupermanEpisode15JungleDrums",
-          "seasonNumber": 1,
-          "episodeNumber": 10,
-          "title": "Japoteurs",
-          "overview": null,
-          "stillURL": "https://archive.org/download/SupermanEpisode15JungleDrums/SupermanEpisode15JungleDrums.thumbs/Superman%20Episode%2010%20Japoteurs_000172.jpg",
-          "airDate": null,
-          "year": 1942,
-          "runtimeSeconds": 532,
-          "videoFile": {
-            "name": "Superman Episode 10 Japoteurs.mp4",
-            "format": "MPEG4",
-            "sizeBytes": 142090423,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/SupermanEpisode15JungleDrums/Superman%20Episode%2010%20Japoteurs.mp4",
-          "yearSource": "film"
-        },
-        {
           "archiveID": "SupermanEpisode15JungleDrums@e11",
           "sourceID": "SupermanEpisode15JungleDrums",
           "seasonNumber": 1,
@@ -356,7 +336,7 @@
       ]
     }
   ],
-  "episodesCount": 17,
+  "episodesCount": 16,
   "canonicalEpisodesCount": null,
   "tvdbID": null,
   "artworkSource": "generated",

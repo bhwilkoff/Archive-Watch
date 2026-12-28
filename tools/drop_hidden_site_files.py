@@ -80,6 +80,9 @@ def main() -> int:
     cat = json.loads(Path(args.catalog).read_text(encoding="utf-8"))
     items = cat["items"] if isinstance(cat, dict) else cat
     subs = {p.name for p in (site / "subs").iterdir() if p.is_dir()} if (site / "subs").is_dir() else set()
+    # The copy in git keeps an episode hidden since the last rebuild: the app database
+    # had dropped two Our Gang shorts and the site still played them (Decision 211).
+    gone = takedown_lib.strip_spines(takedown_lib.load(REPO), site)["episodes"]
     spines, files = {}, {}
     for f in sorted((site / "series").glob("*.json")):
         spine = json.loads(f.read_text(encoding="utf-8"))
@@ -94,7 +97,8 @@ def main() -> int:
         shutil.rmtree(site / "subs" / d)
     for slug in slugs:
         files[slug].unlink()
-    print(f"[site] left out: {len(out)} of {len(subs)} subtitle folders, {len(slugs)} of {len(spines)} spines")
+    print(f"[site] left out: {len(out)} of {len(subs)} subtitle folders, {len(slugs)} of {len(spines)} spines, "
+          f"{gone} episodes")
     return 0
 
 

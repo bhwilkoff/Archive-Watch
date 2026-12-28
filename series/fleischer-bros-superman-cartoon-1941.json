@@ -199,26 +199,6 @@
           "yearSource": "title"
         },
         {
-          "archiveID": "superman-fleischer-brothers-animated-series-1941-1943@e10",
-          "sourceID": "superman-fleischer-brothers-animated-series-1941-1943",
-          "seasonNumber": 1,
-          "episodeNumber": 10,
-          "title": "Japoteurs (1942)",
-          "overview": null,
-          "stillURL": "https://archive.org/download/superman-fleischer-brothers-animated-series-1941-1943/superman-fleischer-brothers-animated-series-1941-1943.thumbs/Superman%20E10%20-%20Japoteurs%20%281942%29_000189.jpg",
-          "airDate": null,
-          "year": 1942,
-          "runtimeSeconds": 542,
-          "videoFile": {
-            "name": "Superman E10 - Japoteurs (1942).ia.mp4",
-            "format": "h.264 IA",
-            "sizeBytes": 44134632,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/superman-fleischer-brothers-animated-series-1941-1943/Superman%20E10%20-%20Japoteurs%20%281942%29.ia.mp4",
-          "yearSource": "title"
-        },
-        {
           "archiveID": "superman-fleischer-brothers-animated-series-1941-1943@e11",
           "sourceID": "superman-fleischer-brothers-animated-series-1941-1943",
           "seasonNumber": 1,
@@ -361,7 +341,7 @@
       ]
     }
   ],
-  "episodesCount": 17,
+  "episodesCount": 16,
   "canonicalEpisodesCount": null,
   "tvdbID": null,
   "artworkSource": "archive",
