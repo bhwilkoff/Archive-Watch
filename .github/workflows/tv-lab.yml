@@ -92,6 +92,7 @@ jobs:
         include:
           - { name: stick-before-360p, app: before, flavor: amazon, scenario: slow-360p, films: small, device: stick }
           - { name: stick-after-360p, app: after, flavor: amazon, scenario: slow-360p, films: small, device: stick }
+          - { name: stick-after-early, app: after, flavor: amazon, scenario: slow-early, films: small, device: stick }
           - { name: stick-before-high, app: before, flavor: amazon, scenario: slow-high, films: big, device: stick }
           - { name: stick-after-high, app: after, flavor: amazon, scenario: slow-high, films: big, device: stick }
           - { name: stick-after-behave, app: after, flavor: amazon, scenario: behave, films: big small, device: stick }
@@ -119,10 +120,13 @@ jobs:
         run: |
           mkdir -p out
           tools/tv_lab/make_films.sh "$RUNNER_TEMP/films" ${{ matrix.films }}
+          # An address of its own: some runners already have something on port 443.
+          sudo ip address add 10.99.0.1/32 dev lo
+          sudo ss -ltnp | grep ':443 ' || true
           sudo nohup python3 tools/tv_lab/archive_stand_in.py apps/certs/site.pem apps/certs/site.key \
-            "$RUNNER_TEMP/films" > out/line-server.log 2>&1 &
-          for _ in $(seq 90); do curl -sf http://127.0.0.1:8099/log >/dev/null && ss -ltn | grep -q ':443 ' && exit 0; sleep 1; done
-          cat out/line-server.log; sudo ss -tanp | grep ':443 ' | head; exit 1
+            "$RUNNER_TEMP/films" --address 10.99.0.1 > out/line-server.log 2>&1 &
+          for _ in $(seq 20); do curl -sf http://127.0.0.1:8099/log >/dev/null && grep -q '^up' out/line-server.log && exit 0; sleep 1; done
+          cat out/line-server.log; exit 1
       - name: The device
         env:
           DEVICE: ${{ matrix.device }}

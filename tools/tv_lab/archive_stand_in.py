@@ -222,20 +222,13 @@ class Server(socketserver.ThreadingMixIn, socketserver.TCPServer):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("cert"); p.add_argument("key"); p.add_argument("films")
-    p.add_argument("--port", type=int, default=443); p.add_argument("--control", type=int, default=8099)
+    p.add_argument("--port", type=int, default=443); p.add_argument("--address", default="0.0.0.0"); p.add_argument("--control", type=int, default=8099)
     a = p.parse_args()
     Archive.films = Path(a.films)
     tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     tls.load_cert_chain(a.cert, a.key)
     control = ThreadingHTTPServer(("127.0.0.1", a.control), Control)
     threading.Thread(target=control.serve_forever, daemon=True).start()
-    for left in range(60, -1, -1):       # a runner now and then holds the port for its first minute
-        try:
-            line = Server(("0.0.0.0", a.port), Archive, tls)
-            break
-        except OSError:
-            if not left:
-                raise
-            time.sleep(1)
+    line = Server((a.address, a.port), Archive, tls)
     print("up", flush=True)
     line.serve_forever()

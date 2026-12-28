@@ -297,7 +297,7 @@ def watch(minutes, every=30):
             "clock_s": round(clock["clock"] or 0), "mbps": clock["mbps"], "place_s": round(s.get("pos", 0) / 1000),
             "memory_ahead_s": round(s.get("ahead", 0) / 1000), "saved_mb": saved_mb(), "free_mb": free_mb(),
             "heap_mb": round(s.get("heap", 0) / 1024), "heap_max_mb": round(s.get("heapMax", 0) / 1024),
-            "app_mb": int(mem[1]) // 1024 if mem else None, "stops": len(stops(said())), "alive": bool(pid()),
+            "app_mb": int(mem[1]) // 1024 if mem else None, "stops": len(stops(said())), "dropped": s.get("dropped"), "frames": s.get("frames"), "alive": bool(pid()),
         })
         print(result["samples"][-1], flush=True)
         if shots % 4 == 0:
@@ -560,6 +560,7 @@ def phone():
 
 SCENARIOS = {
     "slow-360p": lambda: slow("small.mp4", 5, 0.48),
+    "slow-early": lambda: slow("small.mp4", 5, 0.48, (1, 14, 1)),      # slow before much could be saved
     "slow-high": lambda: slow("big.mp4", 60, 6),
     "behave": behave, "queue": queue, "full": full, "little-room": little_room, "phone": phone,
 }

@@ -12,8 +12,8 @@ set_() { sed -i "/^$1 *=/d" "$cfg"; echo "$1=$2" >> "$cfg"; }
 set_ hw.ramSize "$ram"; set_ vm.heapSize "$heap"; set_ disk.dataPartition.size "$disk"
 set_ hw.cpu.ncore 4; set_ hw.keyboard yes; set_ hw.gpu.enabled yes; set_ hw.gpu.mode swiftshader_indirect
 sudo chmod 666 /dev/kvm
-# archive.org is this machine; every other name is itself.
-sudo dnsmasq --port=53 --listen-address=127.0.0.1 --bind-interfaces --no-resolv --server=127.0.0.53 --address=/archive.org/10.0.2.2
+# archive.org is this machine (the address the workflow gave it); every other name is itself.
+sudo dnsmasq --port=53 --listen-address=127.0.0.1 --bind-interfaces --no-resolv --server=127.0.0.53 --address=/archive.org/10.99.0.1
 export PATH=$ANDROID_HOME/platform-tools:$PATH
 up() {
   nohup "$ANDROID_HOME/emulator/emulator" -avd lab -no-window -no-boot-anim -no-snapshot -no-audio -no-metrics -wipe-data \
@@ -33,6 +33,6 @@ up() {
 up || { tail -20 emulator.log; echo "::warning::the device did not start; once more"; kill "$emulator" || true; sleep 5; adb kill-server; up; } || { tail -50 emulator.log; exit 1; }
 sleep 10
 adb shell 'getprop ro.build.version.release; getprop ro.build.characteristics; getprop dalvik.vm.heapsize; getprop dalvik.vm.heapgrowthlimit; getprop ro.product.cpu.abilist; grep MemTotal /proc/meminfo; df -h /data | tail -1; pm list features | grep -i leanback || true' | tee device.txt
-for _ in $(seq 20); do name=$(adb shell 'ping -c1 -W1 archive.org 2>&1 | head -1'); case $name in *10.0.2.2*) break ;; esac; sleep 3; done
+for _ in $(seq 20); do name=$(adb shell 'ping -c1 -W1 archive.org 2>&1 | head -1'); case $name in *10.99.0.1*) break ;; esac; sleep 3; done
 echo "$name" | tee -a device.txt
-case $name in *10.0.2.2*) ;; *) echo "::error::archive.org is not the lab on this device"; exit 1 ;; esac
+case $name in *10.99.0.1*) ;; *) echo "::error::archive.org is not the lab on this device"; exit 1 ;; esac
