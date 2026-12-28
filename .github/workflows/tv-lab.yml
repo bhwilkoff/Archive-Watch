@@ -97,6 +97,7 @@ jobs:
           - { name: stick-after-high, app: after, flavor: amazon, scenario: slow-high, films: big, device: stick }
           - { name: stick-after-behave, app: after, flavor: amazon, scenario: behave, films: big small, device: stick }
           - { name: stick-before-behave, app: before, flavor: amazon, scenario: behave, films: big small, device: stick }
+          - { name: stick-before-full, app: before, flavor: amazon, scenario: full, films: big, device: stick }
           - { name: stick-after-full, app: after, flavor: amazon, scenario: full, films: big, device: stick }
           - { name: stick-after-queue, app: after, flavor: amazon, scenario: queue, films: short, device: stick }
           - { name: stick-after-little-room, app: after, flavor: amazon, scenario: little-room, films: small, device: stick }
@@ -104,6 +105,7 @@ jobs:
           - { name: googletv-after-360p, app: after, flavor: google, scenario: slow-360p, films: small, device: googletv }
           - { name: googletv-after-behave, app: after, flavor: google, scenario: behave, films: big small, device: googletv }
           - { name: googletv-after-queue, app: after, flavor: google, scenario: queue, films: short, device: googletv }
+          - { name: phone-before, app: before, flavor: google, scenario: phone, films: small, device: phone }
           - { name: phone-after, app: after, flavor: google, scenario: phone, films: small, device: phone }
     name: ${{ matrix.name }}
     steps:

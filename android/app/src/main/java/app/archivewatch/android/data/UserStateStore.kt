@@ -197,6 +197,16 @@ class UserStateStore(context: Context) {
 
     // --- watch progress ---
 
+    /** With no space left the place in the film is not kept, and the film goes on: these writes
+     *  come from the player, where the error would close the app. */
+    private suspend fun playingOn(write: () -> Unit) {
+        try {
+            dbCall(write)
+        } catch (e: android.database.SQLException) {
+            android.util.Log.w("AWPLAY", "place not saved", e)
+        }
+    }
+
     // ONE write path with history semantics (Decision 078): first-watch
     // date, session counting (>6h gap = new session), durable everCompleted.
     /** `notify = false` writes without bumping `changes`: the player's
@@ -205,7 +215,7 @@ class UserStateStore(context: Context) {
     suspend fun saveProgress(id: String, positionMs: Long, durationMs: Long, notify: Boolean = true) {
         if (durationMs <= 0) return
         val now = System.currentTimeMillis()
-        dbCall {
+        playingOn {
             val prior = query(
                 "SELECT at, firstAt, plays, everDone FROM progress WHERE id = ?", listOf(id),
             ) { Triple(it.getLong(0), it.getLong(1) to it.getLong(2), it.getLong(3)) }.firstOrNull()
@@ -237,7 +247,7 @@ class UserStateStore(context: Context) {
      */
     suspend fun recordHistory(id: String, durationMs: Long) {
         val now = System.currentTimeMillis()
-        dbCall {
+        playingOn {
             val prior = query(
                 "SELECT position, duration, at, firstAt, plays, everDone FROM progress WHERE id = ?",
                 listOf(id),

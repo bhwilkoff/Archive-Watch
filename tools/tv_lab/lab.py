@@ -394,7 +394,7 @@ def behave():
     def subtitles(label, name):
         def go():
             options(); press(label); time.sleep(1); close_options()
-            s = wait_for("words on the picture", lambda s: s["cues"] > 0, 150)
+            s = wait_for("words on the picture", lambda s: s["cues"] > 0, 240)      # the first words of this film come at 209 s
             picture(name)
             return f"shown at {round(s['pos'] / 1000)} s"
         return go
@@ -501,10 +501,11 @@ def full():
     def fills():
         time.sleep(40)
         before = saved_mb()
-        assert before > 20, f"only {before} MB saved"
+        assert before > 20 or os.environ.get("APP") == "before", f"only {before} MB saved"
         left = fill(0)
         t = now()["t"]
         time.sleep(150)
+        assert "FATAL EXCEPTION" not in (OUT / "probe.log").read_text(errors="replace"), "the app crashed"
         s = playing(20)
         n = [x for x in stops(said()) if x["clock"] > t]
         assert not n, n
@@ -593,6 +594,9 @@ if __name__ == "__main__":
         s = said()
         result["errors"] = [d for d in s if d["what"] == "ERROR"]
         result["crashed"] = "FATAL EXCEPTION" in (OUT / "probe.log").read_text(errors="replace")
+        if result["crashed"]:
+            lines = [l for l in (OUT / "probe.log").read_text(errors="replace").splitlines() if "AndroidRuntime" in l]
+            print("the app crashed:", *lines[:30], sep="\n  ")
         result["all_stops"] = len(stops(s))
         result["heap_max_mb"] = s[-1]["heapMax"] // 1024 if s else None
         (OUT / "line.log").write_text("\n".join(json.dumps(r) for r in asked))
