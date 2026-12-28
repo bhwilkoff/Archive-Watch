@@ -72,15 +72,23 @@ def blocked(aid, table, source=None) -> bool:
     return aid in table or item_of(aid) in table or (source or "") in table
 
 
+def hidden_by_title(ep, spine) -> bool:
+    """An episode hidden for what it is, as a film would be: a slur in its title
+    (Decision 209), or, in a cartoon collection, a racist film (Decision 210). A
+    live show's episode only shares a name with a film, so it is never judged."""
+    import remediate_catalog as R
+    it = {"archiveID": ep.get("archiveID"), "title": ep.get("title"), "contentType": "animation",
+          "year": ep.get("year") or spine.get("yearStart")}
+    return bool(R.slur_in_title(it) or ("Animation" in (spine.get("genres") or []) and R.racist_film(it)))
+
+
 def strip_spines(table=None, repo=None) -> dict:
-    """Remove listed episodes from series/*.json in place. A show left with no
-    episodes, or listed itself, loses its spine file. Returns
-    {"episodes": n, "emptied": [slug, ...]}."""
+    """Remove from series/*.json, in place, the listed episodes and the ones
+    `hidden_by_title` names. A show left with no episodes, or listed itself, loses
+    its spine file. Returns {"episodes": n, "emptied": [slug, ...]}."""
     repo = repo or REPO
     table = load(repo) if table is None else table
     out = {"episodes": 0, "emptied": []}
-    if not table:
-        return out
     for f in sorted((repo / "series").glob("*.json")):
         spine = json.loads(f.read_text(encoding="utf-8"))
         slug = spine.get("seriesID") or f.stem
@@ -95,7 +103,8 @@ def strip_spines(table=None, repo=None) -> dict:
         for s in seasons:
             eps = s.get("episodes") or []
             keep = [e for e in eps
-                    if not blocked(e.get("archiveID"), table, e.get("sourceID"))]
+                    if not blocked(e.get("archiveID"), table, e.get("sourceID"))
+                    and not hidden_by_title(e, spine)]
             gone += len(eps) - len(keep)
             s["episodes"] = keep
         if not gone:

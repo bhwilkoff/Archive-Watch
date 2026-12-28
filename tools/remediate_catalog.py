@@ -3300,6 +3300,15 @@ def _racist_tags(it):
     return tags & RACIST_TAGS
 
 
+def _as_its_file(it):
+    """The cartoon by the name of the file it plays. "Classic Toon Fest" and "A Tale
+    of Two Kitties" each played a hidden one. The file's own year wins: the 1950
+    "All This and Rabbit Stew" is another film."""
+    name = re.sub(r"[_\-.+]", " ", re.sub(r"\.\w{2,4}$", "", (it.get("videoFile") or {}).get("name") or ""))
+    year = re.search(r"\b(19\d\d)\b", name)
+    return {**it, "title": name, "videoFile": None, "year": int(year.group(1)) if year else it.get("year")}
+
+
 def racist_film(it, table=None):
     """-> a reason when the film's whole premise is racist caricature, else None."""
     table = table if table is not None else _racist_table()
@@ -3317,6 +3326,8 @@ def racist_film(it, table=None):
                 ser.get("pattern") or "(?!)", it.get("title") or "", re.I)):
             return f"{name} series ({ser.get('source')})"
     hit = sorted(_racist_tags(it) & CLEAR_RACIST_TAGS) if cartoon else []
+    if not hit and cartoon and it.get("videoFile") and (why := racist_film(_as_its_file(it), table)):
+        return f"plays {why}"
     return ("tagged " + ", ".join(hit)) if hit else None
 
 
