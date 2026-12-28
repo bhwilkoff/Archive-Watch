@@ -913,3 +913,7 @@ replaces Decision 149's "always findable".
 - A series hidden for this reason takes its episodes with it (`takedown_lib.hidden_series_slugs`), out of the Mac's two
   indexes too. Those hold every upload, so an item hidden first for another reason is judged again there.
 - "Jap" is read in titles only, and never as "JAP", which uploaders write for the country.
+- **Three he kept.** Shown Broken Blossoms (1919), The Kid from Borneo (1933), and Our Gang's 1934 laundry short
+  (`our-gang-collection@e46`), the owner answered, 2026-12-28: *"You can keep these three."* They stay visible, with no
+  limit on recommending them. Do not add them to a list or widen a rule to reach them. *Check:
+  `tools/test_racist_caricature.py`.*
