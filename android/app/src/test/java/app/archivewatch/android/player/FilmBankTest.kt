@@ -48,11 +48,17 @@ class FilmBankTest {
             .also { b -> synchronized(open) { open += AutoCloseable { b.close() } } }
     }
 
+    /** One load of the player's: where it is, and what it reads next. */
+    private class Load(val bank: FilmBank, var at: Long = 0) {
+        init { bank.open(at) }
+        fun read(into: ByteArray, offset: Int = 0, n: Int = into.size) = bank.read(at, into, offset, n).also { if (it > 0) at += it }
+    }
+
     private fun take(b: FilmBank, from: Long, n: Int): ByteArray {
-        b.open(from)
+        val load = Load(b, from)
         val out = ByteArray(n)
         var got = 0
-        while (got < n) { val r = b.read(out, got, n - got); if (r < 0) break; got += r }
+        while (got < n) { val r = load.read(out, got, n - got); if (r < 0) break; got += r }
         return out.copyOf(got)
     }
 
@@ -97,7 +103,7 @@ class FilmBankTest {
             return CompletableFuture.supplyAsync { Viewer(rate = 2 * MB, memory = 2 * MB, length, source(a)).watch() }
         }
         val before = stops { a -> http(a.url, OkHttpClient()).let { it.open(0); { buf -> it.read(buf, 0, buf.size) } } }
-        val now = stops { a -> bank(a).let { it.open(0); { buf -> it.read(buf, 0, buf.size) } } }
+        val now = stops { a -> Load(bank(a)).let { { buf -> it.read(buf) } } }
         assertTrue("memory alone should have stopped, or this shows nothing: ${before.get()}", before.get() >= 3)
         assertEquals(0, now.get())
     }
@@ -106,7 +112,7 @@ class FilmBankTest {
     @Test(timeout = 30_000) fun `with enough ahead it hangs up, and asks again from the next byte`() {
         val a = archive(FakeArchive(length = 40 * MB, silentAfterMs = 250))
         val b = bank(a, firstAhead = 4 * MB, silenceMs = 5_000)
-        b.open(0)
+        val load = Load(b)
         waitFor { b.ahead >= 4 * MB }
         Thread.sleep(600)
         assertTrue("held ${b.ahead}", b.ahead < 5 * MB)
@@ -115,7 +121,7 @@ class FilmBankTest {
         var at = 0L
         while (at < 12 * MB) {
             val t = System.nanoTime()
-            val n = b.read(buf, 0, buf.size)
+            val n = load.read(buf)
             slowest = maxOf(slowest, (System.nanoTime() - t) / 1_000_000)
             assertEquals(FakeArchive.byte(at), buf[0]); at += n
             if (at % (4 * MB) < n) Thread.sleep(300)
@@ -146,7 +152,7 @@ class FilmBankTest {
         repeat(8) { i ->
             var thrown: Throwable? = null
             val t = thread {
-                try { val buf = ByteArray(300_000); b.open(i * 100_000L); while (true) if (b.read(buf, 0, buf.size) < 0) break }
+                try { val buf = ByteArray(300_000); val l = Load(b, i * 100_000L); while (true) if (l.read(buf) < 0) break }
                 catch (e: Throwable) { thrown = e }
             }
             Thread.sleep(40)
@@ -154,6 +160,32 @@ class FilmBankTest {
             assertTrue("$thrown", thrown == null || thrown is InterruptedIOException)
         }
         assertArrayEquals(FakeArchive.film(5 * MB, 200_000), take(b, 5 * MB, 200_000))
+    }
+
+    /** A load the player has given up may still be reading while the next one starts. */
+    @Test(timeout = 20_000) fun `two loads at once never get each other's bytes`() {
+        val b = bank(archive(FakeArchive(length = 24 * MB)), capacity = 2 * MB + 4_321)
+        val wrong = java.util.concurrent.atomic.AtomicInteger()
+        val right = AtomicLong()
+        List(2) { who ->
+            thread {
+                val random = java.util.Random(who.toLong())
+                repeat(150) {
+                    val buf = ByteArray(1 + random.nextInt(90_000))
+                    try {
+                        val load = Load(b, (random.nextDouble() * 3 * MB).toLong() + who * 2 * MB)
+                        repeat(8) {
+                            val from = load.at
+                            val n = load.read(buf)
+                            for (i in 0 until n) if (buf[i] != FakeArchive.byte(from + i)) { wrong.incrementAndGet(); break }
+                            right.addAndGet(n.toLong())
+                        }
+                    } catch (_: IOException) {}                 // told to ask again
+                }
+            }
+        }.forEach { it.join() }
+        assertEquals(0, wrong.get())
+        assertTrue("only ${right.get()} bytes came", right.get() > 2 * MB)
     }
 
     /** Another copy is looked for at once (Decision 077), so a file that is not there must say so. */
@@ -167,12 +199,12 @@ class FilmBankTest {
     @Test(timeout = 10_000) fun `a dead network is told once nothing is left, not before`() {
         val a = archive(FakeArchive(length = 20 * MB, speed = { 30 * MB }))
         val b = bank(a)
-        b.open(0)
+        val load = Load(b)
         waitFor { b.ahead > 3 * MB }
         a.close()
         val buf = ByteArray(64 * 1024)
         var got = 0L
-        try { while (true) got += b.read(buf, 0, buf.size) } catch (e: IOException) { assertFalse(e is BankStorageException) }
+        try { while (true) got += load.read(buf) } catch (e: IOException) { assertFalse(e is BankStorageException) }
         assertTrue("only $got played", got > 3 * MB)
     }
 

@@ -46,7 +46,7 @@ class FilmBank(
     private val retryMs: (Int) -> Long = { (250L * it).coerceAtMost(2_000L) },
     private val newSource: () -> FilmSource,
 ) {
-    private val lock = Object()
+    @Suppress("PLATFORM_CLASS_MAPPED_TO_KOTLIN") private val lock = Object()     // wait and notify
     private val writeLock = Any()
     private val readLock = Any()
     private val writer: RandomAccessFile
@@ -83,44 +83,54 @@ class FilmBank(
         if (closed) throw IOException("film bank: closed")
         at = position
         failure = null
-        // Just past the edge is nearer than a new connection.
-        if (position < start || position > end + NEAR) begin(position)
+        // Just past the edge is nearer than a new connection. The oldest piece may be going:
+        // one more chunk can be on its way in.
+        if (position < maxOf(start, end + CHUNK - capacity) || position > end + NEAR) begin(position)
         else if (!working && end != length) begin(end, keep = true)
         lock.notifyAll()
         while (length == UNKNOWN) await()
         if (length < 0) -1 else (length - position).coerceAtLeast(0)
     }
 
-    /** As [java.io.InputStream.read]: waits for a byte, and gives what there is. */
-    fun read(into: ByteArray, offset: Int, wanted: Int): Int {
+    /**
+     * As [java.io.InputStream.read], from [position]: waits for a byte, and gives what there is.
+     * The caller says where it is each time, because a load the player has given up can still be
+     * reading when the next one starts, and must not move it.
+     */
+    fun read(position: Long, into: ByteArray, offset: Int, wanted: Int): Int {
         if (wanted == 0) return 0
-        val from: Long
         val n: Int
         synchronized(lock) {
-            while (at >= end) {
-                if (length >= 0 && at >= length) return -1
+            while (true) {
+                if (position < start || position > end + NEAR) throw moved()
+                if (position < end) break
+                if (length >= 0 && position >= length) return -1
                 await()
             }
-            from = at
-            n = minOf(wanted.toLong(), end - at, capacity - at % capacity).toInt()
+            at = position
+            n = minOf(wanted.toLong(), end - position, capacity - position % capacity).toInt()
         }
         // Not a FileChannel: the player interrupts this thread to cancel a load, and an
         // interrupted channel closes for good.
         synchronized(readLock) {
             try {
-                reader.seek(from % capacity)
+                reader.seek(position % capacity)
                 reader.readFully(into, offset, n)
             } catch (e: IOException) {
                 throw if (synchronized(lock) { closed }) IOException("film bank: closed", e) else BankStorageException(e)
             }
         }
         synchronized(lock) {
-            at = from + n
+            if (position < start) throw moved()     // written over while it was read
+            at = position + n
             watched += n
             lock.notifyAll()
         }
         return n
     }
+
+    /** Someone else has moved the bank. The player asks again, and is given its place. */
+    private fun moved() = IOException("film bank: moved")
 
     /** Off screen: what is saved stays, and nothing more is asked for. */
     fun hold(on: Boolean) = synchronized(lock) { held = on; lock.notifyAll() }

@@ -67,17 +67,22 @@ class FilmBanks(
     private inner class Banked(private val direct: DataSource) : DataSource {
         private var from: FilmBank? = null
         private var spec: DataSpec? = null
+        private var at = 0L
 
         override fun open(dataSpec: DataSpec): Long {
             val b = bankFor(dataSpec) ?: return direct.open(dataSpec)
             from = b
             spec = dataSpec
+            at = dataSpec.position
             return watching { b.open(dataSpec.position) }.let { if (it < 0) C.LENGTH_UNSET.toLong() else it }
         }
 
         override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
             val b = from ?: return direct.read(buffer, offset, length)
-            return watching { b.read(buffer, offset, length) }.let { if (it < 0) C.RESULT_END_OF_INPUT else it }
+            val n = watching { b.read(at, buffer, offset, length) }
+            if (n < 0) return C.RESULT_END_OF_INPUT
+            at += n
+            return n
         }
 
         /** A full stick is not a broken film: the player's own retry reads it from the network. */
