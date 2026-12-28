@@ -1266,6 +1266,22 @@ def _playable_episode_aids(cards=None):
     return aids
 
 
+def search_only_row(it):
+    """A film reached by a search for its title and by nothing else (Decision 210),
+    as the indexed tables see it: no director, genre, theme, studio, list or person
+    leads to it, and its type is the one no grid shows while a search with no filter
+    does. The blob the Detail page reads keeps the film's own facts.
+
+    Done in the data, not in a new column, so that the apps already on people's
+    devices obey it the day it is published."""
+    return {"archiveID": it["archiveID"], "title": it.get("title"), "contentType": "tv-episode",
+            "akaTitles": it.get("akaTitles"), "originalTitle": it.get("originalTitle"),
+            "imdbID": it.get("imdbID"), "noRecommend": True,
+            **{k: it.get(k) for k in ("year", "runtimeSeconds", "posterURL", "hasRealArtwork",
+                                      "artworkSource", "rightsStatus", "contentRating", "isAdult",
+                                      "playbackVerified")}}
+
+
 def populate_items(db, items, rotate_seed="0", skip_aids=frozenset(), rating_stats=None):
     item_rows, json_rows, genre_rows, coll_rows, shelf_rows, fts_rows = [], [], [], [], [], []
     rating_stats = rating_stats if rating_stats is not None else best_rating.crowd_stats(items)
@@ -1298,6 +1314,9 @@ def populate_items(db, items, rotate_seed="0", skip_aids=frozenset(), rating_sta
         # one name per genre is enforced here too, before the blob is written.
         if it.get("genres"):
             it = {**it, "genres": genre_names.canon_list(it["genres"])}
+        whole = it
+        if it.get("searchOnly"):
+            it = search_only_row(it)
         item_rows.append((
             aid, _t(it.get("title")), it.get("year"), it.get("decade"),
             it.get("runtimeSeconds"), _t(it.get("contentType")), _t(it.get("posterURL")),
@@ -1320,7 +1339,7 @@ def populate_items(db, items, rotate_seed="0", skip_aids=frozenset(), rating_sta
         ))
         if _gem_suppressed(it) or it.get("noRecommend"):
             gem_suppressed.add(aid)
-        blob = _slim_for_blob(it)
+        blob = _slim_for_blob(whole)
         if rk is not None:
             # In the blob too: the Apple apps sort a decoded list (series cards)
             # in memory, and decode Catalog.Item from this, not from `items`.
@@ -1335,7 +1354,7 @@ def populate_items(db, items, rotate_seed="0", skip_aids=frozenset(), rating_sta
                 coll_rows.append((aid, str(c)))
         if (series := SERIES_BY_FRANCHISE.get(it.get("franchise") or "")):
             coll_rows.append((aid, series))
-        for member_list in LIST_MEMBERS.get(aid, ()):
+        for member_list in () if whole.get("searchOnly") else LIST_MEMBERS.get(aid, ()):
             coll_rows.append((aid, member_list))
         for kw in (it.get("keywords") or []):
             if kw:

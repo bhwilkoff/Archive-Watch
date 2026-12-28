@@ -28,7 +28,7 @@ import takedown_lib
 
 REPO = Path(__file__).resolve().parent.parent
 MOST = 0.5
-REASONS = {"takedown", "series_claim", "hate_propaganda"}
+REASONS = {"takedown", "series_claim", "hate_propaganda", "slur_title", "racist_film"}
 SUBS = re.compile(r"/subs/([^/]+)/")
 
 

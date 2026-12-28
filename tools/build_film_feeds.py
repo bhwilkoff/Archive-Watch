@@ -132,6 +132,9 @@ def films(catalog: dict, index_ids: set) -> tuple[list, collections.Counter]:
         if item.get("archiveID") not in index_ids:
             skipped["not_in_public_index"] += 1
             continue
+        if item.get("searchOnly"):        # a playlist is a list to pick from (Decision 210)
+            skipped["search_only"] += 1
+            continue
         if item.get("contentType") in NOT_FILMS:
             skipped[item.get("contentType")] += 1
             continue

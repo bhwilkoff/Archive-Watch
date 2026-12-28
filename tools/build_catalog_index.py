@@ -174,7 +174,7 @@ def main():
         except Exception:  # noqa: BLE001
             curated_collections = []
     curated_lower = {c.lower(): c for c in curated_collections}
-    from build_sqlite import LIST_MEMBERS, SERIES_BY_FRANCHISE, TV_CATEGORY_SHELVES, _shelf_ids_for
+    from build_sqlite import LIST_MEMBERS, SERIES_BY_FRANCHISE, TV_CATEGORY_SHELVES, _shelf_ids_for, search_only_row
 
     adult = set()
     if FEATURED.exists():
@@ -197,6 +197,7 @@ def main():
     keyword_freq: dict[str, int] = {}
     studio_freq: dict[str, int] = {}
     of_row: dict[str, tuple] = {}
+    search_only: dict[str, str] = {}
     bundled = bundle_sources(series_cards(items))
     # A bundle's series card keeps the bundle's place on the TV rows, as in the
     # apps' build (never a film row: Decision 036).
@@ -226,6 +227,10 @@ def main():
         # A series CARD whose spine was deleted opens onto nothing.
         if not _spine_exists(aid):
             continue
+        lists = LIST_MEMBERS.get(aid, ())
+        if it.get("searchOnly"):
+            search_only[aid] = it.get("contentType") or ""
+            it, cols, lists = search_only_row(it), set(), ()
         poster = it.get("posterURL")
         if poster and "archive.org/services/img" in poster:
             poster = None          # derivable from the id; don't bloat the index
@@ -345,7 +350,7 @@ def main():
                 collection_members.setdefault(canon, []).append((designed, pop_score, aid))
         if (series := SERIES_BY_FRANCHISE.get(it.get("franchise") or "")):
             collection_members.setdefault(series, []).append((designed, pop_score, aid))
-        for member_list in LIST_MEMBERS.get(aid, ()):
+        for member_list in lists:
             collection_members.setdefault(member_list, []).append((designed, pop_score, aid))
         # Community shelves — vote-floored to recognized films (apps' parity): raw
         # counts are dominated by un-IMDb'd foreign edge cases, which have no votes.
@@ -443,6 +448,10 @@ def main():
                    "backdrop", "playable", "documentary", "rating10", "votes",
                    "director", "genres", "color", "bif", "heroSafe", "minutes",
                    "noRecommend", "ratingRank100", "collections", "themes", "studios"],
+        # Reached by a search for the title and by nothing else (Decision 210): the
+        # rows above call them episodes, the type no grid shows, so a page that
+        # prints a type reads the real one here.
+        "searchOnly": search_only,
         "facets": facets,
         "directorRank": _director_rank(),
         "shelves": shelves,

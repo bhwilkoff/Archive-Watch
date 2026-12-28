@@ -106,6 +106,10 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v5
+      - name: Fetch catalog
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/catalog_release.py fetch
       - name: Restore existing index
         id: restore
         env:
@@ -124,6 +128,8 @@ jobs:
           else
             echo "first run — fresh index"
           fi
+          # Before the baseline: a film hidden since it was scanned leaves the index.
+          python3 tools/withhold_index_rows.py clips.sqlite
           python3 tools/sqlite_publish_guard.py snapshot clips.sqlite --out .stock_baseline.json
       - uses: actions/download-artifact@v8
         with:

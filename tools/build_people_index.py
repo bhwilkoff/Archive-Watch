@@ -59,6 +59,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--details", default=str(REPO / "details"))
+    ap.add_argument("--index", default=str(REPO / "catalog-index.json"))
     ap.add_argument("--out", default=str(REPO / "people.json"))
     args = ap.parse_args()
 
@@ -66,6 +67,11 @@ def main() -> int:
     if not dpath.exists():
         print(f"[people] no {dpath} — nothing to build", file=sys.stderr)
         return 0
+
+    # A film reached by its title only (Decision 210) is on no person's list.
+    index = Path(args.index)
+    search_only = set(json.loads(index.read_text(encoding="utf-8")).get("searchOnly") or {}
+                      ) if index.exists() else set()
 
     people: dict[str, list[str]] = defaultdict(list)
     records = credits = 0
@@ -78,7 +84,7 @@ def main() -> int:
         for aid, rec in data.items():
             records += 1
             cast = rec[D_CAST] if len(rec) > D_CAST else None
-            if not cast:
+            if not cast or aid in search_only:
                 continue
             for entry in cast:
                 if (name := person_name(entry)):

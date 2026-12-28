@@ -3246,54 +3246,120 @@ def uraa_restored(it):
     return "original language " + lang
 
 
-# Decision 174. The title's OWN tags (TMDb keywords, archive.org subjects) that
-# name racism or racial caricature. Bare "banned" is NOT here: it also tags
-# Betty Boop shorts cut for the Hays Code and wartime shorts.
-RACIST_TAGS = {"racism", "racist", "racist stereotype", "racial stereotype",
-               "racial stereotypes", "african americans (racial stereotypes)",
-               "ethnic stereotype", "japanese stereotype", "blackface", "minstrel show",
-               "censored eleven", "stereotype cartoons", "racist caricature"}
+# Decision 210. A film whose whole PREMISE is racist caricature is hidden from every
+# surface; one title is kept for people who look it up by name (search_only below).
+# The CLEAR tags name the caricature itself. The WEAK ones also sit on a cartoon with
+# one bad scene ("Santa's Surprise"), so on their own they only keep a cartoon from
+# being recommended (Decision 174). Bare "banned" is in neither: it also tags Betty
+# Boop shorts cut for the Hays Code and wartime shorts. Tags are read on cartoons
+# only: on live action they sit on films ABOUT racism and on "The Jazz Singer".
+CLEAR_RACIST_TAGS = {"racist stereotype", "racial stereotype", "racial stereotypes",
+                     "african americans (racial stereotypes)", "censored eleven",
+                     "racist caricature"}
+RACIST_TAGS = CLEAR_RACIST_TAGS | {"racism", "racist", "ethnic stereotype", "japanese stereotype",
+                                   "blackface", "minstrel show", "stereotype cartoons"}
 _RACIST_PATH = REPO / "shared" / "editorial" / "racist_caricature.json"
 _RACIST = None
 
 
 def _racist_table():
+    """Read without a fallback: an unreadable table would show every hidden film again."""
     global _RACIST
     if _RACIST is None:
-        try:
-            _RACIST = json.loads(_RACIST_PATH.read_text())
-        except Exception:
-            _RACIST = {}
+        _RACIST = json.loads(_RACIST_PATH.read_text(encoding="utf-8"))
     return _RACIST
 
 
 def _title_key(t):
-    return re.sub(r"[^a-z0-9]+", " ", (t or "").lower().replace("\u2019", "'").replace("'", "")).strip()
+    t = re.sub(r"[^a-z0-9]+", " ", (t or "").lower().replace("\u2019", "'").replace("'", "")).strip()
+    return re.sub(r"^the ", "", t)
 
 
-def racist_caricature(it, table=None):
-    """-> a reason when a CARTOON carries evidence of racist caricature, else None."""
+def _titled(it, titles):
+    """The listed title this item carries, or None. The year is within one of the
+    list's; without a year only the exact title counts. An uploader's longer title
+    ("Merrie Melodies - ...", "... 1931 Hugh Harman") counts on a cartoon when the
+    listed one stands whole in it and is long enough to be nobody else's."""
+    key, year = _title_key(it.get("title")), it.get("year")
+    for t, y in titles:
+        want = _title_key(t)
+        if isinstance(year, int) and abs(year - y) > 1:
+            continue
+        if key == want:
+            return t
+        if isinstance(year, int) and it.get("contentType") == "animation" \
+                and len(want) >= 10 and f" {want} " in f" {key} ":
+            return t
+    return None
+
+
+def _racist_tags(it):
+    tags = set()
+    for v in (it.get("keywords") or []) + (it.get("subjects") or []):
+        tags.update(p.strip().lower() for p in re.split(r"[;,]", str(v)) if p.strip())
+    return tags & RACIST_TAGS
+
+
+def racist_film(it, table=None):
+    """-> a reason when the film's whole premise is racist caricature, else None."""
     table = table if table is not None else _racist_table()
     aid = it.get("archiveID")
     if aid in (table.get("not") or {}):
         return None
     if aid in (table.get("add") or {}):
         return table["add"][aid]
-    title, year = _title_key(it.get("title")), it.get("year")
     for name, lst in (table.get("lists") or {}).items():
-        for t, y in lst.get("titles") or []:
-            if _title_key(t) == title and (not isinstance(year, int) or abs(year - y) <= 1):
-                src = (lst.get("sources") or {}).get(t) or lst.get("source")
-                return f"{name.replace('-', ' ')} ({src})"
-    if it.get("contentType") != "animation":
-        return None
+        if (t := _titled(it, lst.get("titles") or [])):
+            return f"{name.replace('-', ' ')} ({(lst.get('sources') or {}).get(t) or lst.get('source')})"
+    cartoon = it.get("contentType") == "animation"
     for name, ser in (table.get("series") or {}).items():
-        if re.search(ser.get("pattern") or "(?!)", it.get("title") or "", re.I):
+        if _titled(it, ser.get("films") or []) or (cartoon and re.search(
+                ser.get("pattern") or "(?!)", it.get("title") or "", re.I)):
             return f"{name} series ({ser.get('source')})"
-    tags = set()
-    for v in (it.get("keywords") or []) + (it.get("subjects") or []):
-        tags.update(p.strip().lower() for p in re.split(r"[;,]", str(v)) if p.strip())
-    hit = sorted(tags & RACIST_TAGS)
+    hit = sorted(_racist_tags(it) & CLEAR_RACIST_TAGS) if cartoon else []
+    return ("tagged " + ", ".join(hit)) if hit else None
+
+
+def exclude_racist_films(items, stats, table=None):
+    """Hidden on every surface, every build, and shown again when its line goes."""
+    for it in items:
+        why = racist_film(it, table)
+        if why and not (it.get("excluded") is True and it.get("excludedReason")):
+            it["hiddenBefore"] = bool(it.get("excluded"))   # a rights hide, which must outlive this one
+            it["excluded"] = True
+            it["excludedReason"] = "racist_film"
+            it["excludedEvidence"] = why
+            stats["racist_film_excluded"] += 1
+        elif not why and it.get("excludedReason") == "racist_film":
+            it["excluded"] = it.pop("hiddenBefore", False)
+            it.pop("excludedReason", None)
+            it.pop("excludedEvidence", None)
+            stats["racist_film_restored"] += 1
+
+
+def search_only(it, table=None):
+    """-> a reason when a person must look this film up by name to reach it, else None.
+    Matched on title or IMDb id, so the next upload of it is covered too."""
+    table = table if table is not None else _racist_table()
+    for rule in (table.get("search_only") or {}).values():
+        if it.get("imdbID") in (rule.get("imdb") or []):
+            return rule.get("source")
+        year = it.get("year")
+        if isinstance(year, int) and year >= rule.get("before", 9999):
+            continue
+        for k in ("title", "canonicalTitle", "originalTitle"):
+            key = _title_key(it.get(k))
+            if any(key == w or key.startswith(w + " ") for w in map(_title_key, rule.get("titles") or [])):
+                return rule.get("source")
+    return None
+
+
+def racist_caricature(it, table=None):
+    """-> a reason when a CARTOON carries any tag of racist caricature, else None."""
+    table = table if table is not None else _racist_table()
+    if it.get("contentType") != "animation" or it.get("archiveID") in (table.get("not") or {}):
+        return None
+    hit = sorted(_racist_tags(it))
     return ("tagged " + ", ".join(hit)) if hit else None
 
 
@@ -3303,11 +3369,21 @@ def flag_propaganda(items, stats, table=None):
     if table is None:
         table = json.loads(_PROPAGANDA_PATH.read_text()) if _PROPAGANDA_PATH.exists() else {}
     for it in items:
-        why = propaganda_evidence(it, table)
-        racist = None if why else racist_caricature(it)
-        uraa = None if (why or racist) else uraa_restored(it)
-        frag = None if (why or racist or uraa) else fragment_of(it)
-        if why:
+        only = search_only(it)
+        why = None if only else propaganda_evidence(it, table)
+        racist = None if (only or why) else racist_caricature(it)
+        uraa = None if (only or why or racist) else uraa_restored(it)
+        frag = None if (only or why or racist or uraa) else fragment_of(it)
+        if only:
+            it["searchOnly"] = True
+        else:
+            it.pop("searchOnly", None)
+        if only:
+            if not it.get("noRecommend"):
+                stats["search_only_flagged"] += 1
+            it["noRecommend"] = True
+            it["noRecommendReason"] = "search only — " + only
+        elif why:
             if not it.get("noRecommend"):
                 stats["propaganda_flagged"] += 1
             it["noRecommend"] = True
@@ -4509,6 +4585,7 @@ def remediate(items):
     _drop_stale_year_markers()
     exclude_hate_propaganda(items, stats)
     exclude_slur_titles(items, stats)
+    exclude_racist_films(items, stats)
     flag_propaganda(items, stats)
     exclude_not_films(items, stats)
     exclude_audio_tracks(items, stats)
