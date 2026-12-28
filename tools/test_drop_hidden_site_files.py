@@ -76,7 +76,11 @@ def site(names, catalog):
                        capture_output=True, text=True)
     return tmp / "site", r
 
+spines["shorts"] = {"seriesID": "shorts", "genres": ["Comedy"], "seasons": [{"episodes": [
+    {"archiveID": "shorts@e1", "title": "Boxing Gloves (1929)"}, {"archiveID": "shorts@e2", "title": "Bear Shooters (1930)"}]}]}
 s, r = site(subs - {"listed-unknown", "bundle@e01", "bundle@e02"}, items)
+check("a hidden episode leaves a shown show's spine, and its neighbor stays (Decision 211)",
+      [e["archiveID"] for e in json.loads((s / "series/shorts.json").read_text())["seasons"][0]["episodes"]] == ["shorts@e2"])
 check("the built site loses the hidden folders and the hidden spine", r.returncode == 0
       and not (s / "subs/modern-film").exists() and not (s / "subs/claimed-ep-1").exists()
       and not (s / "series/claimed-show.json").exists())

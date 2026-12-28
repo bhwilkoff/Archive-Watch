@@ -159,26 +159,6 @@
           "yearSource": "title"
         },
         {
-          "archiveID": "our-gang-collection@e08",
-          "sourceID": "our-gang-collection",
-          "seasonNumber": 1,
-          "episodeNumber": 8,
-          "title": "Boxing Gloves (1929)",
-          "overview": null,
-          "stillURL": "https://archive.org/download/our-gang-collection/our-gang-collection.thumbs/08%20Boxing%20Gloves%20%281929%29_001000.jpg",
-          "airDate": null,
-          "year": 1929,
-          "runtimeSeconds": 1034,
-          "videoFile": {
-            "name": "08 Boxing Gloves (1929).mp4",
-            "format": "h.264",
-            "sizeBytes": 100025574,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/our-gang-collection/08%20Boxing%20Gloves%20%281929%29.mp4",
-          "yearSource": "title"
-        },
-        {
           "archiveID": "our-gang-collection@e09",
           "sourceID": "our-gang-collection",
           "seasonNumber": 1,
@@ -336,26 +316,6 @@
             "tier": 1
           },
           "downloadURL": "https://archive.org/download/our-gang-collection/16%20Teacher%27s%20Pet%20%281930%29.mp4",
-          "yearSource": "title"
-        },
-        {
-          "archiveID": "our-gang-collection@e17",
-          "sourceID": "our-gang-collection",
-          "seasonNumber": 1,
-          "episodeNumber": 17,
-          "title": "School's Out (1930)",
-          "overview": null,
-          "stillURL": "https://archive.org/download/our-gang-collection/our-gang-collection.thumbs/17%20School%27s%20Out%20%281930%29_001205.jpg",
-          "airDate": null,
-          "year": 1930,
-          "runtimeSeconds": 1247,
-          "videoFile": {
-            "name": "17 School's Out (1930).mp4",
-            "format": "h.264",
-            "sizeBytes": 120510972,
-            "tier": 1
-          },
-          "downloadURL": "https://archive.org/download/our-gang-collection/17%20School%27s%20Out%20%281930%29.mp4",
           "yearSource": "title"
         },
         {
@@ -1700,7 +1660,7 @@
       ]
     }
   ],
-  "episodesCount": 84,
+  "episodesCount": 82,
   "canonicalEpisodesCount": null,
   "tvdbID": null,
   "artworkSource": "tmdb",
