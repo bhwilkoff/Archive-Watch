@@ -10121,6 +10121,68 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5efs7hhea2b",
+   "platform": "bluesky",
+   "id": "secret-agent-1943",
+   "slot": "double-bill",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-23T20:28:37.680212+00:00",
+   "sampled": "2026-12-29T21:46:25.587848+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117837512050403069",
+   "platform": "mastodon",
+   "id": "secret-agent-1943",
+   "slot": "double-bill",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-23T20:28:37.680212+00:00",
+   "sampled": "2026-12-29T21:46:25.587848+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5redo5yw52m",
+   "platform": "bluesky",
+   "id": "The_Bat.mpeg",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-29T00:07:16.892459+00:00",
+   "sampled": "2026-12-29T21:46:25.587848+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117866683082135986",
+   "platform": "mastodon",
+   "id": "The_Bat.mpeg",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-29T00:07:16.892459+00:00",
+   "sampled": "2026-12-29T21:46:25.587848+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
   }
  ]
 }
