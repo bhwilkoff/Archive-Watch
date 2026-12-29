@@ -12,8 +12,6 @@ on:
         description: "The app to compare with (a commit)"
         default: "24ef384b7d96ddde04e3b1fb3608394b6c777f87"
         type: string
-  push:
-    branches: [claude/project-thread-r55j40]
 
 permissions:
   contents: read

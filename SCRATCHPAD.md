@@ -788,7 +788,8 @@ keep serving it.
 stopped it again and again. **Done**: Decision 212, the film ahead kept on a television's storage, with `FilmBankTest`,
 `PlaybackHttpTest` and `PlaybackBufferTest`. The owner asked for a check on GitHub's
 runners, so `tv-lab.yml` plays whole films on virtual televisions: the live app stopped 24 to 29 times, this one never
-(`docs/TV-LAB.md`). It also showed the live app closing when the storage is full, now fixed. **Left**: see it on a real Fire TV
+(`docs/TV-LAB.md`). It also showed the live app closing when the storage is full, now fixed. The Studio check on a Mac then found a read
+getting the wrong bytes after a jump back, fixed with a test that holds a read at that moment. **Left**: see it on a real Fire TV
 (`AWPLAY` in logcat); release to Amazon and Play at the owner's word, with the starter list recut; and a fault it found that is
 older than this and not fixed: on Fire TV, Back takes two presses to close Player Options after a choice in it.
 
