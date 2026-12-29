@@ -10011,6 +10011,100 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5a5bc554226",
+   "platform": "bluesky",
+   "id": "the.-uninvited.-1944_202512",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-22T03:44:55.456680+00:00",
+   "sampled": "2026-12-29T00:07:35.030686+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5bw4um5v32j",
+   "platform": "bluesky",
+   "id": "woman-in-hiding-1950",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-22T20:42:59.153835+00:00",
+   "sampled": "2026-12-29T00:07:35.030686+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117831905870166890",
+   "platform": "mastodon",
+   "id": "woman-in-hiding-1950",
+   "slot": "viewer-said",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-22T20:42:59.153835+00:00",
+   "sampled": "2026-12-29T00:07:35.030686+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5oecbpaqi2j",
+   "platform": "bluesky",
+   "id": "upagainstthewallmissamerica",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-27T19:28:30.948514+00:00",
+   "sampled": "2026-12-29T00:07:35.030686+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117859927113993754",
+   "platform": "mastodon",
+   "id": "upagainstthewallmissamerica",
+   "slot": "from-the-vaults",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-27T19:28:30.948514+00:00",
+   "sampled": "2026-12-29T00:07:35.030686+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5p4ppuf2q2n",
+   "platform": "bluesky",
+   "id": "silent-the-daughter-of-dawn",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-28T02:45:30.695937+00:00",
+   "sampled": "2026-12-29T00:07:35.030686+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
   }
  ]
 }

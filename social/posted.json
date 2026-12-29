@@ -7033,6 +7033,30 @@
    "kind": "silent-film",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-29T00:07:16.892459+00:00",
+   "id": "The_Bat.mpeg",
+   "title": "The Bat",
+   "slot": "viewer-said",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5redo5yw52m",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": "accalaurie49"
+  },
+  {
+   "at": "2026-12-29T00:07:16.892459+00:00",
+   "id": "The_Bat.mpeg",
+   "title": "The Bat",
+   "slot": "viewer-said",
+   "platform": "mastodon",
+   "url": "https://mastodon.social/@archivewatch/117866683082135986",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": "accalaurie49"
   }
  ]
 }
