@@ -54,15 +54,18 @@
   {
    "store": "Amazon Appstore",
    "platform": "Fire TV",
-   "state": "LIVE",
-   "version": "vc75",
+   "state": "IN REVIEW",
+   "version": "1.42.6 (vc57)",
    "since": "2026-09-10",
    "note": "Live and in-review versions are read from the Amazon submission API. Installs come from the sales report — every free install is a $0.00 Charge row. Device coverage went 38 -> 91 with the minSdk 23 build (Decision 115).",
    "api": "vitals",
    "route": "version read from the submission API; installs from the sales report",
    "manual": true,
-   "live": "vc75",
-   "versionCode": 75,
+   "inFlight": {
+    "version": "vc76",
+    "state": "IN REVIEW"
+   },
+   "live": "1.42.6 (vc57)",
    "read": "Amazon submission API"
   },
   {
@@ -4986,15 +4989,15 @@
    "readVia": "Appstore Sales Reporting API (free installs are $0.00 Charge rows)"
   },
   "amazonLive": {
-   "liveVersionCode": 75,
+   "liveVersionCode": 76,
    "builds": [
     {
-     "versionCode": 75,
+     "versionCode": 76,
      "name": "APK1"
     }
    ],
-   "submissionInFlight": false,
-   "readVia": "a temporary edit, created and deleted"
+   "submissionInFlight": true,
+   "readVia": "an existing edit, left untouched"
   },
   "rokuEngagement": {
    "daily": [],
@@ -11261,7 +11264,7 @@
   "apple_stores": {
    "ok": true,
    "note": "3 Apple platform(s)",
-   "at": "2026-12-29T15:02:33+00:00"
+   "at": "2026-12-29T15:05:04+00:00"
   },
   "apple_reviews": {
    "ok": true,
@@ -11286,7 +11289,7 @@
   "play_stores": {
    "ok": true,
    "note": "3 track(s)",
-   "at": "2026-12-29T15:02:35+00:00"
+   "at": "2026-12-29T15:05:06+00:00"
   },
   "play_reviews": {
    "ok": true,
@@ -11301,7 +11304,7 @@
   "play_crashes": {
    "ok": true,
    "note": "20 cluster(s), 0 still on build 76",
-   "at": "2026-12-29T15:02:57+00:00"
+   "at": "2026-12-29T15:05:28+00:00"
   },
   "play_users": {
    "ok": true,
@@ -11345,18 +11348,18 @@
   },
   "amazon_live": {
    "ok": true,
-   "note": "versionCode 75 is live on Fire TV",
-   "at": "2026-12-29T15:03:08+00:00"
+   "note": "versionCode 76 in the OPEN edit — a submission is in flight, so this is what is staged rather than what is live",
+   "at": "2026-12-29T15:05:32+00:00"
   },
   "roku_engagement": {
    "ok": true,
    "note": "no delivery waiting — the schedule fires daily at 06:00, so this is normal between runs",
-   "at": "2026-12-29T15:03:09+00:00"
+   "at": "2026-12-29T15:05:32+00:00"
   },
   "manual_stores": {
    "ok": true,
    "note": "5 declared store(s), 2 version(s) read rather than declared",
-   "at": "2026-12-29T15:03:09+00:00"
+   "at": "2026-12-29T15:05:32+00:00"
   },
   "social_program": {
    "ok": true,
@@ -13468,7 +13471,7 @@
    "urgent": 0
   }
  ],
- "generatedAt": "2026-12-29T15:03:09+00:00",
+ "generatedAt": "2026-12-29T15:05:32+00:00",
  "repoVersion": "1.52.37",
  "repoBuild": "2264",
  "_": "Written by tools/pulse_collect.py. `history` is the series and is append-only per day; everything else is the latest reading. A source that could not answer says so in `sources` — never assume a zero."
