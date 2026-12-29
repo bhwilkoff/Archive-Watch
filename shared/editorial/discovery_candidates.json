@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-28T12:51:51Z",
+  "updated_at": "2026-12-29T11:57:11Z",
   "description": "Public-domain film candidates discovered via Wikidata (P724 Internet Archive ID + P6216 public-domain flag), not yet in our catalogs. Drained by tools/ingest_candidates.py.",
   "stats": {
-    "total": 77912,
+    "total": 77916,
     "new_this_run": 0,
     "awaiting_ingest": 1009,
-    "with_archive_id": 69582
+    "with_archive_id": 69589
   },
   "candidates": [
     {
@@ -9613,6 +9613,21 @@
       "status": "ingested",
       "discovered_at": "2026-12-23T11:05:10Z",
       "ingested_at": "2026-12-23T11:06:18Z"
+    },
+    {
+      "iaid": "metv-toons-commercial-breaks",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "MeTV Toons Commercial Breaks",
+      "year": 2026,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-28T12:51:03Z",
+      "ingested_at": "2026-12-28T12:51:51Z"
     },
     {
       "iaid": "drunken-master-1-and-2-geekjuicemedia",
@@ -91687,6 +91702,21 @@
       "ingested_at": "2026-12-23T11:06:18Z"
     },
     {
+      "iaid": "mountain-dew-7-eleven-commercial",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Mountain Dew 7 Eleven Commercial",
+      "year": 2014,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-28T12:51:03Z",
+      "ingested_at": "2026-12-28T12:51:51Z"
+    },
+    {
       "iaid": "burger-kin",
       "title": "Burger Kin",
       "year": 2013,
@@ -99082,6 +99112,21 @@
       "status": "ingested",
       "discovered_at": "2026-12-20T09:53:50Z",
       "ingested_at": "2026-12-20T10:00:33Z"
+    },
+    {
+      "iaid": "2013-mountain-dew-commercial",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "2013 Mountain Dew Commercial",
+      "year": 2013,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-28T12:51:03Z",
+      "ingested_at": "2026-12-28T12:51:51Z"
     },
     {
       "iaid": "LostLandscapesOfDetroitYear32012",
@@ -119724,6 +119769,21 @@
       "ingested_at": "2026-12-23T11:06:18Z"
     },
     {
+      "iaid": "videoplayback-1_20261227_1905",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Mountain Dew (Jump) Commercial",
+      "year": 2011,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-28T12:51:03Z",
+      "ingested_at": "2026-12-28T12:51:51Z"
+    },
+    {
       "iaid": "Verdura",
       "title": "Verdura",
       "year": 2010,
@@ -132432,6 +132492,21 @@
       "status": "ingested",
       "discovered_at": "2026-12-24T11:12:15Z",
       "ingested_at": "2026-12-24T11:20:38Z"
+    },
+    {
+      "iaid": "km_20261227_1080p_30f_20261227_125127",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Mountain Dew Commercial 2010",
+      "year": 2010,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-28T12:51:03Z",
+      "ingested_at": "2026-12-28T12:51:51Z"
     },
     {
       "iaid": "Closing_Credits",
@@ -173408,6 +173483,21 @@
       "ingested_at": "2026-12-25T11:30:57Z"
     },
     {
+      "iaid": "km_20261227-1_1080p_30f_20261227_132447",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Mountain Dew Commercial 2007",
+      "year": 2007,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-28T12:51:03Z",
+      "ingested_at": "2026-12-28T12:51:51Z"
+    },
+    {
       "iaid": "Text200306",
       "title": "text 2003 06, Lutz Mommartz",
       "year": 2006,
@@ -182173,6 +182263,21 @@
       "status": "ingested",
       "discovered_at": "2026-12-22T11:11:51Z",
       "ingested_at": "2026-12-22T11:12:35Z"
+    },
+    {
+      "iaid": "km_20261226_1080p_30f_20261226_215449",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Mountain Dew Commercial 2006",
+      "year": 2006,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-28T12:51:03Z",
+      "ingested_at": "2026-12-28T12:51:51Z"
     },
     {
       "iaid": "PierreMichelArcandVilledeBanlieueVilleDangereuse_0",
@@ -1068871,109 +1068976,64 @@
       "discovered_at": "2026-06-01T03:38:14Z"
     },
     {
-      "iaid": "mountain-dew-7-eleven-commercial",
+      "iaid": "coca-cola-hilltop-commercial-1971",
       "imdbID": null,
       "wikidataQID": null,
-      "title": "Mountain Dew 7 Eleven Commercial",
-      "year": 2014,
+      "title": "Coca-Cola Hilltop Commercial (1971)",
+      "year": 1971,
       "source": "commercials",
       "archiveCollection": "aw_commercials",
       "contentTypeHint": "commercial",
       "pdFlagged": true,
       "rightsConfidence": "high",
       "status": "ingested",
-      "discovered_at": "2026-12-28T12:51:03Z",
-      "ingested_at": "2026-12-28T12:51:51Z"
+      "discovered_at": "2026-12-29T11:56:28Z",
+      "ingested_at": "2026-12-29T11:57:11Z"
     },
     {
-      "iaid": "km_20261227-1_1080p_30f_20261227_132447",
+      "iaid": "toys-r-us-time-of-year-1976-commercial",
       "imdbID": null,
       "wikidataQID": null,
-      "title": "Mountain Dew Commercial 2007",
-      "year": 2007,
+      "title": "Toys R Us Time of Year 1976 Holiday Commercial",
+      "year": 1976,
       "source": "commercials",
       "archiveCollection": "aw_commercials",
       "contentTypeHint": "commercial",
       "pdFlagged": true,
       "rightsConfidence": "high",
       "status": "ingested",
-      "discovered_at": "2026-12-28T12:51:03Z",
-      "ingested_at": "2026-12-28T12:51:51Z"
+      "discovered_at": "2026-12-29T11:56:28Z",
+      "ingested_at": "2026-12-29T11:57:11Z"
     },
     {
-      "iaid": "metv-toons-commercial-breaks",
+      "iaid": "roseanne-commercial-1988-replace-version",
       "imdbID": null,
       "wikidataQID": null,
-      "title": "MeTV Toons Commercial Breaks",
-      "year": 2026,
+      "title": "Roseanne Commercial (1988) (Replace Version)",
+      "year": 1988,
       "source": "commercials",
       "archiveCollection": "aw_commercials",
       "contentTypeHint": "commercial",
       "pdFlagged": true,
       "rightsConfidence": "high",
       "status": "ingested",
-      "discovered_at": "2026-12-28T12:51:03Z",
-      "ingested_at": "2026-12-28T12:51:51Z"
+      "discovered_at": "2026-12-29T11:56:28Z",
+      "ingested_at": "2026-12-29T11:57:11Z"
     },
     {
-      "iaid": "km_20261226_1080p_30f_20261226_215449",
+      "iaid": "1990-04-21-cartoon-all-stars-to-the-rescue",
       "imdbID": null,
       "wikidataQID": null,
-      "title": "Mountain Dew Commercial 2006",
-      "year": 2006,
+      "title": "1990 04 21 Cartoon All Stars To The Rescue",
+      "year": 1990,
       "source": "commercials",
       "archiveCollection": "aw_commercials",
       "contentTypeHint": "commercial",
       "pdFlagged": true,
       "rightsConfidence": "high",
       "status": "ingested",
-      "discovered_at": "2026-12-28T12:51:03Z",
-      "ingested_at": "2026-12-28T12:51:51Z"
-    },
-    {
-      "iaid": "videoplayback-1_20261227_1905",
-      "imdbID": null,
-      "wikidataQID": null,
-      "title": "Mountain Dew (Jump) Commercial",
-      "year": 2011,
-      "source": "commercials",
-      "archiveCollection": "aw_commercials",
-      "contentTypeHint": "commercial",
-      "pdFlagged": true,
-      "rightsConfidence": "high",
-      "status": "ingested",
-      "discovered_at": "2026-12-28T12:51:03Z",
-      "ingested_at": "2026-12-28T12:51:51Z"
-    },
-    {
-      "iaid": "2013-mountain-dew-commercial",
-      "imdbID": null,
-      "wikidataQID": null,
-      "title": "2013 Mountain Dew Commercial",
-      "year": 2013,
-      "source": "commercials",
-      "archiveCollection": "aw_commercials",
-      "contentTypeHint": "commercial",
-      "pdFlagged": true,
-      "rightsConfidence": "high",
-      "status": "ingested",
-      "discovered_at": "2026-12-28T12:51:03Z",
-      "ingested_at": "2026-12-28T12:51:51Z"
-    },
-    {
-      "iaid": "km_20261227_1080p_30f_20261227_125127",
-      "imdbID": null,
-      "wikidataQID": null,
-      "title": "Mountain Dew Commercial 2010",
-      "year": 2010,
-      "source": "commercials",
-      "archiveCollection": "aw_commercials",
-      "contentTypeHint": "commercial",
-      "pdFlagged": true,
-      "rightsConfidence": "high",
-      "status": "ingested",
-      "discovered_at": "2026-12-28T12:51:03Z",
-      "ingested_at": "2026-12-28T12:51:51Z"
+      "discovered_at": "2026-12-29T11:56:28Z",
+      "ingested_at": "2026-12-29T11:57:11Z"
     }
   ]
 }

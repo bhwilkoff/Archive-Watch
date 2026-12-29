@@ -103,5 +103,8 @@
   "canonicalEpisodesCount": null,
   "tvdbID": null,
   "artworkSource": "generated",
-  "cast": []
+  "cast": [],
+  "seriesImdbID": "tt33312057",
+  "canonicalEpisodeCount": 0,
+  "canonicalSeasons": null
 }

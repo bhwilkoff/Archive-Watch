@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-28T12:52:02Z",
+  "updated_at": "2026-12-29T11:57:23Z",
   "description": "Missing-episode queue: canonical episodes (from OMDb) that we don't yet have on Archive. Drained by tools/backfill_tv_episodes.py.",
   "stats": {
-    "total": 19758,
-    "wanted": 19487,
+    "total": 19765,
+    "wanted": 19494,
     "fulfilled": 271,
     "series_with_gaps": 403
   },
@@ -14307,6 +14307,16 @@
       "episodeImdbID": "tt0518692",
       "status": "wanted",
       "added_at": "2026-12-18T10:21:08Z"
+    },
+    {
+      "seriesID": "baretta-season-3-1976",
+      "seriesTitle": "Baretta",
+      "season": 3,
+      "episode": 1,
+      "title": "The Ninja",
+      "episodeImdbID": "tt0518755",
+      "status": "wanted",
+      "added_at": "2026-12-29T11:57:23Z"
     },
     {
       "seriesID": "baretta-season-3-1976",
@@ -33931,6 +33941,16 @@
       "episodeImdbID": "tt0556681",
       "status": "wanted",
       "added_at": "2026-06-03T23:58:16Z"
+    },
+    {
+      "seriesID": "death-valley-days-1952",
+      "seriesTitle": "Death Valley Days",
+      "season": 3,
+      "episode": 1,
+      "title": "The Saint's Portrait",
+      "episodeImdbID": "tt0556874",
+      "status": "wanted",
+      "added_at": "2026-12-29T11:57:23Z"
     },
     {
       "seriesID": "death-valley-days-1952",
@@ -164828,6 +164848,16 @@
     {
       "seriesID": "the-good-life-1975",
       "seriesTitle": "The Good Life",
+      "season": 1,
+      "episode": 2,
+      "title": "Say Little Hen...",
+      "episodeImdbID": "tt0590336",
+      "status": "wanted",
+      "added_at": "2026-12-29T11:57:23Z"
+    },
+    {
+      "seriesID": "the-good-life-1975",
+      "seriesTitle": "The Good Life",
       "season": 2,
       "episode": 2,
       "title": "The Guru of Surbiton",
@@ -180940,6 +180970,16 @@
       "seriesID": "the-rifleman-1958",
       "seriesTitle": "The Rifleman",
       "season": 2,
+      "episode": 21,
+      "title": "The Spoiler",
+      "episodeImdbID": "tt0686736",
+      "status": "wanted",
+      "added_at": "2026-12-29T11:57:23Z"
+    },
+    {
+      "seriesID": "the-rifleman-1958",
+      "seriesTitle": "The Rifleman",
+      "season": 2,
       "episode": 23,
       "title": "The Grasshopper",
       "episodeImdbID": "tt0686691",
@@ -181190,6 +181230,16 @@
       "seriesID": "the-rifleman-1958",
       "seriesTitle": "The Rifleman",
       "season": 3,
+      "episode": 20,
+      "title": "The Wyoming Story: Part 1",
+      "episodeImdbID": "tt0686744",
+      "status": "wanted",
+      "added_at": "2026-12-29T11:57:23Z"
+    },
+    {
+      "seriesID": "the-rifleman-1958",
+      "seriesTitle": "The Rifleman",
+      "season": 3,
       "episode": 22,
       "title": "Closer Than a Brother",
       "episodeImdbID": "tt0686599",
@@ -181430,11 +181480,31 @@
       "seriesID": "the-rifleman-1958",
       "seriesTitle": "The Rifleman",
       "season": 4,
+      "episode": 18,
+      "title": "Sporting Chance",
+      "episodeImdbID": "tt0686660",
+      "status": "wanted",
+      "added_at": "2026-12-29T11:57:23Z"
+    },
+    {
+      "seriesID": "the-rifleman-1958",
+      "seriesTitle": "The Rifleman",
+      "season": 4,
       "episode": 19,
       "title": "A Young Man's Fancy",
       "episodeImdbID": "tt0686592",
       "status": "wanted",
       "added_at": "2026-09-27T09:47:41Z"
+    },
+    {
+      "seriesID": "the-rifleman-1958",
+      "seriesTitle": "The Rifleman",
+      "season": 4,
+      "episode": 20,
+      "title": "The Man from Salinas",
+      "episodeImdbID": "tt0686705",
+      "status": "wanted",
+      "added_at": "2026-12-29T11:57:23Z"
     },
     {
       "seriesID": "the-rifleman-1958",
