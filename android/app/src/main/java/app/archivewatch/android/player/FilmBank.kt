@@ -59,6 +59,7 @@ class FilmBank(
     private var watched = 0L
     private var length = UNKNOWN
     private var run = 0                 // a seek outside the bank starts a new one
+    private var fill = 0                // and empties the file, so a read under way is worth nothing
     private var working = false
     private var failure: IOException? = null
     private var held = false
@@ -100,6 +101,7 @@ class FilmBank(
     fun read(position: Long, into: ByteArray, offset: Int, wanted: Int): Int {
         if (wanted == 0) return 0
         val n: Int
+        val from: Int
         synchronized(lock) {
             while (true) {
                 if (position < start || position > end + NEAR) throw moved()
@@ -109,6 +111,7 @@ class FilmBank(
             }
             at = position
             n = minOf(wanted.toLong(), end - position, capacity - position % capacity).toInt()
+            from = fill
         }
         // Not a FileChannel: the player interrupts this thread to cancel a load, and an
         // interrupted channel closes for good.
@@ -121,7 +124,7 @@ class FilmBank(
             }
         }
         synchronized(lock) {
-            if (position < start) throw moved()     // written over while it was read
+            if (from != fill || position < start) throw moved()     // written over while it was read
             at = position + n
             watched += n
             lock.notifyAll()
@@ -160,7 +163,7 @@ class FilmBank(
     }
 
     private fun begin(position: Long, keep: Boolean = false) {
-        if (!keep) { start = position; end = position }
+        if (!keep) { start = position; end = position; fill++ }
         val mine = ++run
         working = true
         Thread({ work(mine) }, "film-bank").apply { isDaemon = true }.start()

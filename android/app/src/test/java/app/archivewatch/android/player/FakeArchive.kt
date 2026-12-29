@@ -19,11 +19,10 @@ class FakeArchive(
     val silentAfterMs: Long = 0,
     val firstByteMs: Long = 0,
     val status: Int = 206,
-    /** Bytes a second, by milliseconds since the server started. */
+    /** Bytes a second, by the place in the film: the clock of a busy computer cannot move the slow stretch. */
     val speed: (Long) -> Long = { Long.MAX_VALUE },
 ) : AutoCloseable {
     private val server = ServerSocket(0, 50, InetAddress.getLoopbackAddress())
-    private val began = System.nanoTime()
     private val sockets = CopyOnWriteArrayList<Socket>()
     val asked = CopyOnWriteArrayList<Long>()
     val url = "http://127.0.0.1:${server.localPort}/film.mp4"
@@ -61,6 +60,7 @@ class FakeArchive(
             out.write(("HTTP/1.1 206 Partial Content\r\nContent-Length: ${length - from}\r\n" +
                 "Content-Range: bytes $from-${length - 1}/$length\r\n\r\n").toByteArray())
             var at = from
+            var due = System.nanoTime()
             while (at < length) {
                 val n = minOf(16_384L, length - at).toInt()
                 val before = System.nanoTime()
@@ -68,8 +68,12 @@ class FakeArchive(
                 val blocked = (System.nanoTime() - before) / 1_000_000
                 if (silentAfterMs in 1..blocked) { Thread.sleep(120_000); return }
                 at += n
-                val rate = speed((System.nanoTime() - began) / 1_000_000)
-                if (rate != Long.MAX_VALUE) Thread.sleep(n * 1000L / rate, ((n * 1_000_000_000L / rate) % 1_000_000).toInt())
+                val rate = speed(at)
+                if (rate != Long.MAX_VALUE) {
+                    // By the time it is due, so a sleep that runs over is made up, by a tenth of a second at most.
+                    due = maxOf(due, System.nanoTime() - 100_000_000) + n * 1_000_000_000L / rate
+                    ((due - System.nanoTime()) / 1_000_000).let { if (it > 0) Thread.sleep(it) }
+                }
                 if (cutAfter > 0 && at - from >= cutAfter) { s.setSoLinger(true, 0); return }
             }
         }

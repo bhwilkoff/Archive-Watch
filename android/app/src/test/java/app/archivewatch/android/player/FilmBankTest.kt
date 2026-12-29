@@ -91,11 +91,11 @@ class FilmBankTest {
 
     /**
      * The report: fine for a while, then a stop every 15 seconds, at 360p too. The film needs 2 MB/s;
-     * archive.org gives 40, then from the second second on, 1.2. Holding what a stick's memory
+     * archive.org gives 40 for the first 9 MB, then 1. Holding what a stick's memory
      * holds, the picture stops again and again. With the film ahead on storage it does not.
      */
     @Test(timeout = 60_000) fun `a long slow stretch is not seen by the viewer`() {
-        val slow = { t: Long -> if (t < 1_500) 40 * MB else 12 * MB / 10 }
+        val slow = { at: Long -> if (at < 9 * MB) 40 * MB else MB }
         val length = 14 * MB
         // Side by side: each plays seven seconds of film.
         fun stops(source: (FakeArchive) -> ((ByteArray) -> Int)): Future<Int> {
@@ -104,7 +104,7 @@ class FilmBankTest {
         }
         val before = stops { a -> http(a.url, OkHttpClient()).let { it.open(0); { buf -> it.read(buf, 0, buf.size) } } }
         val now = stops { a -> Load(bank(a)).let { { buf -> it.read(buf) } } }
-        assertTrue("memory alone should have stopped, or this shows nothing: ${before.get()}", before.get() >= 3)
+        assertTrue("memory alone should have stopped, or this shows nothing: ${before.get()}", before.get() >= 2)
         assertEquals(0, now.get())
     }
 
@@ -186,6 +186,26 @@ class FilmBankTest {
         }.forEach { it.join() }
         assertEquals(0, wrong.get())
         assertTrue("only ${right.get()} bytes came", right.get() > 2 * MB)
+    }
+
+    /** Seen on a Mac once in three runs: the old load was past its check when a jump back reused the file under it. */
+    @Test(timeout = 20_000) fun `a jump back while a read is on its way to the file never gives it the new bytes`() {
+        val b = bank(archive(FakeArchive(length = 24 * MB)), capacity = 2 * MB + 4_321)
+        b.open(5 * MB)
+        waitFor { b.ahead > MB }
+        val file = FilmBank::class.java.getDeclaredField("readLock").apply { isAccessible = true }.get(b)
+        val place = 5 * MB + 100_000
+        val got = CompletableFuture<Int>()
+        val buf = ByteArray(50_000)
+        val old = thread(start = false) { try { got.complete(b.read(place, buf, 0, buf.size)) } catch (e: IOException) { got.completeExceptionally(e) } }
+        synchronized(file) {
+            old.start()
+            waitFor { old.state == Thread.State.BLOCKED }
+            b.open(3 * MB)
+            waitFor { b.ahead > MB }                // the ring puts 3 MB and 5 MB in nearly the same place
+        }
+        old.join()
+        if (!got.isCompletedExceptionally) assertArrayEquals(FakeArchive.film(place, got.get()), buf.copyOf(got.get()))
     }
 
     /** Another copy is looked for at once (Decision 077), so a file that is not there must say so. */
