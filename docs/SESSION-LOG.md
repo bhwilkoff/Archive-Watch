@@ -1,5 +1,12 @@
 # Archive Watch — Session Log (archive)
 
+### 2026-12-28 — Racist films hidden; The Birth of a Nation by title search only
+**Found**: 66 racist caricature cartoons were still findable (Decision 174), about 50 copies had escaped the rule, and six live-action
+shorts had no rule at all. The Mac clip index still held films the catalog hides. **Done**: Decision 210
+(`exclude_racist_films`, `searchOnly`, `withhold_index_rows.py`), with `test_racist_caricature.py` and
+`test_search_only.py` seen to fail first. **Left**: nothing; the
+borderline films are the entry above.
+
 ### 2026-12-28 — A film with a slur in its title, reported by a viewer
 **Found**: a 1904 comedy visible on every platform since at least June 5, never featured, scheduled, or posted. **Done**: taken
 down by `takedowns.json`; `exclude_slur_titles` hides that kind of title on every build (Decision 209,

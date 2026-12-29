@@ -820,7 +820,9 @@ KPY
     row "Kotlin suites" "$KR" "pass=$KP skip=$KS fail=$KF"
   fi
 else
+  # The log is gone with the runner, so what failed is said here.
   echo "   gradle failed (see $SCRATCH/kotlin.log)"
+  grep -E "FAILED|Error|Exception|error:|What went wrong" -A2 "$SCRATCH/kotlin.log" | head -60
   row "Kotlin suites" FAIL "gradle failed"; FAIL=$((FAIL+1))
 fi
 

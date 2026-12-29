@@ -303,6 +303,7 @@ into every session and the index alone carries every title.)
 - 198 — A workflow's run script reads every expression through env, never inline
 
 - 198 — The tvOS sidebar stays Apple's; only launch focus is handed to Home, by a UIKit focus request from a hosting controller around it
+- 212 — A television keeps the film ahead on its storage, because its memory cannot
 
 ---
 
@@ -917,3 +918,36 @@ replaces Decision 149's "always findable".
   (`our-gang-collection@e46`), the owner answered, 2026-12-28: *"You can keep these three."* They stay visible, with no
   limit on recommending them. Do not add them to a list or widen a rule to reach them. *Check:
   `tools/test_racist_caricature.py`.*
+
+## 212 — A television keeps the film ahead on its storage, because its memory cannot
+*Date: 2026-12-28*
+
+On Fire TV and Google TV, `FilmBank` saves the film ahead of the viewer to the cache folder over its own connection, up to
+1 GB, and the player reads it from there. It keeps 48 MB ahead at the start and 4 bytes more for each one watched, so a
+film that is opened and left costs archive.org little. With under about 850 MB free it is off, and memory holds all it is
+allowed. The file is deleted while it is open, so the space comes back even when the app is killed.
+
+**Why**: a viewer on a 4K Fire Stick, 2026-12-28: *"after a while ... the film/programme starts buffering every 15 seconds
+or so ... even if I go for 360p."* The app held at most two minutes. When archive.org sends less than the film needs for
+longer than that, the picture stops, and after a stop it went on with 5 s in hand, so it stopped again: in a model of the
+shipped settings, a 0.8 Mbps film on a connection that fell to 0.5 stopped 55 times in 25 minutes, 14 s apart. Two smaller
+faults were in the same code. Thirty seconds of watched film counted against the memory cap, so with a 48 MB cap a 10 Mbps
+film had 8 s ahead. And the player stopped reading for 70 s at a time, archive.org drops an idle connection, and the 60 s
+timeout was longer than the 50 s left. On a virtual television with a stick's memory, and a line that fell to 0.6 of the
+film's rate for ten minutes, the live app stopped 24 to 29 times, about 20 s apart, and this one never did
+(`docs/TV-LAB.md`). **It has not been seen on the viewer's stick, or on any real one.**
+
+**How to apply**:
+- Never raise the memory cap to buy time: that is the crash of Play cluster c4b5f96e. Time comes from the storage.
+- Memory settings live in `PlaybackBuffer`, and its test runs Media3's own load control. *Check: `PlaybackBufferTest`.*
+- The bank hangs up when it has enough, and never holds an unread connection. A drop resumes from the exact byte, and the
+  player hears of it only with nothing left to play. *Check: `FilmBankTest`, which plays the report against a fake archive.org.*
+- The saved film is a head start, not a cure: one that is slow from the first minute still stops in the end (after 13
+  minutes in the lab).
+- Saving the viewer's place never closes the app: with no space left the place is lost and the film goes on.
+- No lower quality on its own, and no giving up on a slow connection: a slow one is better finished.
+- Phones keep their buffer in memory, because they may be on mobile data. They get the 12 s timeout, the shorter tail and
+  the 15 s after a stop.
+- Not here: finding another storage node when one fails (Apple has it), and films saved to watch later, which is the
+  owner's call.
+- In logcat, `AWPLAY waiting at` says what was in memory and on storage at each stop.

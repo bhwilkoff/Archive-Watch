@@ -783,18 +783,21 @@ keep serving it.
 
 ## Session Log
 
+### 2026-12-28 — A viewer's Fire Stick stops every 15 seconds
+**Found**: the Android player kept at most two minutes of film, and less than 10 s of a big one, so a slow stretch at archive.org
+stopped it again and again. **Done**: Decision 212, the film ahead kept on a television's storage, with `FilmBankTest`,
+`PlaybackHttpTest` and `PlaybackBufferTest`. The owner asked for a check on GitHub's
+runners, so `tv-lab.yml` plays whole films on virtual televisions: the live app stopped 24 to 29 times, this one never
+(`docs/TV-LAB.md`). It also showed the live app closing when the storage is full, now fixed. The Studio check on a Mac then found a read
+getting the wrong bytes after a jump back, fixed with a test that holds a read at that moment. **Left**: see it on a real Fire TV
+(`AWPLAY` in logcat); release to Amazon and Play at the owner's word, with the starter list recut; and a fault it found that is
+older than this and not fixed: on Fire TV, Back takes two presses to close Player Options after a choice in it.
+
 ### 2026-12-28 — The borderline films are hidden too
 **Found**: films with one racist scene, yellow-peril serials, wartime reels and Nazi antisemitic films were left for the
 owner, who hid them all. **Done**: Decision 211, 132 uploads, the 1956 Fu Manchu series, and 4 episodes inside three
 other shows. **Left**: the starter list inside the apps (`seed.sqlite`) was cut 2026-12-17 and still holds some of them;
 recut it with `tools/seed_from_live.py` at the next release. Three more films he was shown afterward stay
 visible at his word (Decision 211).
-
-### 2026-12-28 — Racist films hidden; The Birth of a Nation by title search only
-**Found**: 66 racist caricature cartoons were still findable (Decision 174), about 50 copies had escaped the rule, and six live-action
-shorts had no rule at all. The Mac clip index still held films the catalog hides. **Done**: Decision 210
-(`exclude_racist_films`, `searchOnly`, `withhold_index_rows.py`), with `test_racist_caricature.py` and
-`test_search_only.py` seen to fail first. **Left**: nothing; the
-borderline films are the entry above.
 
 Older entries: `docs/SESSION-LOG.md` (verbatim, back to 2026-04-17).
