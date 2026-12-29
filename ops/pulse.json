@@ -103,8 +103,8 @@
    "store": "Web (PWA)",
    "platform": "archivewatch.org",
    "state": "LIVE",
-   "version": "353791f",
-   "since": "2026-12-29T04:48:43Z",
+   "version": "0b92404",
+   "since": "2026-12-29T14:57:31Z",
    "note": "Ships on every Pages deploy; the version is the deploy's commit, read from GitHub.",
    "url": "https://archivewatch.org",
    "api": null,
@@ -2806,9 +2806,9 @@
     "type": "APPLICATION_NOT_RESPONDING",
     "cause": "Native method - android.os.MessageQueue.nativePollOnce",
     "location": "Input dispatching timed out",
-    "users": 13,
-    "reports": 14,
-    "lastSeen": "2026-12-26T15:00:00Z",
+    "users": 14,
+    "reports": 15,
+    "lastSeen": "2026-12-28T23:00:00Z",
     "firstBuild": "73",
     "lastBuild": "75",
     "api": "28-34",
@@ -2861,6 +2861,21 @@
     "fixedIn": null,
     "ours": null,
     "id": "1be18b4e7de80a9f63e8af8824efe435"
+   },
+   {
+    "type": "APPLICATION_NOT_RESPONDING",
+    "cause": "[libart.so] art::ConditionVariable::WaitHoldingLocks(art::Thread*)",
+    "location": "Input dispatching timed out",
+    "users": 1,
+    "reports": 1,
+    "lastSeen": "2026-12-28T17:00:00Z",
+    "firstBuild": "75",
+    "lastBuild": "75",
+    "api": "34-34",
+    "stale": true,
+    "fixedIn": null,
+    "ours": null,
+    "id": "23bd441e95ce6ff79f2b1340ff0ff457"
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
@@ -3014,6 +3029,21 @@
    },
    {
     "type": "APPLICATION_NOT_RESPONDING",
+    "cause": "[libandroid_runtime.so] android::android_os_MessageQueue_nativePollOnce(_JNIEnv*, _jobject*, long long, int)",
+    "location": "Input dispatching timed out",
+    "users": 1,
+    "reports": 1,
+    "lastSeen": "2026-12-28T20:00:00Z",
+    "firstBuild": "75",
+    "lastBuild": "75",
+    "api": "34-34",
+    "stale": true,
+    "fixedIn": null,
+    "ours": null,
+    "id": "862b180c5224439225976f42fca2846d"
+   },
+   {
+    "type": "APPLICATION_NOT_RESPONDING",
     "cause": "com.pairip.licensecheck.LicenseClient.bindToLicensingService",
     "location": "Input dispatching timed out",
     "users": 1,
@@ -3071,36 +3101,6 @@
     "fixedIn": null,
     "ours": null,
     "id": "b158315b114caf97b7a13fa0f3a9600d"
-   },
-   {
-    "type": "APPLICATION_NOT_RESPONDING",
-    "cause": "[libart.so] art::ConditionVariable::WaitHoldingLocks",
-    "location": "Input dispatching timed out",
-    "users": 1,
-    "reports": 1,
-    "lastSeen": "2026-12-25T19:00:00Z",
-    "firstBuild": "75",
-    "lastBuild": "75",
-    "api": "34-34",
-    "stale": true,
-    "fixedIn": null,
-    "ours": null,
-    "id": "b695c097f667e6ece8f99090504a56b0"
-   },
-   {
-    "type": "APPLICATION_NOT_RESPONDING",
-    "cause": "[libart.so] art::ConditionVariable::WaitHoldingLocks",
-    "location": "Input dispatching timed out",
-    "users": 1,
-    "reports": 1,
-    "lastSeen": "2026-12-01T00:00:00Z",
-    "firstBuild": "73",
-    "lastBuild": "73",
-    "api": "34-34",
-    "stale": true,
-    "fixedIn": null,
-    "ours": null,
-    "id": "b6aa56e9c5add707adcc8ba8fa63fdf1"
    }
   ],
   "playLiveBuild": 76,
@@ -11261,7 +11261,7 @@
   "apple_stores": {
    "ok": true,
    "note": "3 Apple platform(s)",
-   "at": "2026-12-29T04:56:31+00:00"
+   "at": "2026-12-29T15:01:28+00:00"
   },
   "apple_reviews": {
    "ok": true,
@@ -11286,7 +11286,7 @@
   "play_stores": {
    "ok": true,
    "note": "3 track(s)",
-   "at": "2026-12-29T04:56:32+00:00"
+   "at": "2026-12-29T15:01:30+00:00"
   },
   "play_reviews": {
    "ok": true,
@@ -11301,7 +11301,7 @@
   "play_crashes": {
    "ok": true,
    "note": "20 cluster(s), 0 still on build 76",
-   "at": "2026-12-29T04:56:52+00:00"
+   "at": "2026-12-29T15:01:54+00:00"
   },
   "play_users": {
    "ok": true,
@@ -11346,17 +11346,17 @@
   "amazon_live": {
    "ok": true,
    "note": "versionCode 75 is live on Fire TV",
-   "at": "2026-12-29T04:57:04+00:00"
+   "at": "2026-12-29T15:02:07+00:00"
   },
   "roku_engagement": {
    "ok": true,
    "note": "no delivery waiting — the schedule fires daily at 06:00, so this is normal between runs",
-   "at": "2026-12-29T04:57:04+00:00"
+   "at": "2026-12-29T15:02:07+00:00"
   },
   "manual_stores": {
    "ok": true,
    "note": "5 declared store(s), 2 version(s) read rather than declared",
-   "at": "2026-12-29T04:57:04+00:00"
+   "at": "2026-12-29T15:02:08+00:00"
   },
   "social_program": {
    "ok": true,
@@ -13468,7 +13468,7 @@
    "urgent": 0
   }
  ],
- "generatedAt": "2026-12-29T04:57:04+00:00",
+ "generatedAt": "2026-12-29T15:02:08+00:00",
  "repoVersion": "1.52.37",
  "repoBuild": "2264",
  "_": "Written by tools/pulse_collect.py. `history` is the series and is append-only per day; everything else is the latest reading. A source that could not answer says so in `sources` — never assume a zero."
