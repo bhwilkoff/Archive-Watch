@@ -1,0 +1,30 @@
+# Temporary: which Android test fails on a Mac (PR 101). Removed before the merge.
+name: Android tests on a Mac (temporary)
+on:
+  push:
+    branches: [claude/project-thread-r55j40]
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: The player's tests, then all of them, three times
+        run: |
+          sysctl -n hw.ncpu
+          for i in 1 2 3; do
+            echo "== round $i"
+            ./android/gradlew -p android :app:testGoogleDebugUnitTest --rerun-tasks --continue -q > log.txt 2>&1 && echo ok
+            grep -E "FAILED|Error|Exception|error:|What went wrong" -A3 log.txt | head -40 || true
+            python3 - <<'P'
+          import glob, xml.etree.ElementTree as ET
+          for f in glob.glob("android/app/build/test-results/testGoogleDebugUnitTest/*.xml"):
+              r = ET.parse(f).getroot()
+              for t in r.findall("testcase"):
+                  bad = t.find("failure")
+                  if bad is not None: print("FAILED", t.get("classname"), t.get("name"), t.get("time"), (bad.text or "")[:700])
+                  elif "player" in t.get("classname"): print("  ok", t.get("time"), t.get("name"))
+          P
+          done
