@@ -43,6 +43,7 @@ CONSTRAINTS THAT SHAPED THIS TOOL
 
 Credentials live OUTSIDE the repo at ~/.config/amazon/appstore.json (chmod 600),
 the same pattern as the Play service account and the ASC key. Never commit them.
+amazon-release.yml runs this in CI with GitHub's own copy (Decision 213).
 """
 
 # THE PUBLIC LISTING URL. Archive Watch is live as ASIN B0HHBW6X29, so

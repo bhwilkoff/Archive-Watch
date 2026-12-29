@@ -186,8 +186,7 @@ jobs:
       # The Fire TV build, from the SAME commit, key and versionCode (Decision
       # 110: the owner's machine is not a build server). It is attached to the
       # run rather than submitted here: the APK is smoke-tested on a real Fire
-      # TV first, then tools/submit-amazon.py uploads that exact file, with the
-      # Amazon credentials that live on the owner's Mac.
+      # TV first, then amazon-release.yml uploads that exact file (Decision 213).
       - name: Build the Fire TV APK
         if: ${{ inputs.promote == '' }}
         working-directory: android
