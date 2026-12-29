@@ -31,9 +31,9 @@
    "store": "Google Play",
    "platform": "Production",
    "state": "COMPLETED",
-   "version": "1.52.23",
-   "live": "1.52.23",
-   "build": "75"
+   "version": "1.52.37",
+   "live": "1.52.37",
+   "build": "76"
   },
   {
    "store": "Google Play",
@@ -2812,7 +2812,7 @@
     "firstBuild": "73",
     "lastBuild": "75",
     "api": "28-34",
-    "stale": false,
+    "stale": true,
     "fixedIn": null,
     "ours": null,
     "id": "a6de15e9a91794d45b55e1a9282d0460"
@@ -2827,7 +2827,7 @@
     "firstBuild": "73",
     "lastBuild": "75",
     "api": "34-34",
-    "stale": false,
+    "stale": true,
     "fixedIn": null,
     "ours": "at app.archivewatch.android.MainActivity.dispatchKeyEvent (MainActivity.kt:114)",
     "id": "c9ce8c9e8bd9fc06bae51928ae95d080"
@@ -2842,7 +2842,7 @@
     "firstBuild": "73",
     "lastBuild": "75",
     "api": "34-34",
-    "stale": false,
+    "stale": true,
     "fixedIn": null,
     "ours": null,
     "id": "2508e2ae81cbc84f2269339a2da9988e"
@@ -2872,7 +2872,7 @@
     "firstBuild": "75",
     "lastBuild": "75",
     "api": "34-34",
-    "stale": false,
+    "stale": true,
     "fixedIn": null,
     "ours": null,
     "id": "2783b35d22ccd85e342d933b5fb06dac"
@@ -2887,7 +2887,7 @@
     "firstBuild": "75",
     "lastBuild": "75",
     "api": "34-34",
-    "stale": false,
+    "stale": true,
     "fixedIn": null,
     "ours": null,
     "id": "2b196cccc8244f681adec63bc0a76e97"
@@ -2917,7 +2917,7 @@
     "firstBuild": "75",
     "lastBuild": "75",
     "api": "31-31",
-    "stale": false,
+    "stale": true,
     "fixedIn": null,
     "ours": null,
     "id": "3902ae44423e96269b4d8d02a790f74d"
@@ -2977,7 +2977,7 @@
     "firstBuild": "75",
     "lastBuild": "75",
     "api": "34-34",
-    "stale": false,
+    "stale": true,
     "fixedIn": null,
     "ours": null,
     "id": "6cb2beed3bbcb46614c22c10239c9803"
@@ -2992,7 +2992,7 @@
     "firstBuild": "75",
     "lastBuild": "75",
     "api": "34-34",
-    "stale": false,
+    "stale": true,
     "fixedIn": null,
     "ours": null,
     "id": "734938bfc3e0714b4ed0a49c755daa40"
@@ -3037,7 +3037,7 @@
     "firstBuild": "75",
     "lastBuild": "75",
     "api": "34-34",
-    "stale": false,
+    "stale": true,
     "fixedIn": null,
     "ours": "at app.archivewatch.android.ui.tv.TvSearchScreenKt.TvChipFlow$lambda$0 (TvSearchScreen.kt:1080)",
     "id": "a84dd6decaa4b9d12d97af7c5eab4f3b"
@@ -3082,7 +3082,7 @@
     "firstBuild": "75",
     "lastBuild": "75",
     "api": "34-34",
-    "stale": false,
+    "stale": true,
     "fixedIn": null,
     "ours": null,
     "id": "b695c097f667e6ece8f99090504a56b0"
@@ -3103,7 +3103,7 @@
     "id": "b6aa56e9c5add707adcc8ba8fa63fdf1"
    }
   ],
-  "playLiveBuild": 75,
+  "playLiveBuild": 76,
   "playUsers": {
    "daily": [
     {
@@ -11261,7 +11261,7 @@
   "apple_stores": {
    "ok": true,
    "note": "3 Apple platform(s)",
-   "at": "2026-12-29T04:55:08+00:00"
+   "at": "2026-12-29T04:56:31+00:00"
   },
   "apple_reviews": {
    "ok": true,
@@ -11286,7 +11286,7 @@
   "play_stores": {
    "ok": true,
    "note": "3 track(s)",
-   "at": "2026-12-29T04:55:10+00:00"
+   "at": "2026-12-29T04:56:32+00:00"
   },
   "play_reviews": {
    "ok": true,
@@ -11300,8 +11300,8 @@
   },
   "play_crashes": {
    "ok": true,
-   "note": "20 cluster(s), 10 still on build 75",
-   "at": "2026-12-29T04:55:41+00:00"
+   "note": "20 cluster(s), 0 still on build 76",
+   "at": "2026-12-29T04:56:52+00:00"
   },
   "play_users": {
    "ok": true,
@@ -11346,17 +11346,17 @@
   "amazon_live": {
    "ok": true,
    "note": "versionCode 75 is live on Fire TV",
-   "at": "2026-12-29T04:55:53+00:00"
+   "at": "2026-12-29T04:57:04+00:00"
   },
   "roku_engagement": {
    "ok": true,
    "note": "no delivery waiting — the schedule fires daily at 06:00, so this is normal between runs",
-   "at": "2026-12-29T04:55:53+00:00"
+   "at": "2026-12-29T04:57:04+00:00"
   },
   "manual_stores": {
    "ok": true,
    "note": "5 declared store(s), 2 version(s) read rather than declared",
-   "at": "2026-12-29T04:55:54+00:00"
+   "at": "2026-12-29T04:57:04+00:00"
   },
   "social_program": {
    "ok": true,
@@ -13468,7 +13468,7 @@
    "urgent": 0
   }
  ],
- "generatedAt": "2026-12-29T04:55:54+00:00",
+ "generatedAt": "2026-12-29T04:57:04+00:00",
  "repoVersion": "1.52.37",
  "repoBuild": "2264",
  "_": "Written by tools/pulse_collect.py. `history` is the series and is append-only per day; everything else is the latest reading. A source that could not answer says so in `sources` — never assume a zero."
