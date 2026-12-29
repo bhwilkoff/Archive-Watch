@@ -951,3 +951,21 @@ film's rate for ten minutes, the live app stopped 24 to 29 times, about 20 s apa
 - Not here: finding another storage node when one fails (Apple has it), and films saved to watch later, which is the
   owner's call.
 - In logcat, `AWPLAY waiting at` says what was in memory and on storage at each stop.
+
+## 213 — GitHub sends the Fire TV build to Amazon, from the same release Play got
+*Date: 2026-12-29*
+
+`amazon-release.yml` uploads the APK that a Play release run built, and submits it for review. It builds nothing, runs
+only when it is dispatched, and with no inputs only asks Amazon whether the key still works.
+
+**Why**: the owner, 2026-12-29, asked whether GitHub or he should send it: *"GitHub sends it."* Decision 110 took building
+off the Mac, and the Amazon upload was the one release step still there, so a Fire TV fix waited for a person at that
+machine. GitHub already held the same key for Pulse.
+
+**How to apply**:
+- `gh workflow run amazon-release.yml -f step=submit -f run=<Play release run> -f notes="..."`. `step=upload` leaves the
+  edit open in the console instead. The APK is kept for 30 days.
+- It takes only a finished `play-release.yml` run from `main`, and `tools/submit-amazon.py` still refuses a build that
+  would lose Fire TV devices (Decision 115). *Check: both stop the run.*
+- Never on a schedule or a push: sending to a store stays something a person asked for.
+- `tools/submit-amazon.py` still works from the Mac, with the key in its Keychain.

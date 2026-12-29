@@ -29,7 +29,7 @@ on:
   # moment one finishes. Only the store readers: a whole reading is ten
   # minutes and most of it does not move when a build ships.
   workflow_run:
-    workflows: ["Play release", "App Store submit (cloud)"]
+    workflows: ["Play release", "Amazon release", "App Store submit (cloud)"]
     types: [completed]
   workflow_dispatch:
     inputs:
