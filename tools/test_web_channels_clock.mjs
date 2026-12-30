@@ -3,22 +3,14 @@
 // channel-schedule.json says is airing now; only the clock labels differ.
 // Control: the live site's per-device 6 AM-local schedule, which disagrees.
 //   node tools/test_web_channels_clock.mjs [siteRoot] [--control]
-import { spawn } from "node:child_process";
+import { launchChrome, serve } from "./webtest.mjs";
 import { readFileSync } from "node:fs";
 const args = process.argv.slice(2);
 const CONTROL = args.includes("--control");
-const SITE = args.find((a) => a.startsWith("http")) || "http://127.0.0.1:18770/";
-const PORT = 9338;
-const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const SITE = args.find((a) => a.startsWith("http")) || await serve({ plain: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failures = 0;
 const check = (l, ok, d = "") => { console.log(`${ok ? "PASS" : "FAIL"} ${l}${d ? ` — ${d}` : ""}`); if (!ok) failures++; };
-let server = null;
-if (SITE.startsWith("http://127.0.0.1:18770")) {
-  server = spawn("python3", ["-m", "http.server", "18770", "--bind", "127.0.0.1"],
-    { stdio: "ignore", cwd: new URL("..", import.meta.url).pathname });
-  await sleep(1500);
-}
 const file = JSON.parse(readFileSync(new URL("../channel-schedule.json", import.meta.url)));
 // What the file says is on every channel at time t; a channel between two programs is left out.
 // `margin` is how far t must be from the start and end of each program.
@@ -44,8 +36,7 @@ const CLOCK = `(() => { const D = Date, by = ${shift};
   globalThis.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + by); }
     static now() { return D.now() + by; } }; })()`;
 
-const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${PORT}`, "--mute-audio",
-  "--no-first-run", `--user-data-dir=/tmp/aw-clock-${process.pid}`, "about:blank"], { stdio: "ignore" });
+const { port: PORT } = await launchChrome();
 
 async function onAir(tz) {
   let target;
@@ -91,6 +82,5 @@ try {
     check("the same start time is labeled in each viewer's own zone", a.tick !== b.tick, `${a.tick} vs ${b.tick}`);
   }
 } catch (e) { console.log("FAIL", e.message); failures++; }
-finally { chrome.kill(); if (server) server.kill(); }
 console.log(failures === 0 ? "PASS web channels clock" : `FAILED (${failures})`);
 process.exit(failures ? 1 : 0);

@@ -23,26 +23,18 @@
 // test_together_worker.mjs and test_together_live.mjs.
 //
 //   node tools/test_web_room_join_code.mjs
-import { spawn, execFileSync } from "node:child_process";
+import { launchChrome, serve } from "./webtest.mjs";
+import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 const FILM = "that-certain-thing-1928";
-const SITE_PORT = 18793, PORT = 9334;
-const SITE = `http://127.0.0.1:${SITE_PORT}/`;
-const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failures = 0;
 const check = (label, ok, detail = "") => {
   console.log(`${ok ? "PASS" : "FAIL"} ${label}${detail ? ` — ${detail}` : ""}`);
   if (!ok) failures++;
 };
-
-try {
-  await fetch(`http://127.0.0.1:${PORT}/json/version`, { signal: AbortSignal.timeout(800) });
-  console.log(`FAIL a browser is already on port ${PORT}: pkill -f "remote-debugging-port=${PORT}"`);
-  process.exit(1);
-} catch { /* free */ }
 
 // Past the room's position (5:00).
 const tmp = mkdtempSync(join(tmpdir(), "aw-room-"));
@@ -56,19 +48,9 @@ const room = { code: "CA10" };
 const began = Date.now() / 1000;
 const hostAt = () => 300 + (Date.now() / 1000 - began);
 
-const server = spawn("python3", ["tools/devserve.py", String(SITE_PORT)],
-  { stdio: "ignore", cwd: new URL("..", import.meta.url).pathname, env: { ...process.env, AW_SW: "1" } });
-// Waited for, not slept: a loaded machine can take longer than any fixed wait.
-for (let i = 0; i < 100; i++) {
-  if (await fetch(SITE, { method: "HEAD" }).then((r) => r.ok, () => false)) break;
-  await sleep(100);
-}
-const engine = process.env.CHROME ? ["--headless", "--no-sandbox", "--disable-gpu"] : ["--headless=new"];
-const chrome = spawn(CHROME, [...engine, `--remote-debugging-port=${PORT}`,
-  "--mute-audio", "--autoplay-policy=no-user-gesture-required",
-  "--window-size=1280,800", "--no-first-run",
-  `--user-data-dir=${join(tmp, "profile")}`, "about:blank"], { stdio: "ignore" });
-const deadline = setTimeout(() => { console.log("FAIL the run took over four minutes"); chrome.kill("SIGKILL"); server.kill(); process.exit(1); }, 240000);
+const SITE = await serve({ env: { AW_SW: "1" } });
+const { port: PORT } = await launchChrome(["--autoplay-policy=no-user-gesture-required", "--window-size=1280,800"],
+  { deadlineMs: 240000 });
 
 try {
   let target;
@@ -202,10 +184,6 @@ try {
 } catch (e) {
   console.log("FAIL", e.message); failures++;
 } finally {
-  clearTimeout(deadline);
-  chrome.kill("SIGKILL");
-  server.kill();
-  await sleep(300);
   rmSync(tmp, { recursive: true, force: true });
 }
 console.log(failures === 0 ? "PASS web room join by code" : `FAILED (${failures})`);

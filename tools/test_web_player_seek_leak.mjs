@@ -7,13 +7,11 @@
 // network is answered here.
 //   node tools/test_web_player_seek_leak.mjs
 //   CHROME=/path/to/chrome   another engine
-import { spawn, execFileSync } from "node:child_process";
+import { launchChrome, serve } from "./webtest.mjs";
+import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-const SITE_PORT = 18791, PORT = 9357;
-const SITE = `http://127.0.0.1:${SITE_PORT}/`;
-const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failures = 0;
 const check = (l, ok, d = "") => { console.log(`${ok ? "PASS" : "FAIL"} ${l}${d ? ` — ${d}` : ""}`); if (!ok) failures++; };
@@ -25,14 +23,8 @@ execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "testsrc=size=160x90
   "-c:v", "libvpx", "-b:v", "60k", "-g", "5", clipPath]);
 const clip = readFileSync(clipPath);
 
-const server = spawn("python3", ["tools/devserve.py", String(SITE_PORT)],
-  { stdio: "ignore", cwd: new URL("..", import.meta.url).pathname });
-await sleep(1500);
-const engine = process.env.CHROME ? ["--headless", "--no-sandbox", "--disable-gpu"] : ["--headless=new"];
-const chrome = spawn(CHROME, [...engine, `--remote-debugging-port=${PORT}`, "--mute-audio", "--no-first-run",
-  "--autoplay-policy=no-user-gesture-required", "--window-size=1280,900",
-  `--user-data-dir=${join(tmp, "profile")}`, "about:blank"], { stdio: "ignore" });
-const deadline = setTimeout(() => { console.log("FAIL the run took over four minutes"); chrome.kill("SIGKILL"); server.kill(); process.exit(1); }, 280000);
+const SITE = await serve();
+const { port: PORT } = await launchChrome(["--autoplay-policy=no-user-gesture-required", "--window-size=1280,900"]);
 try {
   let target;
   for (let i = 0; i < 120 && !target; i++) { await sleep(250);
@@ -189,10 +181,6 @@ try {
   const real = errors.filter((e) => !/cdn\.apple-cloudkit\.com/.test(e));
   check("no script error anywhere in the run", real.length === 0, real.slice(0, 3).join(" / "));
 } finally {
-  clearTimeout(deadline);
-  chrome.kill("SIGKILL");
-  server.kill();
-  await sleep(300);
   rmSync(tmp, { recursive: true, force: true });
 }
 console.log(failures ? `${failures} FAILED` : "all passed");

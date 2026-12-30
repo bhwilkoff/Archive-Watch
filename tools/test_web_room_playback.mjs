@@ -22,7 +22,7 @@
 //   3. a host pause stops it on the host's frame (within 0.5 s)
 //   4. ending the room says "The host ended the room."
 // and always ends the room. Silent: --mute-audio.
-import { spawn } from "node:child_process";
+import { launchChrome } from "./webtest.mjs";
 import { createReadStream, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize, sep } from "node:path";
@@ -49,20 +49,12 @@ async function serveCheckout() {
 const SITE = process.argv[3] || await serveCheckout();
 const WORKER = "https://archivewatch-pulse.benwilkoff.workers.dev/together";
 const COPY = process.argv[4] || null;
-const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const PORT = 9334;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failures = 0;
 const check = (label, ok, detail = "") => {
   console.log(`${ok ? "PASS" : "FAIL"} ${label}${detail ? ` — ${detail}` : ""}`);
   if (!ok) failures++;
 };
-
-try {
-  await fetch(`http://127.0.0.1:${PORT}/json/version`, { signal: AbortSignal.timeout(800) });
-  console.log(`FAIL a browser is already on port ${PORT}: pkill -f "remote-debugging-port=${PORT}"`);
-  process.exit(1);
-} catch { /* free */ }
 
 const room = await fetch(`${WORKER}/new`, {
   method: "POST", headers: { "content-type": "application/json" },
@@ -81,11 +73,8 @@ const expected = async () => {
 };
 console.log(`room ${room.code} on ${FILM}`);
 
-const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${PORT}`,
-  "--mute-audio", "--autoplay-policy=no-user-gesture-required",
-  "--window-size=1280,800", "--no-first-run",
-  `--user-data-dir=/tmp/aw-room-${process.pid}`, "about:blank"],
-  { stdio: ["ignore", "ignore", "pipe"] });
+const { port: PORT } = await launchChrome(["--autoplay-policy=no-user-gesture-required", "--window-size=1280,800"],
+  { deadlineMs: 600000 });
 
 try {
   let target;
@@ -179,7 +168,6 @@ try {
   console.log("FAIL", e.message); failures++;
 } finally {
   await host({ end: true }).catch(() => {});
-  chrome.kill();
   server?.closeAllConnections();
   server?.close();
 }

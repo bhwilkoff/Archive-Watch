@@ -5,11 +5,9 @@
 // Chrome, against a site root (default: this checkout, served locally).
 //
 //   node tools/test_web_archive_address.mjs [siteRoot]
-import { spawn } from "node:child_process";
+import { launchChrome, serve } from "./webtest.mjs";
 
-const SITE = process.argv[2] || "http://127.0.0.1:18767/";
-const PORT = 9335;
-const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const SITE = process.argv[2] || await serve({ plain: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failures = 0;
 const check = (label, ok, detail = "") => {
@@ -17,15 +15,7 @@ const check = (label, ok, detail = "") => {
   if (!ok) failures++;
 };
 
-let server = null;
-if (SITE.startsWith("http://127.0.0.1:18767")) {
-  server = spawn("python3", ["-m", "http.server", "18767", "--bind", "127.0.0.1"],
-    { stdio: "ignore", cwd: new URL("..", import.meta.url).pathname });
-  await sleep(1500);
-}
-const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${PORT}`,
-  "--no-first-run", `--user-data-dir=/tmp/aw-addr-${process.pid}`, "about:blank"],
-  { stdio: "ignore" });
+const { port: PORT } = await launchChrome();
 
 try {
   let target;
@@ -109,9 +99,6 @@ try {
         s?.hash === "#/details/aw-not-a-real-item-9f3" && s?.title === "Not in Archive Watch", JSON.stringify(s));
 } catch (e) {
   console.log("FAIL", e.message); failures++;
-} finally {
-  chrome.kill();
-  if (server) server.kill();
 }
 console.log(failures === 0 ? "PASS web archive addresses" : `FAILED (${failures})`);
 process.exit(failures === 0 ? 0 : 1);
