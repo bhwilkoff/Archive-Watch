@@ -4,21 +4,12 @@
 // Browse remembers its sort per kind of grid, TV starting on A–Z.
 // Headless Chrome with a throwaway profile against a local server of the repo.
 //   node tools/test_web_playlists.mjs [siteRoot]
-import { spawn } from "node:child_process";
-const SITE = process.argv[2] || "http://127.0.0.1:18771/";
-const PORT = 9339;
-const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+import { launchChrome, serve } from "./webtest.mjs";
+const SITE = process.argv[2] || await serve({ plain: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failures = 0;
 const check = (l, ok, d = "") => { console.log(`${ok ? "PASS" : "FAIL"} ${l}${d ? ` — ${d}` : ""}`); if (!ok) failures++; };
-let server = null;
-if (SITE.startsWith("http://127.0.0.1:18771")) {
-  server = spawn("python3", ["-m", "http.server", "18771", "--bind", "127.0.0.1"],
-    { stdio: "ignore", cwd: new URL("..", import.meta.url).pathname });
-  await sleep(1500);
-}
-const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${PORT}`, "--mute-audio", "--no-first-run",
-  `--user-data-dir=/tmp/aw-playlists-${process.pid}`, "about:blank"], { stdio: "ignore" });
+const { port: PORT } = await launchChrome();
 try {
   let target;
   for (let i = 0; i < 80 && !target; i++) { await sleep(250);
@@ -130,6 +121,5 @@ try {
   const own = errors.filter(e => !/API Token for this container/.test(e || ""));
   check("no page errors", own.length === 0, own.join(" / ").slice(0, 300));
 } catch (e) { console.log("FAIL", e.message); failures++; }
-finally { chrome.kill(); if (server) server.kill(); }
 console.log(failures === 0 ? "PASS web playlists" : `FAILED (${failures})`);
 process.exit(failures ? 1 : 0);

@@ -5,16 +5,14 @@
 //   SHOTS=/some/dir    saves what the viewer sees
 //   REAL_IMAGES=1      lets poster hosts through (screenshots)
 //   ROOT=/other/tree   serves another checkout (to see a check fail)
-import { spawn, execFileSync } from "node:child_process";
+import { launchChrome, serve } from "./webtest.mjs";
+import { execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const HERE = new URL("..", import.meta.url).pathname;
 const ROOT = process.env.ROOT || HERE;
-const HTTP = 18779, PORT = 9347;
-const SITE = `http://127.0.0.1:${HTTP}/`;
-const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const SHOTS = process.env.SHOTS || "";
 const ONLY = process.argv.slice(2);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -41,20 +39,12 @@ execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "color=c=0x445566:si
 const clip = readFileSync(join(tmp, "clip.webm")).toString("base64");
 const poster = readFileSync(join(tmp, "poster.png")).toString("base64");
 
-const server = spawn("python3", [join(HERE, "tools/devserve.py"), String(HTTP)], { stdio: "ignore", cwd: ROOT });
-const chrome = spawn(CHROME, ["--headless=new", ...(process.env.CHROME ? ["--no-sandbox"] : []), "--disable-gpu",
-  `--remote-debugging-port=${PORT}`, "--mute-audio", "--no-first-run",
+const SITE = await serve({ cwd: ROOT });
+const { port: PORT } = await launchChrome([...(process.env.CHROME ? [] : ["--disable-gpu"]),
   "--autoplay-policy=no-user-gesture-required",
   // A mouse: a headless Linux runner reports no pointer, so hover rules stay off.
-  "--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4",
-  `--user-data-dir=${join(tmp, "profile")}`, "about:blank"],
-  { stdio: "ignore" });
-const hardStop = setTimeout(() => { console.log("FAIL the run passed its 280 s deadline"); cleanup(); process.exit(1); }, 280000);
-function cleanup() {
-  chrome.kill("SIGKILL");
-  server.kill();
-  try { rmSync(tmp, { recursive: true, force: true }); } catch { /* the profile is still closing */ }
-}
+  "--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4"],
+  { deadlineMs: 280000 });
 
 try {
   let target;
@@ -133,7 +123,12 @@ try {
     if (!keep) await cdp("Storage.clearDataForOrigin", { origin: SITE.slice(0, -1), storageTypes: "all" });
     await size(width);
     await cdp("Page.navigate", { url: SITE + hash });
-    await until("document.documentElement.dataset.catalog === 'ready'", 20000);
+    // Loaded, not only the catalog: until the load event, setting location.hash
+    // REPLACES the history entry, so on a slow machine (a picture still coming)
+    // the page a check came from was gone and Back went past it.
+    if (!await until("document.readyState === 'complete' && document.documentElement.dataset.catalog === 'ready'", 60000)) {
+      throw new Error(`${hash} never finished loading`);
+    }
     await sleep(500);
   };
   const go = async (hash) => { await ev(`location.hash = ${JSON.stringify(hash)}`); await sleep(500); };
@@ -547,8 +542,7 @@ try {
   const real = errors.filter((e) => !/cloudkit|gsi|cast_sender/i.test(e));
   check("no script error anywhere in the run", !real.length, real.slice(0, 3).join(" / "));
 } finally {
-  clearTimeout(hardStop);
-  cleanup();
+  rmSync(tmp, { recursive: true, force: true });
 }
 console.log(failures ? `${failures} FAILED` : "all passed");
 process.exit(failures ? 1 : 0);

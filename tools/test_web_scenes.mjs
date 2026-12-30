@@ -3,13 +3,11 @@
 // answered here (the file list and a generated clip with byte ranges; the frame
 // pictures are refused, only their addresses are read), so the test measures the page and not somebody else's network.
 //   node tools/test_web_scenes.mjs
-import { spawn, execFileSync } from "node:child_process";
+import { launchChrome, serve } from "./webtest.mjs";
+import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-const SITE_PORT = 18769, PORT = 9337;
-const SITE = `http://127.0.0.1:${SITE_PORT}/`;
-const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failures = 0;
 const check = (l, ok, d = "") => { console.log(`${ok ? "PASS" : "FAIL"} ${l}${d ? ` — ${d}` : ""}`); if (!ok) failures++; };
@@ -21,18 +19,8 @@ execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "testsrc=size=160x90
   "-c:v", "libvpx", "-b:v", "20k", "-g", "5", clipPath]);
 const clip = readFileSync(clipPath);
 
-const server = spawn("python3", ["tools/devserve.py", String(SITE_PORT)],
-  { stdio: "ignore", cwd: new URL("..", import.meta.url).pathname });
-// Waited for, not slept: a loaded machine can take longer than any fixed wait.
-for (let i = 0; i < 100; i++) {
-  if (await fetch(SITE, { method: "HEAD" }).then((r) => r.ok, () => false)) break;
-  await sleep(100);
-}
-const engine = process.env.CHROME ? ["--headless", "--no-sandbox", "--disable-gpu"] : ["--headless=new"];
-const chrome = spawn(CHROME, [...engine, `--remote-debugging-port=${PORT}`, "--mute-audio",
-  "--autoplay-policy=no-user-gesture-required", "--no-first-run",
-  `--user-data-dir=${join(tmp, "profile")}`, "about:blank"], { stdio: "ignore" });
-const deadline = setTimeout(() => { console.log("FAIL the run took over three minutes"); chrome.kill("SIGKILL"); server.kill(); process.exit(1); }, 180000);
+const SITE = await serve();
+const { port: PORT } = await launchChrome(["--autoplay-policy=no-user-gesture-required"]);
 try {
   let target;
   for (let i = 0; i < 80 && !target; i++) { await sleep(250);
@@ -86,10 +74,6 @@ try {
   }
 } catch (e) { console.log("FAIL", e.message); failures++; }
 finally {
-  clearTimeout(deadline);
-  chrome.kill("SIGKILL");
-  server.kill();
-  await sleep(300);
   rmSync(tmp, { recursive: true, force: true });
 }
 console.log(failures === 0 ? "PASS web scenes" : `FAILED (${failures})`);

@@ -6,13 +6,11 @@
 //   node tools/test_web_playlist_player.mjs [siteRoot]
 //   CHROME=/path/to/chrome   another engine (the Chromium 85 floor, Decision 162)
 //   SHOTS=/some/dir          also saves what the viewer sees at 390 and 1280 px
-import { spawn, execFileSync } from "node:child_process";
+import { launchChrome, serve } from "./webtest.mjs";
+import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-const SITE = process.argv[2] || "http://127.0.0.1:18773/";
-const PORT = 9341;
-const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const SHOTS = process.env.SHOTS || "";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failures = 0;
@@ -27,16 +25,9 @@ execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "testsrc=size=320x18
   "-c:v", "libvpx", "-b:v", "60k", "-g", "5", clipPath]);
 const clip = readFileSync(clipPath);
 
-let server = null;
-if (SITE.startsWith("http://127.0.0.1:18773")) {
-  server = spawn("python3", ["tools/devserve.py", "18773"],
-    { stdio: "ignore", cwd: new URL("..", import.meta.url).pathname });
-  await sleep(1500);
-}
-const engine = process.env.CHROME ? ["--headless", "--no-sandbox", "--disable-gpu"] : ["--headless=new"];
-const chrome = spawn(CHROME, [...engine, `--remote-debugging-port=${PORT}`, "--mute-audio", "--no-first-run",
-  "--autoplay-policy=no-user-gesture-required", "--window-size=1280,900",
-  `--user-data-dir=${join(tmp, "profile")}`, "about:blank"], { stdio: "ignore" });
+const SITE = process.argv[2] || await serve();
+const { port: PORT } = await launchChrome(["--autoplay-policy=no-user-gesture-required", "--window-size=1280,900"],
+  { deadlineMs: 600000 });    // by hand with an old engine under Rosetta it is slow
 try {
   let target;
   for (let i = 0; i < 480 && !target; i++) { await sleep(250);    // Rosetta is slow to start the old engine
@@ -451,9 +442,6 @@ try {
   const real = errors.filter((e) => !/cdn\.apple-cloudkit\.com/.test(e));
   check("no script error anywhere in the run", real.length === 0, real.slice(0, 3).join(" / "));
 } finally {
-  chrome.kill("SIGKILL");
-  if (server) server.kill();
-  await sleep(300);
   rmSync(tmp, { recursive: true, force: true });
 }
 console.log(failures ? `${failures} FAILED` : "all passed");

@@ -1,0 +1,24 @@
+name: Screen pictures
+
+# A current picture of every page and view, on the `screens` branch (tools/shots.json,
+# docs/SCREEN-CAPTURE.md in the template). A pull request only checks that each screen has a route.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '**/*.md', 'apple/**', 'android/**', 'pulse/**']
+  pull_request:
+    paths-ignore: ['docs/**', '**/*.md', 'pulse/**']
+  schedule:
+    - cron: '23 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-shots.yml@main

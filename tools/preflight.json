@@ -111,6 +111,7 @@
     }
   ],
   "github_only": {
+    "shots.yml": "The engine is the template's reusable-shots.yml; GitHub checks the routes and takes the pictures.",
     "tests.yml": "A few Android tests need a local streaming server that only GitHub starts. The rest run here.",
     "apple-check.yml": "The live studio tests stream video for several minutes. The app compiles here first.",
     "deploy-pages.yml": "It publishes the site after a merge. The tests that guard it run here.",
