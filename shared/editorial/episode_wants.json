@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-29T11:57:23Z",
+  "updated_at": "2026-12-30T11:36:57Z",
   "description": "Missing-episode queue: canonical episodes (from OMDb) that we don't yet have on Archive. Drained by tools/backfill_tv_episodes.py.",
   "stats": {
-    "total": 19765,
-    "wanted": 19494,
+    "total": 19789,
+    "wanted": 19518,
     "fulfilled": 271,
     "series_with_gaps": 403
   },
@@ -64199,6 +64199,16 @@
       "seriesID": "have-gun-will-travel-1957",
       "seriesTitle": "Have Gun - Will Travel",
       "season": 1,
+      "episode": 19,
+      "title": "The High Graders",
+      "episodeImdbID": "tt0597613",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
+    },
+    {
+      "seriesID": "have-gun-will-travel-1957",
+      "seriesTitle": "Have Gun - Will Travel",
+      "season": 1,
       "episode": 20,
       "title": "The Last Laugh",
       "episodeImdbID": "tt0597622",
@@ -64224,6 +64234,16 @@
       "episodeImdbID": "tt0597522",
       "status": "wanted",
       "added_at": "2026-07-13T07:11:33Z"
+    },
+    {
+      "seriesID": "have-gun-will-travel-1957",
+      "seriesTitle": "Have Gun - Will Travel",
+      "season": 1,
+      "episode": 26,
+      "title": "Birds of a Feather",
+      "episodeImdbID": "tt0597486",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
     },
     {
       "seriesID": "have-gun-will-travel-1957",
@@ -64520,6 +64540,16 @@
       "seriesID": "have-gun-will-travel-1957",
       "seriesTitle": "Have Gun - Will Travel",
       "season": 2,
+      "episode": 19,
+      "title": "Treasure Trail",
+      "episodeImdbID": "tt0597685",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
+    },
+    {
+      "seriesID": "have-gun-will-travel-1957",
+      "seriesTitle": "Have Gun - Will Travel",
+      "season": 2,
       "episode": 20,
       "title": "Juliet",
       "episodeImdbID": "tt0597536",
@@ -64721,6 +64751,16 @@
       "seriesID": "have-gun-will-travel-1957",
       "seriesTitle": "Have Gun - Will Travel",
       "season": 3,
+      "episode": 3,
+      "title": "Les Girls",
+      "episodeImdbID": "tt0597542",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
+    },
+    {
+      "seriesID": "have-gun-will-travel-1957",
+      "seriesTitle": "Have Gun - Will Travel",
+      "season": 3,
       "episode": 4,
       "title": "The Posse",
       "episodeImdbID": "tt0597643",
@@ -64791,6 +64831,16 @@
       "seriesID": "have-gun-will-travel-1957",
       "seriesTitle": "Have Gun - Will Travel",
       "season": 3,
+      "episode": 14,
+      "title": "The Naked Gun",
+      "episodeImdbID": "tt0597551",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
+    },
+    {
+      "seriesID": "have-gun-will-travel-1957",
+      "seriesTitle": "Have Gun - Will Travel",
+      "season": 3,
       "episode": 15,
       "title": "One Came Back",
       "episodeImdbID": "tt0597555",
@@ -64816,6 +64866,16 @@
       "episodeImdbID": "tt0597593",
       "status": "wanted",
       "added_at": "2026-07-13T07:11:33Z"
+    },
+    {
+      "seriesID": "have-gun-will-travel-1957",
+      "seriesTitle": "Have Gun - Will Travel",
+      "season": 3,
+      "episode": 19,
+      "title": "Jenny",
+      "episodeImdbID": "tt0597535",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
     },
     {
       "seriesID": "have-gun-will-travel-1957",
@@ -64931,6 +64991,16 @@
       "seriesID": "have-gun-will-travel-1957",
       "seriesTitle": "Have Gun - Will Travel",
       "season": 3,
+      "episode": 32,
+      "title": "Ambush",
+      "episodeImdbID": "tt0597478",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
+    },
+    {
+      "seriesID": "have-gun-will-travel-1957",
+      "seriesTitle": "Have Gun - Will Travel",
+      "season": 3,
       "episode": 33,
       "title": "Black Sheep",
       "episodeImdbID": "tt0597488",
@@ -64961,6 +65031,16 @@
       "seriesID": "have-gun-will-travel-1957",
       "seriesTitle": "Have Gun - Will Travel",
       "season": 3,
+      "episode": 36,
+      "title": "The Campaign of Billy Banjo",
+      "episodeImdbID": "tt0597589",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
+    },
+    {
+      "seriesID": "have-gun-will-travel-1957",
+      "seriesTitle": "Have Gun - Will Travel",
+      "season": 3,
       "episode": 37,
       "title": "Ransom",
       "episodeImdbID": "tt0597564",
@@ -64976,6 +65056,16 @@
       "episodeImdbID": "tt0597674",
       "status": "wanted",
       "added_at": "2026-07-13T07:11:33Z"
+    },
+    {
+      "seriesID": "have-gun-will-travel-1957",
+      "seriesTitle": "Have Gun - Will Travel",
+      "season": 3,
+      "episode": 39,
+      "title": "The Search",
+      "episodeImdbID": "tt0597661",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
     },
     {
       "seriesID": "have-gun-will-travel-1957",
@@ -65026,6 +65116,16 @@
       "episodeImdbID": "tt0597588",
       "status": "wanted",
       "added_at": "2026-07-13T07:11:33Z"
+    },
+    {
+      "seriesID": "have-gun-will-travel-1957",
+      "seriesTitle": "Have Gun - Will Travel",
+      "season": 4,
+      "episode": 7,
+      "title": "The Tender Gun",
+      "episodeImdbID": "tt0597671",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
     },
     {
       "seriesID": "have-gun-will-travel-1957",
@@ -99418,6 +99518,16 @@
       "seriesID": "petticoat-junction-1963",
       "seriesTitle": "Petticoat Junction",
       "season": 1,
+      "episode": 5,
+      "title": "The Courtship of Floyd Smoot",
+      "episodeImdbID": "tt0825126",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
+    },
+    {
+      "seriesID": "petticoat-junction-1963",
+      "seriesTitle": "Petticoat Junction",
+      "season": 1,
       "episode": 6,
       "title": "Please Buy My Violets",
       "episodeImdbID": "tt0673980",
@@ -99468,6 +99578,16 @@
       "seriesID": "petticoat-junction-1963",
       "seriesTitle": "Petticoat Junction",
       "season": 1,
+      "episode": 11,
+      "title": "Uncle Joe's Replacement",
+      "episodeImdbID": "tt0674053",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
+    },
+    {
+      "seriesID": "petticoat-junction-1963",
+      "seriesTitle": "Petticoat Junction",
+      "season": 1,
       "episode": 12,
       "title": "Honeymoon Hotel",
       "episodeImdbID": "tt0673934",
@@ -99478,11 +99598,41 @@
       "seriesID": "petticoat-junction-1963",
       "seriesTitle": "Petticoat Junction",
       "season": 1,
+      "episode": 14,
+      "title": "Cannonball Christmas",
+      "episodeImdbID": "tt0673915",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
+    },
+    {
+      "seriesID": "petticoat-junction-1963",
+      "seriesTitle": "Petticoat Junction",
+      "season": 1,
       "episode": 16,
       "title": "Bobbie Jo and the Beatnik",
       "episodeImdbID": "tt0673910",
       "status": "wanted",
       "added_at": "2026-06-05T16:31:07Z"
+    },
+    {
+      "seriesID": "petticoat-junction-1963",
+      "seriesTitle": "Petticoat Junction",
+      "season": 1,
+      "episode": 17,
+      "title": "My Daughter the Doctor",
+      "episodeImdbID": "tt0673974",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
+    },
+    {
+      "seriesID": "petticoat-junction-1963",
+      "seriesTitle": "Petticoat Junction",
+      "season": 1,
+      "episode": 18,
+      "title": "Hooterville vs. Hollywood",
+      "episodeImdbID": "tt0673937",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
     },
     {
       "seriesID": "petticoat-junction-1963",
@@ -99533,6 +99683,16 @@
       "episodeImdbID": "tt0674036",
       "status": "wanted",
       "added_at": "2026-06-05T16:31:07Z"
+    },
+    {
+      "seriesID": "petticoat-junction-1963",
+      "seriesTitle": "Petticoat Junction",
+      "season": 1,
+      "episode": 26,
+      "title": "Kate and the Manpower Problem",
+      "episodeImdbID": "tt0673955",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
     },
     {
       "seriesID": "petticoat-junction-1963",
@@ -99658,6 +99818,26 @@
       "seriesID": "petticoat-junction-1963",
       "seriesTitle": "Petticoat Junction",
       "season": 2,
+      "episode": 5,
+      "title": "As Hooterville Goes",
+      "episodeImdbID": "tt0673887",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
+    },
+    {
+      "seriesID": "petticoat-junction-1963",
+      "seriesTitle": "Petticoat Junction",
+      "season": 2,
+      "episode": 6,
+      "title": "My Dog the Actor",
+      "episodeImdbID": "tt0673976",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
+    },
+    {
+      "seriesID": "petticoat-junction-1963",
+      "seriesTitle": "Petticoat Junction",
+      "season": 2,
       "episode": 12,
       "title": "The Lost Patrol",
       "episodeImdbID": "tt0674027",
@@ -99768,6 +99948,16 @@
       "seriesID": "petticoat-junction-1963",
       "seriesTitle": "Petticoat Junction",
       "season": 3,
+      "episode": 10,
+      "title": "Betty Jo Goes to New York",
+      "episodeImdbID": "tt1102935",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
+    },
+    {
+      "seriesID": "petticoat-junction-1963",
+      "seriesTitle": "Petticoat Junction",
+      "season": 3,
       "episode": 11,
       "title": "Bedloe's Successor",
       "episodeImdbID": "tt0673895",
@@ -99788,11 +99978,31 @@
       "seriesID": "petticoat-junction-1963",
       "seriesTitle": "Petticoat Junction",
       "season": 3,
+      "episode": 13,
+      "title": "Uncle Joe Plays Post Office",
+      "episodeImdbID": "tt0674049",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
+    },
+    {
+      "seriesID": "petticoat-junction-1963",
+      "seriesTitle": "Petticoat Junction",
+      "season": 3,
       "episode": 15,
       "title": "The Butler Did It",
       "episodeImdbID": "tt0674003",
       "status": "wanted",
       "added_at": "2026-06-05T16:31:07Z"
+    },
+    {
+      "seriesID": "petticoat-junction-1963",
+      "seriesTitle": "Petticoat Junction",
+      "season": 3,
+      "episode": 16,
+      "title": "Better Never Than Late",
+      "episodeImdbID": "tt0673897",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
     },
     {
       "seriesID": "petticoat-junction-1963",
@@ -99808,11 +100018,31 @@
       "seriesID": "petticoat-junction-1963",
       "seriesTitle": "Petticoat Junction",
       "season": 3,
+      "episode": 18,
+      "title": "Billie Jo's Independence Day",
+      "episodeImdbID": "tt0673907",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
+    },
+    {
+      "seriesID": "petticoat-junction-1963",
+      "seriesTitle": "Petticoat Junction",
+      "season": 3,
       "episode": 20,
       "title": "Only Boy in the Class",
       "episodeImdbID": "tt0673979",
       "status": "wanted",
       "added_at": "2026-06-05T16:31:07Z"
+    },
+    {
+      "seriesID": "petticoat-junction-1963",
+      "seriesTitle": "Petticoat Junction",
+      "season": 3,
+      "episode": 21,
+      "title": "The County Fair",
+      "episodeImdbID": "tt0674007",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
     },
     {
       "seriesID": "petticoat-junction-1963",
@@ -99853,6 +100083,16 @@
       "episodeImdbID": "tt0674056",
       "status": "wanted",
       "added_at": "2026-06-05T16:31:07Z"
+    },
+    {
+      "seriesID": "petticoat-junction-1963",
+      "seriesTitle": "Petticoat Junction",
+      "season": 3,
+      "episode": 26,
+      "title": "The Windfall",
+      "episodeImdbID": "tt0674042",
+      "status": "wanted",
+      "added_at": "2026-12-30T11:36:57Z"
     },
     {
       "seriesID": "petticoat-junction-1963",

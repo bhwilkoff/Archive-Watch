@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-29T11:57:11Z",
+  "updated_at": "2026-12-30T11:36:48Z",
   "description": "Public-domain film candidates discovered via Wikidata (P724 Internet Archive ID + P6216 public-domain flag), not yet in our catalogs. Drained by tools/ingest_candidates.py.",
   "stats": {
-    "total": 77916,
+    "total": 77917,
     "new_this_run": 0,
-    "awaiting_ingest": 1009,
-    "with_archive_id": 69589
+    "awaiting_ingest": 1010,
+    "with_archive_id": 69594
   },
   "candidates": [
     {
@@ -259846,6 +259846,21 @@
       "ingested_at": "2026-12-23T11:06:18Z"
     },
     {
+      "iaid": "1990-04-21-cartoon-all-stars-to-the-rescue",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "1990 04 21 Cartoon All Stars To The Rescue",
+      "year": 1990,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-29T11:56:28Z",
+      "ingested_at": "2026-12-29T11:57:11Z"
+    },
+    {
       "iaid": "slipstream-1989",
       "title": "Slipstream (1989)",
       "year": 1989,
@@ -266622,6 +266637,21 @@
       "status": "ingested",
       "discovered_at": "2026-12-12T19:12:18Z",
       "ingested_at": "2026-12-12T19:18:35Z"
+    },
+    {
+      "iaid": "roseanne-commercial-1988-replace-version",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Roseanne Commercial (1988) (Replace Version)",
+      "year": 1988,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-29T11:56:28Z",
+      "ingested_at": "2026-12-29T11:57:11Z"
     },
     {
       "iaid": "BlackCobra_133",
@@ -317782,6 +317812,21 @@
       "ingested_at": "2026-12-25T11:30:57Z"
     },
     {
+      "iaid": "toys-r-us-time-of-year-1976-commercial",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Toys R Us Time of Year 1976 Holiday Commercial",
+      "year": 1976,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-29T11:56:28Z",
+      "ingested_at": "2026-12-29T11:57:11Z"
+    },
+    {
       "wikidataQID": "Q111370017",
       "title": "200",
       "year": 1975,
@@ -337516,6 +337561,21 @@
       "status": "ingested",
       "discovered_at": "2026-12-21T11:21:39Z",
       "ingested_at": "2026-12-21T11:27:11Z"
+    },
+    {
+      "iaid": "coca-cola-hilltop-commercial-1971",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Coca-Cola Hilltop Commercial (1971)",
+      "year": 1971,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-29T11:56:28Z",
+      "ingested_at": "2026-12-29T11:57:11Z"
     },
     {
       "iaid": "0512_That_Junior_Miss_Spirit_03_01_00_05",
@@ -1060242,6 +1060302,17 @@
       "discovered_at": "2026-06-01T03:38:14Z"
     },
     {
+      "wikidataQID": "Q5043778",
+      "title": "Carnal Madness",
+      "year": 1975,
+      "iaid": "delinquent-schoolgirls-hd-1080p",
+      "imdbID": "tt0087132",
+      "pdFlagged": false,
+      "rightsConfidence": "low",
+      "status": "new",
+      "discovered_at": "2026-12-30T11:14:25Z"
+    },
+    {
       "wikidataQID": "Q5299653",
       "title": "Double Agent 73",
       "year": 1974,
@@ -1068974,66 +1069045,6 @@
       "rightsConfidence": "low",
       "status": "new",
       "discovered_at": "2026-06-01T03:38:14Z"
-    },
-    {
-      "iaid": "coca-cola-hilltop-commercial-1971",
-      "imdbID": null,
-      "wikidataQID": null,
-      "title": "Coca-Cola Hilltop Commercial (1971)",
-      "year": 1971,
-      "source": "commercials",
-      "archiveCollection": "aw_commercials",
-      "contentTypeHint": "commercial",
-      "pdFlagged": true,
-      "rightsConfidence": "high",
-      "status": "ingested",
-      "discovered_at": "2026-12-29T11:56:28Z",
-      "ingested_at": "2026-12-29T11:57:11Z"
-    },
-    {
-      "iaid": "toys-r-us-time-of-year-1976-commercial",
-      "imdbID": null,
-      "wikidataQID": null,
-      "title": "Toys R Us Time of Year 1976 Holiday Commercial",
-      "year": 1976,
-      "source": "commercials",
-      "archiveCollection": "aw_commercials",
-      "contentTypeHint": "commercial",
-      "pdFlagged": true,
-      "rightsConfidence": "high",
-      "status": "ingested",
-      "discovered_at": "2026-12-29T11:56:28Z",
-      "ingested_at": "2026-12-29T11:57:11Z"
-    },
-    {
-      "iaid": "roseanne-commercial-1988-replace-version",
-      "imdbID": null,
-      "wikidataQID": null,
-      "title": "Roseanne Commercial (1988) (Replace Version)",
-      "year": 1988,
-      "source": "commercials",
-      "archiveCollection": "aw_commercials",
-      "contentTypeHint": "commercial",
-      "pdFlagged": true,
-      "rightsConfidence": "high",
-      "status": "ingested",
-      "discovered_at": "2026-12-29T11:56:28Z",
-      "ingested_at": "2026-12-29T11:57:11Z"
-    },
-    {
-      "iaid": "1990-04-21-cartoon-all-stars-to-the-rescue",
-      "imdbID": null,
-      "wikidataQID": null,
-      "title": "1990 04 21 Cartoon All Stars To The Rescue",
-      "year": 1990,
-      "source": "commercials",
-      "archiveCollection": "aw_commercials",
-      "contentTypeHint": "commercial",
-      "pdFlagged": true,
-      "rightsConfidence": "high",
-      "status": "ingested",
-      "discovered_at": "2026-12-29T11:56:28Z",
-      "ingested_at": "2026-12-29T11:57:11Z"
     }
   ]
 }
