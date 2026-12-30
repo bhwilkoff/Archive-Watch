@@ -1,0 +1,294 @@
+{
+ "version": 1,
+ "app": {
+  "web": {
+   "network": true,
+   "views": "/#/{view}",
+   "block": [
+    "*apple-cloudkit*"
+   ]
+  }
+ },
+ "fixture": {
+  "version": 1,
+  "now": "2026-06-15T19:00:00-06:00"
+ },
+ "never_says": [
+  "Something went wrong",
+  "Couldn't load",
+  "couldn’t load",
+  "NO SUCH SCREEN"
+ ],
+ "routes": {
+  "view home": {
+   "web": {
+    "open": "/"
+   },
+   "expect": "TONIGHT"
+  },
+  "view browse": {
+   "web": {},
+   "expect": "All genres"
+  },
+  "view search": {
+   "web": {},
+   "expect": "Search Or browse Films"
+  },
+  "view library": {
+   "web": {},
+   "expect": "Continue Watching Nothing in progress"
+  },
+  "view playlist": {
+   "web": {
+    "open": "/#/playlist/x"
+   },
+   "expect": "Continue Watching Nothing in progress",
+   "same_as": "view library"
+  },
+  "view channels": {
+   "web": {},
+   "expect": "Create Channel"
+  },
+  "view surprise": {
+   "web": {},
+   "expect": "Surprise Me .*Re-roll"
+  },
+  "view collections": {
+   "web": {},
+   "expect": "Expressionistic crime dramas"
+  },
+  "view collection": {
+   "web": {
+    "open": "/#/collection/Film_Noir"
+   },
+   "expect": "Film Noir"
+  },
+  "view item": {
+   "web": {
+    "open": "/#/item/Impact_1949"
+   },
+   "expect": "(Play|Watch).*(1949|Impact)"
+  },
+  "view series": {
+   "web": {
+    "open": "/#/series/the-addams-family-1964"
+   },
+   "expect": "Addams Family"
+  },
+  "view details": {
+   "web": {
+    "open": "/#/details/x"
+   },
+   "expect": "Open it on archive.org"
+  },
+  "view list": {
+   "web": {
+    "open": "/#/list/x"
+   },
+   "expect": "shared playlist could not be read"
+  },
+  "view cartoons": {
+   "web": {},
+   "expect": "Cartoon Mode"
+  },
+  "view together": {
+   "web": {},
+   "expect": "Watch Together ROOM CODE"
+  },
+  "view about": {
+   "web": {},
+   "expect": "A cinematheque for the Internet Archive"
+  },
+  "view feeds": {
+   "web": {},
+   "expect": "IPTV"
+  },
+  "page 404.html": {
+   "web": {},
+   "expect": "TONIGHT",
+   "same_as": "view home"
+  },
+  "page cast": {
+   "web": {},
+   "expect": "Internet Archive"
+  },
+  "page curate": {
+   "web": {},
+   "expect": "Help build the world.s best public-domain"
+  },
+  "page curate/whats-new.html": {
+   "web": {},
+   "expect": "CURATION TICKER"
+  },
+  "page delete-account.html": {
+   "web": {},
+   "expect": "Delete Your Account and Data"
+  },
+  "page privacy.html": {
+   "web": {},
+   "expect": "Privacy Policy Last updated"
+  },
+  "page report.html": {
+   "web": {},
+   "expect": "Something wrong with this film"
+  },
+  "page roku-legacy": {
+   "web": {},
+   "expect": "older Roku"
+  },
+  "page support.html": {
+   "web": {},
+   "expect": "Archive Watch plays the Internet Archive"
+  },
+  "page takedown.html": {
+   "web": {},
+   "expect": "Removal Requests"
+  },
+  "page terms.html": {
+   "web": {},
+   "expect": "Terms of Use Last updated"
+  }
+ },
+ "cannot": {},
+ "owed": [
+  "ActivitySheet",
+  "AddToPlaylistSheet",
+  "AppRoot",
+  "AppSheet",
+  "ArrangeChannelsSheet",
+  "BrowseScreen",
+  "BrowseView",
+  "CaptionDiagnosticsView",
+  "CartoonScreen",
+  "CartoonView",
+  "CastSheet",
+  "ChannelPlayer",
+  "ChannelScheduleView",
+  "ChannelWindowPlayer",
+  "ChannelWindowPlayer, popover",
+  "ChannelsScreen",
+  "ChannelsView",
+  "ClipBrowserSheet",
+  "ClipStudioScreen",
+  "ClipStudioView",
+  "CollectionCardsScreen",
+  "CollectionGridScreen",
+  "CollectionGridView",
+  "CollectionsScreen",
+  "CollectionsView",
+  "ContentProvider",
+  "ContinueWatchingWidget",
+  "CreateChannelSheet",
+  "DetailScreen",
+  "DetailView",
+  "DownloadSheet",
+  "EpisodePlayer",
+  "EpisodePlayerContainer",
+  "EpisodePlayerScreen",
+  "ExportSettingsSheet",
+  "FavoritesView",
+  "FavoritesWidget",
+  "FilterList",
+  "FilterPanel",
+  "FilterSheet",
+  "FilteredGridScreen",
+  "FilteredGridView",
+  "FullTextReader",
+  "GetSubtitlesSheet",
+  "GetSubtitlesView",
+  "GoLiveSheet",
+  "GoLiveTV",
+  "GridView",
+  "HomeScreen",
+  "HomeView",
+  "JoinRoomSheet",
+  "JoinRoomSheet_iOS",
+  "JoinRoomTV",
+  "KidsGroupView",
+  "KidsModeView",
+  "LibraryScreen",
+  "LibraryView",
+  "LoadErrorView",
+  "MainScene",
+  "MarkClipView",
+  "PartyPlayView",
+  "PartyView",
+  "PersonScreen",
+  "PhonePlayerOptionsSheet",
+  "PickOfDayWidget",
+  "PlayerScreen",
+  "PlayerView",
+  "PlayerWindow",
+  "PlaylistDetailView",
+  "PlaylistPlayerContainer",
+  "PlaylistScreen",
+  "PosterZoomView",
+  "ProjectEditorView",
+  "PublicDomainView",
+  "PublishSheet",
+  "PublishingSettingsView",
+  "RootView",
+  "ScreensaverHomeView",
+  "ScreensaverView",
+  "SearchScreen",
+  "SearchView",
+  "SeriesDetailScreen",
+  "SeriesDetailView",
+  "SeriesScreen",
+  "SettingsScreen",
+  "SettingsView",
+  "SharePlayStarter",
+  "ShareSheet",
+  "SharedListScreen",
+  "SharedListView",
+  "StudioControlsSheet",
+  "StudioMixerTV",
+  "StudioPanel",
+  "StudioPlayerContainer",
+  "StudioRescheduleSheet",
+  "StudioSaveSetupSheet",
+  "StudioSceneBar, popover",
+  "StudioScheduleSheet",
+  "StudioScreenSource, Window",
+  "StudioWindowView",
+  "SupercutSheet",
+  "SurfPlayer",
+  "SurpriseControl",
+  "SurpriseScreen",
+  "SurpriseView",
+  "SurpriseWidget",
+  "TVBrowseView",
+  "TVShowsView",
+  "TvBrowseScreen",
+  "TvCartoonScreen",
+  "TvCollectionsScreen",
+  "TvDetailScreen",
+  "TvFilterPanel",
+  "TvHomeScreen",
+  "TvJoinRoomScreen",
+  "TvLibraryScreen",
+  "TvPartyScreen",
+  "TvPlayerOptionsPanel",
+  "TvRailButton",
+  "TvSearchScreen",
+  "TvSeriesScreen",
+  "TvSharedListScreen",
+  "TvSurpriseScreen",
+  "VersionPickerView",
+  "VersionSheet",
+  "VoiceoverPanel",
+  "WallScreen",
+  "dialog channelnew",
+  "dialog channelorder",
+  "dialog player",
+  "dialog playlistmenu",
+  "dialog sharemenu",
+  "dialog tmdbAtWidth in watch.js",
+  "dialog tmdbAtWidth in watch.js, 2",
+  "dialog tmdbAtWidth in watch.js, 3",
+  "dialog tmdbAtWidth in watch.js, 4",
+  "dialog tmdbAtWidth in watch.js, 5",
+  "dialog tmdbAtWidth in watch.js, 6",
+  "dialog versionmenu"
+ ]
+}
