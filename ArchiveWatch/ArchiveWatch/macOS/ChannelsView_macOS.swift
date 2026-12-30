@@ -548,7 +548,7 @@ private struct ArrowKeyMonitor: NSViewRepresentable {
 
 // MARK: - Create a channel (native macOS Form sheet)
 
-private struct CreateChannelSheet: View {
+struct CreateChannelSheet: View {
     let onCreate: (String) -> Void
     @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss
@@ -649,7 +649,7 @@ private struct CreateChannelSheet: View {
 
 // MARK: - Arrange channels (macOS-DESIGN B8, a list you drag)
 
-private struct ArrangeChannelsSheet: View {
+struct ArrangeChannelsSheet: View {
     @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss
     @State private var rows: [GuideChannel]

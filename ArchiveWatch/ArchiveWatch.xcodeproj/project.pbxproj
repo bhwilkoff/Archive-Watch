@@ -592,7 +592,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = app.archivewatch.tvos;
+				PRODUCT_BUNDLE_IDENTIFIER = "app.archivewatch.tvos$(APP_ID_SUFFIX)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -629,7 +629,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = app.archivewatch.tvos;
+				PRODUCT_BUNDLE_IDENTIFIER = "app.archivewatch.tvos$(APP_ID_SUFFIX)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -658,7 +658,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = app.archivewatch.tvos.topshelf;
+				PRODUCT_BUNDLE_IDENTIFIER = "app.archivewatch.tvos$(APP_ID_SUFFIX).topshelf";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = appletvos;
 				SKIP_INSTALL = YES;
@@ -685,7 +685,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = app.archivewatch.tvos.topshelf;
+				PRODUCT_BUNDLE_IDENTIFIER = "app.archivewatch.tvos$(APP_ID_SUFFIX).topshelf";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = appletvos;
 				SKIP_INSTALL = YES;
@@ -719,7 +719,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = "$(MARKETING_VERSION)";
-				PRODUCT_BUNDLE_IDENTIFIER = app.archivewatch.tvos.widgets;
+				PRODUCT_BUNDLE_IDENTIFIER = "app.archivewatch.tvos$(APP_ID_SUFFIX).widgets";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				SKIP_INSTALL = YES;
@@ -751,7 +751,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = "$(MARKETING_VERSION)";
-				PRODUCT_BUNDLE_IDENTIFIER = app.archivewatch.tvos.widgets;
+				PRODUCT_BUNDLE_IDENTIFIER = "app.archivewatch.tvos$(APP_ID_SUFFIX).widgets";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				SKIP_INSTALL = YES;
@@ -784,7 +784,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				PRODUCT_BUNDLE_IDENTIFIER = app.archivewatch.tvos;
+				PRODUCT_BUNDLE_IDENTIFIER = "app.archivewatch.tvos$(APP_ID_SUFFIX)";
 				PRODUCT_NAME = "Archive Watch";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = macosx;
@@ -819,7 +819,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				PRODUCT_BUNDLE_IDENTIFIER = app.archivewatch.tvos;
+				PRODUCT_BUNDLE_IDENTIFIER = "app.archivewatch.tvos$(APP_ID_SUFFIX)";
 				PRODUCT_NAME = "Archive Watch";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = macosx;
@@ -843,7 +843,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MARKETING_VERSION = "$(MARKETING_VERSION)";
-				PRODUCT_BUNDLE_IDENTIFIER = app.archivewatch.tvos.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = "app.archivewatch.tvos$(APP_ID_SUFFIX).uitests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -863,7 +863,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MARKETING_VERSION = "$(MARKETING_VERSION)";
-				PRODUCT_BUNDLE_IDENTIFIER = app.archivewatch.tvos.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = "app.archivewatch.tvos$(APP_ID_SUFFIX).uitests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

@@ -66,7 +66,7 @@ struct ContentView: View {
     }
 }
 
-private struct LoadErrorView: View {
+struct LoadErrorView: View {
     let message: String
     var body: some View {
         VStack(spacing: 16) {

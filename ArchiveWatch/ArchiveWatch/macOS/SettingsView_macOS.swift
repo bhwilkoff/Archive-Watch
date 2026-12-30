@@ -154,7 +154,7 @@ struct SettingsView: View {
 
 // archive.org IAS3 ("S3-like") keys for publishing finished edits (Creation Studio #7).
 // Stored in the login Keychain via IAS3Keychain — never UserDefaults/iCloud.
-private struct PublishingSettingsView: View {
+struct PublishingSettingsView: View {
     @State private var access = ""
     @State private var secret = ""
     @State private var saved = false

@@ -352,7 +352,7 @@ private struct OnNowList: View {
 // next channel — shows on tune-in and with the player's own controls on a tap,
 // then fades. Changing channel joins that channel's program where it is now.
 
-private struct SurfPlayer: View {
+struct SurfPlayer: View {
     let channels: [GuideChannel]
     /// The channel on screen, by ID: the guide can rebuild while the player
     /// is up (a new catalog, a channel created or deleted), and a position in
@@ -915,7 +915,7 @@ struct ChannelScheduleView: View {
 
 // MARK: - Create channel (native Form)
 
-private struct CreateChannelSheet: View {
+struct CreateChannelSheet: View {
     let onCreate: (String) -> Void
     @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss
@@ -1002,7 +1002,7 @@ private struct CreateChannelSheet: View {
 /// Every channel in the guide's order, always in edit mode: drag to move,
 /// delete a channel of your own. The order is saved whole when the sheet
 /// closes, so a channel that arrives later (a new preset) joins at the end.
-private struct ArrangeChannelsSheet: View {
+struct ArrangeChannelsSheet: View {
     @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss
     @State private var rows: [GuideChannel]

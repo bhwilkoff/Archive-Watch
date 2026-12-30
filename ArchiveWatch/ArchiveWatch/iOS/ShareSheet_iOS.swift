@@ -46,7 +46,7 @@ private struct ShareSheetPresenter: ViewModifier {
     }
 }
 
-private struct ActivitySheet: UIViewControllerRepresentable {
+struct ActivitySheet: UIViewControllerRepresentable {
     let url: URL
 
     func makeUIViewController(context: Context) -> UIActivityViewController {

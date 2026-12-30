@@ -18,6 +18,19 @@
    "id": "com.archivewatch.app.shots",
    "build": "assembleGoogleShots",
    "gallery": "app.archivewatch.android.shots.GalleryActivity"
+  },
+  "apple": {
+   "project": "ArchiveWatch/ArchiveWatch.xcodeproj",
+   "scheme": "ArchiveWatch",
+   "id": "app.archivewatch.tvos",
+   "never_built": [
+    "archivewatch-pulse.benwilkoff.workers.dev"
+   ],
+   "env": {
+    "AW_MUTE": "1",
+    "AW_NO_SYNC": "1",
+    "AW_NO_RESUME": "1"
+   }
   }
  },
  "fixture": {
@@ -475,6 +488,10 @@
    "android": {
     "gallery": "PlayerScreen",
     "expect": "Impact"
+   },
+   "tvos": {
+    "gallery": "PlayerScreen",
+    "expect": "Impact"
    }
   },
   "MainScene": {
@@ -706,100 +723,673 @@
     "expect": "Archive Watch|Continue Watching|Popular"
    },
    "same_as": "TvHomeScreen"
+  },
+  "HomeView": {
+   "ios": {
+    "door": {
+     "AW_START_TAB": "home"
+    },
+    "expect": "Home|Continue Watching|Popular"
+   },
+   "mac": {
+    "door": {
+     "AW_START_TAB": "home"
+    },
+    "expect": "Home|Continue Watching|Popular"
+   },
+   "tvos": {
+    "door": {
+     "AW_START_TAB": "home"
+    },
+    "expect": "Home|Continue Watching|Popular"
+   }
+  },
+  "ChannelsView": {
+   "ios": {
+    "door": {
+     "AW_START_TAB": "channels"
+    },
+    "expect": "Drama Theater"
+   },
+   "mac": {
+    "door": {
+     "AW_START_TAB": "channels"
+    },
+    "expect": "Drama Theater"
+   },
+   "tvos": {
+    "door": {
+     "AW_START_TAB": "channels"
+    },
+    "expect": "Drama Theater"
+   }
+  },
+  "SearchView": {
+   "ios": {
+    "door": {
+     "AW_START_TAB": "search"
+    },
+    "expect": "Search"
+   },
+   "mac": {
+    "door": {
+     "AW_START_TAB": "search"
+    },
+    "expect": "Search"
+   },
+   "tvos": {
+    "door": {
+     "AW_START_TAB": "search"
+    },
+    "expect": "Search"
+   }
+  },
+  "DetailView": {
+   "ios": {
+    "door": {
+     "AW_START_ITEM": "Impact_1949"
+    },
+    "expect": "Impact"
+   },
+   "mac": {
+    "door": {
+     "AW_START_ITEM": "Impact_1949"
+    },
+    "expect": "Impact"
+   },
+   "tvos": {
+    "door": {
+     "AW_START_ITEM": "Impact_1949"
+    },
+    "expect": "Impact"
+   }
+  },
+  "SeriesDetailView": {
+   "ios": {
+    "door": {
+     "AW_START_ITEM": "series:the-addams-family-1964"
+    },
+    "expect": "The Addams Family"
+   },
+   "mac": {
+    "door": {
+     "AW_START_ITEM": "series:the-addams-family-1964"
+    },
+    "expect": "The Addams Family"
+   },
+   "tvos": {
+    "door": {
+     "AW_START_ITEM": "series:the-addams-family-1964"
+    },
+    "expect": "The Addams Family"
+   }
+  },
+  "BrowseView": {
+   "ios": {
+    "door": {
+     "AW_START_TAB": "browse"
+    },
+    "expect": "Browse"
+   },
+   "tvos": {
+    "door": {
+     "AW_START_TAB": "browse"
+    },
+    "expect": "Browse|Filters"
+   },
+   "mac": {
+    "door": {
+     "AW_START_TAB": "movies"
+    },
+    "expect": "Movies"
+   }
+  },
+  "LibraryView": {
+   "ios": {
+    "door": {
+     "AW_START_TAB": "library"
+    },
+    "expect": "Library"
+   },
+   "mac": {
+    "door": {
+     "AW_START_TAB": "library"
+    },
+    "expect": "Library"
+   }
+  },
+  "SettingsView": {
+   "ios": {
+    "door": {
+     "AW_OPEN_SETTINGS": "1"
+    },
+    "expect": "Settings"
+   },
+   "tvos": {
+    "door": {
+     "AW_START_TAB": "settings"
+    },
+    "expect": "Settings"
+   },
+   "mac": {
+    "gallery": "SettingsView",
+    "expect": "Settings|Sync"
+   }
+  },
+  "ActivitySheet": {
+   "ios": {
+    "gallery": "ActivitySheet",
+    "expect": "Copy"
+   }
+  },
+  "AddToPlaylistSheet": {
+   "ios": {
+    "gallery": "AddToPlaylistSheet",
+    "expect": "Playlist"
+   },
+   "tvos": {
+    "gallery": "AddToPlaylistSheet",
+    "expect": "Playlist"
+   },
+   "mac": {
+    "gallery": "AddToPlaylistSheet",
+    "expect": "Playlist"
+   }
+  },
+  "ArrangeChannelsSheet": {
+   "ios": {
+    "gallery": "ArrangeChannelsSheet",
+    "expect": "Drama Theater"
+   },
+   "mac": {
+    "gallery": "ArrangeChannelsSheet",
+    "expect": "Drama Theater"
+   }
+  },
+  "CaptionDiagnosticsView": {
+   "ios": {
+    "gallery": "CaptionDiagnosticsView",
+    "expect": "Caption"
+   },
+   "tvos": {
+    "door": {
+     "AW_CAPTION_DIAG": "1"
+    },
+    "expect": "Caption"
+   },
+   "mac": {
+    "gallery": "CaptionDiagnosticsView",
+    "expect": "Caption"
+   }
+  },
+  "CartoonView": {
+   "ios": {
+    "gallery": "CartoonView",
+    "expect": "Cartoon"
+   },
+   "mac": {
+    "gallery": "CartoonView",
+    "expect": "Cartoon"
+   }
+  },
+  "CastSheet": {
+   "ios": {
+    "gallery": "CastSheet",
+    "expect": "AirPlay|Cast"
+   }
+  },
+  "CollectionGridView": {
+   "ios": {
+    "gallery": "CollectionGridView",
+    "expect": "Film Noir"
+   }
+  },
+  "CreateChannelSheet": {
+   "ios": {
+    "gallery": "CreateChannelSheet",
+    "expect": "Channel"
+   },
+   "tvos": {
+    "gallery": "CreateChannelSheet",
+    "expect": "Channel"
+   },
+   "mac": {
+    "gallery": "CreateChannelSheet",
+    "expect": "Channel"
+   }
+  },
+  "DownloadSheet": {
+   "ios": {
+    "gallery": "DownloadSheet",
+    "expect": "Download"
+   }
+  },
+  "EpisodePlayerContainer": {
+   "ios": {
+    "gallery": "EpisodePlayerContainer",
+    "expect": "Addams"
+   }
+  },
+  "FilterList": {
+   "ios": {
+    "gallery": "FilterList",
+    "expect": "Decade"
+   }
+  },
+  "FilteredGridView": {
+   "ios": {
+    "gallery": "FilteredGridView",
+    "expect": "1940s"
+   },
+   "mac": {
+    "gallery": "FilteredGridView",
+    "expect": "1940s"
+   }
+  },
+  "GetSubtitlesView": {
+   "ios": {
+    "gallery": "GetSubtitlesView",
+    "expect": "Subtitles"
+   },
+   "tvos": {
+    "gallery": "GetSubtitlesView",
+    "expect": "Subtitles"
+   },
+   "mac": {
+    "gallery": "GetSubtitlesView",
+    "expect": "Subtitles"
+   }
+  },
+  "GoLiveSheet": {
+   "ios": {
+    "gallery": "GoLiveSheet",
+    "expect": "YouTube"
+   }
+  },
+  "JoinRoomSheet_iOS": {
+   "ios": {
+    "gallery": "JoinRoomSheet_iOS",
+    "expect": "code"
+   }
+  },
+  "PlayerView": {
+   "ios": {
+    "gallery": "PlayerView",
+    "expect": "Impact"
+   }
+  },
+  "PlaylistDetailView": {
+   "ios": {
+    "gallery": "PlaylistDetailView",
+    "expect": "Saturday matinee"
+   },
+   "tvos": {
+    "gallery": "PlaylistDetailView",
+    "expect": "Saturday matinee"
+   }
+  },
+  "PlaylistPlayerContainer": {
+   "ios": {
+    "gallery": "PlaylistPlayerContainer",
+    "expect": "Impact"
+   }
+  },
+  "PublicDomainView": {
+   "ios": {
+    "gallery": "PublicDomainView",
+    "expect": "Public Domain"
+   },
+   "tvos": {
+    "gallery": "PublicDomainView",
+    "expect": "Public Domain"
+   },
+   "mac": {
+    "gallery": "PublicDomainView",
+    "expect": "Public Domain"
+   }
+  },
+  "SharedListView": {
+   "ios": {
+    "gallery": "SharedListView",
+    "expect": "Saturday matinee"
+   },
+   "tvos": {
+    "gallery": "SharedListView",
+    "expect": "Saturday matinee"
+   },
+   "mac": {
+    "gallery": "SharedListView",
+    "expect": "Saturday matinee"
+   }
+  },
+  "StudioControlsSheet": {
+   "ios": {
+    "gallery": "StudioControlsSheet",
+    "expect": "Layout|Film"
+   }
+  },
+  "SurfPlayer": {
+   "ios": {
+    "gallery": "SurfPlayer",
+    "expect": "[A-Z]{3,}"
+   }
+  },
+  "SurpriseView": {
+   "ios": {
+    "gallery": "SurpriseView",
+    "expect": "Surprise"
+   },
+   "tvos": {
+    "door": {
+     "AW_START_TAB": "surprise"
+    },
+    "expect": "Surprise"
+   },
+   "mac": {
+    "door": {
+     "AW_START_TAB": "surprise"
+    },
+    "expect": "Surprise"
+   }
+  },
+  "TVShowsView": {
+   "tvos": {
+    "door": {
+     "AW_START_TAB": "tvShows"
+    },
+    "expect": "TV"
+   }
+  },
+  "CollectionsView": {
+   "tvos": {
+    "door": {
+     "AW_START_TAB": "collections"
+    },
+    "expect": "Collections"
+   }
+  },
+  "FavoritesView": {
+   "tvos": {
+    "door": {
+     "AW_START_TAB": "favorites"
+    },
+    "expect": "Favorites"
+   }
+  },
+  "KidsModeView": {
+   "tvos": {
+    "door": {
+     "AW_START_MODE": "kids"
+    },
+    "expect": "Cartoon|Popeye"
+   }
+  },
+  "PartyView": {
+   "tvos": {
+    "door": {
+     "AW_START_TAB": "party"
+    },
+    "expect": "Party"
+   }
+  },
+  "ScreensaverHomeView": {
+   "tvos": {
+    "door": {
+     "AW_START_TAB": "screensaver"
+    },
+    "expect": "Cover|Screensaver|Wall"
+   }
+  },
+  "ScreensaverView": {
+   "tvos": {
+    "door": {
+     "AW_START_MODE": "saver"
+    },
+    "expect": "[A-Z]{3,}"
+   },
+   "mac": {
+    "gallery": "ScreensaverView",
+    "expect": "[A-Z]{3,}"
+   }
+  },
+  "EpisodePlayerScreen": {
+   "tvos": {
+    "gallery": "EpisodePlayerScreen",
+    "expect": "Addams"
+   }
+  },
+  "FilterPanel": {
+   "tvos": {
+    "gallery": "FilterPanel",
+    "expect": "Decade"
+   }
+  },
+  "FullTextReader": {
+   "tvos": {
+    "gallery": "FullTextReader",
+    "expect": "Impact"
+   }
+  },
+  "GoLiveTV": {
+   "tvos": {
+    "gallery": "GoLiveTV",
+    "expect": "YouTube"
+   }
+  },
+  "JoinRoomTV": {
+   "tvos": {
+    "gallery": "JoinRoomTV",
+    "expect": "code"
+   }
+  },
+  "KidsGroupView": {
+   "tvos": {
+    "gallery": "KidsGroupView",
+    "expect": "Popeye"
+   }
+  },
+  "LoadErrorView": {
+   "tvos": {
+    "gallery": "LoadErrorView",
+    "expect": "catalog"
+   }
+  },
+  "PosterZoomView": {
+   "tvos": {
+    "gallery": "PosterZoomView",
+    "expect": "[A-Z]{3,}"
+   }
+  },
+  "ShareSheet": {
+   "tvos": {
+    "gallery": "ShareSheet",
+    "expect": "code|Share"
+   }
+  },
+  "StudioMixerTV": {
+   "tvos": {
+    "gallery": "StudioMixerTV",
+    "expect": "Film"
+   }
+  },
+  "VersionPickerView": {
+   "tvos": {
+    "gallery": "VersionPickerView",
+    "expect": "Version"
+   }
+  },
+  "TVBrowseView": {
+   "mac": {
+    "door": {
+     "AW_START_TAB": "tv"
+    },
+    "expect": "TV"
+   }
+  },
+  "ChannelPlayer": {
+   "mac": {
+    "gallery": "ChannelPlayer",
+    "expect": "Impact"
+   }
+  },
+  "ChannelWindowPlayer": {
+   "mac": {
+    "gallery": "ChannelWindowPlayer",
+    "expect": "Drama Theater"
+   }
+  },
+  "ClipBrowserSheet": {
+   "mac": {
+    "gallery": "ClipBrowserSheet",
+    "expect": "Clip|Titles"
+   }
+  },
+  "EpisodePlayer": {
+   "mac": {
+    "gallery": "EpisodePlayer",
+    "expect": "Addams"
+   }
+  },
+  "ExportSettingsSheet": {
+   "mac": {
+    "gallery": "ExportSettingsSheet",
+    "expect": "Export"
+   }
+  },
+  "GridView": {
+   "mac": {
+    "gallery": "GridView",
+    "expect": "Saturday matinee"
+   }
+  },
+  "JoinRoomSheet": {
+   "mac": {
+    "gallery": "JoinRoomSheet",
+    "expect": "code"
+   }
+  },
+  "MarkClipView": {
+   "mac": {
+    "gallery": "MarkClipView",
+    "expect": "Impact"
+   }
+  },
+  "PartyPlayView": {
+   "mac": {
+    "gallery": "PartyPlayView",
+    "expect": "Party"
+   }
+  },
+  "PlayerWindow": {
+   "mac": {
+    "gallery": "PlayerWindow",
+    "expect": "Impact"
+   }
+  },
+  "ProjectEditorView": {
+   "mac": {
+    "gallery": "ProjectEditorView",
+    "expect": "Clip|Export"
+   }
+  },
+  "PublishSheet": {
+   "mac": {
+    "gallery": "PublishSheet",
+    "expect": "Publish"
+   }
+  },
+  "PublishingSettingsView": {
+   "mac": {
+    "gallery": "PublishingSettingsView",
+    "expect": "Archive"
+   }
+  },
+  "StudioRescheduleSheet": {
+   "mac": {
+    "gallery": "StudioRescheduleSheet",
+    "expect": "Impact"
+   }
+  },
+  "StudioSaveSetupSheet": {
+   "mac": {
+    "gallery": "StudioSaveSetupSheet",
+    "expect": "Movie night"
+   }
+  },
+  "StudioScheduleSheet": {
+   "mac": {
+    "gallery": "StudioScheduleSheet",
+    "expect": "Impact"
+   }
+  },
+  "StudioWindowView": {
+   "mac": {
+    "gallery": "StudioWindowView",
+    "expect": "Studio|Go Live"
+   }
+  },
+  "SupercutSheet": {
+   "mac": {
+    "gallery": "SupercutSheet",
+    "expect": "Find|Supercut"
+   }
+  },
+  "VoiceoverPanel": {
+   "mac": {
+    "gallery": "VoiceoverPanel",
+    "expect": "Microphone|Voiceover"
+   }
+  },
+  "RootView": {
+   "ios": {
+    "door": {
+     "AW_START_TAB": "home"
+    },
+    "expect": "Home|Continue Watching|Popular"
+   },
+   "mac": {
+    "door": {
+     "AW_START_TAB": "home"
+    },
+    "expect": "Home|Continue Watching|Popular"
+   },
+   "same_as": "HomeView"
+  },
+  "ChannelScheduleView": {
+   "ios": {
+    "door": {
+     "AW_OPEN_SCHEDULE": "drama"
+    },
+    "expect": "Drama Theater"
+   }
+  },
+  "ClipStudioView": {
+   "ios": {
+    "gallery": "ClipStudioView",
+    "expect": "Clip"
+   }
   }
  },
  "cannot": {
   "android:ContinueWatchingWidget": "drawn by the launcher, not the app; a person has to place it on the home screen",
   "android:PickOfDayWidget": "drawn by the launcher, not the app; a person has to place it on the home screen",
-  "android:SurpriseWidget": "drawn by the launcher, not the app; a person has to place it on the home screen"
+  "android:SurpriseWidget": "drawn by the launcher, not the app; a person has to place it on the home screen",
+  "ios:ContinueWatchingWidget": "drawn by the system's widget host, not the app; a person has to place it",
+  "ios:FavoritesWidget": "drawn by the system's widget host, not the app; a person has to place it",
+  "ios:PickOfDayWidget": "drawn by the system's widget host, not the app; a person has to place it",
+  "ios:SurpriseWidget": "drawn by the system's widget host, not the app; a person has to place it",
+  "mac:ContinueWatchingWidget": "drawn by the system's widget host, not the app; a person has to place it",
+  "mac:FavoritesWidget": "drawn by the system's widget host, not the app; a person has to place it",
+  "mac:PickOfDayWidget": "drawn by the system's widget host, not the app; a person has to place it",
+  "mac:SurpriseWidget": "drawn by the system's widget host, not the app; a person has to place it",
+  "ios:SurpriseControl": "a Control Center button the system draws; a person has to add it",
+  "tvos:ContentProvider": "the Top Shelf extension; the Apple TV home screen draws it, not the app",
+  "ios:SharePlayStarter": "the system's own SharePlay sheet, which appears only with FaceTime",
+  "mac:StudioScreenSource, Window": "not a screen: a list entry naming another app's window"
  },
  "owed": [
-  "ActivitySheet",
-  "AddToPlaylistSheet",
-  "ArrangeChannelsSheet",
-  "BrowseView",
-  "CaptionDiagnosticsView",
-  "CartoonView",
-  "CastSheet",
-  "ChannelPlayer",
-  "ChannelScheduleView",
-  "ChannelWindowPlayer",
   "ChannelWindowPlayer, popover",
-  "ChannelsView",
-  "ClipBrowserSheet",
-  "ClipStudioView",
-  "CollectionGridView",
-  "CollectionsView",
-  "ContentProvider",
-  "ios:ContinueWatchingWidget",
-  "mac:ContinueWatchingWidget",
-  "CreateChannelSheet",
-  "DetailView",
-  "DownloadSheet",
-  "EpisodePlayer",
-  "EpisodePlayerContainer",
-  "EpisodePlayerScreen",
-  "ExportSettingsSheet",
-  "FavoritesView",
-  "FavoritesWidget",
-  "FilterList",
-  "FilterPanel",
-  "FilteredGridView",
-  "FullTextReader",
-  "GetSubtitlesView",
-  "GoLiveSheet",
-  "GoLiveTV",
-  "GridView",
-  "HomeView",
-  "JoinRoomSheet",
-  "JoinRoomSheet_iOS",
-  "JoinRoomTV",
-  "KidsGroupView",
-  "KidsModeView",
-  "LibraryView",
-  "LoadErrorView",
-  "MarkClipView",
-  "PartyPlayView",
-  "PartyView",
-  "ios:PickOfDayWidget",
-  "mac:PickOfDayWidget",
-  "tvos:PlayerScreen",
-  "PlayerView",
-  "PlayerWindow",
-  "PlaylistDetailView",
-  "PlaylistPlayerContainer",
-  "PosterZoomView",
-  "ProjectEditorView",
-  "PublicDomainView",
-  "PublishSheet",
-  "PublishingSettingsView",
-  "RootView",
-  "ScreensaverHomeView",
-  "ScreensaverView",
-  "SearchView",
-  "SeriesDetailView",
-  "SettingsView",
-  "SharePlayStarter",
-  "ShareSheet",
-  "SharedListView",
-  "StudioControlsSheet",
-  "StudioMixerTV",
   "StudioPlayerContainer",
-  "StudioRescheduleSheet",
-  "StudioSaveSetupSheet",
-  "StudioSceneBar, popover",
-  "StudioScheduleSheet",
-  "StudioScreenSource, Window",
-  "StudioWindowView",
-  "SupercutSheet",
-  "SurfPlayer",
-  "SurpriseControl",
-  "SurpriseView",
-  "ios:SurpriseWidget",
-  "mac:SurpriseWidget",
-  "TVBrowseView",
-  "TVShowsView",
-  "VersionPickerView",
-  "VoiceoverPanel"
+  "StudioSceneBar, popover"
  ]
 }

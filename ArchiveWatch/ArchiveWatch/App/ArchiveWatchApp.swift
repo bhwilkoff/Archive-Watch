@@ -33,6 +33,7 @@ struct ArchiveWatchApp: App {
                 BareAudioProbe(url: u)
             } else {
                 ContentView()
+                    .shotsGallery()
                     .modifier(LibraryStoreWarning())
                     .environment(store)
                     .environment(router)
@@ -68,12 +69,17 @@ struct ArchiveWatchApp: App {
         // use @Attribute(.unique) and non-optional fields, both unsupported by
         // CloudKit mirroring. We sync manually instead (CloudKitSyncService +
         // CKRecord), so the automatic mirror must be explicitly off.
+        #if SHOTS
+        return LibraryStore.open(schema, [ModelConfiguration(schema: schema, isStoredInMemoryOnly: true,
+                                                            cloudKitDatabase: .none)])
+        #else
         return LibraryStore.open(schema, [
             ModelConfiguration(schema: schema,
                                groupContainer: .identifier(TopShelfSnapshot.appGroup),
                                cloudKitDatabase: .none),
             ModelConfiguration(schema: schema, cloudKitDatabase: .none),
         ])
+        #endif
     }
 }
 

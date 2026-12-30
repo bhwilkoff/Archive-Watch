@@ -209,7 +209,7 @@ private struct KidsTile: View {
 
 // MARK: - A group's cartoons as a big-tile grid
 
-private struct KidsGroupView: View {
+struct KidsGroupView: View {
     let group: KidsGroup
     let onPlay: ([Catalog.Item]) -> Void
     @FocusState private var firstFocused: Bool

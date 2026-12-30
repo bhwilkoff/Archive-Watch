@@ -18,7 +18,8 @@ def floors(text):
         body = m.group(1)
         bid = re.search(r"PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);", body)
         tgt = re.search(r"IPHONEOS_DEPLOYMENT_TARGET = ([0-9.]+);", body)
-        if bid and tgt and bid.group(1).strip('"') in IOS_BUNDLES:
+        # APP_ID_SUFFIX is empty everywhere but the capture build (tools/shots.json).
+        if bid and tgt and bid.group(1).strip('"').replace("$(APP_ID_SUFFIX)", "") in IOS_BUNDLES:
             out.append(float(tgt.group(1)))
     return out
 

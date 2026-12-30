@@ -795,7 +795,7 @@ private struct WatchTogetherLanding: View {
 /// The code entry (§11.8). Four characters, normalized as they are typed, so
 /// a host reading "oh" and a guest typing O never diverge — the mapping is
 /// `StudioRoom.normalize`, the same function the Worker runs (§8.29).
-private struct JoinRoomSheet: View {
+struct JoinRoomSheet: View {
     @Environment(\.dismiss) private var dismiss
     /// Returns the reason the room cannot be joined here, or nil once joined.
     let onJoin: (String, String) -> String?

@@ -689,7 +689,7 @@ private struct ChannelUnavailable: View {
 
 // MARK: - #1b user channels: create sheet
 
-private struct CreateChannelSheet: View {
+struct CreateChannelSheet: View {
     let onCreate: (String) -> Void
     @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss

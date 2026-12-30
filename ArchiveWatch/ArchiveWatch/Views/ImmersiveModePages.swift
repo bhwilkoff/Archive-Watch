@@ -152,7 +152,7 @@ private struct ModePreviewRow: View {
 }
 
 /// Full-screen, high-resolution view of a single poster (#zoom). Menu / select exits.
-private struct PosterZoomView: View {
+struct PosterZoomView: View {
     let item: Catalog.Item
     @Environment(\.dismiss) private var dismiss
     @FocusState private var focused: Bool

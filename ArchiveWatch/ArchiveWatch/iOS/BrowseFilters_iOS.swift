@@ -102,7 +102,7 @@ private struct FilterInspector: ViewModifier {
 /// The facets, each opening its values in place. No NavigationStack: inside an
 /// inspector its bar and its pushed pages belong to the page underneath, so
 /// "Filters" and "Done" sat over Browse and a list opened behind the sheet.
-private struct FilterList: View {
+struct FilterList: View {
     @Binding var isPresented: Bool
     let facets: [CatalogFacet]
     @Binding var selection: CatalogFacets
