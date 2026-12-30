@@ -7093,6 +7093,30 @@
    "kind": "feature-film",
    "mediaId": null,
    "reviewer": "rq52"
+  },
+  {
+   "at": "2026-12-30T21:04:51.758331+00:00",
+   "id": "silent-the-four-musicians-of-bremen",
+   "title": "The Four Musicians of Bremen",
+   "slot": "double-bill",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5w33lndvr27",
+   "format": "video",
+   "kind": "animation",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-30T21:04:51.758331+00:00",
+   "id": "silent-the-four-musicians-of-bremen",
+   "title": "The Four Musicians of Bremen",
+   "slot": "double-bill",
+   "platform": "mastodon",
+   "url": "https://mastodon.social/@archivewatch/117877292353800580",
+   "format": "video",
+   "kind": "animation",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }
