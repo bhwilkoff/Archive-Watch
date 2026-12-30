@@ -154,8 +154,12 @@ jobs:
       # The Fire TV flavor has its own sources; a release was the first to compile them.
       - name: Unit tests, and the Fire TV flavor compiles
         working-directory: android
-        run: ./gradlew --no-daemon testGoogleDebugUnitTest compileAmazonDebugKotlin assembleGoogleShots
+        run: ./gradlew --no-daemon testGoogleDebugUnitTest compileAmazonDebugKotlin
       # The capture build (tools/shots.json). Kept a few days so a bench device can be photographed.
+      # Its own step: built beside the unit tests, it starved the streaming tests and one failed twice.
+      - name: The capture build compiles
+        working-directory: android
+        run: ./gradlew --no-daemon assembleGoogleShots
       - uses: actions/upload-artifact@v7
         with:
           name: android-shots-apk
