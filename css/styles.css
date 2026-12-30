@@ -110,11 +110,9 @@ code, kbd { font-family: var(--font-mono); font-size: 0.92em; }
 }
 
 .brand-mark {
-  width: 22px; height: 22px;
+  width: 40px; height: 24px;
   border-radius: 4px;
-  background:
-    linear-gradient(135deg, var(--color-accent) 0%, #FF8B5C 100%);
-  box-shadow: 0 0 0 2px #0A0A0A inset, 0 0 0 3px var(--color-accent);
+  background: url(../assets/app-icon/app-icon.png) center / cover;
   align-self: center;
 }
 .brand-name {
@@ -132,6 +130,17 @@ code, kbd { font-family: var(--font-mono); font-size: 0.92em; }
 }
 
 .topbar-actions { display: flex; gap: var(--space-2); }
+
+/* A phone has no room for the name and the buttons on one line. */
+@media (max-width: 720px) {
+  .topbar {
+    position: static; height: auto; flex-wrap: wrap;
+    gap: var(--space-3); padding: var(--space-3) var(--space-4);
+  }
+  .topbar-brand { flex-wrap: wrap; row-gap: 0; align-items: center; }
+  .topbar-actions { flex-wrap: wrap; }
+  .topbar .btn { white-space: nowrap; padding-inline: 11px; }
+}
 
 /* ----------------------------------------------------------------
    Buttons

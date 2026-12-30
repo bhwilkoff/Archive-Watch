@@ -3658,11 +3658,13 @@
       }
       const until = now.getTime() + 26 * 3600e3;
       this.guide = [];
+      let published = 0;
       for (const ch of guideChannels) {
         const slots = ch.playlist ? Scheduler.loop(ch.programs, now)
           : ch.user ? Scheduler.schedule(ch.id, ch.programs, now)
           : Scheduler.published(this.schedule, ch, anchor.getTime(), until);
         if (!slots.length) { if (ch.user) this.empty.push(ch); continue; }
+        if (!ch.user) published++;
         this.guide.push({ ch, slots });
         const row = document.createElement('div');
         row.className = 'epg-row';
@@ -3729,6 +3731,14 @@
         }
         row.append(rail, strip);
         host.append(row);
+      }
+      // The published file covers a few days. Past them (a copy kept from the
+      // last visit, a clock that is wrong) it was a ruler with nothing under it.
+      if (!published) {
+        this.schedule = null;
+        this.built = false;
+        showFailure($('channels-error'), 'The channel guide is out of date.', () => this.render());
+        if (!this.guide.length) { host.replaceChildren(); if (hint) hint.hidden = true; return; }
       }
       // The red now-line, then scroll the viewport to ~30 min before now.
       const nowX = (now.getTime() - anchor.getTime()) / 60e3 * PPM;

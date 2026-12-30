@@ -221,8 +221,8 @@
 @media (max-width: 720px) {
   .wn-list { grid-template-columns: 1fr; }
   .wn-actions {
+    grid-column: 1 / -1;
     position: static;
-    margin-top: 8px;
     justify-content: flex-end;
   }
 }

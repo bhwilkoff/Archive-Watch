@@ -940,12 +940,32 @@
 
   function cancelArrival() { arriving = false; }
 
+  /* A page opens at its top. The primary action is where a viewer arrives only
+   * when it shows from there: About opened halfway down, on Donate, with its
+   * heading off the screen. A room's Join waits for a code, so its keypad
+   * (installJoinPad) keeps the focus it took. */
+  function arrivalTarget(pool) {
+    return pool.find(function (el) {
+      return el.classList && el.classList.contains('btn-primary')
+        && !(typeof el.closest === 'function' && el.closest('.tv-joinpad')) && showsFromTop(el);
+    });
+  }
+  function showsFromTop(el) {
+    var box = scrollParent(el);
+    if (!box) return true;
+    var end = el.getBoundingClientRect().bottom - box.getBoundingClientRect().top + box.scrollTop;
+    return end <= box.clientHeight;
+  }
+  function arriveOn(el) {
+    var box = scrollParent(el);
+    el.focus({ preventScroll: true });
+    if (box) box.scrollTop = 0;
+  }
+
   function pursueArrival() {
     if (!arriving) return;
-    var primary = candidates().find(function (el) {
-      return el.classList && el.classList.contains('btn-primary');
-    });
-    if (primary) { cancelArrival(); focusEl(primary); return; }
+    var primary = arrivalTarget(candidates());
+    if (primary) { cancelArrival(); arriveOn(primary); return; }
     if (document.documentElement.dataset.catalog) {
       arriveReadyAt = arriveReadyAt || Date.now();
       if (Date.now() - arriveReadyAt > 6000) { cancelArrival(); return; }
@@ -974,10 +994,8 @@
         // app puts you on the thing you came to do. `.btn-primary` already
         // marks exactly one per surface: Play on a title, Re-roll on Surprise,
         // Marathon on Cartoons.
-        const primary = pool.find(function (el) {
-          return el.classList && el.classList.contains('btn-primary');
-        });
-        if (primary) { focusEl(primary); return; }
+        const primary = arrivalTarget(pool);
+        if (primary) { arriveOn(primary); return; }
         focusEl(pool.find(function (el) { return !isChrome(el); }) || pool[0]);
         return;
       }
