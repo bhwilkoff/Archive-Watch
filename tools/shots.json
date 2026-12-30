@@ -13,6 +13,11 @@
    "first": {
     "contentId": "selftest:mute"
    }
+  },
+  "android": {
+   "id": "com.archivewatch.app.shots",
+   "build": "assembleGoogleShots",
+   "gallery": "app.archivewatch.android.shots.GalleryActivity"
   }
  },
  "fixture": {
@@ -326,6 +331,12 @@
      "contentId": "go:home"
     },
     "expect": "Continue Watching|Popular"
+   },
+   "android": {
+    "door": {
+     "aw_start_tab": "home"
+    },
+    "expect": "Archive Watch|Continue Watching|Popular"
    }
   },
   "BrowseScreen": {
@@ -334,6 +345,12 @@
      "contentId": "go:movies"
     },
     "expect": "Sort: Popular"
+   },
+   "android": {
+    "door": {
+     "aw_start_tab": "browse"
+    },
+    "expect": "Browse"
    }
   },
   "ChannelsScreen": {
@@ -342,6 +359,12 @@
      "contentId": "go:channels"
     },
     "expect": "The big stories"
+   },
+   "android": {
+    "door": {
+     "aw_start_tab": "channels"
+    },
+    "expect": "Drama Theater"
    }
   },
   "CollectionCardsScreen": {
@@ -358,6 +381,12 @@
      "contentId": "go:cartoonmode"
     },
     "expect": "Cartoon Mode"
+   },
+   "android": {
+    "door": {
+     "aw_start_route": "collections"
+    },
+    "expect": "Collections"
    }
   },
   "DetailScreen": {
@@ -366,6 +395,12 @@
      "contentId": "Impact_1949"
     },
     "expect": "Brian Donlevy"
+   },
+   "android": {
+    "door": {
+     "aw_start_route": "item:Impact_1949"
+    },
+    "expect": "Impact"
    }
   },
   "SeriesScreen": {
@@ -382,12 +417,24 @@
      "contentId": "go:search"
     },
     "expect": "Or start here"
+   },
+   "android": {
+    "door": {
+     "aw_start_tab": "search"
+    },
+    "expect": "Search"
    }
   },
   "LibraryScreen": {
    "roku": {
     "door": {
      "contentId": "go:library"
+    },
+    "expect": "Library"
+   },
+   "android": {
+    "door": {
+     "aw_start_tab": "library"
     },
     "expect": "Library"
    }
@@ -398,6 +445,12 @@
      "contentId": "go:surprise"
     },
     "expect": "Random Film"
+   },
+   "android": {
+    "door": {
+     "aw_start_route": "surprise"
+    },
+    "expect": "Surprise"
    }
   },
   "WallScreen": {
@@ -418,6 +471,10 @@
     "keys": [
      "Play"
     ]
+   },
+   "android": {
+    "gallery": "PlayerScreen",
+    "expect": "Impact"
    }
   },
   "MainScene": {
@@ -428,39 +485,255 @@
     "expect": "Continue Watching|Popular"
    },
    "same_as": "HomeScreen"
+  },
+  "SeriesDetailScreen": {
+   "android": {
+    "door": {
+     "aw_start_route": "series:the-addams-family-1964"
+    },
+    "expect": "The Addams Family"
+   }
+  },
+  "CartoonScreen": {
+   "android": {
+    "door": {
+     "aw_start_route": "cartoon"
+    },
+    "expect": "Cartoon"
+   }
+  },
+  "SettingsScreen": {
+   "android": {
+    "door": {
+     "aw_start_route": "settings"
+    },
+    "expect": "Settings"
+   }
+  },
+  "FilteredGridScreen": {
+   "android": {
+    "door": {
+     "aw_start_route": "decade:1940"
+    },
+    "expect": "1940s"
+   }
+  },
+  "TvHomeScreen": {
+   "androidtv": {
+    "door": {
+     "aw_start_tab": "home"
+    },
+    "expect": "Archive Watch|Continue Watching|Popular"
+   }
+  },
+  "TvBrowseScreen": {
+   "androidtv": {
+    "door": {
+     "aw_start_tab": "browse"
+    },
+    "expect": "Browse"
+   }
+  },
+  "TvSearchScreen": {
+   "androidtv": {
+    "door": {
+     "aw_start_tab": "search"
+    },
+    "expect": "Search"
+   }
+  },
+  "TvLibraryScreen": {
+   "androidtv": {
+    "door": {
+     "aw_start_tab": "library"
+    },
+    "expect": "Library"
+   }
+  },
+  "TvDetailScreen": {
+   "androidtv": {
+    "door": {
+     "aw_start_route": "item:Impact_1949"
+    },
+    "expect": "Impact"
+   }
+  },
+  "TvSeriesScreen": {
+   "androidtv": {
+    "door": {
+     "aw_start_route": "series:the-addams-family-1964"
+    },
+    "expect": "The Addams Family"
+   }
+  },
+  "TvCollectionsScreen": {
+   "androidtv": {
+    "door": {
+     "aw_start_route": "collections"
+    },
+    "expect": "Collections"
+   }
+  },
+  "TvCartoonScreen": {
+   "androidtv": {
+    "door": {
+     "aw_start_route": "cartoon"
+    },
+    "expect": "Cartoon"
+   }
+  },
+  "TvSurpriseScreen": {
+   "androidtv": {
+    "door": {
+     "aw_start_route": "surprise"
+    },
+    "expect": "Surprise"
+   }
+  },
+  "TvPartyScreen": {
+   "androidtv": {
+    "door": {
+     "aw_start_route": "party"
+    },
+    "expect": "Party"
+   }
+  },
+  "CollectionGridScreen": {
+   "android": {
+    "gallery": "CollectionGridScreen",
+    "expect": "Film Noir"
+   }
+  },
+  "PersonScreen": {
+   "android": {
+    "gallery": "PersonScreen",
+    "expect": "Brian Donlevy"
+   }
+  },
+  "ClipStudioScreen": {
+   "android": {
+    "gallery": "ClipStudioScreen",
+    "expect": "Clip"
+   }
+  },
+  "PlaylistScreen": {
+   "android": {
+    "gallery": "PlaylistScreen",
+    "expect": "Saturday matinee"
+   }
+  },
+  "SharedListScreen": {
+   "android": {
+    "gallery": "SharedListScreen",
+    "expect": "Saturday matinee"
+   }
+  },
+  "TvSharedListScreen": {
+   "androidtv": {
+    "gallery": "TvSharedListScreen",
+    "expect": "Saturday matinee"
+   }
+  },
+  "TvJoinRoomScreen": {
+   "androidtv": {
+    "gallery": "TvJoinRoomScreen",
+    "expect": "code"
+   }
+  },
+  "FilterSheet": {
+   "android": {
+    "gallery": "FilterSheet",
+    "expect": "Decade"
+   }
+  },
+  "TvFilterPanel": {
+   "androidtv": {
+    "gallery": "TvFilterPanel",
+    "expect": "Decade"
+   }
+  },
+  "VersionSheet": {
+   "android": {
+    "gallery": "VersionSheet",
+    "expect": "Version"
+   }
+  },
+  "GetSubtitlesSheet": {
+   "android": {
+    "gallery": "GetSubtitlesSheet",
+    "expect": "Subtitles"
+   }
+  },
+  "StudioPanel": {
+   "android": {
+    "gallery": "StudioPanel",
+    "expect": "Program"
+   }
+  },
+  "PhonePlayerOptionsSheet": {
+   "android": {
+    "gallery": "PhonePlayerOptionsSheet",
+    "expect": "Speed"
+   }
+  },
+  "TvPlayerOptionsPanel": {
+   "androidtv": {
+    "gallery": "TvPlayerOptionsPanel",
+    "expect": "Speed"
+   }
+  },
+  "AppRoot": {
+   "android": {
+    "door": {
+     "aw_start_tab": "home"
+    },
+    "expect": "Archive Watch|Continue Watching|Popular"
+   },
+   "same_as": "HomeScreen"
+  },
+  "AppSheet": {
+   "android": {
+    "gallery": "FilterSheet",
+    "expect": "Decade"
+   },
+   "same_as": "FilterSheet"
+  },
+  "TvRailButton": {
+   "androidtv": {
+    "door": {
+     "aw_start_tab": "home"
+    },
+    "expect": "Archive Watch|Continue Watching|Popular"
+   },
+   "same_as": "TvHomeScreen"
   }
  },
- "cannot": {},
+ "cannot": {
+  "android:ContinueWatchingWidget": "drawn by the launcher, not the app; a person has to place it on the home screen",
+  "android:PickOfDayWidget": "drawn by the launcher, not the app; a person has to place it on the home screen",
+  "android:SurpriseWidget": "drawn by the launcher, not the app; a person has to place it on the home screen"
+ },
  "owed": [
   "ActivitySheet",
   "AddToPlaylistSheet",
-  "AppRoot",
-  "AppSheet",
   "ArrangeChannelsSheet",
-  "android:BrowseScreen",
   "BrowseView",
   "CaptionDiagnosticsView",
-  "CartoonScreen",
   "CartoonView",
   "CastSheet",
   "ChannelPlayer",
   "ChannelScheduleView",
   "ChannelWindowPlayer",
   "ChannelWindowPlayer, popover",
-  "android:ChannelsScreen",
-  "androidtv:ChannelsScreen",
   "ChannelsView",
   "ClipBrowserSheet",
-  "ClipStudioScreen",
   "ClipStudioView",
-  "CollectionGridScreen",
   "CollectionGridView",
-  "android:CollectionsScreen",
   "CollectionsView",
   "ContentProvider",
-  "ContinueWatchingWidget",
+  "ios:ContinueWatchingWidget",
+  "mac:ContinueWatchingWidget",
   "CreateChannelSheet",
-  "android:DetailScreen",
   "DetailView",
   "DownloadSheet",
   "EpisodePlayer",
@@ -471,39 +744,30 @@
   "FavoritesWidget",
   "FilterList",
   "FilterPanel",
-  "FilterSheet",
-  "FilteredGridScreen",
   "FilteredGridView",
   "FullTextReader",
-  "GetSubtitlesSheet",
   "GetSubtitlesView",
   "GoLiveSheet",
   "GoLiveTV",
   "GridView",
-  "android:HomeScreen",
   "HomeView",
   "JoinRoomSheet",
   "JoinRoomSheet_iOS",
   "JoinRoomTV",
   "KidsGroupView",
   "KidsModeView",
-  "android:LibraryScreen",
   "LibraryView",
   "LoadErrorView",
   "MarkClipView",
   "PartyPlayView",
   "PartyView",
-  "PersonScreen",
-  "PhonePlayerOptionsSheet",
-  "PickOfDayWidget",
-  "android:PlayerScreen",
-  "androidtv:PlayerScreen",
+  "ios:PickOfDayWidget",
+  "mac:PickOfDayWidget",
   "tvos:PlayerScreen",
   "PlayerView",
   "PlayerWindow",
   "PlaylistDetailView",
   "PlaylistPlayerContainer",
-  "PlaylistScreen",
   "PosterZoomView",
   "ProjectEditorView",
   "PublicDomainView",
@@ -512,19 +776,14 @@
   "RootView",
   "ScreensaverHomeView",
   "ScreensaverView",
-  "android:SearchScreen",
   "SearchView",
-  "SeriesDetailScreen",
   "SeriesDetailView",
-  "SettingsScreen",
   "SettingsView",
   "SharePlayStarter",
   "ShareSheet",
-  "SharedListScreen",
   "SharedListView",
   "StudioControlsSheet",
   "StudioMixerTV",
-  "StudioPanel",
   "StudioPlayerContainer",
   "StudioRescheduleSheet",
   "StudioSaveSetupSheet",
@@ -535,28 +794,12 @@
   "SupercutSheet",
   "SurfPlayer",
   "SurpriseControl",
-  "android:SurpriseScreen",
   "SurpriseView",
-  "SurpriseWidget",
+  "ios:SurpriseWidget",
+  "mac:SurpriseWidget",
   "TVBrowseView",
   "TVShowsView",
-  "TvBrowseScreen",
-  "TvCartoonScreen",
-  "TvCollectionsScreen",
-  "TvDetailScreen",
-  "TvFilterPanel",
-  "TvHomeScreen",
-  "TvJoinRoomScreen",
-  "TvLibraryScreen",
-  "TvPartyScreen",
-  "TvPlayerOptionsPanel",
-  "TvRailButton",
-  "TvSearchScreen",
-  "TvSeriesScreen",
-  "TvSharedListScreen",
-  "TvSurpriseScreen",
   "VersionPickerView",
-  "VersionSheet",
   "VoiceoverPanel"
  ]
 }
