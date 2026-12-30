@@ -8,6 +8,11 @@
     "*apple-cloudkit*"
    ],
    "stub": "tools/shots_web.js"
+  },
+  "roku": {
+   "first": {
+    "contentId": "selftest:mute"
+   }
   }
  },
  "fixture": {
@@ -314,6 +319,115 @@
    },
    "expect": "Impact",
    "same_as": "dialog player"
+  },
+  "HomeScreen": {
+   "roku": {
+    "door": {
+     "contentId": "go:home"
+    },
+    "expect": "Continue Watching|Popular"
+   }
+  },
+  "BrowseScreen": {
+   "roku": {
+    "door": {
+     "contentId": "go:movies"
+    },
+    "expect": "Sort: Popular"
+   }
+  },
+  "ChannelsScreen": {
+   "roku": {
+    "door": {
+     "contentId": "go:channels"
+    },
+    "expect": "The big stories"
+   }
+  },
+  "CollectionCardsScreen": {
+   "roku": {
+    "door": {
+     "contentId": "go:collections"
+    },
+    "expect": "Film Noir"
+   }
+  },
+  "CollectionsScreen": {
+   "roku": {
+    "door": {
+     "contentId": "go:cartoonmode"
+    },
+    "expect": "Cartoon Mode"
+   }
+  },
+  "DetailScreen": {
+   "roku": {
+    "door": {
+     "contentId": "Impact_1949"
+    },
+    "expect": "Brian Donlevy"
+   }
+  },
+  "SeriesScreen": {
+   "roku": {
+    "door": {
+     "contentId": "series:the-addams-family-1964"
+    },
+    "expect": "The Addams Family"
+   }
+  },
+  "SearchScreen": {
+   "roku": {
+    "door": {
+     "contentId": "go:search"
+    },
+    "expect": "Or start here"
+   }
+  },
+  "LibraryScreen": {
+   "roku": {
+    "door": {
+     "contentId": "go:library"
+    },
+    "expect": "Library"
+   }
+  },
+  "SurpriseScreen": {
+   "roku": {
+    "door": {
+     "contentId": "go:surprise"
+    },
+    "expect": "Random Film"
+   }
+  },
+  "WallScreen": {
+   "roku": {
+    "door": {
+     "contentId": "go:wall"
+    },
+    "expect": "[A-Z]{3,}"
+   }
+  },
+  "PlayerScreen": {
+   "roku": {
+    "door": {
+     "contentId": "Impact_1949",
+     "mediaType": "movie"
+    },
+    "expect": "Impact",
+    "keys": [
+     "Play"
+    ]
+   }
+  },
+  "MainScene": {
+   "roku": {
+    "door": {
+     "contentId": "go:home"
+    },
+    "expect": "Continue Watching|Popular"
+   },
+   "same_as": "HomeScreen"
   }
  },
  "cannot": {},
@@ -323,7 +437,7 @@
   "AppRoot",
   "AppSheet",
   "ArrangeChannelsSheet",
-  "BrowseScreen",
+  "android:BrowseScreen",
   "BrowseView",
   "CaptionDiagnosticsView",
   "CartoonScreen",
@@ -333,20 +447,20 @@
   "ChannelScheduleView",
   "ChannelWindowPlayer",
   "ChannelWindowPlayer, popover",
-  "ChannelsScreen",
+  "android:ChannelsScreen",
+  "androidtv:ChannelsScreen",
   "ChannelsView",
   "ClipBrowserSheet",
   "ClipStudioScreen",
   "ClipStudioView",
-  "CollectionCardsScreen",
   "CollectionGridScreen",
   "CollectionGridView",
-  "CollectionsScreen",
+  "android:CollectionsScreen",
   "CollectionsView",
   "ContentProvider",
   "ContinueWatchingWidget",
   "CreateChannelSheet",
-  "DetailScreen",
+  "android:DetailScreen",
   "DetailView",
   "DownloadSheet",
   "EpisodePlayer",
@@ -366,24 +480,25 @@
   "GoLiveSheet",
   "GoLiveTV",
   "GridView",
-  "HomeScreen",
+  "android:HomeScreen",
   "HomeView",
   "JoinRoomSheet",
   "JoinRoomSheet_iOS",
   "JoinRoomTV",
   "KidsGroupView",
   "KidsModeView",
-  "LibraryScreen",
+  "android:LibraryScreen",
   "LibraryView",
   "LoadErrorView",
-  "MainScene",
   "MarkClipView",
   "PartyPlayView",
   "PartyView",
   "PersonScreen",
   "PhonePlayerOptionsSheet",
   "PickOfDayWidget",
-  "PlayerScreen",
+  "android:PlayerScreen",
+  "androidtv:PlayerScreen",
+  "tvos:PlayerScreen",
   "PlayerView",
   "PlayerWindow",
   "PlaylistDetailView",
@@ -397,11 +512,10 @@
   "RootView",
   "ScreensaverHomeView",
   "ScreensaverView",
-  "SearchScreen",
+  "android:SearchScreen",
   "SearchView",
   "SeriesDetailScreen",
   "SeriesDetailView",
-  "SeriesScreen",
   "SettingsScreen",
   "SettingsView",
   "SharePlayStarter",
@@ -421,7 +535,7 @@
   "SupercutSheet",
   "SurfPlayer",
   "SurpriseControl",
-  "SurpriseScreen",
+  "android:SurpriseScreen",
   "SurpriseView",
   "SurpriseWidget",
   "TVBrowseView",
@@ -443,7 +557,6 @@
   "TvSurpriseScreen",
   "VersionPickerView",
   "VersionSheet",
-  "VoiceoverPanel",
-  "WallScreen"
+  "VoiceoverPanel"
  ]
 }
