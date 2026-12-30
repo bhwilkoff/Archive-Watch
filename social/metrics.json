@@ -10183,6 +10183,22 @@
     "reposts": 0,
     "replies": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5f4bykebi2q",
+   "platform": "bluesky",
+   "id": "thetendergame_201703",
+   "slot": "now-showing",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-24T03:11:08.873804+00:00",
+   "sampled": "2026-12-30T03:19:05.978072+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
   }
  ]
 }

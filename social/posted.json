@@ -7081,6 +7081,18 @@
    "kind": "silent-film",
    "mediaId": null,
    "reviewer": "ChiefMacon"
+  },
+  {
+   "at": "2026-12-30T03:18:50.899302+00:00",
+   "id": "TheLuckyTexan",
+   "title": "The Lucky Texan",
+   "slot": "now-showing",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5u7jc5kj72k",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": "rq52"
   }
  ]
 }
