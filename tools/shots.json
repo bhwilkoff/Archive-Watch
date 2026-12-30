@@ -162,7 +162,15 @@
      "click:#channels-arrange"
     ]
    },
-   "expect": "Arrange Channels"
+   "expect": "Arrange Channels",
+   "tvweb": {
+    "open": "/#/channels",
+    "do": [
+     "wait:Create Channel",
+     "js:new Promise(ok=>{const t=setInterval(()=>{if(document.querySelector('#epg .epg-rail')&&window.AWTV){clearInterval(t);document.querySelector('#epg .epg-rail').click();ok(1)}},200)})"
+    ],
+    "expect": "Move down"
+   }
   },
   "dialog channelnew": {
    "web": {
@@ -182,7 +190,15 @@
      "click:#item-share"
     ]
    },
-   "expect": "Share link"
+   "expect": "Share link",
+   "tvweb": {
+    "open": "/#/item/Impact_1949",
+    "do": [
+     "wait:Share",
+     "click:#item-share"
+    ],
+    "expect": "Point your phone camera"
+   }
   },
   "dialog playlistmenu": {
    "web": {
@@ -225,7 +241,15 @@
     ]
    },
    "expect": "Arrange Channels",
-   "same_as": "dialog channelorder"
+   "same_as": "dialog channelorder",
+   "tvweb": {
+    "open": "/#/channels",
+    "do": [
+     "wait:Create Channel",
+     "js:new Promise(ok=>{const t=setInterval(()=>{if(document.querySelector('#epg .epg-rail')&&window.AWTV){clearInterval(t);document.querySelector('#epg .epg-rail').click();ok(1)}},200)})"
+    ],
+    "expect": "Move down"
+   }
   },
   "dialog tmdbAtWidth in watch.js, 2": {
    "web": {
@@ -247,7 +271,15 @@
     ]
    },
    "expect": "Share link",
-   "same_as": "dialog sharemenu"
+   "same_as": "dialog sharemenu",
+   "tvweb": {
+    "open": "/#/item/Impact_1949",
+    "do": [
+     "wait:Share",
+     "click:#item-share"
+    ],
+    "expect": "Point your phone camera"
+   }
   },
   "dialog tmdbAtWidth in watch.js, 4": {
    "web": {
