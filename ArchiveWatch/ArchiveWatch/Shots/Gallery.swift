@@ -55,15 +55,15 @@ struct ShotsGallery: View {
         #else
         if !store.isReady { await store.load() }
         #endif
-        guard loaded == nil, store.isReady, let item = store.item(film) else { return }
+        guard loaded == nil, store.isReady, let item = store.db?.item(film) else { return }
         addPlaylist()
-        let card = store.seriesCard(seriesID: show)
+        let card = store.db?.seriesCard(slug: show)
         let series = await SeriesStore.shared.load(seriesID: show)
         _ = await ChannelSchedule.load()
         let guide = ChannelSchedule.current.map {
             ChannelSchedule.guide($0, store: store, firstNumber: 2, now: .now)
         } ?? []
-        loaded = Sample(item: item, items: sample.compactMap { store.item($0) }, card: card,
+        loaded = Sample(item: item, items: sample.compactMap { store.db?.item($0) }, card: card,
                         series: series, episode: series?.seasons.first?.episodes.first, guide: guide)
     }
 
