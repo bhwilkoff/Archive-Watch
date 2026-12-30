@@ -1107,3 +1107,6 @@ html.tv .player-endcard-actions button { font-size: var(--tv-body); padding: 14p
 /* Browse's match count is a fact the viewer reads, not a footnote: watch.css
  * leaves it at the web's small size, ~16px on a 1080p panel. */
 .tv #browse-count { font-size: var(--tv-caption, 20px); }
+
+/* Room for the focus ring beside the sentence. */
+html.tv .error .btn-ghost { margin-left: 16px; }

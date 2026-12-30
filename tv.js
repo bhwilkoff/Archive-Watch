@@ -948,6 +948,9 @@
     return pool.find(function (el) {
       return el.classList && el.classList.contains('btn-primary')
         && !(typeof el.closest === 'function' && el.closest('.tv-joinpad')) && showsFromTop(el);
+    }) || pool.find(function (el) {
+      // A page that could not load has one thing to do: its Try Again.
+      return typeof el.closest === 'function' && el.closest('p.error[role="alert"]') && showsFromTop(el);
     });
   }
   function showsFromTop(el) {
