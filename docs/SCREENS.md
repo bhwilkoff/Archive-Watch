@@ -60,7 +60,7 @@ For: pick an episode of an old show
 ## Channels
 
 Files: index.html, watch.js, watch.css, tv.css, tv.js
-Views: view channels
+Views: view channels, dialog arrangeDialog
 From: Channels
 For: put something on without choosing, like television
 
