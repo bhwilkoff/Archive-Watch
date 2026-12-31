@@ -58,7 +58,8 @@
     const showSeen = $('wn-show-seen').value === 'true';
 
     list.innerHTML = '';
-    status.textContent = `Fetching recent ${activeCollection}…`;
+    const name = document.querySelector(`.wn-coll-btn[data-coll="${activeCollection}"]`)?.textContent.trim();
+    status.textContent = name ? `Fetching recent uploads in ${name}…` : 'Fetching recent uploads…';
     status.classList.add('is-loading');
 
     try {
