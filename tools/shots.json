@@ -299,12 +299,12 @@
   "dialog player",
   "dialog playlistmenu",
   "dialog sharemenu",
-  "dialog tmdbAtWidth in watch.js",
-  "dialog tmdbAtWidth in watch.js, 2",
-  "dialog tmdbAtWidth in watch.js, 3",
-  "dialog tmdbAtWidth in watch.js, 4",
-  "dialog tmdbAtWidth in watch.js, 5",
-  "dialog tmdbAtWidth in watch.js, 6",
+  "dialog arrangeDialog in watch.js",
+  "dialog createDialog in watch.js",
+  "dialog playlistMenu in watch.js",
+  "dialog shareMenu in watch.js",
+  "dialog start in watch.js",
+  "dialog versionMenu in watch.js",
   "dialog versionmenu"
  ]
 }
