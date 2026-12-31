@@ -523,6 +523,24 @@ def strip_named_wrong_film(it):
     it["cast"] = []
 
 
+# Rick Prelinger's collections are old advertising, industrial and home film.
+# A match dating one of their reels to the 1990s or later is a title search
+# landing on a modern release: a 1970s soap reel wore Radiohead's 1998 video
+# "7 Television Commercials" and was the top-rated title of that decade.
+_PRELINGER = {"prelinger", "prelingerhomemovies"}
+PRELINGER_LATEST_MATCH = 1990
+
+
+def prelinger_modern_match(it):
+    y = it.get("year")
+    return bool((it.get("imdbID") or it.get("tmdbID"))
+                and isinstance(y, int) and y >= PRELINGER_LATEST_MATCH
+                and it.get("matchVerdict") != "verified"
+                and it.get("yearSource") != "agent-reviewed"
+                and not _names_year(it, y)
+                and _PRELINGER & {str(c).lower() for c in it.get("collections") or []})
+
+
 _BUNDLE_LENGTHS = None
 
 
@@ -4331,6 +4349,14 @@ def remediate(items):
             strip_named_wrong_film(it)
             strip_unanchored_tmdb_residue(it)
             stats["sermon_match_cleared"] += 1
+
+        if prelinger_modern_match(it):
+            _clear_wrong_artwork(it, None)
+            it["matchVerdict"] = "cleared_modern"
+            it["matchVerified"] = True
+            strip_named_wrong_film(it)
+            strip_unanchored_tmdb_residue(it)
+            stats["prelinger_modern_match_cleared"] += 1
 
         bm = bundle_contradicts_match(it)
         if bm:
