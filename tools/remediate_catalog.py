@@ -4350,14 +4350,6 @@ def remediate(items):
             strip_unanchored_tmdb_residue(it)
             stats["sermon_match_cleared"] += 1
 
-        if prelinger_modern_match(it):
-            _clear_wrong_artwork(it, None)
-            it["matchVerdict"] = "cleared_modern"
-            it["matchVerified"] = True
-            strip_named_wrong_film(it)
-            strip_unanchored_tmdb_residue(it)
-            stats["prelinger_modern_match_cleared"] += 1
-
         bm = bundle_contradicts_match(it)
         if bm:
             _clear_wrong_artwork(it, None)
@@ -4381,6 +4373,14 @@ def remediate(items):
             it["matchRuntimeConflict"] = [int(rc[0]), int(rc[1])]
             strip_unanchored_tmdb_residue(it)
             stats["runtime_match_cleared"] += 1
+
+        if prelinger_modern_match(it):
+            _clear_wrong_artwork(it, None)
+            it["matchVerdict"] = "cleared_modern"
+            it["matchVerified"] = True
+            strip_named_wrong_film(it)
+            strip_unanchored_tmdb_residue(it)
+            stats["prelinger_modern_match_cleared"] += 1
 
         # 0b) WRONG EXTERNAL MATCH (#3/#4): a modern TMDb/OMDb poster+year on a
         # vintage title. Clear the bad artwork + fix the year before anything
