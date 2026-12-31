@@ -195,7 +195,7 @@ For: watch in another player
 
 ## Surprise
 
-Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/SurpriseScreen.brs, roku/components/GridTile.brs, roku/components/Theme.brs
+Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/SurpriseScreen.brs, roku/components/ActionTile.brs, roku/components/Theme.brs
 Views: view surprise, SurpriseScreen
 From: Surprise
 For: be handed something to watch
@@ -207,6 +207,8 @@ For: be handed something to watch
 | Party Play | a host with guests | have films run without choosing | some visits | |
 | Cartoon Mode | a parent filling an evening | put cartoons on | some visits | |
 | Public Domain Day | someone curious about old films | see what became free this year | rarely | |
+
+On Roku there are no posters and no Re-roll: each button, such as Random Film, opens one film.
 
 ## Suggest and curate
 

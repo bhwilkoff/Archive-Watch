@@ -961,8 +961,12 @@ pictures showed, read at full size.**
 - **A row's name stands 12 px clear of its posters.**
 - **A title is text primary at rest and in focus**, in grids as on shelves. The ring and
   the size say what is focused.
+- **A lit row stands at the top of its grid**, as on a shelf, so its titles are on
+  screen (§4.3). Movies, Search, and Collections used to light a row that ran off it.
+- **Home's first shelf shows the top of every shape** while the hero is up. The band is
+  744 tall; the picture in it is still drawn 880 tall and cut by the same amount.
 - **The meta line over a picture is text primary.** Text secondary on a mid-gray wall
   was about 3:1.
-- **A length of time reads "1h 50m left", never "110m left"**, as the other apps say it.
+- **A length of time reads "1h 50m left", never "110m left"**, as the Apple and Android apps say it.
 - **The keyboard is still the platform's (§3.5); its focus fills the key.** Roku's own
-  focus picture stood over the field and the keys beside it.
+  focus picture stood over the field and the keys beside it. The Roku 2 keeps Roku's (§7.7).

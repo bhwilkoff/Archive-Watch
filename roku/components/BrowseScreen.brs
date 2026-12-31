@@ -31,7 +31,9 @@ sub init()
     m.grid.focusBitmapUri = "pkg:/images/focus_none.9.png"
     m.grid.focusFootprintBitmapUri = "pkg:/images/focus_none.9.png"
     m.grid.drawFocusFeedbackOnTop = true
-    m.grid.vertFocusAnimationStyle = "floatingFocus"
+    ' The lit row stands at the top, as on every shelf. Floating, the second row kept
+    ' its place and its titles ran off the screen (§4.3).
+    m.grid.vertFocusAnimationStyle = "fixedFocus"
     m.grid.ObserveField("itemSelected", "onSelected")
     m.grid.ObserveField("itemFocused", "onNear")
     m.total = 0 : m.qid = -1 : m.askedFrom = 0

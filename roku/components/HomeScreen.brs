@@ -31,9 +31,13 @@ sub init()
     ' tvOS's hero is 940 of 1080, and that is WHY its backdrops look right: a
     ' 16:9 image filling a 1920x940 frame loses 13% off the top and bottom. The
     ' same image filling a 1920x384 band loses 64% — which is what "cropped
-    ' terribly" was. The band is now 880 (18% crop) and it SCROLLS AWAY on
-    ' Down, exactly as tvOS's does, so the shelves are never far.
-    heroH = 880
+    ' terribly" was. The picture is still drawn 880 tall (18% crop) and the band
+    ' SCROLLS AWAY on Down, exactly as tvOS's does, so the shelves are never far.
+    ' The band itself ends at 744. Its last 136 px were black under the fade, and
+    ' the first shelf needs them: a wide still stands at the foot of its cell, so
+    ' with less than this it was wholly under the screen (§6.1, §14.14).
+    pictureH = 880
+    heroH = 744
     m.heroH = heroH
 
     ' The hero is a PICTURE, full width, with the copy over it — the shape
@@ -51,12 +55,14 @@ sub init()
     ' 66 px short of the right edge — a dark strip down the side of every
     ' hero, plainly visible in the screenshot and missed twice.
     m.wash.translation = [-150, 0]
-    m.wash.width = 2070 : m.wash.height = heroH
+    m.wash.width = 2070 : m.wash.height = pictureH
     m.wash.loadDisplayMode = "scaleToZoom"
     m.wash.opacity = 1.0
 
-    ' Retained but inert: the gradient PNG replaced it.
-    m.scrim.visible = false
+    ' Covers the picture's foot, below the band.
+    m.scrim.color = m.t.canvas
+    m.scrim.translation = [-150, heroH]
+    m.scrim.width = 2070 : m.scrim.height = pictureH - heroH
 
     ' tvOS layers a top-to-bottom LinearGradient over the backdrop — clear,
     ' clear, .45, .9, black — so the picture stays a picture and the copy sits
@@ -93,7 +99,7 @@ sub init()
     m.hMeta.color = m.t.textPri
     m.hMeta.translation = [m.t.edgeX, heroH - 140]
 
-    m.rows.translation = [m.t.edgeX, 908]
+    m.rows.translation = [m.t.edgeX, heroH + 27]
     m.rows.itemComponentName = "PosterTile"
     m.rows.numRows = 3
     ' §2.1 / §3.1 — Left from the FIRST column must reach the rail. With

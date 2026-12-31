@@ -13,7 +13,7 @@ sub init()
     m.caption.maxLines = 3
     m.caption.ellipsizeOnBoundary = false
     m.caption.wrap = true
-    m.caption.lineSpacing = 2
+    m.caption.lineSpacing = 3
     m.meta.font = m.t.uMeta
     m.meta.color = m.t.textSec
     ' BOUND IT, then let it WRAP. An unbounded Roku Label does not wrap — it

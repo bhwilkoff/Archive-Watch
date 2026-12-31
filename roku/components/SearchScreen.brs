@@ -14,8 +14,13 @@ sub init()
     ' Roku's focus picture stands 15 px proud of the key, over its neighbours and the
     ' field; ours fills the key. The keyboard shifts its keys by that picture's
     ' padding, so at 48 the field starts under the heading's first letter.
-    m.kb.translation = [48, 150]
-    m.kb.focusBitmapUri = "pkg:/images/key_focus.9.png"
+    ' OS 9.1 stretches a 9-patch flat (§7.7), so that Roku keeps its own.
+    if AWIsLegacy()
+        m.kb.translation = [42, 150]
+    else
+        m.kb.translation = [48, 150]
+        m.kb.focusBitmapUri = "pkg:/images/key_focus.9.png"
+    end if
     m.kb.ObserveField("text", "onText")
 
     m.status.font = m.t.uMeta : m.status.color = m.t.textSec
@@ -117,7 +122,9 @@ sub init()
     m.grid.focusBitmapUri = "pkg:/images/focus_none.9.png"
     m.grid.focusFootprintBitmapUri = "pkg:/images/focus_none.9.png"
     m.grid.drawFocusFeedbackOnTop = true
-    m.grid.vertFocusAnimationStyle = "floatingFocus"
+    ' The lit row stands at the top, as on every shelf. Floating, the second row kept
+    ' its place and its titles ran off the screen (§4.3).
+    m.grid.vertFocusAnimationStyle = "fixedFocus"
     m.grid.visible = false
     m.grid.ObserveField("itemSelected", "onSelected")
 
