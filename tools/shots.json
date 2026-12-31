@@ -697,7 +697,7 @@
     "door": {
      "aw_start_tab": "home"
     },
-    "expect": "Public Domain Day|Continue Watching|Top Rated|Watching Now"
+    "expect": "Archive Watch|Public Domain Day|Continue Watching|Top Rated|Watching Now"
    },
    "same_as": "HomeScreen"
   },
