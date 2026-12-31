@@ -22,6 +22,19 @@ extension View {
     }
 }
 
+#if os(iOS)
+extension View {
+    /// The iOS window hands its router to what it draws, so the Gallery gets a router of its own.
+    @ViewBuilder func shotsGalleryWindow() -> some View {
+        if let name = ProcessInfo.processInfo.environment["APP_SHOW"], !name.isEmpty {
+            SceneRouterHost { ShotsGallery(name: name) }
+        } else {
+            self
+        }
+    }
+}
+#endif
+
 /// What the screens need that takes a moment to load.
 private struct Sample {
     let item: Catalog.Item
