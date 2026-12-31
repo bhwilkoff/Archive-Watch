@@ -198,4 +198,10 @@ private struct PublishingSettingsView: View {
         }
     }
 }
+
+#if DEBUG && SHOTS
+// The screenshot copy's Gallery opens these; the views stay private to the app.
+@MainActor func shotsPublishingSettings() -> some View { PublishingSettingsView() }
+#endif
+
 #endif

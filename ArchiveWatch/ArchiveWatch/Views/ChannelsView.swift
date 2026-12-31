@@ -793,4 +793,9 @@ private struct CreateChannelSheet: View {
     }
 }
 
+#if DEBUG && SHOTS
+// The screenshot copy's Gallery opens these; the views stay private to the app.
+@MainActor func shotsCreateChannelTV() -> some View { CreateChannelSheet { _ in } }
+#endif
+
 #endif

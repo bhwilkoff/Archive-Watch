@@ -193,4 +193,9 @@ private struct PosterZoomView: View {
     }
 }
 
+#if DEBUG && SHOTS
+// The screenshot copy's Gallery opens these; the views stay private to the app.
+@MainActor func shotsPosterZoom(_ item: Catalog.Item) -> some View { PosterZoomView(item: item) }
+#endif
+
 #endif

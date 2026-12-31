@@ -79,6 +79,42 @@ jobs:
         {"name": "macOS", "scheme": "Archive Watch Mac", "destination": "platform=macOS"}
         ]
 
+  # The capture build (tools/shots.json): the screen Gallery compiles only under SHOTS, so the
+  # builds above never see it. Unsigned; kept a few days so a bench device can be photographed.
+  capture:
+    needs: [changes, runner]
+    if: ${{ !cancelled() && needs.changes.outputs.app != 'false' && needs.runner.result == 'success' }}
+    runs-on: ${{ needs.runner.outputs.label }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: bhwilkoff/UniversalAppTemplate/.github/actions/select-xcode@main
+      - name: The capture build compiles for iPhone, Apple TV, and Mac
+        run: |
+          xcrun metal --version >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain
+          failed=""
+          build() {
+            if xcodebuild build -project ArchiveWatch/ArchiveWatch.xcodeproj -scheme "$2" -destination "$3" \
+                 -derivedDataPath "$RUNNER_TEMP/shots-dd-$1" CODE_SIGNING_ALLOWED=NO CODE_SIGN_ENTITLEMENTS= \
+                 APP_ID_SUFFIX=.shots SWIFT_ACTIVE_COMPILATION_CONDITIONS="DEBUG SHOTS" \
+                 INFOPLIST_KEY_UIRequiresFullScreen=YES ${MAC_BUILD_JOBS:+-jobs "$MAC_BUILD_JOBS"} < /dev/null > "$1.log" 2>&1; then
+              (cd "$RUNNER_TEMP/shots-dd-$1/Build/Products" && ditto -c -k --keepParent */*.app "$GITHUB_WORKSPACE/shots-$1.zip")
+            else
+              grep -E "error:" "$1.log" | sort -u | head -60; tail -20 "$1.log"; failed="$failed $1"
+            fi
+          }
+          build ios ArchiveWatch generic/platform=iOS
+          build tvos ArchiveWatch generic/platform=tvOS
+          build mac "Archive Watch Mac" generic/platform=macOS
+          if [ -n "$failed" ]; then echo "::error::the capture build failed for:$failed"; exit 1; fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apple-shots
+          path: shots-*.zip
+          retention-days: 3
+
   # The Watch Together Studio suite compiles the app's Swift, so it runs only for Apple changes.
   runner:
     uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-apple-runner.yml@main

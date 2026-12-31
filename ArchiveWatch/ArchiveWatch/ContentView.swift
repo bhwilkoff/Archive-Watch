@@ -84,4 +84,9 @@ private struct LoadErrorView: View {
     }
 }
 
+#if DEBUG && SHOTS
+// The screenshot copy's Gallery opens these; the views stay private to the app.
+@MainActor func shotsLoadError(_ message: String) -> some View { LoadErrorView(message: message) }
+#endif
+
 #endif

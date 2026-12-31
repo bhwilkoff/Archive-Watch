@@ -174,7 +174,11 @@ final class AppStore {
             // re-render from ~27k a few seconds later, and a recently-watched
             // film that is not among the seed's items pops in on the second
             // pass. The seed is for the FIRST launch, when no cache exists yet.
+            #if SHOTS
+            let cachedPath: String? = nil   // pictures come from the bundled seed
+            #else
             let cachedPath = await CatalogRefreshService.shared.cachedDatabasePath()
+            #endif
             awdiag("AWPERF cache lookup %.3fs found=%@", Date().timeIntervalSince(bundleStart), cachedPath == nil ? "no" : "yes")
             if let cached = cachedPath,
                let fullDB = CatalogDB(path: cached) {
@@ -209,6 +213,7 @@ final class AppStore {
         // bumped dbGeneration for content that had not changed at all: every view
         // re-queried and the shelves visibly reshuffled for nothing. Now a swap
         // happens only when the bytes actually changed.
+        #if !SHOTS
         Task { [weak self] in
             guard let path = await CatalogRefreshService.shared.downloadDatabase(onlyIfChanged: true),
                   let fullDB = CatalogDB(path: path) else { return }
@@ -219,6 +224,7 @@ final class AppStore {
                 print("[AppStore] swapped to full DB: \(fullDB.itemCount) items")
             }
         }
+        #endif
     }
 
     /// Re-check the release for a newer catalog and swap it in. Called on
@@ -226,6 +232,9 @@ final class AppStore {
     /// this a resumed app serves the catalog from its last cold launch
     /// forever. Throttled by the service's TTL and a no-op when unchanged.
     func refreshCatalogIfStale() async {
+        #if SHOTS
+        return
+        #endif
         guard isReady else { return }
         // Editorial config first: it's small, and swapDB() reads `featured` for
         // demotedIDs, so a fresh curation lands with the same swap.

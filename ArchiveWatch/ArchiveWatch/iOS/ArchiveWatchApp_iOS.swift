@@ -18,6 +18,9 @@ struct ArchiveWatchApp: App {
         WindowGroup {
             // Each window owns its navigation (IPAD-DESIGN §9.2).
             SceneRouterHost { RootView().modifier(LibraryStoreWarning()) }
+                #if DEBUG && SHOTS
+                .shotsGalleryWindow()
+                #endif
                 .environment(store)
                 .environment(account)
                 .preferredColorScheme(.dark)
@@ -94,8 +97,13 @@ struct ArchiveWatchApp: App {
         let schema = Schema([WatchProgress.self, Favorite.self, Playlist.self,
                              UserChannel.self, ChannelArrangement.self, Tombstone.self, VideoClip.self,
                              DownloadedFilm.self])
+        #if SHOTS
+        return LibraryStore.open(schema, [ModelConfiguration(schema: schema, isStoredInMemoryOnly: true,
+                                                            cloudKitDatabase: .none)])
+        #else
         let config = ModelConfiguration(schema: schema, cloudKitDatabase: .none)
         return LibraryStore.open(schema, [config])
+        #endif
     }
 }
 

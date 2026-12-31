@@ -18,6 +18,9 @@ import Observation
 enum IAS3Keychain {
     private static let service = "org.archive.s3.archivewatch"
     static func load() -> (access: String, secret: String)? {
+        #if SHOTS
+        return nil   // a picture never reads a saved key
+        #endif
         guard let a = read("access"), let s = read("secret"), !a.isEmpty, !s.isEmpty else { return nil }
         return (a, s)
     }

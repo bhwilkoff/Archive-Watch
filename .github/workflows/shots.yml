@@ -19,6 +19,10 @@ concurrency:
   group: shots-${{ github.ref }}
   cancel-in-progress: true
 
+# The native pictures are taken in GitHub's simulators. These words keep mac-runner from taking that job here.
+env:
+  NATIVE_PICTURES: simulator
+
 jobs:
   shots:
     uses: bhwilkoff/UniversalAppTemplate/.github/workflows/reusable-shots.yml@main

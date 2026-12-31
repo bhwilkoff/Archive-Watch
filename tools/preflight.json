@@ -92,7 +92,7 @@
       ],
       "heavy": true,
       "minutes": 35,
-      "run": "cd android && ./gradlew --no-daemon --max-workers=3 --quiet testGoogleDebugUnitTest compileAmazonDebugKotlin"
+      "run": "cd android && ./gradlew --no-daemon --max-workers=3 --quiet testGoogleDebugUnitTest compileAmazonDebugKotlin compileGoogleShotsKotlin"
     },
     {
       "name": "iPhone, Apple TV, and Mac compile",

@@ -1048,4 +1048,13 @@ private struct ArrangeChannelsSheet: View {
     }
 }
 
+#if DEBUG && SHOTS
+// The screenshot copy's Gallery opens these; the views stay private to the app.
+@MainActor func shotsSurfPlayer(_ channels: [GuideChannel], _ channelID: String, _ items: [Catalog.Item]) -> some View {
+    SurfPlayer(channels: channels, channelID: channelID, first: ChannelLineup(items: items, startOffset: 0), weave: { $0 })
+}
+@MainActor func shotsCreateChannel() -> some View { CreateChannelSheet { _ in } }
+@MainActor func shotsArrangeChannels(_ channels: [GuideChannel]) -> some View { ArrangeChannelsSheet(channels: channels, onDelete: { _ in }) }
+#endif
+
 #endif

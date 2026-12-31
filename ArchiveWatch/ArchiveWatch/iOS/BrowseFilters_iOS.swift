@@ -193,4 +193,13 @@ private struct FilterList: View {
         .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 }
+
+#if DEBUG && SHOTS
+// The screenshot copy's Gallery opens these; the views stay private to the app.
+@MainActor func shotsFilterList(_ options: @escaping (CatalogFacet) -> [FacetOption]) -> some View {
+    FilterList(isPresented: .constant(true), facets: CatalogFacet.allCases,
+               selection: .constant(CatalogFacets()), showTitle: "Show titles", options: options)
+}
+#endif
+
 #endif

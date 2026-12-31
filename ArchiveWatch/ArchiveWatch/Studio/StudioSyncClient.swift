@@ -27,8 +27,12 @@ public actor StudioSyncClient {
         ///
         /// Still no third party in the path: it is the owner's own Worker,
         /// sharing a deployment with the counter.
+        #if SHOTS
+        public static let live = Config(base: URL(string: "http://127.0.0.1:9")!)   // the capture build writes to no server
+        #else
         public static let live = Config(
             base: URL(string: "https://archivewatch-pulse.benwilkoff.workers.dev")!)
+        #endif
     }
 
     public enum JoinError: Error, Sendable {

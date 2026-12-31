@@ -107,6 +107,15 @@ final class AppStore {
     private func performLoad() async {
         do { featured = try CatalogLoader.loadFeatured() }
         catch { /* featured is optional chrome; keep going */ }
+        #if SHOTS
+        // Pictures come from the bundled seed: no cached or downloaded catalog.
+        if let seed = Bundle.main.path(forResource: "seed", ofType: "sqlite"), let seedDB = CatalogDB(path: seed) {
+            swap(seedDB, path: seed)
+            isReady = true
+            hasFullCatalog = true
+        }
+        return
+        #endif
 
         // FIRST PAINT: prefer the CACHED full catalog over the bundled seed.
         //
@@ -149,6 +158,9 @@ final class AppStore {
     /// resumed after days serves its cold-launch catalog forever. Throttled by
     /// the service's TTL and a no-op when the release is unchanged.
     func refreshCatalogIfStale() async {
+        #if SHOTS
+        return
+        #endif
         guard hasFullCatalog else { return }
         // Editorial config first — swap() reads `featured` for demotedIDs.
         if let fresh = await CatalogLoader.refreshFeatured() {

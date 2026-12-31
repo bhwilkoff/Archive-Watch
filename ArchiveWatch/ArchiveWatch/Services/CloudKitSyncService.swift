@@ -35,7 +35,11 @@ import SwiftData
 // step: deploy the schema to Production (TestFlight/App Store builds talk to
 // the Production environment, which never auto-creates record types).
 enum CloudSync {
+    #if SHOTS
+    static let entitlementConfigured = false   // the capture build never syncs
+    #else
     static let entitlementConfigured = true
+    #endif
     static let containerID = "iCloud.app.archivewatch.tvos"
 }
 

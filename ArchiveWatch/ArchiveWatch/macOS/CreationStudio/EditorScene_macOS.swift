@@ -1064,4 +1064,11 @@ private struct TextOverlayEditor: View {
                                                          durationSeconds: max(0.2, $0)) })
     }
 }
+
+#if DEBUG && SHOTS
+// The screenshot copy's Gallery opens these; the views stay private to the app.
+@MainActor func shotsExportSettings() -> some View { ExportSettingsSheet(onExport: { _ in }) }
+@MainActor func shotsVoiceover(_ model: EditorModel) -> some View { VoiceoverPanel(model: model) }
+#endif
+
 #endif

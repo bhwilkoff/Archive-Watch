@@ -965,4 +965,10 @@ private struct CreationStudioLanding: View {
         }
     }
 }
+
+#if DEBUG && SHOTS
+// The screenshot copy's Gallery opens these; the views stay private to the app.
+@MainActor func shotsJoinRoom() -> some View { JoinRoomSheet(onJoin: { _, _ in nil }) }
+#endif
+
 #endif

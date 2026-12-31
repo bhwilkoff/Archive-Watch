@@ -176,6 +176,14 @@ android {
             // (auto-provisioned via cmdline-tools).
             ndk { debugSymbolLevel = "SYMBOL_TABLE" }
         }
+        // The capture build (tools/shots.json): beside the real app, with src/shots/ (the
+        // screen gallery). Never uploaded.
+        create("shots") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".shots"
+            versionNameSuffix = "-shots"
+            matchingFallbacks += "debug"
+        }
         // What a viewer installs, beside the real app: for timing and for an R8 smoke
         // test on a device. Never uploaded (signed with the debug key).
         create("timing") {

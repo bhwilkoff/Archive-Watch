@@ -278,4 +278,9 @@ private struct KidsPoster: View {
     }
 }
 
+#if DEBUG && SHOTS
+// The screenshot copy's Gallery opens these; the views stay private to the app.
+@MainActor func shotsKidsGroup(_ group: KidsGroup) -> some View { KidsGroupView(group: group, onPlay: { _ in }) }
+#endif
+
 #endif

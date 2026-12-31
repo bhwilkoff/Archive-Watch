@@ -689,4 +689,11 @@ private struct ArrangeChannelsSheet: View {
         .frame(width: 360, height: 520)
     }
 }
+
+#if DEBUG && SHOTS
+// The screenshot copy's Gallery opens these; the views stay private to the app.
+@MainActor func shotsCreateChannelMac() -> some View { CreateChannelSheet { _ in } }
+@MainActor func shotsArrangeChannelsMac(_ channels: [GuideChannel]) -> some View { ArrangeChannelsSheet(channels: channels) }
+#endif
+
 #endif

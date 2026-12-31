@@ -55,4 +55,10 @@ private struct ActivitySheet: UIViewControllerRepresentable {
 
     func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
 }
+
+#if DEBUG && SHOTS
+// The screenshot copy's Gallery opens these; the views stay private to the app.
+@MainActor func shotsActivity(_ url: URL) -> some View { ActivitySheet(url: url) }
+#endif
+
 #endif
