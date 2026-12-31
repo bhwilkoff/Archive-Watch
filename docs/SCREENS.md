@@ -122,8 +122,8 @@ For: put cartoons on
 
 ## Collections
 
-Files: index.html, watch.js, watch.css, tv.js, tv.css
-Views: view collections
+Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/CollectionCardsScreen.brs
+Views: view collections, CollectionCardsScreen
 From: Browse > Collections
 For: choose a set of films
 

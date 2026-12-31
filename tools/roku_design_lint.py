@@ -28,6 +28,7 @@ RULES = [
     ("§13.3 orange ring bitmap",       re.compile(r'focus_ring\.9\.png|focus_footprint\.9\.png')),
     ("§13.1 Button in Roku's font",   re.compile(r'(\w+) = \S+\.CreateChild\("Button"\)[ \t]*\n(?!\s*AWChipFont\(\1\))', re.I)),
     ("§14.14 bare minutes",           re.compile(r'fmt\((mins|left)\) \+ "m( left)?"$', re.M)),
+    ("§14.14 lit row runs off screen", re.compile(r'm\.grid\.vertFocusAnimationStyle\s*=\s*"floatingFocus"')),
     ("§13.5 flat plate button",        re.compile(r'CreateChild\("Rectangle"\)\s*\n\s*\w+\.height\s*=\s*66')),
 ]
 ALLOW = {
@@ -35,11 +36,13 @@ ALLOW = {
     "GuideRow.brs:m.chip.color = m.t.marquee": "the ON NOW tag is meaning (§5.3), not focus",
     "EpisodeRow.brs:m.bar.color = m.t.marquee": "progress is meaning (§5.3)",
     "Theme.brs:fmt(mins) + \"m\"": "AWMinutes, under an hour",
+    "SurpriseScreen.brs:m.grid.vert": "three rows, all on screen (§14.4)",
     "NavRail.brs:r.pill.color = m.t.marquee": "the selected rail item is the one allowed marquee chrome (§5.3)",
 }
 
-# Tiles whose art comes in any shape: it is seated again when its real size is known.
-SEATED = {"GridTile.brs": "onArtLoaded", "PosterTile.brs": "onArtLoaded", "EpisodeRow.brs": "onStillLoaded"}
+# Tiles whose art comes in any shape: it is seated again when its real size is known, and when the tile grows.
+SEATED = {"GridTile.brs": ("onArtLoaded", "setSize"), "PosterTile.brs": ("onArtLoaded", "setSize"),
+          "EpisodeRow.brs": ("onStillLoaded",)}
 
 
 def code(raw):
@@ -52,10 +55,10 @@ def main(root=None):
     files = sorted((root or ROOT).glob("*.brs"))
     for f in files:
         text = code(f.read_text())
-        if f.name in SEATED:
-            at = text.find(f"sub {SEATED[f.name]}()")
+        for sub in SEATED.get(f.name, ()):
+            at = text.find(f"sub {sub}(")
             if at < 0 or "AWSeatArt(" not in text[at:text.find("end sub", at)]:
-                findings.append((f.name, text.count("\n", 0, max(at, 0)) + 1, "§14.14 art not seated on its caption", SEATED[f.name]))
+                findings.append((f.name, text.count("\n", 0, max(at, 0)) + 1, "§14.14 art not seated on its caption", sub))
         for name, rx in RULES:
             for m in rx.finditer(text):
                 line = text.count("\n", 0, m.start()) + 1
