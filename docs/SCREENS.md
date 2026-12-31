@@ -274,8 +274,8 @@ For: send a film to the television
 
 ## Android sheets
 
-Files: android/app/src/main/java/app/archivewatch/android/ui/Sheet.kt, android/app/src/main/java/app/archivewatch/android/ui/FilterSheet.kt
-Views: AppSheet
+Files: android/app/src/main/java/app/archivewatch/android/ui/Sheet.kt, android/app/src/main/java/app/archivewatch/android/ui/FilterSheet.kt, android/app/src/main/java/app/archivewatch/android/ui/tv/TvFocus.kt
+Views: AppSheet, FilterSheet
 From: Browse > Filters
 For: narrow the films to a kind they want
 

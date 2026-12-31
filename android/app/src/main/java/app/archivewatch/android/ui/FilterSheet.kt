@@ -50,11 +50,11 @@ import app.archivewatch.android.data.CatalogFacet
 import app.archivewatch.android.data.CatalogFacets
 import app.archivewatch.android.data.FacetOption
 import app.archivewatch.android.ui.tv.LocalIsTelevision
+import app.archivewatch.android.ui.tv.claim
 import app.archivewatch.android.ui.tv.tvRing
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
 
@@ -147,10 +147,7 @@ fun FilterSheet(
     val first = remember { FocusRequester() }
     val television = LocalIsTelevision.current
     LaunchedEffect(open, values != null) {
-        if (television) repeat(10) {
-            delay(50)
-            if (runCatching { first.requestFocus() }.isSuccess) return@LaunchedEffect
-        }
+        if (television) first.claim()
     }
 
     AppSheet(onDismissRequest = onDismiss, sheetState = sheet) {
