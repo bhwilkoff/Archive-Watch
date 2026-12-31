@@ -85,7 +85,7 @@ struct SeriesDetailView: View {
             // image inside frame(maxWidth: .infinity) reports its cover size
             // and drags the column off both edges (DetailHero's trap).
             Color.clear
-                .frame(maxWidth: .infinity).frame(height: 220)
+                .frame(maxWidth: .infinity).frame(height: hSize == .regular ? 380 : 220)
                 .background { PosterImage(url: artURL) }
                 .clipped()
             VStack(alignment: .leading, spacing: 12) { identityColumn }
@@ -108,7 +108,7 @@ struct SeriesDetailView: View {
                                 .background { PosterImage(url: artURL) }
                                 .clipShape(.rect(cornerRadius: 12))
                             VStack(alignment: .leading, spacing: 12) { identityColumn }
-                                .frame(minWidth: 360, maxWidth: 520, alignment: .leading)
+                                .frame(minWidth: 360, idealWidth: 360, maxWidth: 520, alignment: .leading)   // ideal: what ViewThatFits measures
                             Spacer(minLength: 0)
                         }
                         .padding([.horizontal, .top])

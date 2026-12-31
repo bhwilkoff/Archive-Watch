@@ -282,7 +282,7 @@ struct CastSheet: View {
                 ProgressView("Looking for TVs…")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                ContentUnavailableView("No Cast devices on this Wi-Fi network.",
+                ContentUnavailableView("No Cast devices on this Wi\u{2011}Fi network.",
                                        systemImage: "tv.slash")
             }
         } else {

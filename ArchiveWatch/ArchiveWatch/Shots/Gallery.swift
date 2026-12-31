@@ -31,7 +31,10 @@ extension View {
 
     @ViewBuilder private func shotsGalleryContent() -> some View {
         if let name = ProcessInfo.processInfo.environment["APP_SHOW"], !name.isEmpty {
+            // The shell's tint (RootView, iOS-DESIGN §7.1a): without it every sheet was drawn in the system's blue.
             SceneRouterHost { ShotsGallery(name: name) }
+                .tint(Color.primary)
+                .toggleStyle(SwitchToggleStyle(tint: Brand.primary))
         } else {
             self
         }

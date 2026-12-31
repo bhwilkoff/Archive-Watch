@@ -182,7 +182,9 @@ struct SharedListView: View {
     @State private var added = false
     @State private var run: PlaylistRun?
 
-    private let cols = [GridItem(.adaptive(minimum: 110), spacing: 14)]
+    @Environment(\.horizontalSizeClass) private var hSize
+    /// A playlist's own grid, so the same films sit in the same columns before and after they are saved.
+    private var cols: [GridItem] { .posterGrid(hSize) }
 
     private var items: [Catalog.Item] { store.itemsByIDs(shared.archiveIDs) }
     private var missing: Int { shared.archiveIDs.count - items.count }
@@ -219,7 +221,7 @@ struct SharedListView: View {
                     playControls
                     LazyVGrid(columns: cols, spacing: 18) {
                         ForEach(items) { item in
-                            Button { router.push(item) } label: { PosterTile(item: item) }
+                            Button { router.push(item) } label: { PosterTile(item: item, width: nil) }
                                 .buttonStyle(.plain)
                         }
                     }.padding(.horizontal)

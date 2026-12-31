@@ -37,12 +37,6 @@ struct JoinRoomSheet_iOS: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 20) {
-                // What THIS device can do, derived rather than written, so
-                // no surface can drift into advertising what it has not got.
-                Text(WatchTogetherHere.summary)
-                    .font(.callout).foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal)
                 Text("Enter the code your host reads out.")
                     .font(.callout).foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
