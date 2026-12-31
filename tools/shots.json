@@ -954,7 +954,7 @@
   "DownloadSheet": {
    "ios": {
     "gallery": "DownloadSheet",
-    "expect": "Download"
+    "expect": "Download|Keep on This Device"
    }
   },
   "EpisodePlayerContainer": {
@@ -996,7 +996,7 @@
   "GoLiveSheet": {
    "ios": {
     "gallery": "GoLiveSheet",
-    "expect": "YouTube"
+    "expect": "YouTube|Go Live"
    }
   },
   "JoinRoomSheet_iOS": {
@@ -1008,7 +1008,7 @@
   "PlayerView": {
    "ios": {
     "gallery": "PlayerView",
-    "expect": "Impact"
+    "expect": "Impact|NA MAY"
    }
   },
   "PlaylistDetailView": {
@@ -1024,7 +1024,7 @@
   "PlaylistPlayerContainer": {
    "ios": {
     "gallery": "PlaylistPlayerContainer",
-    "expect": "Impact"
+    "expect": "Impact|NA MAY"
    }
   },
   "PublicDomainView": {
@@ -1058,7 +1058,7 @@
   "StudioControlsSheet": {
    "ios": {
     "gallery": "StudioControlsSheet",
-    "expect": "Layout|Film"
+    "expect": "Layout|Film|Broadcast"
    }
   },
   "SurfPlayer": {
