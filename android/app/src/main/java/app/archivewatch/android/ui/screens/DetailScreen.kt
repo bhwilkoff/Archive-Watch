@@ -852,7 +852,7 @@ private fun GetSubtitlesSheet(
         Column(Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) {
             Text("Subtitles", style = MaterialTheme.typography.titleMedium)
             Text(
-                "This film has none. The best English match on OpenSubtitles downloads to this phone.",
+                "This film has none. The best English match on OpenSubtitles downloads to this device.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp, bottom = 12.dp),

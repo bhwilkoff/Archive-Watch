@@ -1,8 +1,6 @@
 package app.archivewatch.android.ui.tv
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -145,70 +142,37 @@ fun TvSharedListScreen(
             Modifier.padding(start = TvDims.OverscanH, bottom = 22.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            // The one television button (TV-DESIGN §4.5a), so the second and third have their fill.
             if (playable.isNotEmpty()) {
-                Box(
-                    Modifier
-                        .tvFocusable(
-                            onClick = {
-                                scope.launch {
-                                    PlaylistPlay.play(shown, container.userState.completedIDs())
-                                        ?.let { nav.push(Route.Player(it)) }
-                                }
-                            },
-                            focusRequester = playButton,
-                            shape = RoundedCornerShape(28.dp),
-                            exitLeftTo = railFocus,
-                        )
-                        .background(SharedAccent, RoundedCornerShape(28.dp)),
-                ) {
-                    Text(
-                        "Play",
-                        fontSize = TvType.Heading,
-                        fontWeight = FontWeight.Medium,
-                        color = Color.Black,
-                        modifier = Modifier.padding(horizontal = 32.dp, vertical = 14.dp),
-                    )
-                }
-            }
-            if (playable.size > 1) {
-                Box(
-                    Modifier.tvFocusable(
-                        onClick = { PlaylistPlay.shuffle(shown)?.let { nav.push(Route.Player(it)) } },
-                        shape = RoundedCornerShape(28.dp),
-                    ),
-                ) {
-                    Text(
-                        "Shuffle",
-                        fontSize = TvType.Heading,
-                        fontWeight = FontWeight.Medium,
-                        color = Color.White,
-                        modifier = Modifier.padding(horizontal = 32.dp, vertical = 14.dp),
-                    )
-                }
-            }
-            Box(
-                Modifier.tvFocusable(
+                TvActionPill(
+                    "Play",
                     onClick = {
-                        if (!added && !alreadyHave) {
-                            scope.launch {
-                                container.userState.createPlaylist(name, archiveIDs)
-                                added = true
-                            }
+                        scope.launch {
+                            PlaylistPlay.play(shown, container.userState.completedIDs())
+                                ?.let { nav.push(Route.Player(it)) }
                         }
                     },
-                    focusRequester = addButton,
-                    shape = RoundedCornerShape(28.dp),
-                    exitLeftTo = if (playable.isEmpty()) railFocus else null,
-                ),
-            ) {
-                Text(
-                    if (added || alreadyHave) "In your library" else "Add to my library",
-                    fontSize = TvType.Heading,
-                    fontWeight = FontWeight.Medium,
-                    color = Color.White,
-                    modifier = Modifier.padding(horizontal = 28.dp, vertical = 14.dp),
+                    focusRequester = playButton,
+                    primary = true,
+                    exitLeftTo = railFocus,
                 )
             }
+            if (playable.size > 1) {
+                TvActionPill("Shuffle", onClick = { PlaylistPlay.shuffle(shown)?.let { nav.push(Route.Player(it)) } })
+            }
+            TvActionPill(
+                if (added || alreadyHave) "In your library" else "Add to my library",
+                onClick = {
+                    if (!added && !alreadyHave) {
+                        scope.launch {
+                            container.userState.createPlaylist(name, archiveIDs)
+                            added = true
+                        }
+                    }
+                },
+                focusRequester = addButton,
+                exitLeftTo = if (playable.isEmpty()) railFocus else null,
+            )
         }
 
         LazyVerticalGrid(
