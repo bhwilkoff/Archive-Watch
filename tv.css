@@ -250,6 +250,7 @@ html.tv .share-menu-trigger {
  * link to archive.org — which is not a store, and is the point of the app. */
 .tv .foot-apps,
 .tv .foot-sep,
+.tv .feed-sub,
 .tv .store-links {
   display: none !important;
 }
@@ -1004,7 +1005,7 @@ html.tv .player-endcard-actions button { font-size: var(--tv-body); padding: 14p
   padding: 8px 14px;
   border-radius: 10px;
 }
-.tv .about-donate { font-size: var(--tv-body-lg); padding: 16px 32px; }
+.tv .about-card .about-donate { font-size: var(--tv-body-lg); padding: 16px 32px; }
 
 /* ------------------------------------------------------------------ *
  * Asking before something irreversible                                *
@@ -1080,7 +1081,8 @@ html.tv .player-endcard-actions button { font-size: var(--tv-body); padding: 14p
 .tv #item-cast { padding: 24px; margin-left: -24px; margin-right: -24px; }
 
 /* Room code by remote (installJoinPad): four slots over the alphabet grid. */
-.tv .tv-joinpad { display: grid; gap: 28px; max-width: 1100px; }
+.tv .tv-joinpad { display: grid; gap: 28px; width: fit-content; max-width: 1100px; }
+.tv .tv-joinpad label { font-size: var(--tv-caption); }
 .tv .tv-join-slots { display: flex; gap: 16px; }
 .tv .tv-join-slots span {
   width: 88px; height: 104px; display: grid; place-items: center;
@@ -1105,3 +1107,6 @@ html.tv .player-endcard-actions button { font-size: var(--tv-body); padding: 14p
 /* Browse's match count is a fact the viewer reads, not a footnote: watch.css
  * leaves it at the web's small size, ~16px on a 1080p panel. */
 .tv #browse-count { font-size: var(--tv-caption, 20px); }
+
+/* Room for the focus ring beside the sentence. */
+html.tv .error .btn-ghost { margin-left: 16px; }

@@ -1,0 +1,50 @@
+[
+ {
+  "screen": "page cast",
+  "device": "web, 375 wide",
+  "what": "The first line of the credit runs right to both sides of the screen with no margin (\"ARCHIVEWATCH.ORG \u00b7 PUBLIC DOMAIN \u00b7 COURTESY OF\" line, left and right sides)",
+  "look": "ef49e3257b1635e6",
+  "seen": "2026-12-30",
+  "pr": 106
+ },
+ {
+  "screen": "page cast",
+  "device": "web, 1440 wide",
+  "what": "The screen is black with only a credit and a small spinner, so nothing says which film was received or that it is on its way (Whole screen, above the credit line and spinner)",
+  "look": "ef49e3257b1635e6",
+  "seen": "2026-12-30",
+  "pr": 106
+ },
+ {
+  "screen": "page cast",
+  "device": "web, 375 wide",
+  "what": "The screen is black with only a credit and a tiny spinner, so nothing says which film was received or that it is on its way (Whole screen, above the credit line and spinner)",
+  "look": "ef49e3257b1635e6",
+  "seen": "2026-12-30",
+  "pr": 106
+ },
+ {
+  "screen": "view channels",
+  "device": "TV web",
+  "what": "The screen shows an error message instead of any channels or programs, so there is nothing to watch (The red panel under the Channels title, \"The channel guide is out of date.\")",
+  "look": "b71db002bc3d6bbb",
+  "seen": "2026-12-30",
+  "pr": 106
+ },
+ {
+  "screen": "view channels",
+  "device": "web, 1440 wide",
+  "what": "The screen shows an error message instead of any channels or programs, so there is nothing to watch (The red panel under the Channels title, \"The channel guide is out of date.\")",
+  "look": "bc9fd3719573dce4",
+  "seen": "2026-12-30",
+  "pr": 106
+ },
+ {
+  "screen": "view channels",
+  "device": "web, 375 wide",
+  "what": "The screen shows an error message instead of any channels or programs, so there is nothing to watch (The red panel under the Arrange and Create Channel buttons, \"The channel guide is out of date.\")",
+  "look": "bc9fd3719573dce4",
+  "seen": "2026-12-30",
+  "pr": 106
+ }
+]

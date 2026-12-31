@@ -263,6 +263,11 @@ a { color: var(--color-link); }
 /* Wide hero art (a real backdrop) — a well-composed 16:9 still, not a cropped poster. */
 .hero-poster.hero-wide { width: clamp(200px, 56vw, 560px);
   width: clamp(200px, 56cqi, 560px); aspect-ratio: 16 / 9; }
+/* On a phone the words need as much room as the still, and the dots a line of their own. */
+@media (max-width: 479px) {
+  .hero-poster.hero-wide { width: 44vw; width: 44cqi; }
+  .hero-slide { padding-bottom: 40px; }
+}
 
 .hero-copy { position: relative; z-index: 1; min-width: 0; }
 .hero-eyebrow {
@@ -738,6 +743,7 @@ input[type="search"] {
   border: 1px solid var(--border); border-radius: var(--radius);
   background: var(--bg);
 }
+.epg:empty { display: none; }
 /* Rows must span their CONTENT (rail + full strip), not the viewport —
    otherwise the sticky rail's containing box ends after one screen-width
    and the rail scrolls away. */
@@ -1060,6 +1066,8 @@ dialog#player::backdrop { background: rgba(0, 0, 0, 0.85); }
   letter-spacing: .11em; text-transform: uppercase;
   color: var(--color-primary);
 }
+/* Under the poster on a phone, beside it from 700px. */
+@media (max-width: 699px) { .item-eyebrow { margin-top: 14px; } }
 
 /* The Cast button is a word, not a glyph: the square-brackets symbol it used
    is the FULLSCREEN glyph, so it sat beside the browser's own fullscreen
@@ -1202,7 +1210,7 @@ a.person:focus-visible { outline: 2px solid var(--color-primary); outline-offset
 
 /* Search's ways in without typing: the full width of the grid they sit in. */
 .search-doors { grid-column: 1 / -1; }
-.search-doors .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.search-doors .chips { display: flex; flex-wrap: wrap; gap: 10px; padding-left: 0; padding-right: 0; }
 .search-doors p { margin: 4px 0 10px; }
 
 .series-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }

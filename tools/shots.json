@@ -1,5 +1,21 @@
 {
  "version": 1,
+ "platforms": {
+  "ships": {
+   "iPhone": "App Store, live 1.52.23",
+   "iPad": "The same App Store app",
+   "Duo": "The same App Store app",
+   "Mac": "App Store, live 1.52.23",
+   "Apple TV": "App Store, live 1.52.23",
+   "Android phone": "Google Play production, live 1.52.37",
+   "Android tablet": "The same Play app",
+   "Android TV": "Google Play, and Amazon Appstore for Fire TV (live)",
+   "web": "archivewatch.org",
+   "TV web": "Samsung Apps TV, in review (ops/pulse.json)",
+   "Roku": "Roku Channel Store, live 1.0.82"
+  },
+  "not_shipped": {}
+ },
  "app": {
   "web": {
    "network": true,
