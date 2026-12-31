@@ -36,6 +36,7 @@
    "gallery": "app.archivewatch.android.shots.GalleryActivity"
   },
   "apple": {
+   "prepare": "xcrun metal --version >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain",
    "project": "ArchiveWatch/ArchiveWatch.xcodeproj",
    "scheme": "ArchiveWatch",
    "id": "app.archivewatch.tvos",
