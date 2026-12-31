@@ -25,12 +25,25 @@ extension View {
 #if os(iOS)
 extension View {
     /// The iOS window hands its router to what it draws, so the Gallery gets a router of its own.
-    @ViewBuilder func shotsGalleryWindow() -> some View {
+    func shotsGalleryWindow() -> some View {
+        shotsGalleryContent().task { await turnSideways() }
+    }
+
+    @ViewBuilder private func shotsGalleryContent() -> some View {
         if let name = ProcessInfo.processInfo.environment["APP_SHOW"], !name.isEmpty {
             SceneRouterHost { ShotsGallery(name: name) }
         } else {
             self
         }
+    }
+}
+
+/// The sideways pictures ask for it with APP_LANDSCAPE: a simulator cannot be turned from outside.
+@MainActor private func turnSideways() async {
+    guard ProcessInfo.processInfo.environment["APP_LANDSCAPE"] == "1" else { return }
+    try? await Task.sleep(for: .milliseconds(300))
+    for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+        scene.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight))
     }
 }
 #endif
