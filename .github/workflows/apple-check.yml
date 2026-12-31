@@ -138,5 +138,9 @@ jobs:
       # credentials, or give ten minutes to the soak. Any other skip is red.
       - name: The Watch Together Studio suite
         env:
+          # The owner's Mac cannot run this suite (audio recording is refused, and its local
+          # stream server times out). mac-runner reads the word below, outside a comment, and
+          # leaves this whole workflow to GitHub, as it does shots.yml.
+          LEFT_TO_GITHUB: simulator
           AW_ALLOWED_SKIPS: "8.76 8.21 8.9 8.3"
         run: bash tools/test_studio_all.sh --strict
