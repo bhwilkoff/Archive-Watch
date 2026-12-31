@@ -4,7 +4,6 @@ import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -38,7 +37,6 @@ import app.archivewatch.android.ui.theme.ArchiveWatchTheme
 import kotlinx.coroutines.delay
 import app.archivewatch.android.ui.tv.LocalIsTelevision
 import app.archivewatch.android.ui.tv.TvFilterPanel
-import app.archivewatch.android.ui.tv.TvHomeScreen
 import app.archivewatch.android.ui.tv.TvJoinRoomScreen
 import app.archivewatch.android.ui.tv.TvSharedListScreen
 
@@ -120,15 +118,12 @@ private fun Screen(container: AppContainer, show: String) {
                 byName("PlayerScreenKt", show, player, sync, spec, captions, container, none, open)
             } else byName("PlayerScreenKt", show, player, sync, spec, captions, container, none)
         }
-        // Home with the rail open: the rail shows its names only while something in it has focus.
+        // The rail open: it shows its names only while something in it has focus.
         "TvRailButton" -> {
             val rail = remember { FocusRequester() }
-            Row {
-                byName("tv.TvAppRootKt", "TvNavRail", nav, rail)
-                TvHomeScreen(container, nav)
-            }
+            byName("tv.TvAppRootKt", "TvNavRail", nav, rail)
             LaunchedEffect(Unit) {
-                delay(3_000)    // after Home has taken its own first focus
+                delay(1_000)
                 rail.requestFocus()
             }
         }
