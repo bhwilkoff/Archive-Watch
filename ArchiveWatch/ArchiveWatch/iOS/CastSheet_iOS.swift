@@ -48,6 +48,10 @@ final class CastController {
     @ObservationIgnored private var modelContext: ModelContext?
 
     func startSearching() {
+        #if DEBUG && SHOTS
+        // Looking asks "find devices on local networks?", which a phone keeps over every screen that follows.
+        if ProcessInfo.processInfo.environment["AW_NO_SYNC"] != nil { return }
+        #endif
         guard browser == nil else { return }
         DiagFile.log("AWCAST browse start")
         searching = true
