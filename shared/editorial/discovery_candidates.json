@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-30T11:36:48Z",
+  "updated_at": "2026-12-31T12:00:58Z",
   "description": "Public-domain film candidates discovered via Wikidata (P724 Internet Archive ID + P6216 public-domain flag), not yet in our catalogs. Drained by tools/ingest_candidates.py.",
   "stats": {
-    "total": 77917,
+    "total": 77918,
     "new_this_run": 0,
     "awaiting_ingest": 1010,
     "with_archive_id": 69594
@@ -1069045,6 +1069045,21 @@
       "rightsConfidence": "low",
       "status": "new",
       "discovered_at": "2026-06-01T03:38:14Z"
+    },
+    {
+      "iaid": "moretappings",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Tapped TV, Cartoons w/Commercials",
+      "year": 1990,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2026-12-31T12:00:03Z",
+      "ingested_at": "2026-12-31T12:00:58Z"
     }
   ]
 }
