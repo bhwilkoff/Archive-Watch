@@ -558,7 +558,8 @@
      "aw_start_tab": "home"
     },
     "expect": "Public Domain Day|Continue Watching|Top Rated|Watching Now"
-   }
+   },
+   "same_as": "HomeScreen"
   },
   "TvBrowseScreen": {
    "androidtv": {
@@ -710,12 +711,9 @@
   },
   "TvRailButton": {
    "androidtv": {
-    "door": {
-     "aw_start_tab": "home"
-    },
-    "expect": "Public Domain Day|Continue Watching|Top Rated|Watching Now"
-   },
-   "same_as": "TvHomeScreen"
+    "gallery": "TvRailButton",
+    "expect": "Surprise"
+   }
   },
   "HomeView": {
    "ios": {
@@ -1361,6 +1359,30 @@
     "gallery": "ClipStudioView",
     "expect": "Clip"
    }
+  },
+  "VersionSheet": {
+   "android": {
+    "gallery": "VersionSheet",
+    "expect": "Choose Version"
+   }
+  },
+  "GetSubtitlesSheet": {
+   "android": {
+    "gallery": "GetSubtitlesSheet",
+    "expect": "Subtitles"
+   }
+  },
+  "PhonePlayerOptionsSheet": {
+   "android": {
+    "gallery": "PhonePlayerOptionsSheet",
+    "expect": "Player Options|Speed"
+   }
+  },
+  "TvPlayerOptionsPanel": {
+   "androidtv": {
+    "gallery": "TvPlayerOptionsPanel",
+    "expect": "Player Options"
+   }
   }
  },
  "cannot": {
@@ -1381,10 +1403,6 @@
   "mac:StudioScreenSource, Window": "not a screen: a list entry naming another app's window"
  },
  "owed": [
-  "VersionSheet",
-  "GetSubtitlesSheet",
-  "PhonePlayerOptionsSheet",
-  "TvPlayerOptionsPanel",
   "ChannelWindowPlayer, popover",
   "StudioPlayerContainer",
   "StudioSceneBar, popover"
