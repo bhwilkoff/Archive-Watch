@@ -254,7 +254,7 @@
    },
    "expect": "Impact"
   },
-  "dialog tmdbAtWidth in watch.js": {
+  "dialog arrangeDialog in watch.js": {
    "web": {
     "open": "/#/channels",
     "do": [
@@ -274,7 +274,7 @@
     "expect": "Move down"
    }
   },
-  "dialog tmdbAtWidth in watch.js, 2": {
+  "dialog createDialog in watch.js": {
    "web": {
     "open": "/#/channels",
     "do": [
@@ -285,7 +285,7 @@
    "expect": "Create a Channel",
    "same_as": "dialog channelnew"
   },
-  "dialog tmdbAtWidth in watch.js, 3": {
+  "dialog shareMenu in watch.js": {
    "web": {
     "open": "/#/item/Impact_1949",
     "do": [
@@ -304,7 +304,7 @@
     "expect": "Point your phone camera"
    }
   },
-  "dialog tmdbAtWidth in watch.js, 4": {
+  "dialog versionMenu in watch.js": {
    "web": {
     "open": "/#/item/white.zombie.1932",
     "do": [
@@ -316,7 +316,7 @@
    "expect": "Choose Version",
    "same_as": "dialog versionmenu"
   },
-  "dialog tmdbAtWidth in watch.js, 5": {
+  "dialog playlistMenu in watch.js": {
    "web": {
     "open": "/#/item/Impact_1949",
     "do": [
@@ -327,7 +327,7 @@
    "expect": "Add to playlist",
    "same_as": "dialog playlistmenu"
   },
-  "dialog tmdbAtWidth in watch.js, 6": {
+  "dialog start in watch.js": {
    "web": {
     "open": "/#/item/Impact_1949",
     "do": [
