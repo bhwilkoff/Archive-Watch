@@ -28,7 +28,15 @@
   "roku": {
    "first": {
     "contentId": "selftest:mute"
-   }
+   },
+   "ready": "Popular|Continue Watching",
+   "extras": [
+    [
+     "shared/editorial/collection_metadata.json",
+     "data/collections.json"
+    ]
+   ],
+   "no_people": "the channel has no sign-in and no account, and its data is the public-domain catalog"
   },
   "android": {
    "id": "com.archivewatch.app.shots",
