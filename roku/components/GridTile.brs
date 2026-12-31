@@ -33,6 +33,7 @@ end sub
 sub onArtLoaded()
     ready = (m.art.loadStatus = "ready")
     m.plate.visible = not ready
+    if ready then AWSeatArt(m.art, 0, 0, m.plate.width, m.plate.height, "foot")
     ' The card is a PLACEHOLDER: once the picture is up it goes, or the title
     ' reads straight across the artwork.
     m.tileLabel.visible = not ready
@@ -42,7 +43,7 @@ end sub
 
 sub setSize(w as Integer, h as Integer)
     m.plate.width = w : m.plate.height = h
-    m.art.width = w : m.art.height = h
+    AWSeatArt(m.art, 0, 0, w, h, "foot")
     m.art.loadDisplayMode = "scaleToFit"   ' Decision 097 — never reshape art
     ' Decode at the FOCUSED size (210x315) whatever the current display size,
     ' so the bitmap is bounded and focus never triggers a re-decode. See
@@ -89,6 +90,5 @@ sub onFocusChanged()
     m.focused = f
     if f then setSize(210, 315) else setSize(192, 288)
     m.caption.visible = true
-    m.caption.color = iif(f, m.t.textPri, m.t.textSec)
     AWFramePlace(m.frame, m.art, f)
 end sub

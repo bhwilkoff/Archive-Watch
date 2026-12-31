@@ -25,7 +25,8 @@ sub init()
     m.grid.focusBitmapUri = "pkg:/images/focus_none.9.png"
     m.grid.focusFootprintBitmapUri = "pkg:/images/focus_none.9.png"
     m.grid.drawFocusFeedbackOnTop = false
-    m.grid.vertFocusAnimationStyle = "floatingFocus"
+    ' Floating, the third row was lit with its words below the screen (§4.3).
+    m.grid.vertFocusAnimationStyle = "fixedFocus"
     m.grid.ObserveField("itemSelected", "onSelected")
 end sub
 

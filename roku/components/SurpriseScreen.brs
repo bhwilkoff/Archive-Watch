@@ -44,6 +44,7 @@ sub init()
         rest = AWPillBuild(m.places)
         AWPillLayout(rest, 0, 0, 300)
         b = m.places.CreateChild("Button")
+        AWChipFont(b)
         b.minWidth = 150
         b.height = 60
         b.text = p.label

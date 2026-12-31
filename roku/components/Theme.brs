@@ -95,7 +95,7 @@ function AWThemeBuild() as Object
         fMeta:    24
 
         ' §4.3 / §4.4
-        safeX:    96
+        edgeX:    42
         safeY:    54
         readX:    192
         overhang: 115
@@ -340,7 +340,8 @@ sub AWFramePlace(f as Object, art as Object, lit as Boolean)
     if bw > 0 and bh > 0
         sx = w / bw : sy = h / bh
         sc = sx : if sy < sc then sc = sy
-        dw = Int(bw * sc) : dh = Int(bh * sc)
+        ' Rounded, not cut: 191.99 cut to 191 left a line of art past its own corner.
+        dw = Int(bw * sc + 0.5) : dh = Int(bh * sc + 0.5)
     end if
     x = Int((w - dw) / 2) : y = Int((h - dh) / 2)
     ' The frame group sits at the PARENT's origin; the art may not. A tile's
@@ -381,6 +382,35 @@ sub AWFramePlace(f as Object, art as Object, lit as Boolean)
         p.visible = (lit and ready)
     end for
 end sub
+
+' Art of another shape than its box is drawn whole (Decision 097), and "scaleToFit"
+' leaves it floating in the middle: a landscape still stood 85 px above its own title,
+' and episode stills began at four different left edges. `side` is where it sits:
+' "foot" on the box's bottom edge, over its caption, or "left" halfway down. Either
+' way it starts at the box's left edge, where its words start.
+' Call it once the art is ready; the frame is then placed on the art as it stands.
+sub AWSeatArt(art as Object, x as Integer, y as Integer, w as Integer, h as Integer, side as String)
+    dw = w : dh = h
+    if art.loadStatus = "ready" and art.bitmapWidth > 0 and art.bitmapHeight > 0
+        sc = w / art.bitmapWidth
+        if h / art.bitmapHeight < sc then sc = h / art.bitmapHeight
+        dw = Int(art.bitmapWidth * sc + 0.5) : dh = Int(art.bitmapHeight * sc + 0.5)
+    end if
+    art.width = dw : art.height = dh
+    if side = "foot"
+        art.translation = [x, y + h - dh]
+    else
+        art.translation = [x, y + Int((h - dh) / 2)]
+    end if
+end sub
+
+' "48m", "1h 50m": a length of time as every other app here says it.
+function AWMinutes(seconds as Integer) as String
+    mins = Int((seconds + 59) / 60)
+    if mins < 1 then mins = 1
+    if mins < 60 then return fmt(mins) + "m"
+    return fmt(Int(mins / 60)) + "h " + fmt(mins mod 60) + "m"
+end function
 
 ' §13.5 — a BUTTON is a 60 px pill built from two end caps and a stretched
 ' middle slice, in one of three finishes: "rest" (11% white), "focus" (solid
@@ -501,10 +531,16 @@ function AWTextWidth(parent as Object, font as Object, text as String) as Intege
     return Int(l.boundingRect().width)
 end function
 
-' Roku's Button draws with its OWN font (not one of ours), so a width measured
-' from our Label fonts under-shoots and a clamped maxWidth ellipsizes the label
-' ("Featur…"). The honest width is the Button's rendered boundingRect(), which
-' exists only after a layout pass — so callers set minWidth to an estimate,
+' A Button left alone draws in Roku's own font, so the pills on Movies, Search and Surprise were a second
+' typeface beside the Inter ones on Detail and Series (§13.1: buttons are Row).
+sub AWChipFont(b as Object)
+    b.textFont = m.t.uRow
+    b.focusedTextFont = m.t.uRow
+end sub
+
+' A Button adds its own padding, so a width measured from the label under-shoots
+' and a clamped maxWidth ellipsizes it ("Featur…"). The honest width is the
+' Button's rendered boundingRect(), which exists only after a layout pass — so callers set minWidth to an estimate,
 ' start a 50 ms Timer, and on fire call these to re-lay the rest pills and the
 ' positions to the real widths. Horizontal (chips) and vertical (doors) forms.
 sub AWFitPillRow(buttons as Object, pills as Object, gap as Integer)

@@ -10293,6 +10293,68 @@
     "replies": 0,
     "quotes": 0
    }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5jgkwmsew2m",
+   "platform": "bluesky",
+   "id": "ride_ranger_ride",
+   "slot": "one-line",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-25T20:25:48.085895+00:00",
+   "sampled": "2026-12-31T21:21:20.781043+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117848825347323974",
+   "platform": "mastodon",
+   "id": "ride_ranger_ride",
+   "slot": "one-line",
+   "format": "video",
+   "window": "7d",
+   "posted": "2026-12-25T20:25:48.085895+00:00",
+   "sampled": "2026-12-31T21:21:20.781043+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
+  },
+  {
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5w33lndvr27",
+   "platform": "bluesky",
+   "id": "silent-the-four-musicians-of-bremen",
+   "slot": "double-bill",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-30T21:04:51.758331+00:00",
+   "sampled": "2026-12-31T21:21:20.781043+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0,
+    "quotes": 0
+   }
+  },
+  {
+   "url": "https://mastodon.social/@archivewatch/117877292353800580",
+   "platform": "mastodon",
+   "id": "silent-the-four-musicians-of-bremen",
+   "slot": "double-bill",
+   "format": "video",
+   "window": "24h",
+   "posted": "2026-12-30T21:04:51.758331+00:00",
+   "sampled": "2026-12-31T21:21:20.781043+00:00",
+   "metrics": {
+    "likes": 0,
+    "reposts": 0,
+    "replies": 0
+   }
   }
  ]
 }

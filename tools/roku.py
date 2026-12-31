@@ -39,7 +39,11 @@ Usage:
   python3 tools/roku.py log 20
   python3 tools/roku.py launch [--params 'contentId=abc&mediaType=movie']
 
-Env: AW_ROKU_HOST (default 10.0.0.155), AW_ROKU_PASS (default 8536).
+Env: AW_ROKU_HOST (default 10.0.0.155).
+
+The developer password is never written here. It comes from AW_ROKU_PASS or ROKU_DEV_PASS, or the Keychain, where it is
+saved once (the command asks for it, and the item is then read without a prompt):
+  security add-generic-password -U -s roku-dev -a rokudev -w
 """
 import argparse
 import datetime
@@ -56,7 +60,6 @@ import zipfile
 
 HOST = os.environ.get("AW_ROKU_HOST", "10.0.0.155")
 USER = os.environ.get("AW_ROKU_USER", "rokudev")
-PASS = os.environ.get("AW_ROKU_PASS", "8536")
 ECP = f"http://{HOST}:8060"
 DEV = f"http://{HOST}"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -74,15 +77,40 @@ KEYS = {"home": "Home", "rev": "Rev", "fwd": "Fwd", "play": "Play", "select": "S
         "search": "Search", "enter": "Enter", "star": "Info"}
 
 
-def curl(*args, timeout=30, binary=False):
+def curl(*args, timeout=30, binary=False, config=None):
     r = subprocess.run(["curl", "-s", "--max-time", str(timeout), *args],
+                       input=config.encode() if config else None,
                        capture_output=True, timeout=timeout + 15)
     return r.stdout if binary else r.stdout.decode(errors="replace")
 
 
-def dev_curl(*args, timeout=60, binary=False):
-    """The developer web installer speaks HTTP DIGEST auth, not basic."""
-    return curl("--digest", "-u", f"{USER}:{PASS}", *args, timeout=timeout, binary=binary)
+def password():
+    """The developer password: the environment, else the Keychain item `roku-dev`."""
+    found = os.environ.get("AW_ROKU_PASS") or os.environ.get("ROKU_DEV_PASS")
+    if not found:
+        try:
+            found = subprocess.run(["security", "find-generic-password", "-s", "roku-dev", "-a", USER, "-w"],
+                                   stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                                   timeout=20).stdout.rstrip("\n")
+        except (OSError, subprocess.TimeoutExpired):
+            found = ""
+    if not found:
+        sys.exit("no Roku developer password: set AW_ROKU_PASS, or run "
+                 f"`security add-generic-password -U -s roku-dev -a {USER} -w`")
+    return found
+
+
+def dev_curl(*args, timeout=60, binary=False, passwd=False):
+    """curl against the developer web server, which wants digest auth. `passwd` adds the form field some of its
+    pages also ask for. The password goes to curl on stdin, never on a command line."""
+    def quoted(value):
+        return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+    secret = password()
+    config = f"user = {quoted(f'{USER}:{secret}')}\n"
+    if passwd:
+        config += f"form = {quoted(f'passwd={secret}')}\n"
+    return curl("--digest", *args, "-K", "-", timeout=timeout, binary=binary, config=config)
 
 
 # ------------------------------------------------------------------ commands
@@ -164,9 +192,9 @@ def installer_messages(html):
 
 
 def post_install(submit, zip_path=None):
-    args = ["-F", f"mysubmit={submit}", "-F", f"passwd={PASS}"]
+    args = ["-F", f"mysubmit={submit}"]
     args += ["-F", f"archive=@{zip_path}"] if zip_path else ["-F", "archive="]
-    return dev_curl(*args, f"{DEV}/plugin_install", timeout=180)
+    return dev_curl(*args, f"{DEV}/plugin_install", timeout=180, passwd=True)
 
 
 def cmd_deploy(args):
@@ -301,7 +329,7 @@ def cmd_type(args):
 def cmd_shot(args):
     os.makedirs(QA_DIR, exist_ok=True)
     page = dev_curl("-F", "mysubmit=Screenshot", "-F", "archive=",
-                    "-F", f"passwd={PASS}", f"{DEV}/plugin_inspect", timeout=90)
+                    f"{DEV}/plugin_inspect", timeout=90, passwd=True)
     if "Screenshot ok" not in page:
         print("screenshot not taken — is a DEV channel installed and running?")
         sys.exit(1)

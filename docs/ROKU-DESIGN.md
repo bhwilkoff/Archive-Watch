@@ -175,8 +175,8 @@ Wikidata stills.
 The floor is 24. Body and Item share a size and differ by weight — the "three
 weights × two sizes" discipline on a ten-foot canvas.
 
-**5.2 Use the Roku system font family.** A bundled typeface eats the 4 MB
-package budget for no native gain.
+**5.2 Superseded by §13.1:** Fraunces and Inter are bundled, and a Roku control that
+draws its own words (`Button`) is given them.
 
 **5.3 Colour. The `CLAUDE.md` split is binding and uncrossed: brand for chrome,
 semantic for content meaning.**
@@ -949,3 +949,24 @@ same pill as the Play / Save / More buttons (§13.5), so the panel and the page
 it opens over agree. Verified on the XD (Detail More, Party Play Up) and the
 Streaming Stick 4K. The Browse/Search chips are `Button` nodes and keep their
 9-patch; if they show the lens on the legacy tier they take the same treatment.
+
+**14.14 (2026-12-31, amends §4.4, §5.2b, §5.3, §5.4a, §13.1) What the channel's own
+pictures showed, read at full size.**
+- **One left edge.** Home's hero copy, its rows, and every page's heading start 42 px
+  from the rail. Home had 192 for the copy and 96 for the rows.
+- **Art of another shape stands on its caption.** It is drawn whole (§4.7), on the
+  bottom edge of its cell, so a landscape still is next to its own title and a row of
+  mixed shapes shares a floor. Episode stills start on their box's left edge.
+  `AWSeatArt` is the one place this is done.
+- **A row's name stands 12 px clear of its posters.**
+- **A title is text primary at rest and in focus**, in grids as on shelves. The ring and
+  the size say what is focused.
+- **A lit row stands at the top of its grid**, as on a shelf, so its titles are on
+  screen (§4.3). Movies, Search, and Collections used to light a row that ran off it.
+- **Home's first shelf shows the top of every shape** while the hero is up. The band is
+  744 tall; the picture in it is still drawn 880 tall and cut by the same amount.
+- **The meta line over a picture is text primary.** Text secondary on a mid-gray wall
+  was about 3:1.
+- **A length of time reads "1h 50m left", never "110m left"**, as the Apple and Android apps say it.
+- **The keyboard is still the platform's (§3.5); its focus fills the key.** Roku's own
+  focus picture stood over the field and the keys beside it. The Roku 2 keeps Roku's (§7.7).

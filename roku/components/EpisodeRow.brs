@@ -54,7 +54,9 @@ sub init()
 end sub
 
 sub onStillLoaded()
-    if m.still.loadStatus = "ready" then AWFramePlace(m.stillFrame, m.still, false)
+    if m.still.loadStatus <> "ready" then return
+    AWSeatArt(m.still, 12, 12, 208, 117, "left")
+    AWFramePlace(m.stillFrame, m.still, false)
 end sub
 
 sub onContent()
