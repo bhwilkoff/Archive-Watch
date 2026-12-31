@@ -60,6 +60,7 @@ sub init()
         rest = AWPillBuild(m.chipGroup)
         AWPillLayout(rest, i * 318, 0, 300)
         b = m.chipGroup.CreateChild("Button")
+        AWChipFont(b)
         b.translation = [i * 318, 0]
         b.minWidth = 150
         b.height = 60

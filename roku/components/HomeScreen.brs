@@ -79,21 +79,21 @@ sub init()
     m.art.loadDisplayMode = "scaleToFit"
 
     m.hKind.font = m.t.uMeta
-    m.hKind.translation = [m.t.readX, heroH - 316]
+    m.hKind.translation = [m.t.edgeX, heroH - 316]
     m.hTitle.font = m.t.uMarquee
     m.hTitle.color = m.t.textPri
-    ' §4.3 — prose the viewer READS starts at the title-safe inset (192 from
-    ' the screen edge; this Group is already 150 in).
-    m.hTitle.translation = [m.t.readX, heroH - 260]
+    ' The copy, the rows and every other page begin on one line, 42 from the rail
+    ' (§4.4b). At 192 here and 96 for the rows, Home had two left edges of its own.
+    m.hTitle.translation = [m.t.edgeX, heroH - 260]
     m.hTitle.width = 780
     m.hTitle.maxLines = 2
     m.hTitle.wrap = true
 
     m.hMeta.font = m.t.uMeta
-    m.hMeta.color = m.t.textSec
-    m.hMeta.translation = [m.t.readX, heroH - 140]
+    m.hMeta.color = m.t.textPri
+    m.hMeta.translation = [m.t.edgeX, heroH - 140]
 
-    m.rows.translation = [m.t.safeX, 908]
+    m.rows.translation = [m.t.edgeX, 908]
     m.rows.itemComponentName = "PosterTile"
     m.rows.numRows = 3
     ' §2.1 / §3.1 — Left from the FIRST column must reach the rail. With
@@ -120,7 +120,7 @@ sub init()
     ' warning, not an error, so row spacing had simply never applied since the
     ' first build (ROKU-PARITY lesson 43).
     m.rows.rowSpacings = [24]
-    m.rows.rowLabelOffset = [[0, 0]]
+    m.rows.rowLabelOffset = [[0, 12]]
     m.rows.showRowLabel = [true]
     m.rows.rowTitleComponentName = ""
     ' §5.5 — the ring is a 9-patch drawn ON TOP so it reads against bright
@@ -177,7 +177,7 @@ sub init()
 
     ' Says what OK does. A focusable hero with no affordance reads as a poster.
     m.hint.font = m.t.uMeta : m.hint.color = m.t.textPri
-    m.hint.translation = [m.t.readX, heroH - 84]
+    m.hint.translation = [m.t.edgeX, heroH - 84]
     ' No instructions. A hero that has to explain Left and Right is a hero
     ' that does not read as one — the dots below it already say there is more,
     ' and OK on a focused thing is the platform's own contract.
@@ -185,7 +185,7 @@ sub init()
     m.hint.visible = false
 
     ' Page indicator, the tvOS capsule row rendered as Rectangles.
-    m.dots.translation = [m.t.readX, heroH - 84]
+    m.dots.translation = [m.t.edgeX, heroH - 84]
     m.dotNodes = []
 
     m.focusZone = "hero"
@@ -294,8 +294,8 @@ sub paintHero(it as Object)
     if r <> invalid and r.height > 0 then th = Int(r.height)
     metaY = m.heroH - 140
     titleY = metaY - 12 - th
-    m.hTitle.translation = [m.t.readX, titleY]
-    m.hKind.translation = [m.t.readX, titleY - 42]
+    m.hTitle.translation = [m.t.edgeX, titleY]
+    m.hKind.translation = [m.t.edgeX, titleY - 42]
     ' The category, in the category's own accent (Decision 013) — the line
     ' tvOS leads its hero copy with.
     kind = ""

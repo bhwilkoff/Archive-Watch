@@ -11,7 +11,11 @@ sub init()
     m.heading.translation = [42, 66]
     m.heading.text = "Search"
 
-    m.kb.translation = [42, 150]
+    ' Roku's focus picture stands 15 px proud of the key, over its neighbours and the
+    ' field; ours fills the key. The keyboard shifts its keys by that picture's
+    ' padding, so at 48 the field starts under the heading's first letter.
+    m.kb.translation = [48, 150]
+    m.kb.focusBitmapUri = "pkg:/images/key_focus.9.png"
     m.kb.ObserveField("text", "onText")
 
     m.status.font = m.t.uMeta : m.status.color = m.t.textSec
@@ -41,11 +45,13 @@ sub init()
         ' focus bitmap, so the rest state is ours to draw.
         rest = AWPillBuild(m.doorGroup)
         ' F19 — a door pill fits its label (+ 2 x 36 px), not a fixed 420.
-        dw = AWTextWidth(m.doorGroup, m.t.uRow, d.label) + 80
+        dw = AWTextWidth(m.doorGroup, m.t.uRow, d.label) + 72
         if dw < 200 then dw = 200
+        dw = Int(dw / 3) * 3
         AWPillLayout(rest, 0, y + 3, dw)
         m.doorPills.Push(rest)
         b = m.doorGroup.CreateChild("Button")
+        AWChipFont(b)
         b.translation = [0, y]
         b.minWidth = dw
         b.height = 66
@@ -81,6 +87,7 @@ sub init()
     rest = AWPillBuild(m.chipGroup)
     AWPillLayout(rest, 0, 0, 300)
     b = m.chipGroup.CreateChild("Button")
+    AWChipFont(b)
     b.minWidth = 150
     b.height = 60
     b.iconUri = "" : b.focusedIconUri = ""

@@ -7,6 +7,8 @@ Each rule here is a defect that was on the glass at least once this project:
   - a raw contentType printed as a label (§13.2: KindLabel() or nothing)
   - a focused LABEL painted marquee (§13.3: orange means "plays", never focus)
   - the old orange ring 9-patch (§13.3: the ring is light)
+  - a Button in Roku's own font (§13.1: a button is the Row level, Inter)
+  - a length of time in bare minutes (§14.14: "1h 50m", as every app says it)
   - a Rectangle behind content that is not a title card or chrome (§13.6)
 
 It reads source, so it cannot see geometry; the adversarial screenshot pass
@@ -23,12 +25,15 @@ RULES = [
     ("§13.2 raw slug as label",        re.compile(r'\.text\s*=\s*UCase\((it|c|item)\.awType\)')),
     ("§13.3 focused label in marquee", re.compile(r'(title|label|caption)\.color\s*=\s*m\.t\.marquee')),
     ("§13.3 orange ring bitmap",       re.compile(r'focus_ring\.9\.png|focus_footprint\.9\.png')),
+    ("§13.1 Button in Roku's font",   re.compile(r'(\w+) = \S+\.CreateChild\("Button"\)\n(?!\s*AWChipFont\(\1\))')),
+    ("§14.14 bare minutes",           re.compile(r'fmt\((mins|left)\) \+ "m( left)?"$', re.M)),
     ("§13.5 flat plate button",        re.compile(r'CreateChild\("Rectangle"\)\s*\n\s*\w+\.height\s*=\s*66')),
 ]
 ALLOW = {
     # A rule-scoped exception must say why, here, or it is a defect.
     "GuideRow.brs:m.chip.color = m.t.marquee": "the ON NOW tag is meaning (§5.3), not focus",
     "EpisodeRow.brs:m.bar.color = m.t.marquee": "progress is meaning (§5.3)",
+    "Theme.brs:fmt(mins) + \"m\"": "AWMinutes, under an hour",
     "NavRail.brs:r.pill.color = m.t.marquee": "the selected rail item is the one allowed marquee chrome (§5.3)",
 }
 

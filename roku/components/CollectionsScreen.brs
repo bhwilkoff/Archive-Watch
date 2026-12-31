@@ -31,6 +31,7 @@ sub init()
     m.rows.rowItemSize = [[m.t.posterFW, m.t.posterFH]]
     m.rows.rowItemSpacing = [[m.t.gutter, 0]]
     m.rows.rowSpacings = [24]
+    m.rows.rowLabelOffset = [[0, 12]]
     m.rows.showRowLabel = [true]
     m.rows.rowLabelFont = m.t.uRow
     m.rows.rowLabelColor = m.t.textPri
