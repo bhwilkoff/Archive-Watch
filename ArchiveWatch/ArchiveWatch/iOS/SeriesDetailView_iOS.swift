@@ -29,6 +29,7 @@ struct SeriesDetailView: View {
     @State private var overviewExpanded = false
 
     @Environment(\.horizontalSizeClass) private var hSize
+    @Environment(\.verticalSizeClass) private var vSize
     @State private var overviewTruncated = false
 
     private var artURL: URL? {
@@ -94,6 +95,19 @@ struct SeriesDetailView: View {
         }
     }
 
+    private func besideHeader(art: CGSize) -> some View {
+        HStack(alignment: .top, spacing: 28) {
+            Color.clear
+                .frame(width: art.width, height: art.height)
+                .background { PosterImage(url: artURL) }
+                .clipShape(.rect(cornerRadius: 12))
+            VStack(alignment: .leading, spacing: 12) { identityColumn }
+                .frame(minWidth: 340, idealWidth: 360, maxWidth: 520, alignment: .leading)   // ideal: what ViewThatFits measures
+            Spacer(minLength: 0)
+        }
+        .padding([.horizontal, .top])
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
@@ -102,18 +116,13 @@ struct SeriesDetailView: View {
                 // to ~4.75:1 on a 12.9-inch screen.
                 if hSize == .regular {
                     ViewThatFits(in: .horizontal) {
-                        HStack(alignment: .top, spacing: 28) {
-                            Color.clear
-                                .frame(width: 460, height: 259)
-                                .background { PosterImage(url: artURL) }
-                                .clipShape(.rect(cornerRadius: 12))
-                            VStack(alignment: .leading, spacing: 12) { identityColumn }
-                                .frame(minWidth: 360, idealWidth: 360, maxWidth: 520, alignment: .leading)   // ideal: what ViewThatFits measures
-                            Spacer(minLength: 0)
-                        }
-                        .padding([.horizontal, .top])
+                        besideHeader(art: CGSize(width: 460, height: 259))
                         stackedHeader
                     }
+                } else if vSize == .compact {
+                    // iOS-DESIGN §2.8: a phone on its side has no room for
+                    // the art above Play.
+                    besideHeader(art: CGSize(width: 300, height: 169))
                 } else {
                     stackedHeader
                 }
