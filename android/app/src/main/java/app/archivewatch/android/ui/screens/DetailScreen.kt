@@ -869,8 +869,8 @@ private fun GetSubtitlesSheet(
                 }
                 !container.subtitleAccount.isConnected -> {
                     Text(
-                        "Connect your free OpenSubtitles account in Settings first — " +
-                            "the download allowance is your own, not shared.",
+                        "Connect your free OpenSubtitles account in Settings first. " +
+                            "The download allowance is your own, not shared.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 }
