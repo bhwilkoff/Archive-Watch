@@ -3,6 +3,7 @@ package app.archivewatch.android.shots
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -121,7 +122,8 @@ private fun Screen(container: AppContainer, show: String) {
         // The rail open: it shows its names only while something in it has focus.
         "TvRailButton" -> {
             val rail = remember { FocusRequester() }
-            byName("tv.TvAppRootKt", "TvNavRail", nav, rail)
+            // Boxed, so the rail keeps its own width instead of the window's.
+            Box { byName("tv.TvAppRootKt", "TvNavRail", nav, rail) }
             LaunchedEffect(Unit) {
                 delay(1_000)
                 rail.requestFocus()
