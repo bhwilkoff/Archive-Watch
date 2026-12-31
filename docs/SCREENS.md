@@ -298,7 +298,7 @@ For: get subtitles for a film that has none
 
 Files: android/app/src/main/java/app/archivewatch/android/ui/tv/TvFilterPanel.kt, android/app/src/main/java/app/archivewatch/android/ui/tv/TvFocus.kt
 Views: TvFilterPanel
-From: Browse > the filters beside the films
+From: Browse > Filters
 For: narrow the films with the remote
 
 | Element | Who | Came to | How often | Owner |
