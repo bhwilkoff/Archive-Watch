@@ -7117,6 +7117,18 @@
    "kind": "animation",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-31T03:30:00.198860+00:00",
+   "id": "the-magnetic-telescope-1942",
+   "title": "The Magnetic Telescope",
+   "slot": "now-showing",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5wqm5wyzt2b",
+   "format": "video",
+   "kind": "animation",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }
