@@ -285,7 +285,7 @@ For: narrow the films to a kind they want
 
 ## Subtitles
 
-Files: android/app/src/main/java/app/archivewatch/android/ui/screens/DetailScreen.kt
+Files: android/app/src/main/java/app/archivewatch/android/ui/screens/DetailScreen.kt, android/app/src/main/java/app/archivewatch/android/ui/Sheet.kt
 Views: GetSubtitlesSheet
 From: an item > Subtitles
 For: get subtitles for a film that has none
@@ -293,3 +293,14 @@ For: get subtitles for a film that has none
 | Element | Who | Came to | How often | Owner |
 | --- | --- | --- | --- | --- |
 | Search, or how to connect an account | someone who cannot follow the sound | read what is said | rarely | |
+
+## Android TV filters
+
+Files: android/app/src/main/java/app/archivewatch/android/ui/tv/TvFilterPanel.kt, android/app/src/main/java/app/archivewatch/android/ui/tv/TvFocus.kt
+Views: TvFilterPanel
+From: Browse > the filters beside the films
+For: narrow the films with the remote
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| The filters | someone in a mood, on the couch | see only films like that | most visits | |
