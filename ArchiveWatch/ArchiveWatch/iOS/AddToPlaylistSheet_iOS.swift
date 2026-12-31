@@ -39,6 +39,7 @@ struct AddToPlaylistSheet: View {
                                         .foregroundStyle(.secondary).font(.subheadline)
                                 }
                             }
+                            .tint(.primary)   // §7.1a: a row is white, never blue
                         }
                     }
                 }
