@@ -75,7 +75,7 @@ For: put something on without choosing, like television
 
 Files: index.html, watch.js, js/together.js, watch.css, tv.js, tv.css
 Views: view together
-From: open
+From: Join a Room
 For: join a friend who is already watching
 
 | Element | Who | Came to | How often | Owner |

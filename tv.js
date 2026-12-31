@@ -945,13 +945,18 @@
    * heading off the screen. A room's Join waits for a code, so its keypad
    * (installJoinPad) keeps the focus it took. */
   function arrivalTarget(pool) {
+    var primary = function (el) { return el.classList && el.classList.contains('btn-primary'); };
     return pool.find(function (el) {
-      return el.classList && el.classList.contains('btn-primary')
+      return primary(el)
         && !(typeof el.closest === 'function' && el.closest('.tv-joinpad')) && showsFromTop(el);
     }) || pool.find(function (el) {
       // A page that could not load has one thing to do: its Try Again.
       return typeof el.closest === 'function' && el.closest('p.error[role="alert"]') && showsFromTop(el);
-    });
+    }) || (pool.some(primary) ? pool.find(function (el) {
+      // The primary is further down (About's Donate): arrive on the page's
+      // first control, not on the Home tab in the bar.
+      return !isChrome(el) && !(typeof el.closest === 'function' && el.closest('.topnav')) && showsFromTop(el);
+    }) : undefined);
   }
   function showsFromTop(el) {
     var box = scrollParent(el);
