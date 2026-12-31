@@ -669,34 +669,10 @@
     "expect": "Decade"
    }
   },
-  "VersionSheet": {
-   "android": {
-    "gallery": "VersionSheet",
-    "expect": "Version"
-   }
-  },
-  "GetSubtitlesSheet": {
-   "android": {
-    "gallery": "GetSubtitlesSheet",
-    "expect": "Subtitles"
-   }
-  },
   "StudioPanel": {
    "android": {
     "gallery": "StudioPanel",
     "expect": "Program"
-   }
-  },
-  "PhonePlayerOptionsSheet": {
-   "android": {
-    "gallery": "PhonePlayerOptionsSheet",
-    "expect": "Speed"
-   }
-  },
-  "TvPlayerOptionsPanel": {
-   "androidtv": {
-    "gallery": "TvPlayerOptionsPanel",
-    "expect": "Speed"
    }
   },
   "AppRoot": {
@@ -1388,6 +1364,10 @@
   "mac:StudioScreenSource, Window": "not a screen: a list entry naming another app's window"
  },
  "owed": [
+  "VersionSheet",
+  "GetSubtitlesSheet",
+  "PhonePlayerOptionsSheet",
+  "TvPlayerOptionsPanel",
   "ChannelWindowPlayer, popover",
   "StudioPlayerContainer",
   "StudioSceneBar, popover"

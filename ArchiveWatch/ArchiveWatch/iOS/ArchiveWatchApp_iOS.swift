@@ -17,7 +17,13 @@ struct ArchiveWatchApp: App {
     var body: some Scene {
         WindowGroup {
             // Each window owns its navigation (IPAD-DESIGN §9.2).
-            SceneRouterHost { RootView().shotsGallery().modifier(LibraryStoreWarning()) }
+            SceneRouterHost {
+                RootView()
+                    #if DEBUG && SHOTS
+                    .shotsGallery()
+                    #endif
+                    .modifier(LibraryStoreWarning())
+            }
                 .environment(store)
                 .environment(account)
                 .preferredColorScheme(.dark)

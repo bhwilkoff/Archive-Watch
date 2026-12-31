@@ -102,7 +102,7 @@ private struct FilterInspector: ViewModifier {
 /// The facets, each opening its values in place. No NavigationStack: inside an
 /// inspector its bar and its pushed pages belong to the page underneath, so
 /// "Filters" and "Done" sat over Browse and a list opened behind the sheet.
-struct FilterList: View {
+private struct FilterList: View {
     @Binding var isPresented: Bool
     let facets: [CatalogFacet]
     @Binding var selection: CatalogFacets
@@ -193,4 +193,13 @@ struct FilterList: View {
         .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 }
+
+#if DEBUG && SHOTS
+// The screenshot copy's Gallery opens these; the views stay private to the app.
+@MainActor func shotsFilterList(_ options: @escaping (CatalogFacet) -> [(String, Int)]) -> some View {
+    FilterList(isPresented: .constant(true), facets: CatalogFacet.allCases,
+               selection: .constant(CatalogFacets()), showTitle: "Show titles", options: options)
+}
+#endif
+
 #endif

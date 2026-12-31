@@ -33,7 +33,9 @@ struct ArchiveWatchApp: App {
                 BareAudioProbe(url: u)
             } else {
                 ContentView()
+                    #if DEBUG && SHOTS
                     .shotsGallery()
+                    #endif
                     .modifier(LibraryStoreWarning())
                     .environment(store)
                     .environment(router)

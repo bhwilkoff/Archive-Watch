@@ -209,7 +209,7 @@ private struct KidsTile: View {
 
 // MARK: - A group's cartoons as a big-tile grid
 
-struct KidsGroupView: View {
+private struct KidsGroupView: View {
     let group: KidsGroup
     let onPlay: ([Catalog.Item]) -> Void
     @FocusState private var firstFocused: Bool
@@ -277,5 +277,10 @@ private struct KidsPoster: View {
         }
     }
 }
+
+#if DEBUG && SHOTS
+// The screenshot copy's Gallery opens these; the views stay private to the app.
+@MainActor func shotsKidsGroup(_ group: KidsGroup) -> some View { KidsGroupView(group: group, onPlay: { _ in }) }
+#endif
 
 #endif

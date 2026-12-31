@@ -548,7 +548,7 @@ private struct ArrowKeyMonitor: NSViewRepresentable {
 
 // MARK: - Create a channel (native macOS Form sheet)
 
-struct CreateChannelSheet: View {
+private struct CreateChannelSheet: View {
     let onCreate: (String) -> Void
     @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss
@@ -649,7 +649,7 @@ struct CreateChannelSheet: View {
 
 // MARK: - Arrange channels (macOS-DESIGN B8, a list you drag)
 
-struct ArrangeChannelsSheet: View {
+private struct ArrangeChannelsSheet: View {
     @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss
     @State private var rows: [GuideChannel]
@@ -689,4 +689,11 @@ struct ArrangeChannelsSheet: View {
         .frame(width: 360, height: 520)
     }
 }
+
+#if DEBUG && SHOTS
+// The screenshot copy's Gallery opens these; the views stay private to the app.
+@MainActor func shotsCreateChannelMac() -> some View { CreateChannelSheet { _ in } }
+@MainActor func shotsArrangeChannelsMac(_ channels: [GuideChannel]) -> some View { ArrangeChannelsSheet(channels: channels) }
+#endif
+
 #endif

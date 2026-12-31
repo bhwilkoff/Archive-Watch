@@ -764,7 +764,7 @@ private fun AddToPlaylistDialog(
  */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-internal fun VersionSheet(archiveID: String, ownURL: String?, onDone: () -> Unit) {
+private fun VersionSheet(archiveID: String, ownURL: String?, onDone: () -> Unit) {
     val context = androidx.compose.ui.platform.LocalContext.current
     var versions by remember {
         mutableStateOf<List<app.archivewatch.android.data.ArchiveVersions.Version>?>(null)
@@ -836,7 +836,7 @@ internal fun VersionSheet(archiveID: String, ownURL: String?, onDone: () -> Unit
  */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-internal fun GetSubtitlesSheet(
+private fun GetSubtitlesSheet(
     container: AppContainer,
     item: CatalogItem,
     onDone: () -> Unit,

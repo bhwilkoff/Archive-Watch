@@ -79,7 +79,9 @@ struct ArchiveWatchMacApp: App {
         // windows drove one `nowPlaying`.
         Window("Archive Watch", id: "library") {
             RootView()
+                #if DEBUG && SHOTS
                 .shotsGallery()
+                #endif
                 .modifier(LibraryStoreWarning())
                 .environment(store)
                 .environment(router)

@@ -554,7 +554,7 @@ private struct TextOverlayPreview: View {
 
 // MARK: - Export settings (#5)
 
-struct ExportSettingsSheet: View {
+private struct ExportSettingsSheet: View {
     let onExport: (ExportFormat) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var format: ExportFormat = .h264
@@ -794,7 +794,7 @@ private struct LibraryRow: View {
 // dates kitchen sink. Adding music/voiceover/clips/text are TOOLBAR actions, not inspector state.
 // Voiceover setup + record, in the inspector (owner #9). Choose the mic, then Record; Stop is always
 // visible while recording. Recording begins at the playhead.
-struct VoiceoverPanel: View {
+private struct VoiceoverPanel: View {
     @Bindable var model: EditorModel
     var body: some View {
         Section {
@@ -1064,4 +1064,11 @@ private struct TextOverlayEditor: View {
                                                          durationSeconds: max(0.2, $0)) })
     }
 }
+
+#if DEBUG && SHOTS
+// The screenshot copy's Gallery opens these; the views stay private to the app.
+@MainActor func shotsExportSettings() -> some View { ExportSettingsSheet(onExport: { _ in }) }
+@MainActor func shotsVoiceover(_ model: EditorModel) -> some View { VoiceoverPanel(model: model) }
+#endif
+
 #endif

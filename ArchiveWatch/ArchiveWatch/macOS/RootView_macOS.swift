@@ -795,7 +795,7 @@ private struct WatchTogetherLanding: View {
 /// The code entry (§11.8). Four characters, normalized as they are typed, so
 /// a host reading "oh" and a guest typing O never diverge — the mapping is
 /// `StudioRoom.normalize`, the same function the Worker runs (§8.29).
-struct JoinRoomSheet: View {
+private struct JoinRoomSheet: View {
     @Environment(\.dismiss) private var dismiss
     /// Returns the reason the room cannot be joined here, or nil once joined.
     let onJoin: (String, String) -> String?
@@ -965,4 +965,10 @@ private struct CreationStudioLanding: View {
         }
     }
 }
+
+#if DEBUG && SHOTS
+// The screenshot copy's Gallery opens these; the views stay private to the app.
+@MainActor func shotsJoinRoom() -> some View { JoinRoomSheet(onJoin: { _, _ in nil }) }
+#endif
+
 #endif

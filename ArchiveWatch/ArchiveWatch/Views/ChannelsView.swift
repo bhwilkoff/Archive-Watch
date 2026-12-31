@@ -689,7 +689,7 @@ private struct ChannelUnavailable: View {
 
 // MARK: - #1b user channels: create sheet
 
-struct CreateChannelSheet: View {
+private struct CreateChannelSheet: View {
     let onCreate: (String) -> Void
     @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss
@@ -792,5 +792,10 @@ struct CreateChannelSheet: View {
         }
     }
 }
+
+#if DEBUG && SHOTS
+// The screenshot copy's Gallery opens these; the views stay private to the app.
+@MainActor func shotsCreateChannelTV() -> some View { CreateChannelSheet { _ in } }
+#endif
 
 #endif

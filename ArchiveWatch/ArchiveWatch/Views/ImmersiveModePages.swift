@@ -152,7 +152,7 @@ private struct ModePreviewRow: View {
 }
 
 /// Full-screen, high-resolution view of a single poster (#zoom). Menu / select exits.
-struct PosterZoomView: View {
+private struct PosterZoomView: View {
     let item: Catalog.Item
     @Environment(\.dismiss) private var dismiss
     @FocusState private var focused: Bool
@@ -192,5 +192,10 @@ struct PosterZoomView: View {
         .onAppear { focused = true }
     }
 }
+
+#if DEBUG && SHOTS
+// The screenshot copy's Gallery opens these; the views stay private to the app.
+@MainActor func shotsPosterZoom(_ item: Catalog.Item) -> some View { PosterZoomView(item: item) }
+#endif
 
 #endif

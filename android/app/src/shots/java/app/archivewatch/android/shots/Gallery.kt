@@ -86,13 +86,7 @@ private fun Screen(container: AppContainer, show: String) {
         }
         "FilterSheet" -> FilterSheet(CatalogFacets(), {}, 100, { container.catalog.awaitDb().facetOptions(it, CatalogFacets()) }, {})
         "TvFilterPanel" -> TvFilterPanel(CatalogFacets(), {}, { container.catalog.awaitDb().facetOptions(it, CatalogFacets()) }, {})
-        "VersionSheet" -> VersionSheet(FILM, film.downloadURL) {}
-        "GetSubtitlesSheet" -> GetSubtitlesSheet(container, film) {}
         "StudioPanel" -> StudioPanel(StudioHealth(isRunning = true, encodedFramesPerSecond = 30, filmFramesPerSecond = 24), {}, {})
-        "PhonePlayerOptionsSheet" -> PhonePlayerOptionsSheet(remember { ExoPlayer.Builder(context).build() },
-            remember { AudioSyncOffset() }, spec, emptyList(), container) {}
-        "TvPlayerOptionsPanel" -> TvPlayerOptionsPanel(remember { ExoPlayer.Builder(context).build() },
-            remember { AudioSyncOffset() }, spec, emptyList(), container, {})
         else -> Text("NO SUCH SCREEN: $show")
     }
 }

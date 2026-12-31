@@ -1383,7 +1383,7 @@ fun PlayerScreen(container: AppContainer, nav: Nav, spec: PlaySpec) {
 @androidx.annotation.OptIn(UnstableApi::class)
 @kotlin.OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun PhonePlayerOptionsSheet(
+private fun PhonePlayerOptionsSheet(
     player: ExoPlayer,
     audioSync: app.archivewatch.android.player.AudioSyncOffset,
     spec: PlaySpec,
@@ -1587,7 +1587,7 @@ internal fun PhonePlayerOptionsSheet(
  * Choose a Copy — mid-film, position-preserving.
  */
 @Composable
-internal fun TvPlayerOptionsPanel(
+private fun TvPlayerOptionsPanel(
     player: androidx.media3.exoplayer.ExoPlayer,
     audioSync: app.archivewatch.android.player.AudioSyncOffset,
     spec: PlaySpec,

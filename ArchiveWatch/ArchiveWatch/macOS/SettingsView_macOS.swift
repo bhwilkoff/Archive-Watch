@@ -154,7 +154,7 @@ struct SettingsView: View {
 
 // archive.org IAS3 ("S3-like") keys for publishing finished edits (Creation Studio #7).
 // Stored in the login Keychain via IAS3Keychain — never UserDefaults/iCloud.
-struct PublishingSettingsView: View {
+private struct PublishingSettingsView: View {
     @State private var access = ""
     @State private var secret = ""
     @State private var saved = false
@@ -198,4 +198,10 @@ struct PublishingSettingsView: View {
         }
     }
 }
+
+#if DEBUG && SHOTS
+// The screenshot copy's Gallery opens these; the views stay private to the app.
+@MainActor func shotsPublishingSettings() -> some View { PublishingSettingsView() }
+#endif
+
 #endif

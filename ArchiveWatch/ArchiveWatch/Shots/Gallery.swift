@@ -1,5 +1,5 @@
-import SwiftUI
 #if DEBUG && SHOTS
+import SwiftUI
 import AVKit
 import SwiftData
 
@@ -112,9 +112,9 @@ struct ShotsGallery: View {
     #if os(iOS)
     @ViewBuilder private func screen(_ s: Sample) -> some View {
         switch name {
-        case "ActivitySheet": sheet { ActivitySheet(url: URL(string: "https://archivewatch.org/item/\(film)")!) }
+        case "ActivitySheet": sheet { shotsActivity(URL(string: "https://archivewatch.org/item/\(film)")!) }
         case "AddToPlaylistSheet": sheet { AddToPlaylistSheet(archiveID: film) }
-        case "ArrangeChannelsSheet": sheet { ArrangeChannelsSheet(channels: s.guide, onDelete: { _ in }) }
+        case "ArrangeChannelsSheet": sheet { shotsArrangeChannels(s.guide) }
         case "CaptionDiagnosticsView": page { CaptionDiagnosticsView() }
         case "CartoonView": page { CartoonView() }
         case "CastSheet": sheet { CastSheet(item: s.item) }
@@ -125,15 +125,13 @@ struct ShotsGallery: View {
                                                   creditLine: s.item.title))
             }
         case "CollectionGridView": page { CollectionGridView(ref: CollectionRef(id: "Film_Noir", title: "Film Noir", blurb: "")) }
-        case "CreateChannelSheet": sheet { CreateChannelSheet { _ in } }
+        case "CreateChannelSheet": sheet { shotsCreateChannel() }
         case "DownloadSheet": sheet { DownloadSheet(item: s.item) }
         case "EpisodePlayerContainer":
             if let episode = s.episode { cover { EpisodePlayerContainer(start: episode, in: s.series) } } else { missing() }
         case "FilterList":
             sheet {
-                FilterList(isPresented: .constant(true), facets: CatalogFacet.allCases,
-                           selection: .constant(CatalogFacets()), showTitle: "Show titles",
-                           options: { store.facetOptions($0, given: CatalogFacets()) })
+                shotsFilterList({ store.facetOptions($0, given: CatalogFacets()) })
             }
         case "FilteredGridView": page { FilteredGridView(route: BrowseFilterRoute(title: "1940s", decade: 1940)) }
         case "GetSubtitlesView": sheet { GetSubtitlesView(item: s.item) }
@@ -149,8 +147,7 @@ struct ShotsGallery: View {
         case "SurfPlayer":
             if let channel = s.guide.first {
                 cover {
-                    SurfPlayer(channels: s.guide, channelID: channel.id,
-                               first: ChannelLineup(items: s.items, startOffset: 0), weave: { $0 })
+                    shotsSurfPlayer(s.guide, channel.id, s.items)
                 }
             } else { missing() }
         case "SurpriseView": page { SurpriseView() }
@@ -164,7 +161,7 @@ struct ShotsGallery: View {
     @ViewBuilder private func screen(_ s: Sample) -> some View {
         switch name {
         case "AddToPlaylistSheet": sheet { AddToPlaylistSheet(archiveID: film) }
-        case "CreateChannelSheet": cover { CreateChannelSheet { _ in } }
+        case "CreateChannelSheet": cover { shotsCreateChannelTV() }
         case "EpisodePlayerScreen":
             if let series = s.series, let episode = s.episode {
                 cover { EpisodePlayerScreen(series: series, initialEpisode: episode) }
@@ -179,12 +176,12 @@ struct ShotsGallery: View {
         case "GetSubtitlesView": cover { GetSubtitlesView(item: s.item) }
         case "GoLiveTV": cover { GoLiveTV(film: s.item, onGoLive: { _ in }, onCancel: {}) }
         case "JoinRoomTV": page { JoinRoomTV() }
-        case "KidsGroupView": page { KidsGroupView(group: KidsGroup(title: "Popeye", items: s.items), onPlay: { _ in }) }
-        case "LoadErrorView": LoadErrorView(message: "The catalog could not be read.")
+        case "KidsGroupView": page { shotsKidsGroup(KidsGroup(title: "Popeye", items: s.items)) }
+        case "LoadErrorView": shotsLoadError("The catalog could not be read.")
         case "PlayerScreen":
             if let url = s.item.videoURLParsed { cover { PlayerScreen(url: url, archiveID: film, catalogItem: s.item) } } else { missing() }
         case "PlaylistDetailView": page { PlaylistDetailView(playlistID: "sample") }
-        case "PosterZoomView": cover { PosterZoomView(item: s.item) }
+        case "PosterZoomView": cover { shotsPosterZoom(s.item) }
         case "PublicDomainView": page { PublicDomainView() }
         case "ShareSheet": cover { ShareSheet(item: s.item) }
         case "SharedListView": page { SharedListView(shared: PlaylistShare.Shared(name: listName, archiveIDs: sample)) }
@@ -207,7 +204,7 @@ struct ShotsGallery: View {
     @ViewBuilder private func screen(_ s: Sample) -> some View {
         switch name {
         case "AddToPlaylistSheet": sheet { AddToPlaylistSheet(archiveID: film) }
-        case "ArrangeChannelsSheet": sheet { ArrangeChannelsSheet(channels: s.guide) }
+        case "ArrangeChannelsSheet": sheet { shotsArrangeChannelsMac(s.guide) }
         case "CaptionDiagnosticsView": page { CaptionDiagnosticsView() }
         case "CartoonView": page { CartoonView() }
         case "ChannelPlayer": ChannelPlayer(lineup: s.items, startOffset: 0, muted: true)
@@ -217,16 +214,16 @@ struct ShotsGallery: View {
                                                        lineup: ChannelLineup(items: s.items), weave: { $0 }))
             } else { missing() }
         case "ClipBrowserSheet": sheet { ClipBrowserSheet(onAdd: { _ in }) }
-        case "CreateChannelSheet": sheet { CreateChannelSheet { _ in } }
+        case "CreateChannelSheet": sheet { shotsCreateChannelMac() }
         case "EpisodePlayer":
             if let series = s.series, let episode = s.episode {
                 EpisodePlayer(context: EpisodeContext(series: series, episode: episode))
             } else { missing() }
-        case "ExportSettingsSheet": sheet { ExportSettingsSheet(onExport: { _ in }) }
+        case "ExportSettingsSheet": sheet { shotsExportSettings() }
         case "FilteredGridView": page { FilteredGridView(route: BrowseFilterRoute(title: "1940s", decade: 1940)) }
         case "GetSubtitlesView": sheet { GetSubtitlesView(item: s.item) }
         case "GridView": page { GridView(title: listName, items: s.items) }
-        case "JoinRoomSheet": sheet { JoinRoomSheet(onJoin: { _, _ in nil }) }
+        case "JoinRoomSheet": sheet { shotsJoinRoom() }
         case "MarkClipView": sheet { MarkClipView(item: s.item, onAdd: { _ in }) }
         case "PartyPlayView": page { PartyPlayView() }
         case "PlayerWindow": PlayerWindow(item: s.item)
@@ -234,7 +231,7 @@ struct ShotsGallery: View {
         case "PublicDomainView": page { PublicDomainView() }
         case "PublishSheet":
             sheet { PublishSheet(project: ClipProject(), publisher: PublishService(), exporter: ExportService()) }
-        case "PublishingSettingsView": page { PublishingSettingsView() }
+        case "PublishingSettingsView": page { shotsPublishingSettings() }
         case "ScreensaverView": ScreensaverView()
         case "SettingsView": SettingsView()
         case "SharedListView": page { SharedListView(shared: PlaylistShare.Shared(name: listName, archiveIDs: sample)) }
@@ -248,7 +245,7 @@ struct ShotsGallery: View {
         case "StudioScheduleSheet": sheet { StudioScheduleSheet(film: s.item, copy: nil, privacy: .unlisted) }
         case "StudioWindowView": StudioWindowView()
         case "SupercutSheet": sheet { SupercutSheet(model: EditorModel(document: ClipProjectDocument())) }
-        case "VoiceoverPanel": page { Form { VoiceoverPanel(model: EditorModel(document: ClipProjectDocument())) } }
+        case "VoiceoverPanel": page { Form { shotsVoiceover(EditorModel(document: ClipProjectDocument())) } }
         default: missing()
         }
     }
@@ -275,9 +272,4 @@ private struct ShotsStudioControls: View {
     }
 }
 #endif
-#else
-// Every other build: the screens as they are.
-extension View {
-    func shotsGallery() -> some View { self }
-}
 #endif

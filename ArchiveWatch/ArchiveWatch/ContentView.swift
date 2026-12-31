@@ -66,7 +66,7 @@ struct ContentView: View {
     }
 }
 
-struct LoadErrorView: View {
+private struct LoadErrorView: View {
     let message: String
     var body: some View {
         VStack(spacing: 16) {
@@ -83,5 +83,10 @@ struct LoadErrorView: View {
         }
     }
 }
+
+#if DEBUG && SHOTS
+// The screenshot copy's Gallery opens these; the views stay private to the app.
+@MainActor func shotsLoadError(_ message: String) -> some View { LoadErrorView(message: message) }
+#endif
 
 #endif
