@@ -6,7 +6,7 @@ do, and how often. The columns are explained in the template's `docs/templates/S
 
 ## Home
 
-Files: index.html, watch.js, watch.css
+Files: index.html, watch.js, watch.css, tv.js, tv.css
 Views: view home
 From: open
 For: find a film for tonight
@@ -14,12 +14,12 @@ For: find a film for tonight
 | Element | Who | Came to | How often | Owner |
 | --- | --- | --- | --- | --- |
 | The lead film | someone with an evening free | be shown one good film | most visits | |
-| Browse by Category | someone in a mood | see films of one kind | many visits | |
 | The shelves | someone who likes to look around | see what else is here | most visits | |
+| Browse by Category | someone in a mood | see films of one kind | many visits | |
 
 ## Film
 
-Files: index.html, watch.js, watch.css
+Files: index.html, watch.js, watch.css, tv.js, tv.css
 Views: view item
 From: Home > an item
 For: decide on a film and watch it
@@ -34,7 +34,7 @@ For: decide on a film and watch it
 
 ## Find a title
 
-Files: index.html, watch.js, watch.css
+Files: index.html, watch.js, watch.css, tv.js, tv.css
 Views: view search
 From: Search
 For: find a film they have in mind
@@ -46,7 +46,7 @@ For: find a film they have in mind
 
 ## Series
 
-Files: index.html, watch.js, watch.css, tv.css
+Files: index.html, watch.js, watch.css, tv.css, tv.js
 Views: view series
 From: Browse > TV Shows > an item
 For: pick an episode of an old show
@@ -59,7 +59,7 @@ For: pick an episode of an old show
 
 ## Channels
 
-Files: index.html, watch.js, watch.css, tv.css
+Files: index.html, watch.js, watch.css, tv.css, tv.js
 Views: view channels
 From: Channels
 For: put something on without choosing, like television
@@ -84,7 +84,7 @@ For: join a friend who is already watching
 
 ## About and settings
 
-Files: index.html, watch.css, tv.js, tv.css
+Files: index.html, watch.css, tv.js, tv.css, watch.js
 Views: view about
 From: About & Attribution
 For: change how the app behaves, or learn who made it
