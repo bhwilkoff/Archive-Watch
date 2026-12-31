@@ -13,6 +13,7 @@ sub init()
     m.caption.maxLines = 3
     m.caption.ellipsizeOnBoundary = false
     m.caption.wrap = true
+    m.caption.lineSpacing = 3
     m.meta.font = m.t.uMeta
     m.meta.color = m.t.textSec
     ' BOUND IT, then let it WRAP. An unbounded Roku Label does not wrap — it
@@ -73,7 +74,7 @@ end sub
 sub setSize(w as Integer, h as Integer)
     m.plate.width = w : m.plate.height = h
     m.plate.color = "0x121215FF"
-    m.art.width = w : m.art.height = h
+    AWSeatArt(m.art, 0, 0, w, h, "foot")
     ' Decision 097 binds on every platform: NEVER reshape the art. scaleToZoom
     ' would crop; the tile is already 2:3 and the art is fitted into it.
     m.art.loadDisplayMode = "scaleToFit"
@@ -177,6 +178,7 @@ sub onArtLoaded()
     m.tileLabel.visible = false
     m.tileRule.visible = false
     m.plate.visible = false
+    AWSeatArt(m.art, 0, 0, m.plate.width, m.plate.height, "foot")
     positionRing()
 end sub
 

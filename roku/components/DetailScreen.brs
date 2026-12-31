@@ -53,7 +53,7 @@ sub init()
     m.like.itemSize = [1740, m.t.posterFH + 232]
     m.like.rowItemSize = [[m.t.posterFW, m.t.posterFH]]
     m.like.rowItemSpacing = [[m.t.gutter, 0]]
-    m.like.rowLabelOffset = [[0, 0]]
+    m.like.rowLabelOffset = [[0, 12]]
     m.like.showRowLabel = [true]
     m.like.rowLabelFont = m.t.uRow
     m.like.rowLabelColor = m.t.textPri
@@ -73,7 +73,6 @@ sub init()
     m.reviews = []
     m.revIndex = 0
     m.inCommunity = false
-    m.revFrame = AWFrameBuild(m.community)
 
     m.toastPlate = m.top.FindNode("toastPlate")
     m.toastText = m.top.FindNode("toastText")
@@ -186,7 +185,7 @@ sub init()
     m.aka.translation = [x, 498] : m.aka.width = 1380
     m.aka.maxLines = 1
 
-    m.meta.font = m.t.uMeta : m.meta.color = m.t.textSec
+    m.meta.font = m.t.uMeta : m.meta.color = m.t.textPri
     m.meta.translation = [x, 546]
 
     ' Synopsis under the pill row, three lines, then cast.
@@ -544,7 +543,6 @@ sub buildCommunity(cm as Object)
     while m.community.GetChildCount() > 0
         m.community.RemoveChildIndex(0)
     end while
-    m.revFrame = AWFrameBuild(m.community)
     m.reviews = []
     m.hasCommunity = false
     if cm = invalid then return
@@ -581,6 +579,7 @@ sub buildCommunity(cm as Object)
                 plate = card.CreateChild("Rectangle")
                 plate.width = 1740
                 plate.color = "0x131317FF"
+                frame = AWFrameBuild(card)
                 ' The heading line: stars, then the review's title.
                 line = ""
                 if r[0] <> invalid and r[0] > 0
@@ -613,7 +612,7 @@ sub buildCommunity(cm as Object)
                 bl.font = m.t.uMeta : bl.color = m.t.textSec
                 bl.translation = [24, 0]
                 bl.text = by
-                m.reviews.Push({ card: card, plate: plate, body: body, byline: bl, expanded: false })
+                m.reviews.Push({ card: card, plate: plate, frame: frame, body: body, byline: bl, expanded: false })
             end if
         end for
     end if
@@ -640,6 +639,7 @@ sub layoutCommunity()
         rv.byline.translation = [24, by]
         h = by + 48
         rv.plate.height = h
+        AWFramePlace(rv.frame, rv.plate, false)
         y = y + h + 18
     end for
     m.communityH = y
@@ -661,9 +661,7 @@ end sub
 
 sub leaveCommunity()
     m.inCommunity = false
-    for each p in m.revFrame.ring
-        p.visible = false
-    end for
+    ringReview(-1)
     m.like.opacity = 0.55
     if m.likeRow = true
         enterLike()
@@ -685,19 +683,14 @@ sub scrollToReview()
     else
         slidePage(-(top - 300))
     end if
-    for each p in m.revFrame.ring
-        p.visible = false
-    end for
-    AWFramePlace(m.revFrame, rv.plate, true)
-    ' AWFramePlace offsets by the plate's translation, which is 0 inside the
-    ' card; the ring lives in the section group, so shift it to the card.
-    ct = rv.card.translation
-    for each p in m.revFrame.ring
-        t = p.translation
-        p.translation = [t[0] + ct[0], t[1] + ct[1]]
-    end for
-    for each p in m.revFrame.corners
-        p.visible = false
+    ringReview(m.revIndex)
+end sub
+
+' Each card draws its own ring over its own plate (§13.3). One ring shared by the
+' section lay under the plates, so focus was a faint glow with no line.
+sub ringReview(lit as Integer)
+    for i = 0 to m.reviews.Count() - 1
+        AWFramePlace(m.reviews[i].frame, m.reviews[i].plate, i = lit)
     end for
 end sub
 
@@ -894,11 +887,7 @@ sub onFocusOn()
         end if
         m.inLike = false
         m.inCommunity = false
-        if m.revFrame <> invalid
-            for each p in m.revFrame.ring
-                p.visible = false
-            end for
-        end if
+        ringReview(-1)
         slidePage(0)
         m.cast.opacity = 1.0
         m.syn.opacity = 1.0
@@ -927,12 +916,10 @@ sub paintPlayLabel()
     played = awGetDuration(m.archiveID)
     if posn > 0 and played > 0 then dur = played
     if posn > 0 and awIsResumable(posn, dur)
-        left = Int((dur - posn) / 60)
-        m.buttons[0].label.text = "Resume  ·  " + fmt(left) + "m left"
+        m.buttons[0].label.text = "Resume  ·  " + AWMinutes(Int(dur - posn)) + " left"
         m.top.playFrom = posn
     else if dur > 0
-        mins = Int(dur / 60)
-        m.buttons[0].label.text = "Play  ·  " + fmt(mins) + "m"
+        m.buttons[0].label.text = "Play  ·  " + AWMinutes(Int(dur))
         m.top.playFrom = 0
     else
         ' No runtime and nothing to resume: start at the top. This branch

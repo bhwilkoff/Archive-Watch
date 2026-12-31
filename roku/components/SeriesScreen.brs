@@ -57,7 +57,7 @@ sub init()
 
     m.overview.font = m.t.uBody : m.overview.color = m.t.textPri
     m.overview.translation = [378, 186] : m.overview.width = 1302
-    m.overview.wrap = true : m.overview.maxLines = 3
+    m.overview.wrap = true : m.overview.maxLines = 3 : m.overview.lineSpacing = 6
     m.overview.ellipsizeOnBoundary = true
 
     ' Play leads (tvOS-DESIGN §3.4b): the episode left part way, the one after the
