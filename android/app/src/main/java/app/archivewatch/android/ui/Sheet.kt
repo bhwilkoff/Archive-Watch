@@ -1,6 +1,8 @@
 package app.archivewatch.android.ui
 
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -8,6 +10,8 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import app.archivewatch.android.ui.tv.LocalIsTelevision
 
 /**
@@ -30,7 +34,11 @@ fun AppSheet(
             sheetState = sheetState,
             // A remote cannot drag, and on a TV the handle took focus as an empty gray box.
             dragHandle = if (LocalIsTelevision.current) null else { { BottomSheetDefaults.DragHandle() } },
-            content = content,
+            content = {
+                // The space the handle had. In its place, Material would let the space take focus.
+                if (LocalIsTelevision.current) Spacer(Modifier.height(20.dp))
+                content()
+            },
         )
     }
 }
