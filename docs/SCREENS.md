@@ -6,8 +6,8 @@ do, and how often. The columns are explained in the template's `docs/templates/S
 
 ## Home
 
-Files: index.html, watch.js, watch.css, tv.js, tv.css
-Views: view home
+Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/HomeScreen.brs, roku/components/PosterTile.brs, roku/components/Theme.brs
+Views: view home, HomeScreen
 From: open
 For: find a film for tonight
 
@@ -19,8 +19,8 @@ For: find a film for tonight
 
 ## Film
 
-Files: index.html, watch.js, watch.css, tv.js, tv.css
-Views: view item
+Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/DetailScreen.brs, roku/components/PosterTile.brs, roku/components/Theme.brs
+Views: view item, DetailScreen
 From: Home > an item
 For: decide on a film and watch it
 
@@ -34,8 +34,8 @@ For: decide on a film and watch it
 
 ## Find a title
 
-Files: index.html, watch.js, watch.css, tv.js, tv.css
-Views: view search
+Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/SearchScreen.brs, roku/components/GridTile.brs, roku/components/Theme.brs
+Views: view search, SearchScreen
 From: Search
 For: find a film they have in mind
 
@@ -46,8 +46,8 @@ For: find a film they have in mind
 
 ## Series
 
-Files: index.html, watch.js, watch.css, tv.css, tv.js, ArchiveWatch/ArchiveWatch/iOS/SeriesDetailView_iOS.swift
-Views: view series, SeriesDetailView
+Files: index.html, watch.js, watch.css, tv.css, tv.js, ArchiveWatch/ArchiveWatch/iOS/SeriesDetailView_iOS.swift, roku/components/SeriesScreen.brs, roku/components/EpisodeRow.brs, roku/components/Theme.brs
+Views: view series, SeriesDetailView, SeriesScreen
 From: Browse > TV Shows > an item
 For: pick an episode of an old show
 
@@ -97,8 +97,8 @@ For: change how the app behaves, or learn who made it
 
 ## Browse
 
-Files: index.html, watch.js, watch.css, tv.js, tv.css
-Views: view browse
+Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/BrowseScreen.brs, roku/components/GridTile.brs, roku/components/Theme.brs
+Views: view browse, BrowseScreen
 From: Browse
 For: look through everything the app holds
 
@@ -110,8 +110,8 @@ For: look through everything the app holds
 
 ## Cartoons
 
-Files: index.html, watch.js, watch.css, tv.js, tv.css
-Views: view cartoons
+Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/CollectionsScreen.brs, roku/components/PosterTile.brs, roku/components/Theme.brs
+Views: view cartoons, CollectionsScreen
 From: Surprise > Cartoon Mode
 For: put cartoons on
 
@@ -122,8 +122,8 @@ For: put cartoons on
 
 ## Collections
 
-Files: index.html, watch.js, watch.css, tv.js, tv.css
-Views: view collections
+Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/CollectionCardsScreen.brs
+Views: view collections, CollectionCardsScreen
 From: Browse > Collections
 For: choose a set of films
 
@@ -146,8 +146,8 @@ For: watch from one set of films
 
 ## Library
 
-Files: index.html, watch.js, watch.css, tv.js, tv.css
-Views: view library, view playlist
+Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/LibraryScreen.brs, roku/components/PosterTile.brs, roku/components/Theme.brs
+Views: view library, view playlist, LibraryScreen
 From: Library
 For: return to films they kept
 
@@ -219,8 +219,8 @@ For: watch in another player
 
 ## Surprise
 
-Files: index.html, watch.js, watch.css, tv.js, tv.css
-Views: view surprise
+Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/SurpriseScreen.brs, roku/components/ActionTile.brs, roku/components/Theme.brs
+Views: view surprise, SurpriseScreen
 From: Surprise
 For: be handed something to watch
 
@@ -231,6 +231,8 @@ For: be handed something to watch
 | Party Play | a host with guests | have films run without choosing | some visits | |
 | Cartoon Mode | a parent filling an evening | put cartoons on | some visits | |
 | Public Domain Day | someone curious about old films | see what became free this year | rarely | |
+
+On Roku there are no posters and no Re-roll: each button, such as Random Film, opens one film.
 
 ## Suggest and curate
 
