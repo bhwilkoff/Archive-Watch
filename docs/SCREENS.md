@@ -95,6 +95,119 @@ For: change how the app behaves, or learn who made it
 | The credits | someone who wonders where this comes from | know who provides the films | rarely | |
 | Donate | someone grateful | give to the library that keeps the films | rarely | |
 
+## Browse
+
+Files: index.html, watch.js, watch.css, tv.js, tv.css
+Views: view browse
+From: Browse
+For: look through everything the app holds
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| The posters | someone with no title in mind | find something that catches their eye | most visits | |
+| The filters | someone with a taste in mind | see only one kind or one decade | many visits | |
+| Collections | someone who wants a chosen set | see films that belong together | some visits | |
+
+## Cartoons
+
+Files: index.html, watch.js, watch.css, tv.js, tv.css
+Views: view cartoons
+From: Surprise > Cartoon Mode
+For: put cartoons on
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| Play All | a parent filling an evening | have one cartoon follow another | most visits | |
+| The rows | someone after a favorite character | pick one short | many visits | |
+
+## Collections
+
+Files: index.html, watch.js, watch.css, tv.js, tv.css
+Views: view collections
+From: Browse > Collections
+For: choose a set of films
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| The collection cards | someone in a mood | find a set that suits it | most visits | |
+
+## One collection
+
+Files: index.html, watch.js, watch.css, tv.js, tv.css
+Views: view collection
+From: Browse > Collections > an item
+For: watch from one set of films
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| The posters | someone who chose the set | pick one film from it | most visits | |
+| The filters | someone facing a long set | narrow it by kind or decade | some visits | |
+| Collections | someone who chose wrong | go back to the other sets | some visits | |
+
+## Library
+
+Files: index.html, watch.js, watch.css, tv.js, tv.css
+Views: view library, view playlist
+From: Library
+For: return to films they kept
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| Continue Watching | someone who stopped partway | finish that film | most visits | |
+| Favorites | someone who saved a film | watch it now | many visits | |
+| Playlists | someone who made a list | play it | some visits | |
+| Join a Room | someone invited by a friend | watch along with them | rarely | |
+| Preferences | someone bothered by what plays | change how the app behaves | rarely | |
+
+## Shared playlist
+
+Files: index.html, watch.js, watch.css, tv.js, tv.css
+Views: view list
+From: open
+For: see the films a friend sent
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| The message | someone whose link is broken | learn why nothing is listed | rarely | |
+
+## Film not found
+
+Files: index.html, watch.js, watch.css, tv.js, tv.css
+Views: view details
+From: open
+For: reach a film that a link named
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| Open it on archive.org | someone whose link names a film the app lacks | watch it at its source | rarely | |
+
+## Feeds and integrations
+
+Files: index.html, watch.js, watch.css, tv.js, tv.css
+Views: view feeds
+From: Feeds & Integrations
+For: watch in another player
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| Copy | someone with a player of their own | put the address into it | most visits | |
+| Get a Player | someone without one | get a player that reads it | some visits | |
+
+## Surprise
+
+Files: index.html, watch.js, watch.css, tv.js, tv.css
+Views: view surprise
+From: Surprise
+For: be handed something to watch
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| The posters | someone tired of choosing | take one of a few films | most visits | |
+| Re-roll | someone who likes none of them | get a different few | many visits | |
+| Party Play | a host with guests | have films run without choosing | some visits | |
+| Cartoon Mode | a parent filling an evening | put cartoons on | some visits | |
+| Public Domain Day | someone curious about old films | see what became free this year | rarely | |
+
 ## Suggest and curate
 
 Files: curate/index.html, css/styles.css
