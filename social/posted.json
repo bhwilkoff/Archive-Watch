@@ -7129,6 +7129,30 @@
    "kind": "animation",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2026-12-31T21:20:53.932283+00:00",
+   "id": "the.-little.-match.-girl.-1928",
+   "title": "The Little Match Girl",
+   "slot": "now-showing",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n5ymh6svwg27",
+   "format": "video",
+   "kind": "silent-film",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2026-12-31T21:20:53.932283+00:00",
+   "id": "the.-little.-match.-girl.-1928",
+   "title": "The Little Match Girl",
+   "slot": "now-showing",
+   "platform": "mastodon",
+   "url": "https://mastodon.social/@archivewatch/117883016291377999",
+   "format": "video",
+   "kind": "silent-film",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }
