@@ -164,11 +164,12 @@ st2 = R.remediate(again)
 check("a second pass clears nothing", not st2.get("yearless_match_cleared"))
 
 print("\ncontrol: with the rule stubbed out, remediate keeps Silence's wrong identity")
-real = R.yearless_match_conflict
+real, prelinger = R.yearless_match_conflict, R.prelinger_modern_match
 R.yearless_match_conflict = lambda it: None
+R.prelinger_modern_match = lambda it: False  # Decision 214 would catch this reel too
 ctl = copy.deepcopy(cases[:1])
 R.remediate(ctl)
-R.yearless_match_conflict = real
+R.yearless_match_conflict, R.prelinger_modern_match = real, prelinger
 check("the stub leaves the wrong film in place (so the wiring is what clears it)",
       ctl[0].get("imdbID") == "tt0490215")
 
