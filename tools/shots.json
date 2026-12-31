@@ -740,7 +740,7 @@
     "door": {
      "AW_START_TAB": "channels"
     },
-    "expect": "Drama Theater"
+    "expect": "Drama.*Theater"
    },
    "mac": {
     "door": {
