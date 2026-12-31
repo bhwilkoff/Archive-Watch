@@ -984,3 +984,16 @@ year it supplied. A year a person set, or one the title or id states, stays. *Ch
 
 **How to apply**: ten uploads found dated decades before what they show are in `false_dates.json`. A compilation
 filed under its first year is judged by its last.
+
+---
+
+## 215 — A commercial from 1978 or later is hidden, like anything else that new
+*Date: 2026-12-31*
+
+`audit_rights.COMMERCIAL_MODERN` is `MODERN` (1978), not 1995. A government collection's reel stays. *Check:
+`tools/test_audit_rights.py`.*
+
+**Why**: the owner, 2026-12-31, shown 251 visible commercials dated 1978 or later, chose "Hide 1978 on", after a viewer
+reported commercials filed as a 1990s film.
+
+**How to apply**: an advertisement has no cutoff of its own. This replaces the 1995 line set with Decision 027.

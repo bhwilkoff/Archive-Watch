@@ -105,6 +105,8 @@ CASES = [
     ({"archiveID": "a", "title": "ad2025", "year": 2025, "contentType": "commercial",
       "rightsStatus": "public_domain"}, "commercial_modern_risk"),
     ({"archiveID": "a", "title": "jeans83", "year": 1983, "contentType": "commercial",
+      "rightsStatus": "public_domain"}, "commercial_modern_risk"),
+    ({"archiveID": "a", "title": "jeans77", "year": 1977, "contentType": "commercial",
       "rightsStatus": "public_domain"}, "commercial_keep"),
     ({"archiveID": "bandicam-2023-x", "title": "Logos compilation", "year": 1985,
       "contentType": "commercial", "rightsStatus": "public_domain"}, "commercial_slop"),
