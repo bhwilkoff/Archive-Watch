@@ -122,7 +122,7 @@ or tvOS rule, that inversion is deliberate — do not "harmonize" them.
   counted, TV Shows includes specials and episodes, and letters of any alphabet
   are searched ("Méliès" had been split to "li"). Films first, then episodes.
 - **§4.4 Detail** = backdrop header (16:9, never over 55% of the window's
-  height, so a sideways phone still shows the title) → title/meta → **tagline (italic)** → Play
+  height, and 40% under 480dp, so a sideways phone still shows Play) → title/meta → **tagline (italic)** → Play
   + Favorite → synopsis → **rich-metadata rows** (writer / music / cinematography
   / studio / series / awards — Decision 046, each shown only when present) → cast
   row (TMDb `w185` profile URLs per contract §7; `tmdbPersonID` decodes for future

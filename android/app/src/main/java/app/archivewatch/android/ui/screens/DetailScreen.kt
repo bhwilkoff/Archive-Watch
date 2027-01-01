@@ -159,11 +159,14 @@ fun DetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
             .fillMaxSize()
             .verticalScroll(rememberScrollState()),
     ) {
-        // Backdrop header with back button. At most 55% of the window's height:
-        // 16:9 of a sideways phone's width is taller than the phone, and the
-        // title and Play were below the fold (ANDROID-DESIGN §4.4).
+        // Backdrop header with back button. At most 55% of the window's height,
+        // and 40% of a short one: 16:9 of a sideways phone's width is taller
+        // than the phone, and the title and Play were below the fold
+        // (ANDROID-DESIGN §4.4).
         val window = LocalWindowInfo.current.containerSize
-        val tallest = with(LocalDensity.current) { (window.height * 0.55f).toDp() }
+        val tallest = with(LocalDensity.current) {
+            (window.height * if (window.height.toDp() < 480.dp) 0.4f else 0.55f).toDp()
+        }
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             Box(Modifier.fillMaxWidth().height(minOf(maxWidth * 9f / 16f, tallest))) {
                 // 85.7% of the catalog has no landscape backdrop, and cropping a 2:3
