@@ -21,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -251,4 +252,19 @@ fun Modifier.tvReadable(): Modifier {
             shape = RoundedCornerShape(6.dp),
         )
         .focusable()
+}
+
+/**
+ * The ring and lift of §3.2 for a control Material already makes focusable, on a TV only.
+ * Material's own mark is a faint tint, which on an orange button reads as no focus at all.
+ * Put it before the clickable or on the button's modifier.
+ */
+@Composable
+fun Modifier.tvRing(shape: Shape = RoundedCornerShape(10.dp)): Modifier {
+    if (!LocalIsTelevision.current) return this
+    var focused by remember { mutableStateOf(false) }
+    return this
+        .onFocusChanged { focused = it.hasFocus }
+        .shadow(if (focused) TvDims.FocusElevation else 0.dp, shape, clip = false)
+        .border(TvDims.FocusRing, if (focused) Color.White else Color.Transparent, shape)
 }

@@ -674,7 +674,7 @@
   "TvSharedListScreen": {
    "androidtv": {
     "gallery": "TvSharedListScreen",
-    "expect": "Saturday matinee"
+    "expect": "Saturday matinee", "real": true
    }
   },
   "TvJoinRoomScreen": {
