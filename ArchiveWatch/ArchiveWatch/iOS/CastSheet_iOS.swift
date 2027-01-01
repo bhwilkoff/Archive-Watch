@@ -53,6 +53,7 @@ final class CastController {
         if ProcessInfo.processInfo.environment["AW_NO_SYNC"] != nil { return }
         #endif
         guard browser == nil else { return }
+        #if !SHOTS  // looking for receivers asks for the local network
         DiagFile.log("AWCAST browse start")
         searching = true
         localNetworkDenied = false
@@ -85,6 +86,7 @@ final class CastController {
             try? await Task.sleep(for: .seconds(4))
             self?.searching = false
         }
+        #endif
     }
 
     func stopSearching() {

@@ -213,6 +213,7 @@ struct ShotsGallery: View {
         case "PosterZoomView": cover { shotsPosterZoom(s.item) }
         case "PublicDomainView": page { PublicDomainView() }
         case "ShareSheet": cover { ShareSheet(item: s.item) }
+        case "ScreensaverHomeView": page { ScreensaverHomeView() }
         case "SharedListView": page { SharedListView(shared: PlaylistShare.Shared(name: listName, archiveIDs: sample)) }
         case "StudioMixerTV":
             cover {

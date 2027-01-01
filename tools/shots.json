@@ -47,6 +47,10 @@
    "prepare": "xcrun metal --version >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain",
    "project": "ArchiveWatch/ArchiveWatch.xcodeproj",
    "scheme": "ArchiveWatch",
+   "mac": {
+    "scheme": "Archive Watch Mac",
+    "product": "Archive Watch"
+   },
    "id": "app.archivewatch.tvos",
    "never_built": [
     "archivewatch-pulse.benwilkoff.workers.dev"
@@ -966,7 +970,7 @@
   "EpisodePlayerContainer": {
    "ios": {
     "gallery": "EpisodePlayerContainer",
-    "expect": "Addams"
+    "expect": "S\\s?1.{0,4}E\\s?1\\b"
    }
   },
   "FilterList": {
@@ -1134,10 +1138,8 @@
   },
   "ScreensaverHomeView": {
    "tvos": {
-    "door": {
-     "AW_START_TAB": "screensaver"
-    },
-    "expect": "Cover|Screensaver|Wall"
+    "gallery": "ScreensaverHomeView",
+    "expect": "Start Screensaver"
    }
   },
   "ScreensaverView": {

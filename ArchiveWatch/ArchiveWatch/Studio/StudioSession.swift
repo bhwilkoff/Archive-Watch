@@ -1539,12 +1539,14 @@ public final class StudioSession {
     @discardableResult
     public func requestCaptureAccess() async -> (camera: CaptureAccess, microphone: CaptureAccess) {
         #if os(macOS) || os(iOS)
+        #if !SHOTS  // the capture build never raises a system prompt
         if AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined {
             _ = await AVCaptureDevice.requestAccess(for: .video)
         }
         if AVCaptureDevice.authorizationStatus(for: .audio) == .notDetermined {
             _ = await AVCaptureDevice.requestAccess(for: .audio)
         }
+        #endif
         // A grant that arrives DURING a show has to reach the show. Without
         // this, allowing the camera mid-broadcast would store a TCC answer and
         // change nothing visible until the next one.

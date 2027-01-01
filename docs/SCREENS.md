@@ -328,3 +328,15 @@ For: narrow the films with the remote
 | Element | Who | Came to | How often | Owner |
 | --- | --- | --- | --- | --- |
 | The filters | someone in a mood, on the couch | see only films like that | most visits | |
+
+## Caption Diagnostics
+
+Files: ArchiveWatch/ArchiveWatch/Views/CaptionDiagnosticsView.swift
+Views: CaptionDiagnosticsView
+From: Settings > Caption Diagnostics
+For: find out why a film has no subtitles on this device
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| The log | someone whose captions never appear | read what this device can do | rarely | |
+| Run Caption Test, and Done | the same person | try it, then leave | rarely | |

@@ -34,11 +34,15 @@ enum IAS3Keychain {
          kSecAttrService as String: service, kSecAttrAccount as String: key]
     }
     private static func read(_ key: String) -> String? {
+        #if SHOTS  // a Mac asks before it hands another build a saved password
+        return nil
+        #else
         var item: CFTypeRef?
         var query = q(key); query[kSecReturnData as String] = true; query[kSecMatchLimit as String] = kSecMatchLimitOne
         guard SecItemCopyMatching(query as CFDictionary, &item) == errSecSuccess,
               let d = item as? Data else { return nil }
         return String(data: d, encoding: .utf8)
+        #endif
     }
     private static func write(_ key: String, _ value: String) {
         delete(key)
