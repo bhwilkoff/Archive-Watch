@@ -11,7 +11,12 @@ import build_bundle_series as B
 import corroborate_copyright as C
 import remediate_catalog as R
 import takedown_lib as T
-from us_date import us_today
+import us_date
+
+# The clock is pinned: a line's "until" and the age line both turn on January 1,
+# so a test reading the real year breaks on the night it turns.
+at = lambda iso: us_date.us_today(dt.datetime.fromisoformat(iso))
+T.us_today = lambda: at("2026-06-01T12:00:00+00:00")
 
 bad = []
 
@@ -104,7 +109,7 @@ check("a record outside the run dates nothing", not e[3].get("yearSource"))
 tmp = Path(tempfile.mkdtemp())
 (tmp / "shared/editorial").mkdir(parents=True)
 (tmp / "series").mkdir()
-year = us_today().year   # the clock takedown_lib expires lines by
+year = T.us_today().year
 T.path(tmp).write_text(json.dumps({
     "_how": "ignored",
     "item@e10": {"date": "2026-01-01", "case": "TD-1"},
@@ -124,6 +129,13 @@ check("a file the record no longer claims loses its line", "item@e12" not in tab
 check("a person's line is never touched", "item@e10" in table)
 check("a line for a file no spine holds is left alone", "gone@e01" in table)
 check("an expired line no longer holds", "expired@e01" not in table)
+raw = T.path(tmp).read_text()
+T.path(tmp).write_text(json.dumps({"f@e01": {"date": "2026-01-01", "case": "R", "until": 2027}}))
+for when, held in [("2027-01-01T07:59:00+00:00", True), ("2027-01-01T08:00:00+00:00", False)]:
+    T.us_today = lambda: at(when)
+    check(f"a line until 2027 at {when}: held={held}", ("f@e01" in T.load(tmp)) == held)
+T.us_today = lambda: at("2026-06-01T12:00:00+00:00")
+T.path(tmp).write_text(raw)
 check("a free file has no line", "item@e01" not in table and "item@e08" not in table)
 T.strip_spines(table, tmp)
 left = {x["archiveID"] for s in json.loads((tmp / "series/flip.json").read_text())["seasons"] for x in s["episodes"]}

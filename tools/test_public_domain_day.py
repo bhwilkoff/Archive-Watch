@@ -32,6 +32,14 @@ if [tuple(map(int, m)) for m in re.findall(r"year: (\d+), month: (\d+), day: (\d
     bad.append("Swift: the three days")
 if [tuple(map(int, m)) for m in re.findall(r"Reminder\(\d+_\d, (\d+), (\d+), (\d+)", KOTLIN)] != days:
     bad.append("Kotlin: the three days")
+# One clock for the age line on every app: the pipeline's US date (tools/us_date.py).
+roku = (REPO / "roku/components/Capability.brs").read_text()
+if "function AWLastPublicDomainYear()" not in roku or "d.AsSeconds() - 8 * 3600" not in roku:
+    bad.append("Roku: the age line reads the US date")
+for name in ("HomeTask.brs", "BrowseScreen.brs"):
+    text = (REPO / "roku/components" / name).read_text()
+    if "AWLastPublicDomainYear()" not in text or "GetYear() - 96" in text:
+        bad.append(f"Roku {name}: computes its own age line")
 if "firstClass = 1923" not in TAXONOMY or "FIRST_CLASS = 1923" not in KOTLIN:
     bad.append("the first class is 1923 on both")
 print("\n".join(bad) or "PASS: three reminders, the button and the calendar match the document")

@@ -4,10 +4,10 @@
 'use strict';
 
 const Arriving = {
-  /** January 1 on this device's calendar, the rule Public Domain Day uses in every app. */
+  /** January 1 across the continental US (08:00 UTC), the day every app turns the class. */
   isOpen(opens, now) {
     const [y, m, d] = opens.split('-').map(Number);
-    return (now || new Date()) >= new Date(y, m - 1, d);
+    return (now || new Date()) >= Date.UTC(y, m - 1, d, 8);
   },
   fold(s) {
     return s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/['’]/g, '')
