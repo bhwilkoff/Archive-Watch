@@ -42,8 +42,13 @@ struct RightsTest {
                StudioRights.lastPublicDomainYear(now: utc("2026-06-01T00:00:00Z")) == 1930, true)
         expect("on 2026-12-31 it is still 1930",
                StudioRights.lastPublicDomainYear(now: utc("2026-12-31T23:59:59Z")) == 1930, true)
-        expect("on 2027-01-01 1931 films enter it",
-               StudioRights.lastPublicDomainYear(now: utc("2027-01-01T00:00:00Z")) == 1931, true)
+        // Midnight UTC is 4 p.m. Pacific: the copyright has eight hours to run.
+        expect("at 2027-01-01 00:00 UTC it is still 1930",
+               StudioRights.lastPublicDomainYear(now: utc("2027-01-01T00:00:00Z")) == 1930, true)
+        expect("at 07:59:59 UTC still 1930",
+               StudioRights.lastPublicDomainYear(now: utc("2027-01-01T07:59:59Z")) == 1930, true)
+        expect("when January 1 reaches the Pacific coast, 1931 films enter it",
+               StudioRights.lastPublicDomainYear(now: utc("2027-01-01T08:00:00Z")) == 1931, true)
 
         // The on-air rights line: ONE function, no stale "before 19xx".
         expect("the rights line for a 1928 film",

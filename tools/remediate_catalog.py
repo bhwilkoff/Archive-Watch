@@ -515,7 +515,7 @@ def strip_named_wrong_film(it):
         if it.get("contentType") == "silent-film":
             it["contentTypeWas"] = "silent-film"
             it["contentType"] = "short-film"
-    if it.get("rightsEvidence") == "pre_1930":
+    if str(it.get("rightsEvidence") or "").startswith("pre_"):
         it["rightsEvidence"] = None
     if (it.get("synopsisSource") or "").lower() in ("wikipedia", "wikidata", "tmdb", "omdb"):
         it["synopsis"] = it["synopsisSource"] = None

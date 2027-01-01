@@ -628,6 +628,16 @@ widening `guaranteed` to other buckets remains the owner's call (Decision 027).
 January 1 with no code change; `tools/test_studio_rights.swift` pins the
 date arithmetic (2026-12-31 -> 1930, 2027-01-01 -> 1931).
 
+**Amended 2026-12-31 — one clock**: the year is the US Pacific one
+(`tools/us_date.py`: January 1 has come only when it has come across the
+continental US), in the pipeline and in every app. Apple and Android read UTC
+and said "1931" from 4 p.m. Pacific on December 31; the web and Roku read the
+device's calendar. All turn at 08:00 UTC on January 1 now, and so do the web's
+arriving pages (`tools/test_studio_rights.swift`, `StudioRightsTest`,
+`test_web_arriving.mjs`, `test_public_domain_day.py`). The two-week Home row and
+the reminders stay on the device's own calendar: they place things, they claim
+nothing about rights. A test whose fixtures depend on the age line pins its date.
+
 ## 138 — You are the show: going live needs the host, and the Studio captures only what a call runs in
 *Date: 2026-09-24*
 

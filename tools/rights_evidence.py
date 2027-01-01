@@ -29,16 +29,20 @@ Usage:
 
 import argparse
 import json
+import sys
 from collections import Counter
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from us_date import us_today  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 FULL_CATALOG = REPO / "catalog.json"
 SEED_CATALOG = REPO / "ArchiveWatch" / "ArchiveWatch" / "catalog.json"
 
 # US public-domain publication cutoff. Works published before this year are
-# PD by age alone. Rolls forward every Jan 1 (<1929 in 2025, <1930 in 2026).
-PD_YEAR_CUTOFF = 1930
+# PD by age alone. Rolls forward every Jan 1 (<1931 in 2026, <1932 in 2027).
+PD_YEAR_CUTOFF = us_today().year - 95
 
 # Sources whose own classification we treat as a (soft) PD flag.
 FLAGGED_SOURCES = {"wikidata", "archive_collection", "loc"}

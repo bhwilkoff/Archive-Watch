@@ -100,7 +100,7 @@ def measure(catalog: pathlib.Path) -> dict:
         "match_verified": sum(1 for i in items if i.get("matchVerified")),
         "poster_checked": sum(1 for i in items if i.get("posterChecked")),
         "real_art": sum(1 for i in visible if i.get("hasRealArtwork")),
-        "pre1930": sum(1 for i in visible if i.get("rightsEvidence") == "pre_1930"),
+        "pre1930": sum(1 for i in visible if str(i.get("rightsEvidence") or "").startswith("pre_")),
         "licensed": sum(1 for i in visible if i.get("rightsEvidence") == "source_licensed"),
     }
 

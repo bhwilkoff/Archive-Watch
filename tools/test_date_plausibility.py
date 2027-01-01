@@ -7,6 +7,10 @@ import sys
 from collections import Counter
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+# The fixtures were written against the 2026 age line, which moves every January 1
+# (Decision 137): pin the date before the rules read it.
+import datetime, us_date  # noqa: E401,E402
+us_date.us_today = lambda now=None: datetime.date(2026, 6, 1)
 import remediate_catalog as R
 
 

@@ -46,7 +46,6 @@ CANDIDATES   = REPO / "shared" / "editorial" / "discovery_candidates.json"
 
 SCRAPE = "https://archive.org/services/search/v1/scrape"
 UA = A.UA
-PD_YEAR_CUTOFF = 1930
 
 # Collections that are overwhelmingly public-domain / free moving images.
 # Ordered by value (richest, most-curated first).

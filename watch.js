@@ -893,7 +893,7 @@
     },
     open(list, now) {
       const [y, m, d] = list.opens.split('-').map(Number);
-      return (now || new Date()) >= new Date(y, m - 1, d);
+      return (now || new Date()) >= Date.UTC(y, m - 1, d, 8);   // arriving.js isOpen
     },
     /** A search's films, those it names first; `named` puts them above the grid. */
     find(list, terms, now) {
@@ -3281,7 +3281,9 @@
    *  2018, so 1923 is the first. */
   const PublicDomainDay = {
     first: 1923,
-    currentClass(now) { return (now || new Date()).getFullYear() - 96; },
+    /** The US Pacific year (tools/us_date.py): January 1 has come only when it has come
+     *  across the continental US, whatever this device's clock says. */
+    currentClass(now) { return new Date((now || new Date()) - 8 * 3600e3).getUTCFullYear() - 96; },
     classes(now) {
       const out = [];
       for (let y = PublicDomainDay.currentClass(now); y >= PublicDomainDay.first; y--) out.push(y);
