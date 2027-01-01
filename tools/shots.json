@@ -1053,6 +1053,7 @@
     "expect": "Saturday matinee"
    },
    "tvos": {
+    "real": true,
     "gallery": "SharedListView",
     "expect": "Saturday matinee"
    },
@@ -1201,6 +1202,7 @@
   },
   "ShareSheet": {
    "tvos": {
+    "real": true,
     "gallery": "ShareSheet",
     "expect": "code|Share"
    }
@@ -1213,6 +1215,7 @@
   },
   "VersionPickerView": {
    "tvos": {
+    "real": true,
     "gallery": "VersionPickerView",
     "expect": "Version"
    }
