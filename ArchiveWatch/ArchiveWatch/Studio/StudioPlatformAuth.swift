@@ -82,9 +82,17 @@ enum StudioTokenStore {
     /// one query shape is easier to keep honest than two.
     private static let dataProtection = kSecUseDataProtectionKeychain as String
 
+    /// A test run keeps secrets in memory and never touches a keychain: a test Mac may
+    /// have none, and one write then raises a dialog on the owner's screen (2027-01-01).
+    static let underTests = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+        || NSClassFromString("XCTestCase") != nil
+    private static let memoryLock = NSLock()
+    nonisolated(unsafe) private static var memory: [String: Data] = [:]
+
     @discardableResult
     static func save(_ token: Token, for platform: String) -> OSStatus {
         guard let data = try? JSONEncoder().encode(token) else { return errSecParam }
+        if underTests { memoryLock.withLock { memory[platform] = data }; return errSecSuccess }
         let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
                                     kSecAttrService as String: service,
                                     kSecAttrAccount as String: platform,
@@ -99,6 +107,9 @@ enum StudioTokenStore {
     }
 
     static func load(for platform: String) -> Token? {
+        if underTests {
+            return memoryLock.withLock { memory[platform] }.flatMap { try? JSONDecoder().decode(Token.self, from: $0) }
+        }
         let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
                                     kSecAttrService as String: service,
                                     kSecAttrAccount as String: platform,
@@ -112,6 +123,7 @@ enum StudioTokenStore {
     }
 
     static func clear(for platform: String) {
+        if underTests { memoryLock.withLock { memory[platform] = nil }; return }
         SecItemDelete([kSecClass as String: kSecClassGenericPassword,
                        kSecAttrService as String: service,
                        kSecAttrAccount as String: platform,

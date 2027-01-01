@@ -115,7 +115,15 @@ final class SubtitleAccount {
 
 /// Minimal Keychain wrapper — a password has no business in UserDefaults.
 enum Keychain {
+    /// A test run keeps secrets in memory and never touches a keychain: a test Mac may
+    /// have none, and one write then raises a dialog on the owner's screen (2027-01-01).
+    static let underTests = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+        || NSClassFromString("XCTestCase") != nil
+    private static let memoryLock = NSLock()
+    nonisolated(unsafe) private static var memory: [String: String] = [:]
+
     static func write(_ value: String, service: String, account: String) {
+        if underTests { memoryLock.withLock { memory[service + "|" + account] = value }; return }
         let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
                                 kSecAttrService as String: service,
                                 kSecAttrAccount as String: account]
@@ -127,6 +135,7 @@ enum Keychain {
     }
 
     static func read(service: String, account: String) -> String? {
+        if underTests { return memoryLock.withLock { memory[service + "|" + account] } }
         let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
                                 kSecAttrService as String: service,
                                 kSecAttrAccount as String: account,
@@ -139,6 +148,7 @@ enum Keychain {
     }
 
     static func delete(service: String, account: String) {
+        if underTests { memoryLock.withLock { memory[service + "|" + account] = nil }; return }
         SecItemDelete([kSecClass as String: kSecClassGenericPassword,
                        kSecAttrService as String: service,
                        kSecAttrAccount as String: account] as CFDictionary)

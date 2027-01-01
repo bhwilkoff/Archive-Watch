@@ -17,6 +17,12 @@ import Observation
 /// archive.org IAS3 credentials, kept in the login Keychain (never UserDefaults/iCloud).
 enum IAS3Keychain {
     private static let service = "org.archive.s3.archivewatch"
+    /// A test run keeps secrets in memory and never touches a keychain: a test Mac may
+    /// have none, and one write then raises a dialog on the owner's screen (2027-01-01).
+    static let underTests = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+        || NSClassFromString("XCTestCase") != nil
+    private static let memoryLock = NSLock()
+    nonisolated(unsafe) private static var memory: [String: String] = [:]
     static func load() -> (access: String, secret: String)? {
         #if SHOTS
         return nil   // a picture never reads a saved key
@@ -34,6 +40,7 @@ enum IAS3Keychain {
          kSecAttrService as String: service, kSecAttrAccount as String: key]
     }
     private static func read(_ key: String) -> String? {
+        if underTests { return memoryLock.withLock { memory[key] } }
         var item: CFTypeRef?
         var query = q(key); query[kSecReturnData as String] = true; query[kSecMatchLimit as String] = kSecMatchLimitOne
         guard SecItemCopyMatching(query as CFDictionary, &item) == errSecSuccess,
@@ -41,11 +48,15 @@ enum IAS3Keychain {
         return String(data: d, encoding: .utf8)
     }
     private static func write(_ key: String, _ value: String) {
+        if underTests { memoryLock.withLock { memory[key] = value }; return }
         delete(key)
         var query = q(key); query[kSecValueData as String] = Data(value.utf8)
         SecItemAdd(query as CFDictionary, nil)
     }
-    private static func delete(_ key: String) { SecItemDelete(q(key) as CFDictionary) }
+    private static func delete(_ key: String) {
+        if underTests { memoryLock.withLock { memory[key] = nil }; return }
+        SecItemDelete(q(key) as CFDictionary)
+    }
 }
 
 enum PublishError: LocalizedError {
