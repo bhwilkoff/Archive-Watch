@@ -99,7 +99,7 @@ sub onChipSelected()
     if m.focusChip = 0 and m.pd > 0
         openYears([])
         m.asked = m.asked + 1
-        m.top.service.facetAsk = { token: m.asked, facet: "year", last: pdLast(), given: pdQuery(-1) }
+        m.top.service.facetAsk = { token: m.asked, facet: "year", last: AWLastPublicDomainYear(), given: pdQuery(-1) }
         return
     end if
     if m.focusChip = 0
@@ -145,7 +145,7 @@ end function
 ' ---- Public Domain Day (iOS-DESIGN): one class at a time, by the year its films
 ' were made, newest first to 1923. No class entered by age between 1998 and 2019.
 sub applyPublicDomain()
-    m.pd = pdLast()
+    m.pd = AWLastPublicDomainYear()
     m.sel = noFilters()
     m.collectionID = ""
     m.scopeNow = "movies"
@@ -157,12 +157,6 @@ sub applyPublicDomain()
     paintChips()
     submit()
 end sub
-
-function pdLast() as Integer
-    d = CreateObject("roDateTime")
-    d.ToLocalTime()
-    return d.GetYear() - 96
-end function
 
 function pdQuery(y as Integer) as Object
     q = filterQuery()

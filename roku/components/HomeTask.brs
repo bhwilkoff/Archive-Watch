@@ -151,8 +151,7 @@ sub run()
     ' date leads the hero, the same one every platform shows today.
     lt = CreateObject("roDateTime")
     lt.ToLocalTime()
-    ' The viewer's own January 1, not Greenwich's.
-    pdYear = lt.GetYear() - 96
+    pdYear = AWLastPublicDomainYear()
     today = Stri(lt.GetYear()).Trim() + "-" + Right("0" + Stri(lt.GetMonth()).Trim(), 2) + "-" + Right("0" + Stri(lt.GetDayOfMonth()).Trim(), 2)
     tonightId = ""
     if index.tonight <> invalid and index.tonight[today] <> invalid then tonightId = fmt(index.tonight[today])

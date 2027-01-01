@@ -26,6 +26,13 @@ Only evidence a reader can open counts:
      same item. "Copyrighted" with a Creative Commons licence is FREE
      (Apartment 5A, Spirit Chaser).
 
+  3. The same records' NOTICES OF INTENT TO ENFORCE a restored copyright (what a
+     foreign owner filed under the URAA), for a title audit_rights or remediate
+     already marked as restored abroad. A notice prints no year and no medium, so
+     the title alone is not enough: it must also name the film's director
+     (Decision 217). Owner, 2026-12-31: "if we need more in order to prove the
+     foreign films, let's do that rather than filtering them out without evidence."
+
 Measured 2026-09-28 before shipping: 0 of 20 public-domain canon films
 (Night of the Living Dead, Charade, Plan 9, Carnival of Souls, McLintock!...)
 matched source 1, and 3 of 3 known renewals did.
@@ -42,7 +49,7 @@ audit_rights honors it.
     python3 tools/corroborate_copyright.py [--dry-run] [--limit N] [--budget-min M]
 """
 import concurrent.futures as cf
-import datetime as dt, json, re, sys, time, urllib.parse, urllib.request
+import datetime as dt, json, re, sys, time, unicodedata, urllib.parse, urllib.request
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import audit_rights as AR  # noqa: E402
@@ -450,6 +457,58 @@ def usco_search(title):
     return out
 
 
+NOTICE = "gatt_notices_of_intent_to_enforce_a_copyright"
+NOTICE_RULE = 1
+
+
+def wants_notice(it):
+    """A restored-abroad title with a director to check a notice against."""
+    return str(it.get("noRecommendReason") or "").startswith("URAA") and bool(_directors(it))
+
+
+def _plain(t):
+    t = unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", " ", t).strip()
+
+
+def _notice_key(t):
+    return re.sub(r"^(the|a|an|el|la|il|le|los|las|der|die|das) ", "", _plain(t))
+
+
+def _directors(it):
+    d = it.get("director")
+    names = d if isinstance(d, list) else [d]
+    # A surname of three letters or fewer ("Ozu", "Ray") matches too much else.
+    return [w[-1] for w in (_plain(n).split() for n in names if n) if w and len(w[-1]) > 3]
+
+
+def notice_names(it):
+    """The names to search a notice under: the displayed title without its year or
+    the uploader's tail, and the film's original and canonical names."""
+    shown = re.split(r"\s+[-|]\s+|\s*[(\[]|\s+\b19\d\d\b", it.get("title") or "")[0].strip(" .!-")
+    names = [shown, it.get("originalTitle"), it.get("canonicalTitle")]
+    return list(dict.fromkeys(n for n in names if isinstance(n, str) and len(_notice_key(n)) >= 3))
+
+
+def notice_in(records, name, it):
+    """The first notice filed under `name` that also names this film's director."""
+    want, surnames = _notice_key(name), _directors(it)
+    for h in records or []:
+        r = h.get("hit", h)
+        if r.get("recordation_item_type_code") != NOTICE:
+            continue
+        titles = re.split(r";|=|:|/|Add\. ti\.|\s\.\s|\.\s*$", r.get("title_concatenated") or "")
+        if want not in {_notice_key(t) for t in titles if t.strip()}:
+            continue
+        named = _plain(json.dumps([r.get("party_1"), r.get("party_2")], ensure_ascii=False))
+        if any(re.search(rf"\b{s}\b", named) for s in surnames):
+            number = r.get("recordation_number") or ""
+            return {"source": USCO_RECORD + r.get("public_records_id", ""),
+                    "via": f"US Copyright Office notice {number} enforcing a restored copyright",
+                    "claimant": ""}
+    return None
+
+
 def wikidata_claims(qids, ias):
     """{("item", qid) | ("ia", archiveID): evidence} for claims that pass the rule."""
     body = """
@@ -574,6 +633,8 @@ def targets(items, today):
             seen = None
         if y <= PRINTED_LAST_YEAR and (it.get("copyrightRule") or 1) < CCE_RULE:
             seen = None
+        if wants_notice(it) and (it.get("noticeRule") or 0) < NOTICE_RULE:
+            seen = None
         if seen and (it.get("copyrightRule") or 1) >= RULE:
             try:
                 if dt.date.fromisoformat(seen) >= cutoff:
@@ -622,7 +683,7 @@ def main():
         elif printed:
             it["copyrightClaimEvidence"] = {**printed, "at": now}
             n_cce += 1
-        elif film_year(it) >= USCO_FIRST_YEAR:
+        elif film_year(it) >= USCO_FIRST_YEAR or (not below and wants_notice(it)):
             usco_todo.append(it)
         else:
             it["copyrightChecked"] = now
@@ -636,7 +697,16 @@ def main():
         recs = usco_search(it["title"])
         if recs is None:
             return it, "error", None
-        return it, "done", renewal_in(recs, it["title"], film_year(it))
+        ev = renewal_in(recs, it["title"], film_year(it)) if film_year(it) >= USCO_FIRST_YEAR else None
+        if not ev and wants_notice(it) and film_year(it) >= AR.PD_BY_AGE:
+            for name in notice_names(it):
+                found = recs if name == it["title"] else usco_search(name)
+                if found is None:
+                    return it, "error", None
+                ev = notice_in(found, name, it)
+                if ev:
+                    break
+        return it, "done", ev
 
     with cf.ThreadPoolExecutor(2) as ex:        # polite: two in flight
         for it, state, ev in ex.map(check, usco_todo):
@@ -648,12 +718,14 @@ def main():
                     it["copyrightChecked"] = now
                     it["copyrightRule"] = CCE_RULE if film_year(it) <= PRINTED_LAST_YEAR else RULE
                     it["copyrightCheckedFor"] = _asked(it)
+                    if wants_notice(it):
+                        it["noticeRule"] = NOTICE_RULE
                     n_none += 1
             elif state == "error":
                 n_err += 1
     if (n_tidy or n_usco or n_wd or n_cce or n_none) and not dry:
         CATALOG.write_text(json.dumps(cat, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"[copyright] {len(todo):,} kept titles checked: {n_usco} renewed (Copyright Office), "
+    print(f"[copyright] {len(todo):,} kept titles checked: {n_usco} renewed or restored (Copyright Office), "
           f"{n_wd} copyrighted (Wikidata), {n_cce} renewed (Catalog of Copyright Entries), {n_none} no claim found, {n_err} could not be checked"
           f"{' (dry run)' if dry else ''}", flush=True)
 

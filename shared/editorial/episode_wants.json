@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-31T12:01:08Z",
+  "updated_at": "2027-01-01T12:09:31Z",
   "description": "Missing-episode queue: canonical episodes (from OMDb) that we don't yet have on Archive. Drained by tools/backfill_tv_episodes.py.",
   "stats": {
-    "total": 19803,
-    "wanted": 19532,
+    "total": 19804,
+    "wanted": 19533,
     "fulfilled": 271,
     "series_with_gaps": 403
   },
@@ -166804,6 +166804,16 @@
       "episodeImdbID": "tt0613747",
       "status": "wanted",
       "added_at": "2026-06-07T07:52:55Z"
+    },
+    {
+      "seriesID": "the-jack-benny-program-1950",
+      "seriesTitle": "The Jack Benny Program",
+      "season": 7,
+      "episode": 8,
+      "title": "Talent Show",
+      "episodeImdbID": "tt0613723",
+      "status": "wanted",
+      "added_at": "2027-01-01T09:40:16Z"
     },
     {
       "seriesID": "the-jack-benny-program-1950",

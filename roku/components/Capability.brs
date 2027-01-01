@@ -101,3 +101,12 @@ function AWCan(feature as String) as Boolean
 
     return true
 end function
+
+' The newest publication year in the US public domain by age (Decision 137). The
+' year is the US Pacific one (tools/us_date.py): January 1 has come only when it
+' has come across the continental US.
+function AWLastPublicDomainYear() as Integer
+    d = CreateObject("roDateTime")
+    d.FromSeconds(d.AsSeconds() - 8 * 3600)
+    return d.GetYear() - 96
+end function

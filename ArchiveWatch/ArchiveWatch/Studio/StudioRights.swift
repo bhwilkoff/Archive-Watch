@@ -190,20 +190,23 @@ public enum StudioRights {
             .joined(separator: " \u{00B7} ")
     }
 
-    /// The one-line explanation of the rule itself, for the go-live sheet.
-    /// A host who cannot find their film should learn WHY, not hunt.
     /// The newest publication year in the US public domain BY AGE. A work is
     /// protected for 95 years, through December 31 of year + 95, so it enters
     /// the public domain on January 1 of year + 96: 1930 films on 2026-01-01.
     /// This was the literal 1929 — two New Years stale, keeping every 1929
     /// and 1930 film (the first sound era) off the air. It follows the
     /// calendar now, as `tools/audit_rights.py` does.
+    /// January 1 has come only when it has come across the continental US
+    /// (`tools/us_date.py`): read in UTC, a class is released at 4 p.m. Pacific
+    /// on December 31, eight hours before its copyright ends.
     public static func lastPublicDomainYear(now: Date = Date()) -> Int {
         var cal = Calendar(identifier: .gregorian)
-        cal.timeZone = TimeZone(identifier: "UTC")!
+        cal.timeZone = TimeZone(secondsFromGMT: -8 * 3600)!
         return cal.component(.year, from: now) - 96
     }
 
+    /// The one-line explanation of the rule itself, for the go-live sheet.
+    /// A host who cannot find their film should learn WHY, not hunt.
     public static var policy: String {
         switch tier {
         case .guaranteed:
