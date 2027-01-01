@@ -728,19 +728,19 @@
     "door": {
      "AW_START_TAB": "home"
     },
-    "expect": "Home|Continue Watching|Popular"
+    "expect": "Home|Continue Watching|Popular|Public Domain Day|Browse by Category"
    },
    "mac": {
     "door": {
      "AW_START_TAB": "home"
     },
-    "expect": "Home|Continue Watching|Popular"
+    "expect": "Home|Continue Watching|Popular|Public Domain Day|Browse by Category"
    },
    "tvos": {
     "door": {
      "AW_START_TAB": "home"
     },
-    "expect": "Home|Continue Watching|Popular"
+    "expect": "Home|Continue Watching|Popular|Public Domain Day|Browse by Category"
    }
   },
   "ChannelsView": {
@@ -1053,6 +1053,7 @@
     "expect": "Saturday matinee"
    },
    "tvos": {
+    "real": true,
     "gallery": "SharedListView",
     "expect": "Saturday matinee"
    },
@@ -1126,9 +1127,9 @@
   "PartyView": {
    "tvos": {
     "door": {
-     "AW_START_TAB": "party"
+     "AW_START_MODE": "party"
     },
-    "expect": "Party"
+    "expect": "Start Party Play"
    }
   },
   "ScreensaverHomeView": {
@@ -1160,7 +1161,7 @@
   "FilterPanel": {
    "tvos": {
     "gallery": "FilterPanel",
-    "expect": "Decade"
+    "expect": "Filters"
    }
   },
   "FullTextReader": {
@@ -1201,6 +1202,7 @@
   },
   "ShareSheet": {
    "tvos": {
+    "real": true,
     "gallery": "ShareSheet",
     "expect": "code|Share"
    }
@@ -1213,6 +1215,7 @@
   },
   "VersionPickerView": {
    "tvos": {
+    "real": true,
     "gallery": "VersionPickerView",
     "expect": "Version"
    }
@@ -1344,13 +1347,13 @@
     "door": {
      "AW_START_TAB": "home"
     },
-    "expect": "Home|Continue Watching|Popular"
+    "expect": "Home|Continue Watching|Popular|Public Domain Day|Browse by Category"
    },
    "mac": {
     "door": {
      "AW_START_TAB": "home"
     },
-    "expect": "Home|Continue Watching|Popular"
+    "expect": "Home|Continue Watching|Popular|Public Domain Day|Browse by Category"
    },
    "same_as": "HomeView"
   },
