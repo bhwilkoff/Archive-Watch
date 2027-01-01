@@ -11,6 +11,7 @@ import build_bundle_series as B
 import corroborate_copyright as C
 import remediate_catalog as R
 import takedown_lib as T
+from us_date import us_today
 
 bad = []
 
@@ -103,7 +104,7 @@ check("a record outside the run dates nothing", not e[3].get("yearSource"))
 tmp = Path(tempfile.mkdtemp())
 (tmp / "shared/editorial").mkdir(parents=True)
 (tmp / "series").mkdir()
-year = dt.date.today().year
+year = us_today().year   # the clock takedown_lib expires lines by
 T.path(tmp).write_text(json.dumps({
     "_how": "ignored",
     "item@e10": {"date": "2026-01-01", "case": "TD-1"},

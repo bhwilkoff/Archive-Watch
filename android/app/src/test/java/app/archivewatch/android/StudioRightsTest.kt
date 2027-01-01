@@ -22,8 +22,8 @@ class StudioRightsTest {
     }
 
     @Test fun `a year of films is freed each January 1`() {
-        assertEquals(1930, StudioRights.lastPublicDomainYear(1_798_761_599_000L))  // 2026-12-31 23:59:59 UTC
-        assertEquals(1931, StudioRights.lastPublicDomainYear(1_798_761_600_000L))  // 2027-01-01 00:00:00 UTC
+        assertEquals(1930, StudioRights.lastPublicDomainYear(1_798_790_399_000L))  // 2027-01-01 07:59:59 UTC
+        assertEquals(1931, StudioRights.lastPublicDomainYear(1_798_790_400_000L))  // 2027-01-01 00:00:00 Pacific
     }
 
     @Test fun `an unknown verdict REFUSES`() {
