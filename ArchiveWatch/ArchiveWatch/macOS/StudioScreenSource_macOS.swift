@@ -128,6 +128,9 @@ public final class StudioScreenSource: NSObject, SCStreamOutput, SCStreamDelegat
     /// `anyApp`: §D40a's windows may come from any app but a media player;
     /// a call's only from a calling app or a browser (Decision 138).
     public static func windows(anyApp: Bool = false) async -> [Window] {
+        #if SHOTS  // listing windows asks to record the screen
+        return []
+        #else
         do {
             let content = try await SCShareableContent.excludingDesktopWindows(
                 false, onScreenWindowsOnly: true)
@@ -152,6 +155,7 @@ public final class StudioScreenSource: NSObject, SCStreamOutput, SCStreamDelegat
         } catch {
             return []
         }
+        #endif
     }
 
     /// Starts capturing one window. Frames land in `sink`, to be pulled.

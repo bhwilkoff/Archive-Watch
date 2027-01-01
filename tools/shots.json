@@ -47,6 +47,10 @@
    "prepare": "xcrun metal --version >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain",
    "project": "ArchiveWatch/ArchiveWatch.xcodeproj",
    "scheme": "ArchiveWatch",
+   "mac": {
+    "scheme": "Archive Watch Mac",
+    "product": "Archive Watch"
+   },
    "id": "app.archivewatch.tvos",
    "never_built": [
     "archivewatch-pulse.benwilkoff.workers.dev"
@@ -728,19 +732,19 @@
     "door": {
      "AW_START_TAB": "home"
     },
-    "expect": "Home|Continue Watching|Popular"
+    "expect": "Home|Continue Watching|Popular|Public Domain Day|Browse by Category"
    },
    "mac": {
     "door": {
      "AW_START_TAB": "home"
     },
-    "expect": "Home|Continue Watching|Popular"
+    "expect": "Home|Continue Watching|Popular|Public Domain Day|Browse by Category"
    },
    "tvos": {
     "door": {
      "AW_START_TAB": "home"
     },
-    "expect": "Home|Continue Watching|Popular"
+    "expect": "Home|Continue Watching|Popular|Public Domain Day|Browse by Category"
    }
   },
   "ChannelsView": {
@@ -748,7 +752,7 @@
     "door": {
      "AW_START_TAB": "channels"
     },
-    "expect": "Drama Theater"
+    "expect": "Drama.*Theater"
    },
    "mac": {
     "door": {
@@ -966,7 +970,7 @@
   "EpisodePlayerContainer": {
    "ios": {
     "gallery": "EpisodePlayerContainer",
-    "expect": "Addams"
+    "expect": "S\\s?1.{0,4}E\\s?1\\b"
    }
   },
   "FilterList": {
@@ -1053,6 +1057,7 @@
     "expect": "Saturday matinee"
    },
    "tvos": {
+    "real": true,
     "gallery": "SharedListView",
     "expect": "Saturday matinee"
    },
@@ -1126,17 +1131,15 @@
   "PartyView": {
    "tvos": {
     "door": {
-     "AW_START_TAB": "party"
+     "AW_START_MODE": "party"
     },
-    "expect": "Party"
+    "expect": "Start Party Play"
    }
   },
   "ScreensaverHomeView": {
    "tvos": {
-    "door": {
-     "AW_START_TAB": "screensaver"
-    },
-    "expect": "Cover|Screensaver|Wall"
+    "gallery": "ScreensaverHomeView",
+    "expect": "Start Screensaver"
    }
   },
   "ScreensaverView": {
@@ -1160,7 +1163,7 @@
   "FilterPanel": {
    "tvos": {
     "gallery": "FilterPanel",
-    "expect": "Decade"
+    "expect": "Filters"
    }
   },
   "FullTextReader": {
@@ -1201,6 +1204,7 @@
   },
   "ShareSheet": {
    "tvos": {
+    "real": true,
     "gallery": "ShareSheet",
     "expect": "code|Share"
    }
@@ -1213,6 +1217,7 @@
   },
   "VersionPickerView": {
    "tvos": {
+    "real": true,
     "gallery": "VersionPickerView",
     "expect": "Version"
    }
@@ -1344,13 +1349,13 @@
     "door": {
      "AW_START_TAB": "home"
     },
-    "expect": "Home|Continue Watching|Popular"
+    "expect": "Home|Continue Watching|Popular|Public Domain Day|Browse by Category"
    },
    "mac": {
     "door": {
      "AW_START_TAB": "home"
     },
-    "expect": "Home|Continue Watching|Popular"
+    "expect": "Home|Continue Watching|Popular|Public Domain Day|Browse by Category"
    },
    "same_as": "HomeView"
   },

@@ -268,11 +268,13 @@ struct GoLiveTV: View {
         // late to be useful. Fire-and-forget on purpose — an unanswered prompt
         // must never hold up a show, and §8.8 already treats an absent
         // microphone as normal rather than an error.
+        #if !SHOTS  // a prompt outlives the capture build and stays on the television
         .task {
             guard AVCaptureDevice.authorizationStatus(for: .audio) == .notDetermined else { return }
             let granted = await AVCaptureDevice.requestAccess(for: .audio)
             awdiag("AWMIC sheet asked for the microphone: granted=%@", granted ? "yes" : "no")
         }
+        #endif
         .task {
             let door = ProcessInfo.processInfo.environment["AW_STUDIO_TV_GOLIVE"] ?? ""
             guard !door.isEmpty else { return }

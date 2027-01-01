@@ -71,6 +71,11 @@ struct FilteredGridView: View {
     var body: some View {
         ScrollView {
             ContentTitle(text: route.title).padding([.horizontal, .top])
+            // Under the title, as on Browse: in the bar it shared the Sort button's capsule.
+            if total > 0 {
+                Text("\(total) titles").font(.footnote).foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal)
+            }
             if route.contentType == "animation" { CartoonModeRow() }
             LazyVGrid(columns: cols, spacing: 18) {
                 ForEach(items) { item in
@@ -82,11 +87,6 @@ struct FilteredGridView: View {
         }
         .titleInContent(route.title)
         .toolbar {
-            if total > 0 {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Text("\(total) titles").font(.footnote).foregroundStyle(.secondary)
-                }
-            }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     Picker("Sort", selection: $sort) {

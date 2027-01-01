@@ -432,6 +432,11 @@ html.tv .player-endcard-actions button { font-size: var(--tv-body); padding: 14p
   max-width: 46em;
 }
 
+/* The page pages (Settings, Feeds) and the menus kept a browser's widths, so at
+ * this type size a title broke in two and a file's name in three. */
+.tv .about { max-width: 46em; font-size: var(--tv-body); }
+.tv dialog.sharemenu { width: min(80vw, 960px); }
+
 /* The poster is the film's face and was rendering at a browser's size. The
  * COLUMN is the source of truth and the image fills it — sizing the image
  * alone overflowed the fixed 230px grid track and painted the poster straight

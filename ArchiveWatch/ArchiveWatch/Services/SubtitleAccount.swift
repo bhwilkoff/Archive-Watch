@@ -127,6 +127,9 @@ enum Keychain {
     }
 
     static func read(service: String, account: String) -> String? {
+        #if SHOTS  // a Mac asks before it hands another build a saved password
+        return nil
+        #else
         let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
                                 kSecAttrService as String: service,
                                 kSecAttrAccount as String: account,
@@ -136,6 +139,7 @@ enum Keychain {
         guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess,
               let d = out as? Data else { return nil }
         return String(data: d, encoding: .utf8)
+        #endif
     }
 
     static func delete(service: String, account: String) {

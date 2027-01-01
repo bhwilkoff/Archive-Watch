@@ -261,6 +261,7 @@ public final class StudioContinuity: NSObject {
         // ASK, ONCE, IF IT HAS NEVER BEEN ASKED. Diagnostic still: this only
         // raises the system prompt the product would have to raise anyway, and
         // the answer decides whether the microphone is reachable at all.
+        #if !SHOTS  // the capture build never raises a system prompt
         if AVCaptureDevice.authorizationStatus(for: .audio) == .notDetermined {
             awdiag("AWMIC requesting microphone access (never asked before)")
             let sema = DispatchSemaphore(value: 0)
@@ -273,6 +274,7 @@ public final class StudioContinuity: NSObject {
                    name(AVCaptureDevice.authorizationStatus(for: .audio)))
             inputs("after-permission")
         }
+        #endif
         // WHAT AUDIO CAPTURE DEVICES EXIST AT ALL. `makeSession` adds the mic
         // input via `AVCaptureDevice.default(for: .audio)`, so if that is nil
         // there is nothing to add regardless of ports or permission. This

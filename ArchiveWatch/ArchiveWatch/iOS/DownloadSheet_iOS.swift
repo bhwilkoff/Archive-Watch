@@ -194,9 +194,10 @@ struct DownloadSheet: View {
                             Image(systemName: OfflineLibrary.hasRoom(for: v.sizeBytes)
                                   ? "arrow.down.circle" : "exclamationmark.circle")
                                 .foregroundStyle(OfflineLibrary.hasRoom(for: v.sizeBytes)
-                                                 ? Color.accentColor : .orange)
+                                                 ? Color.primary : .orange)
                         }
                     }
+                    .tint(.primary)   // §7.1a: rows and list icons are white, never blue
                     .disabled(!OfflineLibrary.hasRoom(for: v.sizeBytes))
                 }
             }

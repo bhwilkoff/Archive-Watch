@@ -1,5 +1,8 @@
 package app.archivewatch.android.ui.screens
 
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.foundation.layout.BoxWithConstraints
 import app.archivewatch.android.data.ArchiveVersions
 import androidx.core.net.toUri
 import androidx.compose.ui.semantics.semantics
@@ -156,57 +159,66 @@ fun DetailScreen(container: AppContainer, nav: Nav, archiveID: String) {
             .fillMaxSize()
             .verticalScroll(rememberScrollState()),
     ) {
-        // Backdrop header with back button
-        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f)) {
-            // 85.7% of the catalog has no landscape backdrop, and cropping a 2:3
-            // poster into this 16:9 box cuts most of it away. The wash below is
-            // texture; the poster itself is shown whole on top of it.
-            val heroBackdrop = current.backdropURL
-            val heroPoster = current.posterURL
-            BackdropImage(
-                url = heroBackdrop ?: heroPoster,
-                contentDescription = null,
-                accent = current.accentColor,
-                modifier = Modifier.fillMaxSize(),
-            )
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .background(
-                        // A top scrim too: the status bar and the back arrow
-                        // are white, and on a bright backdrop (The General)
-                        // they were not readable.
-                        Brush.verticalGradient(
-                            0f to Color.Black.copy(alpha = 0.55f),
-                            0.25f to Color.Transparent,
-                            0.4f to Color.Transparent,
-                            1f to MaterialTheme.colorScheme.background,
+        // Backdrop header with back button. At most 55% of the window's height,
+        // and 40% of a short one: 16:9 of a sideways phone's width is taller
+        // than the phone, and the title and Play were below the fold
+        // (ANDROID-DESIGN §4.4).
+        val window = LocalWindowInfo.current.containerSize
+        val tallest = with(LocalDensity.current) {
+            (window.height * if (window.height.toDp() < 480.dp) 0.4f else 0.55f).toDp()
+        }
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            Box(Modifier.fillMaxWidth().height(minOf(maxWidth * 9f / 16f, tallest))) {
+                // 85.7% of the catalog has no landscape backdrop, and cropping a 2:3
+                // poster into this 16:9 box cuts most of it away. The wash below is
+                // texture; the poster itself is shown whole on top of it.
+                val heroBackdrop = current.backdropURL
+                val heroPoster = current.posterURL
+                BackdropImage(
+                    url = heroBackdrop ?: heroPoster,
+                    contentDescription = null,
+                    accent = current.accentColor,
+                    modifier = Modifier.fillMaxSize(),
+                )
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .background(
+                            // A top scrim too: the status bar and the back arrow
+                            // are white, and on a bright backdrop (The General)
+                            // they were not readable.
+                            Brush.verticalGradient(
+                                0f to Color.Black.copy(alpha = 0.55f),
+                                0.25f to Color.Transparent,
+                                0.4f to Color.Transparent,
+                                1f to MaterialTheme.colorScheme.background,
+                            ),
                         ),
-                    ),
-            )
-            // Above the scrim on purpose: the scrim ends fully opaque, so a
-            // poster drawn under it would lose its bottom third.
-            if (heroBackdrop == null && heroPoster != null) {
-                AsyncImage(
-                    model = heroPoster,
-                    contentDescription = current.title,
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier
-                        .align(Alignment.Center)
-                        .padding(vertical = 10.dp)
-                        .fillMaxHeight()
-                        .clip(RoundedCornerShape(8.dp)),
                 )
-            }
-            IconButton(
-                onClick = { nav.pop() },
-                modifier = Modifier.statusBarsPadding().padding(start = 4.dp),
-            ) {
-                Icon(
-                    Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back",
-                    tint = Color.White,
-                )
+                // Above the scrim on purpose: the scrim ends fully opaque, so a
+                // poster drawn under it would lose its bottom third.
+                if (heroBackdrop == null && heroPoster != null) {
+                    AsyncImage(
+                        model = heroPoster,
+                        contentDescription = current.title,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .padding(vertical = 10.dp)
+                            .fillMaxHeight()
+                            .clip(RoundedCornerShape(8.dp)),
+                    )
+                }
+                IconButton(
+                    onClick = { nav.pop() },
+                    modifier = Modifier.statusBarsPadding().padding(start = 4.dp),
+                ) {
+                    Icon(
+                        Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "Back",
+                        tint = Color.White,
+                    )
+                }
             }
         }
 

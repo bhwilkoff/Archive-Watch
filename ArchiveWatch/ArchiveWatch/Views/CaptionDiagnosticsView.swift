@@ -484,5 +484,11 @@ struct CaptionDiagnosticsView: View {
             .padding()
         }
         .padding(.top)
+        #if os(tvOS)
+        // A television's cover is see-through: the log was read over whatever
+        // Home was showing.
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.black.ignoresSafeArea())
+        #endif
     }
 }

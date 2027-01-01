@@ -170,6 +170,30 @@ For: see the films a friend sent
 | --- | --- | --- | --- | --- |
 | The message | someone whose link is broken | learn why nothing is listed | rarely | |
 
+## Add to a playlist
+
+Files: ArchiveWatch/ArchiveWatch/iOS/AddToPlaylistSheet_iOS.swift
+Views: AddToPlaylistSheet
+From: Film > Add to Playlist
+For: put this film on a list of their own
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| Your playlists, with a tick | someone who keeps lists | add or take off this film | most visits | |
+| New playlist | someone starting a list | name it and add this film | some visits | |
+
+## Keep on this device
+
+Files: ArchiveWatch/ArchiveWatch/iOS/DownloadSheet_iOS.swift
+Views: DownloadSheet
+From: Film > Download
+For: watch this film later without a connection
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| The versions, with their sizes | someone about to travel | download one that fits | most visits | |
+| Free space | someone short of room | see whether it fits | some visits | |
+
 ## Film not found
 
 Files: index.html, watch.js, watch.css, tv.js, tv.css
@@ -304,3 +328,15 @@ For: narrow the films with the remote
 | Element | Who | Came to | How often | Owner |
 | --- | --- | --- | --- | --- |
 | The filters | someone in a mood, on the couch | see only films like that | most visits | |
+
+## Caption Diagnostics
+
+Files: ArchiveWatch/ArchiveWatch/Views/CaptionDiagnosticsView.swift
+Views: CaptionDiagnosticsView
+From: Settings > Caption Diagnostics
+For: find out why a film has no subtitles on this device
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| The log | someone whose captions never appear | read what this device can do | rarely | |
+| Run Caption Test, and Done | the same person | try it, then leave | rarely | |

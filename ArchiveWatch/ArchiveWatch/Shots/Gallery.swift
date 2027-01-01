@@ -31,7 +31,10 @@ extension View {
 
     @ViewBuilder private func shotsGalleryContent() -> some View {
         if let name = ProcessInfo.processInfo.environment["APP_SHOW"], !name.isEmpty {
+            // The shell's tint (RootView, iOS-DESIGN §7.1a): without it every sheet was drawn in the system's blue.
             SceneRouterHost { ShotsGallery(name: name) }
+                .tint(Color.primary)
+                .toggleStyle(SwitchToggleStyle(tint: Brand.primary))
         } else {
             self
         }
@@ -210,6 +213,7 @@ struct ShotsGallery: View {
         case "PosterZoomView": cover { shotsPosterZoom(s.item) }
         case "PublicDomainView": page { PublicDomainView() }
         case "ShareSheet": cover { ShareSheet(item: s.item) }
+        case "ScreensaverHomeView": page { ScreensaverHomeView() }
         case "SharedListView": page { SharedListView(shared: PlaylistShare.Shared(name: listName, archiveIDs: sample)) }
         case "StudioMixerTV":
             cover {

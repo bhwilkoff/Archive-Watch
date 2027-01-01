@@ -316,10 +316,13 @@ private struct OnNowList: View {
                             Text("Nothing to play").font(.headline).foregroundStyle(.secondary)
                         }
                         if current != nil, let slot = next {
-                            Text("Next: \(slot.item.title) · \(slot.start.formatted(date: .omitted, time: .shortened))")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                                .lineLimit(1)
+                            // A long title gives way; the time it starts is never cut (§2.5).
+                            HStack(spacing: 0) {
+                                Text("Next: \(slot.item.title)").lineLimit(1)
+                                Text(" · \(slot.start.formatted(date: .omitted, time: .shortened))").fixedSize()
+                            }
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
