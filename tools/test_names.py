@@ -24,7 +24,7 @@ assert COPY.search('Text("the host chooses the copy.")') and not COPY.search('"T
 bad += [f"{p.relative_to(ROOT)}:{n} {m.group(1)}" for p in (ROOT / "android/app/src/main/java").rglob("*.kt")
         for n, l in enumerate(p.read_text(errors="replace").splitlines(), 1) for m in COPY.finditer(l)]
 # The website and its TV layer: a name stands in quotes of any kind, or as an element's text.
-WEB = re.compile("(?:['\"`>]|[▶＋] ?)(" + "|".join(map(re.escape, RETIRED + ["New channel", "Default copy", "Choose copy"])) + ")(?:['\"`<…])")
+WEB = re.compile("(?:['\"`>]|[▶＋+] ?)(" + "|".join(map(re.escape, RETIRED + ["New channel", "Default copy", "Choose copy"])) + ")(?:['\"`<…])")
 assert WEB.search("<button>▶ Marathon</button>") and WEB.search("link('Surprise me', x)") and not WEB.search("the marathon's queue")
 for f in ("index.html", "watch.js", "tv.js"):
     for n, l in enumerate((ROOT / f).read_text(errors="replace").splitlines(), 1):

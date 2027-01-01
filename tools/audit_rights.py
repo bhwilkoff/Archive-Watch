@@ -85,7 +85,7 @@ PD_BY_AGE = us_today().year - 95
 RENEWAL_ZONE_START = 1964
 MODERN = 1978
 EARLIEST_MOTION_YEAR = 1874
-COMMERCIAL_MODERN = 1995  # vintage-commercial cutoff; modern brand ads are copyrighted
+COMMERCIAL_MODERN = MODERN  # an ad is cut where everything else is (Decision 215)
 COMMERCIAL_VOTES = 100    # an IMDb vote count >= this = a real theatrical/video release;
                           # no genuine rights-holder dedicates such a film to CC/CC0, so an
                           # uploader CC/CC0 tag on it is bogus (Virus 1980 CC0 3173 votes,
@@ -130,7 +130,7 @@ MODERN_ID_RE = re.compile(
 # High-precision slop signals only. Deliberately NOT here: bare "mix" (matches
 # "Cake Mix"), "part/season/episode/channel N" (match legit vintage ad reels +
 # misclassified vintage TV). Modern broadcast RECORDINGS are caught by the year
-# rule anyway, so these title rules only ever mis-fired on legit pre-1995 content.
+# rule anyway, so these title rules only ever mis-fired on legit pre-1978 content.
 SLOP_TITLE_RE = re.compile(
     r"\bcompilation\b|\bplaylist\b|commercial breaks?\b|comml?\s*breaks?\b|\btandas?\b"
     r"|\blogos\b|\d+\s*hours?\b|full (recording|tape|broadcast)|\bdigital recording\b",

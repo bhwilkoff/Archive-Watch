@@ -969,3 +969,31 @@ machine. GitHub already held the same key for Pulse.
   would lose Fire TV devices (Decision 115). *Check: both stop the run.*
 - Never on a schedule or a push: sending to a store stays something a person asked for.
 - `tools/submit-amazon.py` still works from the Mac, with the key in its Keychain.
+
+---
+
+## 214 — A Prelinger reel does not wear a modern release's identity
+*Date: 2026-12-31*
+
+`remediate_catalog.prelinger_modern_match` clears a TMDb or OMDb match dated 1990 or later on a Prelinger item, and the
+year it supplied. A year a person set, or one the title or id states, stays. *Check:
+`tools/test_prelinger_modern_match.py`.*
+
+**Why**: a viewer, 2026-12-28: a soap-commercial reel was billed as Radiohead's 1998 video and ranked first for the
+1990s. Run on the published catalog, 22 reels carried a release from 1998 to 2025.
+
+**How to apply**: ten uploads found dated decades before what they show are in `false_dates.json`. A compilation
+filed under its first year is judged by its last.
+
+---
+
+## 215 — A commercial from 1978 or later is hidden, like anything else that new
+*Date: 2026-12-31*
+
+`audit_rights.COMMERCIAL_MODERN` is `MODERN` (1978), not 1995. A government collection's reel stays. *Check:
+`tools/test_audit_rights.py`.*
+
+**Why**: the owner, 2026-12-31, shown 251 visible commercials dated 1978 or later, chose "Hide 1978 on", after a viewer
+reported commercials filed as a 1990s film.
+
+**How to apply**: an advertisement has no cutoff of its own. This replaces the 1995 line set with Decision 027.

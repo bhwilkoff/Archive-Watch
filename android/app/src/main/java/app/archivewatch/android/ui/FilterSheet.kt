@@ -49,6 +49,12 @@ import app.archivewatch.android.data.BrowseSort
 import app.archivewatch.android.data.CatalogFacet
 import app.archivewatch.android.data.CatalogFacets
 import app.archivewatch.android.data.FacetOption
+import app.archivewatch.android.ui.tv.LocalIsTelevision
+import app.archivewatch.android.ui.tv.claim
+import app.archivewatch.android.ui.tv.tvRing
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
 
@@ -137,17 +143,26 @@ fun FilterSheet(
     var values by remember { mutableStateOf<List<FacetOption>?>(null) }
     LaunchedEffect(open) { values = open?.let { options(it) } }
 
+    // On a TV the first row takes focus; left alone it falls on the last button.
+    val first = remember { FocusRequester() }
+    val television = LocalIsTelevision.current
+    LaunchedEffect(open, values != null) {
+        if (television) first.claim()
+    }
+
     AppSheet(onDismissRequest = onDismiss, sheetState = sheet) {
         BackHandler(open != null) { open = null }
         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 8.dp),
             verticalAlignment = Alignment.CenterVertically) {
-            if (open != null) IconButton(onClick = { open = null }) {
+            if (open != null) IconButton(onClick = { open = null }, modifier = Modifier.tvRing(CircleShape)) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back to filters")
             }
             Text(open?.label ?: "Filters", style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.weight(1f).padding(start = if (open == null) 16.dp else 4.dp))
             if (open == null && !facets.isEmpty) {
-                TextButton(onClick = { onFacets(CatalogFacets()) }) { Text("Clear all") }
+                TextButton(onClick = { onFacets(CatalogFacets()) }, modifier = Modifier.tvRing(CircleShape)) {
+                    Text("Clear all")
+                }
             }
         }
         val facet = open
@@ -158,7 +173,8 @@ fun FilterSheet(
                     listOf(CatalogFacet.TYPE, CatalogFacet.GENRE, CatalogFacet.DECADE) else CatalogFacet.entries
                 items(shown, key = { it.name }) { f ->
                     val value = facets[f]?.let(f::title)
-                    SheetRow(Modifier.clickable { values = null; open = f }) {
+                    val start = if (f == shown.first()) Modifier.focusRequester(first) else Modifier
+                    SheetRow(start.tvRing().clickable { values = null; open = f }) {
                         Text(f.label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
                         Text(value ?: "Any", style = MaterialTheme.typography.bodyLarge,
                             fontWeight = if (value == null) null else FontWeight.Bold,
@@ -171,7 +187,7 @@ fun FilterSheet(
             } else {
                 val chosen = facets[facet]
                 val pick = { v: String? -> onFacets(facets.with(facet, v)); open = null }
-                item(key = "any") { ValueRow("Any", null, chosen == null) { pick(null) } }
+                item(key = "any") { ValueRow("Any", null, chosen == null, Modifier.focusRequester(first)) { pick(null) } }
                 items(values.orEmpty(), key = { it.value }) { o ->
                     ValueRow(facet.title(o.value), o.count, o.value == chosen) { pick(o.value) }
                 }
@@ -179,14 +195,14 @@ fun FilterSheet(
         }
         if (facet == null) Button(
             onClick = { scope.launch { sheet.hide(); onDismiss() } },
-            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            modifier = Modifier.fillMaxWidth().padding(16.dp).tvRing(CircleShape),
         ) { Text("Show ${titleCount(total)}") }
     }
 }
 
 @Composable
-private fun ValueRow(label: String, count: Int?, on: Boolean, onClick: () -> Unit) =
-    SheetRow(Modifier.selectable(selected = on, onClick = onClick)) {
+private fun ValueRow(label: String, count: Int?, on: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) =
+    SheetRow(modifier.tvRing().selectable(selected = on, onClick = onClick)) {
         Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge,
             fontWeight = if (on) FontWeight.Bold else null)
         if (count != null) Text(NumberFormat.getIntegerInstance().format(count),

@@ -298,11 +298,33 @@ For: send a film to the television
 
 ## Android sheets
 
-Files: android/app/src/main/java/app/archivewatch/android/ui/Sheet.kt, android/app/src/main/java/app/archivewatch/android/ui/screens/DetailScreen.kt
-Views: AppSheet
+Files: android/app/src/main/java/app/archivewatch/android/ui/Sheet.kt, android/app/src/main/java/app/archivewatch/android/ui/FilterSheet.kt, android/app/src/main/java/app/archivewatch/android/ui/tv/TvFocus.kt
+Views: AppSheet, FilterSheet
 From: Browse > Filters
 For: narrow the films to a kind they want
 
 | Element | Who | Came to | How often | Owner |
 | --- | --- | --- | --- | --- |
 | The filters, with the count of titles | someone in a mood | see only films like that | most visits | |
+
+## Subtitles
+
+Files: android/app/src/main/java/app/archivewatch/android/ui/screens/DetailScreen.kt, android/app/src/main/java/app/archivewatch/android/ui/Sheet.kt
+Views: GetSubtitlesSheet
+From: an item > Subtitles
+For: get subtitles for a film that has none
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| Search, or how to connect an account | someone who cannot follow the sound | read what is said | rarely | |
+
+## Android TV filters
+
+Files: android/app/src/main/java/app/archivewatch/android/ui/tv/TvFilterPanel.kt, android/app/src/main/java/app/archivewatch/android/ui/tv/TvFocus.kt
+Views: TvFilterPanel
+From: Browse > Filters
+For: narrow the films with the remote
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| The filters | someone in a mood, on the couch | see only films like that | most visits | |

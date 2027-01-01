@@ -377,7 +377,7 @@ separate tool with its own conventions (CLAUDE.md) — these rules govern the
   designed-art pick per content type plus popular extras, fresh per visit
   (2026-06-11 parity wave).
 - **§4.10 Playlists** live in IndexedDB (`playlists` store, schema v2):
-  Detail "＋ Playlist" opens the add/create dialog; Library lists playlists →
+  Detail "+ Playlist" opens the add/create dialog; Library lists playlists →
   `#/playlist/{id}` grid with delete. Same verb as the apps; Drive sync joins
   later (Decision 028 §6).
   **Edited where seen, in My Order** (2026-10-27, Decision 170, iOS-DESIGN

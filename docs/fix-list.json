@@ -46,5 +46,133 @@
   "look": "bc9fd3719573dce4",
   "seen": "2026-12-30",
   "pr": 106
+ },
+ {
+  "screen": "TvFilterPanel",
+  "device": "Android TV",
+  "what": "The focused row is wider than the screen, so the left and right sides of its outline are cut off by the screen edges (The focused \"Type / Any\" row, left and right sides)",
+  "look": "bea0d46fd7614069",
+  "seen": "2026-12-31",
+  "pr": 120
+ },
+ {
+  "screen": "TvFilterPanel",
+  "device": "Android TV",
+  "what": "The title sits almost against the top edge of the screen, with far less room above it than a letter's width (The \"Filters\" title, top left)",
+  "look": "bea0d46fd7614069",
+  "seen": "2026-12-31",
+  "pr": 120
+ },
+ {
+  "screen": "view channels",
+  "device": "TV web",
+  "what": "The start time wraps to a second line and its AM is sliced through by the bottom of the card (The Goat card, Comedy Hour row, bottom)",
+  "look": "90756caf6bb90244",
+  "seen": "2026-12-31",
+  "pr": 120
+ },
+ {
+  "screen": "view channels",
+  "device": "web, 1440 wide",
+  "what": "The blocks for what is on now show no title, so a person cannot tell what is playing on those channels (Highlighted now-playing blocks for Crime & Mystery, Thriller, Sci-Fi Theater, Cartoon Classics and Newsreel Desk)",
+  "look": "e1ca04691888b1c8",
+  "seen": "2026-12-31",
+  "pr": 120
+ },
+ {
+  "screen": "view channels",
+  "device": "web, 1440 wide",
+  "what": "The title of the film on now is chopped to 'of Paris' though the card has plenty of empty room (Now-playing card in the Comedy Hour row, left side)",
+  "look": "e1ca04691888b1c8",
+  "seen": "2026-12-31",
+  "pr": 120
+ },
+ {
+  "screen": "view channels",
+  "device": "web, 1440 wide",
+  "what": "The title is sliced through at the right and bottom, and runs into the wrapped start time (Marvellous Melbourne card at 4:06 AM, Silent Cinema row)",
+  "look": "e1ca04691888b1c8",
+  "seen": "2026-12-31",
+  "pr": 120
+ },
+ {
+  "screen": "view channels",
+  "device": "web, 1440 wide",
+  "what": "The title's second word is cut off by the right edge of the card (Deep Submergence card at 3:12 AM, Newsreel Desk row, right side)",
+  "look": "e1ca04691888b1c8",
+  "seen": "2026-12-31",
+  "pr": 120
+ },
+ {
+  "screen": "view channels",
+  "device": "web, 1440 wide",
+  "what": "Many upcoming program blocks are empty, so a person cannot see what comes after (Small blank cards across the Cartoon Classics row and other rows)",
+  "look": "e1ca04691888b1c8",
+  "seen": "2026-12-31",
+  "pr": 120
+ },
+ {
+  "screen": "view channels",
+  "device": "web, 375 wide",
+  "what": "The blocks for what is on now are blank, so a person cannot tell what is playing on those channels (Highlighted now-playing blocks for Crime & Mystery, Sci-Fi Theater, Cartoon Classics and Newsreel Desk)",
+  "look": "e1ca04691888b1c8",
+  "seen": "2026-12-31",
+  "pr": 120
+ },
+ {
+  "screen": "view channels",
+  "device": "web, 375 wide",
+  "what": "The titles are chopped to 'ge of Paris' and 'use' though the cards have plenty of empty room (Now-playing cards in the Comedy Hour and Thriller rows, left side)",
+  "look": "e1ca04691888b1c8",
+  "seen": "2026-12-31",
+  "pr": 120
+ },
+ {
+  "screen": "view channels",
+  "device": "web, 375 wide",
+  "what": "Upcoming program blocks have no title or time, so a person cannot see what comes after (Blank upcoming cards in the Silent Cinema and Cartoon Classics rows)",
+  "look": "e1ca04691888b1c8",
+  "seen": "2026-12-31",
+  "pr": 120
+ },
+ {
+  "screen": "view channels",
+  "device": "TV web",
+  "what": "Finding (level 2): in the before picture too; the logo and name sit inside the 96px margin",
+  "look": "90756caf6bb90244",
+  "seen": "2026-12-31",
+  "pr": 120
+ },
+ {
+  "screen": "view channels",
+  "device": "web, 1440 wide",
+  "what": "Finding (level 2): in the before picture too; several films on now show no title",
+  "look": "e1ca04691888b1c8",
+  "seen": "2026-12-31",
+  "pr": 120
+ },
+ {
+  "screen": "view channels",
+  "device": "web, 375 wide",
+  "what": "Finding (level 2): in the before picture too; two channels show a blank block for what is on now",
+  "look": "e1ca04691888b1c8",
+  "seen": "2026-12-31",
+  "pr": 120
+ },
+ {
+  "screen": "view item",
+  "device": "TV web",
+  "what": "Finding (level 2): in the before picture too; the logo and name sit inside the 96px margin",
+  "look": "b8475eb0439ead8d",
+  "seen": "2026-12-31",
+  "pr": 120
+ },
+ {
+  "screen": "view library",
+  "device": "TV web",
+  "what": "Finding (level 2): in the before picture too; the logo and name sit inside the 96px margin",
+  "look": "78810c475fdaaaaa",
+  "seen": "2026-12-31",
+  "pr": 120
  }
 ]
