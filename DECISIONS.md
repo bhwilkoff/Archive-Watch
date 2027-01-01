@@ -1017,3 +1017,21 @@ evidence."*
 - A title that shares a name with a record is not that work. Check the year and the owner named on it.
 - British series renewals are filed per episode, under the producer. Search them that way.
 - To restore a title, delete its line.
+
+---
+
+## 217 — A foreign film with an enforcement notice that names its director is hidden
+*Date: 2026-12-31*
+
+`corroborate_copyright` reads the Copyright Office's notices of intent to enforce a restored copyright, for titles
+already marked as restored abroad. A notice counts when its title is the film's (shown, original, or canonical) and it
+names the film's director. 236 films matched, Rashomon, The Third Man, and Breathless among them. Check:
+`tools/test_copyright_evidence.py`.
+
+**Why**: Decision 156 kept these findable because protection was never verified. The owner, 2026-12-31, chose to hide
+the 236 whose notice names the director.
+
+**How to apply**:
+- A notice prints no year and no medium, so a title match alone is not evidence. 809 title-only matches stay.
+- A title with no notice stays, never recommended, as before.
+- A wrong match goes in `copyright_evidence_overrides.json`.
