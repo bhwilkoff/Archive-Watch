@@ -997,3 +997,23 @@ filed under its first year is judged by its last.
 reported commercials filed as a 1990s film.
 
 **How to apply**: an advertisement has no cutoff of its own. This replaces the 1995 line set with Decision 027.
+
+---
+
+## 216 — A 1964-77 copy is hidden only on a record of protection; being foreign-made is not one
+*Date: 2026-12-31*
+
+31 copied or ripped features and 19 whole-series uploads are in `takedowns.json`, each with its ground: a copyright
+notice read on the film's own titles; a Copyright Office notice of intent to enforce a restored copyright
+(record type `gatt_notices_of_intent_to_enforce_a_copyright`); a renewal; or a registration that names the work's own
+year. A first draft also hid about 80 uploads for being British or otherwise foreign. None of those is hidden without
+a record. *No check yet.*
+
+**Why**: the owner, 2026-12-31: *"We are working off of evidence. Without evidence of their protected status, they can
+stay... if we need more in order to prove the foreign films, let's do that rather than filtering them out without
+evidence."*
+
+**How to apply**:
+- A title that shares a name with a record is not that work. Check the year and the owner named on it.
+- British series renewals are filed per episode, under the producer. Search them that way.
+- To restore a title, delete its line.

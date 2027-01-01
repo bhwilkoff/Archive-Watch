@@ -200,7 +200,9 @@ public enum StudioRights {
     /// calendar now, as `tools/audit_rights.py` does.
     public static func lastPublicDomainYear(now: Date = Date()) -> Int {
         var cal = Calendar(identifier: .gregorian)
-        cal.timeZone = TimeZone(identifier: "UTC")!
+        // January 1 is when it has reached the whole US: Pacific standard time
+        // (tools/us_date.py). UTC is eight hours early.
+        cal.timeZone = TimeZone(secondsFromGMT: -8 * 3600)!
         return cal.component(.year, from: now) - 96
     }
 

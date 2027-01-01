@@ -80,7 +80,9 @@ object StudioRights {
      * `tools/audit_rights.py`.
      */
     fun lastPublicDomainYear(nowMillis: Long = System.currentTimeMillis()): Int =
-        java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC"))
+        // January 1 is when it has reached the whole US: Pacific standard time
+        // (tools/us_date.py). UTC is eight hours early.
+        java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("GMT-08:00"))
             .apply { timeInMillis = nowMillis }
             .get(java.util.Calendar.YEAR) - 96
 
