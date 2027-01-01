@@ -21,6 +21,11 @@ class StudioRightsTest {
         assertTrue(StudioRights.canGoLive("safe_pd_age", "silent-film", 1929))
     }
 
+    @Test fun `a year of films is freed each January 1`() {
+        assertEquals(1930, StudioRights.lastPublicDomainYear(1_798_761_599_000L))  // 2026-12-31 23:59:59 UTC
+        assertEquals(1931, StudioRights.lastPublicDomainYear(1_798_761_600_000L))  // 2027-01-01 00:00:00 UTC
+    }
+
     @Test fun `an unknown verdict REFUSES`() {
         // The schema-1 case: a cached catalog with no rightsBucket column.
         // Refusing is the whole rule — the alternative is broadcasting a film
@@ -80,7 +85,7 @@ class StudioRightsTest {
     }
 
     @Test fun `the policy sentence explains the rule itself`() {
-        assertTrue(StudioRights.policy.contains("1930"))
+        assertTrue(StudioRights.policy.contains("${StudioRights.lastPublicDomainYear()} or earlier"))
         assertEquals(StudioRights.Tier.GUARANTEED, StudioRights.tier)
     }
 }
