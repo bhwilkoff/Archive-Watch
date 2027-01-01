@@ -852,7 +852,7 @@ private fun GetSubtitlesSheet(
         Column(Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) {
             Text("Subtitles", style = MaterialTheme.typography.titleMedium)
             Text(
-                "This film has none. The best English match on OpenSubtitles downloads to this phone.",
+                "This film has none. The best English match on OpenSubtitles downloads to this device.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp, bottom = 12.dp),
@@ -869,8 +869,8 @@ private fun GetSubtitlesSheet(
                 }
                 !container.subtitleAccount.isConnected -> {
                     Text(
-                        "Connect your free OpenSubtitles account in Settings first — " +
-                            "the download allowance is your own, not shared.",
+                        "Connect your free OpenSubtitles account in Settings first. " +
+                            "The download allowance is your own, not shared.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 }

@@ -337,14 +337,14 @@ object ArchiveVersions {
     // names repeat the item id, which tells the viewer nothing, so the tail is
     // what is kept.
     internal fun stem(name: String): String {
-        val base = name.substringAfterLast('/').substringBeforeLast('.')
+        val base = name.substringAfterLast('/').substringBeforeLast('.').trim()
         if (base.length <= 24) return base
         // Cut at a separator, not mid-token: a bare suffix produced
         // "-38_L001973_FR-B463_H264", which starts inside a word and reads
         // like damage rather than a name.
         val tail = base.takeLast(24)
         val i = tail.indexOfFirst { it == '_' || it == '-' }
-        val trimmed = if (i >= 0) tail.substring(i + 1) else tail
+        val trimmed = (if (i >= 0) tail.substring(i + 1) else tail).trim()
         return if (trimmed.length >= 8) trimmed else tail
     }
 

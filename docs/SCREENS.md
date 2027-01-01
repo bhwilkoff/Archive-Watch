@@ -46,8 +46,8 @@ For: find a film they have in mind
 
 ## Series
 
-Files: index.html, watch.js, watch.css, tv.css, tv.js, roku/components/SeriesScreen.brs, roku/components/EpisodeRow.brs, roku/components/Theme.brs
-Views: view series, SeriesScreen
+Files: index.html, watch.js, watch.css, tv.css, tv.js, ArchiveWatch/ArchiveWatch/iOS/SeriesDetailView_iOS.swift, roku/components/SeriesScreen.brs, roku/components/EpisodeRow.brs, roku/components/Theme.brs
+Views: view series, SeriesDetailView, SeriesScreen
 From: Browse > TV Shows > an item
 For: pick an episode of an old show
 
@@ -59,8 +59,8 @@ For: pick an episode of an old show
 
 ## Channels
 
-Files: index.html, watch.js, watch.css, tv.css, tv.js
-Views: view channels, dialog arrangeDialog
+Files: index.html, watch.js, watch.css, tv.css, tv.js, ArchiveWatch/ArchiveWatch/iOS/ChannelsView_iOS.swift
+Views: view channels, dialog arrangeDialog, ChannelsView
 From: Channels
 For: put something on without choosing, like television
 
@@ -73,8 +73,8 @@ For: put something on without choosing, like television
 
 ## Watch Together
 
-Files: index.html, watch.js, js/together.js, watch.css, tv.js, tv.css
-Views: view together
+Files: index.html, watch.js, js/together.js, watch.css, tv.js, tv.css, ArchiveWatch/ArchiveWatch/iOS/JoinRoomSheet_iOS.swift
+Views: view together, JoinRoomSheet_iOS
 From: Join a Room
 For: join a friend who is already watching
 
@@ -133,8 +133,8 @@ For: choose a set of films
 
 ## One collection
 
-Files: index.html, watch.js, watch.css, tv.js, tv.css
-Views: view collection
+Files: index.html, watch.js, watch.css, tv.js, tv.css, ArchiveWatch/ArchiveWatch/iOS/DiscoverSections_iOS.swift
+Views: view collection, FilteredGridView
 From: Browse > Collections > an item
 For: watch from one set of films
 
@@ -161,8 +161,8 @@ For: return to films they kept
 
 ## Shared playlist
 
-Files: index.html, watch.js, watch.css, tv.js, tv.css
-Views: view list
+Files: index.html, watch.js, watch.css, tv.js, tv.css, ArchiveWatch/ArchiveWatch/Views/SharedListView.swift, android/app/src/main/java/app/archivewatch/android/ui/tv/TvSharedListScreen.kt
+Views: view list, SharedListView, TvSharedListScreen
 From: open
 For: see the films a friend sent
 
@@ -259,3 +259,48 @@ For: show a film on the television a phone sent it to
 | --- | --- | --- | --- | --- |
 | The film | someone who sent it from their phone | watch it on the big screen | most visits | |
 | The credit | someone waiting for it to start | know it was received | most visits | |
+
+## Cast to a TV
+
+Files: ArchiveWatch/ArchiveWatch/iOS/CastSheet_iOS.swift
+Views: CastSheet
+From: Home > an item > Cast
+For: send a film to the television
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| The televisions found | someone on the couch with a phone | watch it on the big screen | most visits | |
+| Done | someone who found none | go back to the film | some visits | |
+
+## Android sheets
+
+Files: android/app/src/main/java/app/archivewatch/android/ui/Sheet.kt, android/app/src/main/java/app/archivewatch/android/ui/FilterSheet.kt, android/app/src/main/java/app/archivewatch/android/ui/tv/TvFocus.kt
+Views: AppSheet, FilterSheet
+From: Browse > Filters
+For: narrow the films to a kind they want
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| The filters, with the count of titles | someone in a mood | see only films like that | most visits | |
+
+## Subtitles
+
+Files: android/app/src/main/java/app/archivewatch/android/ui/screens/DetailScreen.kt, android/app/src/main/java/app/archivewatch/android/ui/Sheet.kt
+Views: GetSubtitlesSheet
+From: an item > Subtitles
+For: get subtitles for a film that has none
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| Search, or how to connect an account | someone who cannot follow the sound | read what is said | rarely | |
+
+## Android TV filters
+
+Files: android/app/src/main/java/app/archivewatch/android/ui/tv/TvFilterPanel.kt, android/app/src/main/java/app/archivewatch/android/ui/tv/TvFocus.kt
+Views: TvFilterPanel
+From: Browse > Filters
+For: narrow the films with the remote
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| The filters | someone in a mood, on the couch | see only films like that | most visits | |
