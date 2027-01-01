@@ -246,7 +246,7 @@ pose (open, partly folded, set down, standing) is one of those two.
   Dreams: closing the Duo pushes the open conversation onto the main stack).
 - **Measure the container, never assume its height.** Regular width says
   nothing about height: the open Duo in landscape is 951×669pt. Detail's hero
-  takes at most 55% of the height it is shown in (it was a fixed 460pt and
+  takes at most 55% of the height it is shown in, at either width, (it was a fixed 460pt and
   pushed Play off screen); Clip Studio's timeline rescales its zoom and keeps
   its moment when its width changes.
 - **A width change never rebuilds a control.** The strip collapses and expands

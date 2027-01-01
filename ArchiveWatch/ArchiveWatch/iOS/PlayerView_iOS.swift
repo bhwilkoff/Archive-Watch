@@ -1619,12 +1619,14 @@ final class PlayerChromeTimer {
     func show(for seconds: Double = 4) {
         visible = true
         hideTask?.cancel()
+        #if !SHOTS  // a picture of the player shows its controls (tools/shots.json)
         guard !UIAccessibility.isVoiceOverRunning else { return }
         hideTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(seconds))
             guard !Task.isCancelled else { return }
             self?.visible = false
         }
+        #endif
     }
 
     func toggle() {
