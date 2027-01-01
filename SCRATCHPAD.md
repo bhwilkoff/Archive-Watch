@@ -783,6 +783,12 @@ keep serving it.
 
 ## Session Log
 
+### 2026-12-31 — Main went red at the new year
+**Found**: tests read the live year against 2026 fixtures (CI at 00:02 UTC, three more at 08:00), and Apple and Android
+turned the public-domain class at UTC midnight, eight hours early. **Done**: one US Pacific clock for the age line in every
+app (Decision 137, amended), and those tests pin their date. **Left**: installed Apple and Android builds read UTC until the
+next release, which only differs from 4 p.m. Pacific to midnight on December 31; next year's arriving list is built by hand.
+
 ### 2026-12-28 — A viewer's Fire Stick stops every 15 seconds
 **Found**: the Android player kept at most two minutes of film, and less than 10 s of a big one, so a slow stretch at archive.org
 stopped it again and again. **Done**: Decision 212, the film ahead kept on a television's storage, with `FilmBankTest`,
@@ -792,12 +798,5 @@ runners, so `tv-lab.yml` plays whole films on virtual televisions: the live app 
 getting the wrong bytes after a jump back, fixed with a test that holds a read at that moment. **Left**: see it on a real Fire TV
 (`AWPLAY` in logcat); release to Amazon and Play at the owner's word, with the starter list recut; and a fault it found that is
 older than this and not fixed: on Fire TV, Back takes two presses to close Player Options after a choice in it.
-
-### 2026-12-28 — The borderline films are hidden too
-**Found**: films with one racist scene, yellow-peril serials, wartime reels and Nazi antisemitic films were left for the
-owner, who hid them all. **Done**: Decision 211, 132 uploads, the 1956 Fu Manchu series, and 4 episodes inside three
-other shows. **Left**: the starter list inside the apps (`seed.sqlite`) was cut 2026-12-17 and still holds some of them;
-recut it with `tools/seed_from_live.py` at the next release. Three more films he was shown afterward stay
-visible at his word (Decision 211).
 
 Older entries: `docs/SESSION-LOG.md` (verbatim, back to 2026-04-17).

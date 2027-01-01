@@ -77,11 +77,10 @@ object StudioRights {
      * The newest publication year in the US public domain BY AGE: 95 years of
      * protection, free on January 1 of year + 96 (1930 films on 2026-01-01).
      * Same rule as Apple's `StudioRights.lastPublicDomainYear` and
-     * `tools/audit_rights.py`.
+     * `tools/audit_rights.py`. The year is the US Pacific one (`tools/us_date.py`):
+     * January 1 has come only when it has come across the continental US.
      */
     fun lastPublicDomainYear(nowMillis: Long = System.currentTimeMillis()): Int =
-        // January 1 is when it has reached the whole US: Pacific standard time
-        // (tools/us_date.py). UTC is eight hours early.
         java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("GMT-08:00"))
             .apply { timeInMillis = nowMillis }
             .get(java.util.Calendar.YEAR) - 96

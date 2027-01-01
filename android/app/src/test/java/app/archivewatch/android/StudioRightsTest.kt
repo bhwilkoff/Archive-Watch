@@ -84,8 +84,19 @@ class StudioRightsTest {
         }
     }
 
+    @Test fun `the age line turns when January 1 has come across the continental US`() {
+        fun at(iso: String) = StudioRights.lastPublicDomainYear(java.time.Instant.parse(iso).toEpochMilli())
+        assertEquals(1930, at("2026-06-01T00:00:00Z"))
+        // Midnight UTC is 4 p.m. Pacific: the copyright has eight hours to run.
+        assertEquals(1930, at("2027-01-01T00:00:00Z"))
+        assertEquals(1930, at("2027-01-01T07:59:59Z"))
+        assertEquals(1931, at("2027-01-01T08:00:00Z"))
+        assertEquals(1932, at("2028-01-01T08:00:00Z"))
+    }
+
     @Test fun `the policy sentence explains the rule itself`() {
-        assertTrue(StudioRights.policy.contains("${StudioRights.lastPublicDomainYear()} or earlier"))
+        assertTrue(StudioRights.policy.contains(
+            "published in ${StudioRights.lastPublicDomainYear()} or earlier"))
         assertEquals(StudioRights.Tier.GUARANTEED, StudioRights.tier)
     }
 }

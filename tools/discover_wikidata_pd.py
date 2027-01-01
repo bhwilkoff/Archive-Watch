@@ -35,6 +35,9 @@ from pathlib import Path
 
 import requests
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from us_date import us_today  # noqa: E402
+
 REPO = Path(__file__).resolve().parent.parent
 FULL_CATALOG = REPO / "catalog.json"
 SEED_CATALOG = REPO / "ArchiveWatch" / "ArchiveWatch" / "catalog.json"
@@ -46,7 +49,7 @@ UA = "ArchiveWatch-Discovery/1.0 (https://github.com/bhwilkoff/Archive-Watch; su
 # US public-domain publication cutoff. Works published before this year are
 # PD by age alone (rolls forward every Jan 1: <1929 in 2025, <1930 in 2026).
 # Bump this each year — or compute from the current year if you prefer.
-PD_YEAR_CUTOFF = 1930
+PD_YEAR_CUTOFF = us_today().year - 95   # first year not yet PD by age (Decision 137)
 
 # Feed A — films with an Internet Archive ID (already playable).
 QUERY_IA = """

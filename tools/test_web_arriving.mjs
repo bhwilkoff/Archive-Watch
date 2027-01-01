@@ -8,8 +8,11 @@ import assert from 'node:assert/strict';
 const root = new URL('..', import.meta.url);
 const Page = createRequire(import.meta.url)(new URL('arriving.js', root).pathname);
 
-assert.equal(Page.isOpen('2027-01-01', new Date(2026, 11, 31, 23, 59)), false, 'December 31 is before the day');
-assert.equal(Page.isOpen('2027-01-01', new Date(2027, 0, 1)), true, 'midnight on January 1 is the day');
+// January 1 has come when it has come across the continental US (08:00 UTC), on
+// every device: the day the catalog and every app turn the class.
+const before = new Date('2027-01-01T07:59:59Z'), after = new Date('2027-01-01T08:00:00Z');
+assert.equal(Page.isOpen('2027-01-01', before), false, 'still December 31 on the Pacific coast');
+assert.equal(Page.isOpen('2027-01-01', after), true, 'January 1 on the Pacific coast is the day');
 
 const film = { hay: 'marius marcel pagnol a nous la liberte rene clair', kind: 'feature', ready: false };
 assert.ok(Page.matches(film, 'À Nous', ''), 'accents do not matter');
@@ -34,7 +37,7 @@ const list = { class: 1931, opens: '2027-01-01', films: [
   ['the-champ', 'The Champ', null, 'the champ king vidor'],
 ] };
 const find = (q, now) => V.Arriving.find(list, V.foldText(q).split(/\s+/).filter(Boolean), now);
-const eve = new Date(2026, 11, 31), day = new Date(2027, 0, 1);
+const eve = new Date('2026-12-31T12:00:00Z'), day = new Date('2027-01-01T12:00:00Z');
 assert.equal(find('karloff', eve).films.length, 2);
 assert.equal(find('karloff', eve).named, false, 'a player\'s films stay under the ones that play');
 assert.equal(find('champ', eve).named, true, 'a film asked for by name stands first, article or not');
@@ -44,3 +47,12 @@ assert.ok(!/January/.test(find('karloff', day).heading), 'on the day it is no lo
 assert.equal(find('...', eve).films.length, 0, 'punctuation alone matches nothing');
 assert.match(readFileSync(new URL('sw.js', root), 'utf8'), /endsWith\('\/arriving\.json'\)/, 'the list is read fresh');
 console.log('arriving pages and search: ok');
+
+assert.equal(V.Arriving.open(list, before), false, 'the viewer agrees before the day');
+assert.equal(V.Arriving.open(list, after), true, 'and on it');
+const pd = new Function(`${cut('  const PublicDomainDay = {', '  // --- end public domain day ---')}; return PublicDomainDay;`)();
+for (const [when, year] of [['2026-06-01T00:00:00Z', 1930], ['2027-01-01T00:00:00Z', 1930], ['2027-01-01T07:59:59Z', 1930],
+  ['2027-01-01T08:00:00Z', 1931], ['2028-01-01T08:00:00Z', 1932]]) {
+  assert.equal(pd.currentClass(new Date(when)), year, `the web's class at ${when}`);
+}
+console.log('PASS: the age line turns with the US new year');
