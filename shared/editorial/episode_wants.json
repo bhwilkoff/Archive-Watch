@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2027-01-01T12:09:31Z",
+  "updated_at": "2027-01-01T19:11:11Z",
   "description": "Missing-episode queue: canonical episodes (from OMDb) that we don't yet have on Archive. Drained by tools/backfill_tv_episodes.py.",
   "stats": {
-    "total": 19804,
-    "wanted": 19533,
+    "total": 19814,
+    "wanted": 19543,
     "fulfilled": 271,
     "series_with_gaps": 403
   },
@@ -46956,6 +46956,16 @@
       "seriesID": "dragnet-1951",
       "seriesTitle": "Dragnet",
       "season": 3,
+      "episode": 30,
+      "title": "The Big Drink",
+      "episodeImdbID": "tt0565766",
+      "status": "wanted",
+      "added_at": "2027-01-01T19:11:11Z"
+    },
+    {
+      "seriesID": "dragnet-1951",
+      "seriesTitle": "Dragnet",
+      "season": 3,
       "episode": 31,
       "title": "The Big Girl",
       "episodeImdbID": "tt0565794",
@@ -47306,6 +47316,16 @@
       "seriesID": "dragnet-1951",
       "seriesTitle": "Dragnet",
       "season": 4,
+      "episode": 36,
+      "title": "The Big Note",
+      "episodeImdbID": "tt0565869",
+      "status": "wanted",
+      "added_at": "2027-01-01T19:11:11Z"
+    },
+    {
+      "seriesID": "dragnet-1951",
+      "seriesTitle": "Dragnet",
+      "season": 4,
       "episode": 37,
       "title": "The Big Watch",
       "episodeImdbID": "tt0565964",
@@ -47466,6 +47486,16 @@
       "seriesID": "dragnet-1951",
       "seriesTitle": "Dragnet",
       "season": 5,
+      "episode": 14,
+      "title": "The Big Locker",
+      "episodeImdbID": "tt0565841",
+      "status": "wanted",
+      "added_at": "2027-01-01T19:11:11Z"
+    },
+    {
+      "seriesID": "dragnet-1951",
+      "seriesTitle": "Dragnet",
+      "season": 5,
       "episode": 15,
       "title": "The Big Student",
       "episodeImdbID": "tt0565937",
@@ -47531,6 +47561,16 @@
       "episodeImdbID": "tt0565775",
       "status": "wanted",
       "added_at": "2026-06-13T07:56:51Z"
+    },
+    {
+      "seriesID": "dragnet-1951",
+      "seriesTitle": "Dragnet",
+      "season": 5,
+      "episode": 22,
+      "title": "The Big Set",
+      "episodeImdbID": "tt0565912",
+      "status": "wanted",
+      "added_at": "2027-01-01T19:11:11Z"
     },
     {
       "seriesID": "dragnet-1951",
@@ -48136,6 +48176,16 @@
       "seriesID": "dragnet-1951",
       "seriesTitle": "Dragnet",
       "season": 7,
+      "episode": 11,
+      "title": "The Big Love",
+      "episodeImdbID": "tt0565843",
+      "status": "wanted",
+      "added_at": "2027-01-01T19:11:11Z"
+    },
+    {
+      "seriesID": "dragnet-1951",
+      "seriesTitle": "Dragnet",
+      "season": 7,
       "episode": 12,
       "title": "The Big Red Wagon",
       "episodeImdbID": "tt0565893",
@@ -48206,6 +48256,16 @@
       "seriesID": "dragnet-1951",
       "seriesTitle": "Dragnet",
       "season": 7,
+      "episode": 19,
+      "title": "The Big Lip",
+      "episodeImdbID": "tt0565838",
+      "status": "wanted",
+      "added_at": "2027-01-01T19:11:11Z"
+    },
+    {
+      "seriesID": "dragnet-1951",
+      "seriesTitle": "Dragnet",
+      "season": 7,
       "episode": 20,
       "title": "The Big Boot",
       "episodeImdbID": "tt0565718",
@@ -48226,6 +48286,16 @@
       "seriesID": "dragnet-1951",
       "seriesTitle": "Dragnet",
       "season": 7,
+      "episode": 22,
+      "title": "The Big Excuse",
+      "episodeImdbID": "tt0565772",
+      "status": "wanted",
+      "added_at": "2027-01-01T19:11:11Z"
+    },
+    {
+      "seriesID": "dragnet-1951",
+      "seriesTitle": "Dragnet",
+      "season": 7,
       "episode": 23,
       "title": "The Big Knot",
       "episodeImdbID": "tt0565826",
@@ -48241,6 +48311,16 @@
       "episodeImdbID": "tt0565809",
       "status": "wanted",
       "added_at": "2026-06-13T07:56:51Z"
+    },
+    {
+      "seriesID": "dragnet-1951",
+      "seriesTitle": "Dragnet",
+      "season": 7,
+      "episode": 25,
+      "title": "The Big Organizer",
+      "episodeImdbID": "tt0565874",
+      "status": "wanted",
+      "added_at": "2027-01-01T19:11:11Z"
     },
     {
       "seriesID": "dragnet-1951",
@@ -48286,6 +48366,16 @@
       "seriesID": "dragnet-1951",
       "seriesTitle": "Dragnet",
       "season": 7,
+      "episode": 31,
+      "title": "The Big Pack Rat",
+      "episodeImdbID": "tt0565876",
+      "status": "wanted",
+      "added_at": "2027-01-01T19:11:11Z"
+    },
+    {
+      "seriesID": "dragnet-1951",
+      "seriesTitle": "Dragnet",
+      "season": 7,
       "episode": 32,
       "title": "The Big Honeymoon",
       "episodeImdbID": "tt0565811",
@@ -48321,6 +48411,16 @@
       "episodeImdbID": "tt0565879",
       "status": "wanted",
       "added_at": "2026-06-13T07:56:51Z"
+    },
+    {
+      "seriesID": "dragnet-1951",
+      "seriesTitle": "Dragnet",
+      "season": 7,
+      "episode": 36,
+      "title": "The Big Bed",
+      "episodeImdbID": "tt0565708",
+      "status": "wanted",
+      "added_at": "2027-01-01T19:11:11Z"
     },
     {
       "seriesID": "dragnet-1951",
