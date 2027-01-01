@@ -787,12 +787,13 @@ private struct DetailHero: View {
     /// is regular width only 669pt tall, where 460 pushed Play off the screen
     /// and, as the two-column hero's width, dropped Detail to one column. A
     /// phone on its side is shorter still: 340 filled it, with no title in
-    /// sight. So the hero takes at most 55% of the height it is shown in
-    /// (iOS-DESIGN §2.8).
+    /// sight. So the hero takes at most 55% of the height it is shown in,
+    /// and 40% under 480pt (iOS-DESIGN §2.8).
     var height: CGFloat {
         let base: CGFloat = hSize == .regular ? 460 : 340
         guard let viewport, viewport > 0 else { return base }
-        return min(base, max(hSize == .regular ? 300 : 180, (viewport * 0.55).rounded()))
+        let short = viewport < 480  // a phone on its side: Play has to fit too
+        return min(base, max(hSize == .regular ? 300 : 150, (viewport * (short ? 0.4 : 0.55)).rounded()))
     }
 
     var body: some View {
