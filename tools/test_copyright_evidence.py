@@ -55,6 +55,25 @@ plan9 = [record("PA", "motion_picture", "Plan nine from outer space :trailer."),
          record("PA", "motion_picture", "Plan 9 From Outer Space.", reg="PA0001633215")]
 check("a post-1978 PA registration (trailer, colorized version) is NOT a claim on the film",
       not C.renewal_in(plan9, "Plan 9 from Outer Space", 1959))
+# ---- notices enforcing a restored foreign copyright (Decision 217) ----
+def notice(title, author, kind=C.NOTICE):
+    return {"hit": {"recordation_item_type_code": kind, "title_concatenated": title, "recordation_number": "V8001P398",
+                    "public_records_id": "voyager_6856347",
+                    "party_1": [{"owner_statement_gatt_document": "Toho Company, Ltd."}],
+                    "party_2": [{"author_statement_gatt_document": author}]}}
+
+rashomon = {"title": "Rashomon (1950)", "director": "Akira Kurosawa", "noRecommendReason": "URAA — made in JP"}
+filed = [notice("Rashomon =Rasho-mon.", "Akira Kurosawa.")]
+ev = C.notice_in(filed, C.notice_names(rashomon)[0], rashomon)
+check("a notice that names the title and its director is evidence", bool(ev) and "V8001P398" in ev["via"])
+check("  ...under either side of its = title", bool(C.notice_in(filed, "Rasho-Mon", rashomon)))
+check("a notice for the same title by someone else is not",
+      not C.notice_in([notice("Rashomon.", "Somebody Else.")], "Rashomon", rashomon))
+check("another recordation (a transfer) is not a notice",
+      not C.notice_in([notice("Rashomon.", "Akira Kurosawa.", "assignment")], "Rashomon", rashomon))
+check("only a title marked restored abroad is asked", not C.wants_notice({**rashomon, "noRecommendReason": None}))
+check("a title with no director is not judged on a name alone", not C.wants_notice({**rashomon, "director": None}))
+
 song = [record("RE", "music", "Charade.  From Charade.  w Johnny Mercer, m Henry Mancini.", 1963)]
 check("a renewal of the film's SONG is not a claim on the film", not C.renewal_in(song, "Charade", 1963))
 check("not even under the film's exact title",
