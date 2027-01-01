@@ -7165,6 +7165,30 @@
    "kind": "silent-film",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2027-01-01T21:36:42.809214+00:00",
+   "id": "ellery-queen-and-the-perfect-crime-1941",
+   "title": "Ellery Queen and the Perfect Crime",
+   "slot": "public-domain-day",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n635sbef472z",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": null
+  },
+  {
+   "at": "2027-01-01T21:36:42.809214+00:00",
+   "id": "ellery-queen-and-the-perfect-crime-1941",
+   "title": "Ellery Queen and the Perfect Crime",
+   "slot": "public-domain-day",
+   "platform": "mastodon",
+   "url": "https://mastodon.social/@archivewatch/117888741653872721",
+   "format": "video",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": null
   }
  ]
 }
