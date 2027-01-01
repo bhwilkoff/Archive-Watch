@@ -44,7 +44,8 @@ CANDIDATES = REPO / "shared" / "editorial" / "discovery_candidates.json"
 AD = ("(subject:(commercials OR advertising OR advertisement) OR "
       "title:(commercial OR advertisement OR advert))")
 LICENSE = "(licenseurl:*publicdomain* OR licenseurl:*zero*)"
-QUERY = f"mediatype:movies AND {AD} AND {LICENSE}"
+# "Commercial Space Transportation" is a congressional hearing, not an ad.
+QUERY = f"mediatype:movies AND {AD} AND {LICENSE} AND NOT collection:us_congress"
 
 
 def search_page(query, page, rows=200):

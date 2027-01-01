@@ -4717,6 +4717,21 @@ def apply_series_years(items, stats):
             it["collections"] = e["collections"]
 
 
+def untag_hearings_as_ads(items, stats):
+    """A congressional hearing about commercial anything matched the commercial
+    sweep's title search and was tagged `aw_commercials`, so it showed as a
+    vintage commercial."""
+    for it in items:
+        cl = it.get("collections") or []
+        if "us_congress" not in cl or "aw_commercials" not in cl:
+            continue
+        it["collections"] = [c for c in cl if c != "aw_commercials"]
+        if it.get("contentType") == "commercial":
+            it["contentType"] = _content_type.classify(
+                it["collections"], it.get("subjects") or [], it.get("runtimeSeconds"), it.get("year"))
+        stats["hearings_untagged_as_commercials"] += 1
+
+
 def clear_impossible_film_years(items, stats):
     """A date before film existed is an uploader's placeholder, and it passed as
     public domain by age: Brother Elias's lecture series read 1801."""
@@ -4997,6 +5012,7 @@ def main():
     stats = remediate(cat["items"])
     report_unknown_editorial_ids(cat["items"])
     retype_tv_typed_as_film(cat["items"], stats)
+    untag_hearings_as_ads(cat["items"], stats)
     fix_tmdb_collisions(cat["items"], stats)   # #20 year-independent wrong-poster pass
     # NOT called from the build. `subtitleDead` is a marker this pass cannot
     # verify, and it is STALE for 35 of the 43 items carrying it — their files
