@@ -22,7 +22,7 @@ Each step is one pull request. Steps 1 to 6 are the ones a person would notice m
 
 | Step | What a person gets | Platforms | Size |
 | --- | --- | --- | --- |
-| 1 | Eight things that are broken now | web, TV web, Android, Android TV, Apple TV | small |
+| 1 | Nine things that are broken now, first a Nazi rally film on a collection's card | all | small |
 | 2 | Search offers a way in before anyone types, and remembers | all | medium |
 | 3 | A collection, category, or person opens like Browse: everything in it, counted, sorted, filtered | iPhone, iPad, Mac, Android | medium |
 | 4 | Surprise Me shows films, not colored tiles | iPhone, iPad, Apple TV, Mac, Roku | medium |
@@ -44,6 +44,8 @@ Section: Film; Choose Version; One collection; Subtitles; Watch Together; Catalo
 Skills: `app-platforms:web-platform-patterns`, `app-tv:smarttv-web-app`, `app-platforms:android-production-gotchas`,
 `app-tv:tvos-platform-patterns`, `app-method:universal-feature-states`, `app-method:mobile-first-density-design`.
 
+**Do 1i first.** It breaks a rule in the owner's own words, and it is a few lines on each platform.
+
 **1a. The web film page slides sideways when a menu opens.** On a phone the page moves 15 px; on a TV it moves 65 px and
 cuts the left of the poster, "Arthur Lubin", and "DIRECTOR" (pictures: `dialog-versionMenu-in-watch-js.tv-web`,
 `dialog-shareMenu-in-watch-js.tv-web`, `dialog-playlistmenu.web-375-wide`).
@@ -57,7 +59,8 @@ cuts the left of the poster, "Arthur Lubin", and "DIRECTOR" (pictures: `dialog-v
 **1b. Android TV states a page size as the number of titles.** Film Noir says "120 titles" because
 `ExploreScreens.kt:114` has `COLLECTION_PAGE = 120` and the header counts the rows loaded. The number grows as a person
 scrolls. Rule (ten-foot-detail-design §5): "A count states matches, not the render cap."
-- Do: the header's count comes from a count query, `titleCount(db.collectionCount(id))`, with a thousands comma.
+- Do: the header's count is `db.collectionCount(id)`, which `CatalogDatabase.kt:647` already has and the collection cards
+  already use (they say 322 for Film Noir), with a thousands comma.
   Step 3 replaces the screen, but this line can ship today.
 - Check: a Kotlin unit test with 130 seeded rows in one collection expects "130 titles" after the first page.
 
@@ -67,12 +70,19 @@ Rules: tvOS-DESIGN §2.5 "Empty states must contain a focusable element"; NAMES:
   screen shows the loading view.
 - Check: a test sets `loadError`, presses the button's action, and expects `loadError == nil` and one more load call.
 
-**1d. Two Android dead ends about subtitles.** `DetailScreen.kt:872` says "Connect your free OpenSubtitles account in
+**1d. Subtitles sheets that lead nowhere, on Android and Apple.** Android: `DetailScreen.kt:872` says "Connect your free OpenSubtitles account in
 Settings first" and offers no way there. `PlayerScreen.kt:1484` says "Use Get Subtitles on the title page."
 - Do: the sheet's text becomes "Get Subtitles uses your free OpenSubtitles account." with a button, Open Settings, that
   closes the sheet and pushes `Route.Settings`. The player's line becomes "This version has no subtitles." with a Get
   Subtitles button that opens the same sheet over the paused film. On television both buttons take focus first.
-- Check: a Compose test with no account finds a clickable Open Settings and expects the Settings route on the stack.
+- Apple (`Views/GetSubtitlesView.swift`): with no account connected, the sheet is a paragraph of five lines. The iPhone has
+  no button at all, and the Apple TV only Done (`GetSubtitlesView.iphone`, `GetSubtitlesView.apple-tv`). Put the Captions
+  choice first (Subtitle File, Automatic, Off), which the film page already passes in on the iPhone and Mac, and give it to
+  the Apple TV. When `SubtitleAccount.isAvailable` and nothing is connected, a Connect OpenSubtitles button opens Settings
+  there; when connected, Search OpenSubtitles. Remove the paragraphs about how captions are made. Keep the one refusal: "This device
+  can't caption films by itself." Done is on every platform. The iPhone sheet opens at half height.
+- Check: a Compose test with no account finds a clickable Open Settings and expects the Settings route on the stack. A
+  Swift test of the sheet's state expects a button in each of its states: not connected, connected, failed, and ready.
 
 **1e. The website's 404 page shows Home and says nothing.** Someone with a wrong address sees a page they did not ask for.
 - Do: when `404.html` cannot match an address to a route, show "There is no page at this address." with Search (primary)
@@ -98,6 +108,21 @@ timeline is cut off at the bottom edge, and Set Start, Set End, and the button t
   scrolling column and stays at the bottom, above the system bar.
 - Check: a Compose test at 411 by 891 dp, with 9:16 chosen, asserts that the timeline, Set Start, and the create button
   are all fully inside the window before any scroll. It fails on today's code.
+
+**1i. Collections put a Nazi rally film on a card.** The website's Collections page draws "Der Sieg des Glaubens", Leni
+Riefenstahl's film of the 1933 party rally, as a face of Mid-20th-Century German Film
+(`view-collections.web-1440-wide`). Section: Collections.
+- Rule, Decision 149: a film flagged `noRecommend` "is never CHOSEN for the viewer". The owner, September 28, 2026: "All true
+  propaganda should be hidden from recommendations, but avaialble [sic] via search." And: "A new surface that picks films for the
+  viewer must skip `noRecommend`." A card's three faces are picked. They came later and skip nothing.
+- Measured in `catalog-index.json` with the website's own picking rule: 19 faces in 11 of 55 collections are flagged. All
+  three of that German collection are. The rest are mostly Decision 156's foreign films.
+- Do: add the check every other picker has. `CatalogDB.swift:1335` `collectionPosters`: `\(noRecAnd)`.
+  `CatalogDatabase.kt:658`: `$noRecAnd`. `watch.js` in the collections renderer, beside `Data.isPro(r)`: `!r[18]`.
+  `CatalogService.brs` `buildCollectionCards`: `not noRec(r)` before either `Push`. The film stays in the collection's grid
+  and in Search. A card with no face left shows its title and accent color and no empty squares.
+- Check: extend `tools/test_propaganda_no_recommend.py` to read those four functions and fail when one lacks the check, and
+  to run the website's rule over the index and expect no flagged face. Today it would find 19.
 
 ## Step 2. Search offers a way in before anyone types
 
@@ -477,7 +502,10 @@ commands, the Oxford comma". Global rule: "Only essential information goes on sc
 | Android shared playlist, sideways | Add to my library is only a plus | The words, as on TV |
 | iPhone Cast sheet | Nothing found leaves nothing to do | Try Again |
 | iPhone sideways Channels | Two channels to a screen | Shorter rows when the height is compact |
-| Roku Home | "Movies, 39,623 titles" counts every kind | Count movies |
+| Roku Browse | The page called Movies says 39,623 titles, which counts every kind | Count movies |
+| Android playlist | My Order is orange text beside an orange Play, and there is no count | The order control in the neutral style; the count and length of step 6 |
+| Cast receiver | The spinner touches the credit line before a film starts | The spinner in the middle of the screen |
+| Website, one collection | The filters run off the side, as in Browse | Step 10's Filters button |
 | Roku rail | TV and Channels look alike; eight symbols have no names until focus | Names when the rail has focus; a different symbol for Channels |
 | Roku film page | No length and no director | Add both to the facts line |
 | Curator pages | Curator Tools stands beside Suggest a Title for everyone | Put it in the footer |
@@ -525,7 +553,7 @@ Goals that gave the answer away are reworded. Goals that readers failed are unch
 
 ## Every screen
 
-213 rows. 48 pass my eye, 100 have a finding, and 62 wait, mostly for a first picture. My eye is not the
+213 rows. 39 pass my eye, 110 have a finding, and 64 wait, mostly for a first picture. My eye is not the
 fleet's pass: all 552 pairs are still open. A number in parentheses is the step. Paths leave out
 `ArchiveWatch/ArchiveWatch/` and Android's package folders. Where a screen was seen on some devices only, the verdict is
 for those.
@@ -541,7 +569,7 @@ for those.
 | ArrangeChannelsSheet, iPhone | iOS/ChannelsView_iOS.swift | ArrangeChannelsSheet.iphone.jpg | Finding: a hare for Western Trail; symbols overflow tiles (5) |
 | ArrangeChannelsSheet, Mac | macOS/ChannelsView_macOS.swift | not seen | Later: no Mac pictures until #119 |
 | BrowseScreen, Android | ui/screens/BrowseScreen.kt | not seen | Later: no picture was taken |
-| BrowseScreen, Roku | roku/components/BrowseScreen.xml | BrowseScreen.roku.jpg | Pass |
+| BrowseScreen, Roku | roku/components/BrowseScreen.xml | BrowseScreen.roku.jpg | Finding: Movies counts every kind (13) |
 | BrowseView, Apple TV | Views/RootView.swift | not seen | Later: no picture was taken |
 | BrowseView, iPhone | iOS/BrowseView_iOS.swift | BrowseView.iphone.jpg, BrowseView.ipad.jpg, BrowseView.duo-open.jpg | Pass |
 | BrowseView, Mac | macOS/BrowseView_macOS.swift | not seen | Later: no Mac pictures until #119 |
@@ -562,12 +590,12 @@ for those.
 | ClipBrowserSheet, Mac | macOS/CreationStudio/EditorScene_macOS.swift | not seen | Later: no Mac pictures until #119 |
 | ClipStudioScreen, Android | ui/screens/ClipStudioScreen.kt | ClipStudioScreen.android-phone.jpg | Finding: timeline cut off, its buttons below the screen (1h) |
 | ClipStudioView, iPhone | iOS/DetailView_iOS.swift | ClipStudioView.iphone.jpg | Pass |
-| CollectionCardsScreen, Roku | roku/components/CollectionCardsScreen.xml | CollectionCardsScreen.roku.jpg | Pass |
+| CollectionCardsScreen, Roku | roku/components/CollectionCardsScreen.xml | CollectionCardsScreen.roku.jpg | Finding: from the code, cards pick films that may not be recommended (1i) |
 | CollectionGridScreen, Android | ui/screens/ExploreScreens.kt | CollectionGridScreen.android-phone.jpg, CollectionGridScreen.android-tv.jpg | Finding: TV states its page size, 120, as the count; phone has no count, sort, or filters (1b, 3) |
 | CollectionGridView, iPhone | iOS/RootView_iOS.swift | CollectionGridView.iphone.jpg, CollectionGridView.ipad.jpg | Finding: stops at 2,000, and Sort orders only those; no count or filters (3) |
-| CollectionsScreen, Android | ui/screens/ExploreScreens.kt | CollectionsScreen.android-phone.jpg | Pass |
+| CollectionsScreen, Android | ui/screens/ExploreScreens.kt | CollectionsScreen.android-phone.jpg | Finding: from the code, cards pick films that may not be recommended (1i) |
 | CollectionsScreen, Roku | roku/components/CollectionsScreen.xml | CollectionsScreen.roku.jpg | Pass |
-| CollectionsView, Apple TV | Views/RootView.swift | not seen | Later: no picture was taken |
+| CollectionsView, Apple TV | Views/RootView.swift | not seen | Finding: from the code, cards pick films that may not be recommended (1i); no picture was taken |
 | ContentProvider, Apple TV | ArchiveWatchTopShelf/ContentProvider.swift | not seen | Later: no picture was taken |
 | ContinueWatchingWidget, Apple widgets | ArchiveWatchWidgets/ArchiveWatchWidgets.swift | not seen | Later: the capture tool does not draw widgets |
 | ContinueWatchingWidget, Android | widgets/Widgets.kt | not seen | Later: the capture tool does not draw widgets |
@@ -594,14 +622,14 @@ for those.
 | FilteredGridView, Mac | macOS/RootView_macOS.swift | not seen | Later: no Mac pictures until #119 |
 | FullTextReader, Apple TV | Views/DetailView.swift | not seen | Later: no picture was taken |
 | GetSubtitlesSheet, Android | ui/screens/DetailScreen.kt | GetSubtitlesSheet.android-phone.jpg | Finding: sends to Settings with no button (1d) |
-| GetSubtitlesView, Apple TV | Views/DetailView.swift | GetSubtitlesView.apple-tv.jpg | Pass |
-| GetSubtitlesView, iPhone | iOS/DetailView_iOS.swift | GetSubtitlesView.iphone.jpg | Pass |
+| GetSubtitlesView, Apple TV | Views/DetailView.swift | GetSubtitlesView.apple-tv.jpg | Finding: a paragraph, and only Done (1d) |
+| GetSubtitlesView, iPhone | iOS/DetailView_iOS.swift | GetSubtitlesView.iphone.jpg | Finding: a paragraph and no button (1d) |
 | GetSubtitlesView, Mac | macOS/DetailView_macOS.swift | not seen | Later: no Mac pictures until #119 |
 | GoLiveSheet, iPhone | iOS/DetailView_iOS.swift | GoLiveSheet.iphone.jpg, GoLiveSheet.iphone-sideways.jpg | Finding: argues its rule and says it twice (12) |
 | GoLiveTV, Apple TV | Views/DetailView.swift | not seen | Later: no picture was taken |
 | GridView, Mac | macOS/RootView_macOS.swift | not seen | Finding: from the code, a collection stops at 2,000 (3); no Mac pictures until #119 |
 | HomeScreen, Android | ui/screens/HomeScreen.kt | HomeScreen.android-phone.jpg, HomeScreen.android-tablet.jpg | Pass |
-| HomeScreen, Roku | roku/components/HomeScreen.xml | HomeScreen.roku.jpg | Finding: Movies counts every kind; rail symbols alike (13) |
+| HomeScreen, Roku | roku/components/HomeScreen.xml | HomeScreen.roku.jpg | Finding: rail symbols alike, and without names (13) |
 | HomeView, Apple TV | Views/RootView.swift | HomeView.apple-tv.jpg | Finding: wide picture stops short with black sides (11) |
 | HomeView, iPhone | iOS/HomeView_iOS.swift | HomeView.iphone.jpg, HomeView.ipad-sideways.jpg | Pass |
 | HomeView, Mac | macOS/HomeView_macOS.swift | not seen | Later: no Mac pictures until #119 |
@@ -631,7 +659,7 @@ for those.
 | PlaylistDetailView, Apple TV | Views/RootView.swift | PlaylistDetailView.apple-tv.jpg | Finding: lifted poster meets the heading (11) |
 | PlaylistDetailView, iPhone | iOS/LibraryView_iOS.swift | PlaylistDetailView.iphone.jpg | Finding: no count or total length (6) |
 | PlaylistPlayerContainer, iPhone | iOS/PlaylistDetailView_iOS.swift | PlaylistPlayerContainer.duo-open.jpg | Pass |
-| PlaylistScreen, Android | ui/screens/DiscoverScreens.kt | PlaylistScreen.android-tv.jpg, PlaylistScreen.android-phone-sideways.jpg | Pass |
+| PlaylistScreen, Android | ui/screens/DiscoverScreens.kt | PlaylistScreen.android-tv.jpg, PlaylistScreen.android-phone-sideways.jpg | Finding: orange order control beside Play; no count (13) |
 | PosterZoomView, Apple TV | Views/ImmersiveModePages.swift | PosterZoomView.apple-tv.jpg | Pass |
 | ProjectEditorView, Mac | macOS/ArchiveWatchApp_macOS.swift | not seen | Later: no Mac pictures until #119 |
 | PublicDomainView, Apple TV | Views/RootView.swift | not seen | Later: no picture was taken |
@@ -718,7 +746,7 @@ for those.
 | dialog versionMenu in watch.js, web | watch.js | dialog-versionMenu-in-watch-js.tv-web.jpg | Finding: page slides 65 px and cuts the poster (1a) |
 | dialog versionmenu, web | index.html | dialog-versionmenu.web-375-wide.jpg | Finding: file terms; page slides 15 px (1a, 7) |
 | page 404.html, web | 404.html | page-404-html.web-1440-wide.jpg | Finding: shows Home and says nothing (1e) |
-| page cast, web | cast/index.html | page-cast.web-1440-wide.jpg | Pass |
+| page cast, web | cast/index.html | page-cast.web-1440-wide.jpg | Finding: spinner touches the credit line (13) |
 | page curate, web | curate/index.html | page-curate.web-375-wide.jpg | Finding: Curator Tools for everyone; em dashes (12, 13) |
 | page curate/whats-new.html, web | curate/whats-new.html | page-curate-whats-new-html.web-1440-wide.jpg | Later: curators only; an orange button on every card |
 | page delete-account.html, web | delete-account.html | page-delete-account-html.web-375-wide.jpg | Finding: Oxford comma (12) |
@@ -732,8 +760,8 @@ for those.
 | view browse, web | index.html | view-browse.web-1440-wide.jpg, view-browse.web-375-wide.jpg, view-browse.tv-web.jpg | Finding: filters wrap or run off; orange chips (10) |
 | view cartoons, web | index.html | view-cartoons.web-375-wide.jpg, view-cartoons.tv-web.jpg | Finding: on a TV, headings stand 26 px right of the posters (10) |
 | view channels, web | index.html | view-channels.web-1440-wide.jpg, view-channels.web-375-wide.jpg, view-channels.tv-web.jpg | Finding: blank blocks; now line through the words (5) |
-| view collection, web | index.html | view-collection.web-375-wide.jpg | Pass |
-| view collections, web | index.html | view-collections.web-1440-wide.jpg | Pass |
+| view collection, web | index.html | view-collection.web-375-wide.jpg | Finding: filters run off the side (10) |
+| view collections, web | index.html | view-collections.web-1440-wide.jpg | Finding: a Nazi rally film on a card (1i) |
 | view details, web | index.html | view-details.web-375-wide.jpg | Pass |
 | view feeds, web | index.html | view-feeds.web-375-wide.jpg | Finding: Oxford comma (12) |
 | view home, web | index.html | view-home.web-375-wide.jpg, view-home.web-1440-wide.jpg, view-home.tv-web.jpg | Finding: lead film cannot be played; an empty dark poster (10) |

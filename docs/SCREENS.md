@@ -318,13 +318,14 @@ For: narrow the films to a kind they want
 
 ## Subtitles
 
-Files: android/app/src/main/java/app/archivewatch/android/ui/screens/DetailScreen.kt, android/app/src/main/java/app/archivewatch/android/ui/Sheet.kt
-Views: GetSubtitlesSheet
+Files: android/app/src/main/java/app/archivewatch/android/ui/screens/DetailScreen.kt, android/app/src/main/java/app/archivewatch/android/ui/Sheet.kt, ArchiveWatch/ArchiveWatch/Views/GetSubtitlesView.swift
+Views: GetSubtitlesSheet, GetSubtitlesView
 From: an item > Subtitles
 For: get subtitles for a film that has none
 
 | Element | Who | Came to | How often | Owner |
 | --- | --- | --- | --- | --- |
+| Captions, such as Automatic | someone watching beside a sleeper | read along tonight | some visits | |
 | Search, or how to connect an account | someone who cannot follow the sound | read what is said | rarely | |
 
 ## Android TV filters
