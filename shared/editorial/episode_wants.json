@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updated_at": "2027-01-01T19:11:11Z",
+  "updated_at": "2027-01-02T11:17:50Z",
   "description": "Missing-episode queue: canonical episodes (from OMDb) that we don't yet have on Archive. Drained by tools/backfill_tv_episodes.py.",
   "stats": {
-    "total": 19814,
-    "wanted": 19543,
+    "total": 19855,
+    "wanted": 19584,
     "fulfilled": 271,
-    "series_with_gaps": 403
+    "series_with_gaps": 405
   },
   "wants": [
     {
@@ -1133,6 +1133,16 @@
       "seriesID": "adam-12-1968",
       "seriesTitle": "Adam-12",
       "season": 2,
+      "episode": 3,
+      "title": "Log 52: Good Cop - Handle with Care",
+      "episodeImdbID": "tt0505337",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "adam-12-1968",
+      "seriesTitle": "Adam-12",
+      "season": 2,
       "episode": 4,
       "title": "Log 23: Pig Is a Three-Letter Word",
       "episodeImdbID": "tt0505323",
@@ -1343,6 +1353,26 @@
     {
       "seriesID": "adam-12-1968",
       "seriesTitle": "Adam-12",
+      "season": 2,
+      "episode": 25,
+      "title": "Log 44: Attempted Bribery",
+      "episodeImdbID": "tt0505333",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "adam-12-1968",
+      "seriesTitle": "Adam-12",
+      "season": 2,
+      "episode": 26,
+      "title": "Log 173: Shoplift",
+      "episodeImdbID": "tt0505318",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "adam-12-1968",
+      "seriesTitle": "Adam-12",
       "season": 3,
       "episode": 2,
       "title": "Log 35: Easy, Bare Rider",
@@ -1359,6 +1389,26 @@
       "episodeImdbID": "tt0505361",
       "status": "wanted",
       "added_at": "2026-06-19T09:23:32Z"
+    },
+    {
+      "seriesID": "adam-12-1968",
+      "seriesTitle": "Adam-12",
+      "season": 3,
+      "episode": 4,
+      "title": "Log 45: Bright Boy",
+      "episodeImdbID": "tt0505334",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "adam-12-1968",
+      "seriesTitle": "Adam-12",
+      "season": 3,
+      "episode": 5,
+      "title": "Log 69: Cigarettes, Cars, and Wild, Wild Women",
+      "episodeImdbID": "tt0505346",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
     },
     {
       "seriesID": "adam-12-1968",
@@ -1389,6 +1439,16 @@
       "episodeImdbID": "tt0505325",
       "status": "wanted",
       "added_at": "2026-06-19T09:23:32Z"
+    },
+    {
+      "seriesID": "adam-12-1968",
+      "seriesTitle": "Adam-12",
+      "season": 3,
+      "episode": 10,
+      "title": "Log 135: Arson",
+      "episodeImdbID": "tt0505303",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
     },
     {
       "seriesID": "adam-12-1968",
@@ -1459,6 +1519,36 @@
       "episodeImdbID": "tt0505331",
       "status": "wanted",
       "added_at": "2026-06-19T09:23:32Z"
+    },
+    {
+      "seriesID": "adam-12-1968",
+      "seriesTitle": "Adam-12",
+      "season": 3,
+      "episode": 19,
+      "title": "Log 165: Once a Cop",
+      "episodeImdbID": "tt0505315",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "adam-12-1968",
+      "seriesTitle": "Adam-12",
+      "season": 3,
+      "episode": 20,
+      "title": "Log 76: The Militants",
+      "episodeImdbID": "tt0505352",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "adam-12-1968",
+      "seriesTitle": "Adam-12",
+      "season": 3,
+      "episode": 21,
+      "title": "Log 164: The Poachers",
+      "episodeImdbID": "tt0505314",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
     },
     {
       "seriesID": "adam-12-1968",
@@ -1905,6 +1995,16 @@
       "seriesID": "adam-12-1968",
       "seriesTitle": "Adam-12",
       "season": 5,
+      "episode": 17,
+      "title": "The Beast",
+      "episodeImdbID": "tt0505389",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "adam-12-1968",
+      "seriesTitle": "Adam-12",
+      "season": 5,
       "episode": 18,
       "title": "Killing Ground",
       "episodeImdbID": "tt0505280",
@@ -1925,11 +2025,31 @@
       "seriesID": "adam-12-1968",
       "seriesTitle": "Adam-12",
       "season": 5,
+      "episode": 20,
+      "title": "Suspended",
+      "episodeImdbID": "tt0505386",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "adam-12-1968",
+      "seriesTitle": "Adam-12",
+      "season": 5,
       "episode": 21,
       "title": "A Fool and His Money",
       "episodeImdbID": "tt0505239",
       "status": "wanted",
       "added_at": "2026-06-19T09:23:32Z"
+    },
+    {
+      "seriesID": "adam-12-1968",
+      "seriesTitle": "Adam-12",
+      "season": 5,
+      "episode": 22,
+      "title": "Anatomy of a 415",
+      "episodeImdbID": "tt0505243",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
     },
     {
       "seriesID": "adam-12-1968",
@@ -2175,6 +2295,16 @@
       "seriesID": "adam-12-1968",
       "seriesTitle": "Adam-12",
       "season": 6,
+      "episode": 23,
+      "title": "L.A. International",
+      "episodeImdbID": "tt0505282",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "adam-12-1968",
+      "seriesTitle": "Adam-12",
+      "season": 6,
       "episode": 24,
       "title": "A Clinic on 18th Street",
       "episodeImdbID": "tt0505257",
@@ -2220,6 +2350,16 @@
       "episodeImdbID": "tt0505385",
       "status": "wanted",
       "added_at": "2026-06-19T09:23:32Z"
+    },
+    {
+      "seriesID": "adam-12-1968",
+      "seriesTitle": "Adam-12",
+      "season": 7,
+      "episode": 6,
+      "title": "Point of View",
+      "episodeImdbID": "tt0505371",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
     },
     {
       "seriesID": "adam-12-1968",
@@ -2275,6 +2415,16 @@
       "seriesID": "adam-12-1968",
       "seriesTitle": "Adam-12",
       "season": 7,
+      "episode": 12,
+      "title": "Pot Shot",
+      "episodeImdbID": "tt0505372",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "adam-12-1968",
+      "seriesTitle": "Adam-12",
+      "season": 7,
       "episode": 13,
       "title": "Grand Theft Auto",
       "episodeImdbID": "tt0505271",
@@ -2315,11 +2465,51 @@
       "seriesID": "adam-12-1968",
       "seriesTitle": "Adam-12",
       "season": 7,
+      "episode": 17,
+      "title": "Citizen with a Gun",
+      "episodeImdbID": "tt0505252",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "adam-12-1968",
+      "seriesTitle": "Adam-12",
+      "season": 7,
       "episode": 18,
       "title": "Follow Up",
       "episodeImdbID": "tt0505268",
       "status": "wanted",
       "added_at": "2026-06-19T09:23:32Z"
+    },
+    {
+      "seriesID": "adam-12-1968",
+      "seriesTitle": "Adam-12",
+      "season": 7,
+      "episode": 19,
+      "title": "Suicide",
+      "episodeImdbID": "tt0505383",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "adam-12-1968",
+      "seriesTitle": "Adam-12",
+      "season": 7,
+      "episode": 20,
+      "title": "Operation Action",
+      "episodeImdbID": "tt0505369",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "adam-12-1968",
+      "seriesTitle": "Adam-12",
+      "season": 7,
+      "episode": 21,
+      "title": "Gus Corbin",
+      "episodeImdbID": "tt0505272",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
     },
     {
       "seriesID": "adam-12-1968",
@@ -11876,6 +12066,16 @@
       "episodeImdbID": "tt0514492",
       "status": "wanted",
       "added_at": "2026-06-06T07:00:09Z"
+    },
+    {
+      "seriesID": "are-you-being-served-1972",
+      "seriesTitle": "Are You Being Served?",
+      "season": 1,
+      "episode": 2,
+      "title": "Our Figures Are Slipping",
+      "episodeImdbID": "tt0514519",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
     },
     {
       "seriesID": "are-you-being-served-1972",
@@ -31851,6 +32051,16 @@
       "episodeImdbID": "tt0552321",
       "status": "wanted",
       "added_at": "2026-06-03T23:58:16Z"
+    },
+    {
+      "seriesID": "dad-s-army-1968",
+      "seriesTitle": "Dad's Army",
+      "season": 6,
+      "episode": 2,
+      "title": "My British Buddy",
+      "episodeImdbID": "tt0552300",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
     },
     {
       "seriesID": "dad-s-army-1968",
@@ -81820,6 +82030,16 @@
       "seriesID": "last-of-the-summer-wine-1973",
       "seriesTitle": "Last of the Summer Wine",
       "season": 16,
+      "episode": 1,
+      "title": "The Man Who Nearly Knew Pavarotti",
+      "episodeImdbID": "tt0626030",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "last-of-the-summer-wine-1973",
+      "seriesTitle": "Last of the Summer Wine",
+      "season": 16,
       "episode": 2,
       "title": "The Glory Hole",
       "episodeImdbID": "tt0839113",
@@ -82380,6 +82600,16 @@
       "seriesID": "last-of-the-summer-wine-1973",
       "seriesTitle": "Last of the Summer Wine",
       "season": 22,
+      "episode": 1,
+      "title": "Getting Barry's Goat",
+      "episodeImdbID": "tt0625993",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "last-of-the-summer-wine-1973",
+      "seriesTitle": "Last of the Summer Wine",
+      "season": 22,
       "episode": 4,
       "title": "Hey, Big Vendor",
       "episodeImdbID": "tt0794874",
@@ -82745,6 +82975,16 @@
       "episodeImdbID": "tt0763196",
       "status": "wanted",
       "added_at": "2026-06-06T07:00:09Z"
+    },
+    {
+      "seriesID": "last-of-the-summer-wine-1973",
+      "seriesTitle": "Last of the Summer Wine",
+      "season": 25,
+      "episode": 11,
+      "title": "Variations on a Theme of the Widow Winstanley",
+      "episodeImdbID": "tt0839139",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
     },
     {
       "seriesID": "last-of-the-summer-wine-1973",
@@ -88497,6 +88737,96 @@
       "episodeImdbID": "tt0932820",
       "status": "wanted",
       "added_at": "2026-06-05T16:31:07Z"
+    },
+    {
+      "seriesID": "man-in-room-17-1965",
+      "seriesTitle": "Man In Room 17",
+      "season": 2,
+      "episode": 3,
+      "title": "The Black Witch",
+      "episodeImdbID": "tt0641187",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "man-in-room-17-1965",
+      "seriesTitle": "Man In Room 17",
+      "season": 2,
+      "episode": 4,
+      "title": "First Steal Six Eggs",
+      "episodeImdbID": "tt0641176",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "man-in-room-17-1965",
+      "seriesTitle": "Man In Room 17",
+      "season": 2,
+      "episode": 6,
+      "title": "Where There's a Will",
+      "episodeImdbID": "tt0641197",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "man-in-room-17-1965",
+      "seriesTitle": "Man In Room 17",
+      "season": 2,
+      "episode": 7,
+      "title": "The Fissile Missile Makers",
+      "episodeImdbID": "tt0641189",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "man-in-room-17-1965",
+      "seriesTitle": "Man In Room 17",
+      "season": 2,
+      "episode": 8,
+      "title": "Goddess of Love",
+      "episodeImdbID": "tt0641177",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "man-in-room-17-1965",
+      "seriesTitle": "Man In Room 17",
+      "season": 2,
+      "episode": 9,
+      "title": "Undue Influence",
+      "episodeImdbID": "tt0641194",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "man-in-room-17-1965",
+      "seriesTitle": "Man In Room 17",
+      "season": 2,
+      "episode": 10,
+      "title": "Lady Luck's No Gentleman",
+      "episodeImdbID": "tt0641180",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "man-in-room-17-1965",
+      "seriesTitle": "Man In Room 17",
+      "season": 2,
+      "episode": 11,
+      "title": "The Standard",
+      "episodeImdbID": "tt0641192",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "man-in-room-17-1965",
+      "seriesTitle": "Man In Room 17",
+      "season": 2,
+      "episode": 12,
+      "title": "Saints Are Safer Dead",
+      "episodeImdbID": "tt0641184",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
     },
     {
       "seriesID": "man-of-the-world-1962",
@@ -116343,6 +116673,86 @@
       "episodeImdbID": "tt0699437",
       "status": "wanted",
       "added_at": "2026-06-13T07:56:51Z"
+    },
+    {
+      "seriesID": "sherlock-holmes-1954-sherlock-holmes-1954",
+      "seriesTitle": "Sherlock Holmes",
+      "season": 1,
+      "episode": 32,
+      "title": "The Case of the Impromptu Performance",
+      "episodeImdbID": "tt0699421",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "sherlock-holmes-1954-sherlock-holmes-1954",
+      "seriesTitle": "Sherlock Holmes",
+      "season": 1,
+      "episode": 33,
+      "title": "The Case of the Baker Street Bachelors",
+      "episodeImdbID": "tt0699406",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "sherlock-holmes-1954-sherlock-holmes-1954",
+      "seriesTitle": "Sherlock Holmes",
+      "season": 1,
+      "episode": 34,
+      "title": "The Case of the Royal Murder",
+      "episodeImdbID": "tt0699430",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "sherlock-holmes-1954-sherlock-holmes-1954",
+      "seriesTitle": "Sherlock Holmes",
+      "season": 1,
+      "episode": 35,
+      "title": "The Case of the Haunted Gainsborough",
+      "episodeImdbID": "tt0699419",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "sherlock-holmes-1954-sherlock-holmes-1954",
+      "seriesTitle": "Sherlock Holmes",
+      "season": 1,
+      "episode": 36,
+      "title": "The Case of the Neurotic Detective",
+      "episodeImdbID": "tt0699425",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "sherlock-holmes-1954-sherlock-holmes-1954",
+      "seriesTitle": "Sherlock Holmes",
+      "season": 1,
+      "episode": 37,
+      "title": "The Case of the Unlucky Gambler",
+      "episodeImdbID": "tt0699438",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "sherlock-holmes-1954-sherlock-holmes-1954",
+      "seriesTitle": "Sherlock Holmes",
+      "season": 1,
+      "episode": 38,
+      "title": "The Case of the Diamond Tooth",
+      "episodeImdbID": "tt0699414",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
+    },
+    {
+      "seriesID": "sherlock-holmes-1954-sherlock-holmes-1954",
+      "seriesTitle": "Sherlock Holmes",
+      "season": 1,
+      "episode": 39,
+      "title": "The Case of the Tyrant's Daughter",
+      "episodeImdbID": "tt0699437",
+      "status": "wanted",
+      "added_at": "2027-01-02T11:17:50Z"
     },
     {
       "seriesID": "shotgun-slade-1959",

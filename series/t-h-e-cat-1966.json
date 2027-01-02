@@ -536,5 +536,7 @@
       "order": 2,
       "profilePath": "https://artworks.thetvdb.com/banners/v4/actor/253855/photo/60a02009b47e1.jpg"
     }
-  ]
+  ],
+  "seriesImdbID": null,
+  "canonicalEpisodeCount": 0
 }

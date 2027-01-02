@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "updated_at": "2027-01-01T19:10:59Z",
+  "updated_at": "2027-01-02T11:17:40Z",
   "description": "Public-domain film candidates discovered via Wikidata (P724 Internet Archive ID + P6216 public-domain flag), not yet in our catalogs. Drained by tools/ingest_candidates.py.",
   "stats": {
-    "total": 78410,
+    "total": 78411,
     "new_this_run": 0,
-    "awaiting_ingest": 1031,
+    "awaiting_ingest": 1010,
     "with_archive_id": 69876
   },
   "candidates": [
@@ -1075751,6 +1075751,21 @@
       "rightsConfidence": "low",
       "status": "new",
       "discovered_at": "2026-06-01T03:38:14Z"
+    },
+    {
+      "iaid": "DisneyAfternoonToons",
+      "imdbID": null,
+      "wikidataQID": null,
+      "title": "Disney Toons Tapped TV w/ Commercials",
+      "year": 1992,
+      "source": "commercials",
+      "archiveCollection": "aw_commercials",
+      "contentTypeHint": "commercial",
+      "pdFlagged": true,
+      "rightsConfidence": "high",
+      "status": "ingested",
+      "discovered_at": "2027-01-02T11:16:55Z",
+      "ingested_at": "2027-01-02T11:17:40Z"
     }
   ]
 }
