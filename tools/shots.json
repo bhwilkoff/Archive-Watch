@@ -47,6 +47,10 @@
    "prepare": "xcrun metal --version >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain",
    "project": "ArchiveWatch/ArchiveWatch.xcodeproj",
    "scheme": "ArchiveWatch",
+   "mac": {
+    "scheme": "Archive Watch Mac",
+    "product": "Archive Watch"
+   },
    "id": "app.archivewatch.tvos",
    "never_built": [
     "archivewatch-pulse.benwilkoff.workers.dev"
