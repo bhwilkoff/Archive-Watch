@@ -7189,6 +7189,18 @@
    "kind": "feature-film",
    "mediaId": null,
    "reviewer": null
+  },
+  {
+   "at": "2027-01-02T03:10:19.294172+00:00",
+   "id": "themanwiththegoldenarm1955_202001",
+   "title": "The Man with the Golden Arm",
+   "slot": "now-showing",
+   "platform": "bluesky",
+   "url": "https://bsky.app/profile/archivewatch.bsky.social/post/3n63qggx2vi2b",
+   "format": "card",
+   "kind": "feature-film",
+   "mediaId": null,
+   "reviewer": "Dbaldissera"
   }
  ]
 }
