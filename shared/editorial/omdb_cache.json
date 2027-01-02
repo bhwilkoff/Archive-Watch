@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "OMDb lookup results keyed by IMDb ID. Positive = poster_url; negative = null (so we don't burn daily quota retrying items OMDb doesn't have). Populated by the scheduled omdb-backfill GitHub Action + local runs of tools/omdb_backfill.py. The exporter overlays this cache over DB rows at export time.",
-  "updated_at": "2027-01-01T10:22:12Z",
+  "updated_at": "2027-01-02T09:14:37Z",
   "entries": {
     "tt0007613": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BYzUwNTY4NWUtNGRhMy00YjVmLWEyNmQtYTQyNWQyNDZhNjFmXkEyXkFqcGc@._V1_SX300.jpg",
@@ -33844,11 +33844,11 @@
     },
     "nm0101038": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm0101038\" to type \\'Double\\''",
-      "last_tried": "2027-01-01T10:22:12Z"
+      "last_tried": "2027-01-02T09:14:37Z"
     },
     "nm1947784": {
       "error": "bad JSON (Expecting ',' delimiter: line 1 column 54 (char 53)); body[:80]='{\"Response\":\"False\",\"Error\":\"Conversion from string \"nm1947784\" to type \\'Double\\''",
-      "last_tried": "2027-01-01T10:22:12Z"
+      "last_tried": "2027-01-02T09:14:37Z"
     },
     "tt0000046": {
       "poster_url": "https://m.media-amazon.com/images/M/MV5BZWM2N2MzMGMtNzNkNi00OTc2LTg5NDQtNWViNTA2MGIwNmFhXkEyXkFqcGdeQXVyNTI2NTY2MDI@._V1_SX300.jpg",
@@ -421603,6 +421603,1175 @@
       ],
       "critics": null,
       "fetched_at": "2026-12-29T09:40:53Z",
+      "schema": 4
+    },
+    "tt0021264": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BODQ3M2FkMDAtYmM2MC00ZjUxLWIzM2YtYmI4NDdiNDcyYjRlXkEyXkFqcGdeQXVyMjIyNjE2NA@@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 98,
+      "director": "Tom Walls",
+      "actors": [
+        "Ralph Lynn",
+        "Tom Walls",
+        "Winifred Shotter"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0021599": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZGVhZTkzMzEtOWM0ZC00OTliLTkwNzktMDkxNzRmM2ViYjVlXkEyXkFqcGdeQXVyMjcxNjI4NTk@._V1_SX300.jpg",
+      "imdb_rating": 4.2,
+      "imdb_votes": 190,
+      "content_rating": null,
+      "plot": "A young girl named Alice falls down a rabbit-hole and wanders into the strange world of Wonderland.",
+      "runtime_min": 55,
+      "director": "Bud Pollard",
+      "actors": [
+        "Ruth Gilbert",
+        "Ralph Hertz",
+        "Lillian Ardell"
+      ],
+      "genres": [
+        "Family",
+        "Fantasy"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0021621": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYzA5YmI3YzctNGViNC00YTg4LWE4YmYtNjcyM2FmZjMzNDNmXkEyXkFqcGdeQXVyMzYyNzgzMzI@._V1_SX300.jpg",
+      "imdb_rating": 5.7,
+      "imdb_votes": 57,
+      "content_rating": null,
+      "plot": "This travelogue is weird, fascinating, fun and informative. Douglas Fairbanks combines vitally important documentary footage with hokey camera tricks and cheap wisecracks, calculated to provide something for both the highest and lowest brow in the audience.The film starts in Honololu. We see and hear some ukelele players but (surprisingly) no hula dancers. During the voyage across the Pacific, Fairbanks (age 48) demonstrates some gymnastics with his astonishingly muscular body. We then tour Asia as far west as Calcutta, at which point the rest of the \"around the world\" trip is summed up with some gags and trick photography.Fairbanks and his crew used an innovative sound-recording device, enabling audio recordings in remote parts of Asia. Yet some of this footage is silent. In Tokyo, Fairbanks has a brief reunion with Hollywood's silent-film actors Sojin and Sessue Hayakawa, but we don't hear their voices during their very brief appearance. We do hear, unnecessarily, a long speech in mumbled Spanish by a Filipino dignitary. We also hear a tone-deaf boy screeching in ungrammatical Chinese, and an untalented adenoidal Japanese woman attempting to sing and play a three-stringed pentatonic instrument. A Thai boxing match offers nothing interesting. Some other performances by various Oriental musicians and athletes are much more impressive.Fairbanks keeps up a running commentary, filled with jokes about Prohibition. He makes a reference to Frank Tinney, a vaudeville blackface monologist who was already a has-been in 1931. At several points, silent footage is supplemented by gramophone recordings of American popular songs that ironically contrast with the action. We hear a band singing \"Collegiate\" over footage of Cambodian athletes.There are some weird set pieces, such as Fairbanks on a giant map of Asia, chipping a golf ball from Manila to Bangkok. A scene of a tiger attack is blatantly fake, ending in a punchline conceding this. On two occasions, Fairbanks claims to be Graham McNamee, a real-life narrator of 1930s travelogues.Fairbanks and director Victor Fleming capture impressive scenes of Asia's high cultures: the Taj Mahal, Angkor Wat, the Summer Palace, Sun Yat-Sen's tomb. Doug takes high tea with the Siamese royal family. We're also shown the grinding poverty and oppression in these same nations. One of Doug's wisecracks is perhaps more revealing than he intended: as soldiers march in China's civil war, Fairbanks comments that he wanted to play golf on one of the local golf courses, but the soldiers need it for a battlefield. A couple of his jokes about peasants and beggars are extremely insensitive. And we didn't need to see that shot of naked Asian children exposing their genitals. Fairbanks's thin high-pitched voice is at odds with his Olympian physique.This film is a clever mix of anthropology, history, high culture, low sight gags and wisecracks, ensuring something for almost everyone. Footage of graceful Siamese dancers is intercut with a Mickey Mouse cartoon. I laughed when Doug's flying carpet is threatened by gunfire as it passes over gangland Chicago. (A reminder that we Occidentals are not so civilised.) My rating for this international mishmash: 8 out of 10.",
+      "runtime_min": 80,
+      "director": "Douglas Fairbanks, Victor Fleming",
+      "actors": [
+        "Douglas Fairbanks",
+        "Victor Fleming",
+        "Duke Kahanamoku"
+      ],
+      "genres": [
+        "Documentary"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0021669": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNTdjMjIwN2UtNzQyYS00ZmVkLWJiNDEtNTZmNWZlNzJjZTExXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.8,
+      "imdb_votes": 28,
+      "content_rating": null,
+      "plot": "A famous but hated scientist, Sir Amory, is killed during a house party, and some of his valuable papers are missing. Poirot rapidly determines the cause of death and the motive, then narrows down the suspects to the most likely c...",
+      "runtime_min": 78,
+      "director": "Leslie S. Hiscott",
+      "actors": [
+        "Austin Trevor",
+        "Adrianne Allen",
+        "Richard Cooper"
+      ],
+      "genres": [
+        "Mystery"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0021735": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYmE2ODg5MjktZTM3My00ZTIzLTk1NGMtNzAxYjdlNjFjZWI1XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.3,
+      "imdb_votes": 858,
+      "content_rating": null,
+      "plot": "Love, lust, possession, money, social standing, and addiction. Elsa Carlyle is impulsive and a gambler; though loved by her husband Jeff, she's spoiled and selfish, concerned with social standing. Meanwhile, Jeff wants to keep a lid on spending while he completes business deals that could make them rich. One night, on a hunch, she bets and loses big at a casino, then she doubles her problems with more impulsive decisions. Hardy Livingston, a wealthy Casanova just back from the Orient, makes a play for her. Elsa dallies with Hardy, but soon, his insistence and her dire financial affairs seem destined to lead to adultery. Who's the cheat?",
+      "runtime_min": 74,
+      "director": "George Abbott, Berthold Viertel",
+      "actors": [
+        "Tallulah Bankhead",
+        "Harvey Stephens",
+        "Irving Pichel"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0021739": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BM2IzNTM3YzctZTVkZC00NWE2LWJjYmYtMjQzZDcwMTU3MWJlXkEyXkFqcGc@._V1_QL75_UY562_CR9,0,380,562_.jpg",
+      "imdb_rating": 7.5,
+      "imdb_votes": 5472,
+      "content_rating": "Not Rated",
+      "plot": "Cashier Maurice Legrand is married to Adele, a terror. By chance he meets Lucienne, \"Lulu\", and makes her his mistress. He thinks he finally fallen in love for real, but Lulu is nothing but a streetwalker in love with Dede, her pimp. She only accepts Legrand to satisfy Dede's needs of money.",
+      "runtime_min": 95,
+      "director": "Jean Renoir",
+      "actors": [
+        "Michel Simon",
+        "Janie Marèse",
+        "Georges Flamant"
+      ],
+      "genres": [
+        "Crime",
+        "Drama",
+        "Romance"
+      ],
+      "critics": {
+        "rt": 100
+      },
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0021766": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYTc5ZDY5OGQtZDE5Ni00MTEyLTlhZTUtZGE0YmUwNzVlYjUwXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.0,
+      "imdb_votes": 53,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 7,
+      "director": "Dave Fleischer, Shamus Culhane",
+      "actors": [
+        "Billy Murray"
+      ],
+      "genres": [
+        "Animation",
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0021769": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BY2IzM2VkZGQtMmIxZC00ZDE3LWE0ZmQtZmFlYzRkYzQ3NWUyXkEyXkFqcGdeQXVyNTY4ODAxODI@._V1_SX300.jpg",
+      "imdb_rating": 7.1,
+      "imdb_votes": 88,
+      "content_rating": null,
+      "plot": "A lost submarine discovers a secret island where dinosaurs still live.",
+      "runtime_min": 6,
+      "director": "Willis H. O'Brien",
+      "actors": [
+        "Ralf Harolde"
+      ],
+      "genres": [
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0021818": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMmVlZDBmMWEtMzcxMi00ODU2LWE5NDMtOTI0NmRmMzMzNTFlXkEyXkFqcGc@._V1_QL75_UY562_CR9,0,380,562_.jpg",
+      "imdb_rating": 7.2,
+      "imdb_votes": 2775,
+      "content_rating": "Not Rated",
+      "plot": "In London at the turn of the century, the bandit Mack the Knife marries Polly without the knowledge of her father, Peachum, the 'king of the beggars'.",
+      "runtime_min": 104,
+      "director": "Georg Wilhelm Pabst",
+      "actors": [
+        "Rudolf Forster",
+        "Lotte Lenya",
+        "Carola Neher"
+      ],
+      "genres": [
+        "Comedy",
+        "Crime",
+        "Drama"
+      ],
+      "critics": {
+        "rt": 80
+      },
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0021907": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYTJmMjE5ODYtNzBiOS00YmIwLWIyMjItMTk4YWUzMDU3NmViL2ltYWdlL2ltYWdlXkEyXkFqcGdeQXVyMTYzNTE3NDA@._V1_SX300.jpg",
+      "imdb_rating": 6.1,
+      "imdb_votes": 65,
+      "content_rating": null,
+      "plot": "The story, about the social interaction of a group of railway passengers who have been stranded at a remote rural station overnight who are increasingly threatened by a latent external force, Part talkie mostly silent.",
+      "runtime_min": 72,
+      "director": "Walter Forde",
+      "actors": [
+        "Jack Hulbert",
+        "Cicely Courtneidge",
+        "Ann Todd"
+      ],
+      "genres": [
+        "Comedy",
+        "Thriller"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0021914": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BODdjNTRjNzAtMzYyMi00NTgxLThjNTItYjEwZTFiNTYzNjJjXkEyXkFqcGdeQXVyMjIwNjIxNjc@._V1_SX300.jpg",
+      "imdb_rating": 6.6,
+      "imdb_votes": 41,
+      "content_rating": null,
+      "plot": "Gloria is a 1931 French-German drama film directed by Hans Behrendt and starring Gustav Fröhlich, Brigitte Helm and Rolf Drucker. It was a co-production between the Munich-based Bavaria Film and France's Pathé-Natan. A separate French-language version Gloria was also released. Such multi-language versions were common during the early years of sound.",
+      "runtime_min": 90,
+      "director": "Hans Behrendt",
+      "actors": [
+        "Gustav Fröhlich",
+        "Brigitte Helm",
+        "Rolf Drucker"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0021917": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTg4NzYwMjM3MF5BMl5BanBnXkFtZTgwODEyNzg3MzE@._V1_SX300.jpg",
+      "imdb_rating": 5.1,
+      "imdb_votes": 462,
+      "content_rating": "Passed",
+      "plot": "Contemporary Casanova Toto loves beautiful women and pursues them shamelessly. Then he falls in love with respectable Mary and realizes that to win her he must stop his philandering. But Mary has little confidence in Toto's resolve and concocts a plan of her own.",
+      "runtime_min": 72,
+      "director": "Michael Curtiz",
+      "actors": [
+        "Frank Fay",
+        "Laura La Plante",
+        "Joan Blondell"
+      ],
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0021943": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTkyMmI0ZDgtODA3OS00NWY4LTg5ODYtM2VhMzUwMWM4OWU0XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.0,
+      "imdb_votes": 125,
+      "content_rating": null,
+      "plot": "A poor cobbler named Wilhelm Voigt purchased the second-hand uniform of a Prussian infantry captain. Wearing this, he traveled to the borough of Köpenick and ordered a troop of guardsmen to place themselves under his command. He then declared the town hall to be under military law, ordering the arrest of the mayor and treasurer and confiscating all the funds in the bank.",
+      "runtime_min": 107,
+      "director": "Richard Oswald",
+      "actors": [
+        "Max Adalbert",
+        "Ernst Dernburg",
+        "Willi Schur"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0021959": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZTQ3MGY4YTAtM2I4ZC00NDQxLWJkZGYtZDEyN2E4NzFkYmJkXkEyXkFqcGdeQXVyMzg1ODEwNQ@@._V1_SX300.jpg",
+      "imdb_rating": 6.6,
+      "imdb_votes": 63,
+      "content_rating": "Passed",
+      "plot": "High Stakes is a 1931 American Pre-Code comedy drama produced and released by RKO Pictures. The picture was directed by Lowell Sherman who also stars and marks the last starring screen appearance of silent screen diva Mae Murray. It is based on a 1924 Broadway play that starred Sherman playing the same role he plays in this film.",
+      "runtime_min": 72,
+      "director": "Lowell Sherman",
+      "actors": [
+        "Lowell Sherman",
+        "Mae Murray",
+        "Karen Morley"
+      ],
+      "genres": [
+        "Crime",
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0021965": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjNhYTJiYTUtNzI5YS00YWE4LWI1NmQtZmFkOTViMjE0YWE0XkEyXkFqcGdeQXVyMDgyNjA5MA@@._V1_SX300.jpg",
+      "imdb_rating": 6.7,
+      "imdb_votes": 26,
+      "content_rating": null,
+      "plot": "Henry Hobson runs a successful boot-maker's shop in nineteenth-century Salford. A widower with a weakness for the pub opposite, he tries forcefully to run the lives of his three unruly daughters. When he decrees 'no marriages' to avoid the expensive matter of settlements, eldest daughter Maggie rebels and sets her sights on Will Mossop, Hobson's star boot-maker. Maggie and Will leave to start up in competition, and she then turns her mind to helping her sisters marry their chosen partners.",
+      "runtime_min": 65,
+      "director": "Thomas Bentley",
+      "actors": [
+        "James Harcourt",
+        "Viola Lyel",
+        "Frank Pettingell"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0021985": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMzU1ODQ2ZDMtOTExOC00NjJkLTkxMDMtOTczNmE3YmIzY2FiXkEyXkFqcGdeQXVyNDk0MDg4NDk@._V1_SX300.jpg",
+      "imdb_rating": 7.7,
+      "imdb_votes": 1696,
+      "content_rating": null,
+      "plot": "Mrs. Schneider is recommended to employ a butler instead of a new chambermaid. She agrees, and soon a man called Hyppolit turns up. He had served a count for 27 years, and immediately notes that this house needs a new regime concerning etiquette, manner and furnishing. The Schneiders are wealthy, but used to ordinary middle-class manners. Now they have to put on evening-dress when having supper. Mrs. Schneider has to undergo a rigorous diet, and Mr. Schneider isn't allowed to eat his favorite dishes anymore. To survive both of them sneak out to restaurants in the evenings. Mrs. Schneider wants her daughter Terka to marry Mr. Makáts, because the Schneider Company needs an important contract with his uncle. But Terka is more interested in the company's manager, Benedek, who is also secretly infatuated by her. The Schneiders arrange a big party with Makáts's uncle as guest of honor. The situation becomes complicated, when the night-club vocalist Mimi, who Mr. Schneider has met the evening before, suddenly turns up at the party.",
+      "runtime_min": 72,
+      "director": "Steve Sekely",
+      "actors": [
+        "Gyula Csortos",
+        "Gyula Kabos",
+        "Mici Haraszti"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0021986": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYjUxOGE5NDMtNDgyOS00NmYwLTlhYWItMTQxYWY4ZDIzZDdmXkEyXkFqcGdeQXVyMzI2MDEwNA@@._V1_SX300.jpg",
+      "imdb_rating": 5.3,
+      "imdb_votes": 280,
+      "content_rating": "Passed",
+      "plot": "Young man attempts to break up an engagement between a woman and an older man.",
+      "runtime_min": 70,
+      "director": "William C. McGann",
+      "actors": [
+        "Douglas Fairbanks Jr.",
+        "Loretta Young",
+        "Henry Kolker"
+      ],
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022008": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BY2IwYjI3NDgtNWQ0MC00NzczLTllZjUtMjg2MmZmMTVmNzU5XkEyXkFqcGdeQXVyMTQ1NDIxNzQ1._V1_SX300.jpg",
+      "imdb_rating": 6.2,
+      "imdb_votes": 23,
+      "content_rating": null,
+      "plot": "A man who claims to be the lover of a married woman goes to find the husband and reveals to him that the lady is giving her favors to a third thief. Now the lover got the wrong floor and apartment.",
+      "runtime_min": 21,
+      "director": "Marc Allégret",
+      "actors": [
+        "Colette Clauday",
+        "Pierre Darteuil",
+        "Paulette Dubost"
+      ],
+      "genres": [
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022034": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYjg0NzcwNzMtNTc2Ni00YWY4LWE5MWEtZTExMmI5N2ExYWYxXkEyXkFqcGdeQXVyMzg1ODEwNQ@@._V1_SX300.jpg",
+      "imdb_rating": 7.0,
+      "imdb_votes": 593,
+      "content_rating": null,
+      "plot": "Vienna glove-sales-lady Christl falls in love to Czar Alexander. Metternich tries to use this to keep him out of the conferences of the Vienna Congress from 1815.",
+      "runtime_min": 85,
+      "director": "Erik Charell",
+      "actors": [
+        "Lilian Harvey",
+        "Willy Fritsch",
+        "Otto Wallburg"
+      ],
+      "genres": [
+        "Comedy",
+        "History",
+        "Musical"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022036": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOWU1YmNlNGMtMzIxOS00MTU1LWI3ZjUtMTIzYWE5OGI1MGQ2XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.7,
+      "imdb_votes": 531,
+      "content_rating": null,
+      "plot": "The story of a poor insurance salesman who struggles to provide for his wife and family.",
+      "runtime_min": 29,
+      "director": "Mikio Naruse",
+      "actors": [
+        "Shizue Akiyama",
+        "Seiichi Katô",
+        "Tomoko Naniwa"
+      ],
+      "genres": [
+        "Short",
+        "Comedy",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022043": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNzA0MTgzMzUtZjRkOC00MThmLWEzYzEtZjUzOTQ0NjllYTQ2XkEyXkFqcGc@._V1_QL75_UY562_CR21,0,380,562_.jpg",
+      "imdb_rating": 5.8,
+      "imdb_votes": 524,
+      "content_rating": "Passed",
+      "plot": "A society gigolo goes after a rich mother and her daughter, but tries to find true happiness with his girlfriend, who is neither rich nor in \"society.\"",
+      "runtime_min": 75,
+      "director": "Lothar Mendes",
+      "actors": [
+        "William Powell",
+        "Kay Francis",
+        "Carole Lombard"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022048": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMmI4MjMzNjktZmY4Mi00Zjk5LTk5YjQtZDcwOWMxOWI4NjFlXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.4,
+      "imdb_votes": 526,
+      "content_rating": null,
+      "plot": "A bearded kendo champion has difficulties in life because of his conservative ways and his unusual beard.",
+      "runtime_min": 75,
+      "director": "Yasujirô Ozu",
+      "actors": [
+        "Tokihiko Okada",
+        "Hiroko Kawasaki",
+        "Chôko Iida"
+      ],
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022065": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTBjYTM0NGUtOTc5NC00NGE0LTlmOTMtZjFmNWM2YzNmNjgyXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.8,
+      "imdb_votes": 100,
+      "content_rating": null,
+      "plot": "About the struggle of the poor peasants against the kulaks in the second half of the 1920s.",
+      "runtime_min": 65,
+      "director": "Boris Barnet",
+      "actors": [
+        "Vera Marinich",
+        "Aleksandr Zhukov",
+        "Andrey Martynov"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022074": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BN2UwMzFmZjktODY0Zi00ZTNjLWE0NTctM2ZhMmIxYzM1NTBlXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.2,
+      "imdb_votes": 4181,
+      "content_rating": "Passed",
+      "plot": "Lieutenant Niki of the Austrian royal guard has a new girlfriend, Franzi. He's crazy about her and is smiling at her while on duty in the street. King Adolf and his daughter Princess Anna from the neighboring kingdom of Flausenthurm drive by, and Anna intercepts a wink meant for Franzi. She falls for Niki, marries him (he has no choice in the matter), and whisks him off to Flausenthurm. Franzi follows and enjoys a brief affair with Niki before Anna finds out. Franzi, much more experienced in the ways of the world, gives Anna lessons on how to win the affections of her husband.",
+      "runtime_min": 93,
+      "director": "Ernst Lubitsch",
+      "actors": [
+        "Maurice Chevalier",
+        "Claudette Colbert",
+        "Miriam Hopkins"
+      ],
+      "genres": [
+        "Comedy",
+        "Musical",
+        "Romance"
+      ],
+      "critics": {
+        "rt": 86
+      },
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022080": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjYzMmRmOWMtN2MzOC00MTVlLWJjYzItYTM2ZDBlZjBmMDU3XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.0,
+      "imdb_votes": 2970,
+      "content_rating": "Not Rated",
+      "plot": "In a drifting small boat, two women and a man recalls their recent past. One of the women escaped from the prison; the other one was desperate; and the man had lost his lover. They have no further strength or desire to live and have reached the limit of their existences.",
+      "runtime_min": 114,
+      "director": "Mario Peixoto",
+      "actors": [
+        "Olga Breno",
+        "Tatiana Rey",
+        "Raul Schnoor"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022150": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjA1MTA3NjI3M15BMl5BanBnXkFtZTcwNTA3OTMyMQ@@._V1_SX300.jpg",
+      "imdb_rating": 7.4,
+      "imdb_votes": 3899,
+      "content_rating": "Not Rated",
+      "plot": "Michel, a Parisian artist, is being hounded by numerous impatient creditors. To make things worse, when he is embracing the woman whose portrait he is painting, he is surprised by his indignant fiancée Béatrice. Suddenly, Michel learns that he holds the winning ticket in the Dutch Lottery. But when he goes to retrieve the ticket from the pocket of his jacket, he finds that Béatrice has given the jacket to a stranger who was in need. Now everyone has a keen interest in finding that jacket.",
+      "runtime_min": 91,
+      "director": "René Clair",
+      "actors": [
+        "Annabella",
+        "René Lefèvre",
+        "Jean-Louis Allibert"
+      ],
+      "genres": [
+        "Comedy",
+        "Musical"
+      ],
+      "critics": {
+        "rt": 100
+      },
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022151": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BN2Y2NTc5YzUtOWYxNi00MzE2LTkxMWUtY2Y0YTA3ZTMyMTlhXkEyXkFqcGdeQXVyNjA5MTAzODY@._V1_SX300.jpg",
+      "imdb_rating": 7.2,
+      "imdb_votes": 577,
+      "content_rating": "Passed",
+      "plot": "Automaker James Alden is told to retire by his doctors and does so in deference to his wife Laura and daughter 'Babs.' He is not only bored after six months, but is told by a life insurance salesman that retired men are bad risks. So James secretly responds to an ad in the newspaper about a garage being for sale, but he (using the alias Charlie Miller) buys only half of the garage, since the other half was already sold to Bill Merrick, who becomes his partner. The ex-owner, Peterson, was dishonest in not revealing he was opening a new gas station near the new highway a mile down the road where most of the traffic will be. Not willing to be slickered by anybody, Charlie and Bill buy and elegantly rebuild a decrepit building across the street from Peterson's new station and compete handily with the charlatan. James uses a pretense to get away every day, but wonders how long he can keep up his double life.",
+      "runtime_min": 80,
+      "director": "John G. Adolfi",
+      "actors": [
+        "George Arliss",
+        "Florence Arliss",
+        "David Manners"
+      ],
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022158": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNTEwNWQ4NTAtZmM4NS00ZDFkLWI3MzgtYWJiMDRmZjQzZmQ0XkEyXkFqcGc@._V1_QL75_UY562_CR3,0,380,562_.jpg",
+      "imdb_rating": 7.4,
+      "imdb_votes": 13872,
+      "content_rating": "Approved",
+      "plot": "While stowing away on a ship to America, the boys get involuntarily pressed into service as toughs for a pair of feuding gangsters while trying desperately to evade the ship's crew. After arriving stateside, one of the gangsters kidnaps the other's daughter, and it's up to our unlikely heroes to save the day.",
+      "runtime_min": 77,
+      "director": "Norman Z. McLeod",
+      "actors": [
+        "Groucho Marx",
+        "Harpo Marx",
+        "The Marx Brothers"
+      ],
+      "genres": [
+        "Comedy",
+        "Family",
+        "Musical"
+      ],
+      "critics": {
+        "rt": 90,
+        "mc": 74
+      },
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022190": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYzkwZDg3YzQtZjFhNi00NGUxLTk5ODctMWM2ZWUwYzQ5NmE1XkEyXkFqcGdeQXVyMDk1ODM3MA@@._V1_SX300.jpg",
+      "imdb_rating": 6.4,
+      "imdb_votes": 19,
+      "content_rating": null,
+      "plot": "The Beckius family lives near the border to Russia. Their youngest son, Armas, lives a wild life that ultimately leads to a break with the family and he then takes off and joins the Russian Revolution.",
+      "runtime_min": 80,
+      "director": "Gustaf Molander",
+      "actors": [
+        "Karin Swanström",
+        "Ingert Bjuggren",
+        "Gerda Lundequist"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022230": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BY2U4NmI2ZmQtNTA4Zi00NjViLWIzYmItODA5NTUxMWNkNzkxXkEyXkFqcGdeQXVyMDMxMjQwMw@@._V1_SX300.jpg",
+      "imdb_rating": 6.3,
+      "imdb_votes": 36,
+      "content_rating": null,
+      "plot": "One More Chance another of the Mack Sennett shorts that Bing Crosby made in the early Thirties concerns just that, Bing trying to get just one more chance with his Missus, Patsy O'Day.In this short Crosby plays a washing machine salesman with aspirations to be a crooner. It's a since he didn't win Patsy with his sales pitch about clean clothes.After getting canned as a salesman Bing and Patsy and her lazy uncle who lives with them Arthur Stone, set out cross country to get to California, the land of opportunity. In real life Crosby was doing a famous engagement at the Cocoanut Grove in Los Angeles in 1931.Bing sings four songs in this, I'd Climb The Highest Mountain which he never recorded, a parody version of one of his early hits I Surrender Dear and two songs identified with the early Crosby as a solo artist after he left Paul Whiteman and the Rhythm Boys, Wrap Your Troubles In Dreams and Just One More Chance. Both are classic early hits for Bing Crosby and prized by collectors. Wrap Your Troubles In Dreams was written by Gordon Clifford and Bing's former Rhythm Boy partner Harry Barris.This particular Crosby short has a bit more of the slapstick that Mack Sennett is known for, especially at the beginning. Some old vaudeville bits are in this one about Bing making a claim that his washing machine can clean anything. Fans will recognize Lou Costello making the same claim about a vacuum cleaner he was peddling. In these Sennett shorts Bing Crosby shows the budding talent he had as a comedian which we all know he had to keep up with Bob Hope.",
+      "runtime_min": 20,
+      "director": "Mack Sennett",
+      "actors": [
+        "Bing Crosby",
+        "Arthur Stone",
+        "Patsy O'Leary"
+      ],
+      "genres": [
+        "Musical",
+        "Short"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022317": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BOWI1N2VkNWItZjgyYy00YWEyLWE3NzAtNzY5MTA1ZDFjOGFlXkEyXkFqcGdeQXVyMDUyOTUyNQ@@._V1_SX300.jpg",
+      "imdb_rating": 4.1,
+      "imdb_votes": 230,
+      "content_rating": "TV-G",
+      "plot": "Snobbish attorney Charles 'Beauty' Steele loses his wife due to his drinking and his heirs at the same time that his brother-in-law absconds with funds belonging to one of Steele's clients. In search of the thief, Steele is attacked and left for dead. He is rescued by a kindly couple, but suffers from amnesia. He starts life afresh and is happy, until the return of his memory sends him back to resolve his old involvements.",
+      "runtime_min": 68,
+      "director": "Frank Lloyd",
+      "actors": [
+        "Conrad Nagel",
+        "Loretta Young",
+        "Fred Kohler"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022391": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTc1OTY1NTcwM15BMl5BanBnXkFtZTcwMjQ2NTk5Mw@@._V1_SX300.jpg",
+      "imdb_rating": 5.1,
+      "imdb_votes": 173,
+      "content_rating": "Passed",
+      "plot": "The managers of a gymnasium/health spa train an office clerk to be a champion wrestler.",
+      "runtime_min": 74,
+      "director": "Lloyd Bacon",
+      "actors": [
+        "Winnie Lightner",
+        "Joe E. Brown",
+        "Paul Gregory"
+      ],
+      "genres": [
+        "Comedy",
+        "Musical"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022397": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTg0Mzc1OTg4NF5BMl5BanBnXkFtZTcwMDM1MjQxMw@@._V1_SX300.jpg",
+      "imdb_rating": 6.3,
+      "imdb_votes": 951,
+      "content_rating": "Passed",
+      "plot": "Precocious adolescent Skippy Skinner spends most of his time trying to get around doing those things that his parents want him to do (like brush his teeth), while doing those things his parents don't want him to do. Chief among the latter is spending time across the railroad tracks in Shantytown, instead of playing with \"clean\" neighborhood kids like brother and sister Sidney and Eloise. Skippy's father, Dr. Herbert Skinner, the city's head of the health board, in particular doesn't like Skippy spending time there as Dr. Skinner is a verminophobe, and believes Shantytown is dirty and unhealthy. On Skippy's latest visit to Shantytown when he meets a new friend named Sooky Wayne, he learns that Shantytown is being torn down and its poor residents have to move. And Sooky's mongrel and unlicensed (since Mrs. Wayne can't afford the $3 license fee) dog Penny is captured by the city's dog catcher. As Skippy does whatever he can to raise the $3 to get Penny back for his new friend (which includes breaking into his piggy bank, holding a variety show for the Shantytown kids, and trying to ask his father for the money), Skippy learns that one person seems to be responsible for both these problems in his life, which makes the already tenuous relationship with this person even more tenuous.",
+      "runtime_min": 85,
+      "director": "Norman Taurog",
+      "actors": [
+        "Jackie Cooper",
+        "Robert Coogan",
+        "Mitzi Green"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Family"
+      ],
+      "critics": {
+        "rt": 83
+      },
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022425": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMzE1YThhZjUtYWJkMS00NDRhLWIyMWYtMjc2NWI0NDZlMjZmXkEyXkFqcGdeQXVyMTY5Nzc4MDY@._V1_SX300.jpg",
+      "imdb_rating": 6.0,
+      "imdb_votes": 371,
+      "content_rating": "Passed",
+      "plot": "Valued thoroughbred mare Southern Queen slips and falls in a mud puddle, breaking her leg. Before she is destroyed, she gives birth to Tommy Boy, who becomes the favorite of his owner, horse breeder Jim Rellence. Ultimately a reluctant Rellence is forced to sell the one-year old to a prominent sportsman, and Tommy enters the world of high stakes racing. He goes through a variety of owners, all of whom have their own selfish agenda for the horse. Ultimately he ends up with Ruby, the mistress of a murdered racketeer, who wants Tommy to fulfill his true potential as a stakes horse and enters him in the Kentucky Derby.",
+      "runtime_min": 82,
+      "director": "Charles Brabin",
+      "actors": [
+        "Clark Gable",
+        "Ernest Torrence",
+        "Madge Evans"
+      ],
+      "genres": [
+        "Drama",
+        "Romance",
+        "Sport"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022426": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNTM0MTczY2QtZGFmMS00YTI5LTk0ZWItZmJhMTJmY2UyN2JkXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 50,
+      "director": "A.R. Harwood",
+      "actors": [
+        "James Alexander",
+        "William Green",
+        "Guy Hastings"
+      ],
+      "genres": [
+        "Thriller"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022466": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNzZlMWEzNDItZTk0My00OTdlLWE5OGEtMWRhYjYzYjhiNGY0XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 7.0,
+      "imdb_votes": 70,
+      "content_rating": null,
+      "plot": "Bimbo is a little boy and after resisting, heads off to school. The teacher is doing his best, but it is to little avail. Bimbo is a constant problem. At one point he goes into the hall and meets little dog eared, child Betty Boop. He tries to impress her. This one is relatively lightweight with very few creative moments.",
+      "runtime_min": 7,
+      "director": "Dave Fleischer, Grim Natwick",
+      "actors": [
+        "Bimbo",
+        "Billy Murray"
+      ],
+      "genres": [
+        "Animation",
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022500": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYWMxY2RmMWYtOWI0YS00ODVhLTgxM2ItZDBmNDczODZjYjY5XkEyXkFqcGdeQXVyMjUxODE0MDY@._V1_SX300.jpg",
+      "imdb_rating": 6.4,
+      "imdb_votes": 243,
+      "content_rating": "Passed",
+      "plot": "A contained cast of characters traveling aboard a transatlantic ocean liner are pushed to dangerous limits though monetary issues that threaten the lives of the people aboard.",
+      "runtime_min": 78,
+      "director": "William K. Howard",
+      "actors": [
+        "Edmund Lowe",
+        "Lois Moran",
+        "John Halliday"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022531": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNDY5YzNiYzctZjRmNC00ZmE3LTk4NDQtNDNlYTlmOWI3OGU2XkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.8,
+      "imdb_votes": 109,
+      "content_rating": "Passed",
+      "plot": "A mysterious master criminal known as The Voice plots with his gang to sabotage the Milesburg Oil Company, but the rightful heir has a secret army of her own to protect her rights.",
+      "runtime_min": 220,
+      "director": "Ford Beebe, B. Reeves Eason",
+      "actors": [
+        "Harry Carey",
+        "Edwina Booth",
+        "Rex"
+      ],
+      "genres": [
+        "Adventure",
+        "Western"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022566": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYjA4NWZkOGUtZWQxMi00MWExLWE3NWUtNDBhMjQ1ZDdkNDFmXkEyXkFqcGdeQXVyNDYzMDk2NDU@._V1_SX300.jpg",
+      "imdb_rating": 2.6,
+      "imdb_votes": 165,
+      "content_rating": null,
+      "plot": "A German reporter visits Hollywood and is escorted through the MGM Studio by a German nobleman, who is working there as an extra. They meet and speak to several actors, primarily Buster Keaton, John Gilbert, Joan Crawford and Heinrich George. Then they meet Adolphe Menjou, who rehearses a long scene in German. A final scene shows stars arriving at a film premiere, including Jean Harlow, Norma Shearer and Wallace Beery.",
+      "runtime_min": 82,
+      "director": "Frank Reicher",
+      "actors": [
+        "Paul Morgan",
+        "Buster Keaton",
+        "Ramon Novarro"
+      ],
+      "genres": [
+        "Comedy",
+        "Music"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0022970": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTQ4MGE1MTgtY2QyMS00MGVlLWJmNDctYTBmYzY3NDdjMDU1XkEyXkFqcGdeQXVyNzg5OTk2OA@@._V1_SX300.jpg",
+      "imdb_rating": 7.1,
+      "imdb_votes": 279,
+      "content_rating": null,
+      "plot": "Sympathetic portrayal of a soldier who inadvertently commits sabotage through his ineptitude on the battlefield.",
+      "runtime_min": 53,
+      "director": "Mikhail Kalatozov",
+      "actors": [
+        "Aleksandre Jaliashvili",
+        "Siko Palavandishvili",
+        "Akaki Khorava"
+      ],
+      "genres": [
+        "Drama",
+        "War"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0023196": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMmYwOThmZDktMDU5MC00OGE0LWE1YzEtMjNiYjY4MjExMmJjXkEyXkFqcGc@._V1_SX300.jpg",
+      "imdb_rating": 6.6,
+      "imdb_votes": 4026,
+      "content_rating": "Approved",
+      "plot": "During World War I, Mata Hari is a German spy, working in Paris. She has already seduced the Russian general Shubin, and has now set her eyes on lieutenant Rosanov, a young up-and-coming officer. In order to get her hand on secret documents in his possession, she spends a night with him. But the secret police is on to her, only waiting to get enough evidence to arrest her.",
+      "runtime_min": 89,
+      "director": "George Fitzmaurice",
+      "actors": [
+        "Greta Garbo",
+        "Ramon Novarro",
+        "Lionel Barrymore"
+      ],
+      "genres": [
+        "Crime",
+        "Drama",
+        "Romance"
+      ],
+      "critics": {
+        "rt": 50,
+        "mc": 73
+      },
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0023597": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNWMxNmQ3NDItOTllOS00NzgxLWI3MWItNTAzNmJjMjE5ZmMwXkEyXkFqcGdeQXVyMjI5NDczMjY@._V1_SX300.jpg",
+      "imdb_rating": 6.6,
+      "imdb_votes": 90,
+      "content_rating": null,
+      "plot": "In this surrealist entry, a fisherman deals with rebellious worms; a diver flirts with a Betty Boop-like mermaid who becomes Ethel Merman, singing the title song in live-action with a Bouncing Ball.",
+      "runtime_min": 9,
+      "director": "Dave Fleischer, Willard Bowsky",
+      "actors": [
+        "Ethel Merman",
+        "Mae Questel"
+      ],
+      "genres": [
+        "Animation",
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0130620": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZGEyYzg3MWQtMDFkYi00OTcxLTliZDYtNzI5NTkwMzNkN2ZkXkEyXkFqcGdeQXVyNzM0MDQ1Mw@@._V1_SX300.jpg",
+      "imdb_rating": 6.2,
+      "imdb_votes": 34,
+      "content_rating": null,
+      "plot": "Attending a reunion, two Australian ex-servicemen reminisce about their exploits in France during WW1.",
+      "runtime_min": 58,
+      "director": "F.W. Thring",
+      "actors": [
+        "Pat Hanna",
+        "George Moon",
+        "Edmund Warrington"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0139868": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMTA4MjAxY2EtZTAzNS00ZTU1LWE3N2YtODcyNDdiNmU0OGE5XkEyXkFqcGc@._V1_QL75_UY562_CR9,0,380,562_.jpg",
+      "imdb_rating": 6.5,
+      "imdb_votes": 308,
+      "content_rating": null,
+      "plot": "A story told with few words. We see a solitary man and a solitary woman, each alone with their thoughts. She is in the country, staring out a window. Nature is quiet, waiting for spring, trees are bare. He is in the city, walking from the docks, watching, somewhat aimless. She walks a country lane. Both are alone. She writes him a letter, offering an opportunity. Will he take it?",
+      "runtime_min": 22,
+      "director": "Herman G. Weinberg",
+      "actors": [
+        "Erna Bergman",
+        "Willy Hildebrand"
+      ],
+      "genres": [
+        "Short",
+        "Romance"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0151119": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 56,
+      "director": "G.B. Samuelson",
+      "actors": [
+        "Lilian Oldland",
+        "Malcolm Keen",
+        "Harold French"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0151491": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BMjcyNmE0MTYtNTMzMS00YTBhLThkZWMtYjg3OGVlYTY4NTdmXkEyXkFqcGdeQXVyNzA4ODc3ODU@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "On the road to his exotic outpost,a French lieutenant meets a young Russian lady who urges him not to see her again.Later, investigating a series of mysterious deaths, a Russian man he interviews imprisons him for digging too deep.",
+      "runtime_min": null,
+      "director": "André Hugon",
+      "actors": [
+        "Jean Toulout",
+        "Kaissa Robba",
+        "Jean Worms"
+      ],
+      "genres": [],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0164084": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 82,
+      "director": "Constantin J. David",
+      "actors": [
+        "Gustav Fröhlich",
+        "Renate Müller",
+        "Fritz Alberti",
+        "Kitty Berger"
+      ],
+      "genres": [
+        "Musical"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0164526": {
+      "poster_url": null,
+      "imdb_rating": 4.6,
+      "imdb_votes": 7,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 85,
+      "director": "George King",
+      "actors": [
+        "Stewart Rome",
+        "Marjorie Hume",
+        "Warwick Ward"
+      ],
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0166220": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNDQ3YWM4YjQtYjFiMi00MTAwLWIyNjktMDQ4MTk1YzkyOTVmXkEyXkFqcGdeQXVyMTcyODY2NDQ@._V1_SX300.jpg",
+      "imdb_rating": 6.8,
+      "imdb_votes": 85,
+      "content_rating": null,
+      "plot": "Paramount Pictures marked its 20th year in the business with this feature presentation of film clips, profiles of its then-current stars, and coming attractions.",
+      "runtime_min": 55,
+      "director": null,
+      "actors": [
+        "Groucho Marx",
+        "Harpo Marx",
+        "Chico Marx"
+      ],
+      "genres": [
+        "Documentary"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0182855": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYjRkMTZjNjItMDc2NC00ZWM1LThkODEtMzdhMjc2YTFlYmVhXkEyXkFqcGdeQXVyMDI3OTIzOA@@._V1_SX300.jpg",
+      "imdb_rating": 5.4,
+      "imdb_votes": 59,
+      "content_rating": null,
+      "plot": "A wealthy antique dealer, having started in the flea market in the past, settles his son there, an unrepentant nuke, to teach him how to work. There he meets a treasure: his future wife.",
+      "runtime_min": 48,
+      "director": "André Chotin",
+      "actors": [
+        "Madeleine Guitty",
+        "Suzette Comte",
+        "Marfa d'Hervilly"
+      ],
+      "genres": [
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0186930": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNGE2OTc3Y2QtMTBiNS00NmE3LTk5ZjAtNmVkNmU5ZDM3OTQ0XkEyXkFqcGdeQXVyMzg1ODEwNQ@@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 98,
+      "director": "André Berthomieu",
+      "actors": [
+        "Max Dearly",
+        "Danielle Darrieux",
+        "Gina Barbieri"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0258131": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BNWQ1YjRhZjItMzljNi00NmZlLWIyMmUtYTkxYjRmNjJiMWY3L2ltYWdlXkEyXkFqcGdeQXVyNTA2NDc4OA@@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "\"The fate of a beautiful woman\" tells a story of Erika Dankwarth that reflects herself in a multitude of men.",
+      "runtime_min": 70,
+      "director": "Conrad Wiene",
+      "actors": [
+        "Lil Dagover",
+        "Harry Frank",
+        "Otto Hartmann"
+      ],
+      "genres": [],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0258690": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BYzAyYTM5NDgtMTM5Zi00ZDM3LWE4MzYtNTBjYmVmMDk0Y2Q0XkEyXkFqcGdeQXVyNjk3MjI4NDg@._V1_SX300.jpg",
+      "imdb_rating": 5.3,
+      "imdb_votes": 20,
+      "content_rating": null,
+      "plot": "This comedy has a country bumpkin hero Gobardhan (Das) visiting his parents-in-law in Calcutta. Making a 'No Nuisance' sign for an address, he gets lost trying to find his friend Amal's (Baurah) room. His subsequent adventures take him to famous locations including Howrah Bridge, the Victoria Memorial and the Maidan. Gobardhan eventually finds his in-laws, feigns illness to prolong his stay, is beaten up when he tries to sneak into his wife's (Radharani) room and gets mistaken for a thief.",
+      "runtime_min": null,
+      "director": "Kalipada Das",
+      "actors": [
+        "Kalipada Das",
+        "Pravat Coomar",
+        "Sirapada Bhowmick"
+      ],
+      "genres": [],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0263361": {
+      "poster_url": null,
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": null,
+      "runtime_min": 69,
+      "director": "Fred Sauer",
+      "actors": [
+        "Gerda Maurus",
+        "Peter Voß",
+        "Harry Hardt"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt0406667": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZTM2MzI2NzYtY2QyNi00MDRjLTkxOTUtN2VmM2YxZTA5NDY2XkEyXkFqcGdeQXVyMjM5NDM1MTE@._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": "Passed",
+      "plot": "The millionaire Hernández smuggles weapons from the United States into Mexico. He does this because he is planning an uprising.",
+      "runtime_min": 63,
+      "director": "Alberto Mendez Bernal",
+      "actors": [
+        "Don Alvarado",
+        "Dorothy Sebastian",
+        "Ramón Pereda"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
+      "schema": 4
+    },
+    "tt12290278": {
+      "poster_url": "https://m.media-amazon.com/images/M/MV5BZGEyNDNlZDMtNzY0Ni00NmRkLTkxMGItZDcyNTBjOTM3Yjk0XkEyXkFqcGdeQXVyMTQ2MjUxMDU3._V1_SX300.jpg",
+      "imdb_rating": null,
+      "imdb_votes": null,
+      "content_rating": null,
+      "plot": "Buster Bear opens the cartoon by walking up to the would-be Looney Tunes sign, greeting the audience with \"Hi ya! Hello everybody!\" Before doing a little dance as congratulatory music plays.\n\nThe feature then opens to a cat drivin...",
+      "runtime_min": 7,
+      "director": "John R. McCrory",
+      "actors": [],
+      "genres": [
+        "Animation",
+        "Short",
+        "Comedy"
+      ],
+      "critics": null,
+      "fetched_at": "2027-01-02T09:14:37Z",
       "schema": 4
     }
   },
