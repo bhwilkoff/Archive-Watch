@@ -6,8 +6,8 @@ do, and how often. The columns are explained in the template's `docs/templates/S
 
 ## Home
 
-Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/HomeScreen.brs, roku/components/PosterTile.brs, roku/components/Theme.brs
-Views: view home, HomeScreen
+Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/HomeScreen.brs, roku/components/PosterTile.brs, roku/components/Theme.brs, ArchiveWatch/ArchiveWatch/Views/HomeView.swift, ArchiveWatch/ArchiveWatch/iOS/HomeView_iOS.swift, ArchiveWatch/ArchiveWatch/macOS/HomeView_macOS.swift, android/app/src/main/java/app/archivewatch/android/ui/screens/HomeScreen.kt, android/app/src/main/java/app/archivewatch/android/ui/tv/TvHomeScreen.kt
+Views: view home, HomeScreen, HomeView, TvHomeScreen
 From: open
 For: find a film for tonight
 
@@ -15,12 +15,12 @@ For: find a film for tonight
 | --- | --- | --- | --- | --- |
 | The lead film | someone with an evening free | be shown one good film | most visits | |
 | The shelves | someone who likes to look around | see what else is here | most visits | |
-| Browse by Category | someone in a mood | see films of one kind | many visits | |
+| Browse by Category | someone in a mood | get to the sort of thing they feel like | many visits | |
 
 ## Film
 
-Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/DetailScreen.brs, roku/components/PosterTile.brs, roku/components/Theme.brs
-Views: view item, DetailScreen
+Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/DetailScreen.brs, roku/components/PosterTile.brs, roku/components/Theme.brs, ArchiveWatch/ArchiveWatch/Views/DetailView.swift, ArchiveWatch/ArchiveWatch/iOS/DetailView_iOS.swift, ArchiveWatch/ArchiveWatch/macOS/DetailView_macOS.swift, android/app/src/main/java/app/archivewatch/android/ui/screens/DetailScreen.kt, android/app/src/main/java/app/archivewatch/android/ui/tv/TvDetailScreen.kt
+Views: view item, DetailScreen, DetailView, TvDetailScreen
 From: Home > an item
 For: decide on a film and watch it
 
@@ -30,19 +30,23 @@ For: decide on a film and watch it
 | The facts and synopsis | someone unsure | know what kind of film it is | most visits | |
 | Favorite, and Playlist | someone without time now | keep it for another evening | many visits | |
 | Share | someone who thought of a friend | send it to them | some visits | |
+| The cast | someone who knows a face | see what else that person was in | some visits | |
+| The studio's name | someone who liked this one | see what else the same people made | rarely | |
 | Version | someone whose copy looks bad | watch a better copy | rarely | |
 
 ## Find a title
 
-Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/SearchScreen.brs, roku/components/GridTile.brs, roku/components/Theme.brs
-Views: view search, SearchScreen
+Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/SearchScreen.brs, roku/components/GridTile.brs, roku/components/Theme.brs, ArchiveWatch/ArchiveWatch/Views/SearchView.swift, ArchiveWatch/ArchiveWatch/iOS/SearchView_iOS.swift, ArchiveWatch/ArchiveWatch/macOS/SearchView_macOS.swift, android/app/src/main/java/app/archivewatch/android/ui/screens/SearchScreen.kt, android/app/src/main/java/app/archivewatch/android/ui/tv/TvSearchScreen.kt
+Views: view search, SearchScreen, SearchView, TvSearchScreen
 From: Search
 For: find a film they have in mind
 
 | Element | Who | Came to | How often | Owner |
 | --- | --- | --- | --- | --- |
 | The field | someone with a name in mind | find that film or actor | most visits | |
-| Or browse | someone with only a kind or a decade in mind | see films like that | many visits | |
+| Or browse | someone with no name in mind | see something from the years their grandparents were young | many visits | |
+| Recent Searches | someone who looked for a film last week | get back to it without spelling it again | some visits | |
+| Surprise Me | someone who cannot think of anything | have it picked for them | rarely | |
 
 ## Series
 
@@ -59,8 +63,8 @@ For: pick an episode of an old show
 
 ## Channels
 
-Files: index.html, watch.js, watch.css, tv.css, tv.js, ArchiveWatch/ArchiveWatch/iOS/ChannelsView_iOS.swift
-Views: view channels, dialog arrangeDialog, ChannelsView
+Files: index.html, watch.js, watch.css, tv.css, tv.js, ArchiveWatch/ArchiveWatch/iOS/ChannelsView_iOS.swift, ArchiveWatch/ArchiveWatch/Views/ChannelsView.swift, ArchiveWatch/ArchiveWatch/macOS/ChannelsView_macOS.swift, android/app/src/main/java/app/archivewatch/android/ui/screens/ChannelsScreen.kt, roku/components/ChannelsScreen.brs
+Views: view channels, dialog arrangeDialog in watch.js, dialog createDialog in watch.js, dialog channelorder, dialog channelnew, ChannelsView, ChannelsScreen, ArrangeChannelsSheet, CreateChannelSheet, ChannelScheduleView
 From: Channels
 For: put something on without choosing, like television
 
@@ -68,13 +72,14 @@ For: put something on without choosing, like television
 | --- | --- | --- | --- | --- |
 | What is on now | someone who wants company | watch whatever is playing | most visits | |
 | Later today | someone planning | see what comes after | some visits | |
+| Arrange | someone who never watches the first ones | have their favorite stations first | rarely | |
 | Create Channel | someone with a taste | have a station of only what they like | rarely | |
 | Try Again | someone whose guide is old | get today instead of last week | rarely | |
 
 ## Watch Together
 
-Files: index.html, watch.js, js/together.js, watch.css, tv.js, tv.css, ArchiveWatch/ArchiveWatch/iOS/JoinRoomSheet_iOS.swift
-Views: view together, JoinRoomSheet_iOS
+Files: index.html, watch.js, js/together.js, watch.css, tv.js, tv.css, ArchiveWatch/ArchiveWatch/iOS/JoinRoomSheet_iOS.swift, ArchiveWatch/ArchiveWatch/Views/JoinRoomTV.swift, ArchiveWatch/ArchiveWatch/macOS/RootView_macOS.swift, android/app/src/main/java/app/archivewatch/android/ui/tv/TvJoinRoom.kt
+Views: view together, JoinRoomSheet_iOS, JoinRoomSheet, JoinRoomTV, TvJoinRoomScreen
 From: Join a Room
 For: join a friend who is already watching
 
@@ -97,16 +102,17 @@ For: change how the app behaves, or learn who made it
 
 ## Browse
 
-Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/BrowseScreen.brs, roku/components/GridTile.brs, roku/components/Theme.brs
-Views: view browse, BrowseScreen
+Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/BrowseScreen.brs, roku/components/GridTile.brs, roku/components/Theme.brs, ArchiveWatch/ArchiveWatch/Views/BrowseView.swift, ArchiveWatch/ArchiveWatch/iOS/BrowseView_iOS.swift, ArchiveWatch/ArchiveWatch/macOS/BrowseView_macOS.swift, android/app/src/main/java/app/archivewatch/android/ui/screens/BrowseScreen.kt, android/app/src/main/java/app/archivewatch/android/ui/tv/TvBrowseScreen.kt
+Views: view browse, BrowseScreen, BrowseView, TvBrowseScreen
 From: Browse
 For: look through everything the app holds
 
 | Element | Who | Came to | How often | Owner |
 | --- | --- | --- | --- | --- |
 | The posters | someone with no title in mind | find something that catches their eye | most visits | |
-| The filters | someone with a taste in mind | see only one kind or one decade | many visits | |
-| Collections | someone who wants a chosen set | see films that belong together | some visits | |
+| The filters | someone with a taste in mind | stop seeing everything they are not in the mood for | many visits | |
+| The order, such as Popular | someone facing thousands of posters | have the best ones come first | some visits | |
+| Collections | someone who would rather not sift | have somebody else do the sorting | some visits | |
 
 ## Cartoons
 
@@ -133,41 +139,66 @@ For: choose a set of films
 
 ## One collection
 
-Files: index.html, watch.js, watch.css, tv.js, tv.css, ArchiveWatch/ArchiveWatch/iOS/DiscoverSections_iOS.swift
-Views: view collection, FilteredGridView
+Files: index.html, watch.js, watch.css, tv.js, tv.css, ArchiveWatch/ArchiveWatch/iOS/DiscoverSections_iOS.swift, ArchiveWatch/ArchiveWatch/iOS/CollectionsView_iOS.swift, ArchiveWatch/ArchiveWatch/macOS/RootView_macOS.swift, android/app/src/main/java/app/archivewatch/android/ui/screens/ExploreScreens.kt, android/app/src/main/java/app/archivewatch/android/ui/screens/DiscoverScreens.kt
+Views: view collection, FilteredGridView, CollectionGridView, CollectionGridScreen, FilteredGridScreen, PersonScreen
 From: Browse > Collections > an item
 For: watch from one set of films
 
 | Element | Who | Came to | How often | Owner |
 | --- | --- | --- | --- | --- |
 | The posters | someone who chose the set | pick one film from it | most visits | |
-| The filters | someone facing a long set | narrow it by kind or decade | some visits | |
+| The filters | someone facing a long set | cut it down to what suits tonight | some visits | |
+| The order, such as Popular | someone facing a long set | have the best ones come first | some visits | |
 | Collections | someone who chose wrong | go back to the other sets | some visits | |
 
 ## Library
 
-Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/LibraryScreen.brs, roku/components/PosterTile.brs, roku/components/Theme.brs
-Views: view library, view playlist, LibraryScreen
+Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/LibraryScreen.brs, roku/components/PosterTile.brs, roku/components/Theme.brs, ArchiveWatch/ArchiveWatch/Views/FavoritesView.swift, ArchiveWatch/ArchiveWatch/iOS/LibraryView_iOS.swift, ArchiveWatch/ArchiveWatch/macOS/LibraryView_macOS.swift, android/app/src/main/java/app/archivewatch/android/ui/screens/LibraryScreen.kt, android/app/src/main/java/app/archivewatch/android/ui/tv/TvLibraryScreen.kt
+Views: view library, LibraryScreen, LibraryView, TvLibraryScreen, FavoritesView
 From: Library
 For: return to films they kept
 
+| Element | Who | Came to | How often | On | Owner |
+| --- | --- | --- | --- | --- | --- |
+| Continue Watching | someone who stopped partway | finish that film | most visits | | |
+| Favorites | someone who saved a film | watch it now | many visits | | |
+| Playlists | someone who made a list | spend an evening on films they lined up | some visits | | |
+| History | someone who forgot a title | find the one they saw last month | some visits | | |
+| Downloads | someone on a train | watch without a connection | some visits | iPhone, iPad, Mac | |
+| Clips | someone who cut a scene out | post it somewhere | rarely | iPhone, iPad, Android | |
+| Join a Room | someone invited by a friend | watch along with them | rarely | | |
+| Preferences | someone bothered by what plays | change how the app behaves | rarely | web | |
+
+## Playlist
+
+Files: index.html, watch.js, watch.css, tv.js, tv.css, ArchiveWatch/ArchiveWatch/Views/PlaylistViews.swift, ArchiveWatch/ArchiveWatch/iOS/PlaylistDetailView_iOS.swift, android/app/src/main/java/app/archivewatch/android/ui/screens/DiscoverScreens.kt
+Views: view playlist, PlaylistDetailView, PlaylistScreen
+From: Library > an item
+For: watch a list they made
+
 | Element | Who | Came to | How often | Owner |
 | --- | --- | --- | --- | --- |
-| Continue Watching | someone who stopped partway | finish that film | most visits | |
-| Favorites | someone who saved a film | watch it now | many visits | |
-| Playlists | someone who made a list | play it | some visits | |
-| Join a Room | someone invited by a friend | watch along with them | rarely | |
-| Preferences | someone bothered by what plays | change how the app behaves | rarely | |
+| Play | someone settling in | have them run one after another | most visits | |
+| The posters | someone who wants one of them | watch only that one | many visits | |
+| Shuffle | someone who knows the list by heart | not know what comes next | some visits | |
+| Edit | someone whose taste moved on | take one out, or put one first | some visits | |
+| The order, such as My Order | someone with a long list | have the oldest film come first | rarely | |
+| Rename | someone who misspelled it | put the right words on top | rarely | |
+| Share | someone who thought of a friend | send the list to them | rarely | |
+| Delete | someone done with it | be rid of it | rarely | |
 
 ## Shared playlist
 
-Files: index.html, watch.js, watch.css, tv.js, tv.css, ArchiveWatch/ArchiveWatch/Views/SharedListView.swift, android/app/src/main/java/app/archivewatch/android/ui/tv/TvSharedListScreen.kt
-Views: view list, SharedListView, TvSharedListScreen
+Files: index.html, watch.js, watch.css, tv.js, tv.css, ArchiveWatch/ArchiveWatch/Views/SharedListView.swift, android/app/src/main/java/app/archivewatch/android/ui/tv/TvSharedListScreen.kt, android/app/src/main/java/app/archivewatch/android/ui/screens/SharedListScreen.kt
+Views: view list, SharedListView, SharedListScreen, TvSharedListScreen
 From: open
 For: see the films a friend sent
 
 | Element | Who | Came to | How often | Owner |
 | --- | --- | --- | --- | --- |
+| Play | someone a friend sent this to | watch what the friend chose | most visits | |
+| The posters | someone unsure | see what is on it before starting | most visits | |
+| Add to my library | someone who wants it next week too | not have to find the message again | some visits | |
 | The message | someone whose link is broken | learn why nothing is listed | rarely | |
 
 ## Film not found
@@ -195,20 +226,22 @@ For: watch in another player
 
 ## Surprise
 
-Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/SurpriseScreen.brs, roku/components/ActionTile.brs, roku/components/Theme.brs
-Views: view surprise, SurpriseScreen
+Files: index.html, watch.js, watch.css, tv.js, tv.css, roku/components/SurpriseScreen.brs, roku/components/ActionTile.brs, roku/components/Theme.brs, ArchiveWatch/ArchiveWatch/Views/SurpriseView.swift, ArchiveWatch/ArchiveWatch/iOS/SurpriseView_iOS.swift, ArchiveWatch/ArchiveWatch/macOS/Discover_macOS.swift, android/app/src/main/java/app/archivewatch/android/ui/screens/DiscoverScreens.kt, android/app/src/main/java/app/archivewatch/android/ui/tv/TvSurpriseScreen.kt
+Views: view surprise, SurpriseScreen, SurpriseView, TvSurpriseScreen
 From: Surprise
 For: be handed something to watch
 
-| Element | Who | Came to | How often | Owner |
-| --- | --- | --- | --- | --- |
-| The posters | someone tired of choosing | take one of a few films | most visits | |
-| Re-roll | someone who likes none of them | get a different few | many visits | |
-| Party Play | a host with guests | have films run without choosing | some visits | |
-| Cartoon Mode | a parent filling an evening | put cartoons on | some visits | |
-| Public Domain Day | someone curious about old films | see what became free this year | rarely | |
+| Element | Who | Came to | How often | On | Owner |
+| --- | --- | --- | --- | --- | --- |
+| The posters | someone tired of choosing | take one of a few films | most visits | | |
+| Re-roll | someone who likes none of them | get a different few | many visits | | |
+| Party Play | a host with guests | have films run without choosing | some visits | web, Mac, TV | |
+| Cartoon Mode | a parent cooking dinner | keep a small child happy for an hour | some visits | | |
+| Cover Art Wall | someone with friends over | have something handsome to look at while people talk | rarely | TV | |
+| Public Domain Day | someone curious about old films | learn why people talk about it every January | rarely | | |
 
-On Roku there are no posters and no Re-roll: each button, such as Random Film, opens one film.
+Until step 4 of docs/DESIGN-PASS-2027-01.md is built, Roku, iPhone, iPad, Apple TV, and Mac have no posters and no Re-roll
+here: each tile, such as Random Film, opens one film unseen.
 
 ## Suggest and curate
 
@@ -285,13 +318,14 @@ For: narrow the films to a kind they want
 
 ## Subtitles
 
-Files: android/app/src/main/java/app/archivewatch/android/ui/screens/DetailScreen.kt, android/app/src/main/java/app/archivewatch/android/ui/Sheet.kt
-Views: GetSubtitlesSheet
+Files: android/app/src/main/java/app/archivewatch/android/ui/screens/DetailScreen.kt, android/app/src/main/java/app/archivewatch/android/ui/Sheet.kt, ArchiveWatch/ArchiveWatch/Views/GetSubtitlesView.swift
+Views: GetSubtitlesSheet, GetSubtitlesView
 From: an item > Subtitles
 For: get subtitles for a film that has none
 
 | Element | Who | Came to | How often | Owner |
 | --- | --- | --- | --- | --- |
+| Captions, such as Automatic | someone watching beside a sleeper | read along tonight | some visits | |
 | Search, or how to connect an account | someone who cannot follow the sound | read what is said | rarely | |
 
 ## Android TV filters
@@ -304,3 +338,54 @@ For: narrow the films with the remote
 | Element | Who | Came to | How often | Owner |
 | --- | --- | --- | --- | --- |
 | The filters | someone in a mood, on the couch | see only films like that | most visits | |
+
+## Choose Version
+
+Files: watch.js, index.html, watch.css, tv.css, ArchiveWatch/ArchiveWatch/Views/VersionPickerView.swift, android/app/src/main/java/app/archivewatch/android/ui/screens/DetailScreen.kt
+Views: dialog versionmenu, dialog versionMenu in watch.js, VersionPickerView, VersionSheet
+From: Browse > an item > Version
+For: watch a better upload of the same film
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| The versions | someone whose picture is blurred, or stops | see the same film look better | most visits | |
+| Default Version | someone whose choice was worse | have it as it was | some visits | |
+
+## Clip Studio
+
+Files: android/app/src/main/java/app/archivewatch/android/ui/screens/ClipStudioScreen.kt, ArchiveWatch/ArchiveWatch/iOS/ClipStudioView_iOS.swift
+Views: ClipStudioScreen, ClipStudioView
+From: Browse > an item > Clip Studio
+For: cut a short piece out of a film to post
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| The timeline, with Set Start and Set End | someone who loved one moment | keep only that moment | every visit | |
+| Create Clip | someone with the moment marked | have it ready to post | every visit | |
+| Shape, such as 9:16 | someone posting to a phone app | have it fill a phone | many visits | |
+| Caption | someone with a joke to add | put their own words on it | some visits | |
+
+## Settings
+
+Files: ArchiveWatch/ArchiveWatch/Views/SettingsView.swift, ArchiveWatch/ArchiveWatch/iOS/SettingsView_iOS.swift, ArchiveWatch/ArchiveWatch/macOS/SettingsView_macOS.swift, android/app/src/main/java/app/archivewatch/android/ui/screens/SettingsScreen.kt
+Views: SettingsView, SettingsScreen
+From: Settings
+For: change how the app behaves
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| How films play, such as Autoplay next | someone startled by what came on after a film | stop it doing that | some visits | |
+| Sign in | someone with a second device | see the same saved films on both | some visits | |
+| What is shown, such as Classic TV | someone who never watches one sort of thing | stop seeing it | rarely | |
+| Caption Diagnostics | someone whose captions never appear | send the maker something useful | rarely | |
+
+## Catalog did not load
+
+Files: ArchiveWatch/ArchiveWatch/ContentView.swift
+Views: LoadErrorView
+From: open
+For: get to the films after something went wrong
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| Try Again | someone whose films did not appear | have it look once more | most visits | |
