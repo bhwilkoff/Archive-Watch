@@ -3253,7 +3253,7 @@
         // Posters before stills: the other sources hold wide pictures too.
         const sheet = r => /image\.tmdb\.org|media-amazon\.com|fanart\.tv/.test(r[4]) ? 0 : 1;
         const three = (Data.collections[m.id] || []).map(id => Data.byID.get(id))
-          .filter(r => r && Data.isPro(r) && r[4]).sort((a, b) => sheet(a) - sheet(b)).slice(0, 3);
+          .filter(r => r && Data.isPro(r) && Data.rec(r) && r[4]).sort((a, b) => sheet(a) - sheet(b)).slice(0, 3);
         for (const row of three) {
           const img = document.createElement('img');
           img.alt = ''; img.loading = 'lazy';

@@ -13,11 +13,14 @@ Pins, on a fixture:
   * every pipeline surface skips a flagged film: Home shelves, More Like This,
     channel pools, the index hero flag, social;
   * Search still finds it (the FTS query carries no such gate);
+  * no platform's collection card picks one as a face;
   * CONTROL: the same film without the flag is back on every surface, so the
     flag — not something else about the fixture — is what removes it.
 """
 import collections
+import json
 import os
+import re
 import sqlite3
 import sys
 
@@ -130,6 +133,45 @@ found = {r[0] for r in db.execute(
     "WHERE items_fts MATCH ?", ('"jud"*',))}
 check("a Home query with the gate skips it", "jud" not in home and "control" in home)
 check("Search still finds it", "jud" in found)
+
+# --- Collection card faces: three films CHOSEN to stand for a collection --------
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+
+
+def block(path, start, end):
+    """The source of one picker, from its first line to the line that ends it."""
+    src = open(os.path.join(ROOT, path), encoding="utf-8").read()
+    at = src.find(start)
+    stop = src.find(end, at + len(start)) if at >= 0 else -1
+    return src[at:stop] if stop >= 0 else ""
+
+
+for name, path, start, end, gate in [
+    ("Apple", "ArchiveWatch/ArchiveWatch/Store/CatalogDB.swift",
+     "func collectionPosters(", "func randomPlayable(", r"\(noRecAnd)"),
+    ("Android", "android/app/src/main/java/app/archivewatch/android/data/CatalogDatabase.kt",
+     "suspend fun collectionPosters(", "suspend fun byKeyword(", "$noRecAnd"),
+    ("web", "watch.js", "const three = ", "for (const row of three)", "Data.rec(r)"),
+    ("Roku", "roku/components/CatalogService.brs",
+     "sub buildCollectionCards()", "end sub", "not noRec(r)"),
+]:
+    check(f"{name}: a collection card never picks a flagged film", gate in block(path, start, end))
+
+# The website's picking rule over the published index: pro art, a poster,
+# posters before stills, three. Rows: 4 poster, 5 pro, 18 noRecommend.
+with open(os.path.join(ROOT, "catalog-index.json"), encoding="utf-8") as f:
+    index = json.load(f)
+rows = {r[0]: r for r in index["items"]}
+gated = "Data.rec(r)" in block("watch.js", "const three = ", "for (const row of three)")
+sheet = re.compile(r"image\.tmdb\.org|media-amazon\.com|fanart\.tv")
+faces = []
+for ids in index["collections"].values():
+    pro = [rows[i] for i in ids if i in rows and rows[i][5] == 1 and rows[i][4]
+           and not (gated and rows[i][18] == 1)]
+    faces += sorted(pro, key=lambda r: 0 if sheet.search(r[4]) else 1)[:3]
+bad = [r[0] for r in faces if r[18] == 1]
+check("the index has collections with faces to check", len(faces) > 30)
+check(f"no flagged film fronts a collection on the website ({len(bad)} found)", not bad)
 
 print(f"\n{'PASS' if not FAILS else 'FAIL'}: {len(FAILS)} failure(s)")
 sys.exit(1 if FAILS else 0)

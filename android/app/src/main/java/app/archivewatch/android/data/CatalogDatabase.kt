@@ -659,7 +659,7 @@ class CatalogDatabase private constructor(
         queryRaw(
             """SELECT i.posterURL FROM item_collections c
                JOIN items i ON i.archiveID = c.archiveID
-               WHERE c.collection = ? AND COALESCE(i.posterURL, '') <> ''$adultAnd$typeAnd
+               WHERE c.collection = ? AND COALESCE(i.posterURL, '') <> ''$adultAnd$typeAnd$noRecAnd
                ORDER BY COALESCE(i.hasRealArtwork, COALESCE(i.artworkSource, '') <> 'archive') DESC,
                  i.popularityScore DESC
                LIMIT $limit""",

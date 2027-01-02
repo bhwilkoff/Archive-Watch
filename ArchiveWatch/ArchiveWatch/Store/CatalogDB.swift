@@ -1335,7 +1335,7 @@ final class CatalogDB {
     func collectionPosters(_ collection: String, limit: Int = 3) -> [URL] {
         rawColumn("""
             SELECT i.posterURL FROM item_collections c JOIN items i USING(archiveID)
-            WHERE c.collection = ? AND COALESCE(i.posterURL, '') <> '' \(adultAnd) \(typeAnd)
+            WHERE c.collection = ? AND COALESCE(i.posterURL, '') <> '' \(adultAnd) \(typeAnd) \(noRecAnd)
             ORDER BY COALESCE(i.hasRealArtwork, COALESCE(i.artworkSource, '') <> 'archive') DESC,
               i.popularityScore DESC
             LIMIT \(limit)

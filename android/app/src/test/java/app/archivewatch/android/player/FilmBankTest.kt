@@ -5,7 +5,7 @@ import java.io.IOException
 import java.io.InterruptedIOException
 import java.nio.file.Files
 import java.util.concurrent.CompletableFuture
-import java.util.concurrent.Future
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.concurrent.thread
 import okhttp3.OkHttpClient
@@ -90,22 +90,21 @@ class FilmBankTest {
     }
 
     /**
-     * The report: fine for a while, then a stop every 15 seconds, at 360p too. The film needs 2 MB/s;
-     * archive.org gives 40 for the first 9 MB, then 1. Holding what a stick's memory
-     * holds, the picture stops again and again. With the film ahead on storage it does not.
+     * The report: fine for a while, then a stop every 15 seconds, at 360p too. archive.org is fast for the
+     * first 9 MB and then slow, and a stick's memory holds 2 MB. With the film ahead on storage, the slow
+     * stretch is not seen. No clock: the slow stretch here gives nothing at all until the test lets it, so
+     * a busy computer cannot change the answer (a count of stops in seven real seconds did).
      */
     @Test(timeout = 60_000) fun `a long slow stretch is not seen by the viewer`() {
-        val slow = { at: Long -> if (at < 9 * MB) 40 * MB else MB }
-        val length = 14 * MB
-        // Side by side: each plays seven seconds of film.
-        fun stops(source: (FakeArchive) -> ((ByteArray) -> Int)): Future<Int> {
-            val a = FakeArchive(length, speed = slow).also { synchronized(open) { open += it } }
-            return CompletableFuture.supplyAsync { Viewer(rate = 2 * MB, memory = 2 * MB, length, source(a)).watch() }
-        }
-        val before = stops { a -> http(a.url, OkHttpClient()).let { it.open(0); { buf -> it.read(buf, 0, buf.size) } } }
-        val now = stops { a -> Load(bank(a)).let { { buf -> it.read(buf) } } }
-        assertTrue("memory alone should have stopped, or this shows nothing: ${before.get()}", before.get() >= 2)
-        assertEquals(0, now.get())
+        val fast = 9 * MB
+        val slow = CountDownLatch(1).also { open += AutoCloseable { it.countDown() } }
+        val a = archive(FakeArchive(14 * MB, speed = { at -> if (at >= fast) slow.await(); Long.MAX_VALUE }))
+        val b = bank(a, silenceMs = 30_000)
+        b.open(0)
+        waitFor { b.ahead >= fast }             // taken while it was fast, with nothing watched yet
+        assertArrayEquals(FakeArchive.film(0, fast.toInt()), take(b, 0, fast.toInt()))
+        slow.countDown()
+        assertArrayEquals(FakeArchive.film(fast, (a.length - fast).toInt()), take(b, fast, (a.length - fast).toInt()))
     }
 
     /** archive.org drops a connection nobody reads. The bank hangs up instead, so it never meets one. */
@@ -237,39 +236,6 @@ class FilmBankTest {
     }
 
     private fun waitFor(what: () -> Boolean) { while (!what()) Thread.sleep(5) }
-
-    /** Plays [rate] bytes a second out of [memory], as ExoPlayer does, and counts the stops. */
-    private class Viewer(val rate: Long, val memory: Long, val length: Long, val source: (ByteArray) -> Int) {
-        private val loaded = AtomicLong()
-        private val played = AtomicLong()
-
-        fun watch(): Int {
-            thread(isDaemon = true) {
-                val buf = ByteArray(64 * 1024)
-                while (true) {
-                    while (loaded.get() - played.get() > memory) Thread.sleep(2)
-                    val n = source(buf)
-                    if (n < 0) break
-                    loaded.addAndGet(n.toLong())
-                }
-            }
-            var stops = 0
-            var playing = false
-            var began = false
-            var last = System.nanoTime()
-            while (played.get() < length) {
-                Thread.sleep(5)
-                val now = System.nanoTime()
-                val step = rate * (now - last) / 1_000_000_000
-                last = now
-                val ready = loaded.get() - played.get()
-                if (!playing) { if (ready >= rate / 4 || loaded.get() >= length) { playing = true; began = true }; continue }
-                if (ready < step && loaded.get() < length) { playing = false; if (began) stops++; continue }
-                played.addAndGet(minOf(step, ready))
-            }
-            return stops
-        }
-    }
 
     private companion object { const val MB = FilmBank.MB }
 }

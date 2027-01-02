@@ -485,7 +485,8 @@ sub buildCollectionCards()
                 r = found[aid]
                 if r <> invalid
                     n = n + 1
-                    if r[4] <> invalid and fmt(r[4]) <> ""
+                    ' Decision 149: a card's faces are CHOSEN; the film still counts.
+                    if r[4] <> invalid and fmt(r[4]) <> "" and not noRec(r)
                         if r[5] = 1 and pro.Count() < 3 then pro.Push(fmt(r[4]))
                         if anyArt.Count() < 3 then anyArt.Push(fmt(r[4]))
                     end if

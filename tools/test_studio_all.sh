@@ -787,44 +787,32 @@ done
 # is not a pass — so the count is read out of the XML, never from "BUILD
 # SUCCESSFUL".
 printf '\n=== Kotlin studio suites\n'
-if python3 tools/devlease.py build -- ./android/gradlew -p android :app:testGoogleDebugUnitTest --rerun-tasks -q > "$SCRATCH/kotlin.log" 2>&1; then
-  COUNTS="$SCRATCH/kotlin-counts"
-  rm -f "$COUNTS"
-  python3 - "$REPO/android/app/build/test-results/testGoogleDebugUnitTest" "$COUNTS" <<'KPY'
-import sys, glob, xml.etree.ElementTree as ET
-p = s = f = 0
-for path in glob.glob(sys.argv[1] + "/*.xml"):
-    r = ET.parse(path).getroot()
-    for tc in r.findall('testcase'):
-        if tc.find('skipped') is not None:
-            s += 1
-            print("   SKIPPED", (tc.get('classname') or '').split('.')[-1] + "." + (tc.get('name') or ''))
-        elif tc.find('failure') is not None or tc.find('error') is not None:
-            f += 1
-            print("   FAIL", tc.get('name'))
-        else:
-            p += 1
-print("   kotlin: pass=%d skip=%d fail=%d" % (p, s, f))
-open(sys.argv[2], "w").write("%d %d %d\n" % (p, s, f))
-KPY
-  # A row reading PASS over pass=0 is the false green this script exists to
-  # prevent, and the first version printed exactly that: the counts file was
-  # written one directory above where it was read, so 46 Kotlin cases were
-  # missing from the totals as well.
-  if [ -s "$COUNTS" ]; then read -r KP KS KF < "$COUNTS"; else KP=0; KS=0; KF=0; fi
-  if [ "$KP" = "0" ] && [ "$KS" = "0" ] && [ "$KF" = "0" ]; then
-    row "Kotlin suites" FAIL "no results parsed - counts unavailable"
-    FAIL=$((FAIL+1))
-  else
-    PASS=$((PASS+KP)); SKIP=$((SKIP+KS)); FAIL=$((FAIL+KF))
-    if [ "$KF" -gt 0 ]; then KR=FAIL; else KR=PASS; fi
-    row "Kotlin suites" "$KR" "pass=$KP skip=$KS fail=$KF"
-  fi
-else
-  # The log is gone with the runner, so what failed is said here.
-  echo "   gradle failed (see $SCRATCH/kotlin.log)"
+KRESULTS="$REPO/android/app/build/test-results/testGoogleDebugUnitTest"
+COUNTS="$SCRATCH/kotlin-counts"
+# An earlier run's XML would answer for a build that never reached the tests.
+rm -rf "$KRESULTS" "$COUNTS"
+GRADLE=0
+python3 tools/devlease.py build -- ./android/gradlew -p android :app:testGoogleDebugUnitTest --rerun-tasks -q > "$SCRATCH/kotlin.log" 2>&1 || GRADLE=$?
+# Read on a failure too: the report and the log are gone with the runner, so
+# the failing case and its message are said here or nowhere.
+python3 tools/kotlin_results.py "$KRESULTS" "$COUNTS"
+if [ -s "$COUNTS" ]; then read -r KP KS KF < "$COUNTS"; else KP=0; KS=0; KF=0; fi
+PASS=$((PASS+KP)); SKIP=$((SKIP+KS)); FAIL=$((FAIL+KF))
+# A row reading PASS over pass=0 is the false green this script exists to
+# prevent, and the first version printed exactly that: the counts file was
+# written one directory above where it was read, so 46 Kotlin cases were
+# missing from the totals as well.
+if [ "$KF" -gt 0 ]; then
+  row "Kotlin suites" FAIL "pass=$KP skip=$KS fail=$KF"
+elif [ "$GRADLE" -ne 0 ]; then
+  echo "   gradle failed with no failing case (see $SCRATCH/kotlin.log)"
   grep -E "FAILED|Error|Exception|error:|What went wrong" -A2 "$SCRATCH/kotlin.log" | head -60
   row "Kotlin suites" FAIL "gradle failed"; FAIL=$((FAIL+1))
+elif [ "$KP" = "0" ] && [ "$KS" = "0" ]; then
+  row "Kotlin suites" FAIL "no results parsed - counts unavailable"
+  FAIL=$((FAIL+1))
+else
+  row "Kotlin suites" PASS "pass=$KP skip=$KS fail=$KF"
 fi
 
 # ---- the soak runs LAST, after everything that needs the shared server.
