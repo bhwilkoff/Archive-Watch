@@ -22,7 +22,7 @@ Each step is one pull request. Steps 1 to 6 are the ones a person would notice m
 
 | Step | What a person gets | Platforms | Size |
 | --- | --- | --- | --- |
-| 1 | Seven things that are broken now | web, TV web, Android, Android TV, Apple TV | small |
+| 1 | Eight things that are broken now | web, TV web, Android, Android TV, Apple TV | small |
 | 2 | Search offers a way in before anyone types, and remembers | all | medium |
 | 3 | A collection, category, or person opens like Browse: everything in it, counted, sorted, filtered | iPhone, iPad, Mac, Android | medium |
 | 4 | Surprise Me shows films, not colored tiles | iPhone, iPad, Apple TV, Mac, Roku | medium |
@@ -42,7 +42,7 @@ Each step is one pull request. Steps 1 to 6 are the ones a person would notice m
 
 Section: Film; Choose Version; One collection; Subtitles; Watch Together; Catalog did not load.
 Skills: `app-platforms:web-platform-patterns`, `app-tv:smarttv-web-app`, `app-platforms:android-production-gotchas`,
-`app-tv:tvos-platform-patterns`, `app-method:universal-feature-states`.
+`app-tv:tvos-platform-patterns`, `app-method:universal-feature-states`, `app-method:mobile-first-density-design`.
 
 **1a. The web film page slides sideways when a menu opens.** On a phone the page moves 15 px; on a TV it moves 65 px and
 cuts the left of the poster, "Arthur Lubin", and "DIRECTOR" (pictures: `dialog-versionMenu-in-watch-js.tv-web`,
@@ -89,6 +89,15 @@ Settings first" and offers no way there. `PlayerScreen.kt:1484` says "Use Get Su
 - Do: the same fields as the web dialog (Plays, Type, Decade, Name), a visible field shape, and Create inside the safe
   area. Create stays off until a playlist or one filter is chosen.
 - Check: as 1f, for `CreateChannelSheet.apple-tv`.
+
+**1h. Android's Clip Studio hides its own controls.** The picture is as tall as 9:16 at full width, so on a phone the
+timeline is cut off at the bottom edge, and Set Start, Set End, and the button that makes the clip are below it
+(`ClipStudioScreen.android-phone`). Section: Clip Studio. Rule: ANDROID-DESIGN §4.8, "Clip Studio is the Create surface".
+- Do: in `CaptionedPreview` (`ClipStudioScreen.kt`, about line 648) cap the height at 45 percent of the window and center
+  the preview, keeping its shape, so the caption still sits where it will be burned in. The create button leaves the
+  scrolling column and stays at the bottom, above the system bar.
+- Check: a Compose test at 411 by 891 dp, with 9:16 chosen, asserts that the timeline, Set Start, and the create button
+  are all fully inside the window before any scroll. It fails on today's code.
 
 ## Step 2. Search offers a way in before anyone types
 
@@ -188,7 +197,7 @@ ROKU-DESIGN §14.6 already says random picks "require professional art". tvOS-DE
 **Behavior.**
 - The posters come first on the page. One row of neutral pills stands above them, for the places people use some evenings:
   Cartoon Mode, and, where the platform has them, Party Play and Cover Art Wall. Public Domain Day is used rarely, so its
-  pill goes under the posters. Readers of the Roku and iPhone pages found it above the main thing, which is a finding.
+  pill goes under the posters. The Mac's Screensaver tile becomes a pill too. Readers of the Roku and iPhone pages found it above the main thing, which is a finding.
 - Nine to twelve posters in the app's own grid. Under each, its title, then "Animation · 1936". Random TV Series gives a
   show. A kind hidden in Settings is not dealt. Nothing on the no-recommend list is dealt.
 - Re-roll is the page's one orange button. It deals all of them again; none repeats from the deal before. On television
@@ -394,7 +403,8 @@ Section: Home; Film; Series; Browse. Skills: `app-platforms:web-platform-pattern
   26 px in). Let the wide picture reach the edges of the glass: TV-DESIGN §4.2, "Full-bleed artwork may, and must be
   designed to be cropped". Browse's two rows of pills run off the right; use the filter sheet, and name Sort and Year. A
   show's page shows one episode before the fold; show three. The film page's cast names stop at the bottom edge.
-- **The share menu** has no title. Give it the film's. "Add to playlist" and "New playlist…" follow NAMES.
+- **The share menu** has no title. Give it the film's. "Add to playlist" and "New playlist…" follow NAMES. The Playlist
+  button's symbol is an empty box in the pictures, as the player's is: use a drawn icon.
 
 **Checks.** `tools/test_search_facets.mjs` style tests read `watch.js`: the hero has a button that plays; a show can be
 a favorite and the key is `series:`; Browse's rating order equals the apps' (`votes >= 1000`). Screens again at 375, 1440,
@@ -440,6 +450,8 @@ commands, the Oxford comma". Global rule: "Only essential information goes on sc
 - Oxford comma: "films, series, and live channels" and "Posters, Plots, and Series" (`index.html:440` on); "Android,
   Google TV, Fire TV, Roku, and the web" on the four policy pages; "title, cast, or director".
 - "3 titles." loses its period (the shared playlist, in `watch.js` and `Views/SharedListView.swift`).
+- The website's room code page is titled Watch Together, and the button that opens it says Join a Room. Title it **Join a
+  Room** (NAMES, "Films with other people").
 - One name each: **Surprise Me** (not Surprise) as a title, **More Like This**, **Create Channel**.
 - Impact is "111 min" on the web and "110 min" in the apps: round the seconds the same way, in the pipeline.
 - The Public Domain Day sentence ("The Class of 1931 — works that entered") is shared by every platform and tested.
@@ -513,7 +525,7 @@ Goals that gave the answer away are reworded. Goals that readers failed are unch
 
 ## Every screen
 
-213 rows. 49 pass my eye, 99 have a finding, and 65 wait, mostly for a first picture. My eye is not the
+213 rows. 48 pass my eye, 100 have a finding, and 62 wait, mostly for a first picture. My eye is not the
 fleet's pass: all 552 pairs are still open. A number in parentheses is the step. Paths leave out
 `ArchiveWatch/ArchiveWatch/` and Android's package folders. Where a screen was seen on some devices only, the verdict is
 for those.
@@ -524,7 +536,7 @@ for those.
 | AddToPlaylistSheet, Apple TV | Views/DetailView.swift | AddToPlaylistSheet.apple-tv.jpg | Finding: new list stands above the lists they have; orange while off (11) |
 | AddToPlaylistSheet, iPhone | iOS/DetailView_iOS.swift | AddToPlaylistSheet.iphone.jpg | Finding: new list stands above the lists they have (11) |
 | AddToPlaylistSheet, Mac | macOS/DetailView_macOS.swift | not seen | Later: no Mac pictures until #119 |
-| AppRoot, Android | ui/AppRoot.kt | AppRoot.android-phone.jpg | Finding: sideways, the bottom bar takes a quarter of the height (13) |
+| AppRoot, Android | ui/AppRoot.kt | AppRoot.android-phone.jpg | Pass: upright; its bottom bar sideways is under SettingsScreen |
 | AppSheet, Android | ui/Sheet.kt | AppSheet.android-phone.jpg | Pass |
 | ArrangeChannelsSheet, iPhone | iOS/ChannelsView_iOS.swift | ArrangeChannelsSheet.iphone.jpg | Finding: a hare for Western Trail; symbols overflow tiles (5) |
 | ArrangeChannelsSheet, Mac | macOS/ChannelsView_macOS.swift | not seen | Later: no Mac pictures until #119 |
@@ -548,7 +560,7 @@ for those.
 | ChannelsView, iPhone | iOS/RootView_iOS.swift | ChannelsView.iphone.jpg, ChannelsView.iphone-sideways.jpg | Finding: no pictures; two channels to a sideways screen (5, 13) |
 | ChannelsView, Mac | macOS/ChannelsView_macOS.swift | not seen | Later: no Mac pictures until #119 |
 | ClipBrowserSheet, Mac | macOS/CreationStudio/EditorScene_macOS.swift | not seen | Later: no Mac pictures until #119 |
-| ClipStudioScreen, Android | ui/screens/ClipStudioScreen.kt | ClipStudioScreen.android-phone.jpg | Pass: the opening frame is black in this film |
+| ClipStudioScreen, Android | ui/screens/ClipStudioScreen.kt | ClipStudioScreen.android-phone.jpg | Finding: timeline cut off, its buttons below the screen (1h) |
 | ClipStudioView, iPhone | iOS/DetailView_iOS.swift | ClipStudioView.iphone.jpg | Pass |
 | CollectionCardsScreen, Roku | roku/components/CollectionCardsScreen.xml | CollectionCardsScreen.roku.jpg | Pass |
 | CollectionGridScreen, Android | ui/screens/ExploreScreens.kt | CollectionGridScreen.android-phone.jpg, CollectionGridScreen.android-tv.jpg | Finding: TV states its page size, 120, as the count; phone has no count, sort, or filters (1b, 3) |
@@ -698,7 +710,7 @@ for those.
 | dialog channelorder, web | index.html | dialog-channelorder.tv-web.jpg | Pass |
 | dialog createDialog in watch.js, web | watch.js | dialog-createDialog-in-watch-js.tv-web.jpg | Pass |
 | dialog player, web | index.html | dialog-player.web-1440-wide.jpg, dialog-player.tv-web.jpg | Finding: bar spread out; a missing symbol (10) |
-| dialog playlistMenu in watch.js, web | watch.js | dialog-playlistMenu-in-watch-js.web-1440-wide.jpg | Pass |
+| dialog playlistMenu in watch.js, web | watch.js | dialog-playlistMenu-in-watch-js.web-1440-wide.jpg | Finding: names differ from NAMES; a missing symbol behind it (10) |
 | dialog playlistmenu, web | index.html | dialog-playlistmenu.web-375-wide.jpg | Finding: page slides 15 px behind it (1a) |
 | dialog shareMenu in watch.js, web | watch.js | dialog-shareMenu-in-watch-js.tv-web.jpg | Finding: page slides 65 px and cuts the poster (1a) |
 | dialog sharemenu, web | index.html | dialog-sharemenu.web-375-wide.jpg | Finding: no title (10) |
@@ -732,4 +744,4 @@ for those.
 | view search, web | index.html | view-search.web-375-wide.jpg, view-search.tv-web.jpg | Finding: no recent searches; example text (2, 12) |
 | view series, web | index.html | view-series.web-1440-wide.jpg, view-series.tv-web.jpg | Finding: no Favorite, no progress; one episode shown on a TV (10) |
 | view surprise, web | index.html | view-surprise.web-1440-wide.jpg | Pass |
-| view together, web | index.html | view-together.web-375-wide.jpg | Finding: named Watch Together from a button named Join a Room (12) |
+| view together, web | index.html | view-together.web-375-wide.jpg | Finding: titled Watch Together, opened by Join a Room (12) |

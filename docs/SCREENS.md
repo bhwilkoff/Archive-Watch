@@ -350,6 +350,20 @@ For: watch a better upload of the same film
 | The versions | someone whose picture is blurred, or stops | see the same film look better | most visits | |
 | Default Version | someone whose choice was worse | have it as it was | some visits | |
 
+## Clip Studio
+
+Files: android/app/src/main/java/app/archivewatch/android/ui/screens/ClipStudioScreen.kt, ArchiveWatch/ArchiveWatch/iOS/ClipStudioView_iOS.swift
+Views: ClipStudioScreen, ClipStudioView
+From: Browse > an item > Clip Studio
+For: cut a short piece out of a film to post
+
+| Element | Who | Came to | How often | Owner |
+| --- | --- | --- | --- | --- |
+| The timeline, with Set Start and Set End | someone who loved one moment | keep only that moment | every visit | |
+| Create Clip | someone with the moment marked | have it ready to post | every visit | |
+| Shape, such as 9:16 | someone posting to a phone app | have it fill a phone | many visits | |
+| Caption | someone with a joke to add | put their own words on it | some visits | |
+
 ## Settings
 
 Files: ArchiveWatch/ArchiveWatch/Views/SettingsView.swift, ArchiveWatch/ArchiveWatch/iOS/SettingsView_iOS.swift, ArchiveWatch/ArchiveWatch/macOS/SettingsView_macOS.swift, android/app/src/main/java/app/archivewatch/android/ui/screens/SettingsScreen.kt
