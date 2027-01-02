@@ -162,9 +162,10 @@ For: return to films they kept
 | --- | --- | --- | --- | --- | --- |
 | Continue Watching | someone who stopped partway | finish that film | most visits | | |
 | Favorites | someone who saved a film | watch it now | many visits | | |
-| Playlists | someone who made a list | play it | some visits | | |
+| Playlists | someone who made a list | spend an evening on films they lined up | some visits | | |
 | History | someone who forgot a title | find the one they saw last month | some visits | | |
 | Downloads | someone on a train | watch without a connection | some visits | iPhone, iPad, Mac | |
+| Clips | someone who cut a scene out | post it somewhere | rarely | iPhone, iPad, Android | |
 | Join a Room | someone invited by a friend | watch along with them | rarely | | |
 | Preferences | someone bothered by what plays | change how the app behaves | rarely | web | |
 
@@ -181,8 +182,10 @@ For: watch a list they made
 | The posters | someone who wants one of them | watch only that one | many visits | |
 | Shuffle | someone who knows the list by heart | not know what comes next | some visits | |
 | Edit | someone whose taste moved on | take one out, or put one first | some visits | |
+| The order, such as My Order | someone with a long list | have the oldest film come first | rarely | |
+| Rename | someone who misspelled it | put the right words on top | rarely | |
 | Share | someone who thought of a friend | send the list to them | rarely | |
-| Delete | someone done with it | be rid of the list | rarely | |
+| Delete | someone done with it | be rid of it | rarely | |
 
 ## Shared playlist
 
@@ -228,14 +231,14 @@ Views: view surprise, SurpriseScreen, SurpriseView, TvSurpriseScreen
 From: Surprise
 For: be handed something to watch
 
-| Element | Who | Came to | How often | Owner |
-| --- | --- | --- | --- | --- |
-| The posters | someone tired of choosing | take one of a few films | most visits | |
-| Re-roll | someone who likes none of them | get a different few | many visits | |
-| Party Play | a host with guests | have films run without choosing | some visits | |
-| Cartoon Mode | a parent cooking dinner | keep a small child happy for an hour | some visits | |
-| Cover Art Wall | someone with friends over | have something handsome on the screen | rarely | |
-| Public Domain Day | someone curious about old films | learn what was locked up until this January | rarely | |
+| Element | Who | Came to | How often | On | Owner |
+| --- | --- | --- | --- | --- | --- |
+| The posters | someone tired of choosing | take one of a few films | most visits | | |
+| Re-roll | someone who likes none of them | get a different few | many visits | | |
+| Party Play | a host with guests | have films run without choosing | some visits | web, Mac, TV | |
+| Cartoon Mode | a parent cooking dinner | keep a small child happy for an hour | some visits | | |
+| Cover Art Wall | someone with friends over | have something handsome to look at while people talk | rarely | TV | |
+| Public Domain Day | someone curious about old films | learn why people talk about it every January | rarely | | |
 
 Until step 4 of docs/DESIGN-PASS-2027-01.md is built, Roku, iPhone, iPad, Apple TV, and Mac have no posters and no Re-roll
 here: each tile, such as Random Film, opens one film unseen.
